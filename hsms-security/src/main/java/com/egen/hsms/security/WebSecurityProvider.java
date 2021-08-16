@@ -33,7 +33,7 @@ import com.egen.hsms.security.model.AuthConstants;
 import com.egen.hsms.security.model.UserAccessType;
 
 @KeycloakConfiguration
-@EnableConfigurationProperties(KeycloakSpringBootProperties.class)
+
 class WebSecurityProvider extends KeycloakWebSecurityConfigurerAdapter {
 
 	@Autowired
@@ -117,14 +117,12 @@ class WebSecurityProvider extends KeycloakWebSecurityConfigurerAdapter {
 	    bean.setOrder(0);
 	    return bean;
 	}
-	
-	@Bean
-    public KeycloakConfigResolver keycloakConfigResolver() {
-       return new KeycloakSpringBootConfigResolver();
-    }
-	
-	@Configuration
-    static class CustomKeycloakBaseSpringBootConfiguration extends KeycloakBaseSpringBootConfiguration {
-   }
-   
+	/*
+	 * @Bean public KeycloakConfigResolver keycloakConfigResolver() { return new
+	 * KeycloakSpringBootConfigResolver(); }
+	 */
+//	@Configuration
+//    static class CustomKeycloakBaseSpringBootConfiguration extends KeycloakBaseSpringBootConfiguration {
+//   }
+//   
 }
