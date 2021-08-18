@@ -7,7 +7,7 @@ spring:
   application:
     name: registration-service
   profiles:
-    active: 'dev'
+    active: '@spring.active.profile@'
 
 management:
   endpoints:
