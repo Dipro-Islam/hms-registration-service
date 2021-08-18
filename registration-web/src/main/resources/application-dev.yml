@@ -23,7 +23,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/somc_auth
     username: postgres
-    password: root
+    password: test123
     hikari: 
       maximumPoolSize: 100
       connectionTimeout: 60000

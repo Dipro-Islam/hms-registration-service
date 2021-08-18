@@ -7,7 +7,7 @@ spring:
   application:
     name: registration-service
   profiles:
-    active: 'test'
+    active: 'dev'
 
 management:
   endpoints:
