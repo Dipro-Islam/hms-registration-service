@@ -1,4 +1,4 @@
-package com.egen.hsms.service;
+package com.egen.hsms.common.service;
 
 import java.util.Optional;
 

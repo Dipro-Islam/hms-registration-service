@@ -6,4 +6,11 @@
     <version>1.0</version>
   </parent>
   <artifactId>hsms-common</artifactId>
+  <dependencies>
+		<dependency>
+			<artifactId>hsms-utill</artifactId>
+  			<groupId>com.egen.hsms</groupId>
+			<version>1.0</version>
+		</dependency>
+  </dependencies>
   </project>

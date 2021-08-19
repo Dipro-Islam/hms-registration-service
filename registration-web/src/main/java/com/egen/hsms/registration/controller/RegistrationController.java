@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
+import com.egen.hsms.common.modal.ApiResponseEntityFactory;
 import com.egen.hsms.registration.entity.Registration;
 import com.egen.hsms.registration.service.RegistrationService;
 
@@ -19,17 +19,30 @@ public class RegistrationController {
 
     private static final Logger logger = LoggerFactory.getLogger(RegistrationController.class);
 
+    private final RegistrationService registrationService;
+    
+    private final ApiResponseEntityFactory responseFactory;
+    
     @Autowired
-    private RegistrationService registrationService;
+    public RegistrationController(
+    				RegistrationService registrationService,
+    				ApiResponseEntityFactory responseFactory
+    				) {
+			this.registrationService = registrationService;
+			this.responseFactory = responseFactory;  	
+    }
+    
     
     @PostMapping("/save-patient")
     ResponseEntity<?> savePatientInformation(@RequestBody Registration registration){
     	try {
-    		return ResponseEntity.ok(registrationService.savePatient(registration));
-    	} catch (Exception e) {
-            logger.info("An error occurred during registration::" + e);
-            return null;
-        }
+	    	registrationService.savePatient(registration);
+	    	return responseFactory.saveResponse("Registration save success");
+    	}catch (Exception e) {
+    		logger.error("Error in patient registration {}",e.getMessage());
+    		return responseFactory.errorResponse("Error", e);
+    	}
+    	
     }
 
 }
