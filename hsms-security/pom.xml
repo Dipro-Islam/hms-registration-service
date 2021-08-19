@@ -5,6 +5,7 @@
     <artifactId>registration-parent</artifactId>
     <version>1.0</version>
   </parent>
+  <packaging>jar</packaging>
   <artifactId>hsms-security</artifactId>
   <name>hsms-security</name>
   <description>Security module for manage IDP</description>

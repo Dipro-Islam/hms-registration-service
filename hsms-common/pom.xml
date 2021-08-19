@@ -6,6 +6,7 @@
     <version>1.0</version>
   </parent>
   <artifactId>hsms-common</artifactId>
+  <packaging>jar</packaging>
   <dependencies>
 		<dependency>
 			<artifactId>hsms-utill</artifactId>

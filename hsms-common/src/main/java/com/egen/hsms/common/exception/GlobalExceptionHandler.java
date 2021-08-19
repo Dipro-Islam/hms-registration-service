@@ -16,7 +16,8 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
-import com.egen.hsms.common.modal.ApiResponseEntityFactory;
+
+import com.egen.hsms.common.model.ApiResponseEntityFactory;
 
 
 @RestControllerAdvice

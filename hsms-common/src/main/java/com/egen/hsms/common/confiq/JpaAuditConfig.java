@@ -1,4 +1,4 @@
-package com.egen.hsms.common.confiq.jap;
+package com.egen.hsms.common.confiq;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

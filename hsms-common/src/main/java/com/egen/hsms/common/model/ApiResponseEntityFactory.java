@@ -1,4 +1,4 @@
-package com.egen.hsms.common.modal;
+package com.egen.hsms.common.model;
 
 import java.util.UUID;
 

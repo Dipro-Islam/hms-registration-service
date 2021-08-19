@@ -1,4 +1,4 @@
-package com.egen.hsms.common.modal;
+package com.egen.hsms.common.model;
 
 public enum RestApiResultCode {
     C001("Internal"),

@@ -1,4 +1,4 @@
-package com.egen.hsms.common.modal;
+package com.egen.hsms.common.model;
 
 import static java.util.Objects.requireNonNull;
 import static org.apache.commons.lang3.ObjectUtils.defaultIfNull;
