@@ -28,9 +28,9 @@ somc:
 ########################################################
 spring:
   datasource:
-    url: jdbc:postgresql://116.68.206.152:5432/somc_auth
-    username: postgres
-    password: kEyc10Ckdb#903
+    url: jdbc:postgresql://116.68.194.222:5432/omch_db
+    username: omch_v01
+    password: omch_v01
     hikari: 
       maximumPoolSize: 100
       connectionTimeout: 60000
