@@ -19,7 +19,7 @@ public class RegistrationService {
     RegistrationRepository registrationRepository;
 
     public Registration savePatient(Registration registration) throws Exception{
-             LOG.info("****savePatient(Registration registration)*****");
+            LOG.info("****savePatient(Registration registration)*****");
             
             return registrationRepository.save(registration);                   
     }

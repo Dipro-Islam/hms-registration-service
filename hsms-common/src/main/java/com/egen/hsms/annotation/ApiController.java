@@ -13,7 +13,7 @@ import java.lang.annotation.Target;
 @Target({ElementType.TYPE})
 @Retention(RetentionPolicy.RUNTIME)
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/v1")
 @CrossOrigin(origins = "*", maxAge = 3600)
 public @interface ApiController {
 }
