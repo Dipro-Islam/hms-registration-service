@@ -1,8 +1,10 @@
 package com.egen.hsms.common.service;
 
+import com.egen.hsms.common.dto.LookupListDto;
 import com.egen.hsms.common.entity.LookupList;
 import com.egen.hsms.common.repository.LookupListRepository;
 import com.egen.hsms.common.repository.LookupRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -24,8 +26,8 @@ public class LookupListService {
         this.lookupListRepository = lookupListRepository;
     }
 
-    public void saveLookupList(LookupList lookupList) {
-
+    public void saveLookupList(LookupListDto lookupListDto) {
+        LookupList lookupList = new ModelMapper().map(lookupListDto, LookupList.class);
         lookupRepository.findById(lookupList.getLookupId())
                 .orElseThrow(()-> new IllegalArgumentException(String
                         .format("Lookup not found with id [%s]", lookupList.getLookupId())));
@@ -40,21 +42,20 @@ public class LookupListService {
                 .orElse(new LookupList());
     }
 
-    public void updateLookupList(Long id, LookupList lookupList) {
-
+    public void updateLookupList(Long id, LookupListDto lookupListDto) {
         lookupListRepository.findById(id).ifPresent(lookupUpdate -> {
-            lookupUpdate.setLookupListName(Objects.nonNull(lookupList.getLookupListName()) ?
-                    lookupList.getLookupListName() : null);
-            lookupUpdate.setLookupListDesc(Objects.nonNull(lookupList.getLookupListDesc()) ?
-                    lookupList.getLookupListDesc() : null);
-            lookupUpdate.setLookupId(Objects.nonNull(lookupList.getLookupId()) ?
-                    lookupList.getLookupId() : null);
-            lookupUpdate.setLookupListParentId(Objects.nonNull(lookupList.getLookupListParentId()) ?
-                    lookupList.getLookupListParentId() : null);
-            lookupUpdate.setSerialNo(Objects.nonNull(lookupList.getSerialNo()) ?
-                    lookupList.getSerialNo() : null);
-            lookupUpdate.setDefaultInd(Objects.nonNull(lookupList.getDefaultInd()) ?
-                    lookupList.getDefaultInd() : null);
+            lookupUpdate.setLookupListName(Objects.nonNull(lookupListDto.getLookupListName()) ?
+                    lookupListDto.getLookupListName() : null);
+            lookupUpdate.setLookupListDesc(Objects.nonNull(lookupListDto.getLookupListDesc()) ?
+                    lookupListDto.getLookupListDesc() : null);
+            lookupUpdate.setLookupId(Objects.nonNull(lookupListDto.getLookupId()) ?
+                    lookupListDto.getLookupId() : null);
+            lookupUpdate.setLookupListParentId(Objects.nonNull(lookupListDto.getLookupListParentId()) ?
+                    lookupListDto.getLookupListParentId() : null);
+            lookupUpdate.setSerialNo(Objects.nonNull(lookupListDto.getSerialNo()) ?
+                    lookupListDto.getSerialNo() : null);
+            lookupUpdate.setDefaultInd(Objects.nonNull(lookupListDto.getDefaultInd()) ?
+                    lookupListDto.getDefaultInd() : null);
             lookupListRepository.save(lookupUpdate);
         });
     }

@@ -1,5 +1,6 @@
 package com.egen.hsms.common.controller;
 
+import com.egen.hsms.common.dto.ServiceUnitDto;
 import com.egen.hsms.common.entity.ServiceUnit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,10 +27,10 @@ public class ServiceUnitController {
     }
 
     @PostMapping("/setup/service-unit")
-    public ResponseEntity<?> save(@RequestBody ServiceUnit serviceUnit) {
+    public ResponseEntity<?> save(@RequestBody ServiceUnitDto serviceUnitDto) {
 
         try {
-            serviceUnitService.createNewServiceUnit(serviceUnit);
+            serviceUnitService.createNewServiceUnit(serviceUnitDto);
             return responseFactory.saveResponse("service unit save success");
         } catch (Exception e) {
             LOGGER.error("Error in service unit {}", e.getMessage());
@@ -54,10 +55,10 @@ public class ServiceUnitController {
 
     @PutMapping("/setup/service-unit/{id}")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
-                                    @RequestBody ServiceUnit serviceUnit) {
+                                    @RequestBody ServiceUnitDto serviceUnitDto) {
 
         try {
-            serviceUnitService.updateServiceUnit(id, serviceUnit);
+            serviceUnitService.updateServiceUnit(id, serviceUnitDto);
             return responseFactory.success("Successfully Updated", HttpStatus.OK);
         } catch (Exception e) {
             LOGGER.error("Error in service unit {}", e.getMessage());

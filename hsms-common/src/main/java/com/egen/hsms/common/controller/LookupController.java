@@ -1,6 +1,7 @@
 package com.egen.hsms.common.controller;
 
 import com.egen.hsms.annotation.ApiController;
+import com.egen.hsms.common.dto.LookupDto;
 import com.egen.hsms.common.entity.Lookup;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.LookupService;
@@ -27,9 +28,9 @@ public class LookupController {
     }
 
     @PostMapping("/setup/lookup")
-    public ResponseEntity<?> save(@RequestBody Lookup lookup) {
+    public ResponseEntity<?> save(@RequestBody LookupDto lookupDto) {
         try {
-            lookupService.saveLookup(lookup);
+            lookupService.saveLookup(lookupDto);
             return responseFactory.saveResponse("lookup save success");
         } catch (Exception e) {
             logger.error("Error in Lookup {}", e.getMessage());
@@ -53,10 +54,10 @@ public class LookupController {
 
     @PutMapping("/setup/lookup")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
-                                    @RequestBody Lookup lookup) {
+                                    @RequestBody LookupDto lookupDto) {
 
         try {
-            lookupService.updateLookup(id, lookup);
+            lookupService.updateLookup(id, lookupDto);
             return responseFactory.success("Successfully Updated", HttpStatus.OK);
         } catch (Exception e) {
             logger.error("Error in Lookup {}", e.getMessage());

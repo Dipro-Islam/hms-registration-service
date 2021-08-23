@@ -5,6 +5,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
+import com.egen.hsms.common.dto.ServiceUnitDto;
+import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +30,8 @@ public class ServiceUnitService {
         this.serviceUnitRepository = serviceUnitRepository;
     }
 
-    public void createNewServiceUnit(ServiceUnit serviceUnit) {
+    public void createNewServiceUnit(ServiceUnitDto serviceUnitDto) {
+        ServiceUnit serviceUnit = new ModelMapper().map(serviceUnitDto, ServiceUnit.class);
         serviceUnit.setSuUid(UUID.randomUUID().toString());
         serviceUnitRepository.save(serviceUnit);
     }
@@ -38,24 +41,24 @@ public class ServiceUnitService {
                 .orElse(new ServiceUnit());
     }
 
-    public void updateServiceUnit(Long id, ServiceUnit serviceUnit) {
+    public void updateServiceUnit(Long id, ServiceUnitDto serviceUnitDto) {
         serviceUnitRepository.findById(id).ifPresent(suUpdate -> {
-            suUpdate.setSuParentId(Optional.ofNullable(serviceUnit.getSuParentId()).orElse(null));
-            suUpdate.setSuName(serviceUnit.getSuName());
-            suUpdate.setReportHeader(Optional.ofNullable(serviceUnit.getReportHeader()).orElse(null));
-            suUpdate.setSuHod(Optional.ofNullable(serviceUnit.getSuHod()).orElse(null));
-            suUpdate.setClinicalSuInd(Optional.ofNullable(serviceUnit.getClinicalSuInd()).orElse(null));
-            suUpdate.setMedStoreInd(Optional.ofNullable(serviceUnit.getMedStoreInd()).orElse(null));
-            suUpdate.setRadiologyInd(Optional.ofNullable(serviceUnit.getRadiologyInd()).orElse(null));
-            suUpdate.setPathologyInd(Optional.ofNullable(serviceUnit.getPathologyInd()).orElse(null));
-            suUpdate.setIpdInd(Optional.ofNullable(serviceUnit.getIpdInd()).orElse(null));
-            suUpdate.setOtInd(Optional.ofNullable(serviceUnit.getOtInd()).orElse(null));
-            suUpdate.setDentalInd(Optional.ofNullable(serviceUnit.getDentalInd()).orElse(null));
-            suUpdate.setEyeInd(Optional.ofNullable(serviceUnit.getEyeInd()).orElse(null));
-            suUpdate.setInvStoreInd(Optional.ofNullable(serviceUnit.getInvStoreInd()).orElse(null));
-            suUpdate.setDefaultInd(Optional.ofNullable(serviceUnit.getDefaultInd()).orElse(null));
-            suUpdate.setCashPointInd(Optional.ofNullable(serviceUnit.getCashPointInd()).orElse(null));
-            suUpdate.setStatus(Optional.ofNullable(serviceUnit.getStatus()).orElse(null));
+            suUpdate.setSuParentId(Optional.ofNullable(serviceUnitDto.getSuParentId()).orElse(null));
+            suUpdate.setSuName(serviceUnitDto.getSuName());
+            suUpdate.setReportHeader(Optional.ofNullable(serviceUnitDto.getReportHeader()).orElse(null));
+            suUpdate.setSuHod(Optional.ofNullable(serviceUnitDto.getSuHod()).orElse(null));
+            suUpdate.setClinicalSuInd(Optional.ofNullable(serviceUnitDto.getClinicalSuInd()).orElse(null));
+            suUpdate.setMedStoreInd(Optional.ofNullable(serviceUnitDto.getMedStoreInd()).orElse(null));
+            suUpdate.setRadiologyInd(Optional.ofNullable(serviceUnitDto.getRadiologyInd()).orElse(null));
+            suUpdate.setPathologyInd(Optional.ofNullable(serviceUnitDto.getPathologyInd()).orElse(null));
+            suUpdate.setIpdInd(Optional.ofNullable(serviceUnitDto.getIpdInd()).orElse(null));
+            suUpdate.setOtInd(Optional.ofNullable(serviceUnitDto.getOtInd()).orElse(null));
+            suUpdate.setDentalInd(Optional.ofNullable(serviceUnitDto.getDentalInd()).orElse(null));
+            suUpdate.setEyeInd(Optional.ofNullable(serviceUnitDto.getEyeInd()).orElse(null));
+            suUpdate.setInvStoreInd(Optional.ofNullable(serviceUnitDto.getInvStoreInd()).orElse(null));
+            suUpdate.setDefaultInd(Optional.ofNullable(serviceUnitDto.getDefaultInd()).orElse(null));
+            suUpdate.setCashPointInd(Optional.ofNullable(serviceUnitDto.getCashPointInd()).orElse(null));
+            suUpdate.setStatus(Optional.ofNullable(serviceUnitDto.getStatus()).orElse(null));
 
             serviceUnitRepository.save(suUpdate);
         });

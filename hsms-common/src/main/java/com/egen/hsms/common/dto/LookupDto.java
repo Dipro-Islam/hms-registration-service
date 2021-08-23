@@ -6,9 +6,9 @@ import lombok.Setter;
 @Getter
 @Setter
 public class LookupDto {
-	
-	private Long id;
-	
+
 	private String lookupName;
+	private String lookupDescription;
+	private String sqlWhereClause;
 
 }

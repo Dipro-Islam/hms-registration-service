@@ -2,6 +2,8 @@ package com.egen.hsms.common.service;
 
 import java.util.Optional;
 import java.util.UUID;
+
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -32,7 +34,8 @@ public class LookupService {
 		
     }
 
-    public void saveLookup(Lookup lookup) {
+    public void saveLookup(LookupDto lookupDto) {
+        Lookup lookup = new ModelMapper().map(lookupDto, Lookup.class);
         lookup.setLookupUid(UUID.randomUUID().toString());
         lookupRepository.save(lookup);
     }
@@ -42,12 +45,11 @@ public class LookupService {
                 .orElse(new Lookup());
     }
 
-    public void updateLookup(Long id, Lookup lookup) {
-
+    public void updateLookup(Long id, LookupDto lookupDto) {
         lookupRepository.findById(id).ifPresent(lookupUpdate -> {
-            lookupUpdate.setLookupName(lookup.getLookupName());
-            lookupUpdate.setLookupDescription(lookup.getLookupDescription());
-            lookupUpdate.setSqlWhereClause(lookup.getSqlWhereClause());
+            lookupUpdate.setLookupName(lookupDto.getLookupName());
+            lookupUpdate.setLookupDescription(lookupDto.getLookupDescription());
+            lookupUpdate.setSqlWhereClause(lookupDto.getSqlWhereClause());
             lookupRepository.save(lookupUpdate);
         });
     }
