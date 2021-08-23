@@ -1,26 +1,35 @@
 package com.egen.hsms.common.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import com.egen.hsms.common.entity.Lookup;
-import com.egen.hsms.common.repository.LookupRepository;
-
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.stereotype.Service;
+import com.egen.hsms.common.dto.LookupDto;
+import com.egen.hsms.common.entity.Lookup;
+import com.egen.hsms.common.mapper.SimpleConverter;
+import com.egen.hsms.common.repository.LookupRepository;
 
 @Service
 public class LookupService {
 
     private final LookupRepository lookupRepository;
+    private final SimpleConverter commonMapper;
 
     @Autowired
-    public LookupService(LookupRepository lookupRepository) {
+    public LookupService(LookupRepository lookupRepository ,
+    					 SimpleConverter commonMapper) {
         this.lookupRepository = lookupRepository;
+        this.commonMapper = commonMapper;
     }
     
-    public List<Lookup> findAll() throws Exception{
-    	return lookupRepository.findAll();
+    public Page<LookupDto> findAll() throws Exception{
+    	
+    	return lookupRepository.findAll(PageRequest.of(0, 10))
+    						   .map(obj->commonMapper.convert(obj) );
+    	
+		
     }
 
     public void saveLookup(Lookup lookup) {
