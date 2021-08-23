@@ -2,7 +2,6 @@ package com.egen.hsms.registration.entity;
 
 import java.math.BigInteger;
 import java.util.Date;
-
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -13,7 +12,7 @@ import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 
-import com.egen.hsms.audit.domain.Auditable;
+import com.egen.hsms.common.entity.Auditable;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,7 +22,6 @@ import lombok.Setter;
 @Setter
 @Table(name = "ram_registration")
 public class Registration extends Auditable<String> {
-
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

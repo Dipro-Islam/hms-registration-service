@@ -27,7 +27,6 @@ import com.egen.hsms.security.model.AuthConstants;
 import com.egen.hsms.security.model.UserAccessType;
 
 @KeycloakConfiguration
-
 class WebSecurityProvider extends KeycloakWebSecurityConfigurerAdapter {
 
 	@Autowired

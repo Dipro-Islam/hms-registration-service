@@ -1,38 +1,88 @@
 package com.egen.hsms.common.controller;
 
+import com.egen.hsms.annotation.ApiController;
+import com.egen.hsms.common.entity.Lookup;
+import com.egen.hsms.common.model.ApiResponseEntityFactory;
+import com.egen.hsms.common.service.LookupService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import com.egen.hsms.annotation.ApiController;
-import com.egen.hsms.common.model.ApiResponseEntityFactory;
-import com.egen.hsms.common.service.LookupService;
+import org.springframework.web.bind.annotation.*;
 
 @ApiController
 public class LookupController {
-	
-	private static final Logger LOGGER = LoggerFactory.getLogger(LookupController.class);
-	private final ApiResponseEntityFactory responseFactory;
-	private final LookupService lookupService;
 
-	@Autowired
-	public LookupController(ApiResponseEntityFactory responseFactory
-						, 	LookupService lookupService) {
-		super();
-		this.responseFactory = responseFactory;
-		this.lookupService = lookupService;
-	}
-	
-	@GetMapping("/setup/all")
-	ResponseEntity<?> savePatientInformation(){
-    	try {
-	    	return responseFactory.getResponse(lookupService.findAll());
-    	}catch (Exception e) {
-    		LOGGER.error("Error in lookup setup {}",e.getMessage());
-    		return responseFactory.errorResponse("Error", e);
-    	}
-    	
+    private static final Logger logger = LoggerFactory.getLogger(LookupController.class);
+
+    private final LookupService lookupService;
+    private final ApiResponseEntityFactory responseFactory;
+
+    @Autowired
+    public LookupController(LookupService lookupService,
+                            ApiResponseEntityFactory responseFactory) {
+        this.lookupService = lookupService;
+        this.responseFactory = responseFactory;
+    }
+    
+    @GetMapping("/setup/all")
+    ResponseEntity<?> savePatientInformation(){
+        try {
+            return responseFactory.getResponse(lookupService.findAll());
+        }catch (Exception e) {
+        	logger.error("Error in lookup setup {}",e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
+    @PostMapping("/setup")
+    public ResponseEntity<?> saveLookup(@RequestBody Lookup lookup) {
+        try {
+            lookupService.saveLookup(lookup);
+            return responseFactory.saveResponse("lookup save success");
+        } catch (Exception e) {
+            logger.error("Error in Lookup {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
+
+    @GetMapping("/setup/{id}")
+    public ResponseEntity<?> getLookupById(@PathVariable("id") Long id) {
+
+        try {
+            Lookup lookup = lookupService.getLookupById(id);
+            return responseFactory.getResponse(lookup);
+        } catch (Exception e) {
+            logger.error("Error in Lookup {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
+    @PutMapping("/setup")
+    public ResponseEntity<?> updateLookup(@PathVariable("id") Long id,
+                                          @RequestBody Lookup lookup) {
+
+        try {
+            lookupService.updateLookup(id, lookup);
+            return responseFactory.success("Successfully Updated", HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error("Error in Lookup {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteLookup(@PathVariable("id") Long id) {
+        try {
+            lookupService.deleteLookup(id);
+            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error("Error in Lookup {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
     }
 
 }
