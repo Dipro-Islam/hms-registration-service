@@ -25,19 +25,9 @@ public class LookupController {
         this.lookupService = lookupService;
         this.responseFactory = responseFactory;
     }
-    
-    @GetMapping("/setup/all")
-    ResponseEntity<?> savePatientInformation(){
-        try {
-            return responseFactory.getResponse(lookupService.findAll());
-        }catch (Exception e) {
-        	logger.error("Error in lookup setup {}",e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-    }
 
-    @PostMapping("/setup")
-    public ResponseEntity<?> saveLookup(@RequestBody Lookup lookup) {
+    @PostMapping("/setup/lookup")
+    public ResponseEntity<?> save(@RequestBody Lookup lookup) {
         try {
             lookupService.saveLookup(lookup);
             return responseFactory.saveResponse("lookup save success");
@@ -48,8 +38,8 @@ public class LookupController {
     }
 
 
-    @GetMapping("/setup/{id}")
-    public ResponseEntity<?> getLookupById(@PathVariable("id") Long id) {
+    @GetMapping("/setup/lookup/{id}")
+    public ResponseEntity<?> getById(@PathVariable("id") Long id) {
 
         try {
             Lookup lookup = lookupService.getLookupById(id);
@@ -58,11 +48,12 @@ public class LookupController {
             logger.error("Error in Lookup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
+
     }
 
-    @PutMapping("/setup")
-    public ResponseEntity<?> updateLookup(@PathVariable("id") Long id,
-                                          @RequestBody Lookup lookup) {
+    @PutMapping("/setup/lookup")
+    public ResponseEntity<?> update(@PathVariable("id") Long id,
+                                    @RequestBody Lookup lookup) {
 
         try {
             lookupService.updateLookup(id, lookup);
@@ -74,13 +65,24 @@ public class LookupController {
     }
 
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteLookup(@PathVariable("id") Long id) {
+    @DeleteMapping("/setup/lookup/{id}")
+    public ResponseEntity<?> delete(@PathVariable("id") Long id) {
         try {
             lookupService.deleteLookup(id);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (Exception e) {
             logger.error("Error in Lookup {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
+
+    @GetMapping("/setup/lookup/all")
+    public ResponseEntity<?> getAll() {
+        try {
+            return responseFactory.getResponse(lookupService.findAll());
+        } catch (Exception e) {
+            logger.error("Error in lookup setup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
