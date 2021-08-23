@@ -5,7 +5,7 @@ import org.springframework.stereotype.Repository;
 import com.egen.hsms.common.entity.ServiceUnit;
 
 @Repository
-public interface ServiceUnitRepository extends JpaRepository<ServiceUnit, Long>{
+public interface ServiceUnitRepository extends JpaRepository<ServiceUnit, Long> {
 
    
 }

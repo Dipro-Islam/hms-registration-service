@@ -1,6 +1,8 @@
 package com.egen.hsms.common.service;
 
 import java.util.List;
+import java.util.UUID;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,13 +23,17 @@ public class ServiceUnitService {
 
     @Autowired
     public ServiceUnitService(ServiceUnitRepository serviceUnitRepository) {
-		super();
 		this.serviceUnitRepository = serviceUnitRepository;
 	}
 
-	public List<ServiceUnit> findAll() throws Exception{
-            
-        return serviceUnitRepository.findAll();               
+
+    public void createNewServiceUnit(ServiceUnit serviceUnit) {
+        serviceUnit.setSuUid(UUID.randomUUID().toString());
+        serviceUnitRepository.save(serviceUnit);
     }
 
+
+    public List<ServiceUnit> findAll() {
+        return serviceUnitRepository.findAll();
+    }
 }
