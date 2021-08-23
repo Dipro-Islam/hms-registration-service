@@ -1,0 +1,100 @@
+package com.egen.hsms.common.controller;
+
+import com.egen.hsms.annotation.ApiController;
+import com.egen.hsms.common.entity.LookupList;
+import com.egen.hsms.common.model.ApiResponseEntityFactory;
+import com.egen.hsms.common.service.LookupListService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@ApiController
+public class LookupListController {
+
+    private static final Logger logger = LoggerFactory.getLogger(LookupListController.class);
+
+    private final LookupListService lookupListService;
+    private final ApiResponseEntityFactory responseFactory;
+
+    @Autowired
+    public LookupListController(LookupListService lookupListService,
+                                ApiResponseEntityFactory responseFactory) {
+        this.lookupListService = lookupListService;
+        this.responseFactory = responseFactory;
+    }
+
+
+    @PostMapping("/setup/lookuplist")
+    public ResponseEntity<?> save(@RequestBody LookupList lookupList) {
+
+        try {
+            lookupListService.saveLookupList(lookupList);
+            return responseFactory.saveResponse("lookup list save success");
+        } catch (Exception e) {
+            logger.error("Error in LookupList {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/setup/lookuplist/{id}")
+    public ResponseEntity<?> getById(@PathVariable("id") Long id) {
+
+        try {
+            LookupList lookup = lookupListService.getLookupListById(id);
+            return responseFactory.getResponse(lookup);
+        } catch (Exception e) {
+            logger.error("Error in LookupList {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @PutMapping("/setup/lookuplist/{id}")
+    public ResponseEntity<?> update(@PathVariable("id") Long id,
+                                    @RequestBody LookupList lookupList) {
+        try {
+            lookupListService.updateLookupList(id, lookupList);
+            return responseFactory.success("Successfully Updated", HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error("Error in LookupList {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @DeleteMapping("/setup/lookuplist/{id}")
+    public ResponseEntity<?> delete(@PathVariable("id") Long id) {
+
+        try {
+            lookupListService.deleteLookupList(id);
+            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error("Error in LookupList {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+    @GetMapping("/setup/lookuplist/list")
+    public ResponseEntity<?> getList() {
+
+        try {
+            List<LookupList> lookupList = lookupListService.getLookupList();
+            return responseFactory.getResponse(lookupList);
+        } catch (Exception e) {
+            logger.error("Error in LookupList {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+}
