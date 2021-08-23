@@ -6,6 +6,7 @@ import com.egen.hsms.registration.service.LookupService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,11 +29,10 @@ public class LookupController {
     @PostMapping()
     public ResponseEntity<?> saveLookup(@RequestBody Lookup lookup) {
         try {
-            logger.info("", lookup);
             lookupService.saveLookup(lookup);
             return responseFactory.saveResponse("lookup save success");
         } catch (Exception e) {
-            logger.error("Error in patient registration {}", e.getMessage());
+            logger.error("Error in Lookup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
@@ -45,7 +45,7 @@ public class LookupController {
             Lookup lookup = lookupService.getLookupById(id);
             return responseFactory.getResponse(lookup);
         } catch (Exception e) {
-            logger.error("Error in patient registration {}", e.getMessage());
+            logger.error("Error in Lookup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
@@ -56,9 +56,21 @@ public class LookupController {
 
         try {
             lookupService.updateLookup(id, lookup);
-            return responseFactory.getResponse(lookup);
+            return responseFactory.success("Successfully Updated", HttpStatus.OK);
         } catch (Exception e) {
-            logger.error("Error in patient registration {}", e.getMessage());
+            logger.error("Error in Lookup {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
+
+    @DeleteMapping("/{id}/id")
+    public ResponseEntity<?> deleteLookup(@PathVariable("id") Long id) {
+        try {
+            lookupService.deleteLookup(id);
+            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error("Error in Lookup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }

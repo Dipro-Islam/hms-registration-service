@@ -68,7 +68,7 @@
 				<activeByDefault>true</activeByDefault>
 			</activation>
 			<properties>
-				<spring.active.profile>dev</spring.active.profile>
+				<spring.active.profile>test</spring.active.profile>
 			</properties>
 		</profile>
 		<profile>

@@ -5,6 +5,7 @@ import com.egen.hsms.registration.repository.LookupRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -35,5 +36,15 @@ public class LookupService {
             lookupUpdate.setSqlWhereClause(lookup.getSqlWhereClause());
             lookupRepository.save(lookupUpdate);
         });
+    }
+
+
+    public void deleteLookup(Long id) {
+        Optional<Lookup> lookupOptional = lookupRepository.findById(id);
+        if(!lookupOptional.isPresent()) {
+            throw new IllegalArgumentException(String
+                    .format("Lookup not found with id %s", id));
+        }
+        lookupRepository.deleteById(id);
     }
 }
