@@ -4,14 +4,12 @@ import com.egen.hsms.common.entity.ServiceUnit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.*;
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
-import com.egen.hsms.common.service.LookupService;
 import com.egen.hsms.common.service.ServiceUnitService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 @ApiController
 public class ServiceUnitController {
@@ -27,7 +25,7 @@ public class ServiceUnitController {
         this.serviceUnitService = serviceUnitService;
     }
 
-    @PostMapping("/service-unit")
+    @PostMapping("/setup/service-unit")
     public ResponseEntity<?> save(@RequestBody ServiceUnit serviceUnit) {
 
         try {
@@ -39,8 +37,52 @@ public class ServiceUnitController {
         }
     }
 
-    @GetMapping("/service-unit/all")
-    public ResponseEntity<?> savePatientInformation() {
+
+    @GetMapping("/setup/service-unit/{id}")
+    public ResponseEntity<?> getById(@PathVariable("id") Long id) {
+
+        try {
+            ServiceUnit serviceUnit = serviceUnitService.getServiceUnitById(id);
+            return responseFactory.getResponse(serviceUnit);
+        } catch (Exception e) {
+            LOGGER.error("Error in service unit {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @PutMapping("/setup/service-unit/{id}")
+    public ResponseEntity<?> update(@PathVariable("id") Long id,
+                                    @RequestBody ServiceUnit serviceUnit) {
+
+        try {
+            serviceUnitService.updateServiceUnit(id, serviceUnit);
+            return responseFactory.success("Successfully Updated", HttpStatus.OK);
+        } catch (Exception e) {
+            LOGGER.error("Error in service unit {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @DeleteMapping("/setup/service-unit/{id}")
+    public ResponseEntity<?> delete(@PathVariable("id") Long id) {
+
+        try {
+            serviceUnitService.deleteServiceUnit(id);
+            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+        } catch (Exception e) {
+            LOGGER.error("Error in service unit {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/setup/service-unit/all")
+    public ResponseEntity<?> getAll() {
 
         try {
             return responseFactory.getResponse(serviceUnitService.findAll());
