@@ -28,6 +28,7 @@ public class LookupListService {
 
     public void saveLookupList(LookupListDto lookupListDto) {
         LookupList lookupList = new ModelMapper().map(lookupListDto, LookupList.class);
+        lookupList.setId(null);
         lookupRepository.findById(lookupList.getLookupId())
                 .orElseThrow(()-> new IllegalArgumentException(String
                         .format("Lookup not found with id [%s]", lookupList.getLookupId())));
