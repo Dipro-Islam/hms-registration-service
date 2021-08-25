@@ -87,5 +87,30 @@ public class RegistrationController {
     }
 
 
+    @DeleteMapping("/uid/{uid}")
+    public ResponseEntity<?> deletePatient(@PathVariable("uid") String uid) {
+        try {
+            registrationService.deletePatientByUid(uid);
+            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error("Error in Lookup {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
+
+    @GetMapping("/all")
+    public ResponseEntity<?> getAllPatientRegistration(@RequestParam(defaultValue = "0") int page,
+                                                       @RequestParam(defaultValue = "10") int size) {
+        try {
+            return responseFactory.getResponse(registrationService
+                    .getPatientRegistrationList(page, size));
+        } catch (Exception e) {
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
+
 
 }

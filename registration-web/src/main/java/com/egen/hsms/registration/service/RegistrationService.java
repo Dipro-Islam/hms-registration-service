@@ -5,6 +5,10 @@ import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,6 +19,7 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -195,5 +200,26 @@ public class RegistrationService {
         }
         return Date.from(LocalDate.parse(dateString)
                 .atStartOfDay(ZoneId.systemDefault()).toInstant());
+    }
+
+    public void deletePatientByUid(String id) {
+
+        Optional<Registration> registrationOptional = registrationRepository.findByPatientUid(id);
+
+        if (!registrationOptional.isPresent()) {
+            throw new IllegalArgumentException(String
+                    .format("Patient not found with uid [%s]", id));
+        }
+
+        registrationOptional.ifPresent(registration -> {
+            registrationRepository.deleteById(registration.getId());
+        });
+    }
+
+
+    public List<Registration> getPatientRegistrationList(int page, int size) {
+        Pageable paging = PageRequest.of(page - 1, size, Sort.by("regDate"));
+        Page<Registration> registrationPage = registrationRepository.findAll(paging);
+        return registrationPage.getContent();
     }
 }

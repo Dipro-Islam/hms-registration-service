@@ -1,6 +1,9 @@
 package com.egen.hsms.registration.repository;
 
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.querydsl.QuerydslPredicateExecutor;
 import org.springframework.data.querydsl.binding.QuerydslBinderCustomizer;
@@ -26,4 +29,6 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
 
 
     Optional<Registration> findByPatientUid(String uid);
+
+    Page<Registration> findAll(Pageable pageable);
 }
