@@ -98,4 +98,45 @@ public class LookupListController {
 
     }
 
+
+    @GetMapping("/setup/lookuplist/uid/{uid}")
+    public ResponseEntity<?> getListByLookupUid(@PathVariable("uid") String uid) {
+
+        try {
+            return responseFactory.getResponse(lookupListService.getLookupListByUid(uid));
+        } catch (Exception e) {
+            logger.error("Error in LookupList {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @PostMapping("/setup/lookuplist/uids")
+    public ResponseEntity<?> getListByLookupUidList(@RequestBody List<String> uidList) {
+
+        try {
+            return responseFactory.getResponse(lookupListService
+                    .getLookupListByUidList(uidList));
+        } catch (Exception e) {
+            logger.error("Error in LookupList {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/setup/lookuplist/parent/{parentId}")
+    public ResponseEntity<?> getListByParentId(@PathVariable("parentId") Long parentId) {
+
+        try {
+            return responseFactory.getResponse(lookupListService
+                    .getLookupListByParentId(parentId));
+        } catch (Exception e) {
+            logger.error("Error in LookupList {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
 }

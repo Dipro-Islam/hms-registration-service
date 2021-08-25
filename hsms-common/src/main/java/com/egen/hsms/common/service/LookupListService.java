@@ -2,16 +2,15 @@ package com.egen.hsms.common.service;
 
 import com.egen.hsms.common.dto.LookupListDto;
 import com.egen.hsms.common.entity.LookupList;
+import com.egen.hsms.common.model.ApiConstants;
 import com.egen.hsms.common.repository.LookupListRepository;
 import com.egen.hsms.common.repository.LookupRepository;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class LookupListService {
@@ -30,7 +29,7 @@ public class LookupListService {
         LookupList lookupList = new ModelMapper().map(lookupListDto, LookupList.class);
         lookupList.setId(null);
         lookupRepository.findById(lookupList.getLookupId())
-                .orElseThrow(()-> new IllegalArgumentException(String
+                .orElseThrow(() -> new IllegalArgumentException(String
                         .format("Lookup not found with id [%s]", lookupList.getLookupId())));
 
         lookupList.setLookupListUid(UUID.randomUUID().toString());
@@ -64,7 +63,7 @@ public class LookupListService {
 
     public void deleteLookupList(Long id) {
         Optional<LookupList> lookupOptional = lookupListRepository.findById(id);
-        if(!lookupOptional.isPresent()) {
+        if (!lookupOptional.isPresent()) {
             throw new IllegalArgumentException(String
                     .format("Lookup List not found with id %s", id));
         }
@@ -73,5 +72,60 @@ public class LookupListService {
 
     public List<LookupList> getLookupList() {
         return lookupListRepository.findAll();
+    }
+
+
+    public List<LookupList> getLookupListByUid(String uid) {
+        return lookupListRepository.getListByUid(uid);
+    }
+
+
+    public List<LookupList> getLookupListByParentId(Long parentId) {
+        return lookupListRepository.findAllByLookupListParentId(parentId);
+    }
+
+    public Map<String, Object> getLookupListByUidList(List<String> uidList) {
+
+        Map<String, Object> lookupMap = new HashMap<>();
+
+        if (uidList.contains(ApiConstants.GENDER)) {
+            lookupMap.put("genderList", getLookupListByUid(ApiConstants.GENDER));
+        }
+
+        if (uidList.contains(ApiConstants.BLOOD_GROUP)) {
+            lookupMap.put("bloodGroupList", getLookupListByUid(ApiConstants.BLOOD_GROUP));
+        }
+
+        if (uidList.contains(ApiConstants.MARITAL_STATUS)) {
+            lookupMap.put("maritalStatusList", getLookupListByUid(ApiConstants.MARITAL_STATUS));
+        }
+
+        if (uidList.contains(ApiConstants.REG_TYPE)) {
+            lookupMap.put("regTypeList", getLookupListByUid(ApiConstants.REG_TYPE));
+        }
+
+        if (uidList.contains(ApiConstants.NATIONALITY)) {
+            lookupMap.put("nationalityList", getLookupListByUid(ApiConstants.NATIONALITY));
+        }
+
+        if (uidList.contains(ApiConstants.RELIGION)) {
+            lookupMap.put("religionList", getLookupListByUid(ApiConstants.RELIGION));
+        }
+
+        if (uidList.contains(ApiConstants.OCCUPATION)) {
+            lookupMap.put("occupationList", getLookupListByUid(ApiConstants.OCCUPATION));
+        }
+
+        if (uidList.contains(ApiConstants.RELATIONSHIP)) {
+            lookupMap.put("relationshipList", getLookupListByUid(ApiConstants.RELATIONSHIP));
+        }
+
+        if (uidList.contains(ApiConstants.DIVISION)) {
+            lookupMap.put("divisionList", getLookupListByUid(ApiConstants.DIVISION));
+        }
+
+
+
+        return lookupMap;
     }
 }
