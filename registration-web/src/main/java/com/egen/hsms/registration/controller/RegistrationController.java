@@ -1,5 +1,6 @@
 package com.egen.hsms.registration.controller;
 
+import com.egen.hsms.registration.dto.RegistrationDto;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,29 +19,55 @@ public class RegistrationController {
     private static final Logger logger = LoggerFactory.getLogger(RegistrationController.class);
 
     private final RegistrationService registrationService;
-    
     private final ApiResponseEntityFactory responseFactory;
-    
+
     @Autowired
-    public RegistrationController(
-    				RegistrationService registrationService,
-    				ApiResponseEntityFactory responseFactory
-    				) {
-			this.registrationService = registrationService;
-			this.responseFactory = responseFactory;  	
+    public RegistrationController(RegistrationService registrationService,
+                                  ApiResponseEntityFactory responseFactory) {
+        this.registrationService = registrationService;
+        this.responseFactory = responseFactory;
     }
-    
-    
-    @PostMapping("/save-patient")
-    ResponseEntity<?> savePatientInformation(@RequestBody Registration registration){
-    	try {
-	    	registrationService.savePatient(registration);
-	    	return responseFactory.saveResponse("Registration save success");
-    	} catch (Exception e) {
-    		logger.error("Error in patient registration {}",e.getMessage());
-    		return responseFactory.errorResponse("Error", e);
-    	}
-    	
+
+
+    @PostMapping()
+    public ResponseEntity<?> saveRegistration(@RequestBody RegistrationDto registrationDto) {
+
+        try {
+            String uid = registrationService.savePatient(registrationDto);
+            return responseFactory.saveResponse(uid);
+        } catch (Exception e) {
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getRegistration(@PathVariable("id") Long id) {
+
+        try {
+            Registration registration = registrationService.getRegistration(id);
+            return responseFactory.getResponse(registration);
+        } catch (Exception e) {
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/uid/{uid}")
+    public ResponseEntity<?> getRegistrationByUid(@PathVariable("uid") String uid) {
+
+        try {
+            Registration registration = registrationService.getRegistrationByPatientUid(uid);
+            return responseFactory.getResponse(registration);
+        } catch (Exception e) {
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
     }
 
 

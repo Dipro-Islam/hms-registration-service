@@ -16,11 +16,13 @@ import com.egen.hsms.common.entity.Auditable;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 @Entity
 @Getter
 @Setter
 @Table(name = "ram_registration")
+@ToString
 public class Registration extends Auditable<String> {
     
     @Id
@@ -31,6 +33,15 @@ public class Registration extends Auditable<String> {
     
     @Column(name = "patient_uid")
     private String patientUid;
+
+    @Column(name = "service_no_prefix")
+    private String serviceNoPrefix;
+
+    @Column(name = "service_number")
+    private String serviceNumber;
+
+    @Column(name = "ref_service_number")
+    private String refServiceNumber;
 
     @JsonFormat(pattern = "dd/MM/yyyy")
     @Column(name = "reg_date")
@@ -101,6 +112,12 @@ public class Registration extends Auditable<String> {
     
     @Column(name = "person_category")
     private Double personCategory;
+
+    @Column(name = "rank_pk_no")
+    private BigInteger rankPkNo;
+
+    @Column(name = "corps")
+    private BigInteger corps;
     
     @Column(name = "unit_pk_no")
     private BigInteger unitPkNo;
@@ -169,7 +186,7 @@ public class Registration extends Auditable<String> {
     @JsonFormat(pattern = "dd/MM/yyyy")
     @Column(name = "expeted_retired_date")
     @Temporal(TemporalType.TIMESTAMP)
-    private Date expetedRetiredDate;
+    private Date expectedRetiredDate;
     
     @Column(name = "extended_mm")
     private Integer extendedMm;
@@ -185,20 +202,36 @@ public class Registration extends Auditable<String> {
     
     @Column(name = "level2_check")
     private Integer level2Check;
-    
-    @Column(name = "level1check")
-    private Integer level1check;
-    
-    @Column(name = "level2check")
-    private Integer level2check;
+
+    @Column(name = "pat_relation")
+    private String patRelation;
+
+    @Column(name = "region_pk_no")
+    private BigInteger regionPkNo;
+
+    @Column(name = "region_name")
+    private String regionName;
+
+    @Column(name = "sector_pk_no")
+    private BigInteger sectorPkNo;
+
+    @Column(name = "sector_name")
+    private String sectorName;
 
     @Column(name = "deceased_ind")
-    private Integer deceaseIndicator;
-    
+    private Integer deceasedInd;
+
     @Column(name = "heights")
     private String heights;
-    
+
+
     @Column(name = "height_mu")
     private String heightMu;
+
+    @Column(name = "app_id")
+    private String appId;
+
+    @Column(name = "status")
+    private Integer status;
     
 }

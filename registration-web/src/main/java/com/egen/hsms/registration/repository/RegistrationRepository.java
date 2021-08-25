@@ -11,6 +11,8 @@ import com.egen.hsms.registration.entity.QRegistration;
 import com.egen.hsms.registration.entity.Registration;
 import com.querydsl.core.types.dsl.StringPath;
 
+import java.util.Optional;
+
 /**
  * Spring Data JPA repository for the {@link Registration} entity.
  */
@@ -21,4 +23,7 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
     default void customize(QuerydslBindings bindings, QRegistration root) {
         bindings.bind(String.class).first((StringPath path, String value) -> path.containsIgnoreCase(value));
     }
+
+
+    Optional<Registration> findByPatientUid(String uid);
 }
