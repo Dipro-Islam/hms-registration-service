@@ -112,5 +112,27 @@ public class RegistrationController {
     }
 
 
+    @GetMapping("/search")
+    public ResponseEntity<?> searchRegistration(@RequestParam(required = false) String regStartDate,
+                                                @RequestParam(required = false) String regEndDate,
+                                                @RequestParam(required = false) String regNo,
+                                                @RequestParam(required = false) String phone,
+                                                @RequestParam(required = false) String bloodGroup,
+                                                @RequestParam(required = false) String nid,
+                                                @RequestParam(defaultValue = "1") int page,
+                                                @RequestParam(defaultValue = "10") int size) {
+        try {
+            logger.info("regStartDate: {}, regEndDate: {}, regNo: {}, phone: {}, bloodGroup: {}, nid: {} ",
+                    regStartDate, regEndDate, regNo, phone, bloodGroup, nid);
+            return responseFactory.getResponse(registrationService
+                    .searchPatientRegistration(regStartDate, regEndDate,
+                            regNo, phone, bloodGroup, nid, page, size));
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
 
 }

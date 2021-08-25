@@ -1,6 +1,9 @@
 package com.egen.hsms.registration.service;
 
 import com.egen.hsms.registration.dto.RegistrationDto;
+import com.egen.hsms.registration.entity.QRegistration;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.egen.hsms.registration.entity.Registration;
 import com.egen.hsms.registration.repository.RegistrationRepository;
 
+import javax.persistence.EntityManager;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -29,8 +33,16 @@ public class RegistrationService {
 
     private static final Logger LOG = LoggerFactory.getLogger(RegistrationService.class);
 
+    private final EntityManager entityManager;
+    private final RegistrationRepository registrationRepository;
+
+
     @Autowired
-    RegistrationRepository registrationRepository;
+    public RegistrationService(EntityManager entityManager,
+                               RegistrationRepository registrationRepository) {
+        this.entityManager = entityManager;
+        this.registrationRepository = registrationRepository;
+    }
 
     public String savePatient(RegistrationDto registrationDto) {
         LOG.info("****savePatient(Registration registration)*****");
@@ -194,13 +206,6 @@ public class RegistrationService {
         });
     }
 
-    private Date convertToUtilDate(String dateString) {
-        if (dateString == null) {
-            return null;
-        }
-        return Date.from(LocalDate.parse(dateString)
-                .atStartOfDay(ZoneId.systemDefault()).toInstant());
-    }
 
     public void deletePatientByUid(String id) {
 
@@ -221,5 +226,45 @@ public class RegistrationService {
         Pageable paging = PageRequest.of(page - 1, size, Sort.by("regDate"));
         Page<Registration> registrationPage = registrationRepository.findAll(paging);
         return registrationPage.getContent();
+    }
+
+    public List<Registration> searchPatientRegistration(String regStartDate,
+                                                        String regEndDate,
+                                                        String regNo,
+                                                        String phone,
+                                                        String bloodGroup,
+                                                        String nid,
+                                                        int page,
+                                                        int size) {
+
+        final JPAQuery<Registration> query = new JPAQuery<>(entityManager);
+        final QRegistration registration = QRegistration.registration;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+        if (regStartDate != null & regEndDate != null) {
+            whereCondition.or(registration.regDate.between(
+                    convertToUtilDate(regStartDate),
+                    convertToUtilDate(regEndDate)));
+        }
+        if (phone != null) {
+            whereCondition.or(registration.mobile1.eq(phone));
+        }
+        if (bloodGroup != null) {
+            whereCondition.or(registration.bloodGroup.eq(bloodGroup));
+        }
+        if (nid != null) {
+            whereCondition.or(registration.nationalId.eq(nid));
+        }
+        return query.from(registration)
+                .where(whereCondition)
+                .offset((page - 1) * size).fetch();
+    }
+
+
+    private Date convertToUtilDate(String dateString) {
+        if (dateString == null) {
+            return null;
+        }
+        return Date.from(LocalDate.parse(dateString)
+                .atStartOfDay(ZoneId.systemDefault()).toInstant());
     }
 }
