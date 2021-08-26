@@ -2,6 +2,8 @@ package com.egen.hsms.registration.service;
 
 import com.egen.hsms.registration.dto.RegistrationDto;
 import com.egen.hsms.registration.entity.QRegistration;
+import com.egen.hsms.utill.common.DateUtility;
+import com.egen.hsms.utill.common.RandomStringGenerator;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import org.modelmapper.ModelMapper;
@@ -48,7 +50,9 @@ public class RegistrationService {
     public String savePatient(RegistrationDto registrationDto) {
         LOG.info("****savePatient(Registration registration)*****");
         Registration registration = new ModelMapper().map(registrationDto, Registration.class);
-        registration.setPatientUid(UUID.randomUUID().toString());
+
+        registration = registrationRepository.save(registration);
+        registration.setPatientUid(RandomStringGenerator.uid(registration.getId()));
         registrationRepository.save(registration);
         //@TODO we need separate function for generate unique patient id/patientUid
         return registration.getPatientUid();
@@ -103,7 +107,7 @@ public class RegistrationService {
                     .getAgeYy()).orElse(null));
             registration.setAge(Optional.ofNullable(registrationDto
                     .getAge()).orElse(null));
-            registration.setDob(convertToUtilDate(registrationDto.getDob()));
+            registration.setDob(DateUtility.getDateOrNullElse(registrationDto.getDob()));
             registration.setBloodGroup(Optional.ofNullable(registrationDto
                     .getBloodGroup()).orElse(null));
             registration.setReligion(Optional.ofNullable(registrationDto
@@ -133,7 +137,7 @@ public class RegistrationService {
                     .getCorps()).orElse(null));
             registration.setUnitPkNo(Optional.ofNullable(registrationDto
                     .getUnitPkNo()).orElse(null));
-            registration.setJoiningDate(convertToUtilDate(registrationDto
+            registration.setJoiningDate(DateUtility.getDateOrNullElse(registrationDto
                     .getJoiningDate()));
 
             registration.setPatientType(Optional.ofNullable(registrationDto
@@ -168,11 +172,11 @@ public class RegistrationService {
                     .getPermanentAddr()).orElse(null));
             registration.setPermanentDistrict(Optional.ofNullable(registrationDto
                     .getPermanentDistrict()).orElse(null));
-            registration.setPastIllnessDate(convertToUtilDate(registrationDto
+            registration.setPastIllnessDate(DateUtility.getDateOrNullElse(registrationDto
                     .getPastIllnessDate()));
             registration.setPastIllnessDesc(Optional.ofNullable(registrationDto
                     .getPastIllnessDesc()).orElse(null));
-            registration.setExpectedRetiredDate(convertToUtilDate(registrationDto
+            registration.setExpectedRetiredDate(DateUtility.getDateOrNullElse(registrationDto
                     .getExpectedRetiredDate()));
             registration.setExtendedMm(Optional.ofNullable(registrationDto
                     .getExtendedMm()).orElse(null));
@@ -247,8 +251,8 @@ public class RegistrationService {
         //we have common dateutill on common module
         if (regStartDate != null & regEndDate != null) {
             whereCondition.or(registration.regDate.between(
-                    convertToUtilDate(regStartDate),
-                    convertToUtilDate(regEndDate)));
+                    DateUtility.getDateOrNullElse(regStartDate),
+                    DateUtility.getDateOrNullElse(regEndDate)));
         }
         if (phone != null) {
             whereCondition.or(registration.mobile1.eq(phone));
@@ -262,15 +266,6 @@ public class RegistrationService {
         return query.from(registration)
                 .where(whereCondition)
                 .offset((page - 1) * size).fetch();
-    }
-
-
-    private Date convertToUtilDate(String dateString) {
-        if (dateString == null) {
-            return null;
-        }
-        return Date.from(LocalDate.parse(dateString)
-                .atStartOfDay(ZoneId.systemDefault()).toInstant());
     }
 
 

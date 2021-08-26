@@ -19,6 +19,14 @@ public class DateUtility {
 		return Date.from(localDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
 	}
 
+	public static Date getDateOrNullElse(String dateString) {
+		if (dateString == null) {
+			return null;
+		}
+		return Date.from(LocalDate.parse(dateString)
+				.atStartOfDay(ZoneId.systemDefault()).toInstant());
+	}
+
 	public static LocalDate getDate(Date date) {
 		return Instant.ofEpochMilli(date.getTime()).atZone(ZoneId.systemDefault()).toLocalDate();
 	}
