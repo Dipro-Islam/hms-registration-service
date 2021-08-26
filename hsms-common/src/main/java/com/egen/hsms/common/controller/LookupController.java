@@ -43,8 +43,8 @@ public class LookupController {
     public ResponseEntity<?> getById(@PathVariable("id") Long id) {
 
         try {
-            Lookup lookup = lookupService.getLookupById(id);
-            return responseFactory.getResponse(lookup);
+            LookupDto lookupDto = lookupService.getLookupById(id);
+            return responseFactory.getResponse(lookupDto);
         } catch (Exception e) {
             logger.error("Error in Lookup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);

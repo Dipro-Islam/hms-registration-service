@@ -35,9 +35,14 @@ public class LookupService {
         lookupRepository.save(lookup);
     }
 
-    public Lookup getLookupById(Long id) {
-        return lookupRepository.findById(id)
-                .orElse(new Lookup());
+    public LookupDto getLookupById(Long id) {
+        Optional<Lookup> lookupOptional = lookupRepository.findById(id);
+        if (!lookupOptional.isPresent()) {
+            throw new NotFoundException(String
+                    .format("Lookup not found with id %s", id));
+        }
+        return lookupOptional.map(lookup -> new ModelMapper().map(lookup, LookupDto.class))
+                .orElse(new LookupDto());
     }
 
     public void updateLookup(Long id, LookupDto lookupDto) {
