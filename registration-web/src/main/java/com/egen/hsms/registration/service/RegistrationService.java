@@ -96,7 +96,7 @@ public class RegistrationService {
                 .findByPatientUid(uid);
 
         if (!registrationOptional.isPresent()) {
-            throw new IllegalArgumentException(String.format("Registration not found with patient uid [%s]", uid));
+            throw new NotFoundException(String.format("Registration not found with patient uid [%s]", uid));
         }
 
         registrationOptional.ifPresent(registration -> {
