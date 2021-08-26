@@ -142,4 +142,20 @@ public class RegistrationController {
     }
 
 
+    @GetMapping("/search/phone/{phone}")
+    public ResponseEntity<?> searchRegistrationByPhone(@PathVariable ("phone") String phone) {
+
+        try {
+            logger.info("phone: {} ", phone);
+            return responseFactory.getResponse(registrationService
+                    .searchPatientRegistrationByPhone(phone));
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
 }

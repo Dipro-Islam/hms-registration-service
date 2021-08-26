@@ -26,6 +26,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -64,7 +65,7 @@ public class RegistrationService {
 
     public Registration getRegistrationByPatientUid(String uid) {
         LOG.info("****getRegistrationByPatientUid info by uid {} *****", uid);
-      //Why it return new Registration instead of through exception
+        //Why it return new Registration instead of through exception
         return registrationRepository.findByPatientUid(uid)
                 .orElse(new Registration());
     }
@@ -243,7 +244,7 @@ public class RegistrationService {
         final JPAQuery<Registration> query = new JPAQuery<>(entityManager);
         final QRegistration registration = QRegistration.registration;
         BooleanBuilder whereCondition = new BooleanBuilder();
-      //we have common dateutill on common module
+        //we have common dateutill on common module
         if (regStartDate != null & regEndDate != null) {
             whereCondition.or(registration.regDate.between(
                     convertToUtilDate(regStartDate),
@@ -270,5 +271,13 @@ public class RegistrationService {
         }
         return Date.from(LocalDate.parse(dateString)
                 .atStartOfDay(ZoneId.systemDefault()).toInstant());
+    }
+
+
+    public List<RegistrationDto> searchPatientRegistrationByPhone(String phone) {
+        return registrationRepository.findByMobile1OrMobile2OrPhoneTnt(phone, phone, phone)
+                .stream()
+                .map(reg -> new ModelMapper().map(reg, RegistrationDto.class))
+                .collect(Collectors.toList());
     }
 }

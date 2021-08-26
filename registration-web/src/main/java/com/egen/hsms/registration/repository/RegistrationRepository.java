@@ -14,6 +14,7 @@ import com.egen.hsms.registration.entity.QRegistration;
 import com.egen.hsms.registration.entity.Registration;
 import com.querydsl.core.types.dsl.StringPath;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -29,6 +30,7 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
 
 
     Optional<Registration> findByPatientUid(String uid);
+    List<Registration> findByMobile1OrMobile2OrPhoneTnt(String mobile1, String mobile2, String phoneTnt);
 
     Page<Registration> findAll(Pageable pageable);
 }
