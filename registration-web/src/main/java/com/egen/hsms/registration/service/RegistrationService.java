@@ -2,6 +2,7 @@ package com.egen.hsms.registration.service;
 
 import com.egen.hsms.registration.dto.RegistrationDto;
 import com.egen.hsms.registration.entity.QRegistration;
+import com.egen.hsms.registration.exception.NotFoundException;
 import com.egen.hsms.utill.common.DateUtility;
 import com.egen.hsms.utill.common.RandomStringGenerator;
 import com.querydsl.core.BooleanBuilder;
@@ -61,17 +62,31 @@ public class RegistrationService {
 
     public Registration getRegistration(Long id) {
         LOG.info("****getRegistration info by id {} *****", id);
-        //Why it return new Registration instead of through exception
-        return registrationRepository.findById(id)
-                .orElse(new Registration());
+        //Why it returns new Registration instead of through exception
+
+        Optional<Registration> registrationOptional = registrationRepository
+                .findById(id);
+
+        if (!registrationOptional.isPresent()) {
+            throw new NotFoundException(String.format("Patient registration not found with id [%s]", id));
+        }
+
+        return registrationOptional.orElse(new Registration());
     }
 
 
     public Registration getRegistrationByPatientUid(String uid) {
         LOG.info("****getRegistrationByPatientUid info by uid {} *****", uid);
         //Why it return new Registration instead of through exception
-        return registrationRepository.findByPatientUid(uid)
-                .orElse(new Registration());
+
+        Optional<Registration> registrationOptional = registrationRepository
+                .findByPatientUid(uid);
+
+        if (!registrationOptional.isPresent()) {
+            throw new NotFoundException(String.format("Patient registration not found with uid [%s]", uid));
+        }
+
+        return registrationOptional.orElse(new Registration());
     }
 
 
@@ -214,6 +229,21 @@ public class RegistrationService {
         });
     }
 
+
+    public void changePatientStatusByUid(String id) {
+
+        Optional<Registration> registrationOptional = registrationRepository.findByPatientUid(id);
+
+        if (!registrationOptional.isPresent()) {
+            throw new IllegalArgumentException(String
+                    .format("Patient not found with uid [%s]", id));
+        }
+
+        registrationOptional.ifPresent(registration -> {
+            registration.setStatus(2);
+            registrationRepository.save(registration);
+        });
+    }
 
     public void deletePatientByUid(String id) {
 

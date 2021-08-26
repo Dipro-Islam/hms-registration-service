@@ -1,6 +1,7 @@
 package com.egen.hsms.registration.controller;
 
 import com.egen.hsms.registration.dto.RegistrationDto;
+import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,6 +12,9 @@ import org.springframework.web.bind.annotation.*;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.registration.entity.Registration;
 import com.egen.hsms.registration.service.RegistrationService;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 
 @RestController
@@ -49,9 +53,10 @@ public class RegistrationController {
     public ResponseEntity<?> getRegistration(@PathVariable("id") Long id) {
 
         try {
-            Registration registration = registrationService.getRegistration(id);
+            RegistrationDto registrationDto = new ModelMapper()
+                    .map(registrationService.getRegistration(id), RegistrationDto.class);
             //@TODO custom converter to return RegistrationDto
-            return responseFactory.getResponse(registration);
+            return responseFactory.getResponse(registrationDto);
         } catch (Exception e) {
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -64,9 +69,10 @@ public class RegistrationController {
     public ResponseEntity<?> getRegistrationByUid(@PathVariable("uid") String uid) {
 
         try {
-            Registration registration = registrationService.getRegistrationByPatientUid(uid);
+            RegistrationDto registrationDto = new ModelMapper()
+                    .map(registrationService.getRegistrationByPatientUid(uid), RegistrationDto.class);
             //@TODO custom converter to return RegistrationDto
-            return responseFactory.getResponse(registration);
+            return responseFactory.getResponse(registrationDto);
         } catch (Exception e) {
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -95,24 +101,10 @@ public class RegistrationController {
     public ResponseEntity<?> deletePatient(@PathVariable("uid") String uid) {
         try {
         	//@TODO we will not delete entity we only make status false
-            registrationService.deletePatientByUid(uid);
+            registrationService.changePatientStatusByUid(uid);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (Exception e) {
             logger.error("Error in Lookup {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-    }
-
-
-    //@TODO this is redundant as we have search endpoint can do same
-    @GetMapping("/all")
-    public ResponseEntity<?> getAllPatientRegistration(@RequestParam(defaultValue = "0") int page,
-                                                       @RequestParam(defaultValue = "10") int size) {
-        try {
-            return responseFactory.getResponse(registrationService
-                    .getPatientRegistrationList(page, size));
-        } catch (Exception e) {
-            logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
@@ -131,9 +123,15 @@ public class RegistrationController {
             logger.info("regStartDate: {}, regEndDate: {}, regNo: {}, phone: {}, bloodGroup: {}, nid: {} ",
                     regStartDate, regEndDate, regNo, phone, bloodGroup, nid);
           //@TODO return dto instead of entity
-            return responseFactory.getResponse(registrationService
+
+            List<RegistrationDto> registrationDtoList = registrationService
                     .searchPatientRegistration(regStartDate, regEndDate,
-                            regNo, phone, bloodGroup, nid, page, size));
+                            regNo, phone, bloodGroup, nid, page, size)
+                    .stream()
+                    .map(reg-> new ModelMapper().map(reg, RegistrationDto.class))
+                    .collect(Collectors.toList());
+
+            return responseFactory.getResponse(registrationDtoList);
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
