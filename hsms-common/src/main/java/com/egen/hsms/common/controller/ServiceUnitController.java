@@ -2,6 +2,7 @@ package com.egen.hsms.common.controller;
 
 import com.egen.hsms.common.dto.ServiceUnitDto;
 import com.egen.hsms.common.entity.ServiceUnit;
+import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,6 +12,9 @@ import org.springframework.web.bind.annotation.*;
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.ServiceUnitService;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @ApiController
 public class ServiceUnitController {
@@ -87,6 +91,19 @@ public class ServiceUnitController {
 
         try {
             return responseFactory.getResponse(serviceUnitService.findAll());
+        } catch (Exception e) {
+            LOGGER.error("Error in lookup setup {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/setup/service-unit/all/active")
+    public ResponseEntity<?> getAllActiveServiceUnit() {
+
+        try {
+            return responseFactory.getResponse(serviceUnitService.getAllActiveServiceUnit());
         } catch (Exception e) {
             LOGGER.error("Error in lookup setup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);

@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import com.egen.hsms.common.dto.ServiceUnitDto;
 import org.modelmapper.ModelMapper;
@@ -76,5 +77,12 @@ public class ServiceUnitService {
 
     public List<ServiceUnit> findAll() {
         return serviceUnitRepository.findAll();
+    }
+
+    public List<ServiceUnitDto> getAllActiveServiceUnit() {
+        return serviceUnitRepository.findAll().stream()
+                .filter(o-> o.getStatus() == 1)
+                .map(unit -> new ModelMapper().map(unit, ServiceUnitDto.class))
+                .collect(Collectors.toList());
     }
 }
