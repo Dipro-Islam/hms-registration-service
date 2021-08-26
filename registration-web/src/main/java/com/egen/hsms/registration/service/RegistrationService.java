@@ -49,12 +49,14 @@ public class RegistrationService {
         Registration registration = new ModelMapper().map(registrationDto, Registration.class);
         registration.setPatientUid(UUID.randomUUID().toString());
         registrationRepository.save(registration);
+        //@TODO we need separate function for generate unique patient id/patientUid
         return registration.getPatientUid();
     }
 
 
     public Registration getRegistration(Long id) {
         LOG.info("****getRegistration info by id {} *****", id);
+        //Why it return new Registration instead of through exception
         return registrationRepository.findById(id)
                 .orElse(new Registration());
     }
@@ -62,6 +64,7 @@ public class RegistrationService {
 
     public Registration getRegistrationByPatientUid(String uid) {
         LOG.info("****getRegistrationByPatientUid info by uid {} *****", uid);
+      //Why it return new Registration instead of through exception
         return registrationRepository.findByPatientUid(uid)
                 .orElse(new Registration());
     }
@@ -240,6 +243,7 @@ public class RegistrationService {
         final JPAQuery<Registration> query = new JPAQuery<>(entityManager);
         final QRegistration registration = QRegistration.registration;
         BooleanBuilder whereCondition = new BooleanBuilder();
+      //we have common dateutill on common module
         if (regStartDate != null & regEndDate != null) {
             whereCondition.or(registration.regDate.between(
                     convertToUtilDate(regStartDate),

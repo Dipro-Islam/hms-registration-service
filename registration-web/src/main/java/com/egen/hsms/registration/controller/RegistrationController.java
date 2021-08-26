@@ -34,6 +34,7 @@ public class RegistrationController {
     public ResponseEntity<?> saveRegistration(@RequestBody RegistrationDto registrationDto) {
 
         try {
+        	//@TODO add generic validation to shofiq
             String uid = registrationService.savePatient(registrationDto);
             return responseFactory.saveResponse(uid);
         } catch (Exception e) {
@@ -49,6 +50,7 @@ public class RegistrationController {
 
         try {
             Registration registration = registrationService.getRegistration(id);
+            //@TODO custom converter to return RegistrationDto
             return responseFactory.getResponse(registration);
         } catch (Exception e) {
             logger.error("Error in patient registration {}", e.getMessage());
@@ -63,6 +65,7 @@ public class RegistrationController {
 
         try {
             Registration registration = registrationService.getRegistrationByPatientUid(uid);
+            //@TODO custom converter to return RegistrationDto
             return responseFactory.getResponse(registration);
         } catch (Exception e) {
             logger.error("Error in patient registration {}", e.getMessage());
@@ -77,6 +80,7 @@ public class RegistrationController {
                                                 @RequestBody RegistrationDto registrationDto) {
 
         try {
+        	//@TODO add generic validation to shofiq
             registrationService.updatePatient(uid, registrationDto);
             return responseFactory.success("Successfully Updated", HttpStatus.OK);
         } catch (Exception e) {
@@ -90,6 +94,7 @@ public class RegistrationController {
     @DeleteMapping("/uid/{uid}")
     public ResponseEntity<?> deletePatient(@PathVariable("uid") String uid) {
         try {
+        	//@TODO we will not delete entity we only make status false
             registrationService.deletePatientByUid(uid);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (Exception e) {
@@ -99,6 +104,7 @@ public class RegistrationController {
     }
 
 
+    //@TODO this is redundant as we have search endpoint can do same
     @GetMapping("/all")
     public ResponseEntity<?> getAllPatientRegistration(@RequestParam(defaultValue = "0") int page,
                                                        @RequestParam(defaultValue = "10") int size) {
@@ -124,6 +130,7 @@ public class RegistrationController {
         try {
             logger.info("regStartDate: {}, regEndDate: {}, regNo: {}, phone: {}, bloodGroup: {}, nid: {} ",
                     regStartDate, regEndDate, regNo, phone, bloodGroup, nid);
+          //@TODO return dto instead of entity
             return responseFactory.getResponse(registrationService
                     .searchPatientRegistration(regStartDate, regEndDate,
                             regNo, phone, bloodGroup, nid, page, size));
