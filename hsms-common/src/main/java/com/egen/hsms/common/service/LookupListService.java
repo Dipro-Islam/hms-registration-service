@@ -2,6 +2,7 @@ package com.egen.hsms.common.service;
 
 import com.egen.hsms.common.dto.LookupListDto;
 import com.egen.hsms.common.entity.LookupList;
+import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiConstants;
 import com.egen.hsms.common.repository.LookupListRepository;
 import com.egen.hsms.common.repository.LookupRepository;
@@ -37,9 +38,16 @@ public class LookupListService {
     }
 
 
-    public LookupList getLookupListById(Long id) {
-        return lookupListRepository.findById(id)
-                .orElse(new LookupList());
+    public LookupListDto getLookupListById(Long id) {
+        Optional<LookupList> lookupListOptional = lookupListRepository.findById(id);
+
+        if(!lookupListOptional.isPresent()) {
+            throw new NotFoundException(String.format("LookupList not found with id [%s]", id));
+        }
+
+        return lookupListOptional
+                .map(lookupList -> new ModelMapper().map(lookupList, LookupListDto.class))
+                .orElse(new LookupListDto());
     }
 
     public void updateLookupList(Long id, LookupListDto lookupListDto) {
