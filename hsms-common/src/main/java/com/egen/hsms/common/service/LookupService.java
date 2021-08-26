@@ -41,10 +41,17 @@ public class LookupService {
     }
 
     public void updateLookup(Long id, LookupDto lookupDto) {
-        lookupRepository.findById(id).ifPresent(lookupUpdate -> {
+        Optional<Lookup> lookupOptional = lookupRepository.findById(id);
+        if (!lookupOptional.isPresent()) {
+            throw new NotFoundException(String
+                    .format("Lookup not found with id %s", id));
+        }
+        lookupOptional.ifPresent(lookupUpdate -> {
             lookupUpdate.setLookupName(lookupDto.getLookupName());
-            lookupUpdate.setLookupDescription(lookupDto.getLookupDescription());
-            lookupUpdate.setSqlWhereClause(lookupDto.getSqlWhereClause());
+            lookupUpdate.setLookupDescription(lookupDto.getLookupDescription() != null ?
+                    lookupDto.getLookupDescription() : null);
+            lookupUpdate.setSqlWhereClause(lookupDto.getSqlWhereClause() != null ?
+                    lookupDto.getSqlWhereClause() : null);
             lookupRepository.save(lookupUpdate);
         });
     }
