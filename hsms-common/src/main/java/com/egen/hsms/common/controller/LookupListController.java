@@ -76,7 +76,7 @@ public class LookupListController {
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
         try {
-            lookupListService.deleteLookupList(id);
+            lookupListService.changeLookupListStatus(id);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (Exception e) {
             logger.error("Error in LookupList {}", e.getMessage());

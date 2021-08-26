@@ -74,7 +74,7 @@ public class LookupService {
                     .format("Lookup not found with id %s", id));
         }
         lookupOptional.ifPresent(lookup -> {
-            lookup.setStatus(2);
+            lookup.setStatus(0);
             lookupRepository.save(lookup);
         });
     }

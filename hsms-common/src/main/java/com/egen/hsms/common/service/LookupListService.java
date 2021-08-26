@@ -41,7 +41,7 @@ public class LookupListService {
     public LookupListDto getLookupListById(Long id) {
         Optional<LookupList> lookupListOptional = lookupListRepository.findById(id);
 
-        if(!lookupListOptional.isPresent()) {
+        if (!lookupListOptional.isPresent()) {
             throw new NotFoundException(String.format("LookupList not found with id [%s]", id));
         }
 
@@ -51,7 +51,14 @@ public class LookupListService {
     }
 
     public void updateLookupList(Long id, LookupListDto lookupListDto) {
-        lookupListRepository.findById(id).ifPresent(lookupUpdate -> {
+
+        Optional<LookupList> lookupListOptional = lookupListRepository.findById(id);
+
+        if (!lookupListOptional.isPresent()) {
+            throw new NotFoundException(String.format("LookupList not found with id [%s]", id));
+        }
+
+        lookupListOptional.ifPresent(lookupUpdate -> {
             lookupUpdate.setLookupListName(Objects.nonNull(lookupListDto.getLookupListName()) ?
                     lookupListDto.getLookupListName() : null);
             lookupUpdate.setLookupListDesc(Objects.nonNull(lookupListDto.getLookupListDesc()) ?
@@ -72,10 +79,23 @@ public class LookupListService {
     public void deleteLookupList(Long id) {
         Optional<LookupList> lookupOptional = lookupListRepository.findById(id);
         if (!lookupOptional.isPresent()) {
-            throw new IllegalArgumentException(String
+            throw new NotFoundException(String
                     .format("Lookup List not found with id %s", id));
         }
         lookupListRepository.deleteById(id);
+    }
+
+
+    public void changeLookupListStatus(Long id) {
+        Optional<LookupList> lookupOptional = lookupListRepository.findById(id);
+        if (!lookupOptional.isPresent()) {
+            throw new NotFoundException(String
+                    .format("Lookup List not found with id %s", id));
+        }
+        lookupOptional.ifPresent(lookupList -> {
+            lookupList.setStatus(0);
+            lookupListRepository.save(lookupList);
+        });
     }
 
     public List<LookupList> getLookupList() {
@@ -131,7 +151,6 @@ public class LookupListService {
         if (uidList.contains(ApiConstants.DIVISION)) {
             lookupMap.put("divisionList", getLookupListByUid(ApiConstants.DIVISION));
         }
-
 
 
         return lookupMap;

@@ -253,7 +253,7 @@ public class RegistrationService {
         }
 
         registrationOptional.ifPresent(registration -> {
-            registration.setStatus(2);
+            registration.setStatus(0);
             registrationRepository.save(registration);
         });
     }
