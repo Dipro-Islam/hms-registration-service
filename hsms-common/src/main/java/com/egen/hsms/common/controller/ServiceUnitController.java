@@ -2,7 +2,6 @@ package com.egen.hsms.common.controller;
 
 import com.egen.hsms.common.dto.ServiceUnitDto;
 import com.egen.hsms.common.entity.ServiceUnit;
-import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,8 +12,6 @@ import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.ServiceUnitService;
 
-import java.util.List;
-import java.util.stream.Collectors;
 
 @ApiController
 public class ServiceUnitController {
@@ -47,8 +44,8 @@ public class ServiceUnitController {
     public ResponseEntity<?> getById(@PathVariable("id") Long id) {
 
         try {
-            ServiceUnit serviceUnit = serviceUnitService.getServiceUnitById(id);
-            return responseFactory.getResponse(serviceUnit);
+            ServiceUnitDto serviceUnitDto = serviceUnitService.getServiceUnitById(id);
+            return responseFactory.getResponse(serviceUnitDto);
         } catch (Exception e) {
             LOGGER.error("Error in service unit {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -76,7 +73,7 @@ public class ServiceUnitController {
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
         try {
-            serviceUnitService.deleteServiceUnit(id);
+            serviceUnitService.changeServiceUnitStatus(id);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (Exception e) {
             LOGGER.error("Error in service unit {}", e.getMessage());

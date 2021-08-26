@@ -7,6 +7,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 import com.egen.hsms.common.dto.ServiceUnitDto;
+import com.egen.hsms.common.exception.NotFoundException;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,13 +38,27 @@ public class ServiceUnitService {
         serviceUnitRepository.save(serviceUnit);
     }
 
-    public ServiceUnit getServiceUnitById(Long id) {
-        return serviceUnitRepository.findById(id)
-                .orElse(new ServiceUnit());
+    public ServiceUnitDto getServiceUnitById(Long id) {
+
+        Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository.findById(id);
+
+        if(!serviceUnitOptional.isPresent()) {
+            throw new NotFoundException(String.format("Service unit not found with id [%s]", id));
+        }
+
+        return serviceUnitOptional.map(unit -> new ModelMapper().map(unit, ServiceUnitDto.class))
+                .orElse(new ServiceUnitDto());
     }
 
     public void updateServiceUnit(Long id, ServiceUnitDto serviceUnitDto) {
-        serviceUnitRepository.findById(id).ifPresent(suUpdate -> {
+
+        Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository.findById(id);
+
+        if(!serviceUnitOptional.isPresent()) {
+            throw new NotFoundException(String.format("Service unit not found with id [%s]", id));
+        }
+
+        serviceUnitOptional.ifPresent(suUpdate -> {
             suUpdate.setSuParentId(Optional.ofNullable(serviceUnitDto.getSuParentId()).orElse(null));
             suUpdate.setSuName(serviceUnitDto.getSuName());
             suUpdate.setReportHeader(Optional.ofNullable(serviceUnitDto.getReportHeader()).orElse(null));
@@ -69,10 +84,24 @@ public class ServiceUnitService {
     public void deleteServiceUnit(Long id) {
         Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository.findById(id);
         if (!serviceUnitOptional.isPresent()) {
-            throw new IllegalArgumentException(String
-                    .format("Service unit not found with id [%s]", id));
+            throw new NotFoundException(String.format("Service unit not found with id [%s]", id));
         }
         serviceUnitRepository.deleteById(id);
+    }
+
+
+    public void changeServiceUnitStatus(Long id) {
+
+        Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository.findById(id);
+
+        if (!serviceUnitOptional.isPresent()) {
+            throw new NotFoundException(String.format("Service unit not found with id [%s]", id));
+        }
+
+        serviceUnitOptional.ifPresent(unit-> {
+            unit.setStatus(0);
+            serviceUnitRepository.save(unit);
+        });
     }
 
     public List<ServiceUnit> findAll() {
