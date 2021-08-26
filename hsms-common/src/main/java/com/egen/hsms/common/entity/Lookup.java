@@ -29,4 +29,7 @@ public class Lookup extends Auditable<String> {
 
     @Column(name = "sql_where_clause")
     private String sqlWhereClause;
+
+    @Column(name = "status")
+    private Integer status;
 }

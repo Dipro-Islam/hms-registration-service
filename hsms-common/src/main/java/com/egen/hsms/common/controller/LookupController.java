@@ -69,7 +69,7 @@ public class LookupController {
     @DeleteMapping("/setup/lookup/{id}")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
         try {
-            lookupService.deleteLookup(id);
+            lookupService.changeLookupStatus(id);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (Exception e) {
             logger.error("Error in Lookup {}", e.getMessage());

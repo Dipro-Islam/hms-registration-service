@@ -1,8 +1,11 @@
 package com.egen.hsms.common.service;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
+import com.egen.hsms.common.exception.NotFoundException;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -20,18 +23,10 @@ public class LookupService {
     private final SimpleConverter commonMapper;
 
     @Autowired
-    public LookupService(LookupRepository lookupRepository ,
-    					 SimpleConverter commonMapper) {
+    public LookupService(LookupRepository lookupRepository,
+                         SimpleConverter commonMapper) {
         this.lookupRepository = lookupRepository;
         this.commonMapper = commonMapper;
-    }
-    
-    public Page<LookupDto> findAll() throws Exception{
-    	
-    	return lookupRepository.findAll(PageRequest.of(0, 10))
-    						   .map(obj->commonMapper.convert(obj) );
-    	
-		
     }
 
     public void saveLookup(LookupDto lookupDto) {
@@ -57,10 +52,31 @@ public class LookupService {
 
     public void deleteLookup(Long id) {
         Optional<Lookup> lookupOptional = lookupRepository.findById(id);
-        if(!lookupOptional.isPresent()) {
-            throw new IllegalArgumentException(String
+        if (!lookupOptional.isPresent()) {
+            throw new NotFoundException(String
                     .format("Lookup not found with id %s", id));
         }
         lookupRepository.deleteById(id);
+    }
+
+
+    public void changeLookupStatus(Long id) {
+        Optional<Lookup> lookupOptional = lookupRepository.findById(id);
+        if (!lookupOptional.isPresent()) {
+            throw new NotFoundException(String
+                    .format("Lookup not found with id %s", id));
+        }
+        lookupOptional.ifPresent(lookup -> {
+            lookup.setStatus(2);
+            lookupRepository.save(lookup);
+        });
+    }
+
+
+    public List<LookupDto> findAll() {
+        return lookupRepository.findAll()
+                .stream().filter(lookup -> lookup.getStatus() == 1)
+                .map(lookup -> new ModelMapper().map(lookup, LookupDto.class))
+                .collect(Collectors.toList());
     }
 }
