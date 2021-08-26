@@ -10,7 +10,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
-import com.egen.hsms.registration.entity.Registration;
 import com.egen.hsms.registration.service.RegistrationService;
 
 import java.util.List;

@@ -1,5 +1,6 @@
 package com.egen.hsms.registration.service;
 
+import com.egen.hsms.registration.dto.PatientTicketCounterDto;
 import com.egen.hsms.registration.dto.RegistrationDto;
 import com.egen.hsms.registration.entity.QRegistration;
 import com.egen.hsms.registration.exception.NotFoundException;
@@ -56,6 +57,18 @@ public class RegistrationService {
         registration.setPatientUid(RandomStringGenerator.uid(registration.getId()));
         registrationRepository.save(registration);
         //@TODO we need separate function for generate unique patient id/patientUid
+        return registration.getPatientUid();
+    }
+
+
+    public String savePatientTicketCounter(PatientTicketCounterDto patientTicketCounterDto) {
+        LOG.info("**** savePatientTicketCounter *****");
+
+        Registration registration = new ModelMapper().map(patientTicketCounterDto, Registration.class);
+        registration = registrationRepository.save(registration);
+
+        registration.setPatientUid(RandomStringGenerator.uid(registration.getId()));
+        registrationRepository.save(registration);
         return registration.getPatientUid();
     }
 
