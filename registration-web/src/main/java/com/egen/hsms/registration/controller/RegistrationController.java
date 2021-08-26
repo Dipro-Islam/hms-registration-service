@@ -52,8 +52,7 @@ public class RegistrationController {
     public ResponseEntity<?> getRegistration(@PathVariable("id") Long id) {
 
         try {
-            RegistrationDto registrationDto = new ModelMapper()
-                    .map(registrationService.getRegistration(id), RegistrationDto.class);
+            RegistrationDto registrationDto = registrationService.getRegistration(id);
             //@TODO custom converter to return RegistrationDto
             return responseFactory.getResponse(registrationDto);
         } catch (Exception e) {
@@ -125,10 +124,7 @@ public class RegistrationController {
 
             List<RegistrationDto> registrationDtoList = registrationService
                     .searchPatientRegistration(regStartDate, regEndDate,
-                            regNo, phone, bloodGroup, nid, page, size)
-                    .stream()
-                    .map(reg-> new ModelMapper().map(reg, RegistrationDto.class))
-                    .collect(Collectors.toList());
+                            regNo, phone, bloodGroup, nid, page, size);
 
             return responseFactory.getResponse(registrationDtoList);
         } catch (Exception e) {

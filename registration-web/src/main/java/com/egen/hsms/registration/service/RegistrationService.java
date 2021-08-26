@@ -73,7 +73,7 @@ public class RegistrationService {
     }
 
 
-    public Registration getRegistration(Long id) {
+    public RegistrationDto getRegistration(Long id) {
         LOG.info("****getRegistration info by id {} *****", id);
         //Why it returns new Registration instead of through exception
 
@@ -84,11 +84,12 @@ public class RegistrationService {
             throw new NotFoundException(String.format("Patient registration not found with id [%s]", id));
         }
 
-        return registrationOptional.orElse(new Registration());
+        return registrationOptional.map(reg -> new ModelMapper().map(reg, RegistrationDto.class))
+                .orElse(new RegistrationDto());
     }
 
 
-    public Registration getRegistrationByPatientUid(String uid) {
+    public RegistrationDto getRegistrationByPatientUid(String uid) {
         LOG.info("****getRegistrationByPatientUid info by uid {} *****", uid);
         //Why it return new Registration instead of through exception
 
@@ -99,7 +100,8 @@ public class RegistrationService {
             throw new NotFoundException(String.format("Patient registration not found with uid [%s]", uid));
         }
 
-        return registrationOptional.orElse(new Registration());
+        return registrationOptional.map(reg -> new ModelMapper().map(reg, RegistrationDto.class))
+                .orElse(new RegistrationDto());
     }
 
 
@@ -279,14 +281,14 @@ public class RegistrationService {
         return registrationPage.getContent();
     }
 
-    public List<Registration> searchPatientRegistration(String regStartDate,
-                                                        String regEndDate,
-                                                        String regNo,
-                                                        String phone,
-                                                        String bloodGroup,
-                                                        String nid,
-                                                        int page,
-                                                        int size) {
+    public List<RegistrationDto> searchPatientRegistration(String regStartDate,
+                                                           String regEndDate,
+                                                           String regNo,
+                                                           String phone,
+                                                           String bloodGroup,
+                                                           String nid,
+                                                           int page,
+                                                           int size) {
 
         final JPAQuery<Registration> query = new JPAQuery<>(entityManager);
         final QRegistration registration = QRegistration.registration;
@@ -308,7 +310,9 @@ public class RegistrationService {
         }
         return query.from(registration)
                 .where(whereCondition)
-                .offset((page - 1) * size).fetch();
+                .offset((page - 1) * size).fetch().stream()
+                .map(reg -> new ModelMapper().map(reg, RegistrationDto.class))
+                .collect(Collectors.toList());
     }
 
 
