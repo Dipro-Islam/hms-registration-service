@@ -1,5 +1,6 @@
 package com.egen.hsms.registration.dto;
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -8,10 +9,11 @@ import java.math.BigInteger;
 
 @Getter
 @Setter
+@EqualsAndHashCode
 @ToString
 public class RegistrationDto {
 
-    private String id;
+    private Long id;
     private String patientUid;
     private String serviceNoPrefix;
     private String serviceNumber;

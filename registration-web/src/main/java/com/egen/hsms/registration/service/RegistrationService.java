@@ -1,9 +1,9 @@
 package com.egen.hsms.registration.service;
 
+import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.registration.dto.PatientTicketCounterDto;
 import com.egen.hsms.registration.dto.RegistrationDto;
 import com.egen.hsms.registration.entity.QRegistration;
-import com.egen.hsms.registration.exception.NotFoundException;
 import com.egen.hsms.utill.common.DateUtility;
 import com.egen.hsms.utill.common.RandomStringGenerator;
 import com.querydsl.core.BooleanBuilder;
@@ -234,8 +234,8 @@ public class RegistrationService {
                     .getHeights()).orElse(null));
             registration.setHeightMu(Optional.ofNullable(registrationDto
                     .getHeightMu()).orElse(null));
-            registration.setAppId(Optional.ofNullable(registrationDto
-                    .getAppId()).orElse(null));
+//            registration.setAppId(Optional.ofNullable(registrationDto
+//                    .getAppId()).orElse(null));
             registration.setStatus(Optional.ofNullable(registrationDto
                     .getStatus()).orElse(null));
 

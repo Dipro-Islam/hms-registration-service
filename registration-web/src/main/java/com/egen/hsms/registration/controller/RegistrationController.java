@@ -1,5 +1,6 @@
 package com.egen.hsms.registration.controller;
 
+import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.registration.dto.RegistrationDto;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
@@ -13,7 +14,6 @@ import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.registration.service.RegistrationService;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 
 @RestController
@@ -55,6 +55,9 @@ public class RegistrationController {
             RegistrationDto registrationDto = registrationService.getRegistration(id);
             //@TODO custom converter to return RegistrationDto
             return responseFactory.getResponse(registrationDto);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound();
         } catch (Exception e) {
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);

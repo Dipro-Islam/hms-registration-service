@@ -17,6 +17,7 @@ public class PatientTicketCounterDto {
     private String age;
     private BigInteger unitPkNo;
     private String mobile1;
+    private Double gender;
     private String genderTxt;
     private String presentAddr;
     private String presentDistrict;
