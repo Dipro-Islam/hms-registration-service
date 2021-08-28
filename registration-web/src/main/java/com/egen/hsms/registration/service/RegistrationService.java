@@ -250,7 +250,7 @@ public class RegistrationService {
         Optional<Registration> registrationOptional = registrationRepository.findByPatientUid(id);
 
         if (!registrationOptional.isPresent()) {
-            throw new IllegalArgumentException(String
+            throw new NotFoundException(String
                     .format("Patient not found with uid [%s]", id));
         }
 

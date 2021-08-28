@@ -74,6 +74,9 @@ public class RegistrationController {
                     .map(registrationService.getRegistrationByPatientUid(uid), RegistrationDto.class);
             //@TODO custom converter to return RegistrationDto
             return responseFactory.getResponse(registrationDto);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound();
         } catch (Exception e) {
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -104,6 +107,9 @@ public class RegistrationController {
         	//@TODO we will not delete entity we only make status false
             registrationService.changePatientStatusByUid(uid);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound();
         } catch (Exception e) {
             logger.error("Error in Lookup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
