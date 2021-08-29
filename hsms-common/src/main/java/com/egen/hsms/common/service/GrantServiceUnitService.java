@@ -42,15 +42,83 @@ public class GrantServiceUnitService {
         }
 
         if (grantServiceUnitDto.getServiceUnitId() != null) {
-            Long serviceUnitId = grantServiceUnit.getServiceUnitId();
+            Long serviceUnitId = grantServiceUnitDto.getServiceUnitId();
             Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository.findById(serviceUnitId);
             if (!serviceUnitOptional.isPresent()) {
-               throw new NotFoundException(String
+                throw new NotFoundException(String
                         .format("Service unit not found with id [%s]", serviceUnitId));
             }
             grantServiceUnit.setServiceUnitName(serviceUnitOptional.get().getSuName());
         }
 
         grantServiceUnitRepository.save(grantServiceUnit);
+    }
+
+    public GrantServiceUnitDto getGrantServiceUnitById(Long id) {
+
+        Optional<GrantServiceUnit> grantServiceUnitOptional = grantServiceUnitRepository.findById(id);
+        if (!grantServiceUnitOptional.isPresent()) {
+            throw new NotFoundException(String
+                    .format("Grant service unit not found with id [%s]", id));
+        }
+        return grantServiceUnitOptional.map(gsu -> new ModelMapper()
+                        .map(gsu, GrantServiceUnitDto.class))
+                .orElse(new GrantServiceUnitDto());
+    }
+
+    public void updateServiceUnit(Long id, GrantServiceUnitDto grantServiceUnitDto) {
+
+        Optional<GrantServiceUnit> grantServiceUnitOptional = grantServiceUnitRepository.findById(id);
+        if (!grantServiceUnitOptional.isPresent()) {
+            throw new NotFoundException(String
+                    .format("Grant service unit not found with id [%s]", id));
+        }
+
+        if (grantServiceUnitDto.getUserId() != null) {
+            Long userId = grantServiceUnitDto.getUserId();
+            userRepository.findById(userId)
+                    .orElseThrow(() -> new NotFoundException(String
+                            .format("User not found with id [%s]", userId)));
+        }
+
+        if (grantServiceUnitDto.getServiceUnitId() != null) {
+            Long serviceUnitId = grantServiceUnitDto.getServiceUnitId();
+            Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository.findById(serviceUnitId);
+            if (!serviceUnitOptional.isPresent()) {
+                throw new NotFoundException(String
+                        .format("Service unit not found with id [%s]", serviceUnitId));
+            }
+            grantServiceUnitDto.setServiceUnitName(serviceUnitOptional.get().getSuName());
+        }
+
+        grantServiceUnitOptional.ifPresent(gsu -> {
+            gsu.setUserId(grantServiceUnitDto.getUserId() != null ?
+                    grantServiceUnitDto.getUserId() : null);
+            gsu.setServiceUnitId(grantServiceUnitDto.getServiceUnitId() != null ?
+                    grantServiceUnitDto.getServiceUnitId() : null);
+            gsu.setDefaultInd(grantServiceUnitDto.getDefaultInd() != null ?
+                    grantServiceUnitDto.getDefaultInd() : null);
+            gsu.setSampleReceiveInd(grantServiceUnitDto.getSampleReceiveInd() != null ?
+                    grantServiceUnitDto.getDefaultInd() : null);
+            gsu.setSaveInd(grantServiceUnitDto.getSaveInd() != null ?
+                    grantServiceUnitDto.getSaveInd() : null);
+            gsu.setVerifyInd(grantServiceUnitDto.getVerifyInd() != null ?
+                    grantServiceUnitDto.getVerifyInd() : null);
+            gsu.setFinalizeInd(grantServiceUnitDto.getFinalizeInd() != null ?
+                    grantServiceUnitDto.getFinalizeInd() : null);
+            gsu.setPreviewInd(grantServiceUnitDto.getPreviewInd() != null ?
+                    grantServiceUnitDto.getFinalizeInd() : null);
+            gsu.setPrintFinalInd(grantServiceUnitDto.getPrintFinalInd() != null ?
+                    grantServiceUnitDto.getPrintFinalInd() : null);
+            gsu.setResultEditInd(grantServiceUnitDto.getResultEditInd() != null ?
+                    grantServiceUnitDto.getResultEditInd() : null);
+            gsu.setAllSuInd(grantServiceUnitDto.getAllSuInd() != null ?
+                    grantServiceUnitDto.getAllSuInd() : null);
+            gsu.setServiceUnitName(grantServiceUnitDto.getServiceUnitName() != null ?
+                    grantServiceUnitDto.getServiceUnitName() : null);
+
+            grantServiceUnitRepository.save(gsu);
+
+        });
     }
 }

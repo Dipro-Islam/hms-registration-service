@@ -9,9 +9,9 @@ import com.egen.hsms.common.service.GrantServiceUnitService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.*;
 
 @ApiController
 public class GrantServiceUnitController {
@@ -40,7 +40,42 @@ public class GrantServiceUnitController {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            logger.error("Error in Lookup {}", e.getMessage());
+            logger.error("Error in grant service unit {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/setup/grant-service-unit/{id}")
+    public ResponseEntity<?> getById(@PathVariable("id") Long id) {
+
+        try {
+            GrantServiceUnitDto grantServiceUnitDto = grantServiceUnitService.getGrantServiceUnitById(id);
+            return responseFactory.getResponse(grantServiceUnitDto);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            logger.error("Error in grant service unit by id {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @PutMapping("/setup/grant-service-unit/{id}")
+    public ResponseEntity<?> update(@PathVariable("id") Long id,
+                                    @RequestBody GrantServiceUnitDto grantServiceUnitDto) {
+
+        try {
+            grantServiceUnitService.updateServiceUnit(id, grantServiceUnitDto);
+            return responseFactory.success("Successfully Updated", HttpStatus.OK);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            logger.error("Error in grant service unit update {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
 
