@@ -1,8 +1,6 @@
 package com.egen.hsms.common.controller;
 
 import com.egen.hsms.annotation.ApiController;
-import com.egen.hsms.common.dto.LookupDto;
-import com.egen.hsms.common.dto.LookupListDto;
 import com.egen.hsms.common.dto.RoomDto;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
@@ -10,11 +8,11 @@ import com.egen.hsms.common.service.RoomService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @ApiController
 public class RoomController {
@@ -78,6 +76,70 @@ public class RoomController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             logger.error("Error in getting room info by uid {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @PutMapping("/setup/room/{id}")
+    public ResponseEntity<?> updateRoom(@PathVariable("id") Long id,
+                                        @RequestBody RoomDto roomDto) {
+
+        try {
+            roomService.updateRoom(id, roomDto);
+            return responseFactory.success("Successfully Updated", HttpStatus.OK);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            logger.error("Error in Lookup {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @DeleteMapping("/setup/room/{id}")
+    public ResponseEntity<?> delete(@PathVariable("id") Long id) {
+
+        try {
+            roomService.changeRoomStatus(id);
+            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            logger.error("Error in room delete {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/setup/room/service-unit/{unitId}")
+    public ResponseEntity<?> getRoomListByServiceUnitId(@PathVariable Long unitId) {
+
+        try {
+            List<RoomDto> roomDtoList = roomService
+                    .getAllRoomsByServiceUnitId(unitId);
+            return responseFactory.getResponse(roomDtoList);
+        } catch (Exception e) {
+            logger.error("Error in getting active room list {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/setup/room-active/all")
+    public ResponseEntity<?> getActiveList() {
+
+        try {
+            List<RoomDto> roomDtoList = roomService.getAllActiveRooms();
+            return responseFactory.getResponse(roomDtoList);
+        } catch (Exception e) {
+            logger.error("Error in getting active room list {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
 
