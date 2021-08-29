@@ -1,7 +1,9 @@
 package com.egen.hsms.common.service;
 
+import com.egen.hsms.common.dto.LookupDto;
 import com.egen.hsms.common.dto.LookupListDto;
 import com.egen.hsms.common.dto.RoomDto;
+import com.egen.hsms.common.entity.Lookup;
 import com.egen.hsms.common.entity.LookupList;
 import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.exception.NotFoundException;
@@ -12,6 +14,8 @@ import com.egen.hsms.utill.common.RandomStringGenerator;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 
 @Service
@@ -34,6 +38,40 @@ public class RoomService {
     public void createNewRoom(RoomDto roomDto) {
         Room room = new ModelMapper().map(roomDto, Room.class);
 
+        validate(roomDto);
+
+        room = roomRepository.save(room);
+        room.setRoomUid(RandomStringGenerator.uid(room.getId()));
+        roomRepository.save(room);
+    }
+
+    public RoomDto getRoomById(Long id) {
+
+        Optional<Room> roomOptional = roomRepository.findById(id);
+        if (!roomOptional.isPresent()) {
+            throw new NotFoundException(String
+                    .format("Room not found with id [%s]", id));
+        }
+        return roomOptional.map(room -> new ModelMapper().map(room, RoomDto.class))
+                .orElse(new RoomDto());
+
+    }
+
+
+    public RoomDto getRoomByUid(String uid) {
+
+        Optional<Room> roomOptional = roomRepository.findByRoomUid(uid);
+        if (!roomOptional.isPresent()) {
+            throw new NotFoundException(String
+                    .format("Room not found with uid [%s]", uid));
+        }
+        return roomOptional.map(room -> new ModelMapper().map(room, RoomDto.class))
+                .orElse(new RoomDto());
+
+    }
+
+
+    private void validate(RoomDto roomDto) {
         if (roomDto.getFloorLookupListId() != null) {
             Long lookupListId = roomDto.getFloorLookupListId();
             lookupListRepository.findById(lookupListId)
@@ -54,9 +92,7 @@ public class RoomService {
                     .orElseThrow(() -> new NotFoundException(String
                             .format("Room Category LookupList not found with id [%s]", lookupListId)));
         }
-
-        room = roomRepository.save(room);
-        room.setRoomUid(RandomStringGenerator.uid(room.getId()));
-        roomRepository.save(room);
     }
+
+
 }
