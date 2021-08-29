@@ -58,6 +58,17 @@ public class ApiResponseEntityFactory {
                 .body(error);
     }
 
+
+	public ResponseEntity<Object> notFound(String message) {
+		RestApiResponse error = RestApiResponse.builder(HttpStatus.NOT_FOUND)
+				.withErrorCode(RestApiResultCode.C002)
+				.withMessage(message)
+				.build();
+		return ResponseEntity
+				.status(HttpStatus.NOT_FOUND)
+				.body(error);
+	}
+
     public ResponseEntity<Object> badRequest(String message) {
         RestApiResponse error = RestApiResponse.builder(HttpStatus.BAD_REQUEST)
                 .withErrorCode(RestApiResultCode.C002)
