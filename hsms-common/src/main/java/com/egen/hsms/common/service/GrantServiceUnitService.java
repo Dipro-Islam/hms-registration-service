@@ -1,8 +1,10 @@
 package com.egen.hsms.common.service;
 
 import com.egen.hsms.common.dto.GrantServiceUnitDto;
+import com.egen.hsms.common.dto.RoomDto;
 import com.egen.hsms.common.entity.GrantServiceUnit;
 import com.egen.hsms.common.entity.ServiceUnit;
+import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.GrantServiceUnitRepository;
 import com.egen.hsms.common.repository.ServiceUnitRepository;
@@ -11,7 +13,9 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class GrantServiceUnitService {
@@ -36,9 +40,12 @@ public class GrantServiceUnitService {
 
         if (grantServiceUnitDto.getUserId() != null) {
             Long userId = grantServiceUnitDto.getUserId();
-            userRepository.findById(userId)
-                    .orElseThrow(() -> new NotFoundException(String
-                            .format("User not found with id [%s]", userId)));
+            Optional<User> userOptional = userRepository.findById(userId);
+            if (!userOptional.isPresent()) {
+                throw new NotFoundException(String
+                        .format("User not found with id [%s]", userId));
+            }
+            grantServiceUnitDto.setUsername(userOptional.get().getUsername());
         }
 
         if (grantServiceUnitDto.getServiceUnitId() != null) {
@@ -69,9 +76,14 @@ public class GrantServiceUnitService {
     public void updateServiceUnit(Long id, GrantServiceUnitDto grantServiceUnitDto) {
 
         Optional<GrantServiceUnit> grantServiceUnitOptional = grantServiceUnitRepository.findById(id);
-        if (!grantServiceUnitOptional.isPresent()) {
-            throw new NotFoundException(String
-                    .format("Grant service unit not found with id [%s]", id));
+        if (grantServiceUnitDto.getUserId() != null) {
+            Long userId = grantServiceUnitDto.getUserId();
+            Optional<User> userOptional = userRepository.findById(userId);
+            if (!userOptional.isPresent()) {
+                throw new NotFoundException(String
+                        .format("User not found with id [%s]", userId));
+            }
+            grantServiceUnitDto.setUsername(userOptional.get().getUsername());
         }
 
         if (grantServiceUnitDto.getUserId() != null) {
@@ -114,11 +126,33 @@ public class GrantServiceUnitService {
                     grantServiceUnitDto.getResultEditInd() : null);
             gsu.setAllSuInd(grantServiceUnitDto.getAllSuInd() != null ?
                     grantServiceUnitDto.getAllSuInd() : null);
+            gsu.setUsername(grantServiceUnitDto.getUsername() !=null ?
+                    grantServiceUnitDto.getUsername() : null);
             gsu.setServiceUnitName(grantServiceUnitDto.getServiceUnitName() != null ?
                     grantServiceUnitDto.getServiceUnitName() : null);
 
             grantServiceUnitRepository.save(gsu);
 
         });
+    }
+
+    public void changeGrantServiceUnitStatus(Long id) {
+
+        Optional<GrantServiceUnit> grantServiceUnitOptional = grantServiceUnitRepository.findById(id);
+        if (!grantServiceUnitOptional.isPresent()) {
+            throw new NotFoundException(String
+                    .format("Grant service unit not found with id [%s]", id));
+        }
+        grantServiceUnitOptional.ifPresent(grantServiceUnit -> {
+            grantServiceUnit.setStatus(0);
+            grantServiceUnitRepository.save(grantServiceUnit);
+        });
+    }
+
+    public List<GrantServiceUnitDto> getAllGrantServiceUnit() {
+
+        return grantServiceUnitRepository.findAllByStatus(1).stream()
+                .map(gsu -> new ModelMapper().map(gsu, GrantServiceUnitDto.class))
+                .collect(Collectors.toList());
     }
 }

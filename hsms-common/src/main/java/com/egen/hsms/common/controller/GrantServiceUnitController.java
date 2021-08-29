@@ -13,6 +13,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @ApiController
 public class GrantServiceUnitController {
 
@@ -76,6 +78,37 @@ public class GrantServiceUnitController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             logger.error("Error in grant service unit update {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @DeleteMapping("/setup/grant-service-unit/{id}")
+    public ResponseEntity<?> delete(@PathVariable("id") Long id) {
+
+        try {
+            grantServiceUnitService.changeGrantServiceUnitStatus(id);
+            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            logger.error("Error in grant service unit delete {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/setup/grant-service-unit-active/all")
+    public ResponseEntity<?> getActiveList() {
+
+        try {
+            List<GrantServiceUnitDto> grantServiceUnitDtoList = grantServiceUnitService.getAllGrantServiceUnit();
+            return responseFactory.getResponse(grantServiceUnitDtoList);
+        } catch (Exception e) {
+            logger.error("Error in getting active grant service unit list {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
 
