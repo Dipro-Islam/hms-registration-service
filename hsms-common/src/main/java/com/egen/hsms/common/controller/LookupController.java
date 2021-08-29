@@ -2,7 +2,6 @@ package com.egen.hsms.common.controller;
 
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.LookupDto;
-import com.egen.hsms.common.entity.Lookup;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.LookupService;
 import org.slf4j.Logger;
