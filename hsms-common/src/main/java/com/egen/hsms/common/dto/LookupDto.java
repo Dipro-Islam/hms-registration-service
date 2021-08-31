@@ -10,5 +10,6 @@ public class LookupDto {
 	private String lookupName;
 	private String lookupDescription;
 	private String sqlWhereClause;
+	private Integer status;
 
 }

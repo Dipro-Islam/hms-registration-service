@@ -55,7 +55,7 @@ public class LookupController {
 
     }
 
-    @PutMapping("/setup/lookup")
+    @PutMapping("/setup/lookup/{id}")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @RequestBody LookupDto lookupDto) {
 
@@ -81,10 +81,10 @@ public class LookupController {
     }
 
 
-    @GetMapping("/setup/lookup/all")
-    public ResponseEntity<?> getAll() {
+    @GetMapping("/setup/lookup-active/all")
+    public ResponseEntity<?> getAllActive() {
         try {
-            return responseFactory.getResponse(lookupService.findAll());
+            return responseFactory.getResponse(lookupService.findAllActiveLookup());
         } catch (Exception e) {
             logger.error("Error in lookup setup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);

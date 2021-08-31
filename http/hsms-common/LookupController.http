@@ -1,0 +1,36 @@
+
+### save lookup
+POST http://localhost:9710/v1/setup/lookup
+Content-Type: application/json
+
+{
+  "lookupName": "FLOOR",
+  "lookupDescription": "Hospital Floor",
+  "sqlWhereClause": ""
+}
+
+
+### get lookup by id
+GET http://localhost:9710/v1/setup/lookup/9
+Accept: application/json
+
+
+### update lookup
+PUT http://localhost:9710/v1/setup/lookup/9
+Content-Type: application/json
+
+{
+  "lookupName": "FLOOR",
+  "lookupDescription": "Hospital Floor",
+  "sqlWhereClause": ""
+}
+
+
+### delete lookup
+DELETE http://localhost:9710/v1/setup/lookup/17
+Accept: application/json
+
+
+### active lookup list
+GET http://localhost:9710/v1/setup/lookup-active/all
+Accept: application/json

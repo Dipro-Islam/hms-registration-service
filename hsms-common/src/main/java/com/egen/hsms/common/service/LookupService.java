@@ -6,6 +6,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.utill.common.ObjectUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -32,6 +33,7 @@ public class LookupService {
     public void saveLookup(LookupDto lookupDto) {
         Lookup lookup = new ModelMapper().map(lookupDto, Lookup.class);
         lookup.setLookupUid(UUID.randomUUID().toString());
+        lookup.setStatus(1);
         lookupRepository.save(lookup);
     }
 
@@ -53,10 +55,12 @@ public class LookupService {
         }
         lookupOptional.ifPresent(lookupUpdate -> {
             lookupUpdate.setLookupName(lookupDto.getLookupName());
-            lookupUpdate.setLookupDescription(lookupDto.getLookupDescription() != null ?
-                    lookupDto.getLookupDescription() : null);
-            lookupUpdate.setSqlWhereClause(lookupDto.getSqlWhereClause() != null ?
-                    lookupDto.getSqlWhereClause() : null);
+            lookupUpdate.setLookupDescription(ObjectUtils
+                    .defaultIfNull(lookupDto.getLookupDescription()));
+            lookupUpdate.setSqlWhereClause(ObjectUtils
+                    .defaultIfNull(lookupDto.getSqlWhereClause()));
+            lookupUpdate.setStatus(ObjectUtils
+                    .requireNonNullElse(lookupDto.getStatus(), 1));
             lookupRepository.save(lookupUpdate);
         });
     }
@@ -85,7 +89,7 @@ public class LookupService {
     }
 
 
-    public List<LookupDto> findAll() {
+    public List<LookupDto> findAllActiveLookup() {
         return lookupRepository.findAll()
                 .stream().filter(lookup -> lookup.getStatus() == 1)
                 .map(lookup -> new ModelMapper().map(lookup, LookupDto.class))
