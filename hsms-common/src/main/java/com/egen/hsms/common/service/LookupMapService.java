@@ -13,7 +13,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -57,7 +56,7 @@ public class LookupMapService {
             Long userId = lookupMapDto.getUserId();
             userRepository.findById(userId)
                     .orElseThrow(() -> new NotFoundException(String
-                            .format("User not found with id [%s]", userId)));
+                            .format("Lookup Map pk1 not found with id [%s]", userId)));
         }
 
 
@@ -65,7 +64,7 @@ public class LookupMapService {
             Long roomId = lookupMapDto.getRoomId();
             roomRepository.findById(roomId)
                     .orElseThrow(() -> new NotFoundException(String
-                            .format("Room not found with id [%s]", roomId)));
+                            .format("Lookup Map pk2 not found with id [%s]", roomId)));
         }
 
 
@@ -97,8 +96,8 @@ public class LookupMapService {
         validate(lookupMapDto);
 
         lookupMapOptional.ifPresent(lookupMap -> {
-            lookupMap.setUserId(ObjectUtils.defaultIfNull(lookupMapDto.getUserId()));
-            lookupMap.setRoomId(ObjectUtils.defaultIfNull(lookupMapDto.getRoomId()));
+            lookupMap.setMappingPk1(ObjectUtils.defaultIfNull(lookupMapDto.getUserId()));
+            lookupMap.setMappingPk2(ObjectUtils.defaultIfNull(lookupMapDto.getRoomId()));
             lookupMap.setLookupMapDescription(ObjectUtils
                     .defaultIfNull(lookupMapDto.getLookupMapDescription()));
             lookupMap.setSerialNo(ObjectUtils.defaultIfNull(lookupMapDto.getSerialNo()));

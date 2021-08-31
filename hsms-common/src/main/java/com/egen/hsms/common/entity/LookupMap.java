@@ -21,10 +21,10 @@ public class LookupMap extends Auditable<String>{
     private Long id;
 
     @Column(name = "mapping_pk_no1")
-    private Long userId;
+    private Long mappingPk1;
 
     @Column(name = "mapping_pk_no2")
-    private Long roomId;
+    private Long mappingPk2;
 
     @Column(name = "lookupmap_desc")
     private String lookupMapDescription;
