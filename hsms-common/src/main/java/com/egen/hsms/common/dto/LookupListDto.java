@@ -8,6 +8,7 @@ import lombok.Setter;
 @Setter
 public class LookupListDto {
 
+    private Long id;
     private String lookupListName;
     private String lookupListDesc;
     private Long lookupId;

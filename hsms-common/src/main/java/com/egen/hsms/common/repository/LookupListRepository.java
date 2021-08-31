@@ -27,8 +27,11 @@ public interface LookupListRepository extends JpaRepository<LookupList, Long>,
             "where l.lookup_uid=:uid", nativeQuery = true)
     List<LookupList> getListByUid(@Param("uid") String uid);
 
+    List<LookupList> findAllByStatus(Integer status);
 
     List<LookupList> findAllByLookupListParentId(Long parentId);
+
+    List<LookupList> findAllByLookupListParentIdAndStatus(Long parentId, Integer status);
 
 
 }

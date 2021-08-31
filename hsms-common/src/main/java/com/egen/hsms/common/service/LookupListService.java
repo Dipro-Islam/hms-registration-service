@@ -6,11 +6,13 @@ import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiConstants;
 import com.egen.hsms.common.repository.LookupListRepository;
 import com.egen.hsms.common.repository.LookupRepository;
+import com.egen.hsms.utill.common.ObjectUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class LookupListService {
@@ -27,12 +29,13 @@ public class LookupListService {
 
     public void saveLookupList(LookupListDto lookupListDto) {
         LookupList lookupList = new ModelMapper().map(lookupListDto, LookupList.class);
-        lookupList.setId(null);
         lookupRepository.findById(lookupList.getLookupId())
                 .orElseThrow(() -> new IllegalArgumentException(String
                         .format("Lookup not found with id [%s]", lookupList.getLookupId())));
 
         lookupList.setLookupListUid(UUID.randomUUID().toString());
+        lookupList.setStatus(ObjectUtils
+                .requireNonNullElse(lookupListDto.getStatus(),1));
         lookupListRepository.save(lookupList);
     }
 
@@ -102,13 +105,20 @@ public class LookupListService {
     }
 
 
+    public List<LookupListDto> getAllActiveLookupList() {
+        return lookupListRepository.findAllByStatus(1).stream()
+                .map(lookupList -> new ModelMapper().map(lookupList, LookupListDto.class))
+                .collect(Collectors.toList());
+    }
+
+
     public List<LookupList> getLookupListByUid(String uid) {
         return lookupListRepository.getListByUid(uid);
     }
 
 
     public List<LookupList> getLookupListByParentId(Long parentId) {
-        return lookupListRepository.findAllByLookupListParentId(parentId);
+        return lookupListRepository.findAllByLookupListParentIdAndStatus(parentId, 1);
     }
 
     public Map<String, Object> getLookupListByUidList(List<String> uidList) {

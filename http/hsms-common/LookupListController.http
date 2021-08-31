@@ -1,0 +1,61 @@
+
+
+### lookup list save
+POST http://localhost:9710/v1/setup/lookuplist
+Content-Type: application/json
+
+{
+  "lookupListName": "Medicines",
+  "lookupListDesc": "Medicine Specialist",
+  "lookupId": "18",
+  "lookupListParentId": null,
+  "serialNo": "1",
+  "defaultInd": "1",
+  "status": "1"
+}
+
+
+### lookup list by id
+GET http://localhost:9710/v1/setup/lookuplist/46
+Accept: application/json
+
+
+### lookup list update
+PUT http://localhost:9710/v1/setup/lookuplist/46
+Content-Type: application/json
+
+{
+  "lookupListName": "Medicines",
+  "lookupListDesc": "Medicine Specialist update",
+  "lookupId": "18",
+  "lookupListParentId": null,
+  "serialNo": "1",
+  "defaultInd": "1",
+  "status": "1"
+}
+
+
+### lookup list delete
+DELETE http://localhost:9710/v1/setup/lookuplist/46
+Accept: application/json
+
+
+### get all active lookup list
+GET http://localhost:9710/v1/setup/lookuplist-active/all
+Accept: application/json
+
+
+### get all lookup list by uids
+POST http://localhost:9710/v1/setup/lookuplist/uids
+Content-Type: application/json
+
+[
+  "DIVISION",
+  "RELATION",
+  "OCCUPATION"
+]
+
+
+### get all active lookup list by parent
+GET http://localhost:9710/v1/setup/lookuplist/parent/32
+Accept: application/json

@@ -95,28 +95,12 @@ public class LookupListController {
 
     }
 
-    @GetMapping("/setup/lookuplist/list")
+    @GetMapping("/setup/lookuplist-active/all")
     public ResponseEntity<?> getList() {
 
         try {
-            List<LookupList> lookupList = lookupListService.getLookupList();
+            List<LookupListDto> lookupList = lookupListService.getAllActiveLookupList();
             return responseFactory.getResponse(lookupList);
-        } catch (Exception e) {
-            logger.error("Error in LookupList {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-
-    }
-
-
-    @GetMapping("/setup/lookuplist/uid/{uid}")
-    public ResponseEntity<?> getListByLookupUid(@PathVariable("uid") String uid) {
-
-        try {
-            return responseFactory.getResponse(lookupListService.getLookupListByUid(uid));
-        } catch (NotFoundException e) {
-            logger.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             logger.error("Error in LookupList {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
