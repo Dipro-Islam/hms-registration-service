@@ -13,6 +13,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @ApiController
 public class LookupMapController {
 
@@ -75,7 +77,39 @@ public class LookupMapController {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            logger.error("Error in Lookup {}", e.getMessage());
+            logger.error("Error in Lookup Map update {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @DeleteMapping("/setup/lookup-map/{id}")
+    public ResponseEntity<?> delete(@PathVariable("id") Long id) {
+
+        try {
+            lookupMapService.changeLookupMapStatus(id);
+            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            logger.error("Error in lookup map delete {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/setup/lookup-map-active/all")
+    public ResponseEntity<?> getActiveList(@RequestParam("page") int page,
+                                           @RequestParam("size") int size) {
+
+        try {
+            List<LookupMapDto> lookupMapDtoList = lookupMapService.getLookupMapList(page, size);
+            return responseFactory.getResponse(lookupMapDtoList);
+        } catch (Exception e) {
+            logger.error("Error in getting active room list {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
 

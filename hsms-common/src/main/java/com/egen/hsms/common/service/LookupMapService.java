@@ -1,7 +1,6 @@
 package com.egen.hsms.common.service;
 
 import com.egen.hsms.common.dto.LookupMapDto;
-import com.egen.hsms.common.dto.RoomDto;
 import com.egen.hsms.common.entity.LookupMap;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.LookupMapRepository;
@@ -11,9 +10,15 @@ import com.egen.hsms.common.repository.UserRepository;
 import com.egen.hsms.utill.common.ObjectUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class LookupMapService {
@@ -102,5 +107,30 @@ public class LookupMapService {
             lookupMapRepository.save(lookupMap);
         });
 
+    }
+
+    public void changeLookupMapStatus(Long id) {
+
+        Optional<LookupMap> lookupMapOptional = lookupMapRepository.findById(id);
+
+        if (!lookupMapOptional.isPresent()) {
+            throw new NotFoundException(String
+                    .format("Lookup Map not found with id [%s]", id));
+        }
+
+        lookupMapOptional.ifPresent(lookupMap -> {
+            lookupMap.setStatus(0);
+            lookupMapRepository.save(lookupMap);
+        });
+    }
+
+
+    public List<LookupMapDto> getLookupMapList(int page, int size) {
+        Pageable paging = PageRequest.of(page - 1, size);
+        Page<LookupMap> lookupMaps = lookupMapRepository.findAllByStatus(1, paging);
+        return lookupMaps.getContent().stream()
+                .map(lookupMap -> new ModelMapper()
+                        .map(lookupMap, LookupMapDto.class))
+                .collect(Collectors.toList());
     }
 }
