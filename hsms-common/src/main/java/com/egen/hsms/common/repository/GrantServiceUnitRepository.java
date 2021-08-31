@@ -10,5 +10,6 @@ import java.util.List;
 public interface GrantServiceUnitRepository extends JpaRepository<GrantServiceUnit, Long> {
 
     List<GrantServiceUnit> findAllByStatus(Integer status);
+    List<GrantServiceUnit> findAllByUserIdAndStatus(Long userId, Integer status);
 
 }

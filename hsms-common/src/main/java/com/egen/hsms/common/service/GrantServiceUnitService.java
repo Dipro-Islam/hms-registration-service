@@ -155,4 +155,12 @@ public class GrantServiceUnitService {
                 .map(gsu -> new ModelMapper().map(gsu, GrantServiceUnitDto.class))
                 .collect(Collectors.toList());
     }
+
+
+    public List<GrantServiceUnitDto> getAllServiceUnitByUserId(Long userId) {
+        return grantServiceUnitRepository
+                .findAllByUserIdAndStatus(userId, 1).stream()
+                .map(gsu -> new ModelMapper().map(gsu, GrantServiceUnitDto.class))
+                .collect(Collectors.toList());
+    }
 }

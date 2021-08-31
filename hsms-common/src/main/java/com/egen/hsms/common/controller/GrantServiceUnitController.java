@@ -113,4 +113,20 @@ public class GrantServiceUnitController {
         }
 
     }
+
+
+
+    @GetMapping("/setup/grant-service-unit/user/{userId}")
+    public ResponseEntity<?> getUserGrantedServiceUnitList(@PathVariable Long userId) {
+
+        try {
+            List<GrantServiceUnitDto> grantServiceUnitDtoList = grantServiceUnitService
+                    .getAllServiceUnitByUserId(userId);
+            return responseFactory.getResponse(grantServiceUnitDtoList);
+        } catch (Exception e) {
+            logger.error("Error in getting user grant service unit list {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
 }
