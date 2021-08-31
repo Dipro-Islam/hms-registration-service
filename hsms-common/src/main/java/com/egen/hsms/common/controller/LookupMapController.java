@@ -9,11 +9,9 @@ import com.egen.hsms.common.service.LookupMapService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.*;
 
 @ApiController
 public class LookupMapController {
@@ -49,7 +47,6 @@ public class LookupMapController {
     }
 
 
-
     @GetMapping("/setup/lookup-map/{id}")
     public ResponseEntity<?> getById(@PathVariable("id") Long id) {
 
@@ -60,7 +57,25 @@ public class LookupMapController {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            logger.error("Error in getting room info by id {}", e.getMessage());
+            logger.error("Error in getting lookup-map info by id {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @PutMapping("/setup/lookup-map/{id}")
+    public ResponseEntity<?> update(@PathVariable("id") Long id,
+                                    @RequestBody LookupMapDto lookupMapDto) {
+
+        try {
+            lookupMapService.updateLookupMap(id, lookupMapDto);
+            return responseFactory.success("Successfully Updated", HttpStatus.OK);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            logger.error("Error in Lookup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
 

@@ -33,7 +33,7 @@ public class LookupMap extends Auditable<String>{
     private Integer serialNo;
 
     @Column(name = "lookup_pk_no")
-    private Integer lookupId;
+    private Long lookupId;
 
     @Column(name = "status")
     private Integer status;
