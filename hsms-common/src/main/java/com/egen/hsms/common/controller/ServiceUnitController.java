@@ -1,7 +1,6 @@
 package com.egen.hsms.common.controller;
 
 import com.egen.hsms.common.dto.ServiceUnitDto;
-import com.egen.hsms.common.entity.ServiceUnit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;

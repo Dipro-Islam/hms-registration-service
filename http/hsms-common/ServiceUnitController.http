@@ -1,0 +1,15 @@
+
+
+### Service unit testing for save data
+POST http://localhost:9710/v1/setup/service-unit
+Content-Type: application/json
+
+{
+  "suParentId": null,
+  "suName": "suName",
+  "reportHeader": "reportHeader",
+  "suHod": "1",
+  "clinicalSuInd": "1",
+  "medStoreInd": "1",
+  "status": "1"
+}

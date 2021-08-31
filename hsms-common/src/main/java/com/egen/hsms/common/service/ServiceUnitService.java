@@ -74,7 +74,6 @@ public class ServiceUnitService {
             suUpdate.setInvStoreInd(Optional.ofNullable(serviceUnitDto.getInvStoreInd()).orElse(null));
             suUpdate.setDefaultInd(Optional.ofNullable(serviceUnitDto.getDefaultInd()).orElse(null));
             suUpdate.setCashPointInd(Optional.ofNullable(serviceUnitDto.getCashPointInd()).orElse(null));
-            suUpdate.setStatus(Optional.ofNullable(serviceUnitDto.getStatus()).orElse(null));
 
             serviceUnitRepository.save(suUpdate);
         });
