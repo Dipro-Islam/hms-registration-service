@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -115,21 +116,21 @@ public class RoomService {
 
 
     private void validate(RoomDto roomDto) {
-        if (roomDto.getFloorLookupListId() != null) {
+        if (Objects.nonNull(roomDto.getFloorLookupListId())) {
             Long lookupListId = roomDto.getFloorLookupListId();
             lookupListRepository.findById(lookupListId)
                     .orElseThrow(() -> new NotFoundException(String
                             .format("Floor LookupList not found with id [%s]", lookupListId)));
         }
 
-        if (roomDto.getServiceUnitId() != null) {
+        if (Objects.nonNull(roomDto.getServiceUnitId())) {
             Long serviceUnitId = roomDto.getServiceUnitId();
             serviceUnitRepository.findById(serviceUnitId)
                     .orElseThrow(() -> new NotFoundException(String
                             .format("Service unit not found with id [%s]", serviceUnitId)));
         }
 
-        if (roomDto.getRoomCategoryLookupListId() != null) {
+        if (Objects.nonNull(roomDto.getRoomCategoryLookupListId())) {
             Long lookupListId = roomDto.getRoomCategoryLookupListId();
             lookupListRepository.findById(lookupListId)
                     .orElseThrow(() -> new NotFoundException(String

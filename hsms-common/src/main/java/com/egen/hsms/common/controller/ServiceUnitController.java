@@ -1,6 +1,7 @@
 package com.egen.hsms.common.controller;
 
 import com.egen.hsms.common.dto.ServiceUnitDto;
+import com.egen.hsms.common.exception.NotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,6 +46,9 @@ public class ServiceUnitController {
         try {
             ServiceUnitDto serviceUnitDto = serviceUnitService.getServiceUnitById(id);
             return responseFactory.getResponse(serviceUnitDto);
+        } catch (NotFoundException e) {
+            LOGGER.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             LOGGER.error("Error in service unit {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);

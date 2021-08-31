@@ -13,3 +13,18 @@ Content-Type: application/json
   "medStoreInd": "1",
   "status": "1"
 }
+
+
+### Service unit testing for update data
+PUT http://localhost:9710/v1/setup/service-unit/9
+Content-Type: application/json
+
+{
+  "suParentId": null,
+  "suName": "Client 4 update",
+  "reportHeader": "reportHeader update",
+  "suHod": "1",
+  "clinicalSuInd": "1",
+  "medStoreInd": "0",
+  "status": "1"
+}

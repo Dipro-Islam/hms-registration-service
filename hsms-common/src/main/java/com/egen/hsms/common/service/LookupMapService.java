@@ -17,6 +17,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -52,7 +53,7 @@ public class LookupMapService {
     }
 
     private void validate(LookupMapDto lookupMapDto) {
-        if (lookupMapDto.getUserId() != null) {
+        if (Objects.nonNull(lookupMapDto.getUserId())) {
             Long userId = lookupMapDto.getUserId();
             userRepository.findById(userId)
                     .orElseThrow(() -> new NotFoundException(String
@@ -60,7 +61,7 @@ public class LookupMapService {
         }
 
 
-        if (lookupMapDto.getRoomId() != null) {
+        if (Objects.nonNull(lookupMapDto.getRoomId())) {
             Long roomId = lookupMapDto.getRoomId();
             roomRepository.findById(roomId)
                     .orElseThrow(() -> new NotFoundException(String
@@ -68,7 +69,7 @@ public class LookupMapService {
         }
 
 
-        if (lookupMapDto.getLookupId() != null) {
+        if (Objects.nonNull(lookupMapDto.getLookupId())) {
             Long lookupId = lookupMapDto.getLookupId();
             lookupRepository.findById(lookupId)
                     .orElseThrow(() -> new NotFoundException(String
