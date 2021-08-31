@@ -3,6 +3,7 @@ package com.egen.hsms.common.controller;
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.LookupListDto;
 import com.egen.hsms.common.entity.LookupList;
+import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.LookupListService;
 import org.slf4j.Logger;
@@ -50,6 +51,9 @@ public class LookupListController {
         try {
             LookupListDto lookupListDto = lookupListService.getLookupListById(id);
             return responseFactory.getResponse(lookupListDto);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             logger.error("Error in LookupList {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -64,6 +68,9 @@ public class LookupListController {
         try {
             lookupListService.updateLookupList(id, lookupListDto);
             return responseFactory.success("Successfully Updated", HttpStatus.OK);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             logger.error("Error in LookupList {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -78,6 +85,9 @@ public class LookupListController {
         try {
             lookupListService.changeLookupListStatus(id);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             logger.error("Error in LookupList {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -104,6 +114,9 @@ public class LookupListController {
 
         try {
             return responseFactory.getResponse(lookupListService.getLookupListByUid(uid));
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             logger.error("Error in LookupList {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);

@@ -2,6 +2,7 @@ package com.egen.hsms.common.controller;
 
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.LookupDto;
+import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.LookupService;
 import org.slf4j.Logger;
@@ -44,6 +45,9 @@ public class LookupController {
         try {
             LookupDto lookupDto = lookupService.getLookupById(id);
             return responseFactory.getResponse(lookupDto);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             logger.error("Error in Lookup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);

@@ -1,7 +1,6 @@
 package com.egen.hsms.common.service;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -14,16 +13,14 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import com.egen.hsms.common.entity.Lookup;
 import com.egen.hsms.common.entity.ServiceUnit;
-import com.egen.hsms.common.repository.LookupRepository;
 import com.egen.hsms.common.repository.ServiceUnitRepository;
 
 @Service
 @Transactional
 public class ServiceUnitService {
 
-    private static final Logger LOG = LoggerFactory.getLogger(ServiceUnitService.class);
+    private static final Logger logger = LoggerFactory.getLogger(ServiceUnitService.class);
 
     private final ServiceUnitRepository serviceUnitRepository;
 

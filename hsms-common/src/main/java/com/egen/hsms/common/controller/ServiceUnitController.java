@@ -16,7 +16,7 @@ import com.egen.hsms.common.service.ServiceUnitService;
 @ApiController
 public class ServiceUnitController {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(ServiceUnitController.class);
+    private static final Logger logger = LoggerFactory.getLogger(ServiceUnitController.class);
     private final ApiResponseEntityFactory responseFactory;
     private final ServiceUnitService serviceUnitService;
 
@@ -33,8 +33,11 @@ public class ServiceUnitController {
         try {
             serviceUnitService.createNewServiceUnit(serviceUnitDto);
             return responseFactory.saveResponse("service unit save success");
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            LOGGER.error("Error in service unit {}", e.getMessage());
+            logger.error("Error in service unit {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
@@ -47,10 +50,10 @@ public class ServiceUnitController {
             ServiceUnitDto serviceUnitDto = serviceUnitService.getServiceUnitById(id);
             return responseFactory.getResponse(serviceUnitDto);
         } catch (NotFoundException e) {
-            LOGGER.warn("{}", e.getMessage());
+            logger.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            LOGGER.error("Error in service unit {}", e.getMessage());
+            logger.error("Error in service unit {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
 
@@ -64,8 +67,11 @@ public class ServiceUnitController {
         try {
             serviceUnitService.updateServiceUnit(id, serviceUnitDto);
             return responseFactory.success("Successfully Updated", HttpStatus.OK);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            LOGGER.error("Error in service unit {}", e.getMessage());
+            logger.error("Error in service unit {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
 
@@ -78,8 +84,11 @@ public class ServiceUnitController {
         try {
             serviceUnitService.changeServiceUnitStatus(id);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            LOGGER.error("Error in service unit {}", e.getMessage());
+            logger.error("Error in service unit {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
 
@@ -92,7 +101,7 @@ public class ServiceUnitController {
         try {
             return responseFactory.getResponse(serviceUnitService.findAll());
         } catch (Exception e) {
-            LOGGER.error("Error in lookup setup {}", e.getMessage());
+            logger.error("Error in lookup setup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
 
@@ -105,7 +114,7 @@ public class ServiceUnitController {
         try {
             return responseFactory.getResponse(serviceUnitService.getAllActiveServiceUnit());
         } catch (Exception e) {
-            LOGGER.error("Error in lookup setup {}", e.getMessage());
+            logger.error("Error in lookup setup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
 
