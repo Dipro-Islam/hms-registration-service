@@ -13,4 +13,5 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
     Optional<Room> findByRoomUid(String uid);
     List<Room> findAllByStatus(Integer status);
     List<Room> findAllByServiceUnitId(Long id);
+    List<Room> findAllByServiceUnitIdAndStatus(Long id, Integer status);
 }

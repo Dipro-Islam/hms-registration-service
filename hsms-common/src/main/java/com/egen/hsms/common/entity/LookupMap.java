@@ -1,6 +1,5 @@
 package com.egen.hsms.common.entity;
 
-import io.swagger.models.auth.In;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;

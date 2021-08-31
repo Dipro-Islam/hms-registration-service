@@ -1,6 +1,7 @@
 package com.egen.hsms.common.service;
 
 import com.egen.hsms.common.dto.LookupMapDto;
+import com.egen.hsms.common.dto.RoomDto;
 import com.egen.hsms.common.entity.LookupMap;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.LookupMapRepository;
@@ -32,6 +33,7 @@ public class LookupMapService {
 
 
     public void createLookupMap(LookupMapDto lookupMapDto) {
+
         LookupMap lookupMap = new ModelMapper().map(lookupMapDto, LookupMap.class);
 
         validate(lookupMapDto);
@@ -63,5 +65,13 @@ public class LookupMapService {
                     .orElseThrow(()-> new NotFoundException(String
                             .format("Lookup not found with id [%s]", lookupId)));
         }
+    }
+
+    public LookupMapDto getLookupMapById(Long id) {
+
+        return lookupMapRepository.findById(id)
+                .map(lookupMap -> new ModelMapper().map(lookupMap, LookupMapDto.class))
+                .orElseThrow(()-> new NotFoundException(String
+                        .format("Lookup Map not found with id [%s]", id)));
     }
 }

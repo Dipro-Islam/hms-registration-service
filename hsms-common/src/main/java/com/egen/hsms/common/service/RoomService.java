@@ -153,7 +153,7 @@ public class RoomService {
     }
 
     public List<RoomDto> getAllRoomsByServiceUnitId(Long serviceUnitId) {
-        return roomRepository.findAllByServiceUnitId(serviceUnitId).stream()
+        return roomRepository.findAllByServiceUnitIdAndStatus(serviceUnitId, 1).stream()
                 .map(room -> new ModelMapper().map(room, RoomDto.class))
                 .collect(Collectors.toList());
     }
