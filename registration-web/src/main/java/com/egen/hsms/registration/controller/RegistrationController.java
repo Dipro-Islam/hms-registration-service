@@ -54,7 +54,6 @@ public class RegistrationController {
 
         try {
             RegistrationDto registrationDto = registrationService.getRegistration(id);
-            //@TODO custom converter to return RegistrationDto
             return responseFactory.getResponse(registrationDto);
         } catch (NotFoundException e) {
             logger.warn("{}", e.getMessage());

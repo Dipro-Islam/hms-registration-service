@@ -24,6 +24,7 @@ import com.egen.hsms.registration.repository.RegistrationRepository;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -65,39 +66,43 @@ public class RegistrationService {
         registration.setMaritalStatusTxt(ObjectUtils.defaultIfNull(registrationDto
                 .getRegistrationBasicDto().getMaritalStatusTxt()));
 
-        registration.setNationality(ObjectUtils.defaultIfNull(registrationDto
-                .getRegistrationOtherDto().getNationality()));
-        registration.setReligion(ObjectUtils.defaultIfNull(registrationDto
-                .getRegistrationOtherDto().getReligion()));
-        // occupation
-        registration.setIdentityMark(ObjectUtils.defaultIfNull(registrationDto
-                .getRegistrationOtherDto().getIdentityMark()));
+        if(Objects.nonNull(registrationDto.getRegistrationOtherDto())) {
+            registration.setNationality(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationOtherDto().getNationality()));
+            registration.setReligion(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationOtherDto().getReligion()));
+            // occupation
+            registration.setIdentityMark(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationOtherDto().getIdentityMark()));
+        }
 
         // co-name
         // relationship
 
-        registration.setMobile1(ObjectUtils.defaultIfNull(registrationDto
-                .getRegistrationContactDto().getMobile1()));
-        registration.setMobile2(ObjectUtils.defaultIfNull(registrationDto
-                .getRegistrationContactDto().getMobile2()));
-        registration.setEmail(ObjectUtils.defaultIfNull(registrationDto
-                .getRegistrationContactDto().getEmail()));
-        registration.setPassportNo(ObjectUtils.defaultIfNull(registrationDto
-                .getRegistrationContactDto().getPassportNo()));
-        registration.setPresentDistrict(ObjectUtils.defaultIfNull(registrationDto
-                .getRegistrationContactDto().getPresentDistrictId()));
-        registration.setPresentAddr(ObjectUtils.defaultIfNull(registrationDto
-                .getRegistrationContactDto().getPresentAddr()));
-        // present division
-        // present upazila
-        // present thana
-        registration.setPermanentDistrict(ObjectUtils.defaultIfNull(registrationDto
-                .getRegistrationContactDto().getPermanentDistrictId()));
-        registration.setPermanentAddr(ObjectUtils.defaultIfNull(registrationDto
-                .getRegistrationContactDto().getPermanentAddr()));
-        // permanent division
-        // permanent upazila
-        // permanent thana
+        if(Objects.nonNull(registrationDto.getRegistrationContactDto())) {
+            registration.setMobile1(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getMobile1()));
+            registration.setMobile2(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getMobile2()));
+            registration.setEmail(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getEmail()));
+            registration.setPassportNo(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getPassportNo()));
+            registration.setPresentDistrict(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getPresentDistrictId()));
+            registration.setPresentAddr(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getPresentAddr()));
+            // present division
+            // present upazila
+            // present thana
+            registration.setPermanentDistrict(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getPermanentDistrictId()));
+            registration.setPermanentAddr(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getPermanentAddr()));
+            // permanent division
+            // permanent upazila
+            // permanent thana
+        }
 
         // emergency contact name
         // emergency phone number

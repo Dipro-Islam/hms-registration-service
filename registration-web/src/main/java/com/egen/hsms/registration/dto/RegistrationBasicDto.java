@@ -19,5 +19,6 @@ public class RegistrationBasicDto {
     private Double maritalStatus;
     private String maritalStatusTxt;
     private String registrationType;
+    private String serviceUnitId;
 
 }

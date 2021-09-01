@@ -31,13 +31,14 @@ public class PatientTicketCounterController {
     }
 
     @PostMapping()
-    public ResponseEntity<?> savePatientRegistration(@RequestBody PatientTicketCounterDto patientTicketCounterDto) {
+    public ResponseEntity<?> saveRegistration(@RequestBody RegistrationDto registrationDto) {
 
         try {
             //@TODO add generic validation to shofiq
-            String uid = registrationService.savePatientTicketCounter(patientTicketCounterDto);
+            String uid = registrationService.saveRegistration(registrationDto);
             return responseFactory.saveResponse(uid);
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
