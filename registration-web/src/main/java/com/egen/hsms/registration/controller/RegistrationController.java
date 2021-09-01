@@ -86,15 +86,14 @@ public class RegistrationController {
     }
 
 
-    @DeleteMapping("/uid/{uid}")
-    public ResponseEntity<?> deletePatient(@PathVariable("uid") String uid) {
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deletePatient(@PathVariable("id") Long id) {
         try {
-            //@TODO we will not delete entity we only make status false
-            registrationService.changePatientStatusByUid(uid);
+            registrationService.changePatientStatusByUid(id);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (NotFoundException e) {
             logger.warn("{}", e.getMessage());
-            return responseFactory.notFound();
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             logger.error("Error in Lookup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -114,7 +113,6 @@ public class RegistrationController {
         try {
             logger.info("regStartDate: {}, regEndDate: {}, regNo: {}, phone: {}, bloodGroup: {}, nid: {} ",
                     regStartDate, regEndDate, regNo, phone, bloodGroup, nid);
-            //@TODO return dto instead of entity
 
             List<RegistrationDto> registrationDtoList = registrationService
                     .searchPatientRegistration(regStartDate, regEndDate,

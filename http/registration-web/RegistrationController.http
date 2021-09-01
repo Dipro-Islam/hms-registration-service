@@ -112,3 +112,20 @@ Content-Type: application/json
   },
   "status": 1
 }
+
+
+### delete registration by id
+DELETE http://localhost:9710/v1/registration/18
+Accept: application/json
+
+### search registration by reg start date, reg end date
+GET http://localhost:9710/v1/registration/search?regStartDate=2021-09-01&regEndDate=2021-09-01
+Accept: application/json
+
+### search registration by phone
+GET http://localhost:9710/v1/registration/search?phone=0186666
+Accept: application/json
+
+### search registration by page and size
+GET http://localhost:9710/v1/registration/search?page=1&size=3
+Accept: application/json

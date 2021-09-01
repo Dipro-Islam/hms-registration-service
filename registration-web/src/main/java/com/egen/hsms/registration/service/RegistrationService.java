@@ -305,13 +305,13 @@ public class RegistrationService {
     }
 
 
-    public void changePatientStatusByUid(String id) {
+    public void changePatientStatusByUid(Long id) {
 
-        Optional<Registration> registrationOptional = registrationRepository.findByPatientUid(id);
+        Optional<Registration> registrationOptional = registrationRepository.findById(id);
 
         if (!registrationOptional.isPresent()) {
             throw new NotFoundException(String
-                    .format("Patient not found with uid [%s]", id));
+                    .format("Registration not found with id [%s]", id));
         }
 
         registrationOptional.ifPresent(registration -> {
@@ -371,7 +371,7 @@ public class RegistrationService {
         return query.from(registration)
                 .where(whereCondition)
                 .offset((page - 1) * size).fetch().stream()
-                .map(reg -> new ModelMapper().map(reg, RegistrationDto.class))
+                .map(reg -> getRegistration(reg.getId()))
                 .collect(Collectors.toList());
     }
 
@@ -379,7 +379,7 @@ public class RegistrationService {
     public List<RegistrationDto> searchPatientRegistrationByPhone(String phone) {
         return registrationRepository.findByMobile1OrMobile2OrPhoneTnt(phone, phone, phone)
                 .stream()
-                .map(reg -> new ModelMapper().map(reg, RegistrationDto.class))
+                .map(reg -> getRegistration(reg.getId()))
                 .collect(Collectors.toList());
     }
 }
