@@ -11,9 +11,21 @@ Content-Type: application/json
   "suHod": "1",
   "clinicalSuInd": "1",
   "medStoreInd": "1",
+  "radiologyInd": "1",
+  "pathologyInd": "1",
+  "ipdInd": "1",
+  "otInd": "1",
+  "dentalInd": "1",
+  "eyeInd": "1",
+  "invStoreInd": "1",
+  "defaultInd": "1",
+  "cashPointInd": "1",
   "status": "1"
 }
 
+
+### getting service unit info by id
+GET http://localhost:9710/v1/setup/service-unit/9
 
 ### Service unit testing for update data
 PUT http://localhost:9710/v1/setup/service-unit/9
@@ -21,10 +33,24 @@ Content-Type: application/json
 
 {
   "suParentId": null,
-  "suName": "Client 4 update",
-  "reportHeader": "reportHeader update",
+  "suName": "suName",
+  "reportHeader": "reportHeader",
   "suHod": "1",
   "clinicalSuInd": "1",
-  "medStoreInd": "0",
+  "medStoreInd": "1",
+  "radiologyInd": "1",
+  "pathologyInd": "1",
+  "ipdInd": "1",
+  "otInd": "1",
+  "dentalInd": "1",
+  "eyeInd": "1",
+  "invStoreInd": "1",
+  "defaultInd": "1",
+  "cashPointInd": "1",
   "status": "1"
 }
+
+
+### delete service unit
+DELETE http://localhost:9710/v1/setup/service-unit/11
+Accept: application/json

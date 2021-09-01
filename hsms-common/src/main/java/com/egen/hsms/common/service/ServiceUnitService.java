@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import com.egen.hsms.common.dto.ServiceUnitDto;
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.utill.common.ObjectUtils;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -71,7 +72,7 @@ public class ServiceUnitService {
             suUpdate.setInvStoreInd(Optional.ofNullable(serviceUnitDto.getInvStoreInd()).orElse(null));
             suUpdate.setDefaultInd(Optional.ofNullable(serviceUnitDto.getDefaultInd()).orElse(null));
             suUpdate.setCashPointInd(Optional.ofNullable(serviceUnitDto.getCashPointInd()).orElse(null));
-
+            suUpdate.setStatus(ObjectUtils.requireNonNullElse(serviceUnitDto.getStatus(), 1));
             serviceUnitRepository.save(suUpdate);
         });
     }

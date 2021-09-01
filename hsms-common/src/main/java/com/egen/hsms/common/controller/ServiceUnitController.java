@@ -12,6 +12,8 @@ import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.ServiceUnitService;
 
+import java.util.List;
+
 
 @ApiController
 public class ServiceUnitController {
@@ -112,7 +114,8 @@ public class ServiceUnitController {
     public ResponseEntity<?> getAllActiveServiceUnit() {
 
         try {
-            return responseFactory.getResponse(serviceUnitService.getAllActiveServiceUnit());
+            List<ServiceUnitDto> serviceUnitDtoList = serviceUnitService.getAllActiveServiceUnit();
+            return responseFactory.getResponse(serviceUnitDtoList);
         } catch (Exception e) {
             logger.error("Error in lookup setup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
