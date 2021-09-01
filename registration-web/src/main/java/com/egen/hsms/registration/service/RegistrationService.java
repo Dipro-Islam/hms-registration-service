@@ -136,12 +136,77 @@ public class RegistrationService {
             throw new NotFoundException(String.format("Patient registration not found with id [%s]", id));
         }
 
+        Registration registration = registrationOptional.get();
+
+        RegistrationBasicDto registrationBasicDto = new RegistrationBasicDto();
+        registrationBasicDto.setPatientName(registration.getPatientName());
+        registrationBasicDto.setDob(""+ObjectUtils.defaultIfNull(registration
+                .getDob()));
+        registrationBasicDto.setAge(ObjectUtils.defaultIfNull(registration
+                .getAge()));
+        registrationBasicDto.setGenderTxt(ObjectUtils.defaultIfNull(registration
+                .getGenderTxt()));
+        registrationBasicDto.setBloodGroup(ObjectUtils.defaultIfNull(registration
+                .getBloodGroup()));
+        registrationBasicDto.setNationalId(ObjectUtils.defaultIfNull(registration
+                .getNationalId()));
+        registrationBasicDto.setMaritalStatus(ObjectUtils.defaultIfNull(registration
+                .getMaritalStatus()));
+        registrationBasicDto.setMaritalStatusTxt(ObjectUtils.defaultIfNull(registration
+                .getMaritalStatusTxt()));
+
+
+        RegistrationCoDto registrationCoDto = new RegistrationCoDto();
+
+
+        RegistrationOtherDto registrationOtherDto = new RegistrationOtherDto();
+        registrationOtherDto.setNationality(ObjectUtils.defaultIfNull(registration
+                .getNationality()));
+        registrationOtherDto.setReligion(ObjectUtils.defaultIfNull(registration
+                .getReligion()));
+        // occupation
+        registrationOtherDto.setIdentityMark(ObjectUtils.defaultIfNull(registration
+                .getIdentityMark()));
+
+        // co-name
+        // relationship
+
+        RegistrationContactDto registrationContactDto = new RegistrationContactDto();
+        registrationContactDto.setMobile1(ObjectUtils
+                .defaultIfNull(registration.getMobile1()));
+        registrationContactDto.setMobile2(ObjectUtils
+                .defaultIfNull(registration.getMobile2()));
+        registrationContactDto.setEmail(ObjectUtils
+                .defaultIfNull(registration.getEmail()));
+        registrationContactDto.setPassportNo(ObjectUtils
+                .defaultIfNull(registration.getPassportNo()));
+        registrationContactDto.setPresentDistrictId(ObjectUtils
+                .defaultIfNull(registration.getPresentDistrict()));
+        registrationContactDto.setPresentAddr(ObjectUtils
+                .defaultIfNull(registration.getPresentAddr()));
+        // present division
+        // present upazila
+        // present thana
+        registrationContactDto.setPermanentAddr(ObjectUtils
+                .defaultIfNull(registration.getPermanentAddr()));
+        registrationContactDto.setPermanentDistrictId(ObjectUtils
+                .defaultIfNull(registration.getPermanentDistrict()));
+        // permanent division
+        // permanent upazila
+        // permanent thana
+
+        RegistrationEmergencyContactDto registrationEmergencyContactDto = new RegistrationEmergencyContactDto();
+        // emergency contact name
+        // emergency phone number
+        // relationship
+        // address
+
         return RegistrationDto.builder()
-                .registrationBasicDto(new RegistrationBasicDto())
-                .registrationOtherDto(new RegistrationOtherDto())
-                .registrationCoDto(new RegistrationCoDto())
-                .registrationContactDto(new RegistrationContactDto())
-                .registrationEmergencyContactDto(new RegistrationEmergencyContactDto())
+                .registrationBasicDto(registrationBasicDto)
+                .registrationOtherDto(registrationOtherDto)
+                .registrationCoDto(registrationCoDto)
+                .registrationContactDto(registrationContactDto)
+                .registrationEmergencyContactDto(registrationEmergencyContactDto)
                 .build();
     }
 

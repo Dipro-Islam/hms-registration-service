@@ -52,3 +52,8 @@ Content-Type: application/json
   },
   "status": 1
 }
+
+
+### getting registration by id
+GET http://localhost:9710/v1/registration/17
+Accept: application/json
