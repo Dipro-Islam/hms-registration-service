@@ -1,10 +1,10 @@
 package com.egen.hsms.registration.service;
 
 import com.egen.hsms.common.exception.NotFoundException;
-import com.egen.hsms.registration.dto.PatientTicketCounterDto;
-import com.egen.hsms.registration.dto.RegistrationDto;
+import com.egen.hsms.registration.dto.*;
 import com.egen.hsms.registration.entity.QRegistration;
 import com.egen.hsms.utill.common.DateUtility;
+import com.egen.hsms.utill.common.ObjectUtils;
 import com.egen.hsms.utill.common.RandomStringGenerator;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -23,20 +23,15 @@ import com.egen.hsms.registration.entity.Registration;
 import com.egen.hsms.registration.repository.RegistrationRepository;
 
 import javax.persistence.EntityManager;
-import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.time.ZoneId;
-import java.util.Date;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
 @Transactional
 public class RegistrationService {
 
-    private static final Logger LOG = LoggerFactory.getLogger(RegistrationService.class);
+    private static final Logger logger = LoggerFactory.getLogger(RegistrationService.class);
 
     private final EntityManager entityManager;
     private final RegistrationRepository registrationRepository;
@@ -49,9 +44,66 @@ public class RegistrationService {
         this.registrationRepository = registrationRepository;
     }
 
-    public String savePatient(RegistrationDto registrationDto) {
-        LOG.info("****savePatient(Registration registration)*****");
+    public String saveRegistration(RegistrationDto registrationDto) {
+
+        // TODO: fields needs to be mapped to db
         Registration registration = new ModelMapper().map(registrationDto, Registration.class);
+        registration.setPatientName(registrationDto
+                .getRegistrationBasicDto().getPatientName());
+        registration.setDob(DateUtility.getDateOrNullElse(registrationDto
+                .getRegistrationBasicDto().getDob()));
+        registration.setAge(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationBasicDto().getAge()));
+        registration.setGenderTxt(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationBasicDto().getGenderTxt()));
+        registration.setBloodGroup(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationBasicDto().getBloodGroup()));
+        registration.setNationalId(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationBasicDto().getNationalId()));
+        registration.setMaritalStatus(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationBasicDto().getMaritalStatus()));
+        registration.setMaritalStatusTxt(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationBasicDto().getMaritalStatusTxt()));
+
+        registration.setNationality(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationOtherDto().getNationality()));
+        registration.setReligion(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationOtherDto().getReligion()));
+        // occupation
+        registration.setIdentityMark(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationOtherDto().getIdentityMark()));
+
+        // co-name
+        // relationship
+
+        registration.setMobile1(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationContactDto().getMobile1()));
+        registration.setMobile2(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationContactDto().getMobile2()));
+        registration.setEmail(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationContactDto().getEmail()));
+        registration.setPassportNo(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationContactDto().getPassportNo()));
+        registration.setPresentDistrict(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationContactDto().getPresentDistrictId()));
+        registration.setPresentAddr(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationContactDto().getPresentAddr()));
+        // present division
+        // present upazila
+        // present thana
+        registration.setPermanentDistrict(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationContactDto().getPermanentDistrictId()));
+        registration.setPermanentAddr(ObjectUtils.defaultIfNull(registrationDto
+                .getRegistrationContactDto().getPermanentAddr()));
+        // permanent division
+        // permanent upazila
+        // permanent thana
+
+        // emergency contact name
+        // emergency phone number
+        // relationship
+        // address
+
 
         registration = registrationRepository.save(registration);
         registration.setPatientUid(RandomStringGenerator.uid(registration.getId()));
@@ -62,7 +114,7 @@ public class RegistrationService {
 
 
     public String savePatientTicketCounter(PatientTicketCounterDto patientTicketCounterDto) {
-        LOG.info("**** savePatientTicketCounter *****");
+        logger.info("**** savePatientTicketCounter *****");
 
         Registration registration = new ModelMapper().map(patientTicketCounterDto, Registration.class);
         registration = registrationRepository.save(registration);
@@ -74,7 +126,7 @@ public class RegistrationService {
 
 
     public RegistrationDto getRegistration(Long id) {
-        LOG.info("****getRegistration info by id {} *****", id);
+        logger.info("****getRegistration info by id {} *****", id);
         //Why it returns new Registration instead of through exception
 
         Optional<Registration> registrationOptional = registrationRepository
@@ -84,13 +136,18 @@ public class RegistrationService {
             throw new NotFoundException(String.format("Patient registration not found with id [%s]", id));
         }
 
-        return registrationOptional.map(reg -> new ModelMapper().map(reg, RegistrationDto.class))
-                .orElse(new RegistrationDto());
+        return RegistrationDto.builder()
+                .registrationBasicDto(new RegistrationBasicDto())
+                .registrationOtherDto(new RegistrationOtherDto())
+                .registrationCoDto(new RegistrationCoDto())
+                .registrationContactDto(new RegistrationContactDto())
+                .registrationEmergencyContactDto(new RegistrationEmergencyContactDto())
+                .build();
     }
 
 
     public RegistrationDto getRegistrationByPatientUid(String uid) {
-        LOG.info("****getRegistrationByPatientUid info by uid {} *****", uid);
+        logger.info("****getRegistrationByPatientUid info by uid {} *****", uid);
         //Why it return new Registration instead of through exception
 
         Optional<Registration> registrationOptional = registrationRepository
@@ -100,8 +157,13 @@ public class RegistrationService {
             throw new NotFoundException(String.format("Patient registration not found with uid [%s]", uid));
         }
 
-        return registrationOptional.map(reg -> new ModelMapper().map(reg, RegistrationDto.class))
-                .orElse(new RegistrationDto());
+        return RegistrationDto.builder()
+                .registrationBasicDto(new RegistrationBasicDto())
+                .registrationOtherDto(new RegistrationOtherDto())
+                .registrationCoDto(new RegistrationCoDto())
+                .registrationContactDto(new RegistrationContactDto())
+                .registrationEmergencyContactDto(new RegistrationEmergencyContactDto())
+                .build();
     }
 
 
@@ -115,127 +177,7 @@ public class RegistrationService {
         }
 
         registrationOptional.ifPresent(registration -> {
-            registration.setServiceNoPrefix(Optional.ofNullable(registrationDto
-                    .getServiceNoPrefix()).orElse(null));
-            registration.setServiceNumber(Optional.ofNullable(registrationDto
-                    .getServiceNumber()).orElse(null));
-            registration.setRefServiceNumber(Optional.ofNullable(registrationDto
-                    .getRefServiceNumber()).orElse(null));
-            registration.setPatientName(Optional.ofNullable(registrationDto
-                    .getPatientName()).orElse(null));
-            registration.setGender(Optional.ofNullable(registrationDto
-                    .getGender()).orElse(null));
-            registration.setMaritalStatus(Optional.ofNullable(registrationDto
-                    .getMaritalStatus()).orElse(null));
-            registration.setMaritalStatusTxt(Optional.ofNullable(registrationDto
-                    .getMaritalStatusTxt()).orElse(null));
-            registration.setAgeDd(Optional.ofNullable(registrationDto
-                    .getAgeDd()).orElse(null));
-            registration.setAgeMm(Optional.ofNullable(registrationDto
-                    .getAgeMm()).orElse(null));
-            registration.setAgeYy(Optional.ofNullable(registrationDto
-                    .getAgeYy()).orElse(null));
-            registration.setAge(Optional.ofNullable(registrationDto
-                    .getAge()).orElse(null));
-            registration.setDob(DateUtility.getDateOrNullElse(registrationDto.getDob()));
-            registration.setBloodGroup(Optional.ofNullable(registrationDto
-                    .getBloodGroup()).orElse(null));
-            registration.setReligion(Optional.ofNullable(registrationDto
-                    .getReligion()).orElse(null));
-            registration.setFatherName(Optional.ofNullable(registrationDto
-                    .getFatherName()).orElse(null));
-            registration.setMotherName(Optional.ofNullable(registrationDto
-                    .getMotherName()).orElse(null));
-            registration.setSpouseName(Optional.ofNullable(registrationDto
-                    .getSpouseName()).orElse(null));
-            registration.setPassportNo(Optional.ofNullable(registrationDto
-                    .getPassportNo()).orElse(null));
-            registration.setNationality(Optional.ofNullable(registrationDto
-                    .getNationality()).orElse(null));
-            registration.setNationalId(Optional.ofNullable(registrationDto
-                    .getNationalId()).orElse(null));
-            registration.setEligibilityStatus(Optional.ofNullable(registrationDto
-                    .getEligibilityStatus()).orElse(null));
-            registration.setServiceCategory(Optional.ofNullable(registrationDto
-                    .getServiceCategory()).orElse(null));
 
-            registration.setPersonCategory(Optional.ofNullable(registrationDto
-                    .getPersonCategory()).orElse(null));
-            registration.setRankPkNo(Optional.ofNullable(registrationDto
-                    .getRankPkNo()).orElse(null));
-            registration.setCorps(Optional.ofNullable(registrationDto
-                    .getCorps()).orElse(null));
-            registration.setUnitPkNo(Optional.ofNullable(registrationDto
-                    .getUnitPkNo()).orElse(null));
-            registration.setJoiningDate(DateUtility.getDateOrNullElse(registrationDto
-                    .getJoiningDate()));
-
-            registration.setPatientType(Optional.ofNullable(registrationDto
-                    .getPatientType()).orElse(null));
-            registration.setPhoneTnt(Optional.ofNullable(registrationDto
-                    .getPhoneTnt()).orElse(null));
-            registration.setMobile1(Optional.ofNullable(registrationDto
-                    .getMobile1()).orElse(null));
-            registration.setMobile2(Optional.ofNullable(registrationDto
-                    .getMobile2()).orElse(null));
-            registration.setEmail(Optional.ofNullable(registrationDto
-                    .getEmail()).orElse(null));
-            registration.setNokName(Optional.ofNullable(registrationDto
-                    .getNokName()).orElse(null));
-            registration.setNokAddr(Optional.ofNullable(registrationDto
-                    .getNokAddr()).orElse(null));
-            registration.setNokRelationPkNo(Optional.ofNullable(registrationDto
-                    .getNokRelationPkNo()).orElse(null));
-            registration.setNokRelation(Optional.ofNullable(registrationDto
-                    .getNokRelation()).orElse(null));
-            registration.setNokContact(Optional.ofNullable(registrationDto
-                    .getNokContact()).orElse(null));
-            registration.setIdentityMark(Optional.ofNullable(registrationDto
-                    .getIdentityMark()).orElse(null));
-            registration.setMedicalCategory(Optional.ofNullable(registrationDto
-                    .getMedicalCategory()).orElse(null));
-            registration.setPresentAddr(Optional.ofNullable(registrationDto
-                    .getPresentAddr()).orElse(null));
-            registration.setPresentDistrict(Optional.ofNullable(registrationDto
-                    .getPresentDistrict()).orElse(null));
-            registration.setPermanentAddr(Optional.ofNullable(registrationDto
-                    .getPermanentAddr()).orElse(null));
-            registration.setPermanentDistrict(Optional.ofNullable(registrationDto
-                    .getPermanentDistrict()).orElse(null));
-            registration.setPastIllnessDate(DateUtility.getDateOrNullElse(registrationDto
-                    .getPastIllnessDate()));
-            registration.setPastIllnessDesc(Optional.ofNullable(registrationDto
-                    .getPastIllnessDesc()).orElse(null));
-            registration.setExpectedRetiredDate(DateUtility.getDateOrNullElse(registrationDto
-                    .getExpectedRetiredDate()));
-            registration.setExtendedMm(Optional.ofNullable(registrationDto
-                    .getExtendedMm()).orElse(null));
-            registration.setExtendedYy(Optional.ofNullable(registrationDto
-                    .getExtendedYy()).orElse(null));
-            registration.setPatientPhoto(Optional.ofNullable(registrationDto
-                    .getPatientPhoto()).orElse(null));
-            registration.setLevel1Check(Optional.ofNullable(registrationDto
-                    .getLevel1Check()).orElse(null));
-            registration.setLevel2Check(Optional.ofNullable(registrationDto
-                    .getLevel2Check()).orElse(null));
-            registration.setPatRelation(Optional.ofNullable(registrationDto
-                    .getPatRelation()).orElse(null));
-            registration.setRegionPkNo(Optional.ofNullable(registrationDto
-                    .getRegionPkNo()).orElse(null));
-            registration.setRegionName(Optional.ofNullable(registrationDto
-                    .getRegionName()).orElse(null));
-            registration.setSectorPkNo(Optional.ofNullable(registrationDto
-                    .getSectorPkNo()).orElse(null));
-            registration.setSectorName(Optional.ofNullable(registrationDto
-                    .getSectorName()).orElse(null));
-            registration.setDeceasedInd(Optional.ofNullable(registrationDto
-                    .getDeceasedInd()).orElse(null));
-            registration.setHeights(Optional.ofNullable(registrationDto
-                    .getHeights()).orElse(null));
-            registration.setHeightMu(Optional.ofNullable(registrationDto
-                    .getHeightMu()).orElse(null));
-//            registration.setAppId(Optional.ofNullable(registrationDto
-//                    .getAppId()).orElse(null));
             registration.setStatus(Optional.ofNullable(registrationDto
                     .getStatus()).orElse(null));
 

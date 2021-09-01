@@ -38,7 +38,8 @@ public class RegistrationController {
 
         try {
         	//@TODO add generic validation to shofiq
-            String uid = registrationService.savePatient(registrationDto);
+
+            String uid = registrationService.saveRegistration(registrationDto);
             return responseFactory.saveResponse(uid);
         } catch (Exception e) {
             logger.error("Error in patient registration {}", e.getMessage());
