@@ -57,3 +57,58 @@ Content-Type: application/json
 ### getting registration by id
 GET http://localhost:9710/v1/registration/17
 Accept: application/json
+
+
+### Patient Registration update
+PUT http://localhost:9710/v1/registration/17
+Content-Type: application/json
+
+{
+  "id": null,
+  "registrationBasicDto": {
+    "patientName": "mahadi hasan updated",
+    "dob": "2021-12-12",
+    "age": 32,
+    "gender": null,
+    "genderTxt": "Male",
+    "bloodGroup": "B+",
+    "maritalStatus": null,
+    "maritalStatusTxt": "Married",
+    "registrationType": null
+  },
+  "registrationOtherDto": {
+    "nationality": "Bangladeshi",
+    "nationalId": "123456789",
+    "religion": "Islam",
+    "occupation": "Develope2r",
+    "identityMark": null
+  },
+  "registrationCoDto": {
+    "coName": "CO Name",
+    "relationship": "Friend"
+  },
+  "registrationContactDto": {
+    "phoneTnt": "3333",
+    "mobile1": "0186666",
+    "mobile2": null,
+    "email": "mah@gmail.com",
+    "passportNo": "1223445",
+    "presentDivisionId": null,
+    "presentDistrictId": null,
+    "presentUpazilaId": null,
+    "presentThanaId": null,
+    "presentAddr": null,
+    "permanentAddr": null,
+    "permanentDivisionId": null,
+    "permanentDistrictId": null,
+    "permanentUpazilaId": null,
+    "permanentThanaId": null
+  },
+  "registrationEmergencyContactDto":  {
+    "contactName": "1223444",
+    "phoneNumber": "+888",
+    "relationship": "brother",
+    "address": "address"
+  },
+  "status": 1
+}

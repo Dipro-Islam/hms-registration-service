@@ -232,19 +232,72 @@ public class RegistrationService {
     }
 
 
-    public void updatePatient(String uid, RegistrationDto registrationDto) {
+    public void updateRegistration(Long id, RegistrationDto registrationDto) {
 
         Optional<Registration> registrationOptional = registrationRepository
-                .findByPatientUid(uid);
+                .findById(id);
 
         if (!registrationOptional.isPresent()) {
-            throw new NotFoundException(String.format("Registration not found with patient uid [%s]", uid));
+            throw new NotFoundException(String.format("Registration not found with id [%s]", id));
         }
 
         registrationOptional.ifPresent(registration -> {
 
-            registration.setStatus(Optional.ofNullable(registrationDto
-                    .getStatus()).orElse(null));
+            registration.setPatientName(registrationDto
+                    .getRegistrationBasicDto().getPatientName());
+            registration.setDob(DateUtility.getDateOrNullElse(registrationDto
+                    .getRegistrationBasicDto().getDob()));
+            registration.setAge(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationBasicDto().getAge()));
+            registration.setGenderTxt(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationBasicDto().getGenderTxt()));
+            registration.setBloodGroup(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationBasicDto().getBloodGroup()));
+            registration.setNationalId(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationBasicDto().getNationalId()));
+            registration.setMaritalStatus(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationBasicDto().getMaritalStatus()));
+            registration.setMaritalStatusTxt(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationBasicDto().getMaritalStatusTxt()));
+
+            registration.setNationality(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationOtherDto().getNationality()));
+            registration.setReligion(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationOtherDto().getReligion()));
+            // occupation
+            registration.setIdentityMark(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationOtherDto().getIdentityMark()));
+
+            // co-name
+            // relationship
+
+            registration.setMobile1(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getMobile1()));
+            registration.setMobile2(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getMobile2()));
+            registration.setEmail(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getEmail()));
+            registration.setPassportNo(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getPassportNo()));
+            registration.setPresentDistrict(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getPresentDistrictId()));
+            registration.setPresentAddr(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getPresentAddr()));
+            // present division
+            // present upazila
+            // present thana
+            registration.setPermanentDistrict(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getPermanentDistrictId()));
+            registration.setPermanentAddr(ObjectUtils.defaultIfNull(registrationDto
+                    .getRegistrationContactDto().getPermanentAddr()));
+            // permanent division
+            // permanent upazila
+            // permanent thana
+
+            // emergency contact name
+            // emergency phone number
+            // relationship
+            // address
 
             registrationRepository.save(registration);
 

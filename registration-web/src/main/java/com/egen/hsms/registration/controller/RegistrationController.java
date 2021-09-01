@@ -37,7 +37,7 @@ public class RegistrationController {
     public ResponseEntity<?> saveRegistration(@RequestBody RegistrationDto registrationDto) {
 
         try {
-        	//@TODO add generic validation to shofiq
+            //@TODO add generic validation to shofiq
 
             String uid = registrationService.saveRegistration(registrationDto);
             return responseFactory.saveResponse(uid);
@@ -67,33 +67,17 @@ public class RegistrationController {
     }
 
 
-    @GetMapping("/uid/{uid}")
-    public ResponseEntity<?> getRegistrationByUid(@PathVariable("uid") String uid) {
-
-        try {
-            RegistrationDto registrationDto = new ModelMapper()
-                    .map(registrationService.getRegistrationByPatientUid(uid), RegistrationDto.class);
-            //@TODO custom converter to return RegistrationDto
-            return responseFactory.getResponse(registrationDto);
-        } catch (NotFoundException e) {
-            logger.warn("{}", e.getMessage());
-            return responseFactory.notFound();
-        } catch (Exception e) {
-            logger.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-
-    }
-
-
-    @PutMapping("/uid/{uid}")
-    public ResponseEntity<?> updateRegistration(@PathVariable String uid,
+    @PutMapping("/{id}")
+    public ResponseEntity<?> updateRegistration(@PathVariable Long id,
                                                 @RequestBody RegistrationDto registrationDto) {
 
         try {
-        	//@TODO add generic validation to shofiq
-            registrationService.updatePatient(uid, registrationDto);
+            //@TODO add generic validation to shofiq
+            registrationService.updateRegistration(id, registrationDto);
             return responseFactory.success("Successfully Updated", HttpStatus.OK);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -105,7 +89,7 @@ public class RegistrationController {
     @DeleteMapping("/uid/{uid}")
     public ResponseEntity<?> deletePatient(@PathVariable("uid") String uid) {
         try {
-        	//@TODO we will not delete entity we only make status false
+            //@TODO we will not delete entity we only make status false
             registrationService.changePatientStatusByUid(uid);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (NotFoundException e) {
@@ -130,7 +114,7 @@ public class RegistrationController {
         try {
             logger.info("regStartDate: {}, regEndDate: {}, regNo: {}, phone: {}, bloodGroup: {}, nid: {} ",
                     regStartDate, regEndDate, regNo, phone, bloodGroup, nid);
-          //@TODO return dto instead of entity
+            //@TODO return dto instead of entity
 
             List<RegistrationDto> registrationDtoList = registrationService
                     .searchPatientRegistration(regStartDate, regEndDate,
@@ -146,7 +130,7 @@ public class RegistrationController {
 
 
     @GetMapping("/search/phone/{phone}")
-    public ResponseEntity<?> searchRegistrationByPhone(@PathVariable ("phone") String phone) {
+    public ResponseEntity<?> searchRegistrationByPhone(@PathVariable("phone") String phone) {
 
         try {
             logger.info("phone: {} ", phone);
