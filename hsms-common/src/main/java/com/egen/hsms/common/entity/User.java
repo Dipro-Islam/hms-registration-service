@@ -14,6 +14,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "ssa_user")
 @Getter
@@ -32,6 +34,12 @@ public class User extends Auditable<String>{
 
 	@Column(name = "user_name")
 	private String username;
+
+	@Email
+	private String email;
+
+	@Column(name = "mobile")
+	private String mobile;
 	
 	@Column(name = "name")
 	private String name;
@@ -39,14 +47,45 @@ public class User extends Auditable<String>{
 	@Column(name = "designation")
 	private String designation;
 
-	@Column(name = "mobile")
-	private String mobile;
+
+	@Column(name = "user_expire_date")
+	private LocalDateTime userExpireDate;
+
+	@Column(name = "user_expire_ind")
+	private Integer userExpireInd;
+
+	@Column(name = "user_lock_ind")
+	private Integer userLockInd;
+
+	@Column(name = "pass_expiry_ind")
+	private Integer passwordExpireInd;
+
+	@Column(name = "default_module_pk_no")
+	private Long defaultModuleId;
+
+	@Column(name = "default_page")
+	private String defaultPage;
+
+	@Column(name = "service_uid")
+	private String serviceUid;
+
+	@Column(name = "person_pk_no")
+	private Long personId;
+
+	@Column(name = "abs_module_pk_no")
+	private Long absModuleId;
+
+	@Column(name = "features_pk_no")
+	private Long featureId;
+
+	@Column(name = "default_module_name")
+	private String defaultModuleName;
 	
 	@Column(name = "user_role")
 	private String userRole;
 
-	@Email
-	private String email;
+	@Column(name = "user_role_id")
+	private Long userRoleId;
 
 	@Column(name = "user_role")
 	@ColumnDefault("1")

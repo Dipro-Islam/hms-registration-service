@@ -10,6 +10,8 @@ import com.egen.hsms.common.entity.QUser;
 import com.egen.hsms.common.entity.User;
 import com.querydsl.core.types.dsl.StringPath;
 
+import java.util.List;
+
 @Repository
 public interface UserRepository extends JpaRepository<User, Long>,
         QuerydslPredicateExecutor<User>, QuerydslBinderCustomizer<QUser> {
@@ -18,4 +20,7 @@ public interface UserRepository extends JpaRepository<User, Long>,
     default void customize(QuerydslBindings bindings, QUser root) {
         bindings.bind(String.class).first((StringPath path, String value) -> path.containsIgnoreCase(value));
     }
+
+    List<User> findAllByStatus(Integer status);
+
 }

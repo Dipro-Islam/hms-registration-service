@@ -1,33 +1,37 @@
 package com.egen.hsms.common.service;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import com.egen.hsms.common.dto.UserDto;
-import com.egen.hsms.common.mapper.SimpleUserConverter;
 import com.egen.hsms.common.repository.UserRepository;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
-    private final SimpleUserConverter commonMapper;
 
     @Autowired
-    public UserService( UserRepository userRepository ,
-    					SimpleUserConverter commonMapper) {
+    public UserService( UserRepository userRepository) {
         this.userRepository = userRepository;
-        this.commonMapper = commonMapper;
     }
     
     public Page<UserDto> findAll() throws Exception{
     	
     	return userRepository.findAll(PageRequest.of(0, 10))
-    						   .map(obj->commonMapper.convert(obj) );
+    						   .map(obj->new ModelMapper().map(obj, UserDto.class));
     	
 		
     }
 
-    
+    public List<UserDto> getActiveUserList() {
+        return userRepository.findAllByStatus(1).stream()
+                .map(user -> new ModelMapper().map(user, UserDto.class))
+                .collect(Collectors.toList());
+    }
 }
