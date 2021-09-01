@@ -1,0 +1,45 @@
+
+
+### saving data for emergency registration
+POST http://localhost:9710/v1/emergency-registration
+Content-Type: application/json
+
+{
+  "id": null,
+  "registrationBasicDto": {
+    "patientName": "mahadi hasan emergency",
+    "dob": "2021-12-12",
+    "age": 32,
+    "gender": null,
+    "genderTxt": "Male",
+    "bloodGroup": "B+",
+    "maritalStatus": null,
+    "maritalStatusTxt": "Married",
+    "registrationType": null
+  },
+  "registrationOtherDto": {
+    "nationality": "Bangladeshi",
+    "nationalId": "12346",
+    "religion": "Islam",
+    "occupation": "Developer",
+    "identityMark": null
+  },
+  "registrationContactDto": {
+    "phoneTnt": "3333",
+    "mobile1": "0186666",
+    "mobile2": null,
+    "email": "mah@gmail.com",
+    "passportNo": "1223445",
+    "presentDivisionId": null,
+    "presentDistrictId": null,
+    "presentUpazilaId": null,
+    "presentThanaId": null,
+    "presentAddr": null,
+    "permanentAddr": null,
+    "permanentDivisionId": null,
+    "permanentDistrictId": null,
+    "permanentUpazilaId": null,
+    "permanentThanaId": null
+  },
+  "status": 1
+}
