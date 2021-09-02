@@ -1,5 +1,7 @@
 package com.egen.hsms.common.service;
 
+import com.egen.hsms.common.entity.User;
+import com.egen.hsms.common.exception.NotFoundException;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -9,6 +11,7 @@ import com.egen.hsms.common.dto.UserDto;
 import com.egen.hsms.common.repository.UserRepository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -33,5 +36,19 @@ public class UserService {
         return userRepository.findAllByStatus(1).stream()
                 .map(user -> new ModelMapper().map(user, UserDto.class))
                 .collect(Collectors.toList());
+    }
+
+    public void changeUserStatus(Long id) {
+
+        Optional<User> userOptional = userRepository.findById(id);
+
+        if(userOptional.isPresent()) {
+            throw new NotFoundException(String.format("User not found with id [%s]", id));
+        }
+
+        userOptional.ifPresent(user -> {
+            user.setStatus(0);
+            userRepository.save(user);
+        });
     }
 }
