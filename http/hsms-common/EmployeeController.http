@@ -1,0 +1,26 @@
+
+
+### save employee
+POST http://localhost:9710/v1/setup/employee
+Accept: application/json
+
+{
+  "salutation": "Mr.",
+  "fullName": "mahadi hasan shimul",
+  "firstName": "mahadi",
+  "lastName": "hasan",
+  "fatherName": "mahadi hasan",
+  "motherName": "mahadi hasan",
+  "spouseName": "mahadi hasan",
+  "genderTxt": "Male",
+  "maritalTxt": "mahadi hasan",
+  "dob": "2021-12-12",
+  "serviceUnitId": "2",
+  "joinDate": "2021-12-12",
+  "jobType": "Job Type",
+  "religion": "Islam",
+  "phoneHome": "018999",
+  "phoneMobile": "1078888",
+  "phoneOffice": "33333",
+  "nationality": "nationality"
+}
