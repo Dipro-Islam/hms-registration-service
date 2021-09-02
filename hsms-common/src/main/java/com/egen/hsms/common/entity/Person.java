@@ -300,7 +300,7 @@ public class Person extends Auditable<String>{
     private String docLicenceNo;
 
     @Column(name = "status")
-    private String status;
+    private Integer status;
 
 
 }

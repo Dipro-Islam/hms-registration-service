@@ -24,3 +24,47 @@ Accept: application/json
   "phoneOffice": "33333",
   "nationality": "nationality"
 }
+
+
+### getting employee by id
+GET http://localhost:9710/v1/setup/employee/8
+Accept: application/json
+
+
+### update employee by id
+PUT http://localhost:9710/v1/setup/employee/8
+Content-Type: application/json
+
+{
+  "salutation": "Mr.",
+  "fullName": "mahadi hasan shimul",
+  "firstName": "mahadi",
+  "lastName": "hasan",
+  "fatherName": "mahadi hasan",
+  "motherName": "mahadi hasan",
+  "spouseName": "mahadi hasan",
+  "genderTxt": "Male",
+  "maritalTxt": "mahadi hasan",
+  "dob": "2021-12-12",
+  "serviceUnitId": "2",
+  "joinDate": "2021-12-12",
+  "jobType": "Job Type",
+  "religion": "Islam",
+  "phoneHome": "018999",
+  "phoneMobile": "1078888",
+  "phoneOffice": "33333",
+  "nationality": "nationality",
+  "presentAddress1": "presentAddress1",
+  "presentAddress2": "presentAddress2",
+  "discAllowed": "1"
+}
+
+
+### delete employee by id
+DELETE http://localhost:9710/v1/setup/employee/8
+Accept: application/json
+
+
+### getting all active employee
+GET http://localhost:9710/v1/setup/employee-active/all
+Accept: application/json

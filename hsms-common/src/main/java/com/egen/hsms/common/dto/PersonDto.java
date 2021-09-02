@@ -99,13 +99,10 @@ public class PersonDto {
     private String cardNo;
     private String referralNotTaken;
     private Double actIpdConsultationFee;
-
-//    @Column(name = "disc_aloewd")
-//    private Integer discAllowed;
-
+    private Integer discAllowed;
     private Integer dueAllowed;
     private Integer docComInd;
     private Double docComPct;
     private String docLicenceNo;
-    private String status;
+    private Integer status;
 }
