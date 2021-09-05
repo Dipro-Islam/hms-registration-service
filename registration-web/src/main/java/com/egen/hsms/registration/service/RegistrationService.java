@@ -239,6 +239,7 @@ public class RegistrationService {
 
     public void updateRegistration(Long id, RegistrationDto registrationDto) {
 
+    	Objects.requireNonNull(registrationDto);
         Optional<Registration> registrationOptional = registrationRepository
                 .findById(id);
 

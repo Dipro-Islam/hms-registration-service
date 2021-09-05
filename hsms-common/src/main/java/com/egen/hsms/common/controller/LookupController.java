@@ -5,6 +5,9 @@ import com.egen.hsms.common.dto.LookupDto;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.LookupService;
+
+import javax.validation.Valid;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +31,7 @@ public class LookupController {
     }
 
     @PostMapping("/setup/lookup")
-    public ResponseEntity<?> save(@RequestBody LookupDto lookupDto) {
+    public ResponseEntity<?> save(@Valid @RequestBody LookupDto lookupDto) {
         try {
             lookupService.saveLookup(lookupDto);
             return responseFactory.saveResponse("lookup save success");
