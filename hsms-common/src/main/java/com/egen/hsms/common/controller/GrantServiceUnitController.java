@@ -2,7 +2,6 @@ package com.egen.hsms.common.controller;
 
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.GrantServiceUnitDto;
-import com.egen.hsms.common.dto.RoomDto;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.GrantServiceUnitService;
@@ -13,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @ApiController
@@ -33,7 +33,7 @@ public class GrantServiceUnitController {
 
 
     @PostMapping("/setup/grant-service-unit")
-    public ResponseEntity<?> save(@RequestBody GrantServiceUnitDto grantServiceUnitDto) {
+    public ResponseEntity<?> save(@Valid @RequestBody GrantServiceUnitDto grantServiceUnitDto) {
 
         try {
             grantServiceUnitService.createGrantServiceUnit(grantServiceUnitDto);
@@ -68,7 +68,7 @@ public class GrantServiceUnitController {
 
     @PutMapping("/setup/grant-service-unit/{id}")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
-                                    @RequestBody GrantServiceUnitDto grantServiceUnitDto) {
+                                    @Valid @RequestBody GrantServiceUnitDto grantServiceUnitDto) {
 
         try {
             grantServiceUnitService.updateServiceUnit(id, grantServiceUnitDto);

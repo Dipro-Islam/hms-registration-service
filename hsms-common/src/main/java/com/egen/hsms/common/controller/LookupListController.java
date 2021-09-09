@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @ApiController
@@ -32,7 +33,7 @@ public class LookupListController {
 
 
     @PostMapping("/setup/lookuplist")
-    public ResponseEntity<?> save(@RequestBody LookupListDto lookupListDto) {
+    public ResponseEntity<?> save(@Valid @RequestBody LookupListDto lookupListDto) {
 
         try {
             lookupListService.saveLookupList(lookupListDto);
@@ -64,7 +65,7 @@ public class LookupListController {
 
     @PutMapping("/setup/lookuplist/{id}")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
-                                    @RequestBody LookupListDto lookupListDto) {
+                                    @Valid @RequestBody LookupListDto lookupListDto) {
         try {
             lookupListService.updateLookupList(id, lookupListDto);
             return responseFactory.success("Successfully Updated", HttpStatus.OK);

@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @ApiController
@@ -32,7 +33,7 @@ public class RoomController {
 
 
     @PostMapping("/setup/room")
-    public ResponseEntity<?> save(@RequestBody RoomDto roomDto) {
+    public ResponseEntity<?> save(@Valid @RequestBody RoomDto roomDto) {
 
         try {
             roomService.createNewRoom(roomDto);
@@ -84,7 +85,7 @@ public class RoomController {
 
     @PutMapping("/setup/room/{id}")
     public ResponseEntity<?> updateRoom(@PathVariable("id") Long id,
-                                        @RequestBody RoomDto roomDto) {
+                                        @Valid @RequestBody RoomDto roomDto) {
 
         try {
             roomService.updateRoom(id, roomDto);

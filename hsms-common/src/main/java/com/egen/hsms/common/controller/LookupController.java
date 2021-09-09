@@ -60,7 +60,7 @@ public class LookupController {
 
     @PutMapping("/setup/lookup/{id}")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
-                                    @RequestBody LookupDto lookupDto) {
+                                    @Valid @RequestBody LookupDto lookupDto) {
 
         try {
             lookupService.updateLookup(id, lookupDto);

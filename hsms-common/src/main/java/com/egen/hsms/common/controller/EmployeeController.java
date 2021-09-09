@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @ApiController
@@ -32,7 +33,7 @@ public class EmployeeController {
 
 
     @PostMapping("/setup/employee")
-    public ResponseEntity<?> save(@RequestBody PersonDto personDto) {
+    public ResponseEntity<?> save(@Valid @RequestBody PersonDto personDto) {
 
         try {
             personService.createPerson(personDto);
@@ -63,7 +64,7 @@ public class EmployeeController {
 
     @PutMapping("/setup/employee/{id}")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
-                                    @RequestBody PersonDto personDto) {
+                                    @Valid @RequestBody PersonDto personDto) {
 
         try {
             personService.updatePerson(id, personDto);

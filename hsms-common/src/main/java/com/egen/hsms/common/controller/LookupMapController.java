@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @ApiController
@@ -33,7 +34,7 @@ public class LookupMapController {
 
 
     @PostMapping("/setup/lookup-map")
-    public ResponseEntity<?> save(@RequestBody LookupMapDto lookupMapDto) {
+    public ResponseEntity<?> save(@Valid @RequestBody LookupMapDto lookupMapDto) {
 
         try {
             lookupMapService.createLookupMap(lookupMapDto);
@@ -68,7 +69,7 @@ public class LookupMapController {
 
     @PutMapping("/setup/lookup-map/{id}")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
-                                    @RequestBody LookupMapDto lookupMapDto) {
+                                    @Valid @RequestBody LookupMapDto lookupMapDto) {
 
         try {
             lookupMapService.updateLookupMap(id, lookupMapDto);

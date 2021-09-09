@@ -5,7 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
-import java.time.LocalDateTime;
+import javax.validation.constraints.NotEmpty;
 
 @Getter
 @Setter
@@ -15,6 +15,7 @@ public class PersonDto {
     private Long id;
     private String personUid;
     private String salutation;
+    @NotEmpty
     private String fullName;
     private String firstName;
     private String lastName;

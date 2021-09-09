@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.validation.Valid;
+
 @RestController
 @RequestMapping(path = "/v1/emergency-registration",
         produces = {"application/json"})
@@ -30,10 +32,9 @@ public class EmergencyRegistrationController {
     }
 
     @PostMapping()
-    public ResponseEntity<?> saveRegistration(@RequestBody RegistrationDto registrationDto) {
+    public ResponseEntity<?> saveRegistration(@Valid @RequestBody RegistrationDto registrationDto) {
 
         try {
-            //@TODO add generic validation to shofiq
             String uid = registrationService.saveRegistration(registrationDto);
             return responseFactory.saveResponse(uid);
         } catch (Exception e) {

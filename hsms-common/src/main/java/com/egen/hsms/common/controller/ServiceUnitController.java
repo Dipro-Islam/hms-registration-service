@@ -12,6 +12,7 @@ import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.ServiceUnitService;
 
+import javax.validation.Valid;
 import java.util.List;
 
 
@@ -30,7 +31,7 @@ public class ServiceUnitController {
     }
 
     @PostMapping("/setup/service-unit")
-    public ResponseEntity<?> save(@RequestBody ServiceUnitDto serviceUnitDto) {
+    public ResponseEntity<?> save(@Valid @RequestBody ServiceUnitDto serviceUnitDto) {
 
         try {
             serviceUnitService.createNewServiceUnit(serviceUnitDto);
@@ -64,7 +65,7 @@ public class ServiceUnitController {
 
     @PutMapping("/setup/service-unit/{id}")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
-                                    @RequestBody ServiceUnitDto serviceUnitDto) {
+                                    @Valid @RequestBody ServiceUnitDto serviceUnitDto) {
 
         try {
             serviceUnitService.updateServiceUnit(id, serviceUnitDto);
