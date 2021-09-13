@@ -45,7 +45,7 @@ public class GrantServiceUnitService {
                 throw new NotFoundException(String
                         .format("User not found with id [%s]", userId));
             }
-            grantServiceUnitDto.setUsername(userOptional.get().getUsername());
+            grantServiceUnit.setUsername(userOptional.get().getUsername());
         }
 
         if (Objects.nonNull(grantServiceUnitDto.getServiceUnitId())) {

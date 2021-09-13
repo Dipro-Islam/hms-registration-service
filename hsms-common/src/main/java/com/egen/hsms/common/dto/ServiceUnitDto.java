@@ -7,6 +7,8 @@ import lombok.Setter;
 @Setter
 public class ServiceUnitDto {
 
+    private Long id;
+    private String suUid;
     private Long suParentId;
     private String suName;
     private String reportHeader;
