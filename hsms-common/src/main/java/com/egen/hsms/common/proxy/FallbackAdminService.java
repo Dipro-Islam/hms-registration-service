@@ -5,10 +5,11 @@ import org.springframework.stereotype.Component;
 import com.egen.hsms.common.model.SharedResponse;
 
 @Component
-public class FallbackAuthService implements AdminServiceProxy{
+public class FallbackAdminService implements AdminServiceProxy{
+	
 
 	@Override
-	public SharedResponse modules(String authorizationHeader) {
+	public SharedResponse modules() {
 		// TODO need to implement business logic 
 		return new SharedResponse();
 	}

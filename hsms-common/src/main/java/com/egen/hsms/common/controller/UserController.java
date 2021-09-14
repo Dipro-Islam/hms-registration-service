@@ -1,14 +1,11 @@
 package com.egen.hsms.common.controller;
 
 import java.util.List;
-import org.keycloak.KeycloakPrincipal;
-import org.keycloak.adapters.RefreshableKeycloakSecurityContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,7 +13,6 @@ import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.UserDto;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
-import com.egen.hsms.common.proxy.AdminServiceProxy;
 import com.egen.hsms.common.service.UserService;
 
 @ApiController
@@ -26,15 +22,12 @@ public class UserController {
 
     private final UserService userService;
     private final ApiResponseEntityFactory responseFactory;
-    private final AdminServiceProxy adminServiceProxy;
 
     @Autowired
     public UserController(UserService userService,
-                          ApiResponseEntityFactory responseFactory,
-                          AdminServiceProxy adminServiceProxy) {
+                          ApiResponseEntityFactory responseFactory) {
         this.userService = userService;
         this.responseFactory = responseFactory;
-        this.adminServiceProxy = adminServiceProxy;
     }
 
     @GetMapping("/setup/users/active")
@@ -65,14 +58,11 @@ public class UserController {
         }
     }
     
-    @SuppressWarnings("unchecked")
 	@GetMapping("/setup/modules")
     public ResponseEntity<?> modules() {
 
-        try {
-        	KeycloakPrincipal<RefreshableKeycloakSecurityContext> principal = (KeycloakPrincipal<RefreshableKeycloakSecurityContext>) SecurityContextHolder.getContext()
-	                .getAuthentication().getPrincipal(); 
-            return responseFactory.getResponse(adminServiceProxy.modules("Bearer "+principal.getKeycloakSecurityContext().getTokenString()));
+        try {      	
+            return responseFactory.getResponse(userService.modules());
         } catch (Exception e) {
             logger.error("Error in active user list {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
