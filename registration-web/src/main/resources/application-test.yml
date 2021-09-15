@@ -1,10 +1,10 @@
 #######################################################
 #         Cloud Propoerties         #
 ########################################################
-#eureka:
-#  client:
-#    serviceUrl:
-#      defaultZone: http://116.68.206.152:8091/registry-service/eureka/
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
 ########################################################
 #         KeyCloak Propoerties         #
 ########################################################

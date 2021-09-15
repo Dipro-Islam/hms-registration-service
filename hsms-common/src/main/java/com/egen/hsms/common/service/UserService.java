@@ -1,27 +1,31 @@
 package com.egen.hsms.common.service;
 
-import com.egen.hsms.common.entity.User;
-import com.egen.hsms.common.exception.NotFoundException;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import com.egen.hsms.common.dto.UserDto;
+import com.egen.hsms.common.entity.User;
+import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.model.SharedResponse;
+import com.egen.hsms.common.proxy.AdminServiceProxy;
 import com.egen.hsms.common.repository.UserRepository;
-
-import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
+    private final AdminServiceProxy adminServiceProxy;
 
     @Autowired
-    public UserService( UserRepository userRepository) {
+    public UserService( UserRepository userRepository,
+    					AdminServiceProxy adminServiceProxy) {
         this.userRepository = userRepository;
+        this.adminServiceProxy = adminServiceProxy;
     }
     
     public Page<UserDto> findAll() throws Exception{
@@ -51,4 +55,9 @@ public class UserService {
             userRepository.save(user);
         });
     }
+
+	
+	public SharedResponse modules() {
+		return adminServiceProxy.modules();
+	}
 }

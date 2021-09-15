@@ -1,10 +1,6 @@
 package com.egen.hsms.common.controller;
 
-import com.egen.hsms.annotation.ApiController;
-import com.egen.hsms.common.dto.UserDto;
-import com.egen.hsms.common.exception.NotFoundException;
-import com.egen.hsms.common.model.ApiResponseEntityFactory;
-import com.egen.hsms.common.service.UserService;
+import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,13 +9,16 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-
-import java.util.List;
+import com.egen.hsms.annotation.ApiController;
+import com.egen.hsms.common.dto.UserDto;
+import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.model.ApiResponseEntityFactory;
+import com.egen.hsms.common.service.UserService;
 
 @ApiController
 public class UserController {
 
-    private static final Logger logger = LoggerFactory.getLogger(ServiceUnitController.class);
+    private static final Logger logger = LoggerFactory.getLogger(UserController.class);
 
     private final UserService userService;
     private final ApiResponseEntityFactory responseFactory;
@@ -55,6 +54,17 @@ public class UserController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             logger.error("Error in deleting user {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+    
+	@GetMapping("/setup/modules")
+    public ResponseEntity<?> modules() {
+
+        try {      	
+            return responseFactory.getResponse(userService.modules());
+        } catch (Exception e) {
+            logger.error("Error in active user list {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
