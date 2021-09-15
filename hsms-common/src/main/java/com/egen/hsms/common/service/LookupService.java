@@ -32,7 +32,6 @@ public class LookupService {
 
     public void saveLookup(LookupDto lookupDto) {
         Lookup lookup = new ModelMapper().map(lookupDto, Lookup.class);
-        lookup.setLookupUid(UUID.randomUUID().toString());
         lookup.setStatus(1);
         lookupRepository.save(lookup);
     }
@@ -55,6 +54,7 @@ public class LookupService {
         }
         lookupOptional.ifPresent(lookupUpdate -> {
             lookupUpdate.setLookupName(lookupDto.getLookupName());
+            lookupUpdate.setLookupUid(lookupDto.getLookupUid());
             lookupUpdate.setLookupDescription(ObjectUtils
                     .defaultIfNull(lookupDto.getLookupDescription()));
             lookupUpdate.setSqlWhereClause(ObjectUtils
@@ -94,5 +94,10 @@ public class LookupService {
                 .stream().filter(lookup -> lookup.getStatus() == 1)
                 .map(lookup -> new ModelMapper().map(lookup, LookupDto.class))
                 .collect(Collectors.toList());
+    }
+
+    public Page<Lookup> getAllActiveLookup(int page, int size) {
+        PageRequest  pageRequest = PageRequest.of(page, size);
+        return lookupRepository.findAll(pageRequest);
     }
 }

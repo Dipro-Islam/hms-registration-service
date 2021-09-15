@@ -94,4 +94,16 @@ public class LookupController {
         }
     }
 
+
+    @GetMapping("/setup/lookup-active/all/pagination")
+    public ResponseEntity<?> getAllActiveWithPagination(@RequestParam int page,
+                                                        @RequestParam int size) {
+        try {
+            return responseFactory.getResponse(lookupService.getAllActiveLookup(page, size));
+        } catch (Exception e) {
+            logger.error("Error in lookup setup {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
 }
