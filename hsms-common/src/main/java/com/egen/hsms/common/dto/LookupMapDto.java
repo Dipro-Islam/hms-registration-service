@@ -16,5 +16,6 @@ public class LookupMapDto {
     private Integer serialNo;
     private Long lookupId;
     private Integer status;
+    private RoomDto roomDto;
 
 }

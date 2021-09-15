@@ -161,6 +161,10 @@ public class LookupListService {
             lookupMap.put("divisionList", getLookupListByUid(ApiConstants.DIVISION));
         }
 
+        if (uidList.contains(ApiConstants.FLOOR)) {
+            lookupMap.put("floorList", getLookupListByUid(ApiConstants.FLOOR));
+        }
+
 
         return lookupMap;
     }

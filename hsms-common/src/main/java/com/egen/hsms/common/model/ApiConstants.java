@@ -14,4 +14,5 @@ public class ApiConstants {
     public static final String DISTRICT = "DISTRICT";
     public static final String UPAZILA = "UPAZILA";
     public static final String THANA = "THANA";
+    public static final String FLOOR = "FLOOR";
 }

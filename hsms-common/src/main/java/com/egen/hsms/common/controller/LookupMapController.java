@@ -60,6 +60,7 @@ public class LookupMapController {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error("Error in getting lookup-map info by id {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
