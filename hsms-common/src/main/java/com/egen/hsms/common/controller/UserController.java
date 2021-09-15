@@ -42,7 +42,6 @@ public class UserController {
         }
     }
 
-
     @DeleteMapping("/setup/users/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id) {
 
@@ -58,14 +57,4 @@ public class UserController {
         }
     }
     
-	@GetMapping("/setup/modules")
-    public ResponseEntity<?> modules() {
-
-        try {      	
-            return responseFactory.getResponse(userService.modules());
-        } catch (Exception e) {
-            logger.error("Error in active user list {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-    }
 }

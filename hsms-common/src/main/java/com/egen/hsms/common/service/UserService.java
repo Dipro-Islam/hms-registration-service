@@ -56,8 +56,4 @@ public class UserService {
         });
     }
 
-	
-	public SharedResponse modules() {
-		return adminServiceProxy.updateUserInof();
-	}
 }

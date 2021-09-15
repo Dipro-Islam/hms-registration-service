@@ -1,17 +1,24 @@
 package com.egen.hsms.common.service;
 
+import com.egen.hsms.common.controller.EmployeeController;
 import com.egen.hsms.common.dto.GrantServiceUnitDto;
 import com.egen.hsms.common.entity.GrantServiceUnit;
 import com.egen.hsms.common.entity.ServiceUnit;
 import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.model.SharedResponse;
+import com.egen.hsms.common.model.UserAttribute;
+import com.egen.hsms.common.proxy.AdminServiceProxy;
 import com.egen.hsms.common.repository.GrantServiceUnitRepository;
 import com.egen.hsms.common.repository.ServiceUnitRepository;
 import com.egen.hsms.common.repository.UserRepository;
 import org.modelmapper.ModelMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -19,25 +26,30 @@ import java.util.stream.Collectors;
 
 @Service
 public class GrantServiceUnitService {
+	
+	private static final Logger logger = LoggerFactory.getLogger(GrantServiceUnitService.class);
 
     private final UserRepository userRepository;
     private final ServiceUnitRepository serviceUnitRepository;
     private final GrantServiceUnitRepository grantServiceUnitRepository;
+    private final AdminServiceProxy adminServiceProxy;
 
     @Autowired
     public GrantServiceUnitService(UserRepository userRepository,
                                    ServiceUnitRepository serviceUnitRepository,
-                                   GrantServiceUnitRepository grantServiceUnitRepository) {
+                                   GrantServiceUnitRepository grantServiceUnitRepository,
+                                   AdminServiceProxy adminServiceProxy) {
         this.userRepository = userRepository;
         this.serviceUnitRepository = serviceUnitRepository;
         this.grantServiceUnitRepository = grantServiceUnitRepository;
+        this.adminServiceProxy = adminServiceProxy;
     }
 
 
-    public void createGrantServiceUnit(GrantServiceUnitDto grantServiceUnitDto) {
+    public Long createGrantServiceUnit(GrantServiceUnitDto grantServiceUnitDto) {
 
         GrantServiceUnit grantServiceUnit = new ModelMapper().map(grantServiceUnitDto, GrantServiceUnit.class);
-
+        User user = null;;
         if (Objects.nonNull(grantServiceUnitDto.getUserId())) {
             Long userId = grantServiceUnitDto.getUserId();
             Optional<User> userOptional = userRepository.findById(userId);
@@ -45,7 +57,8 @@ public class GrantServiceUnitService {
                 throw new NotFoundException(String
                         .format("User not found with id [%s]", userId));
             }
-            grantServiceUnit.setUsername(userOptional.get().getUsername());
+            user = userOptional.get();
+            grantServiceUnit.setUsername(user.getUsername());
         }
 
         if (Objects.nonNull(grantServiceUnitDto.getServiceUnitId())) {
@@ -56,9 +69,27 @@ public class GrantServiceUnitService {
                         .format("Service unit not found with id [%s]", serviceUnitId));
             }
             grantServiceUnit.setServiceUnitName(serviceUnitOptional.get().getSuName());
+            
         }
 
-        grantServiceUnitRepository.save(grantServiceUnit);
+        grantServiceUnitRepository.save(grantServiceUnit); 
+        this.updateUserAttribute(user);
+        return grantServiceUnit.getId();
+        
+    }
+    
+    private void updateUserAttribute(User user) {
+    	
+    	List<String> units = grantServiceUnitRepository.findAllByUserIdAndStatus(user.getId(), 1)
+    													.stream().map(mapper->mapper.getServiceUnitName())
+    													.collect(Collectors.toList());;
+    	UserAttribute attr = new UserAttribute();
+    	attr.setEmailAddress(user.getEmail());
+    	attr.setKeycloakUserId(user.getKeycloakUserId());
+    	attr.setServiceUnit(units);
+    	SharedResponse response = adminServiceProxy.updateUserInof(attr);
+    	String useruid = (String) response.getResponse();
+    	logger.info("User information update on IDP for id {}", useruid);
     }
 
     public GrantServiceUnitDto getGrantServiceUnitById(Long id) {
