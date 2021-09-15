@@ -8,6 +8,6 @@ import com.egen.hsms.common.model.SharedResponse;
 public interface AdminServiceProxy {
 	
 	@GetMapping("/admin/user/groups")
-	public SharedResponse modules();
+	public SharedResponse updateUserInof();
 
 }

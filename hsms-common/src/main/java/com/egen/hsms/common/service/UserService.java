@@ -58,6 +58,6 @@ public class UserService {
 
 	
 	public SharedResponse modules() {
-		return adminServiceProxy.modules();
+		return adminServiceProxy.updateUserInof();
 	}
 }
