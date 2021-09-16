@@ -9,6 +9,9 @@ import com.egen.hsms.common.repository.LookupRepository;
 import com.egen.hsms.utill.common.ObjectUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
@@ -73,6 +76,8 @@ public class LookupListService {
                     lookupListDto.getSerialNo() : null);
             lookupUpdate.setDefaultInd(Objects.nonNull(lookupListDto.getDefaultInd()) ?
                     lookupListDto.getDefaultInd() : null);
+            lookupUpdate.setStatus(ObjectUtils
+                    .requireNonNullElse(lookupListDto.getStatus(), 1));
             lookupListRepository.save(lookupUpdate);
         });
     }
@@ -109,6 +114,12 @@ public class LookupListService {
         return lookupListRepository.findAllByStatus(1).stream()
                 .map(lookupList -> new ModelMapper().map(lookupList, LookupListDto.class))
                 .collect(Collectors.toList());
+    }
+
+
+    public Page<LookupList> getActiveLookupList(int page, int size) {
+        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("lookupListName"));
+        return lookupListRepository.findAll(pageRequest);
     }
 
 

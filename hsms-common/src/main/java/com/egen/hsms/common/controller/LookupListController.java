@@ -9,6 +9,7 @@ import com.egen.hsms.common.service.LookupListService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -101,6 +102,22 @@ public class LookupListController {
 
         try {
             List<LookupListDto> lookupList = lookupListService.getAllActiveLookupList();
+            return responseFactory.getResponse(lookupList);
+        } catch (Exception e) {
+            logger.error("Error in LookupList {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/setup/lookuplist")
+    public ResponseEntity<?> getLookupList(@RequestParam int page,
+                                           @RequestParam int size) {
+
+        try {
+            Page<LookupList> lookupList = lookupListService
+                    .getActiveLookupList(page, size);
             return responseFactory.getResponse(lookupList);
         } catch (Exception e) {
             logger.error("Error in LookupList {}", e.getMessage());
