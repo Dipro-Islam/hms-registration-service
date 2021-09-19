@@ -11,6 +11,9 @@ import com.egen.hsms.common.repository.ServiceUnitRepository;
 import com.egen.hsms.utill.common.RandomStringGenerator;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -161,7 +164,12 @@ public class RoomService {
 
     public List<RoomDto> getAllActiveRooms() {
         return roomRepository.findAllByStatus(1).stream()
-                .map(room -> new ModelMapper().map(room, RoomDto.class))
+                .map(room-> new ModelMapper().map(room, RoomDto.class))
                 .collect(Collectors.toList());
+    }
+
+    public Page<Room> getAllActiveRooms(int page, int size) {
+        PageRequest pageRequest = PageRequest.of(page,size, Sort.by("roomName"));
+        return roomRepository.findAllByStatus(1, pageRequest);
     }
 }

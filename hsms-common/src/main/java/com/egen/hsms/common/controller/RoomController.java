@@ -2,12 +2,14 @@ package com.egen.hsms.common.controller;
 
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.RoomDto;
+import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.RoomService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -140,8 +142,8 @@ public class RoomController {
 
         try {
             if(Objects.nonNull(page)) {
-                List<RoomDto> roomDtoList = roomService.getAllActiveRooms();
-                return responseFactory.getResponse(roomDtoList);
+                Page<Room> roomList = roomService.getAllActiveRooms(page, size);
+                return responseFactory.getResponse(roomList);
             } else {
                 List<RoomDto> roomDtoList = roomService.getAllActiveRooms();
                 return responseFactory.getResponse(roomDtoList);
