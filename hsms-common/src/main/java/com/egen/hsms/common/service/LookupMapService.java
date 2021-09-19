@@ -11,9 +11,11 @@ import com.egen.hsms.common.repository.UserRepository;
 import com.egen.hsms.utill.common.ObjectUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.support.PagedListHolder;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -137,20 +139,22 @@ public class LookupMapService {
     }
 
 
-    public List<LookupMapDto> getLookupMapList(int page, int size) {
-        Pageable paging = PageRequest.of(page - 1, size);
-        Page<LookupMap> lookupMaps = lookupMapRepository.findAllByStatus(1, paging);
-        return lookupMaps.getContent().stream()
-                .map(lookupMap -> {
-                    LookupMapDto lookupMapDto = new ModelMapper().map(lookupMap, LookupMapDto.class);
-                    lookupMapDto.setUserId(lookupMap.getMappingPk1());
-                    lookupMapDto.setRoomId(lookupMap.getMappingPk2());
-                    lookupMapDto.setRoomDto(roomRepository
-                            .findById(lookupMapDto.getRoomId())
-                            .map(room -> new ModelMapper().map(room, RoomDto.class))
-                            .orElseThrow(() -> new NotFoundException(String
-                                    .format("Room not found with id[%s]", lookupMapDto.getRoomId()))));
-                 return lookupMapDto;
-                }).collect(Collectors.toList());
+    public Page<LookupMap> getLookupMapList(int page, int size) {
+        PageRequest pageRequest = PageRequest.of(page, size);
+        Page<LookupMap> lookupMaps = lookupMapRepository.findAllByStatus(1, pageRequest);
+//        List<LookupMapDto> lookupMapDtoList = lookupMaps.getContent().stream()
+//                .map(lookupMap -> {
+//                    LookupMapDto lookupMapDto = new ModelMapper().map(lookupMap, LookupMapDto.class);
+//                    lookupMapDto.setUserId(lookupMap.getMappingPk1());
+//                    lookupMapDto.setRoomId(lookupMap.getMappingPk2());
+//                    lookupMapDto.setRoomDto(roomRepository
+//                            .findById(lookupMapDto.getRoomId())
+//                            .map(room -> new ModelMapper().map(room, RoomDto.class))
+//                            .orElseThrow(() -> new NotFoundException(String
+//                                    .format("Room not found with id[%s]", lookupMapDto.getRoomId()))));
+//                 return lookupMapDto;
+//                }).collect(Collectors.toList());
+
+        return lookupMaps;
     }
 }

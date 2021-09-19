@@ -15,6 +15,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Objects;
+
 @ApiController
 public class LookupController {
 
@@ -95,11 +97,16 @@ public class LookupController {
     }
 
 
-    @GetMapping("/setup/lookup-active/all/pagination")
-    public ResponseEntity<?> getAllActiveWithPagination(@RequestParam int page,
-                                                        @RequestParam int size) {
+    @GetMapping("/setup/lookup-active")
+    public ResponseEntity<?> getAllActive(@RequestParam(required = false) Integer page,
+                                          @RequestParam(required = false) Integer size) {
+
         try {
-            return responseFactory.getResponse(lookupService.getAllActiveLookup(page, size));
+            if (Objects.nonNull(page)) {
+                return responseFactory.getResponse(lookupService.getAllActiveLookup(page, size));
+            } else {
+                return responseFactory.getResponse(lookupService.findAllActiveLookup());
+            }
         } catch (Exception e) {
             logger.error("Error in lookup setup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);

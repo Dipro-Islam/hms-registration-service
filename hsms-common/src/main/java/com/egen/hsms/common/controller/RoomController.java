@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.List;
+import java.util.Objects;
 
 @ApiController
 public class RoomController {
@@ -133,12 +134,19 @@ public class RoomController {
     }
 
 
-    @GetMapping("/setup/room-active/all")
-    public ResponseEntity<?> getActiveList() {
+    @GetMapping("/setup/room-active")
+    public ResponseEntity<?> getActiveList(@RequestParam(required = false) Integer page,
+                                           @RequestParam(required = false) Integer size) {
 
         try {
-            List<RoomDto> roomDtoList = roomService.getAllActiveRooms();
-            return responseFactory.getResponse(roomDtoList);
+            if(Objects.nonNull(page)) {
+                List<RoomDto> roomDtoList = roomService.getAllActiveRooms();
+                return responseFactory.getResponse(roomDtoList);
+            } else {
+                List<RoomDto> roomDtoList = roomService.getAllActiveRooms();
+                return responseFactory.getResponse(roomDtoList);
+            }
+
         } catch (Exception e) {
             logger.error("Error in getting active room list {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);

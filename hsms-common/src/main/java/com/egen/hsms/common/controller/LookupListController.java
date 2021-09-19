@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.List;
+import java.util.Objects;
 
 @ApiController
 public class LookupListController {
@@ -112,13 +113,18 @@ public class LookupListController {
 
 
     @GetMapping("/setup/lookuplist")
-    public ResponseEntity<?> getLookupList(@RequestParam int page,
-                                           @RequestParam int size) {
+    public ResponseEntity<?> getLookupList(@RequestParam(required = false) Integer page,
+                                           @RequestParam(required = false) Integer size) {
 
         try {
-            Page<LookupList> lookupList = lookupListService
-                    .getActiveLookupList(page, size);
-            return responseFactory.getResponse(lookupList);
+            if(Objects.nonNull(page)) {
+                Page<LookupList> lookupList = lookupListService
+                        .getActiveLookupList(page, size);
+                return responseFactory.getResponse(lookupList);
+            } else {
+                List<LookupListDto> lookupList = lookupListService.getAllActiveLookupList();
+                return responseFactory.getResponse(lookupList);
+            }
         } catch (Exception e) {
             logger.error("Error in LookupList {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
