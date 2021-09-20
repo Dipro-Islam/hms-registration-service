@@ -4,16 +4,11 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "lookupName": "Salutation",
-  "lookupUid": "SALUTATION",
-  "lookupDescription": "SALUTATION like Mr Mrs",
+  "lookupName": "HR Type",
+  "lookupUid": "HR_TYPE",
+  "lookupDescription": "HR_TYPE",
   "sqlWhereClause": ""
 }
-
-### get lookup by id
-GET http://localhost:9710/v1/setup/lookup/9
-Accept: application/json
-Authorization: Bearer {{access_token}}
 
 ### update lookup
 PUT http://localhost:9710/v1/setup/lookup/9
@@ -26,9 +21,13 @@ Authorization: Bearer {{access_token}}
   "sqlWhereClause": ""
 }
 
-
 ### delete lookup
 DELETE http://localhost:9710/v1/setup/lookup/17
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+### get lookup by id
+GET http://localhost:9710/v1/setup/lookup/9
 Accept: application/json
 Authorization: Bearer {{access_token}}
 

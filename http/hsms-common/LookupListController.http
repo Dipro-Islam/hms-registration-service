@@ -4,9 +4,9 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "lookupListName": "Mr",
-  "lookupListDesc": "Mister",
-  "lookupId": "25",
+  "lookupListName": "Dhaka",
+  "lookupListDesc": "Dhaka",
+  "lookupId": "15",
   "lookupListParentId": null,
   "serialNo": "1",
   "defaultInd": "1",
@@ -54,10 +54,11 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 [
-  "DIVISION",
-  "RELATION",
-  "OCCUPATION",
-  "SALUTATION"
+  "SALUTATION",
+  "JOB_TYPE",
+  "JOB_TITLE",
+  "EMPLOYEE_TYPE",
+  "HR_TYPE"
 ]
 
 ### get all active lookup list by parent

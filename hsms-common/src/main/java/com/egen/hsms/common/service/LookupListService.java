@@ -152,6 +152,10 @@ public class LookupListService {
             lookupMap.put("regTypeList", getLookupListByUid(ApiConstants.REG_TYPE));
         }
 
+        if (uidList.contains(ApiConstants.DISTRICT)) {
+            lookupMap.put("districtList", getLookupListByUid(ApiConstants.DISTRICT));
+        }
+        
         if (uidList.contains(ApiConstants.NATIONALITY)) {
             lookupMap.put("nationalityList", getLookupListByUid(ApiConstants.NATIONALITY));
         }
@@ -177,7 +181,23 @@ public class LookupListService {
         }
 
         if (uidList.contains(ApiConstants.SALUTATION)) {
-            lookupMap.put("salutaion", getLookupListByUid(ApiConstants.SALUTATION));
+            lookupMap.put("salutationList", getLookupListByUid(ApiConstants.SALUTATION));
+        }
+        
+        if (uidList.contains(ApiConstants.JOB_TYPE)) {
+            lookupMap.put("jobTypeList", getLookupListByUid(ApiConstants.JOB_TYPE));
+        }
+
+        if (uidList.contains(ApiConstants.JOB_TITLE)) {
+            lookupMap.put("jobTitleList", getLookupListByUid(ApiConstants.JOB_TITLE));
+        }
+
+        if (uidList.contains(ApiConstants.EMPLOYEE_TYPE)) {
+            lookupMap.put("employeeTypeList", getLookupListByUid(ApiConstants.EMPLOYEE_TYPE));
+        }
+
+        if (uidList.contains(ApiConstants.HR_TYPE)) {
+            lookupMap.put("hrTypeList", getLookupListByUid(ApiConstants.HR_TYPE));
         }
 
 

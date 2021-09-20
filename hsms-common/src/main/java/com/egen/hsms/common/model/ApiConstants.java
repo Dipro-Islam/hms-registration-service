@@ -16,4 +16,8 @@ public class ApiConstants {
     public static final String THANA = "THANA";
     public static final String FLOOR = "FLOOR";
     public static final String SALUTATION = "SALUTATION";
+    public static final String JOB_TYPE = "JOB_TYPE";
+    public static final String JOB_TITLE = "JOB_TITLE";
+    public static final String EMPLOYEE_TYPE = "EMPLOYEE_TYPE";
+    public static final String HR_TYPE = "HR_TYPE";
 }
