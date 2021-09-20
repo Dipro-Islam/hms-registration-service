@@ -1,21 +1,29 @@
 package com.egen.hsms.common.service;
 
+import com.egen.hsms.common.controller.LookupMapController;
 import com.egen.hsms.common.dto.LookupMapDto;
 import com.egen.hsms.common.dto.RoomDto;
 import com.egen.hsms.common.entity.LookupMap;
+import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.model.SharedResponse;
+import com.egen.hsms.common.model.UserAttribute;
+import com.egen.hsms.common.proxy.AdminServiceProxy;
 import com.egen.hsms.common.repository.LookupMapRepository;
 import com.egen.hsms.common.repository.LookupRepository;
 import com.egen.hsms.common.repository.RoomRepository;
 import com.egen.hsms.common.repository.UserRepository;
 import com.egen.hsms.utill.common.ObjectUtils;
 import org.modelmapper.ModelMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.support.PagedListHolder;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -26,20 +34,28 @@ import java.util.stream.Collectors;
 @Service
 public class LookupMapService {
 
+    private static final Logger logger = LoggerFactory.getLogger(LookupMapService.class);
+
     private final LookupMapRepository lookupMapRepository;
     private final UserRepository userRepository;
     private final RoomRepository roomRepository;
     private final LookupRepository lookupRepository;
+    private final AdminServiceProxy adminServiceProxy;
+    private final JdbcTemplate jdbcTemplate;
 
     @Autowired
     public LookupMapService(LookupMapRepository lookupMapRepository,
                             UserRepository userRepository,
                             RoomRepository roomRepository,
-                            LookupRepository lookupRepository) {
+                            LookupRepository lookupRepository,
+                            AdminServiceProxy adminServiceProxy,
+                            JdbcTemplate jdbcTemplate) {
         this.lookupMapRepository = lookupMapRepository;
         this.userRepository = userRepository;
         this.roomRepository = roomRepository;
         this.lookupRepository = lookupRepository;
+        this.adminServiceProxy = adminServiceProxy;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
 
@@ -47,12 +63,18 @@ public class LookupMapService {
 
         LookupMap lookupMap = new ModelMapper().map(lookupMapDto, LookupMap.class);
 
+        Long userId = lookupMapDto.getUserId();
+        User user = userRepository.findById(userId)
+                        .orElseThrow(()-> new NotFoundException(String
+                                .format("User not found with id [%s]", userId)));
+
         validate(lookupMapDto);
-        lookupMap.setMappingPk1(lookupMapDto.getUserId());
+        lookupMap.setMappingPk1(userId);
         lookupMap.setMappingPk2(lookupMapDto.getRoomId());
         lookupMap.setStatus(ObjectUtils.requireNonNullElse(lookupMapDto.getStatus(), 1));
 
         lookupMapRepository.save(lookupMap);
+        updateUserAttribute(user);
 
     }
 
@@ -156,5 +178,26 @@ public class LookupMapService {
 //                }).collect(Collectors.toList());
 
         return lookupMaps;
+    }
+
+    private void updateUserAttribute(User user) {
+
+        List<String> units = getUserRoomList(user.getId());
+        UserAttribute attr = new UserAttribute();
+        attr.setEmailAddress(user.getEmail());
+        attr.setKeycloakUserId(user.getKeycloakUserId());
+        attr.setRooms(units);
+        SharedResponse response = adminServiceProxy.updateUserInof(attr);
+        String useruid = (String) response.getResponse();
+        logger.info("User information update on IDP for id {}", useruid);
+    }
+
+    public List<String> getUserRoomList(Long userId) {
+        String sql = "select distinct rom.room_uid from ssa_lookupmap map\n" +
+                "join ssa_room rom on map.mapping_pk_no1=rom.room_pk_no\n" +
+                "where rom.room_pk_no=?";
+        return jdbcTemplate.queryForList(sql, new Object[]{userId}).stream()
+                .map(o -> o.get("room_uid").toString())
+                .collect(Collectors.toList());
     }
 }

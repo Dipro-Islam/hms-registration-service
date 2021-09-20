@@ -51,7 +51,7 @@ public class GrantServiceUnitService {
     public Long createGrantServiceUnit(GrantServiceUnitDto grantServiceUnitDto) {
 
         GrantServiceUnit grantServiceUnit = new ModelMapper().map(grantServiceUnitDto, GrantServiceUnit.class);
-        User user = null;;
+        User user = null;
         if (Objects.nonNull(grantServiceUnitDto.getUserId())) {
             Long userId = grantServiceUnitDto.getUserId();
             Optional<User> userOptional = userRepository.findById(userId);
