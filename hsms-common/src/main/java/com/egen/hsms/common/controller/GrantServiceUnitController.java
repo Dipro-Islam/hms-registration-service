@@ -2,18 +2,21 @@ package com.egen.hsms.common.controller;
 
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.GrantServiceUnitDto;
+import com.egen.hsms.common.entity.GrantServiceUnit;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.GrantServiceUnitService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.List;
+import java.util.Objects;
 
 @ApiController
 public class GrantServiceUnitController {
@@ -101,19 +104,28 @@ public class GrantServiceUnitController {
     }
 
 
-    @GetMapping("/setup/grant-service-unit-active/all")
-    public ResponseEntity<?> getActiveList() {
+    @GetMapping("/setup/grant-service-units")
+    public ResponseEntity<?> getActiveList(@RequestParam(required = false) Integer page,
+                                           @RequestParam(required = false) Integer size) {
 
         try {
-            List<GrantServiceUnitDto> grantServiceUnitDtoList = grantServiceUnitService.getAllGrantServiceUnit();
-            return responseFactory.getResponse(grantServiceUnitDtoList);
+
+            if (Objects.nonNull(page)) {
+                Page<GrantServiceUnit> grantServiceUnitList = grantServiceUnitService
+                        .getAllGrantServiceUnit(page, size);
+                return responseFactory.getResponse(grantServiceUnitList);
+            } else {
+                List<GrantServiceUnitDto> grantServiceUnitDtoList = grantServiceUnitService
+                        .getAllGrantServiceUnit();
+                return responseFactory.getResponse(grantServiceUnitDtoList);
+            }
+
         } catch (Exception e) {
             logger.error("Error in getting active grant service unit list {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
 
     }
-
 
 
     @GetMapping("/setup/grant-service-unit/user/{userId}")

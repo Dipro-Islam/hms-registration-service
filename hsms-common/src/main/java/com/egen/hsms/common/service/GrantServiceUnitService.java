@@ -16,6 +16,8 @@ import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
@@ -185,6 +187,12 @@ public class GrantServiceUnitService {
         return grantServiceUnitRepository.findAllByStatus(1).stream()
                 .map(gsu -> new ModelMapper().map(gsu, GrantServiceUnitDto.class))
                 .collect(Collectors.toList());
+    }
+
+    public Page<GrantServiceUnit> getAllGrantServiceUnit(int page, int size) {
+        logger.info("Getting grant user service unit pageable list page {}, size {}", page, size);
+        PageRequest pageRequest = PageRequest.of(page,size);
+        return grantServiceUnitRepository.findAllByStatus(1, pageRequest);
     }
 
 
