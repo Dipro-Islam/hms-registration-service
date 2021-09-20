@@ -1,0 +1,4 @@
+### get all active lookup list by parent
+GET http://localhost:9710/v1/setup/lookup-map-active?page=0&size=100
+Accept: application/json
+Authorization: Bearer {{access_token}}

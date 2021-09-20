@@ -176,6 +176,10 @@ public class LookupListService {
             lookupMap.put("floorList", getLookupListByUid(ApiConstants.FLOOR));
         }
 
+        if (uidList.contains(ApiConstants.SALUTATION)) {
+            lookupMap.put("salutaion", getLookupListByUid(ApiConstants.SALUTATION));
+        }
+
 
         return lookupMap;
     }
