@@ -1,10 +1,12 @@
 package com.egen.hsms.common.controller;
 
 import com.egen.hsms.common.dto.ServiceUnitDto;
+import com.egen.hsms.common.entity.ServiceUnit;
 import com.egen.hsms.common.exception.NotFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +16,7 @@ import com.egen.hsms.common.service.ServiceUnitService;
 
 import javax.validation.Valid;
 import java.util.List;
+import java.util.Objects;
 
 
 @ApiController
@@ -111,12 +114,19 @@ public class ServiceUnitController {
     }
 
 
-    @GetMapping("/setup/service-unit/all/active")
-    public ResponseEntity<?> getAllActiveServiceUnit() {
+    @GetMapping("/setup/service-units")
+    public ResponseEntity<?> getAllActiveServiceUnitList(@RequestParam(required = false) Integer page,
+                                                         @RequestParam(required = false) Integer size) {
 
         try {
-            List<ServiceUnitDto> serviceUnitDtoList = serviceUnitService.getAllActiveServiceUnit();
-            return responseFactory.getResponse(serviceUnitDtoList);
+            if(Objects.nonNull(page)) {
+                Page<ServiceUnit> serviceUnits = serviceUnitService.getAllActiveServiceUnit(page, size);
+                return responseFactory.getResponse(serviceUnits);
+            } else {
+                List<ServiceUnitDto> serviceUnitDtoList = serviceUnitService.getAllActiveServiceUnit();
+                return responseFactory.getResponse(serviceUnitDtoList);
+            }
+
         } catch (Exception e) {
             logger.error("Error in lookup setup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);

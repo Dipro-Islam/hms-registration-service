@@ -12,6 +12,9 @@ import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.egen.hsms.common.entity.ServiceUnit;
@@ -59,6 +62,7 @@ public class ServiceUnitService {
         serviceUnitOptional.ifPresent(suUpdate -> {
             suUpdate.setSuParentId(Optional.ofNullable(serviceUnitDto.getSuParentId()).orElse(null));
             suUpdate.setSuName(serviceUnitDto.getSuName());
+            suUpdate.setSuUid(ObjectUtils.defaultIfNull(serviceUnitDto.getSuUid()));
             suUpdate.setReportHeader(Optional.ofNullable(serviceUnitDto.getReportHeader()).orElse(null));
             suUpdate.setSuHod(Optional.ofNullable(serviceUnitDto.getSuHod()).orElse(null));
             suUpdate.setClinicalSuInd(Optional.ofNullable(serviceUnitDto.getClinicalSuInd()).orElse(null));
@@ -110,5 +114,10 @@ public class ServiceUnitService {
                 .filter(o-> o.getStatus() == 1)
                 .map(unit -> new ModelMapper().map(unit, ServiceUnitDto.class))
                 .collect(Collectors.toList());
+    }
+
+    public Page<ServiceUnit> getAllActiveServiceUnit(Integer page, Integer size) {
+        PageRequest pageRequest = PageRequest.of(page,size, Sort.by("suName"));
+        return serviceUnitRepository.findAllByStatus(1, pageRequest);
     }
 }
