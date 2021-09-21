@@ -3,6 +3,7 @@ package com.egen.hsms.common.controller;
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.RoomDto;
 import com.egen.hsms.common.entity.Room;
+import com.egen.hsms.common.entity.RoomView;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.RoomService;
@@ -141,8 +142,9 @@ public class RoomController {
                                            @RequestParam(required = false) Integer size) {
 
         try {
+
             if(Objects.nonNull(page)) {
-                Page<Room> roomList = roomService.getAllActiveRooms(page, size);
+                Page<RoomView> roomList = roomService.getAllActiveRooms(page, size);
                 return responseFactory.getResponse(roomList);
             } else {
                 List<RoomDto> roomDtoList = roomService.getAllActiveRooms();

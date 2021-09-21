@@ -1,0 +1,1502 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGBUS (0x7) at pc=0x00007f97ad6aa6c3, pid=6442, tid=0x00007f97861f7700
+#
+# JRE version: OpenJDK Runtime Environment (8.0_292-b10) (build 1.8.0_292-8u292-b10-0ubuntu1~20.04-b10)
+# Java VM: OpenJDK 64-Bit Server VM (25.292-b10 mixed mode linux-amd64 compressed oops)
+# Problematic frame:
+# C  [libc.so.6+0x18e6c3]
+#
+# Failed to write core dump. Core dumps have been disabled. To enable core dumping, try "ulimit -c unlimited" before starting Java again
+#
+# If you would like to submit a bug report, please visit:
+#   http://bugreport.java.com/bugreport/crash.jsp
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007f96b0011800):  JavaThread "restartedMain" [_thread_in_native, id=9364, stack(0x00007f97860f7000,0x00007f97861f8000)]
+
+siginfo: si_signo: 7 (SIGBUS), si_code: 2 (BUS_ADRERR), si_addr: 0x00007f978e865000
+
+Registers:
+RAX=0x00007f96f8011002, RBX=0x00007f97a819a5e0, RCX=0x0000000000001d97, RDX=0x00000000000041fd
+RSP=0x00007f97861f4048, RBP=0x00007f97861f40c0, RSI=0x00007f978e865000, RDI=0x00007f96f8013468
+R8 =0x00007f96f8011000, R9 =0x000000000000007c, R10=0x00007f9799139a58, R11=0x00007f96f8000080
+R12=0x00000000000041fd, R13=0x00007f978e862b9a, R14=0x00007f978e862b5c, R15=0x00007f9721dcac00
+RIP=0x00007f97ad6aa6c3, EFLAGS=0x0000000000010293, CSGSFS=0x002b000000000033, ERR=0x0000000000000004
+  TRAPNO=0x000000000000000e
+
+Top of Stack: (sp=0x00007f97861f4048)
+0x00007f97861f4048:   00007f97ac21ef72 00007f97861f5170
+0x00007f97861f4058:   0000000000000000 00000000682f6e65
+0x00007f97861f4068:   0000000000000000 41fd014003030303
+0x00007f97861f4078:   0000000000000010 0000000000000140
+0x00007f97861f4088:   0000000000000000 0000000000000001
+0x00007f97861f4098:   00007f97a81c1c10 000000000000000e
+0x00007f97861f40a8:   00000000759eb968 00007f9721e039e0
+0x00007f97861f40b8:   00007f97a819a5e0 00007f97861f4110
+0x00007f97861f40c8:   00007f97ac21fa8e 0000000e011f4110
+0x00007f97861f40d8:   00007f97861f4130 0303030303030303
+0x00007f97861f40e8:   0000000000000001 000000000000000e
+0x00007f97861f40f8:   00007f97861f4130 00007f97a819a5e0
+0x00007f97861f4108:   00007f96b0011a50 00007f97861f4570
+0x00007f97861f4118:   00007f97ac21d9db 00007f96b0011800
+0x00007f97861f4128:   00007f97861f4588 6e6567652f6d6f63
+0x00007f97861f4138:   00002f736d73682f 00007f97861f4830
+0x00007f97861f4148:   00007f97ad101750 00000000000003d8
+0x00007f97861f4158:   00007f97861f4190 00007f96b0011800
+0x00007f97861f4168:   00007f97861f4950 00007f97861f48bc
+0x00007f97861f4178:   00007f97208cba88 00007f97208cb6b0
+0x00007f97861f4188:   00007f97208cb6a0 00007f97861f5290
+0x00007f97861f4198:   00007f9799473f64 00007f9799473c90
+0x00007f97861f41a8:   0000000000000000 00007f97861f5418
+0x00007f97861f41b8:   00007f97861f5290 00007f9799474170
+0x00007f97861f41c8:   00007f9700000025 00007f9799473c90
+0x00007f97861f41d8:   0000000000000000 0000000000000000
+0x00007f97861f41e8:   00007f97861f4ff0 00007f97861f5290
+0x00007f97861f41f8:   00007f9799473f64 00007f9799473c90
+0x00007f97861f4208:   0000000000000000 00007f97861f5418
+0x00007f97861f4218:   00007f97861f5290 00007f96b0011800
+0x00007f97861f4228:   00007f979911a73e 00007f97861f4930
+0x00007f97861f4238:   00007f979911a73e 00000006c8df87b0 
+
+Instructions: (pc=0x00007f97ad6aa6c3)
+0x00007f97ad6aa6a3:   2a 06 00 0f 83 25 01 00 00 48 39 f7 72 0f 74 12
+0x00007f97ad6aa6b3:   4c 8d 0c 16 4c 39 cf 0f 82 c5 01 00 00 48 89 d1
+0x00007f97ad6aa6c3:   f3 a4 c3 80 fa 10 73 17 80 fa 08 73 27 80 fa 04
+0x00007f97ad6aa6d3:   73 33 80 fa 01 77 3b 72 05 0f b6 0e 88 0f c3 c5 
+
+Register to memory mapping:
+
+RAX=0x00007f96f8011002 is an unknown value
+RBX=0x00007f97a819a5e0 is an unknown value
+RCX=0x0000000000001d97 is an unknown value
+RDX=0x00000000000041fd is an unknown value
+RSP=0x00007f97861f4048 is pointing into the stack for thread: 0x00007f96b0011800
+RBP=0x00007f97861f40c0 is pointing into the stack for thread: 0x00007f96b0011800
+RSI=0x00007f978e865000 is an unknown value
+RDI=0x00007f96f8013468 is an unknown value
+R8 =0x00007f96f8011000 is an unknown value
+R9 =0x000000000000007c is an unknown value
+R10=0x00007f9799139a58 is at entry_point+88 in (nmethod*)0x00007f9799139890
+R11=0x00007f96f8000080 is an unknown value
+R12=0x00000000000041fd is an unknown value
+R13=0x00007f978e862b9a is an unknown value
+R14=0x00007f978e862b5c is an unknown value
+R15=0x00007f9721dcac00 is an unknown value
+
+
+Stack: [0x00007f97860f7000,0x00007f97861f8000],  sp=0x00007f97861f4048,  free space=1012k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [libc.so.6+0x18e6c3]
+C  [libzip.so+0x6a8e]
+C  [libzip.so+0x49db]  Java_java_util_zip_ZipFile_getEntry+0x8b
+J 123  java.util.zip.ZipFile.getEntry(J[BZ)J (0 bytes) @ 0x00007f9799139ace [0x00007f9799139a00+0xce]
+J 120 C1 java.util.zip.ZipFile.getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry; (101 bytes) @ 0x00007f9799139f14 [0x00007f9799139dc0+0x154]
+J 220 C1 java.util.jar.JarFile.getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry; (22 bytes) @ 0x00007f979915e77c [0x00007f979915e740+0x3c]
+J 222 C1 sun.misc.URLClassPath$JarLoader.getResource(Ljava/lang/String;Z)Lsun/misc/Resource; (85 bytes) @ 0x00007f979915dc24 [0x00007f979915db60+0xc4]
+J 211 C1 sun.misc.URLClassPath$JarLoader.findResource(Ljava/lang/String;Z)Ljava/net/URL; (18 bytes) @ 0x00007f979915acf4 [0x00007f979915acc0+0x34]
+J 1268 C1 sun.misc.URLClassPath$1.next()Z (63 bytes) @ 0x00007f97992e3dec [0x00007f97992e3d80+0x6c]
+J 3730 C1 sun.misc.URLClassPath$1.hasMoreElements()Z (5 bytes) @ 0x00007f9799764ab4 [0x00007f9799764a80+0x34]
+J 3625 C1 java.net.URLClassLoader$3$1.run()Ljava/lang/Object; (5 bytes) @ 0x00007f97997318d4 [0x00007f9799731880+0x54]
+v  ~StubRoutines::call_stub
+V  [libjvm.so+0x69e095]
+V  [libjvm.so+0x75a212]  JVM_DoPrivileged+0x2b2
+J 1305  java.security.AccessController.doPrivileged(Ljava/security/PrivilegedAction;Ljava/security/AccessControlContext;)Ljava/lang/Object; (0 bytes) @ 0x00007f97992eca95 [0x00007f97992ec9c0+0xd5]
+J 2279 C1 java.net.URLClassLoader$3.next()Z (73 bytes) @ 0x00007f9799481aac [0x00007f9799481960+0x14c]
+J 2467 C1 java.net.URLClassLoader$3.hasMoreElements()Z (5 bytes) @ 0x00007f97994d16f4 [0x00007f97994d16c0+0x34]
+J 2466 C1 sun.misc.CompoundEnumeration.next()Z (58 bytes) @ 0x00007f97994d1344 [0x00007f97994d12c0+0x84]
+J 3624 C1 sun.misc.CompoundEnumeration.hasMoreElements()Z (5 bytes) @ 0x00007f97997315b4 [0x00007f9799731580+0x34]
+j  org.springframework.core.io.support.PathMatchingResourcePatternResolver.doFindAllClassPathResources(Ljava/lang/String;)Ljava/util/Set;+35
+j  org.springframework.core.io.support.PathMatchingResourcePatternResolver.findAllClassPathResources(Ljava/lang/String;)[Lorg/springframework/core/io/Resource;+19
+j  org.springframework.core.io.support.PathMatchingResourcePatternResolver.getResources(Ljava/lang/String;)[Lorg/springframework/core/io/Resource;+52
+j  org.springframework.core.io.support.PathMatchingResourcePatternResolver.findPathMatchingResources(Ljava/lang/String;)[Lorg/springframework/core/io/Resource;+17
+j  org.springframework.core.io.support.PathMatchingResourcePatternResolver.getResources(Ljava/lang/String;)[Lorg/springframework/core/io/Resource;+38
+j  org.springframework.context.support.AbstractApplicationContext.getResources(Ljava/lang/String;)[Lorg/springframework/core/io/Resource;+5
+j  org.springframework.context.support.GenericApplicationContext.getResources(Ljava/lang/String;)[Lorg/springframework/core/io/Resource;+26
+j  org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider.scanCandidateComponents(Ljava/lang/String;)Ljava/util/Set;+49
+j  org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider.findCandidateComponents(Ljava/lang/String;)Ljava/util/Set;+26
+j  org.springframework.context.annotation.ClassPathBeanDefinitionScanner.doScan([Ljava/lang/String;)Ljava/util/Set;+39
+j  org.springframework.context.annotation.ComponentScanAnnotationParser.parse(Lorg/springframework/core/annotation/AnnotationAttributes;Ljava/lang/String;)Ljava/util/Set;+478
+j  org.springframework.context.annotation.ConfigurationClassParser.doProcessConfigurationClass(Lorg/springframework/context/annotation/ConfigurationClass;Lorg/springframework/context/annotation/ConfigurationClassParser$SourceClass;Ljava/util/function/Predicate;)Lorg/springframework/context/annotation/ConfigurationClassParser$SourceClass;+213
+J 2726 C1 org.springframework.context.annotation.ConfigurationClassParser.processConfigurationClass(Lorg/springframework/context/annotation/ConfigurationClass;Ljava/util/function/Predicate;)V (129 bytes) @ 0x00007f97995538cc [0x00007f97995536a0+0x22c]
+j  org.springframework.context.annotation.ConfigurationClassParser.parse(Lorg/springframework/core/type/AnnotationMetadata;Ljava/lang/String;)V+13
+j  org.springframework.context.annotation.ConfigurationClassParser.parse(Ljava/util/Set;)V+55
+j  org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(Lorg/springframework/beans/factory/support/BeanDefinitionRegistry;)V+295
+j  org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(Lorg/springframework/beans/factory/support/BeanDefinitionRegistry;)V+107
+j  org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(Ljava/util/Collection;Lorg/springframework/beans/factory/support/BeanDefinitionRegistry;)V+28
+j  org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;Ljava/util/List;)V+229
+j  org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;)V+5
+j  org.springframework.context.support.AbstractApplicationContext.refresh()V+28
+j  org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh()V+1
+j  org.springframework.boot.SpringApplication.refresh(Lorg/springframework/context/ConfigurableApplicationContext;)V+1
+j  org.springframework.boot.SpringApplication.refresh(Lorg/springframework/context/ApplicationContext;)V+11
+j  org.springframework.boot.SpringApplication.refreshContext(Lorg/springframework/context/ConfigurableApplicationContext;)V+19
+j  org.springframework.boot.SpringApplication.run([Ljava/lang/String;)Lorg/springframework/context/ConfigurableApplicationContext;+118
+j  org.springframework.boot.SpringApplication.run([Ljava/lang/Class;[Ljava/lang/String;)Lorg/springframework/context/ConfigurableApplicationContext;+9
+j  org.springframework.boot.SpringApplication.run(Ljava/lang/Class;[Ljava/lang/String;)Lorg/springframework/context/ConfigurableApplicationContext;+9
+j  com.egen.hsms.RegistrationWebApplication.main([Ljava/lang/String;)V+3
+v  ~StubRoutines::call_stub
+V  [libjvm.so+0x69e095]
+V  [libjvm.so+0x9ffb6d]
+V  [libjvm.so+0xa00c3b]
+V  [libjvm.so+0x755682]  JVM_InvokeMethod+0x1f2
+J 2090  sun.reflect.NativeMethodAccessorImpl.invoke0(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (0 bytes) @ 0x00007f9799411d2d [0x00007f9799411c40+0xed]
+J 2089 C1 sun.reflect.NativeMethodAccessorImpl.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (104 bytes) @ 0x00007f979941308c [0x00007f9799412ce0+0x3ac]
+J 1770 C1 sun.reflect.DelegatingMethodAccessorImpl.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (10 bytes) @ 0x00007f97993a2044 [0x00007f97993a2000+0x44]
+J 1769 C1 java.lang.reflect.Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (62 bytes) @ 0x00007f97993a1c24 [0x00007f97993a1b20+0x104]
+j  org.springframework.boot.devtools.restart.RestartLauncher.run()V+42
+v  ~StubRoutines::call_stub
+V  [libjvm.so+0x69e095]
+V  [libjvm.so+0x69b80f]
+V  [libjvm.so+0x69bdf4]
+V  [libjvm.so+0x747890]
+V  [libjvm.so+0xada790]
+V  [libjvm.so+0xadaae2]
+V  [libjvm.so+0x97d790]
+C  [libpthread.so.0+0x9609]  start_thread+0xd9
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+J 123  java.util.zip.ZipFile.getEntry(J[BZ)J (0 bytes) @ 0x00007f9799139a58 [0x00007f9799139a00+0x58]
+J 120 C1 java.util.zip.ZipFile.getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry; (101 bytes) @ 0x00007f9799139f14 [0x00007f9799139dc0+0x154]
+J 220 C1 java.util.jar.JarFile.getEntry(Ljava/lang/String;)Ljava/util/zip/ZipEntry; (22 bytes) @ 0x00007f979915e77c [0x00007f979915e740+0x3c]
+J 222 C1 sun.misc.URLClassPath$JarLoader.getResource(Ljava/lang/String;Z)Lsun/misc/Resource; (85 bytes) @ 0x00007f979915dc24 [0x00007f979915db60+0xc4]
+J 211 C1 sun.misc.URLClassPath$JarLoader.findResource(Ljava/lang/String;Z)Ljava/net/URL; (18 bytes) @ 0x00007f979915acf4 [0x00007f979915acc0+0x34]
+J 1268 C1 sun.misc.URLClassPath$1.next()Z (63 bytes) @ 0x00007f97992e3dec [0x00007f97992e3d80+0x6c]
+J 3730 C1 sun.misc.URLClassPath$1.hasMoreElements()Z (5 bytes) @ 0x00007f9799764ab4 [0x00007f9799764a80+0x34]
+J 3625 C1 java.net.URLClassLoader$3$1.run()Ljava/lang/Object; (5 bytes) @ 0x00007f97997318d4 [0x00007f9799731880+0x54]
+v  ~StubRoutines::call_stub
+J 1305  java.security.AccessController.doPrivileged(Ljava/security/PrivilegedAction;Ljava/security/AccessControlContext;)Ljava/lang/Object; (0 bytes) @ 0x00007f97992eca23 [0x00007f97992ec9c0+0x63]
+J 2279 C1 java.net.URLClassLoader$3.next()Z (73 bytes) @ 0x00007f9799481aac [0x00007f9799481960+0x14c]
+J 2467 C1 java.net.URLClassLoader$3.hasMoreElements()Z (5 bytes) @ 0x00007f97994d16f4 [0x00007f97994d16c0+0x34]
+J 2466 C1 sun.misc.CompoundEnumeration.next()Z (58 bytes) @ 0x00007f97994d1344 [0x00007f97994d12c0+0x84]
+J 3624 C1 sun.misc.CompoundEnumeration.hasMoreElements()Z (5 bytes) @ 0x00007f97997315b4 [0x00007f9799731580+0x34]
+j  org.springframework.core.io.support.PathMatchingResourcePatternResolver.doFindAllClassPathResources(Ljava/lang/String;)Ljava/util/Set;+35
+j  org.springframework.core.io.support.PathMatchingResourcePatternResolver.findAllClassPathResources(Ljava/lang/String;)[Lorg/springframework/core/io/Resource;+19
+j  org.springframework.core.io.support.PathMatchingResourcePatternResolver.getResources(Ljava/lang/String;)[Lorg/springframework/core/io/Resource;+52
+j  org.springframework.core.io.support.PathMatchingResourcePatternResolver.findPathMatchingResources(Ljava/lang/String;)[Lorg/springframework/core/io/Resource;+17
+j  org.springframework.core.io.support.PathMatchingResourcePatternResolver.getResources(Ljava/lang/String;)[Lorg/springframework/core/io/Resource;+38
+j  org.springframework.context.support.AbstractApplicationContext.getResources(Ljava/lang/String;)[Lorg/springframework/core/io/Resource;+5
+j  org.springframework.context.support.GenericApplicationContext.getResources(Ljava/lang/String;)[Lorg/springframework/core/io/Resource;+26
+j  org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider.scanCandidateComponents(Ljava/lang/String;)Ljava/util/Set;+49
+j  org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider.findCandidateComponents(Ljava/lang/String;)Ljava/util/Set;+26
+j  org.springframework.context.annotation.ClassPathBeanDefinitionScanner.doScan([Ljava/lang/String;)Ljava/util/Set;+39
+j  org.springframework.context.annotation.ComponentScanAnnotationParser.parse(Lorg/springframework/core/annotation/AnnotationAttributes;Ljava/lang/String;)Ljava/util/Set;+478
+j  org.springframework.context.annotation.ConfigurationClassParser.doProcessConfigurationClass(Lorg/springframework/context/annotation/ConfigurationClass;Lorg/springframework/context/annotation/ConfigurationClassParser$SourceClass;Ljava/util/function/Predicate;)Lorg/springframework/context/annotation/ConfigurationClassParser$SourceClass;+213
+J 2726 C1 org.springframework.context.annotation.ConfigurationClassParser.processConfigurationClass(Lorg/springframework/context/annotation/ConfigurationClass;Ljava/util/function/Predicate;)V (129 bytes) @ 0x00007f97995538cc [0x00007f97995536a0+0x22c]
+j  org.springframework.context.annotation.ConfigurationClassParser.parse(Lorg/springframework/core/type/AnnotationMetadata;Ljava/lang/String;)V+13
+j  org.springframework.context.annotation.ConfigurationClassParser.parse(Ljava/util/Set;)V+55
+j  org.springframework.context.annotation.ConfigurationClassPostProcessor.processConfigBeanDefinitions(Lorg/springframework/beans/factory/support/BeanDefinitionRegistry;)V+295
+j  org.springframework.context.annotation.ConfigurationClassPostProcessor.postProcessBeanDefinitionRegistry(Lorg/springframework/beans/factory/support/BeanDefinitionRegistry;)V+107
+j  org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanDefinitionRegistryPostProcessors(Ljava/util/Collection;Lorg/springframework/beans/factory/support/BeanDefinitionRegistry;)V+28
+j  org.springframework.context.support.PostProcessorRegistrationDelegate.invokeBeanFactoryPostProcessors(Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;Ljava/util/List;)V+229
+j  org.springframework.context.support.AbstractApplicationContext.invokeBeanFactoryPostProcessors(Lorg/springframework/beans/factory/config/ConfigurableListableBeanFactory;)V+5
+j  org.springframework.context.support.AbstractApplicationContext.refresh()V+28
+j  org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh()V+1
+j  org.springframework.boot.SpringApplication.refresh(Lorg/springframework/context/ConfigurableApplicationContext;)V+1
+j  org.springframework.boot.SpringApplication.refresh(Lorg/springframework/context/ApplicationContext;)V+11
+j  org.springframework.boot.SpringApplication.refreshContext(Lorg/springframework/context/ConfigurableApplicationContext;)V+19
+j  org.springframework.boot.SpringApplication.run([Ljava/lang/String;)Lorg/springframework/context/ConfigurableApplicationContext;+118
+j  org.springframework.boot.SpringApplication.run([Ljava/lang/Class;[Ljava/lang/String;)Lorg/springframework/context/ConfigurableApplicationContext;+9
+j  org.springframework.boot.SpringApplication.run(Ljava/lang/Class;[Ljava/lang/String;)Lorg/springframework/context/ConfigurableApplicationContext;+9
+j  com.egen.hsms.RegistrationWebApplication.main([Ljava/lang/String;)V+3
+v  ~StubRoutines::call_stub
+J 2090  sun.reflect.NativeMethodAccessorImpl.invoke0(Ljava/lang/reflect/Method;Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (0 bytes) @ 0x00007f9799411cb7 [0x00007f9799411c40+0x77]
+J 2089 C1 sun.reflect.NativeMethodAccessorImpl.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (104 bytes) @ 0x00007f979941308c [0x00007f9799412ce0+0x3ac]
+J 1770 C1 sun.reflect.DelegatingMethodAccessorImpl.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (10 bytes) @ 0x00007f97993a2044 [0x00007f97993a2000+0x44]
+J 1769 C1 java.lang.reflect.Method.invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object; (62 bytes) @ 0x00007f97993a1c24 [0x00007f97993a1b20+0x104]
+j  org.springframework.boot.devtools.restart.RestartLauncher.run()V+42
+v  ~StubRoutines::call_stub
+
+---------------  P R O C E S S  ---------------
+
+Java Threads: ( => current thread )
+=>0x00007f96b0011800 JavaThread "restartedMain" [_thread_in_native, id=9364, stack(0x00007f97860f7000,0x00007f97861f8000)]
+  0x00007f96f4001800 JavaThread "Thread-8" [_thread_blocked, id=9344, stack(0x00007f9784ce5000,0x00007f9784de6000)]
+  0x00007f97a8016000 JavaThread "DestroyJavaVM" [_thread_blocked, id=6444, stack(0x00007f97ac288000,0x00007f97ac388000)]
+  0x00007f9721cea800 JavaThread "Live Reload Server" daemon [_thread_in_native, id=6478, stack(0x00007f9786cf9000,0x00007f9786dfa000)]
+  0x00007f97a80ed000 JavaThread "Service Thread" daemon [_thread_blocked, id=6463, stack(0x00007f978e9c5000,0x00007f978eac6000)]
+  0x00007f97a80da000 JavaThread "C1 CompilerThread3" daemon [_thread_blocked, id=6462, stack(0x00007f978eac7000,0x00007f978ebc7000)]
+  0x00007f97a80d8000 JavaThread "C2 CompilerThread2" daemon [_thread_blocked, id=6461, stack(0x00007f978ebc8000,0x00007f978ecc8000)]
+  0x00007f97a80d6000 JavaThread "C2 CompilerThread1" daemon [_thread_blocked, id=6460, stack(0x00007f978ecc9000,0x00007f978edc9000)]
+  0x00007f97a80d3000 JavaThread "C2 CompilerThread0" daemon [_thread_blocked, id=6459, stack(0x00007f978edca000,0x00007f978eeca000)]
+  0x00007f97a80cd800 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=6458, stack(0x00007f978eeca000,0x00007f978efcb000)]
+  0x00007f97a809e800 JavaThread "Finalizer" daemon [_thread_blocked, id=6457, stack(0x00007f978fdfe000,0x00007f978feff000)]
+  0x00007f97a809a000 JavaThread "Reference Handler" daemon [_thread_blocked, id=6456, stack(0x00007f978feff000,0x00007f9790000000)]
+
+Other Threads:
+  0x00007f97a8090800 VMThread [stack: 0x00007f97940a7000,0x00007f97941a7000] [id=6455]
+  0x00007f97a80f0000 WatcherThread [stack: 0x00007f978e8c5000,0x00007f978e9c5000] [id=6464]
+
+VM state:not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+heap address: 0x00000006c8a00000, size: 3958 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 3
+Compressed class space size: 1073741824 Address: 0x00000007c0000000
+
+Heap:
+ PSYoungGen      total 676352K, used 38096K [0x000000076d900000, 0x0000000798a80000, 0x00000007c0000000)
+  eden space 648192K, 5% used [0x000000076d900000,0x000000076fe34360,0x0000000795200000)
+  from space 28160K, 0% used [0x0000000796e00000,0x0000000796e00000,0x0000000798980000)
+  to   space 28672K, 0% used [0x0000000795200000,0x0000000795200000,0x0000000796e00000)
+ ParOldGen       total 230400K, used 44000K [0x00000006c8a00000, 0x00000006d6b00000, 0x000000076d900000)
+  object space 230400K, 19% used [0x00000006c8a00000,0x00000006cb4f8270,0x00000006d6b00000)
+ Metaspace       used 74791K, capacity 79428K, committed 79872K, reserved 1118208K
+  class space    used 10636K, capacity 11434K, committed 11520K, reserved 1048576K
+
+Card table byte_map: [0x00007f9798484000,0x00007f9798c40000] byte_map_base: 0x00007f9794e3f000
+
+Marking Bits: (ParMarkBitMap*) 0x00007f97ad4b86c0
+ Begin Bits: [0x00007f9758450000, 0x00007f975c228000)
+ End Bits:   [0x00007f975c228000, 0x00007f9760000000)
+
+Polling page: 0x00007f97ad761000
+
+CodeCache: size=245760Kb used=14146Kb max_used=14146Kb free=231613Kb
+ bounds [0x00007f9799000000, 0x00007f9799de0000, 0x00007f97a8000000]
+ total_blobs=8517 nmethods=7909 adapters=519
+ compilation: enabled
+
+Compilation events (10 events):
+Event: 1288.915 Thread 0x00007f97a80da000 8114       1       org.springframework.core.annotation.AnnotationTypeMapping$MirrorSets$MirrorSet::update (67 bytes)
+Event: 1288.915 Thread 0x00007f97a80da000 nmethod 8114 0x00007f9799dd5050 code [0x00007f9799dd51c0, 0x00007f9799dd5370]
+Event: 1288.915 Thread 0x00007f97a80da000 8115       1       org.springframework.core.annotation.TypeMappedAnnotation::createIfPossible (15 bytes)
+Event: 1288.915 Thread 0x00007f97a80da000 nmethod 8115 0x00007f9799dd54d0 code [0x00007f9799dd5640, 0x00007f9799dd5768]
+Event: 1288.915 Thread 0x00007f97a80da000 8116   !   1       com.sun.proxy.$Proxy40::annotationType (29 bytes)
+Event: 1288.915 Thread 0x00007f97a80da000 nmethod 8116 0x00007f9799dd5810 code [0x00007f9799dd59a0, 0x00007f9799dd5bd8]
+Event: 1288.915 Thread 0x00007f97a80da000 8117       1       org.springframework.boot.logging.DeferredLog::logTo (102 bytes)
+Event: 1288.915 Thread 0x00007f97a80da000 nmethod 8117 0x00007f9799dd5d10 code [0x00007f9799dd5ec0, 0x00007f9799dd6158]
+Event: 1288.915 Thread 0x00007f97a80da000 8118       1       org.apache.commons.logging.LogAdapter$Slf4jLocationAwareLog::trace (46 bytes)
+Event: 1288.916 Thread 0x00007f97a80da000 nmethod 8118 0x00007f9799dd6310 code [0x00007f9799dd64c0, 0x00007f9799dd6838]
+
+GC Heap History (10 events):
+Event: 3.852 GC heap before
+{Heap before GC invocations=10 (full 2):
+ PSYoungGen      total 407040K, used 282761K [0x000000076d900000, 0x0000000792600000, 0x00000007c0000000)
+  eden space 387584K, 67% used [0x000000076d900000,0x000000077da264b0,0x0000000785380000)
+  from space 19456K, 99% used [0x0000000785380000,0x000000078667c020,0x0000000786680000)
+  to   space 23040K, 0% used [0x0000000790f80000,0x0000000790f80000,0x0000000792600000)
+ ParOldGen       total 168448K, used 24846K [0x00000006c8a00000, 0x00000006d2e80000, 0x000000076d900000)
+  object space 168448K, 14% used [0x00000006c8a00000,0x00000006ca243b98,0x00000006d2e80000)
+ Metaspace       used 55702K, capacity 58902K, committed 59028K, reserved 1099776K
+  class space    used 7874K, capacity 8429K, committed 8448K, reserved 1048576K
+Event: 3.860 GC heap after
+Heap after GC invocations=10 (full 2):
+ PSYoungGen      total 566272K, used 19270K [0x000000076d900000, 0x0000000792280000, 0x00000007c0000000)
+  eden space 546816K, 0% used [0x000000076d900000,0x000000076d900000,0x000000078ef00000)
+  from space 19456K, 99% used [0x0000000790f80000,0x0000000792251880,0x0000000792280000)
+  to   space 24576K, 0% used [0x000000078f280000,0x000000078f280000,0x0000000790a80000)
+ ParOldGen       total 168448K, used 24854K [0x00000006c8a00000, 0x00000006d2e80000, 0x000000076d900000)
+  object space 168448K, 14% used [0x00000006c8a00000,0x00000006ca245b98,0x00000006d2e80000)
+ Metaspace       used 55702K, capacity 58902K, committed 59028K, reserved 1099776K
+  class space    used 7874K, capacity 8429K, committed 8448K, reserved 1048576K
+}
+Event: 3.860 GC heap before
+{Heap before GC invocations=11 (full 3):
+ PSYoungGen      total 566272K, used 19270K [0x000000076d900000, 0x0000000792280000, 0x00000007c0000000)
+  eden space 546816K, 0% used [0x000000076d900000,0x000000076d900000,0x000000078ef00000)
+  from space 19456K, 99% used [0x0000000790f80000,0x0000000792251880,0x0000000792280000)
+  to   space 24576K, 0% used [0x000000078f280000,0x000000078f280000,0x0000000790a80000)
+ ParOldGen       total 168448K, used 24854K [0x00000006c8a00000, 0x00000006d2e80000, 0x000000076d900000)
+  object space 168448K, 14% used [0x00000006c8a00000,0x00000006ca245b98,0x00000006d2e80000)
+ Metaspace       used 55702K, capacity 58902K, committed 59028K, reserved 1099776K
+  class space    used 7874K, capacity 8429K, committed 8448K, reserved 1048576K
+Event: 3.929 GC heap after
+Heap after GC invocations=11 (full 3):
+ PSYoungGen      total 566272K, used 0K [0x000000076d900000, 0x0000000792280000, 0x00000007c0000000)
+  eden space 546816K, 0% used [0x000000076d900000,0x000000076d900000,0x000000078ef00000)
+  from space 19456K, 0% used [0x0000000790f80000,0x0000000790f80000,0x0000000792280000)
+  to   space 24576K, 0% used [0x000000078f280000,0x000000078f280000,0x0000000790a80000)
+ ParOldGen       total 230400K, used 33443K [0x00000006c8a00000, 0x00000006d6b00000, 0x000000076d900000)
+  object space 230400K, 14% used [0x00000006c8a00000,0x00000006caaa8cf0,0x00000006d6b00000)
+ Metaspace       used 55698K, capacity 58896K, committed 59028K, reserved 1099776K
+  class space    used 7874K, capacity 8428K, committed 8448K, reserved 1048576K
+}
+Event: 353.980 GC heap before
+{Heap before GC invocations=12 (full 3):
+ PSYoungGen      total 566272K, used 546816K [0x000000076d900000, 0x0000000792280000, 0x00000007c0000000)
+  eden space 546816K, 100% used [0x000000076d900000,0x000000078ef00000,0x000000078ef00000)
+  from space 19456K, 0% used [0x0000000790f80000,0x0000000790f80000,0x0000000792280000)
+  to   space 24576K, 0% used [0x000000078f280000,0x000000078f280000,0x0000000790a80000)
+ ParOldGen       total 230400K, used 33443K [0x00000006c8a00000, 0x00000006d6b00000, 0x000000076d900000)
+  object space 230400K, 14% used [0x00000006c8a00000,0x00000006caaa8cf0,0x00000006d6b00000)
+ Metaspace       used 69137K, capacity 73512K, committed 73600K, reserved 1112064K
+  class space    used 9869K, capacity 10616K, committed 10624K, reserved 1048576K
+Event: 353.993 GC heap after
+Heap after GC invocations=12 (full 3):
+ PSYoungGen      total 574976K, used 24420K [0x000000076d900000, 0x0000000798980000, 0x00000007c0000000)
+  eden space 550400K, 0% used [0x000000076d900000,0x000000076d900000,0x000000078f280000)
+  from space 24576K, 99% used [0x000000078f280000,0x0000000790a59210,0x0000000790a80000)
+  to   space 28160K, 0% used [0x0000000796e00000,0x0000000796e00000,0x0000000798980000)
+ ParOldGen       total 230400K, used 33451K [0x00000006c8a00000, 0x00000006d6b00000, 0x000000076d900000)
+  object space 230400K, 14% used [0x00000006c8a00000,0x00000006caaaacf0,0x00000006d6b00000)
+ Metaspace       used 69137K, capacity 73512K, committed 73600K, reserved 1112064K
+  class space    used 9869K, capacity 10616K, committed 10624K, reserved 1048576K
+}
+Event: 1288.550 GC heap before
+{Heap before GC invocations=13 (full 3):
+ PSYoungGen      total 574976K, used 329654K [0x000000076d900000, 0x0000000798980000, 0x00000007c0000000)
+  eden space 550400K, 55% used [0x000000076d900000,0x0000000780314770,0x000000078f280000)
+  from space 24576K, 99% used [0x000000078f280000,0x0000000790a59210,0x0000000790a80000)
+  to   space 28160K, 0% used [0x0000000796e00000,0x0000000796e00000,0x0000000798980000)
+ ParOldGen       total 230400K, used 33451K [0x00000006c8a00000, 0x00000006d6b00000, 0x000000076d900000)
+  object space 230400K, 14% used [0x00000006c8a00000,0x00000006caaaacf0,0x00000006d6b00000)
+ Metaspace       used 74853K, capacity 79588K, committed 79872K, reserved 1118208K
+  class space    used 10657K, capacity 11469K, committed 11520K, reserved 1048576K
+Event: 1288.557 GC heap after
+Heap after GC invocations=13 (full 3):
+ PSYoungGen      total 676352K, used 19356K [0x000000076d900000, 0x0000000798a80000, 0x00000007c0000000)
+  eden space 648192K, 0% used [0x000000076d900000,0x000000076d900000,0x0000000795200000)
+  from space 28160K, 68% used [0x0000000796e00000,0x00000007980e72b0,0x0000000798980000)
+  to   space 28672K, 0% used [0x0000000795200000,0x0000000795200000,0x0000000796e00000)
+ ParOldGen       total 230400K, used 33459K [0x00000006c8a00000, 0x00000006d6b00000, 0x000000076d900000)
+  object space 230400K, 14% used [0x00000006c8a00000,0x00000006caaaccf0,0x00000006d6b00000)
+ Metaspace       used 74853K, capacity 79588K, committed 79872K, reserved 1118208K
+  class space    used 10657K, capacity 11469K, committed 11520K, reserved 1048576K
+}
+Event: 1288.557 GC heap before
+{Heap before GC invocations=14 (full 4):
+ PSYoungGen      total 676352K, used 19356K [0x000000076d900000, 0x0000000798a80000, 0x00000007c0000000)
+  eden space 648192K, 0% used [0x000000076d900000,0x000000076d900000,0x0000000795200000)
+  from space 28160K, 68% used [0x0000000796e00000,0x00000007980e72b0,0x0000000798980000)
+  to   space 28672K, 0% used [0x0000000795200000,0x0000000795200000,0x0000000796e00000)
+ ParOldGen       total 230400K, used 33459K [0x00000006c8a00000, 0x00000006d6b00000, 0x000000076d900000)
+  object space 230400K, 14% used [0x00000006c8a00000,0x00000006caaaccf0,0x00000006d6b00000)
+ Metaspace       used 74853K, capacity 79588K, committed 79872K, reserved 1118208K
+  class space    used 10657K, capacity 11469K, committed 11520K, reserved 1048576K
+Event: 1288.690 GC heap after
+Heap after GC invocations=14 (full 4):
+ PSYoungGen      total 676352K, used 0K [0x000000076d900000, 0x0000000798a80000, 0x00000007c0000000)
+  eden space 648192K, 0% used [0x000000076d900000,0x000000076d900000,0x0000000795200000)
+  from space 28160K, 0% used [0x0000000796e00000,0x0000000796e00000,0x0000000798980000)
+  to   space 28672K, 0% used [0x0000000795200000,0x0000000795200000,0x0000000796e00000)
+ ParOldGen       total 230400K, used 44000K [0x00000006c8a00000, 0x00000006d6b00000, 0x000000076d900000)
+  object space 230400K, 19% used [0x00000006c8a00000,0x00000006cb4f8270,0x00000006d6b00000)
+ Metaspace       used 74780K, capacity 79404K, committed 79872K, reserved 1118208K
+  class space    used 10633K, capacity 11429K, committed 11520K, reserved 1048576K
+}
+
+Deoptimization events (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (10 events):
+Event: 1288.891 Thread 0x00007f96b0011800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076f27ec88) thrown at [/build/openjdk-8-4TqvnK/openjdk-8-8u292-b10/src/hotspot/src/share/vm/runtime/sharedRuntime.cpp, line 609]
+Event: 1288.906 Thread 0x00007f96b0011800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076fa5acc0) thrown at [/build/openjdk-8-4TqvnK/openjdk-8-8u292-b10/src/hotspot/src/share/vm/runtime/sharedRuntime.cpp, line 609]
+Event: 1288.906 Thread 0x00007f96b0011800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076fa72318) thrown at [/build/openjdk-8-4TqvnK/openjdk-8-8u292-b10/src/hotspot/src/share/vm/runtime/sharedRuntime.cpp, line 609]
+Event: 1288.906 Thread 0x00007f96b0011800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076fa770a0) thrown at [/build/openjdk-8-4TqvnK/openjdk-8-8u292-b10/src/hotspot/src/share/vm/runtime/sharedRuntime.cpp, line 609]
+Event: 1288.906 Thread 0x00007f96b0011800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076fa7b7c8) thrown at [/build/openjdk-8-4TqvnK/openjdk-8-8u292-b10/src/hotspot/src/share/vm/runtime/sharedRuntime.cpp, line 609]
+Event: 1288.906 Thread 0x00007f96b0011800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076fa93a38) thrown at [/build/openjdk-8-4TqvnK/openjdk-8-8u292-b10/src/hotspot/src/share/vm/runtime/sharedRuntime.cpp, line 609]
+Event: 1288.907 Thread 0x00007f96b0011800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076fad6228) thrown at [/build/openjdk-8-4TqvnK/openjdk-8-8u292-b10/src/hotspot/src/share/vm/runtime/sharedRuntime.cpp, line 609]
+Event: 1288.907 Thread 0x00007f96b0011800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076fafd728) thrown at [/build/openjdk-8-4TqvnK/openjdk-8-8u292-b10/src/hotspot/src/share/vm/runtime/sharedRuntime.cpp, line 609]
+Event: 1288.912 Thread 0x00007f96b0011800 Exception <a 'java/lang/ArrayIndexOutOfBoundsException'> (0x000000076fccba10) thrown at [/build/openjdk-8-4TqvnK/openjdk-8-8u292-b10/src/hotspot/src/share/vm/runtime/sharedRuntime.cpp, line 609]
+Event: 1288.913 Thread 0x00007f96b0011800 Exception <a 'java/net/ConnectException'> (0x000000076fcd2ca0) thrown at [/build/openjdk-8-4TqvnK/openjdk-8-8u292-b10/src/hotspot/src/share/vm/prims/jni.cpp, line 711]
+
+Events (10 events):
+Event: 1288.914 loading class groovy/lang$MetaClass
+Event: 1288.914 loading class groovy/lang$MetaClass done
+Event: 1288.914 loading class groovy/lang/MetaClass
+Event: 1288.914 loading class groovy/lang/MetaClass done
+Event: 1288.914 loading class groovy/lang$MetaClass
+Event: 1288.914 loading class groovy/lang$MetaClass done
+Event: 1288.915 loading class groovy/lang/MetaClass
+Event: 1288.915 loading class groovy/lang/MetaClass done
+Event: 1288.915 loading class groovy/lang$MetaClass
+Event: 1288.915 loading class groovy/lang$MetaClass done
+
+
+Dynamic libraries:
+6c8a00000-6d6b00000 rw-p 00000000 00:00 0 
+6d6b00000-76d900000 ---p 00000000 00:00 0 
+76d900000-798a80000 rw-p 00000000 00:00 0 
+798a80000-7c0000000 ---p 00000000 00:00 0 
+7c0000000-7c0b40000 rw-p 00000000 00:00 0 
+7c0b40000-800000000 ---p 00000000 00:00 0 
+563847086000-563847087000 r--p 00000000 103:02 29231603                  /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
+563847087000-563847088000 r-xp 00001000 103:02 29231603                  /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
+563847088000-563847089000 r--p 00002000 103:02 29231603                  /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
+563847089000-56384708a000 r--p 00002000 103:02 29231603                  /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
+56384708a000-56384708b000 rw-p 00003000 103:02 29231603                  /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
+563848d04000-563848d25000 rw-p 00000000 00:00 0                          [heap]
+7f96ac000000-7f96ac021000 rw-p 00000000 00:00 0 
+7f96ac021000-7f96b0000000 ---p 00000000 00:00 0 
+7f96b0000000-7f96b0021000 rw-p 00000000 00:00 0 
+7f96b0021000-7f96b4000000 ---p 00000000 00:00 0 
+7f96b4000000-7f96b4021000 rw-p 00000000 00:00 0 
+7f96b4021000-7f96b8000000 ---p 00000000 00:00 0 
+7f96b8000000-7f96b8021000 rw-p 00000000 00:00 0 
+7f96b8021000-7f96bc000000 ---p 00000000 00:00 0 
+7f96bc000000-7f96bc021000 rw-p 00000000 00:00 0 
+7f96bc021000-7f96c0000000 ---p 00000000 00:00 0 
+7f96c0000000-7f96c0021000 rw-p 00000000 00:00 0 
+7f96c0021000-7f96c4000000 ---p 00000000 00:00 0 
+7f96c4000000-7f96c4108000 rw-p 00000000 00:00 0 
+7f96c4108000-7f96c8000000 ---p 00000000 00:00 0 
+7f96c8000000-7f96c8021000 rw-p 00000000 00:00 0 
+7f96c8021000-7f96cc000000 ---p 00000000 00:00 0 
+7f96cc000000-7f96cc088000 rw-p 00000000 00:00 0 
+7f96cc088000-7f96d0000000 ---p 00000000 00:00 0 
+7f96d0000000-7f96d010d000 rw-p 00000000 00:00 0 
+7f96d010d000-7f96d4000000 ---p 00000000 00:00 0 
+7f96d4000000-7f96d4022000 rw-p 00000000 00:00 0 
+7f96d4022000-7f96d8000000 ---p 00000000 00:00 0 
+7f96d8000000-7f96d8022000 rw-p 00000000 00:00 0 
+7f96d8022000-7f96dc000000 ---p 00000000 00:00 0 
+7f96dc000000-7f96dc021000 rw-p 00000000 00:00 0 
+7f96dc021000-7f96e0000000 ---p 00000000 00:00 0 
+7f96e0000000-7f96e0021000 rw-p 00000000 00:00 0 
+7f96e0021000-7f96e4000000 ---p 00000000 00:00 0 
+7f96e4000000-7f96e4021000 rw-p 00000000 00:00 0 
+7f96e4021000-7f96e8000000 ---p 00000000 00:00 0 
+7f96e8000000-7f96e8021000 rw-p 00000000 00:00 0 
+7f96e8021000-7f96ec000000 ---p 00000000 00:00 0 
+7f96ec000000-7f96ec021000 rw-p 00000000 00:00 0 
+7f96ec021000-7f96f0000000 ---p 00000000 00:00 0 
+7f96f0000000-7f96f0021000 rw-p 00000000 00:00 0 
+7f96f0021000-7f96f4000000 ---p 00000000 00:00 0 
+7f96f4000000-7f96f4021000 rw-p 00000000 00:00 0 
+7f96f4021000-7f96f8000000 ---p 00000000 00:00 0 
+7f96f8000000-7f96f8040000 rw-p 00000000 00:00 0 
+7f96f8040000-7f96fc000000 ---p 00000000 00:00 0 
+7f96fc000000-7f96fc021000 rw-p 00000000 00:00 0 
+7f96fc021000-7f9700000000 ---p 00000000 00:00 0 
+7f9700000000-7f9700021000 rw-p 00000000 00:00 0 
+7f9700021000-7f9704000000 ---p 00000000 00:00 0 
+7f9704000000-7f9704021000 rw-p 00000000 00:00 0 
+7f9704021000-7f9708000000 ---p 00000000 00:00 0 
+7f9708000000-7f9708021000 rw-p 00000000 00:00 0 
+7f9708021000-7f970c000000 ---p 00000000 00:00 0 
+7f970c000000-7f970c021000 rw-p 00000000 00:00 0 
+7f970c021000-7f9710000000 ---p 00000000 00:00 0 
+7f9710000000-7f9710021000 rw-p 00000000 00:00 0 
+7f9710021000-7f9714000000 ---p 00000000 00:00 0 
+7f9714000000-7f9714312000 rw-p 00000000 00:00 0 
+7f9714312000-7f9718000000 ---p 00000000 00:00 0 
+7f9718000000-7f9718021000 rw-p 00000000 00:00 0 
+7f9718021000-7f971c000000 ---p 00000000 00:00 0 
+7f971c000000-7f971c021000 rw-p 00000000 00:00 0 
+7f971c021000-7f9720000000 ---p 00000000 00:00 0 
+7f9720000000-7f97220fd000 rw-p 00000000 00:00 0 
+7f97220fd000-7f9724000000 ---p 00000000 00:00 0 
+7f9724000000-7f9724021000 rw-p 00000000 00:00 0 
+7f9724021000-7f9728000000 ---p 00000000 00:00 0 
+7f9728000000-7f9728021000 rw-p 00000000 00:00 0 
+7f9728021000-7f972c000000 ---p 00000000 00:00 0 
+7f972c000000-7f972c021000 rw-p 00000000 00:00 0 
+7f972c021000-7f9730000000 ---p 00000000 00:00 0 
+7f9730000000-7f97308c4000 rw-p 00000000 00:00 0 
+7f97308c4000-7f9734000000 ---p 00000000 00:00 0 
+7f9734000000-7f973404e000 rw-p 00000000 00:00 0 
+7f973404e000-7f9738000000 ---p 00000000 00:00 0 
+7f9738000000-7f9738021000 rw-p 00000000 00:00 0 
+7f9738021000-7f973c000000 ---p 00000000 00:00 0 
+7f973c000000-7f973c021000 rw-p 00000000 00:00 0 
+7f973c021000-7f9740000000 ---p 00000000 00:00 0 
+7f9740000000-7f9740021000 rw-p 00000000 00:00 0 
+7f9740021000-7f9744000000 ---p 00000000 00:00 0 
+7f9744000000-7f9744062000 rw-p 00000000 00:00 0 
+7f9744062000-7f9748000000 ---p 00000000 00:00 0 
+7f9748000000-7f9748021000 rw-p 00000000 00:00 0 
+7f9748021000-7f974c000000 ---p 00000000 00:00 0 
+7f974c000000-7f974c021000 rw-p 00000000 00:00 0 
+7f974c021000-7f9750000000 ---p 00000000 00:00 0 
+7f9754000000-7f9754021000 rw-p 00000000 00:00 0 
+7f9754021000-7f9758000000 ---p 00000000 00:00 0 
+7f9758450000-7f9760000000 rw-p 00000000 00:00 0 
+7f9760000000-7f9760021000 rw-p 00000000 00:00 0 
+7f9760021000-7f9764000000 ---p 00000000 00:00 0 
+7f9764000000-7f9764021000 rw-p 00000000 00:00 0 
+7f9764021000-7f9768000000 ---p 00000000 00:00 0 
+7f9768000000-7f9768021000 rw-p 00000000 00:00 0 
+7f9768021000-7f976c000000 ---p 00000000 00:00 0 
+7f9770000000-7f9770021000 rw-p 00000000 00:00 0 
+7f9770021000-7f9774000000 ---p 00000000 00:00 0 
+7f9778000000-7f9778021000 rw-p 00000000 00:00 0 
+7f9778021000-7f977c000000 ---p 00000000 00:00 0 
+7f9780000000-7f9780021000 rw-p 00000000 00:00 0 
+7f9780021000-7f9784000000 ---p 00000000 00:00 0 
+7f97846e5000-7f97847a5000 rw-p 00000000 00:00 0 
+7f97847a5000-7f97848e5000 ---p 00000000 00:00 0 
+7f97848e5000-7f9784ae5000 rw-p 00000000 00:00 0 
+7f9784ae5000-7f9784ce5000 rw-p 00000000 00:00 0 
+7f9784ce5000-7f9784ce8000 ---p 00000000 00:00 0 
+7f9784ce8000-7f9784de6000 rw-p 00000000 00:00 0 
+7f9784de6000-7f9784de9000 ---p 00000000 00:00 0 
+7f9784de9000-7f9784ee7000 rw-p 00000000 00:00 0 
+7f9784ee7000-7f9784eea000 ---p 00000000 00:00 0 
+7f9784eea000-7f9784fe8000 rw-p 00000000 00:00 0 
+7f9784fe8000-7f9784feb000 ---p 00000000 00:00 0 
+7f9784feb000-7f97850e9000 rw-p 00000000 00:00 0 
+7f97850e9000-7f97850ec000 ---p 00000000 00:00 0 
+7f97850ec000-7f97851ea000 rw-p 00000000 00:00 0 
+7f97851ea000-7f97851ed000 ---p 00000000 00:00 0 
+7f97851ed000-7f97852eb000 rw-p 00000000 00:00 0 
+7f97852eb000-7f97852ee000 ---p 00000000 00:00 0 
+7f97852ee000-7f97853ec000 rw-p 00000000 00:00 0 
+7f97853ec000-7f97853ef000 ---p 00000000 00:00 0 
+7f97853ef000-7f97854ed000 rw-p 00000000 00:00 0 
+7f97854ed000-7f97854f0000 ---p 00000000 00:00 0 
+7f97854f0000-7f97855ee000 rw-p 00000000 00:00 0 
+7f97855ee000-7f97855f1000 ---p 00000000 00:00 0 
+7f97855f1000-7f97856ef000 rw-p 00000000 00:00 0 
+7f97856ef000-7f97856f2000 ---p 00000000 00:00 0 
+7f97856f2000-7f97857f0000 rw-p 00000000 00:00 0 
+7f97857f0000-7f97857f3000 ---p 00000000 00:00 0 
+7f97857f3000-7f97858f1000 rw-p 00000000 00:00 0 
+7f97858f1000-7f97858f4000 ---p 00000000 00:00 0 
+7f97858f4000-7f97859f2000 rw-p 00000000 00:00 0 
+7f97859f2000-7f97859f5000 ---p 00000000 00:00 0 
+7f97859f5000-7f9785af3000 rw-p 00000000 00:00 0 
+7f9785af3000-7f9785af6000 ---p 00000000 00:00 0 
+7f9785af6000-7f9785bf4000 rw-p 00000000 00:00 0 
+7f9785bf4000-7f9785bf7000 ---p 00000000 00:00 0 
+7f9785bf7000-7f9785cf5000 rw-p 00000000 00:00 0 
+7f9785cf5000-7f9785cf8000 ---p 00000000 00:00 0 
+7f9785cf8000-7f9785ff6000 rw-p 00000000 00:00 0 
+7f9785ff6000-7f9785ff9000 ---p 00000000 00:00 0 
+7f9785ff9000-7f97860f7000 rw-p 00000000 00:00 0 
+7f97860f7000-7f97860fa000 ---p 00000000 00:00 0 
+7f97860fa000-7f97863f8000 rw-p 00000000 00:00 0 
+7f97863f8000-7f97865f8000 rw-p 00000000 00:00 0 
+7f97865f8000-7f97865fb000 ---p 00000000 00:00 0 
+7f97865fb000-7f97868f9000 rw-p 00000000 00:00 0 
+7f97868f9000-7f9786af9000 rw-p 00000000 00:00 0 
+7f9786af9000-7f9786cf9000 rw-p 00000000 00:00 0 
+7f9786cf9000-7f9786cfc000 ---p 00000000 00:00 0 
+7f9786cfc000-7f9786dfa000 rw-p 00000000 00:00 0 
+7f9786dfa000-7f9786dfd000 ---p 00000000 00:00 0 
+7f9786dfd000-7f97870fb000 rw-p 00000000 00:00 0 
+7f97870fb000-7f97872fb000 rw-p 00000000 00:00 0 
+7f97872fb000-7f97872fe000 ---p 00000000 00:00 0 
+7f97872fe000-7f97873fc000 rw-p 00000000 00:00 0 
+7f97873fc000-7f97873ff000 ---p 00000000 00:00 0 
+7f97873ff000-7f97874fd000 rw-p 00000000 00:00 0 
+7f97874fd000-7f9787500000 ---p 00000000 00:00 0 
+7f9787500000-7f97877fe000 rw-p 00000000 00:00 0 
+7f97877fe000-7f97879fe000 rw-p 00000000 00:00 0 
+7f97879fe000-7f9787bfe000 rw-p 00000000 00:00 0 
+7f9787bfe000-7f9787dfe000 rw-p 00000000 00:00 0 
+7f9787dfe000-7f9787e01000 ---p 00000000 00:00 0 
+7f9787e01000-7f9787eff000 rw-p 00000000 00:00 0 
+7f9787eff000-7f9787f02000 ---p 00000000 00:00 0 
+7f9787f02000-7f9788000000 rw-p 00000000 00:00 0 
+7f9788000000-7f9788021000 rw-p 00000000 00:00 0 
+7f9788021000-7f978c000000 ---p 00000000 00:00 0 
+7f978c06b000-7f978c26b000 rw-p 00000000 00:00 0 
+7f978c26b000-7f978c46b000 rw-p 00000000 00:00 0 
+7f978c46b000-7f978c66b000 rw-p 00000000 00:00 0 
+7f978c66b000-7f978c672000 r--p 00000000 103:02 29232221                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libsunec.so
+7f978c672000-7f978c68b000 r-xp 00007000 103:02 29232221                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libsunec.so
+7f978c68b000-7f978c695000 r--p 00020000 103:02 29232221                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libsunec.so
+7f978c695000-7f978c699000 r--p 00029000 103:02 29232221                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libsunec.so
+7f978c699000-7f978c69a000 rw-p 0002d000 103:02 29232221                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libsunec.so
+7f978c69a000-7f978c89a000 rw-p 00000000 00:00 0 
+7f978c89a000-7f978ca9a000 rw-p 00000000 00:00 0 
+7f978ca9a000-7f978caab000 r--s 001bf000 103:02 29232233                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/jsse.jar
+7f978caab000-7f978ccab000 rw-p 00000000 00:00 0 
+7f978ccab000-7f978ceab000 rw-p 00000000 00:00 0 
+7f978ceab000-7f978d0ab000 rw-p 00000000 00:00 0 
+7f978d0ab000-7f978d2ab000 rw-p 00000000 00:00 0 
+7f978d2ab000-7f978d4ab000 rw-p 00000000 00:00 0 
+7f978d4ab000-7f978d6ab000 rw-p 00000000 00:00 0 
+7f978d6ab000-7f978d8ab000 rw-p 00000000 00:00 0 
+7f978d8ab000-7f978daab000 rw-p 00000000 00:00 0 
+7f978daab000-7f978dcab000 rw-p 00000000 00:00 0 
+7f978dcab000-7f978dcad000 r--p 00000000 103:02 28975102                  /usr/lib/x86_64-linux-gnu/libnss_dns-2.31.so
+7f978dcad000-7f978dcb1000 r-xp 00002000 103:02 28975102                  /usr/lib/x86_64-linux-gnu/libnss_dns-2.31.so
+7f978dcb1000-7f978dcb2000 r--p 00006000 103:02 28975102                  /usr/lib/x86_64-linux-gnu/libnss_dns-2.31.so
+7f978dcb2000-7f978dcb3000 r--p 00006000 103:02 28975102                  /usr/lib/x86_64-linux-gnu/libnss_dns-2.31.so
+7f978dcb3000-7f978dcb4000 rw-p 00007000 103:02 28975102                  /usr/lib/x86_64-linux-gnu/libnss_dns-2.31.so
+7f978dcb4000-7f978dcb8000 r--p 00000000 103:02 28975286                  /usr/lib/x86_64-linux-gnu/libresolv-2.31.so
+7f978dcb8000-7f978dcc8000 r-xp 00004000 103:02 28975286                  /usr/lib/x86_64-linux-gnu/libresolv-2.31.so
+7f978dcc8000-7f978dccb000 r--p 00014000 103:02 28975286                  /usr/lib/x86_64-linux-gnu/libresolv-2.31.so
+7f978dccb000-7f978dccc000 ---p 00017000 103:02 28975286                  /usr/lib/x86_64-linux-gnu/libresolv-2.31.so
+7f978dccc000-7f978dccd000 r--p 00017000 103:02 28975286                  /usr/lib/x86_64-linux-gnu/libresolv-2.31.so
+7f978dccd000-7f978dcce000 rw-p 00018000 103:02 28975286                  /usr/lib/x86_64-linux-gnu/libresolv-2.31.so
+7f978dcce000-7f978dcd0000 rw-p 00000000 00:00 0 
+7f978dcd0000-7f978dcd1000 r--p 00000000 103:02 28975110                  /usr/lib/x86_64-linux-gnu/libnss_mdns4_minimal.so.2
+7f978dcd1000-7f978dcd3000 r-xp 00001000 103:02 28975110                  /usr/lib/x86_64-linux-gnu/libnss_mdns4_minimal.so.2
+7f978dcd3000-7f978dcd4000 r--p 00003000 103:02 28975110                  /usr/lib/x86_64-linux-gnu/libnss_mdns4_minimal.so.2
+7f978dcd4000-7f978dcd5000 r--p 00003000 103:02 28975110                  /usr/lib/x86_64-linux-gnu/libnss_mdns4_minimal.so.2
+7f978dcd5000-7f978dcd6000 rw-p 00004000 103:02 28975110                  /usr/lib/x86_64-linux-gnu/libnss_mdns4_minimal.so.2
+7f978dcdb000-7f978dcdd000 r--s 00016000 103:02 29232230                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/jce.jar
+7f978dcdd000-7f978dce1000 r--p 00000000 103:02 29232214                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libmanagement.so
+7f978dce1000-7f978dce5000 r-xp 00004000 103:02 29232214                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libmanagement.so
+7f978dce5000-7f978dce7000 r--p 00008000 103:02 29232214                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libmanagement.so
+7f978dce7000-7f978dce8000 r--p 00009000 103:02 29232214                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libmanagement.so
+7f978dce8000-7f978dce9000 rw-p 0000a000 103:02 29232214                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libmanagement.so
+7f978dce9000-7f978dcec000 ---p 00000000 00:00 0 
+7f978dcec000-7f978ddea000 rw-p 00000000 00:00 0 
+7f978ddea000-7f978ddfd000 r--s 0034b000 103:02 29232237                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/resources.jar
+7f978ddfd000-7f978dffd000 rw-p 00000000 00:00 0 
+7f978dffd000-7f978e000000 ---p 00000000 00:00 0 
+7f978e000000-7f978e0fe000 rw-p 00000000 00:00 0 
+7f978e0fe000-7f978e101000 ---p 00000000 00:00 0 
+7f978e101000-7f978e1ff000 rw-p 00000000 00:00 0 
+7f978e1ff000-7f978e200000 r--s 00005000 103:02 14549981                  /home/mahadi/.m2/repository/org/springframework/spring-jcl/5.2.12.RELEASE/spring-jcl-5.2.12.RELEASE.jar
+7f978e200000-7f978e21c000 r--s 00146000 103:02 14549603                  /home/mahadi/.m2/repository/org/springframework/spring-core/5.2.12.RELEASE/spring-core-5.2.12.RELEASE.jar
+7f978e21c000-7f978e21e000 r--s 0000a000 103:02 14157624                  /home/mahadi/.m2/repository/jakarta/activation/jakarta.activation-api/1.2.2/jakarta.activation-api-1.2.2.jar
+7f978e21e000-7f978e222000 r--s 00019000 103:02 14157704                  /home/mahadi/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/2.3.3/jakarta.xml.bind-api-2.3.3.jar
+7f978e222000-7f978e228000 r--s 0003d000 103:02 14549962                  /home/mahadi/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/9.0.41/tomcat-embed-websocket-9.0.41.jar
+7f978e228000-7f978e253000 r--s 00316000 103:02 14549957                  /home/mahadi/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/9.0.41/tomcat-embed-core-9.0.41.jar
+7f978e253000-7f978e255000 r--s 00005000 103:02 14157610                  /home/mahadi/.m2/repository/jakarta/annotation/jakarta.annotation-api/1.3.5/jakarta.annotation-api-1.3.5.jar
+7f978e255000-7f978e256000 r--s 00001000 103:02 14549618                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/2.3.7.RELEASE/spring-boot-starter-tomcat-2.3.7.RELEASE.jar
+7f978e256000-7f978e258000 r--s 00009000 103:02 14550828                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-config-client/2.2.6.RELEASE/spring-cloud-config-client-2.2.6.RELEASE.jar
+7f978e258000-7f978e259000 r--s 00000000 103:02 14550824                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-starter-config/2.2.6.RELEASE/spring-cloud-starter-config-2.2.6.RELEASE.jar
+7f978e259000-7f978e266000 r--s 00066000 103:02 14550818                  /home/mahadi/.m2/repository/com/netflix/hystrix/hystrix-core/1.5.18/hystrix-core-1.5.18.jar
+7f978e266000-7f978e268000 r--s 00003000 103:02 14550777                  /home/mahadi/.m2/repository/io/github/openfeign/feign-hystrix/10.10.1/feign-hystrix-10.10.1.jar
+7f978e268000-7f978e269000 r--s 00000000 103:02 14550805                  /home/mahadi/.m2/repository/io/github/openfeign/feign-slf4j/10.10.1/feign-slf4j-10.10.1.jar
+7f978e269000-7f978e26d000 r--s 0002b000 103:02 14550784                  /home/mahadi/.m2/repository/io/github/openfeign/feign-core/10.10.1/feign-core-10.10.1.jar
+7f978e26d000-7f978e270000 r--s 00011000 103:02 14550802                  /home/mahadi/.m2/repository/org/springframework/security/spring-security-crypto/5.3.6.RELEASE/spring-security-crypto-5.3.6.RELEASE.jar
+7f978e270000-7f978e278000 r--s 00030000 103:02 14550830                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-commons/2.2.6.RELEASE/spring-cloud-commons-2.2.6.RELEASE.jar
+7f978e278000-7f978e27a000 r--s 00010000 103:02 14550795                  /home/mahadi/.m2/repository/commons-fileupload/commons-fileupload/1.4/commons-fileupload-1.4.jar
+7f978e27a000-7f978e27c000 r--s 00006000 103:02 14550794                  /home/mahadi/.m2/repository/io/github/openfeign/form/feign-form/3.8.0/feign-form-3.8.0.jar
+7f978e27c000-7f978e27d000 r--s 00003000 103:02 14550791                  /home/mahadi/.m2/repository/io/github/openfeign/form/feign-form-spring/3.8.0/feign-form-spring-3.8.0.jar
+7f978e27d000-7f978e282000 r--s 00022000 103:02 14550786                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-openfeign-core/2.2.6.RELEASE/spring-cloud-openfeign-core-2.2.6.RELEASE.jar
+7f978e282000-7f978e283000 r--s 00000000 103:02 14550769                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-starter-openfeign/2.2.6.RELEASE/spring-cloud-starter-openfeign-2.2.6.RELEASE.jar
+7f978e283000-7f978e285000 r--s 00005000 103:02 14550997                  /home/mahadi/.m2/repository/xpp3/xpp3_min/1.1.4c/xpp3_min-1.1.4c.jar
+7f978e285000-7f978e286000 r--s 00001000 103:02 14550995                  /home/mahadi/.m2/repository/xmlpull/xmlpull/1.1.3.1/xmlpull-1.1.3.1.jar
+7f978e286000-7f978e295000 r--s 0008b000 103:02 14943667                  /home/mahadi/.m2/repository/com/thoughtworks/xstream/xstream/1.4.13/xstream-1.4.13.jar
+7f978e295000-7f978e297000 r--s 00003000 103:02 25038198                  /home/mahadi/.m2/repository/com/netflix/ribbon/ribbon-eureka/2.3.0/ribbon-eureka-2.3.0.jar
+7f978e297000-7f978e299000 r--s 00006000 103:02 16656343                  /home/mahadi/.m2/repository/com/stoyanr/evictor/1.0.0/evictor-1.0.0.jar
+7f978e299000-7f978e29a000 r--s 00001000 103:02 25034831                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-cache/2.3.7.RELEASE/spring-boot-starter-cache-2.3.7.RELEASE.jar
+7f978e29a000-7f978e29e000 r--s 00028000 103:02 16656340                  /home/mahadi/.m2/repository/io/projectreactor/addons/reactor-extra/3.3.4.RELEASE/reactor-extra-3.3.4.RELEASE.jar
+7f978e29e000-7f978e2b4000 r--s 0016a000 103:02 17170706                  /home/mahadi/.m2/repository/io/projectreactor/reactor-core/3.3.12.RELEASE/reactor-core-3.3.12.RELEASE.jar
+7f978e2b4000-7f978e2b7000 r--s 00010000 103:02 16656338                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-loadbalancer/2.2.6.RELEASE/spring-cloud-loadbalancer-2.2.6.RELEASE.jar
+7f978e2b7000-7f978e2b8000 r--s 00000000 103:02 16656336                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-starter-loadbalancer/2.2.6.RELEASE/spring-cloud-starter-loadbalancer-2.2.6.RELEASE.jar
+7f978e2b8000-7f978e2d1000 r--s 00102000 103:02 14550782                  /home/mahadi/.m2/repository/io/reactivex/rxjava/1.3.8/rxjava-1.3.8.jar
+7f978e2d1000-7f978e2d3000 r--s 00002000 103:02 25038206                  /home/mahadi/.m2/repository/com/netflix/netflix-commons/netflix-statistics/0.1.1/netflix-statistics-0.1.1.jar
+7f978e2d3000-7f978e2d7000 r--s 00024000 103:02 25038181                  /home/mahadi/.m2/repository/com/netflix/ribbon/ribbon-loadbalancer/2.3.0/ribbon-loadbalancer-2.3.0.jar
+7f978e2d7000-7f978e2d9000 r--s 00001000 103:02 25038180                  /home/mahadi/.m2/repository/com/netflix/netflix-commons/netflix-commons-util/0.3.0/netflix-commons-util-0.3.0.jar
+7f978e2d9000-7f978e2e6000 r--s 00083000 103:02 23076487                  /home/mahadi/.m2/repository/commons-collections/commons-collections/3.2.2/commons-collections-3.2.2.jar
+7f978e2e6000-7f978e2e8000 r--s 0000c000 103:02 25038176                  /home/mahadi/.m2/repository/com/netflix/ribbon/ribbon-httpclient/2.3.0/ribbon-httpclient-2.3.0.jar
+7f978e2e8000-7f978e2ec000 r--s 00011000 103:02 25038193                  /home/mahadi/.m2/repository/com/netflix/ribbon/ribbon-core/2.3.0/ribbon-core-2.3.0.jar
+7f978e2ec000-7f978e2f6000 r--s 00059000 103:02 17700266                  /home/mahadi/.m2/repository/io/reactivex/rxnetty/0.4.9/rxnetty-0.4.9.jar
+7f978e2f6000-7f978e2f8000 r--s 00006000 103:02 18226837                  /home/mahadi/.m2/repository/io/reactivex/rxnetty-servo/0.4.9/rxnetty-servo-0.4.9.jar
+7f978e2f8000-7f978e2fb000 r--s 0000b000 103:02 17964277                  /home/mahadi/.m2/repository/io/reactivex/rxnetty-contexts/0.4.9/rxnetty-contexts-0.4.9.jar
+7f978e2fb000-7f978e2fc000 r--s 00009000 103:02 25038194                  /home/mahadi/.m2/repository/com/netflix/ribbon/ribbon-transport/2.3.0/ribbon-transport-2.3.0.jar
+7f978e2fc000-7f978e300000 r--s 00012000 103:02 25038188                  /home/mahadi/.m2/repository/com/netflix/ribbon/ribbon/2.3.0/ribbon-2.3.0.jar
+7f978e300000-7f978e301000 r--s 00000000 103:02 25034829                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-starter-netflix-ribbon/2.2.6.RELEASE/spring-cloud-starter-netflix-ribbon-2.2.6.RELEASE.jar
+7f978e301000-7f978e302000 r--s 00003000 103:02 14550790                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-netflix-archaius/2.2.6.RELEASE/spring-cloud-netflix-archaius-2.2.6.RELEASE.jar
+7f978e302000-7f978e305000 r--s 00018000 103:02 14550787                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-netflix-ribbon/2.2.6.RELEASE/spring-cloud-netflix-ribbon-2.2.6.RELEASE.jar
+7f978e305000-7f978e306000 r--s 00000000 103:02 24510488                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-starter-netflix-archaius/2.2.6.RELEASE/spring-cloud-starter-netflix-archaius-2.2.6.RELEASE.jar
+7f978e306000-7f978e30a000 r--s 0002c000 103:02 17192959                  /home/mahadi/.m2/repository/org/codehaus/woodstox/stax2-api/4.2/stax2-api-4.2.jar
+7f978e30a000-7f978e310000 r--s 0007a000 103:02 15468911                  /home/mahadi/.m2/repository/com/fasterxml/woodstox/woodstox-core/5.3.0/woodstox-core-5.3.0.jar
+7f978e310000-7f978e315000 r--s 0003a000 103:02 24641548                  /home/mahadi/.m2/repository/com/netflix/eureka/eureka-core/1.10.7/eureka-core-1.10.7.jar
+7f978e315000-7f978e317000 r--s 00005000 103:02 23074380                  /home/mahadi/.m2/repository/stax/stax-api/1.0.1/stax-api-1.0.1.jar
+7f978e317000-7f978e31a000 r--s 00012000 103:02 24781874                  /home/mahadi/.m2/repository/org/codehaus/jettison/jettison/1.3.7/jettison-1.3.7.jar
+7f978e31a000-7f978e31c000 r--s 00000000 103:02 14287758                  /home/mahadi/.m2/repository/aopalliance/aopalliance/1.0/aopalliance-1.0.jar
+7f978e31c000-7f978e32a000 r--s 00097000 103:02 16521073                  /home/mahadi/.m2/repository/com/google/inject/guice/4.1.0/guice-4.1.0.jar
+7f978e32a000-7f978e32f000 r--s 00041000 103:02 14550813                  /home/mahadi/.m2/repository/commons-lang/commons-lang/2.6/commons-lang-2.6.jar
+7f978e32f000-7f978e336000 r--s 00052000 103:02 15206829                  /home/mahadi/.m2/repository/commons-configuration/commons-configuration/1.10/commons-configuration-1.10.jar
+7f978e336000-7f978e338000 r--s 00003000 103:02 23466083                  /home/mahadi/.m2/repository/com/sun/jersey/contribs/jersey-apache-client4/1.19.1/jersey-apache-client4-1.19.1.jar
+7f978e338000-7f978e33b000 r--s 0001e000 103:02 23074441                  /home/mahadi/.m2/repository/com/sun/jersey/jersey-client/1.19.1/jersey-client-1.19.1.jar
+7f978e33b000-7f978e345000 r--s 00061000 103:02 25038165                  /home/mahadi/.m2/repository/com/sun/jersey/jersey-core/1.19.1/jersey-core-1.19.1.jar
+7f978e345000-7f978e34a000 r--s 00033000 103:02 25038159                  /home/mahadi/.m2/repository/com/netflix/servo/servo-core/0.12.21/servo-core-0.12.21.jar
+7f978e34a000-7f978e34c000 r--s 0000a000 103:02 25038186                  /home/mahadi/.m2/repository/javax/ws/rs/jsr311-api/1.1.1/jsr311-api-1.1.1.jar
+7f978e34c000-7f978e350000 r--s 0001f000 103:02 14550775                  /home/mahadi/.m2/repository/com/netflix/archaius/archaius-core/0.7.6/archaius-core-0.7.6.jar
+7f978e350000-7f978e363000 r--s 000df000 103:02 25038174                  /home/mahadi/.m2/repository/org/apache/commons/commons-math/2.2/commons-math-2.2.jar
+7f978e363000-7f978e368000 r--s 00036000 103:02 25038170                  /home/mahadi/.m2/repository/com/google/code/gson/gson/2.8.6/gson-2.8.6.jar
+7f978e368000-7f978e36b000 r--s 00022000 103:02 25038166                  /home/mahadi/.m2/repository/org/antlr/stringtemplate/3.2.1/stringtemplate-3.2.1.jar
+7f978e36b000-7f978e36f000 r--s 00025000 103:02 25038164                  /home/mahadi/.m2/repository/org/antlr/antlr-runtime/3.4/antlr-runtime-3.4.jar
+7f978e36f000-7f978e37e000 r--s 0007f000 103:02 25034827                  /home/mahadi/.m2/repository/joda-time/joda-time/2.3/joda-time-2.3.jar
+7f978e37e000-7f978e384000 r--s 00044000 103:02 25038160                  /home/mahadi/.m2/repository/commons-jxpath/commons-jxpath/1.3/commons-jxpath-1.3.jar
+7f978e384000-7f978e387000 r--s 00016000 103:02 25038158                  /home/mahadi/.m2/repository/com/netflix/netflix-commons/netflix-infix/0.3.0/netflix-infix-0.3.0.jar
+7f978e387000-7f978e389000 r--s 0000f000 103:02 24910848                  /home/mahadi/.m2/repository/com/netflix/netflix-commons/netflix-eventbus/0.3.0/netflix-eventbus-0.3.0.jar
+7f978e389000-7f978e393000 r--s 00063000 103:02 24641550                  /home/mahadi/.m2/repository/com/netflix/eureka/eureka-client/1.10.7/eureka-client-1.10.7.jar
+7f978e393000-7f978e397000 r--s 0001d000 103:02 24510486                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-netflix-eureka-client/2.2.6.RELEASE/spring-cloud-netflix-eureka-client-2.2.6.RELEASE.jar
+7f978e397000-7f978e399000 r--s 00009000 103:02 24379443                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-netflix-hystrix/2.2.6.RELEASE/spring-cloud-netflix-hystrix-2.2.6.RELEASE.jar
+7f978e399000-7f978e3ad000 r--s 000c3000 103:02 14550781                  /home/mahadi/.m2/repository/org/bouncycastle/bcpkix-jdk15on/1.64/bcpkix-jdk15on-1.64.jar
+7f978e3ad000-7f978e3ae000 r--s 00004000 103:02 14550780                  /home/mahadi/.m2/repository/org/springframework/security/spring-security-rsa/1.0.9.RELEASE/spring-security-rsa-1.0.9.RELEASE.jar
+7f978e3ae000-7f978e3b3000 r--s 0001b000 103:02 14550774                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-context/2.2.6.RELEASE/spring-cloud-context-2.2.6.RELEASE.jar
+7f978e3b3000-7f978e3b4000 r--s 00000000 103:02 14550826                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-starter/2.2.6.RELEASE/spring-cloud-starter-2.2.6.RELEASE.jar
+7f978e3b4000-7f978e3b5000 r--s 00000000 103:02 16656334                  /home/mahadi/.m2/repository/org/springframework/cloud/spring-cloud-starter-netflix-eureka-client/2.2.6.RELEASE/spring-cloud-starter-netflix-eureka-client-2.2.6.RELEASE.jar
+7f978e3b5000-7f978e3b6000 r--s 0041e000 103:02 14550846                  /home/mahadi/.m2/repository/io/springfox/springfox-swagger-ui/2.8.0/springfox-swagger-ui-2.8.0.jar
+7f978e3b6000-7f978e3b8000 r--s 00004000 103:02 14550857                  /home/mahadi/.m2/repository/org/mapstruct/mapstruct/1.2.0.Final/mapstruct-1.2.0.Final.jar
+7f978e3b8000-7f978e3ba000 r--s 00000000 103:02 14550848                  /home/mahadi/.m2/repository/org/springframework/plugin/spring-plugin-metadata/1.2.0.RELEASE/spring-plugin-metadata-1.2.0.RELEASE.jar
+7f978e3ba000-7f978e3bb000 r--s 00004000 103:02 14550840                  /home/mahadi/.m2/repository/org/springframework/plugin/spring-plugin-core/1.2.0.RELEASE/spring-plugin-core-1.2.0.RELEASE.jar
+7f978e3bb000-7f978e3bd000 r--s 0000f000 103:02 14549863                  /home/mahadi/.m2/repository/com/fasterxml/classmate/1.5.1/classmate-1.5.1.jar
+7f978e3bd000-7f978e3c2000 r--s 00027000 103:02 14550843                  /home/mahadi/.m2/repository/io/springfox/springfox-spring-web/2.8.0/springfox-spring-web-2.8.0.jar
+7f978e3c2000-7f978e3c5000 r--s 00015000 103:02 14550844                  /home/mahadi/.m2/repository/io/springfox/springfox-swagger-common/2.8.0/springfox-swagger-common-2.8.0.jar
+7f978e3c5000-7f978e3c8000 r--s 00011000 103:02 14550850                  /home/mahadi/.m2/repository/io/springfox/springfox-schema/2.8.0/springfox-schema-2.8.0.jar
+7f978e3c8000-7f978e3cc000 r--s 00018000 103:02 14550841                  /home/mahadi/.m2/repository/io/springfox/springfox-core/2.8.0/springfox-core-2.8.0.jar
+7f978e3cc000-7f978e3cf000 r--s 0000a000 103:02 14550856                  /home/mahadi/.m2/repository/io/springfox/springfox-spi/2.8.0/springfox-spi-2.8.0.jar
+7f978e3cf000-7f978e3d3000 r--s 00020000 103:02 14550835                  /home/mahadi/.m2/repository/io/swagger/swagger-models/1.5.14/swagger-models-1.5.14.jar
+7f978e3d3000-7f978e3d5000 r--s 00004000 103:02 14550845                  /home/mahadi/.m2/repository/io/swagger/swagger-annotations/1.5.14/swagger-annotations-1.5.14.jar
+7f978e3d5000-7f978e3d7000 r--s 0000e000 103:02 14550834                  /home/mahadi/.m2/repository/io/springfox/springfox-swagger2/2.8.0/springfox-swagger2-2.8.0.jar
+7f978e3d7000-7f978e3d9000 r--s 00006000 103:02 14549955                  /home/mahadi/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar
+7f978e3d9000-7f978e3dd000 r--s 00027000 103:02 14549953                  /home/mahadi/.m2/repository/org/hdrhistogram/HdrHistogram/2.1.12/HdrHistogram-2.1.12.jar
+7f978e3dd000-7f978e3e8000 r--s 00086000 103:02 14549952                  /home/mahadi/.m2/repository/io/micrometer/micrometer-core/1.5.9/micrometer-core-1.5.9.jar
+7f978e3e8000-7f978e3f9000 r--s 00080000 103:02 14549949                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-actuator/2.3.7.RELEASE/spring-boot-actuator-2.3.7.RELEASE.jar
+7f978e3f9000-7f978e40a000 r--s 0006e000 103:02 14549948                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-actuator-autoconfigure/2.3.7.RELEASE/spring-boot-actuator-autoconfigure-2.3.7.RELEASE.jar
+7f978e40a000-7f978e40b000 r--s 00001000 103:02 14549945                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-actuator/2.3.7.RELEASE/spring-boot-starter-actuator-2.3.7.RELEASE.jar
+7f978e40b000-7f978e40f000 r--s 00052000 103:02 14549616                  /home/mahadi/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.11.3/jackson-core-2.11.3.jar
+7f978e40f000-7f978e412000 r--s 0000e000 103:02 14549617                  /home/mahadi/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.11.3/jackson-annotations-2.11.3.jar
+7f978e412000-7f978e428000 r--s 00146000 103:02 14549621                  /home/mahadi/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.11.3/jackson-databind-2.11.3.jar
+7f978e428000-7f978e430000 r--s 00078000 103:02 14549943                  /home/mahadi/.m2/repository/org/apache/commons/commons-lang3/3.10/commons-lang3-3.10.jar
+7f978e430000-7f978e490000 r--s 0038f000 103:02 14551248                  /home/mahadi/.m2/repository/org/modelmapper/modelmapper/2.4.4/modelmapper-2.4.4.jar
+7f978e490000-7f978e4a9000 r--s 001bb000 103:02 14549875                  /home/mahadi/.m2/repository/org/projectlombok/lombok/1.18.16/lombok-1.18.16.jar
+7f978e4a9000-7f978e4ab000 r--s 0000f000 103:02 14549895                  /home/mahadi/.m2/repository/com/sun/activation/jakarta.activation/1.2.2/jakarta.activation-1.2.2.jar
+7f978e4ab000-7f978e4b4000 r--s 0009b000 103:02 14549893                  /home/mahadi/.m2/repository/com/sun/mail/jakarta.mail/1.6.5/jakarta.mail-1.6.5.jar
+7f978e4b4000-7f978e4b9000 r--s 00028000 103:02 14549891                  /home/mahadi/.m2/repository/org/springframework/spring-context-support/5.2.12.RELEASE/spring-context-support-5.2.12.RELEASE.jar
+7f978e4b9000-7f978e4ba000 r--s 00001000 103:02 14549890                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-mail/2.3.7.RELEASE/spring-boot-starter-mail-2.3.7.RELEASE.jar
+7f978e4ba000-7f978e4bf000 r--s 00012000 103:02 14551253                  /home/mahadi/.m2/repository/jakarta/validation/jakarta.validation-api/2.0.2/jakarta.validation-api-2.0.2.jar
+7f978e4bf000-7f978e4e0000 r--s 0011c000 103:02 14551249                  /home/mahadi/.m2/repository/org/hibernate/validator/hibernate-validator/6.1.6.Final/hibernate-validator-6.1.6.Final.jar
+7f978e4e0000-7f978e4e5000 r--s 00036000 103:02 14549959                  /home/mahadi/.m2/repository/org/glassfish/jakarta.el/3.0.3/jakarta.el-3.0.3.jar
+7f978e4e5000-7f978e4e6000 r--s 00001000 103:02 14551251                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-validation/2.3.7.RELEASE/spring-boot-starter-validation-2.3.7.RELEASE.jar
+7f978e4e6000-7f978e4ea000 r--s 0000f000 103:02 14944362                  /home/mahadi/.m2/repository/com/google/code/findbugs/annotations/2.0.1/annotations-2.0.1.jar
+7f978e4ea000-7f978e4ed000 r--s 00020000 103:02 14944359                  /home/mahadi/.m2/repository/org/reflections/reflections/0.9.9/reflections-0.9.9.jar
+7f978e4ed000-7f978e4fc000 r--s 001b0000 103:02 14944356                  /home/mahadi/.m2/repository/org/eclipse/jdt/core/compiler/ecj/4.3.1/ecj-4.3.1.jar
+7f978e4fc000-7f978e4fe000 r--s 00010000 103:02 14944354                  /home/mahadi/.m2/repository/com/mysema/codegen/codegen/0.6.8/codegen-0.6.8.jar
+7f978e4fe000-7f978e500000 r--s 00013000 103:02 14812682                  /home/mahadi/.m2/repository/com/querydsl/querydsl-codegen/4.4.0/querydsl-codegen-4.4.0.jar
+7f978e500000-7f978e502000 r--s 0000f000 103:02 14812681                  /home/mahadi/.m2/repository/com/querydsl/querydsl-apt/4.4.0/querydsl-apt-4.4.0.jar
+7f978e502000-7f978e503000 r--s 00000000 103:02 14287753                  /home/mahadi/.m2/repository/javax/inject/javax.inject/1/javax.inject-1.jar
+7f978e503000-7f978e506000 r--s 0001f000 103:02 14812676                  /home/mahadi/.m2/repository/com/querydsl/querydsl-jpa/4.4.0/querydsl-jpa-4.4.0.jar
+7f978e506000-7f978e507000 r--s 00000000 103:02 14812678                  /home/mahadi/.m2/repository/com/infradna/tool/bridge-method-annotation/1.13/bridge-method-annotation-1.13.jar
+7f978e507000-7f978e508000 r--s 00002000 103:02 14812674                  /home/mahadi/.m2/repository/com/mysema/commons/mysema-commons-lang/0.2.4/mysema-commons-lang-0.2.4.jar
+7f978e508000-7f978e50b000 r--s 00006000 103:02 14287994                  /home/mahadi/.m2/repository/com/google/code/findbugs/jsr305/1.3.9/jsr305-1.3.9.jar
+7f978e50b000-7f978e50d000 r--s 00001000 103:02 14287805                  /home/mahadi/.m2/repository/com/google/j2objc/j2objc-annotations/1.3/j2objc-annotations-1.3.jar
+7f978e50d000-7f978e50f000 r--s 00002000 103:02 14287800                  /home/mahadi/.m2/repository/com/google/errorprone/error_prone_annotations/2.3.4/error_prone_annotations-2.3.4.jar
+7f978e50f000-7f978e510000 r--s 00000000 103:02 14287798                  /home/mahadi/.m2/repository/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
+7f978e510000-7f978e512000 r--s 00000000 103:02 14287794                  /home/mahadi/.m2/repository/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar
+7f978e512000-7f978e544000 r--s 00278000 103:02 14550817                  /home/mahadi/.m2/repository/com/google/guava/guava/29.0-jre/guava-29.0-jre.jar
+7f978e544000-7f978e54d000 r--s 00068000 103:02 14681446                  /home/mahadi/.m2/repository/com/querydsl/querydsl-core/4.4.0/querydsl-core-4.4.0.jar
+7f978e54d000-7f978e558000 r--s 0002a000 103:02 14549887                  /home/mahadi/.m2/repository/org/checkerframework/checker-qual/3.5.0/checker-qual-3.5.0.jar
+7f978e558000-7f978e565000 r--s 000e9000 103:02 14549886                  /home/mahadi/.m2/repository/org/postgresql/postgresql/42.2.18/postgresql-42.2.18.jar
+7f978e565000-7f978e567000 r--s 00009000 103:02 14549602                  /home/mahadi/.m2/repository/org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.jar
+7f978e567000-7f978e56b000 r--s 00023000 103:02 14549639                  /home/mahadi/.m2/repository/com/zaxxer/HikariCP/3.4.5/HikariCP-3.4.5.jar
+7f978e56b000-7f978e56d000 r--s 0000a000 103:02 14549883                  /home/mahadi/.m2/repository/org/springframework/spring-aspects/5.2.12.RELEASE/spring-aspects-5.2.12.RELEASE.jar
+7f978e56d000-7f978e576000 r--s 00044000 103:02 14549646                  /home/mahadi/.m2/repository/org/springframework/spring-tx/5.2.12.RELEASE/spring-tx-5.2.12.RELEASE.jar
+7f978e576000-7f978e57b000 r--s 0002d000 103:02 14549881                  /home/mahadi/.m2/repository/org/springframework/spring-orm/5.2.12.RELEASE/spring-orm-5.2.12.RELEASE.jar
+7f978e57b000-7f978e594000 r--s 00110000 103:02 14549879                  /home/mahadi/.m2/repository/org/springframework/data/spring-data-commons/2.3.6.RELEASE/spring-data-commons-2.3.6.RELEASE.jar
+7f978e594000-7f978e59c000 r--s 00052000 103:02 14549878                  /home/mahadi/.m2/repository/org/springframework/data/spring-data-jpa/2.3.6.RELEASE/spring-data-jpa-2.3.6.RELEASE.jar
+7f978e59c000-7f978e59f000 r--s 00011000 103:02 14549867                  /home/mahadi/.m2/repository/org/hibernate/common/hibernate-commons-annotations/5.1.2.Final/hibernate-commons-annotations-5.1.2.Final.jar
+7f978e59f000-7f978e5a4000 r--s 0004b000 103:02 14549866                  /home/mahadi/.m2/repository/org/dom4j/dom4j/2.1.3/dom4j-2.1.3.jar
+7f978e5a4000-7f978e5a7000 r--s 0002d000 103:02 14549858                  /home/mahadi/.m2/repository/org/jboss/jandex/2.1.3.Final/jandex-2.1.3.Final.jar
+7f978e5a7000-7f978e5ac000 r--s 00068000 103:02 14549860                  /home/mahadi/.m2/repository/antlr/antlr/2.7.7/antlr-2.7.7.jar
+7f978e5ac000-7f978e5f7000 r--s 0030b000 103:02 14550003                  /home/mahadi/.m2/repository/net/bytebuddy/byte-buddy/1.10.18/byte-buddy-1.10.18.jar
+7f978e5f7000-7f978e602000 r--s 000b5000 103:02 14549861                  /home/mahadi/.m2/repository/org/javassist/javassist/3.27.0-GA/javassist-3.27.0-GA.jar
+7f978e602000-7f978e688000 r--s 0067b000 103:02 14549857                  /home/mahadi/.m2/repository/org/hibernate/hibernate-core/5.4.25.Final/hibernate-core-5.4.25.Final.jar
+7f978e688000-7f978e68e000 r--s 00023000 103:02 14549649                  /home/mahadi/.m2/repository/jakarta/persistence/jakarta.persistence-api/2.2.3/jakarta.persistence-api-2.2.3.jar
+7f978e68e000-7f978e68f000 r--s 00003000 103:02 14549648                  /home/mahadi/.m2/repository/jakarta/transaction/jakarta.transaction-api/1.3.3/jakarta.transaction-api-1.3.3.jar
+7f978e68f000-7f978e698000 r--s 0005b000 103:02 14549610                  /home/mahadi/.m2/repository/org/springframework/spring-jdbc/5.2.12.RELEASE/spring-jdbc-5.2.12.RELEASE.jar
+7f978e698000-7f978e699000 r--s 00001000 103:02 14549638                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc/2.3.7.RELEASE/spring-boot-starter-jdbc-2.3.7.RELEASE.jar
+7f978e699000-7f978e69a000 r--s 00001000 103:02 14549581                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-data-jpa/2.3.7.RELEASE/spring-boot-starter-data-jpa-2.3.7.RELEASE.jar
+7f978e69a000-7f978e69c000 r--s 00006000 103:02 14549873                  /home/mahadi/.m2/repository/com/sun/istack/istack-commons-runtime/3.0.11/istack-commons-runtime-3.0.11.jar
+7f978e69c000-7f978e69e000 r--s 00010000 103:02 14549872                  /home/mahadi/.m2/repository/org/glassfish/jaxb/txw2/2.3.3/txw2-2.3.3.jar
+7f978e69e000-7f978e6b3000 r--s 000e8000 103:02 14549869                  /home/mahadi/.m2/repository/org/glassfish/jaxb/jaxb-runtime/2.3.3/jaxb-runtime-2.3.3.jar
+7f978e6b3000-7f978e6b7000 r--s 0001d000 103:02 14550394                  /home/mahadi/.m2/repository/org/jboss/spec/javax/xml/bind/jboss-jaxb-api_2.3_spec/1.0.1.Final/jboss-jaxb-api_2.3_spec-1.0.1.Final.jar
+7f978e6b7000-7f978e6bb000 r--s 00013000 103:02 14550393                  /home/mahadi/.m2/repository/org/jboss/resteasy/resteasy-jaxb-provider/3.9.1.Final/resteasy-jaxb-provider-3.9.1.Final.jar
+7f978e6bb000-7f978e6bc000 r--s 00002000 103:02 14550349                  /home/mahadi/.m2/repository/com/github/fge/btf/1.2/btf-1.2.jar
+7f978e6bc000-7f978e6be000 r--s 00008000 103:02 14550385                  /home/mahadi/.m2/repository/com/github/fge/msg-simple/1.1/msg-simple-1.1.jar
+7f978e6be000-7f978e6c0000 r--s 00006000 103:02 14550381                  /home/mahadi/.m2/repository/com/github/fge/jackson-coreutils/1.6/jackson-coreutils-1.6.jar
+7f978e6c0000-7f978e6c2000 r--s 00009000 103:02 14550380                  /home/mahadi/.m2/repository/com/github/fge/json-patch/1.9/json-patch-1.9.jar
+7f978e6c2000-7f978e6c4000 r--s 00007000 103:02 14550379                  /home/mahadi/.m2/repository/com/fasterxml/jackson/module/jackson-module-jaxb-annotations/2.11.3/jackson-module-jaxb-annotations-2.11.3.jar
+7f978e6c4000-7f978e6c6000 r--s 00007000 103:02 14550352                  /home/mahadi/.m2/repository/com/fasterxml/jackson/jaxrs/jackson-jaxrs-base/2.11.3/jackson-jaxrs-base-2.11.3.jar
+7f978e6c6000-7f978e6c7000 r--s 00003000 103:02 14550346                  /home/mahadi/.m2/repository/com/fasterxml/jackson/jaxrs/jackson-jaxrs-json-provider/2.11.3/jackson-jaxrs-json-provider-2.11.3.jar
+7f978e6c7000-7f978e6c8000 r--s 00005000 103:02 14550350                  /home/mahadi/.m2/repository/org/jboss/resteasy/resteasy-jackson2-provider/3.9.1.Final/resteasy-jackson2-provider-3.9.1.Final.jar
+7f978e6c8000-7f978e6ca000 r--s 0000d000 103:02 14289161                  /home/mahadi/.m2/repository/commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.jar
+7f978e6ca000-7f978e6d1000 r--s 0004e000 103:02 14550373                  /home/mahadi/.m2/repository/org/apache/james/apache-mime4j/0.6/apache-mime4j-0.6.jar
+7f978e6d1000-7f978e6d9000 r--s 00099000 103:02 14550327                  /home/mahadi/.m2/repository/com/sun/mail/javax.mail/1.6.2/javax.mail-1.6.2.jar
+7f978e6d9000-7f978e6dc000 r--s 00013000 103:02 14550363                  /home/mahadi/.m2/repository/org/jboss/resteasy/resteasy-multipart-provider/3.9.1.Final/resteasy-multipart-provider-3.9.1.Final.jar
+7f978e6dc000-7f978e6de000 r--s 00000000 103:02 14550361                  /home/mahadi/.m2/repository/com/github/stephenc/jcip/jcip-annotations/1.0-1/jcip-annotations-1.0-1.jar
+7f978e6de000-7f978e6e2000 r--s 0002f000 103:02 14287846                  /home/mahadi/.m2/repository/commons-io/commons-io/2.5/commons-io-2.5.jar
+7f978e6e2000-7f978e6e4000 r--s 0000f000 103:02 14550359                  /home/mahadi/.m2/repository/javax/activation/activation/1.1.1/activation-1.1.1.jar
+7f978e6e4000-7f978e6e6000 r--s 00005000 103:02 14550358                  /home/mahadi/.m2/repository/org/jboss/spec/javax/annotation/jboss-annotations-api_1.3_spec/1.0.1.Final/jboss-annotations-api_1.3_spec-1.0.1.Final.jar
+7f978e6e6000-7f978e6eb000 r--s 00012000 103:02 14550353                  /home/mahadi/.m2/repository/javax/validation/validation-api/2.0.1.Final/validation-api-2.0.1.Final.jar
+7f978e6eb000-7f978e6ec000 r--s 00002000 103:02 14550351                  /home/mahadi/.m2/repository/org/reactivestreams/reactive-streams/1.0.3/reactive-streams-1.0.3.jar
+7f978e6ec000-7f978e700000 r--s 000f0000 103:02 14550365                  /home/mahadi/.m2/repository/org/jboss/resteasy/resteasy-jaxrs/3.9.1.Final/resteasy-jaxrs-3.9.1.Final.jar
+7f978e700000-7f978e704000 r--s 00020000 103:02 14550348                  /home/mahadi/.m2/repository/org/jboss/spec/javax/ws/rs/jboss-jaxrs-api_2.1_spec/1.0.3.Final/jboss-jaxrs-api_2.1_spec-1.0.3.Final.jar
+7f978e704000-7f978e709000 r--s 00034000 103:02 14550366                  /home/mahadi/.m2/repository/org/jboss/resteasy/resteasy-client/3.9.1.Final/resteasy-client-3.9.1.Final.jar
+7f978e709000-7f978e70c000 r--s 00021000 103:02 14550343                  /home/mahadi/.m2/repository/org/keycloak/keycloak-common/9.0.3/keycloak-common-9.0.3.jar
+7f978e70c000-7f978e714000 r--s 00041000 103:02 14550342                  /home/mahadi/.m2/repository/org/keycloak/keycloak-core/9.0.3/keycloak-core-9.0.3.jar
+7f978e714000-7f978e717000 r--s 0000c000 103:02 14550339                  /home/mahadi/.m2/repository/org/keycloak/keycloak-admin-client/9.0.3/keycloak-admin-client-9.0.3.jar
+7f978e717000-7f978e76f000 r--s 003a7000 103:02 14550330                  /home/mahadi/.m2/repository/org/bouncycastle/bcprov-jdk15on/1.60/bcprov-jdk15on-1.60.jar
+7f978e76f000-7f978e772000 r--s 00025000 103:02 14550325                  /home/mahadi/.m2/repository/org/keycloak/keycloak-adapter-core/9.0.3/keycloak-adapter-core-9.0.3.jar
+7f978e772000-7f978e774000 r--s 00002000 103:02 14550334                  /home/mahadi/.m2/repository/org/keycloak/keycloak-adapter-spi/9.0.3/keycloak-adapter-spi-9.0.3.jar
+7f978e774000-7f978e777000 r--s 0000c000 103:02 14550335                  /home/mahadi/.m2/repository/org/keycloak/keycloak-spring-security-adapter/9.0.3/keycloak-spring-security-adapter-9.0.3.jar
+7f978e777000-7f978e77b000 r--s 0001e000 103:02 14550324                  /home/mahadi/.m2/repository/org/keycloak/spring-boot-container-bundle/9.0.3/spring-boot-container-bundle-9.0.3.jar
+7f978e77b000-7f978e782000 r--s 0004e000 103:02 14421966                  /home/mahadi/.m2/repository/commons-codec/commons-codec/1.14/commons-codec-1.14.jar
+7f978e782000-7f978e78a000 r--s 00049000 103:02 14421097                  /home/mahadi/.m2/repository/org/apache/httpcomponents/httpcore/4.4.14/httpcore-4.4.14.jar
+7f978e78a000-7f978e797000 r--s 000b2000 103:02 14157868                  /home/mahadi/.m2/repository/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar
+7f978e797000-7f978e79a000 r--s 0000f000 103:02 14550329                  /home/mahadi/.m2/repository/org/keycloak/keycloak-authz-client/9.0.3/keycloak-authz-client-9.0.3.jar
+7f978e79a000-7f978e79c000 r--s 0000d000 103:02 14549653                  /home/mahadi/.m2/repository/org/jboss/logging/jboss-logging/3.4.1.Final/jboss-logging-3.4.1.Final.jar
+7f978e79c000-7f978e79e000 r--s 00003000 103:02 14550323                  /home/mahadi/.m2/repository/org/keycloak/keycloak-spring-boot-adapter-core/9.0.3/keycloak-spring-boot-adapter-core-9.0.3.jar
+7f978e79e000-7f978e79f000 r--s 00002000 103:02 14550321                  /home/mahadi/.m2/repository/org/keycloak/keycloak-spring-boot-2-adapter/9.0.3/keycloak-spring-boot-2-adapter-9.0.3.jar
+7f978e79f000-7f978e7a0000 r--s 00000000 103:02 14550319                  /home/mahadi/.m2/repository/org/keycloak/keycloak-spring-boot-starter/9.0.3/keycloak-spring-boot-starter-9.0.3.jar
+7f978e7a0000-7f978e7af000 r--s 0007c000 103:02 14421094                  /home/mahadi/.m2/repository/org/springframework/security/spring-security-web/5.3.6.RELEASE/spring-security-web-5.3.6.RELEASE.jar
+7f978e7af000-7f978e7bc000 r--s 00060000 103:02 14421091                  /home/mahadi/.m2/repository/org/springframework/security/spring-security-core/5.3.6.RELEASE/spring-security-core-5.3.6.RELEASE.jar
+7f978e7bc000-7f978e7ce000 r--s 000f7000 103:02 14421095                  /home/mahadi/.m2/repository/org/springframework/security/spring-security-config/5.3.6.RELEASE/spring-security-config-5.3.6.RELEASE.jar
+7f978e7ce000-7f978e7cf000 r--s 00001000 103:02 14550317                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-security/2.3.7.RELEASE/spring-boot-starter-security-2.3.7.RELEASE.jar
+7f978e7cf000-7f978e7e8000 r--s 001dc000 103:02 14549586                  /home/mahadi/.m2/repository/org/aspectj/aspectjweaver/1.9.6/aspectjweaver-1.9.6.jar
+7f978e7e8000-7f978e7f2000 r--s 00052000 103:02 14549636                  /home/mahadi/.m2/repository/org/springframework/spring-aop/5.2.12.RELEASE/spring-aop-5.2.12.RELEASE.jar
+7f978e7f2000-7f978e7f3000 r--s 00001000 103:02 14549633                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-aop/2.3.7.RELEASE/spring-boot-starter-aop-2.3.7.RELEASE.jar
+7f978e7f3000-7f978e7f8000 r--s 00040000 103:02 14549631                  /home/mahadi/.m2/repository/org/springframework/spring-expression/5.2.12.RELEASE/spring-expression-5.2.12.RELEASE.jar
+7f978e7f8000-7f978e80a000 r--s 000d8000 103:02 14549608                  /home/mahadi/.m2/repository/org/springframework/spring-webmvc/5.2.12.RELEASE/spring-webmvc-5.2.12.RELEASE.jar
+7f978e80a000-7f978e817000 r--s 0009c000 103:02 14549628                  /home/mahadi/.m2/repository/org/springframework/spring-beans/5.2.12.RELEASE/spring-beans-5.2.12.RELEASE.jar
+7f978e817000-7f978e834000 r--s 00144000 103:02 14549634                  /home/mahadi/.m2/repository/org/springframework/spring-web/5.2.12.RELEASE/spring-web-5.2.12.RELEASE.jar
+7f978e834000-7f978e836000 r--s 00001000 103:02 14549625                  /home/mahadi/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.11.3/jackson-module-parameter-names-2.11.3.jar
+7f978e836000-7f978e83a000 r--s 00018000 103:02 14549584                  /home/mahadi/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.11.3/jackson-datatype-jsr310-2.11.3.jar
+7f978e83a000-7f978e83c000 r--s 00007000 103:02 14549612                  /home/mahadi/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.11.3/jackson-datatype-jdk8-2.11.3.jar
+7f978e83c000-7f978e83d000 r--s 00001000 103:02 14549595                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-json/2.3.7.RELEASE/spring-boot-starter-json-2.3.7.RELEASE.jar
+7f978e83d000-7f978e844000 r--s 00045000 103:02 14549606                  /home/mahadi/.m2/repository/org/yaml/snakeyaml/1.26/snakeyaml-1.26.jar
+7f978e844000-7f978e846000 r--s 00000000 103:02 14549601                  /home/mahadi/.m2/repository/org/slf4j/jul-to-slf4j/1.7.30/jul-to-slf4j-1.7.30.jar
+7f978e846000-7f978e84c000 r--s 00042000 103:02 14549597                  /home/mahadi/.m2/repository/org/apache/logging/log4j/log4j-api/2.13.3/log4j-api-2.13.3.jar
+7f978e84c000-7f978e84e000 r--s 00003000 103:02 14549596                  /home/mahadi/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.13.3/log4j-to-slf4j-2.13.3.jar
+7f978e84e000-7f978e859000 r--s 00069000 103:02 14549591                  /home/mahadi/.m2/repository/ch/qos/logback/logback-core/1.2.3/logback-core-1.2.3.jar
+7f978e859000-7f978e85f000 r--s 00041000 103:02 14549590                  /home/mahadi/.m2/repository/ch/qos/logback/logback-classic/1.2.3/logback-classic-1.2.3.jar
+7f978e85f000-7f978e860000 r--s 00001000 103:02 14549587                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-logging/2.3.7.RELEASE/spring-boot-starter-logging-2.3.7.RELEASE.jar
+7f978e860000-7f978e861000 r--s 00001000 103:02 14421733                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter/2.3.7.RELEASE/spring-boot-starter-2.3.7.RELEASE.jar
+7f978e861000-7f978e862000 r--s 00001000 103:02 14287084                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-web/2.3.7.RELEASE/spring-boot-starter-web-2.3.7.RELEASE.jar
+7f978e862000-7f978e866000 r--s 00020000 103:02 17041337                  /home/mahadi/.m2/repository/com/egen/hsms/hsms-common/1.0/hsms-common-1.0.jar
+7f978e866000-7f978e890000 r--s 00140000 103:02 14549585                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/2.3.7.RELEASE/spring-boot-autoconfigure-2.3.7.RELEASE.jar
+7f978e890000-7f978e8ab000 r--s 00112000 103:02 14549589                  /home/mahadi/.m2/repository/org/springframework/spring-context/5.2.12.RELEASE/spring-context-5.2.12.RELEASE.jar
+7f978e8ab000-7f978e8c4000 r--s 000fa000 103:02 14549579                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot/2.3.7.RELEASE/spring-boot-2.3.7.RELEASE.jar
+7f978e8c4000-7f978e8c5000 ---p 00000000 00:00 0 
+7f978e8c5000-7f978e9c5000 rw-p 00000000 00:00 0 
+7f978e9c5000-7f978e9c8000 ---p 00000000 00:00 0 
+7f978e9c8000-7f978eac6000 rw-p 00000000 00:00 0 
+7f978eac6000-7f978eac7000 ---p 00000000 00:00 0 
+7f978eac7000-7f978eaca000 ---p 00000000 00:00 0 
+7f978eaca000-7f978ebc7000 rw-p 00000000 00:00 0 
+7f978ebc7000-7f978ebc8000 ---p 00000000 00:00 0 
+7f978ebc8000-7f978ebcb000 ---p 00000000 00:00 0 
+7f978ebcb000-7f978ecc8000 rw-p 00000000 00:00 0 
+7f978ecc8000-7f978ecc9000 ---p 00000000 00:00 0 
+7f978ecc9000-7f978eccc000 ---p 00000000 00:00 0 
+7f978eccc000-7f978edc9000 rw-p 00000000 00:00 0 
+7f978edc9000-7f978edca000 ---p 00000000 00:00 0 
+7f978edca000-7f978edcd000 ---p 00000000 00:00 0 
+7f978edcd000-7f978eeca000 rw-p 00000000 00:00 0 
+7f978eeca000-7f978eecd000 ---p 00000000 00:00 0 
+7f978eecd000-7f978efcb000 rw-p 00000000 00:00 0 
+7f978efcb000-7f978fdfe000 r--p 00000000 103:02 28973451                  /usr/lib/locale/locale-archive
+7f978fdfe000-7f978fe01000 ---p 00000000 00:00 0 
+7f978fe01000-7f978feff000 rw-p 00000000 00:00 0 
+7f978feff000-7f978ff02000 ---p 00000000 00:00 0 
+7f978ff02000-7f9790000000 rw-p 00000000 00:00 0 
+7f9790000000-7f9790021000 rw-p 00000000 00:00 0 
+7f9790021000-7f9794000000 ---p 00000000 00:00 0 
+7f9794000000-7f9794002000 r--s 00002000 103:02 17041349                  /home/mahadi/.m2/repository/com/egen/hsms/hsms-security/1.0/hsms-security-1.0.jar
+7f9794002000-7f9794008000 r--s 00031000 103:02 14550851                  /home/mahadi/.m2/repository/org/springframework/boot/spring-boot-devtools/2.3.7.RELEASE/spring-boot-devtools-2.3.7.RELEASE.jar
+7f9794008000-7f9794039000 rw-p 00000000 00:00 0 
+7f9794039000-7f979403e000 r--p 00000000 103:02 29232216                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnet.so
+7f979403e000-7f979404f000 r-xp 00005000 103:02 29232216                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnet.so
+7f979404f000-7f9794053000 r--p 00016000 103:02 29232216                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnet.so
+7f9794053000-7f9794054000 r--p 00019000 103:02 29232216                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnet.so
+7f9794054000-7f9794055000 rw-p 0001a000 103:02 29232216                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnet.so
+7f9794055000-7f979405c000 r--p 00000000 103:02 29232217                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnio.so
+7f979405c000-7f9794065000 r-xp 00007000 103:02 29232217                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnio.so
+7f9794065000-7f9794068000 r--p 00010000 103:02 29232217                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnio.so
+7f9794068000-7f9794069000 r--p 00012000 103:02 29232217                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnio.so
+7f9794069000-7f979406a000 rw-p 00013000 103:02 29232217                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libnio.so
+7f979406a000-7f979406c000 r--s 00001000 103:02 29495216                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/dnsns.jar
+7f979406c000-7f9794070000 r--s 00040000 103:02 29495277                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/sunpkcs11.jar
+7f9794070000-7f979408b000 r--s 001d6000 103:02 29495274                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/nashorn.jar
+7f979408b000-7f97940a6000 r--s 00394000 103:02 29495215                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/cldrdata.jar
+7f97940a6000-7f97940a7000 ---p 00000000 00:00 0 
+7f97940a7000-7f9796481000 rw-p 00000000 00:00 0 
+7f9796481000-7f9796652000 r--s 03ca5000 103:02 29232238                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/rt.jar
+7f9796652000-7f9797754000 rw-p 00000000 00:00 0 
+7f9797754000-7f9797755000 ---p 00000000 00:00 0 
+7f9797755000-7f9797855000 rw-p 00000000 00:00 0 
+7f9797855000-7f9797856000 ---p 00000000 00:00 0 
+7f9797856000-7f9797956000 rw-p 00000000 00:00 0 
+7f9797956000-7f9797957000 ---p 00000000 00:00 0 
+7f9797957000-7f9797a57000 rw-p 00000000 00:00 0 
+7f9797a57000-7f9797a58000 ---p 00000000 00:00 0 
+7f9797a58000-7f9797b58000 rw-p 00000000 00:00 0 
+7f9797b58000-7f9797b59000 ---p 00000000 00:00 0 
+7f9797b59000-7f9797c59000 rw-p 00000000 00:00 0 
+7f9797c59000-7f9797c5a000 ---p 00000000 00:00 0 
+7f9797c5a000-7f9797d5a000 rw-p 00000000 00:00 0 
+7f9797d5a000-7f9797d5b000 ---p 00000000 00:00 0 
+7f9797d5b000-7f9797e5b000 rw-p 00000000 00:00 0 
+7f9797e5b000-7f9797e5c000 ---p 00000000 00:00 0 
+7f9797e5c000-7f9797fcd000 rw-p 00000000 00:00 0 
+7f9797fcd000-7f9798484000 ---p 00000000 00:00 0 
+7f9798484000-7f97984f5000 rw-p 00000000 00:00 0 
+7f97984f5000-7f97989ab000 ---p 00000000 00:00 0 
+7f97989ab000-7f9798b05000 rw-p 00000000 00:00 0 
+7f9798b05000-7f9798c3f000 ---p 00000000 00:00 0 
+7f9798c3f000-7f9798c78000 rw-p 00000000 00:00 0 
+7f9798c78000-7f9799000000 ---p 00000000 00:00 0 
+7f9799000000-7f9799de0000 rwxp 00000000 00:00 0 
+7f9799de0000-7f97a8000000 ---p 00000000 00:00 0 
+7f97a8000000-7f97a8d5b000 rw-p 00000000 00:00 0 
+7f97a8d5b000-7f97ac000000 ---p 00000000 00:00 0 
+7f97ac000000-7f97ac001000 r--s 00001000 103:02 17041343                  /home/mahadi/.m2/repository/com/egen/hsms/hsms-utill/1.0/hsms-utill-1.0.jar
+7f97ac001000-7f97ac003000 r--s 00010000 103:02 29495278                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/zipfs.jar
+7f97ac003000-7f97ac00e000 r--s 00116000 103:02 29495273                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/localedata.jar
+7f97ac00e000-7f97ac011000 r--s 0000f000 103:02 29495217                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/icedtea-sound.jar
+7f97ac011000-7f97ac017000 r--s 0003d000 103:02 29495276                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/sunjce_provider.jar
+7f97ac017000-7f97ac018000 ---p 00000000 00:00 0 
+7f97ac018000-7f97ac118000 rw-p 00000000 00:00 0 
+7f97ac118000-7f97ac119000 ---p 00000000 00:00 0 
+7f97ac119000-7f97ac219000 rw-p 00000000 00:00 0 
+7f97ac219000-7f97ac21c000 r--p 00000000 103:02 29232224                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libzip.so
+7f97ac21c000-7f97ac221000 r-xp 00003000 103:02 29232224                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libzip.so
+7f97ac221000-7f97ac223000 r--p 00008000 103:02 29232224                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libzip.so
+7f97ac223000-7f97ac224000 r--p 00009000 103:02 29232224                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libzip.so
+7f97ac224000-7f97ac225000 rw-p 0000a000 103:02 29232224                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libzip.so
+7f97ac225000-7f97ac228000 r--p 00000000 103:02 28975104                  /usr/lib/x86_64-linux-gnu/libnss_files-2.31.so
+7f97ac228000-7f97ac22f000 r-xp 00003000 103:02 28975104                  /usr/lib/x86_64-linux-gnu/libnss_files-2.31.so
+7f97ac22f000-7f97ac231000 r--p 0000a000 103:02 28975104                  /usr/lib/x86_64-linux-gnu/libnss_files-2.31.so
+7f97ac231000-7f97ac232000 r--p 0000b000 103:02 28975104                  /usr/lib/x86_64-linux-gnu/libnss_files-2.31.so
+7f97ac232000-7f97ac233000 rw-p 0000c000 103:02 28975104                  /usr/lib/x86_64-linux-gnu/libnss_files-2.31.so
+7f97ac233000-7f97ac239000 rw-p 00000000 00:00 0 
+7f97ac239000-7f97ac23a000 r--s 0000a000 103:02 29495218                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/jaccess.jar
+7f97ac23a000-7f97ac23c000 r--s 00008000 103:02 29495275                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/ext/sunec.jar
+7f97ac23c000-7f97ac23e000 r--s 0000c000 103:02 29757955                  /usr/share/java/java-atk-wrapper.jar
+7f97ac23e000-7f97ac244000 r--s 000d3000 103:02 29232232                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/jfr.jar
+7f97ac244000-7f97ac24c000 rw-s 00000000 103:02 27787299                  /tmp/hsperfdata_mahadi/6442
+7f97ac24c000-7f97ac24d000 rw-p 00000000 00:00 0 
+7f97ac24d000-7f97ac25a000 r--p 00000000 103:02 29232205                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjava.so
+7f97ac25a000-7f97ac272000 r-xp 0000d000 103:02 29232205                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjava.so
+7f97ac272000-7f97ac279000 r--p 00025000 103:02 29232205                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjava.so
+7f97ac279000-7f97ac27a000 r--p 0002b000 103:02 29232205                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjava.so
+7f97ac27a000-7f97ac27c000 rw-p 0002c000 103:02 29232205                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libjava.so
+7f97ac27c000-7f97ac27f000 r--p 00000000 103:02 28975306                  /usr/lib/x86_64-linux-gnu/librt-2.31.so
+7f97ac27f000-7f97ac283000 r-xp 00003000 103:02 28975306                  /usr/lib/x86_64-linux-gnu/librt-2.31.so
+7f97ac283000-7f97ac284000 r--p 00007000 103:02 28975306                  /usr/lib/x86_64-linux-gnu/librt-2.31.so
+7f97ac284000-7f97ac285000 ---p 00008000 103:02 28975306                  /usr/lib/x86_64-linux-gnu/librt-2.31.so
+7f97ac285000-7f97ac286000 r--p 00008000 103:02 28975306                  /usr/lib/x86_64-linux-gnu/librt-2.31.so
+7f97ac286000-7f97ac287000 rw-p 00009000 103:02 28975306                  /usr/lib/x86_64-linux-gnu/librt-2.31.so
+7f97ac287000-7f97ac288000 ---p 00000000 00:00 0 
+7f97ac288000-7f97ac28b000 ---p 00000000 00:00 0 
+7f97ac28b000-7f97ac388000 rw-p 00000000 00:00 0 
+7f97ac388000-7f97ac38b000 r--p 00000000 103:02 28968010                  /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7f97ac38b000-7f97ac39d000 r-xp 00003000 103:02 28968010                  /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7f97ac39d000-7f97ac3a1000 r--p 00015000 103:02 28968010                  /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7f97ac3a1000-7f97ac3a2000 r--p 00018000 103:02 28968010                  /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7f97ac3a2000-7f97ac3a3000 rw-p 00019000 103:02 28968010                  /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7f97ac3a3000-7f97ac3b2000 r--p 00000000 103:02 28974980                  /usr/lib/x86_64-linux-gnu/libm-2.31.so
+7f97ac3b2000-7f97ac459000 r-xp 0000f000 103:02 28974980                  /usr/lib/x86_64-linux-gnu/libm-2.31.so
+7f97ac459000-7f97ac4f0000 r--p 000b6000 103:02 28974980                  /usr/lib/x86_64-linux-gnu/libm-2.31.so
+7f97ac4f0000-7f97ac4f1000 r--p 0014c000 103:02 28974980                  /usr/lib/x86_64-linux-gnu/libm-2.31.so
+7f97ac4f1000-7f97ac4f2000 rw-p 0014d000 103:02 28974980                  /usr/lib/x86_64-linux-gnu/libm-2.31.so
+7f97ac4f2000-7f97ac588000 r--p 00000000 103:02 28973235                  /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28
+7f97ac588000-7f97ac679000 r-xp 00096000 103:02 28973235                  /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28
+7f97ac679000-7f97ac6c2000 r--p 00187000 103:02 28973235                  /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28
+7f97ac6c2000-7f97ac6c3000 ---p 001d0000 103:02 28973235                  /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28
+7f97ac6c3000-7f97ac6ce000 r--p 001d0000 103:02 28973235                  /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28
+7f97ac6ce000-7f97ac6d1000 rw-p 001db000 103:02 28973235                  /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.28
+7f97ac6d1000-7f97ac6d4000 rw-p 00000000 00:00 0 
+7f97ac6d4000-7f97ac8c9000 r--p 00000000 103:02 29362351                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/libjvm.so
+7f97ac8c9000-7f97ad231000 r-xp 001f5000 103:02 29362351                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/libjvm.so
+7f97ad231000-7f97ad3e2000 r--p 00b5d000 103:02 29362351                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/libjvm.so
+7f97ad3e2000-7f97ad3e3000 ---p 00d0e000 103:02 29362351                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/libjvm.so
+7f97ad3e3000-7f97ad479000 r--p 00d0e000 103:02 29362351                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/libjvm.so
+7f97ad479000-7f97ad4a2000 rw-p 00da4000 103:02 29362351                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/server/libjvm.so
+7f97ad4a2000-7f97ad4d7000 rw-p 00000000 00:00 0 
+7f97ad4d7000-7f97ad4de000 r--p 00000000 103:02 28975245                  /usr/lib/x86_64-linux-gnu/libpthread-2.31.so
+7f97ad4de000-7f97ad4ef000 r-xp 00007000 103:02 28975245                  /usr/lib/x86_64-linux-gnu/libpthread-2.31.so
+7f97ad4ef000-7f97ad4f4000 r--p 00018000 103:02 28975245                  /usr/lib/x86_64-linux-gnu/libpthread-2.31.so
+7f97ad4f4000-7f97ad4f5000 r--p 0001c000 103:02 28975245                  /usr/lib/x86_64-linux-gnu/libpthread-2.31.so
+7f97ad4f5000-7f97ad4f6000 rw-p 0001d000 103:02 28975245                  /usr/lib/x86_64-linux-gnu/libpthread-2.31.so
+7f97ad4f6000-7f97ad4fa000 rw-p 00000000 00:00 0 
+7f97ad4fa000-7f97ad4fb000 r--p 00000000 103:02 28974473                  /usr/lib/x86_64-linux-gnu/libdl-2.31.so
+7f97ad4fb000-7f97ad4fd000 r-xp 00001000 103:02 28974473                  /usr/lib/x86_64-linux-gnu/libdl-2.31.so
+7f97ad4fd000-7f97ad4fe000 r--p 00003000 103:02 28974473                  /usr/lib/x86_64-linux-gnu/libdl-2.31.so
+7f97ad4fe000-7f97ad4ff000 r--p 00003000 103:02 28974473                  /usr/lib/x86_64-linux-gnu/libdl-2.31.so
+7f97ad4ff000-7f97ad500000 rw-p 00004000 103:02 28974473                  /usr/lib/x86_64-linux-gnu/libdl-2.31.so
+7f97ad500000-7f97ad502000 r--p 00000000 103:02 28975670                  /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+7f97ad502000-7f97ad513000 r-xp 00002000 103:02 28975670                  /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+7f97ad513000-7f97ad519000 r--p 00013000 103:02 28975670                  /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+7f97ad519000-7f97ad51a000 ---p 00019000 103:02 28975670                  /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+7f97ad51a000-7f97ad51b000 r--p 00019000 103:02 28975670                  /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+7f97ad51b000-7f97ad51c000 rw-p 0001a000 103:02 28975670                  /usr/lib/x86_64-linux-gnu/libz.so.1.2.11
+7f97ad51c000-7f97ad541000 r--p 00000000 103:02 28974338                  /usr/lib/x86_64-linux-gnu/libc-2.31.so
+7f97ad541000-7f97ad6b9000 r-xp 00025000 103:02 28974338                  /usr/lib/x86_64-linux-gnu/libc-2.31.so
+7f97ad6b9000-7f97ad703000 r--p 0019d000 103:02 28974338                  /usr/lib/x86_64-linux-gnu/libc-2.31.so
+7f97ad703000-7f97ad704000 ---p 001e7000 103:02 28974338                  /usr/lib/x86_64-linux-gnu/libc-2.31.so
+7f97ad704000-7f97ad707000 r--p 001e7000 103:02 28974338                  /usr/lib/x86_64-linux-gnu/libc-2.31.so
+7f97ad707000-7f97ad70a000 rw-p 001ea000 103:02 28974338                  /usr/lib/x86_64-linux-gnu/libc-2.31.so
+7f97ad70a000-7f97ad70e000 rw-p 00000000 00:00 0 
+7f97ad70e000-7f97ad713000 r--p 00000000 103:02 29232223                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libverify.so
+7f97ad713000-7f97ad71c000 r-xp 00005000 103:02 29232223                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libverify.so
+7f97ad71c000-7f97ad71e000 r--p 0000e000 103:02 29232223                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libverify.so
+7f97ad71e000-7f97ad720000 r--p 0000f000 103:02 29232223                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libverify.so
+7f97ad720000-7f97ad721000 rw-p 00011000 103:02 29232223                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/libverify.so
+7f97ad721000-7f97ad724000 r--p 00000000 103:02 29362338                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/jli/libjli.so
+7f97ad724000-7f97ad72e000 r-xp 00003000 103:02 29362338                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/jli/libjli.so
+7f97ad72e000-7f97ad731000 r--p 0000d000 103:02 29362338                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/jli/libjli.so
+7f97ad731000-7f97ad732000 r--p 0000f000 103:02 29362338                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/jli/libjli.so
+7f97ad732000-7f97ad733000 rw-p 00010000 103:02 29362338                  /usr/lib/jvm/java-8-openjdk-amd64/jre/lib/amd64/jli/libjli.so
+7f97ad733000-7f97ad735000 rw-p 00000000 00:00 0 
+7f97ad735000-7f97ad736000 r--p 00000000 103:02 28974122                  /usr/lib/x86_64-linux-gnu/ld-2.31.so
+7f97ad736000-7f97ad759000 r-xp 00001000 103:02 28974122                  /usr/lib/x86_64-linux-gnu/ld-2.31.so
+7f97ad759000-7f97ad761000 r--p 00024000 103:02 28974122                  /usr/lib/x86_64-linux-gnu/ld-2.31.so
+7f97ad761000-7f97ad762000 r--p 00000000 00:00 0 
+7f97ad762000-7f97ad763000 r--p 0002c000 103:02 28974122                  /usr/lib/x86_64-linux-gnu/ld-2.31.so
+7f97ad763000-7f97ad764000 rw-p 0002d000 103:02 28974122                  /usr/lib/x86_64-linux-gnu/ld-2.31.so
+7f97ad764000-7f97ad765000 rw-p 00000000 00:00 0 
+7fff8d525000-7fff8d54c000 rw-p 00000000 00:00 0                          [stack]
+7fff8d5f1000-7fff8d5f5000 r--p 00000000 00:00 0                          [vvar]
+7fff8d5f5000-7fff8d5f7000 r-xp 00000000 00:00 0                          [vdso]
+ffffffffff600000-ffffffffff601000 --xp 00000000 00:00 0                  [vsyscall]
+
+VM Arguments:
+jvm_args: -Xverify:none -XX:TieredStopAtLevel=1 
+java_command: com.egen.hsms.RegistrationWebApplication
+java_class_path (initial): /home/mahadi/OfficialWorkSpace/SOMCH_backend/registration-service/registration-web/target/classes:/home/mahadi/.m2/repository/org/springframework/boot/spring-boot-devtools/2.3.7.RELEASE/spring-boot-devtools-2.3.7.RELEASE.jar:/home/mahadi/.m2/repository/org/springframework/boot/spring-boot/2.3.7.RELEASE/spring-boot-2.3.7.RELEASE.jar:/home/mahadi/.m2/repository/org/springframework/spring-context/5.2.12.RELEASE/spring-context-5.2.12.RELEASE.jar:/home/mahadi/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/2.3.7.RELEASE/spring-boot-autoconfigure-2.3.7.RELEASE.jar:/home/mahadi/.m2/repository/com/egen/hsms/hsms-security/1.0/hsms-security-1.0.jar:/home/mahadi/.m2/repository/com/egen/hsms/hsms-common/1.0/hsms-common-1.0.jar:/home/mahadi/.m2/repository/com/egen/hsms/hsms-utill/1.0/hsms-utill-1.0.jar:/home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-web/2.3.7.RELEASE/spring-boot-starter-web-2.3.7.RELEASE.jar:/home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter/2.3.7.RELEASE/spring-boot-starter-2.3.7.RELEASE.jar:/home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-logging/2.3.7.RELEASE/spring-boot-starter-logging-2.3.7.RELEASE.jar:/home/mahadi/.m2/repository/ch/qos/logback/logback-classic/1.2.3/logback-classic-1.2.3.jar:/home/mahadi/.m2/repository/ch/qos/logback/logback-core/1.2.3/logback-core-1.2.3.jar:/home/mahadi/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.13.3/log4j-to-slf4j-2.13.3.jar:/home/mahadi/.m2/repository/org/apache/logging/log4j/log4j-api/2.13.3/log4j-api-2.13.3.jar:/home/mahadi/.m2/repository/org/slf4j/jul-to-slf4j/1.7.30/jul-to-slf4j-1.7.30.jar:/home/mahadi/.m2/repository/org/yaml/snakeyaml/1.26/snakeyaml-1.26.jar:/home/mahadi/.m2/repository/org/springframework/boot/spring-boot-starter-json/2.3.7.RELEASE/spring-boot-starter-json-2.3.7.RELEASE.jar:/home/mahadi/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.11.3/jackson-d
+Launcher Type: SUN_STANDARD
+
+Environment Variables:
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+USERNAME=mahadi
+SHELL=/bin/bash
+DISPLAY=:0
+
+Signal Handlers:
+SIGSEGV: [libjvm.so+0xb365d0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGBUS: [libjvm.so+0xb365d0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGFPE: [libjvm.so+0x97b8c0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGPIPE: [libjvm.so+0x97b8c0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGXFSZ: [libjvm.so+0x97b8c0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGILL: [libjvm.so+0x97b8c0], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGUSR1: SIG_DFL, sa_mask[0]=00000000000000000000000000000000, sa_flags=none
+SIGUSR2: [libjvm.so+0x97b770], sa_mask[0]=00100000000000000000000000000000, sa_flags=SA_RESTART|SA_SIGINFO
+SIGHUP: [libjvm.so+0x97bb40], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGINT: [libjvm.so+0x97bb40], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGTERM: [libjvm.so+0x97bb40], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+SIGQUIT: [libjvm.so+0x97bb40], sa_mask[0]=11111111011111111101111111111110, sa_flags=SA_RESTART|SA_SIGINFO
+
+
+---------------  S Y S T E M  ---------------
+
+OS:DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=20.04
+DISTRIB_CODENAME=focal
+DISTRIB_DESCRIPTION="Ubuntu 20.04.3 LTS"
+
+uname:Linux 5.11.0-34-generic #36~20.04.1-Ubuntu SMP Fri Aug 27 08:06:32 UTC 2021 x86_64
+libc:glibc 2.31 NPTL 2.31 
+rlimit: STACK 8192k, CORE 0k, NPROC 63090, NOFILE 1048576, AS infinity
+load average:1.10 0.71 0.75
+
+/proc/meminfo:
+MemTotal:       16210532 kB
+MemFree:          769940 kB
+MemAvailable:    3041856 kB
+Buffers:          227136 kB
+Cached:          2651496 kB
+SwapCached:           12 kB
+Active:          1703200 kB
+Inactive:       13223956 kB
+Active(anon):     183928 kB
+Inactive(anon): 12290200 kB
+Active(file):    1519272 kB
+Inactive(file):   933756 kB
+Unevictable:        1176 kB
+Mlocked:              80 kB
+SwapTotal:       2097148 kB
+SwapFree:        2086396 kB
+Dirty:            141892 kB
+Writeback:             0 kB
+AnonPages:      12049884 kB
+Mapped:          1203524 kB
+Shmem:            427588 kB
+KReclaimable:     148900 kB
+Slab:             279872 kB
+SReclaimable:     148900 kB
+SUnreclaim:       130972 kB
+KernelStack:       23920 kB
+PageTables:       105576 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:    10202412 kB
+Committed_AS:   20484032 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:       49008 kB
+VmallocChunk:          0 kB
+Percpu:            13312 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      307380 kB
+DirectMap2M:    12093440 kB
+DirectMap1G:     5242880 kB
+
+container (cgroup) information:
+container_type: cgroupv1
+cpu_cpuset_cpus: 0-11
+cpu_memory_nodes: 0
+active_processor_count: 12
+cpu_quota: -1
+cpu_period: 100000
+cpu_shares: -1
+memory_limit_in_bytes: -1
+memory_and_swap_limit_in_bytes: -1
+memory_soft_limit_in_bytes: -1
+memory_usage_in_bytes: 14618214400
+memory_max_usage_in_bytes: 15249506304
+
+
+CPU:total 12 (initial active 12) (6 cores per cpu, 2 threads per core) family 6 model 165 stepping 2, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, erms, 3dnowpref, lzcnt, ht, tsc, tscinvbit, bmi1, bmi2, adx
+
+/proc/cpuinfo:
+processor	: 0
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 165
+model name	: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+stepping	: 2
+microcode	: 0xea
+cpu MHz		: 2600.000
+cache size	: 12288 KB
+physical id	: 0
+siblings	: 12
+core id		: 0
+cpu cores	: 6
+apicid		: 0
+initial apicid	: 0
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp pku ospke md_clear flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple pml ept_mode_based_exec
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit
+bogomips	: 5199.98
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 1
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 165
+model name	: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+stepping	: 2
+microcode	: 0xea
+cpu MHz		: 2763.923
+cache size	: 12288 KB
+physical id	: 0
+siblings	: 12
+core id		: 1
+cpu cores	: 6
+apicid		: 2
+initial apicid	: 2
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp pku ospke md_clear flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple pml ept_mode_based_exec
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit
+bogomips	: 5199.98
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 2
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 165
+model name	: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+stepping	: 2
+microcode	: 0xea
+cpu MHz		: 2600.000
+cache size	: 12288 KB
+physical id	: 0
+siblings	: 12
+core id		: 2
+cpu cores	: 6
+apicid		: 4
+initial apicid	: 4
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp pku ospke md_clear flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple pml ept_mode_based_exec
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit
+bogomips	: 5199.98
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 3
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 165
+model name	: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+stepping	: 2
+microcode	: 0xea
+cpu MHz		: 4280.680
+cache size	: 12288 KB
+physical id	: 0
+siblings	: 12
+core id		: 3
+cpu cores	: 6
+apicid		: 6
+initial apicid	: 6
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp pku ospke md_clear flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple pml ept_mode_based_exec
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit
+bogomips	: 5199.98
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 4
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 165
+model name	: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+stepping	: 2
+microcode	: 0xea
+cpu MHz		: 2600.000
+cache size	: 12288 KB
+physical id	: 0
+siblings	: 12
+core id		: 4
+cpu cores	: 6
+apicid		: 8
+initial apicid	: 8
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp pku ospke md_clear flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple pml ept_mode_based_exec
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit
+bogomips	: 5199.98
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 5
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 165
+model name	: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+stepping	: 2
+microcode	: 0xea
+cpu MHz		: 2600.000
+cache size	: 12288 KB
+physical id	: 0
+siblings	: 12
+core id		: 5
+cpu cores	: 6
+apicid		: 10
+initial apicid	: 10
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp pku ospke md_clear flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple pml ept_mode_based_exec
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit
+bogomips	: 5199.98
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 6
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 165
+model name	: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+stepping	: 2
+microcode	: 0xea
+cpu MHz		: 2600.000
+cache size	: 12288 KB
+physical id	: 0
+siblings	: 12
+core id		: 0
+cpu cores	: 6
+apicid		: 1
+initial apicid	: 1
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp pku ospke md_clear flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple pml ept_mode_based_exec
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit
+bogomips	: 5199.98
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 7
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 165
+model name	: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+stepping	: 2
+microcode	: 0xea
+cpu MHz		: 2600.000
+cache size	: 12288 KB
+physical id	: 0
+siblings	: 12
+core id		: 1
+cpu cores	: 6
+apicid		: 3
+initial apicid	: 3
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp pku ospke md_clear flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple pml ept_mode_based_exec
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit
+bogomips	: 5199.98
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 8
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 165
+model name	: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+stepping	: 2
+microcode	: 0xea
+cpu MHz		: 3144.362
+cache size	: 12288 KB
+physical id	: 0
+siblings	: 12
+core id		: 2
+cpu cores	: 6
+apicid		: 5
+initial apicid	: 5
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp pku ospke md_clear flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple pml ept_mode_based_exec
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit
+bogomips	: 5199.98
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 9
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 165
+model name	: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+stepping	: 2
+microcode	: 0xea
+cpu MHz		: 2600.000
+cache size	: 12288 KB
+physical id	: 0
+siblings	: 12
+core id		: 3
+cpu cores	: 6
+apicid		: 7
+initial apicid	: 7
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp pku ospke md_clear flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple pml ept_mode_based_exec
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit
+bogomips	: 5199.98
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 10
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 165
+model name	: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+stepping	: 2
+microcode	: 0xea
+cpu MHz		: 2600.000
+cache size	: 12288 KB
+physical id	: 0
+siblings	: 12
+core id		: 4
+cpu cores	: 6
+apicid		: 9
+initial apicid	: 9
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp pku ospke md_clear flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple pml ept_mode_based_exec
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit
+bogomips	: 5199.98
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+processor	: 11
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 165
+model name	: Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz
+stepping	: 2
+microcode	: 0xea
+cpu MHz		: 820.500
+cache size	: 12288 KB
+physical id	: 0
+siblings	: 12
+core id		: 5
+cpu cores	: 6
+apicid		: 11
+initial apicid	: 11
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 22
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb invpcid_single ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp pku ospke md_clear flush_l1d arch_capabilities
+vmx flags	: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple pml ept_mode_based_exec
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs itlb_multihit
+bogomips	: 5199.98
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 39 bits physical, 48 bits virtual
+power management:
+
+
+
+Memory: 4k page, physical 16210532k(769940k free), swap 2097148k(2086396k free)
+
+vm_info: OpenJDK 64-Bit Server VM (25.292-b10) for linux-amd64 JRE (1.8.0_292-8u292-b10-0ubuntu1~20.04-b10), built on Apr 21 2021 11:46:09 by "buildd" with gcc 9.3.0
+
+time: Tue Sep 21 12:00:48 2021
+timezone: +06
+elapsed time: 1288.956052 seconds (0d 0h 21m 28s)
+

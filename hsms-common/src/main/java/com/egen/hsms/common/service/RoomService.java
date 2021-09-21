@@ -1,12 +1,12 @@
 package com.egen.hsms.common.service;
 
-import com.egen.hsms.common.dto.LookupDto;
-import com.egen.hsms.common.dto.LookupListDto;
 import com.egen.hsms.common.dto.RoomDto;
 import com.egen.hsms.common.entity.Room;
+import com.egen.hsms.common.entity.RoomView;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.LookupListRepository;
 import com.egen.hsms.common.repository.RoomRepository;
+import com.egen.hsms.common.repository.RoomViewRepository;
 import com.egen.hsms.common.repository.ServiceUnitRepository;
 import com.egen.hsms.utill.common.RandomStringGenerator;
 import org.modelmapper.ModelMapper;
@@ -26,16 +26,19 @@ import java.util.stream.Collectors;
 public class RoomService {
 
     private final RoomRepository roomRepository;
+    private final RoomViewRepository roomViewRepository;
     private final LookupListRepository lookupListRepository;
     private final ServiceUnitRepository serviceUnitRepository;
 
     @Autowired
     public RoomService(RoomRepository roomRepository,
                        LookupListRepository lookupListRepository,
-                       ServiceUnitRepository serviceUnitRepository) {
+                       ServiceUnitRepository serviceUnitRepository,
+                       RoomViewRepository roomViewRepository) {
         this.roomRepository = roomRepository;
         this.lookupListRepository = lookupListRepository;
         this.serviceUnitRepository = serviceUnitRepository;
+        this.roomViewRepository = roomViewRepository;
     }
 
 
@@ -168,8 +171,8 @@ public class RoomService {
                 .collect(Collectors.toList());
     }
 
-    public Page<Room> getAllActiveRooms(int page, int size) {
-        PageRequest pageRequest = PageRequest.of(page,size, Sort.by("roomName"));
-        return roomRepository.findAllByStatus(1, pageRequest);
+    public Page<RoomView> getAllActiveRooms(int page, int size) {
+        PageRequest pageRequest = PageRequest.of(page,size, Sort.by("suName", "roomName"));
+        return roomViewRepository.findAllByStatus(1, pageRequest);
     }
 }
