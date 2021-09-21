@@ -2,3 +2,5 @@
 ### getting all active user list
 GET http://localhost:9710/v1/setup/users/active
 Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
