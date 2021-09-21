@@ -3,6 +3,7 @@ package com.egen.hsms.common.controller;
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.LookupMapDto;
 import com.egen.hsms.common.dto.RoomDto;
+import com.egen.hsms.common.entity.GrantedUserRoomView;
 import com.egen.hsms.common.entity.LookupMap;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
@@ -111,7 +112,7 @@ public class LookupMapController {
                                            @RequestParam(value = "size", required = false) Integer size) {
 
         try {
-            Page<LookupMap> lookupMapDtoList = lookupMapService.getLookupMapList(page, size);
+            Page<GrantedUserRoomView> lookupMapDtoList = lookupMapService.getLookupMapList(page, size);
             return responseFactory.getResponse(lookupMapDtoList);
         } catch (Exception e) {
             logger.error("Error in getting active room list {}", e.getMessage());

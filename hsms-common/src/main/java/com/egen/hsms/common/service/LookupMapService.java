@@ -3,16 +3,14 @@ package com.egen.hsms.common.service;
 import com.egen.hsms.common.controller.LookupMapController;
 import com.egen.hsms.common.dto.LookupMapDto;
 import com.egen.hsms.common.dto.RoomDto;
+import com.egen.hsms.common.entity.GrantedUserRoomView;
 import com.egen.hsms.common.entity.LookupMap;
 import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.SharedResponse;
 import com.egen.hsms.common.model.UserAttribute;
 import com.egen.hsms.common.proxy.AdminServiceProxy;
-import com.egen.hsms.common.repository.LookupMapRepository;
-import com.egen.hsms.common.repository.LookupRepository;
-import com.egen.hsms.common.repository.RoomRepository;
-import com.egen.hsms.common.repository.UserRepository;
+import com.egen.hsms.common.repository.*;
 import com.egen.hsms.utill.common.ObjectUtils;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
@@ -42,6 +40,7 @@ public class LookupMapService {
     private final LookupRepository lookupRepository;
     private final AdminServiceProxy adminServiceProxy;
     private final JdbcTemplate jdbcTemplate;
+    private final GrantedUserRoomViewRepository grantedUserRoomViewRepository;
 
     @Autowired
     public LookupMapService(LookupMapRepository lookupMapRepository,
@@ -49,13 +48,15 @@ public class LookupMapService {
                             RoomRepository roomRepository,
                             LookupRepository lookupRepository,
                             AdminServiceProxy adminServiceProxy,
-                            JdbcTemplate jdbcTemplate) {
+                            JdbcTemplate jdbcTemplate,
+                            GrantedUserRoomViewRepository grantedUserRoomViewRepository) {
         this.lookupMapRepository = lookupMapRepository;
         this.userRepository = userRepository;
         this.roomRepository = roomRepository;
         this.lookupRepository = lookupRepository;
         this.adminServiceProxy = adminServiceProxy;
         this.jdbcTemplate = jdbcTemplate;
+        this.grantedUserRoomViewRepository = grantedUserRoomViewRepository;
     }
 
 
@@ -161,21 +162,9 @@ public class LookupMapService {
     }
 
 
-    public Page<LookupMap> getLookupMapList(int page, int size) {
+    public Page<GrantedUserRoomView> getLookupMapList(int page, int size) {
         PageRequest pageRequest = PageRequest.of(page, size);
-        Page<LookupMap> lookupMaps = lookupMapRepository.findAllByStatus(1, pageRequest);
-//        List<LookupMapDto> lookupMapDtoList = lookupMaps.getContent().stream()
-//                .map(lookupMap -> {
-//                    LookupMapDto lookupMapDto = new ModelMapper().map(lookupMap, LookupMapDto.class);
-//                    lookupMapDto.setUserId(lookupMap.getMappingPk1());
-//                    lookupMapDto.setRoomId(lookupMap.getMappingPk2());
-//                    lookupMapDto.setRoomDto(roomRepository
-//                            .findById(lookupMapDto.getRoomId())
-//                            .map(room -> new ModelMapper().map(room, RoomDto.class))
-//                            .orElseThrow(() -> new NotFoundException(String
-//                                    .format("Room not found with id[%s]", lookupMapDto.getRoomId()))));
-//                 return lookupMapDto;
-//                }).collect(Collectors.toList());
+        Page<GrantedUserRoomView> lookupMaps = grantedUserRoomViewRepository.findAll(pageRequest);
 
         return lookupMaps;
     }
