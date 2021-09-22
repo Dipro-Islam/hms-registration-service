@@ -343,7 +343,7 @@ public class RegistrationService {
 
 
     public List<RegistrationDto> searchPatientRegistrationByMobilOnly(String mobile) {
-        return registrationRepository.findByMobile1IgnoreCaseContaining(mobile)
+        return registrationRepository.findByPhoneNumberIgnoreCaseContaining(mobile)
                 .stream()
                 .map(reg -> getRegistration(reg.getId()))
                 .collect(Collectors.toList());

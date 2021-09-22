@@ -33,7 +33,7 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
     
     List<Registration> findByPhoneNumber(String phoneNumber);
 
-    List<Registration> findByMobile1IgnoreCaseContaining(String mobile1);
+    List<Registration> findByPhoneNumberIgnoreCaseContaining(String phoneNumber);
 
     Page<Registration> findAll(Pageable pageable);
 }
