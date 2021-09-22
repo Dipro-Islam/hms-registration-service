@@ -1,5 +1,6 @@
 package com.egen.hsms.utill.common;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -26,7 +27,7 @@ public class DateUtility {
 		return Date.from(LocalDate.parse(dateString)
 				.atStartOfDay(ZoneId.systemDefault()).toInstant());
 	}
-
+	
 	public static LocalDate getDate(Date date) {
 		return Instant.ofEpochMilli(date.getTime()).atZone(ZoneId.systemDefault()).toLocalDate();
 	}
@@ -101,5 +102,15 @@ public class DateUtility {
 	public static String formattedDate(Date date) {
 		return date != null ? date_Format_YYYY_MM_DD.format(date) : todayStr();
 	}
-
+	
+	public static Date getDateByPattern(String dateString, String pattern) {
+		try {
+			SimpleDateFormat dateFormat = new SimpleDateFormat(pattern);
+			return dateFormat.parse(dateString);
+		} catch(ParseException pe) {
+			return null;
+		}
+	}
+	
+	
 }

@@ -2,8 +2,6 @@ package com.egen.hsms.registration.dto;
 
 import lombok.*;
 
-import java.math.BigInteger;
-
 @Getter
 @Setter
 @EqualsAndHashCode

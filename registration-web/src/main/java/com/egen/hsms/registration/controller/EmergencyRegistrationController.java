@@ -15,8 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.validation.Valid;
 
 @RestController
-@RequestMapping(path = "/v1/emergency-registration",
-        produces = {"application/json"})
+@RequestMapping(path = "/v1/registration/emergency-registration", produces = {"application/json"})
 public class EmergencyRegistrationController {
 
     private static final Logger logger = LoggerFactory.getLogger(EmergencyRegistrationController.class);

@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.validation.Valid;
 
 @RestController
-@RequestMapping(path = "/v1/patient-ticket-counter", produces = {"application/json"})
+@RequestMapping(path = "/v1/registration/patient-ticket-counter", produces = {"application/json"})
 public class PatientTicketCounterController {
 
 

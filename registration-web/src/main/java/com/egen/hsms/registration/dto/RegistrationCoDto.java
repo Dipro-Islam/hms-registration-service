@@ -10,5 +10,5 @@ import lombok.ToString;
 public class RegistrationCoDto {
 
     private String coName;
-    private String relationship;
+    private String coRelationship;
 }
