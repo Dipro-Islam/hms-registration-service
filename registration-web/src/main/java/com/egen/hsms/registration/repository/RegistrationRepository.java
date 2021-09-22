@@ -32,5 +32,7 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
     Optional<Registration> findByPatientUid(String uid);
     List<Registration> findByMobile1OrMobile2OrPhoneTnt(String mobile1, String mobile2, String phoneTnt);
 
+    List<Registration> findByMobile1IgnoreCaseContaining(String mobile1);
+
     Page<Registration> findAll(Pageable pageable);
 }

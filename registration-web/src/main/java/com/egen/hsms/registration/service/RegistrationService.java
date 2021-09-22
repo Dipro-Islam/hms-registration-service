@@ -207,6 +207,7 @@ public class RegistrationService {
         // address
 
         return RegistrationDto.builder()
+                .id(id)
                 .registrationBasicDto(registrationBasicDto)
                 .registrationOtherDto(registrationOtherDto)
                 .registrationCoDto(registrationCoDto)
@@ -384,6 +385,14 @@ public class RegistrationService {
 
     public List<RegistrationDto> searchPatientRegistrationByPhone(String phone) {
         return registrationRepository.findByMobile1OrMobile2OrPhoneTnt(phone, phone, phone)
+                .stream()
+                .map(reg -> getRegistration(reg.getId()))
+                .collect(Collectors.toList());
+    }
+
+
+    public List<RegistrationDto> searchPatientRegistrationByMobilOnly(String mobile) {
+        return registrationRepository.findByMobile1IgnoreCaseContaining(mobile)
                 .stream()
                 .map(reg -> getRegistration(reg.getId()))
                 .collect(Collectors.toList());

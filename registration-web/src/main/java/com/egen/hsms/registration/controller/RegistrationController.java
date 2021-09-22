@@ -15,7 +15,6 @@ import com.egen.hsms.registration.service.RegistrationService;
 
 import java.util.List;
 
-
 @RestController
 @RequestMapping(path = "/v1/registration", produces = {"application/json"})
 public class RegistrationController {
@@ -133,6 +132,22 @@ public class RegistrationController {
             logger.info("phone: {} ", phone);
             return responseFactory.getResponse(registrationService
                     .searchPatientRegistrationByPhone(phone));
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/search/mobile")
+    public ResponseEntity<?> searchRegistrationByMobile(@RequestParam("searchTerm") String searchTerm) {
+
+        try {
+            logger.info("mobile: {} ", searchTerm);
+            return responseFactory.getResponse(registrationService
+                    .searchPatientRegistrationByMobilOnly(searchTerm));
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
