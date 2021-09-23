@@ -6,6 +6,7 @@ import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -37,14 +38,12 @@ public class RegistrationController {
     public ResponseEntity<?> saveRegistration(@RequestBody RegistrationDto registrationDto) {
 
         try {
-            //@TODO add generic validation to shofiq
             String uid = registrationService.saveRegistration(registrationDto);
             return responseFactory.saveResponse(uid);
         } catch (Exception e) {
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
-
     }
 
 
@@ -72,6 +71,7 @@ public class RegistrationController {
         try {
             registrationService.updateRegistration(uid, registrationDto);
             return responseFactory.success("Successfully Updated", HttpStatus.OK);
+
         } catch (NotFoundException e) {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -86,6 +86,7 @@ public class RegistrationController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deletePatient(@PathVariable("id") Long id) {
+        
         try {
             registrationService.changePatientStatusByUid(id);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
@@ -96,6 +97,7 @@ public class RegistrationController {
             logger.error("Error in Lookup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
+        
     }
 
 
@@ -106,13 +108,14 @@ public class RegistrationController {
                                                 @RequestParam(required = false) String phone,
                                                 @RequestParam(required = false) String bloodGroup,
                                                 @RequestParam(required = false) String nid,
-                                                @RequestParam(defaultValue = "1") int page,
-                                                @RequestParam(defaultValue = "10") int size) {
+                                                @RequestParam(defaultValue = "0") Integer page,
+                                                @RequestParam(defaultValue = "10") Integer size) {
+        
         try {
             logger.info("regStartDate: {}, regEndDate: {}, regNo: {}, phone: {}, bloodGroup: {}, nid: {} ",
                     regStartDate, regEndDate, regNo, phone, bloodGroup, nid);
 
-            List<RegistrationDto> registrationDtoList = registrationService
+            Page<RegistrationDto> registrationDtoList = registrationService
                     .searchPatientRegistration(regStartDate, regEndDate,
                             regNo, phone, bloodGroup, nid, page, size);
 
@@ -122,8 +125,8 @@ public class RegistrationController {
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
+        
     }
-
 
     @GetMapping("/search/phone/{phone}")
     public ResponseEntity<?> searchRegistrationByPhone(@PathVariable("phone") String phone) {
@@ -137,7 +140,7 @@ public class RegistrationController {
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
-
+        
     }
 
 
@@ -155,6 +158,5 @@ public class RegistrationController {
         }
 
     }
-
 
 }
