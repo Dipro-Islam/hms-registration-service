@@ -1,8 +1,7 @@
-
-
 ### saving data for emergency registration
 POST http://localhost:9710/v1/emergency-registration
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "id": null,
@@ -10,12 +9,10 @@ Content-Type: application/json
     "patientName": "mahadi hasan emergency",
     "dob": "2021-12-12",
     "age": 32,
-    "gender": null,
-    "genderTxt": "Male",
+    "gender": "Male",
     "bloodGroup": "B+",
-    "maritalStatus": null,
-    "maritalStatusTxt": "Married",
-    "registrationType": null
+    "nationalId": "123",
+    "maritalStatus": "Married"
   },
   "registrationOtherDto": {
     "nationality": "Bangladeshi",
@@ -24,22 +21,30 @@ Content-Type: application/json
     "occupation": "Developer",
     "identityMark": null
   },
+  "registrationCoDto": {
+    "coName": "abc",
+    "coRelationship": "father"
+  },
   "registrationContactDto": {
-    "phoneTnt": "3333",
-    "mobile1": "0186666",
-    "mobile2": null,
+    "phoneNumber": "3333",
     "email": "mah@gmail.com",
-    "passportNo": "1223445",
-    "presentDivisionId": null,
-    "presentDistrictId": null,
-    "presentUpazilaId": null,
-    "presentThanaId": null,
-    "presentAddr": null,
-    "permanentAddr": null,
-    "permanentDivisionId": null,
-    "permanentDistrictId": null,
-    "permanentUpazilaId": null,
-    "permanentThanaId": null
+    "passportNumber": "1223445",
+    "presentAddressDivision": null,
+    "presentAddressDistrict": null,
+    "presentAddressUpazila": null,
+    "presentAddressThana": null,
+    "presentAddress": "presentAddresspresentAddress",
+    "permanentAddressDivision": null,
+    "permanentAddressDistrict": null,
+    "permanentAddressUpazila": null,
+    "permanentAddressThana": null,
+    "permanentAddress": "permanentAddresspermanentAddress"
+  },
+  "registrationEmergencyContactDto": {
+    "contactName": "abc",
+    "phoneNumber": "017",
+    "relationship": null,
+    "address": null
   },
   "status": 1
 }

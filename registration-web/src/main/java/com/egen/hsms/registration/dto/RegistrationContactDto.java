@@ -9,9 +9,7 @@ import lombok.ToString;
 @ToString
 public class RegistrationContactDto {
 
-    private String phoneTnt;
-    private String mobile1;
-    private String mobile2;
+    private String phoneNumber;
     private String email;
     private String passportNo;
     private String presentDivisionId;
@@ -20,10 +18,21 @@ public class RegistrationContactDto {
     private Long presentThanaId;
     private String presentAddr;
 
-
-    private String permanentAddr;
     private String permanentDivisionId;
     private String permanentDistrictId;
     private String permanentUpazilaId;
     private String permanentThanaId;
+    private String passportNumber;
+    
+    private String presentAddressDivision;
+    private String presentAddressDistrict;
+    private String presentAddressUpazila;
+    private String presentAddressThana;
+    private String presentAddress;
+
+    private String permanentAddressDivision;
+    private String permanentAddressDistrict;
+    private String permanentAddressUpazila;
+    private String permanentAddressThana;
+    private String permanentAddress;
 }

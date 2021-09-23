@@ -14,14 +14,14 @@ public class RegistrationBasicDto {
     private String serviceName;
     private String patientName;
     private String dob;
-    private String age;
-    private Double gender;
-    private String genderTxt;
+    private Integer age;
+    private String gender;
     private String bloodGroup;
     private String nationalId;
     private Double maritalStatus;
     private String maritalStatusTxt;
     private String registrationType;
     private Long serviceUnitId;
+    private String regType;
 
 }

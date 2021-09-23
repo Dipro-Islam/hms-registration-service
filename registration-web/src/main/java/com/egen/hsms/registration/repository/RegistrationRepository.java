@@ -21,18 +21,19 @@ import java.util.Optional;
  * Spring Data JPA repository for the {@link Registration} entity.
  */
 @Repository
-public interface RegistrationRepository extends JpaRepository<Registration, Long>, QuerydslPredicateExecutor<Registration>, QuerydslBinderCustomizer<QRegistration> {
+public interface RegistrationRepository extends JpaRepository<Registration, Long>,
+    QuerydslPredicateExecutor<Registration>, QuerydslBinderCustomizer<QRegistration> {
 
     @Override
     default void customize(QuerydslBindings bindings, QRegistration root) {
         bindings.bind(String.class).first((StringPath path, String value) -> path.containsIgnoreCase(value));
     }
 
-
     Optional<Registration> findByPatientUid(String uid);
-    List<Registration> findByMobile1OrMobile2OrPhoneTnt(String mobile1, String mobile2, String phoneTnt);
+    
+    List<Registration> findByPhoneNumber(String phoneNumber);
 
-    List<Registration> findByMobile1IgnoreCaseContaining(String mobile1);
+    List<Registration> findByPhoneNumberIgnoreCaseContaining(String phoneNumber);
 
     Page<Registration> findAll(Pageable pageable);
 }

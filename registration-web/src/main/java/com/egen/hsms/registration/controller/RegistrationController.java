@@ -17,7 +17,7 @@ import javax.validation.Valid;
 import java.util.List;
 
 @RestController
-@RequestMapping(path = "/v1/registration", produces = {"application/json"})
+@RequestMapping(path = "/v1/registration/patient-registration", produces = {"application/json"})
 public class RegistrationController {
 
     private static final Logger logger = LoggerFactory.getLogger(RegistrationController.class);
@@ -38,7 +38,6 @@ public class RegistrationController {
 
         try {
             //@TODO add generic validation to shofiq
-
             String uid = registrationService.saveRegistration(registrationDto);
             return responseFactory.saveResponse(uid);
         } catch (Exception e) {

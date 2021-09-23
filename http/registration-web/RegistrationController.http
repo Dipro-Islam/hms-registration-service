@@ -1,56 +1,52 @@
-
 ### Patient Registration
-POST http://localhost:9710/v1/registration
+POST http://localhost:9710/v1/registration/patient-registration
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "id": null,
   "registrationBasicDto": {
-    "patientName": "mahadi",
-    "dob": "2021-12-12",
-    "age": 32,
-    "gender": null,
-    "genderTxt": "Male",
+    "patientName": "shaiful islam",
+    "dob": "01/01/2021",
+    "age": 18,
+    "gender": "male",
     "bloodGroup": "B+",
-    "maritalStatus": null,
-    "maritalStatusTxt": "Married",
-    "registrationType": null
+    "nationalId": "2354",
+    "maritalStatus": "Married",
+    "regType": "dfgd",
+    "serviceUnitId": null
   },
   "registrationOtherDto": {
     "nationality": "Bangladeshi",
-    "nationalId": "12346",
     "religion": "Islam",
-    "occupation": "Developer",
-    "identityMark": null
+    "occupation": "asd",
+    "identityMark": "wer"
   },
   "registrationCoDto": {
-    "coName": "CO Name",
-    "relationship": "Friend"
+    "coName": null,
+    "coRelationship": null
   },
   "registrationContactDto": {
-    "phoneTnt": "3333",
-    "mobile1": "0186666",
-    "mobile2": null,
-    "email": "mah@gmail.com",
-    "passportNo": "1223445",
-    "presentDivisionId": null,
-    "presentDistrictId": null,
-    "presentUpazilaId": null,
-    "presentThanaId": null,
-    "presentAddr": null,
-    "permanentAddr": null,
-    "permanentDivisionId": null,
-    "permanentDistrictId": null,
-    "permanentUpazilaId": null,
-    "permanentThanaId": null
+    "phoneNumber": "345",
+    "email": "fdgdfg",
+    "passportNumber": "dfgdfg",
+    "presentAddressDivision": "Dhaka District",
+    "presentAddressDistrict": "Brahmanbaria District",
+    "presentAddressUpazila": "Brahmanbaria District",
+    "presentAddressThana": "Brahmanbaria District",
+    "presentAddress": "dhaka",
+    "permanentAddressDivision": "Brahmanbaria District",
+    "permanentAddressDistrict": "Brahmanbaria District",
+    "permanentAddressUpazila": "Brahmanbaria District",
+    "permanentAddressThana": "Brahmanbaria District",
+    "permanentAddress": null
   },
-  "registrationEmergencyContactDto":  {
-    "contactName": "1223444",
-    "phoneNumber": "+888",
-    "relationship": "brother",
-    "address": "address"
-  },
-  "status": 1
+  "registrationEmergencyContactDto": {
+    "contactName": null,
+    "phoneNumber": null,
+    "relationship": null,
+    "address": null
+  }
 }
 
 
