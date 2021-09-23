@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.registration.service.RegistrationService;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @RestController
@@ -65,18 +66,18 @@ public class RegistrationController {
     }
 
 
-    @PutMapping("/{id}")
-    public ResponseEntity<?> updateRegistration(@PathVariable Long id,
-                                                @RequestBody RegistrationDto registrationDto) {
+    @PutMapping("/uid/{uid}")
+    public ResponseEntity<?> updateRegistrationByUid(@PathVariable String uid,
+                                                     @Valid @RequestBody RegistrationDto registrationDto) {
 
         try {
-            //@TODO add generic validation to shofiq
-            registrationService.updateRegistration(id, registrationDto);
+            registrationService.updateRegistration(uid, registrationDto);
             return responseFactory.success("Successfully Updated", HttpStatus.OK);
         } catch (NotFoundException e) {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }

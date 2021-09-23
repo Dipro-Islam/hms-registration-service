@@ -12,6 +12,7 @@ import java.math.BigInteger;
 public class RegistrationDto {
 
     private Long id;
+    private String registrationUid;
     private RegistrationBasicDto registrationBasicDto;
     private RegistrationOtherDto registrationOtherDto;
     private RegistrationCoDto registrationCoDto;

@@ -9,6 +9,9 @@ import lombok.ToString;
 @ToString
 public class RegistrationBasicDto {
 
+    private String registrationDate;
+    private Long serviceId;
+    private String serviceName;
     private String patientName;
     private String dob;
     private String age;
@@ -19,6 +22,6 @@ public class RegistrationBasicDto {
     private Double maritalStatus;
     private String maritalStatusTxt;
     private String registrationType;
-    private String serviceUnitId;
+    private Long serviceUnitId;
 
 }

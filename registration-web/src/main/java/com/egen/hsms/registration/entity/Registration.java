@@ -34,6 +34,12 @@ public class Registration extends Auditable<String> {
     @Column(name = "patient_uid")
     private String patientUid;
 
+    @Column(name = "service_id")
+    private Long serviceId;
+
+    @Column(name = "service_name")
+    private String serviceName;
+
     @Column(name = "service_no_prefix")
     private String serviceNoPrefix;
 
@@ -171,9 +177,15 @@ public class Registration extends Auditable<String> {
     
     @Column(name = "permanent_addr")
     private String permanentAddr;
+
+    @Column(name = "present_district_lookup_list_pk_no")
+    private Long presentDistrictId;
     
     @Column(name = "permanent_district")
     private String permanentDistrict;
+
+    @Column(name = "present_upazila_lookup_list_pk_no")
+    private Long presentUpazilaId;
 
     @JsonFormat(pattern = "dd/MM/yyyy")
     @Column(name = "past_illness_date")

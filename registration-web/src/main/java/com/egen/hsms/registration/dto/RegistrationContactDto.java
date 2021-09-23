@@ -15,10 +15,11 @@ public class RegistrationContactDto {
     private String email;
     private String passportNo;
     private String presentDivisionId;
-    private String presentDistrictId;
-    private String presentUpazilaId;
-    private String presentThanaId;
+    private Long presentDistrictId;
+    private Long presentUpazilaId;
+    private Long presentThanaId;
     private String presentAddr;
+
 
     private String permanentAddr;
     private String permanentDivisionId;
