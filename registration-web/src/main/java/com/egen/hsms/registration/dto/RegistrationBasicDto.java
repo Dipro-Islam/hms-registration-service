@@ -12,8 +12,7 @@ import javax.validation.constraints.NotEmpty;
 public class RegistrationBasicDto {
 
     private String registrationDate;
-    private Long serviceId;
-    private String serviceName;
+    
     @NotEmpty
     private String patientName;
     @NotEmpty
@@ -24,11 +23,16 @@ public class RegistrationBasicDto {
     private String gender;
     @NotEmpty
     private String bloodGroup;
+    
     private String nationalId;
-    private Double maritalStatus;
-    private String maritalStatusTxt;
-    private String registrationType;
-    private Long serviceUnitId;
-    private String regType;
 
+    private String maritalStatus;
+    private String registrationType;
+
+    private String regType;
+    
+    private Long serviceId;
+    private String serviceName;
+
+    
 }

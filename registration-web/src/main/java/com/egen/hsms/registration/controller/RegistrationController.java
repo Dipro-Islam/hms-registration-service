@@ -63,7 +63,6 @@ public class RegistrationController {
 
     }
 
-
     @PutMapping("/uid/{uid}")
     public ResponseEntity<?> updateRegistrationByUid(@PathVariable String uid,
                                                      @Valid @RequestBody RegistrationDto registrationDto) {
@@ -83,7 +82,6 @@ public class RegistrationController {
 
     }
 
-
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deletePatient(@PathVariable("id") Long id) {
         
@@ -99,7 +97,6 @@ public class RegistrationController {
         }
         
     }
-
 
     @GetMapping("/search")
     public ResponseEntity<?> searchRegistration(@RequestParam(required = false) String regStartDate,
