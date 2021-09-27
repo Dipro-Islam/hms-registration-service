@@ -218,10 +218,13 @@ public class RegistrationService {
     public Registration getRegistration(RegistrationDto registrationDto){
         
         Registration registration = new ModelMapper().map(registrationDto, Registration.class);
-        
+        registration.setId(ObjectUtils.defaultIfNull(
+            registrationDto.getId()));
         if(Objects.nonNull(registrationDto.getRegistrationBasicDto())) {
             registration.setPatientName(ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationBasicDto().getPatientName()));
+            registration.setPatientUid(ObjectUtils.defaultIfNull(
+                registrationDto.getRegistrationBasicDto().getPatientUid()));
             registration.setDob(DateUtility.getDateByPattern(
                 registrationDto.getRegistrationBasicDto().getDob(), "dd/MM/yyyy"));
             registration.setAge(ObjectUtils.defaultIfNull(
@@ -232,6 +235,10 @@ public class RegistrationService {
                 registrationDto.getRegistrationBasicDto().getBloodGroup()));
             registration.setNationalId(ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationBasicDto().getNationalId()));
+            registration.setServiceId(ObjectUtils.defaultIfNull(
+                registrationDto.getRegistrationBasicDto().getServiceId()));
+            registration.setServiceName(ObjectUtils.defaultIfNull(
+                registrationDto.getRegistrationBasicDto().getServiceName()));
         }
         
         if(Objects.nonNull(registrationDto.getRegistrationOtherDto())) {
@@ -304,13 +311,15 @@ public class RegistrationService {
     public RegistrationDto getRegistrationDto(Registration reg){
         RegistrationBasicDto registrationBasicDto = new RegistrationBasicDto();
         registrationBasicDto.setPatientName(reg.getPatientName());
+        registrationBasicDto.setPatientUid(reg.getPatientUid());
         registrationBasicDto.setDob(""+ObjectUtils.defaultIfNull(reg.getDob()));
         registrationBasicDto.setAge(ObjectUtils.defaultIfNull(reg.getAge()));
         registrationBasicDto.setGender(ObjectUtils.defaultIfNull(reg.getGender()));
         registrationBasicDto.setBloodGroup(ObjectUtils.defaultIfNull(reg.getBloodGroup()));
         registrationBasicDto.setNationalId(ObjectUtils.defaultIfNull(reg.getNationalId()));
         registrationBasicDto.setRegType(ObjectUtils.defaultIfNull(reg.getRegType()));
-        // service id add
+        registrationBasicDto.setServiceId(ObjectUtils.defaultIfNull(reg.getServiceId()));
+        registrationBasicDto.setServiceName(ObjectUtils.defaultIfNull(reg.getServiceName()));
         
         RegistrationOtherDto registrationOtherDto = new RegistrationOtherDto();
         registrationOtherDto.setNationality(ObjectUtils.defaultIfNull(reg.getNationality()));
