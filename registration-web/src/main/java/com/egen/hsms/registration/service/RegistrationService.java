@@ -85,8 +85,10 @@ public class RegistrationService {
         }
         
         registrationOptional.ifPresent(registration -> {
+
+            registrationDto.setId(registration.getId());
             registration = getRegistration(registrationDto);
-            
+
             Long serviceUnitId = ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationBasicDto().getServiceId());
             ServiceUnit serviceUnit = serviceUnitRepository.findById(serviceUnitId).get();
@@ -271,6 +273,10 @@ public class RegistrationService {
                 registrationDto.getRegistrationContactDto().getPresentAddressDivision()));
             registration.setPresentAddressDistrict(ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationContactDto().getPresentAddressDistrict()));
+            registration.setPresentDistrictId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPresentDistrictId()));
+            registration.setPresentUpazilaId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPresentUpazilaId()));
             registration.setPresentAddressUpazila(ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationContactDto().getPresentAddressUpazila()));
             registration.setPresentAddressThana(ObjectUtils.defaultIfNull(
@@ -309,7 +315,15 @@ public class RegistrationService {
     }
     
     public RegistrationDto getRegistrationDto(Registration reg){
+
+        Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository
+                .findById(reg.getServiceId());
+
         RegistrationBasicDto registrationBasicDto = new RegistrationBasicDto();
+        if(serviceUnitOptional.isPresent()) {
+            registrationBasicDto.setServiceId(reg.getServiceId());
+            registrationBasicDto.setServiceName(serviceUnitOptional.get().getSuName());
+        }
         registrationBasicDto.setPatientName(reg.getPatientName());
         registrationBasicDto.setPatientUid(reg.getPatientUid());
         registrationBasicDto.setDob(""+ObjectUtils.defaultIfNull(reg.getDob()));
@@ -340,7 +354,9 @@ public class RegistrationService {
         registrationContactDto.setPresentAddressUpazila(ObjectUtils.defaultIfNull(reg.getPresentAddressUpazila()));
         registrationContactDto.setPresentAddressThana(ObjectUtils.defaultIfNull(reg.getPresentAddressThana()));
         registrationContactDto.setPresentAddress(ObjectUtils.defaultIfNull(reg.getPresentAddress()));
-        
+        registrationContactDto.setPresentDistrictId(ObjectUtils.defaultIfNull(reg.getPresentDistrictId()));
+        registrationContactDto.setPresentUpazilaId(ObjectUtils.defaultIfNull(reg.getPresentUpazilaId()));
+
         registrationContactDto.setPermanentAddressDivision(ObjectUtils.defaultIfNull(reg.getPermanentAddressDivision()));
         registrationContactDto.setPermanentAddressDistrict(ObjectUtils.defaultIfNull(reg.getPermanentAddressDistrict()));
         registrationContactDto.setPermanentAddressUpazila(ObjectUtils.defaultIfNull(reg.getPermanentAddressUpazila()));
@@ -355,6 +371,7 @@ public class RegistrationService {
         
         return RegistrationDto.builder()
             .id(reg.getId())
+            .registrationUid(reg.getPatientUid())
             .registrationBasicDto(registrationBasicDto)
             .registrationOtherDto(registrationOtherDto)
             .registrationCoDto(registrationCoDto)
