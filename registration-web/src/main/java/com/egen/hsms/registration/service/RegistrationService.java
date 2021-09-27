@@ -171,8 +171,7 @@ public class RegistrationService {
         final QRegistration registration = QRegistration.registration;
         BooleanBuilder whereCondition = new BooleanBuilder();
         
-        //we have common dateutill on common module
-        if (regStartDate != null & regEndDate != null) {
+        if (regStartDate != null && regEndDate != null) {
             whereCondition.or(registration.regDate.between(
                 DateUtility.getDateOrNullElse(regStartDate),
                 DateUtility.getDateOrNullElse(regEndDate)));
@@ -316,14 +315,15 @@ public class RegistrationService {
     
     public RegistrationDto getRegistrationDto(Registration reg){
 
-        Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository
-                .findById(reg.getServiceId());
-
         RegistrationBasicDto registrationBasicDto = new RegistrationBasicDto();
-        if(serviceUnitOptional.isPresent()) {
-            registrationBasicDto.setServiceId(reg.getServiceId());
-            registrationBasicDto.setServiceName(serviceUnitOptional.get().getSuName());
+        if(!Objects.isNull(reg.getServiceId())){
+            Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository.findById(reg.getServiceId());
+            if(serviceUnitOptional.isPresent()) {
+                registrationBasicDto.setServiceId(reg.getServiceId());
+                registrationBasicDto.setServiceName(serviceUnitOptional.get().getSuName());
+            }
         }
+      
         registrationBasicDto.setPatientName(reg.getPatientName());
         registrationBasicDto.setPatientUid(reg.getPatientUid());
         registrationBasicDto.setDob(""+ObjectUtils.defaultIfNull(reg.getDob()));
@@ -371,7 +371,6 @@ public class RegistrationService {
         
         return RegistrationDto.builder()
             .id(reg.getId())
-            .registrationUid(reg.getPatientUid())
             .registrationBasicDto(registrationBasicDto)
             .registrationOtherDto(registrationOtherDto)
             .registrationCoDto(registrationCoDto)
