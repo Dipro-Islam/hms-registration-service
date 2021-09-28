@@ -5,6 +5,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
 
 @Getter
 @Setter
@@ -13,8 +14,10 @@ public class RegistrationBasicDto {
 
     private String registrationDate;
     
+    @NotNull
     @NotEmpty
     private String patientName;
+    private String patientUid;
     @NotEmpty
     private String dob;
     @NotEmpty

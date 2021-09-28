@@ -171,8 +171,7 @@ public class RegistrationService {
         final QRegistration registration = QRegistration.registration;
         BooleanBuilder whereCondition = new BooleanBuilder();
         
-        //we have common dateutill on common module
-        if (regStartDate != null & regEndDate != null) {
+        if (regStartDate != null && regEndDate != null) {
             whereCondition.or(registration.regDate.between(
                 DateUtility.getDateOrNullElse(regStartDate),
                 DateUtility.getDateOrNullElse(regEndDate)));
@@ -220,10 +219,13 @@ public class RegistrationService {
     public Registration getRegistration(RegistrationDto registrationDto){
         
         Registration registration = new ModelMapper().map(registrationDto, Registration.class);
-        
+        registration.setId(ObjectUtils.defaultIfNull(
+            registrationDto.getId()));
         if(Objects.nonNull(registrationDto.getRegistrationBasicDto())) {
             registration.setPatientName(ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationBasicDto().getPatientName()));
+            registration.setPatientUid(ObjectUtils.defaultIfNull(
+                registrationDto.getRegistrationBasicDto().getPatientUid()));
             registration.setDob(DateUtility.getDateByPattern(
                 registrationDto.getRegistrationBasicDto().getDob(), "dd/MM/yyyy"));
             registration.setAge(ObjectUtils.defaultIfNull(
@@ -234,6 +236,10 @@ public class RegistrationService {
                 registrationDto.getRegistrationBasicDto().getBloodGroup()));
             registration.setNationalId(ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationBasicDto().getNationalId()));
+            registration.setServiceId(ObjectUtils.defaultIfNull(
+                registrationDto.getRegistrationBasicDto().getServiceId()));
+            registration.setServiceName(ObjectUtils.defaultIfNull(
+                registrationDto.getRegistrationBasicDto().getServiceName()));
         }
         
         if(Objects.nonNull(registrationDto.getRegistrationOtherDto())) {
@@ -309,22 +315,25 @@ public class RegistrationService {
     
     public RegistrationDto getRegistrationDto(Registration reg){
 
-        Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository
-                .findById(reg.getServiceId());
-
         RegistrationBasicDto registrationBasicDto = new RegistrationBasicDto();
-        if(serviceUnitOptional.isPresent()) {
-            registrationBasicDto.setServiceId(reg.getServiceId());
-            registrationBasicDto.setServiceName(serviceUnitOptional.get().getSuName());
+        if(!Objects.isNull(reg.getServiceId())){
+            Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository.findById(reg.getServiceId());
+            if(serviceUnitOptional.isPresent()) {
+                registrationBasicDto.setServiceId(reg.getServiceId());
+                registrationBasicDto.setServiceName(serviceUnitOptional.get().getSuName());
+            }
         }
+      
         registrationBasicDto.setPatientName(reg.getPatientName());
+        registrationBasicDto.setPatientUid(reg.getPatientUid());
         registrationBasicDto.setDob(""+ObjectUtils.defaultIfNull(reg.getDob()));
         registrationBasicDto.setAge(ObjectUtils.defaultIfNull(reg.getAge()));
         registrationBasicDto.setGender(ObjectUtils.defaultIfNull(reg.getGender()));
         registrationBasicDto.setBloodGroup(ObjectUtils.defaultIfNull(reg.getBloodGroup()));
         registrationBasicDto.setNationalId(ObjectUtils.defaultIfNull(reg.getNationalId()));
         registrationBasicDto.setRegType(ObjectUtils.defaultIfNull(reg.getRegType()));
-        // service id add
+        registrationBasicDto.setServiceId(ObjectUtils.defaultIfNull(reg.getServiceId()));
+        registrationBasicDto.setServiceName(ObjectUtils.defaultIfNull(reg.getServiceName()));
         
         RegistrationOtherDto registrationOtherDto = new RegistrationOtherDto();
         registrationOtherDto.setNationality(ObjectUtils.defaultIfNull(reg.getNationality()));
@@ -362,7 +371,6 @@ public class RegistrationService {
         
         return RegistrationDto.builder()
             .id(reg.getId())
-            .registrationUid(reg.getPatientUid())
             .registrationBasicDto(registrationBasicDto)
             .registrationOtherDto(registrationOtherDto)
             .registrationCoDto(registrationCoDto)
