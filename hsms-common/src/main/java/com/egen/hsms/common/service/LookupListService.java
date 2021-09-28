@@ -2,10 +2,12 @@ package com.egen.hsms.common.service;
 
 import com.egen.hsms.common.dto.LookupListDto;
 import com.egen.hsms.common.entity.LookupList;
+import com.egen.hsms.common.entity.LookupSetupView;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiConstants;
 import com.egen.hsms.common.repository.LookupListRepository;
 import com.egen.hsms.common.repository.LookupRepository;
+import com.egen.hsms.common.repository.LookupSetupViewRepository;
 import com.egen.hsms.utill.common.ObjectUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,12 +24,15 @@ public class LookupListService {
 
     private final LookupRepository lookupRepository;
     private final LookupListRepository lookupListRepository;
+    private final LookupSetupViewRepository lookupSetupViewRepository;
 
     @Autowired
     public LookupListService(LookupRepository lookupRepository,
-                             LookupListRepository lookupListRepository) {
+                             LookupListRepository lookupListRepository,
+                             LookupSetupViewRepository lookupSetupViewRepository) {
         this.lookupRepository = lookupRepository;
         this.lookupListRepository = lookupListRepository;
+        this.lookupSetupViewRepository = lookupSetupViewRepository;
     }
 
     public void saveLookupList(LookupListDto lookupListDto) {
@@ -117,9 +122,9 @@ public class LookupListService {
     }
 
 
-    public Page<LookupList> getActiveLookupList(int page, int size) {
-        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("lookupListName"));
-        return lookupListRepository.findAll(pageRequest);
+    public Page<LookupSetupView> getActiveLookupList(int page, int size) {
+        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("lookupName", "lookupListName"));
+        return lookupSetupViewRepository.findAll(pageRequest);
     }
 
 
