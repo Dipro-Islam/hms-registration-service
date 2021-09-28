@@ -20,6 +20,7 @@ import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import javax.persistence.EntityManager;
+import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -54,6 +55,7 @@ public class RegistrationService {
             registration.setServiceId(serviceUnit.getId());
             registration.setServiceName(serviceUnit.getSuName());
         }
+        registration.setRegDate(new Date());
         
         registration = registrationRepository.save(registration);
         registration.setPatientUid(getNewRegistrationNumber(
@@ -88,13 +90,14 @@ public class RegistrationService {
 
             registrationDto.setId(registration.getId());
             registration = getRegistration(registrationDto);
-
             Long serviceUnitId = ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationBasicDto().getServiceId());
-            ServiceUnit serviceUnit = serviceUnitRepository.findById(serviceUnitId).get();
-            registration.setServiceId(serviceUnit.getId());
-            registration.setServiceName(serviceUnit.getSuName());
-            
+            if(!Objects.isNull(serviceUnitId)){
+                ServiceUnit serviceUnit = serviceUnitRepository.findById(serviceUnitId).get();
+                registration.setServiceId(serviceUnit.getId());
+                registration.setServiceName(serviceUnit.getSuName());
+            }
+           
             registrationRepository.save(registration);
         });
     }
@@ -171,19 +174,22 @@ public class RegistrationService {
         final QRegistration registration = QRegistration.registration;
         BooleanBuilder whereCondition = new BooleanBuilder();
         
-        if (regStartDate != null && regEndDate != null) {
+        if (!Objects.isNull(regStartDate) && !Objects.isNull(regEndDate)) {
             whereCondition.or(registration.regDate.between(
                 DateUtility.getDateOrNullElse(regStartDate),
                 DateUtility.getDateOrNullElse(regEndDate)));
         }
+        if (regNo != null) {
+            whereCondition.and(registration.patientUid.like("%"+regNo+"%"));
+        }
         if (phone != null) {
-            whereCondition.or(registration.phoneNumber.eq(phone));
+            whereCondition.and(registration.phoneNumber.like("%"+phone+"%"));
         }
         if (bloodGroup != null) {
-            whereCondition.or(registration.bloodGroup.eq(bloodGroup));
+            whereCondition.and(registration.bloodGroup.eq(bloodGroup));
         }
         if (nid != null) {
-            whereCondition.or(registration.nationalId.eq(nid));
+            whereCondition.and(registration.nationalId.like("%"+nid+"%"));
         }
         
         Pageable pageable = PageRequest.of(page, size);
@@ -236,6 +242,12 @@ public class RegistrationService {
                 registrationDto.getRegistrationBasicDto().getBloodGroup()));
             registration.setNationalId(ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationBasicDto().getNationalId()));
+            registration.setMaritalStatus(ObjectUtils.defaultIfNull(
+                registrationDto.getRegistrationBasicDto().getMaritalStatus()));
+            registration.setRegType(ObjectUtils.defaultIfNull(
+                registrationDto.getRegistrationBasicDto().getRegType()));
+            registration.setRegDate(DateUtility.getDateByPattern(
+                registrationDto.getRegistrationBasicDto().getRegistrationDate(), "dd/MM/yyyy"));
             registration.setServiceId(ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationBasicDto().getServiceId()));
             registration.setServiceName(ObjectUtils.defaultIfNull(
@@ -302,7 +314,7 @@ public class RegistrationService {
         if(Objects.nonNull(registrationDto.getRegistrationEmergencyContactDto())) {
             registration.setEmergencyContractName(ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationEmergencyContactDto().getContactName()));
-            registration.setPhoneNumber(ObjectUtils.defaultIfNull(
+            registration.setEmergencyContractPhoneNumber(ObjectUtils.defaultIfNull(
                 registrationDto .getRegistrationEmergencyContactDto().getPhoneNumber()));
             registration.setEmergencyContractRelationship(ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationEmergencyContactDto().getRelationship()));
@@ -326,11 +338,12 @@ public class RegistrationService {
       
         registrationBasicDto.setPatientName(reg.getPatientName());
         registrationBasicDto.setPatientUid(reg.getPatientUid());
-        registrationBasicDto.setDob(""+ObjectUtils.defaultIfNull(reg.getDob()));
+        registrationBasicDto.setDob(DateUtility.getDateStringByPattern(reg.getDob(), "dd/MM/yyyy"));
         registrationBasicDto.setAge(ObjectUtils.defaultIfNull(reg.getAge()));
         registrationBasicDto.setGender(ObjectUtils.defaultIfNull(reg.getGender()));
         registrationBasicDto.setBloodGroup(ObjectUtils.defaultIfNull(reg.getBloodGroup()));
         registrationBasicDto.setNationalId(ObjectUtils.defaultIfNull(reg.getNationalId()));
+        registrationBasicDto.setMaritalStatus(ObjectUtils.defaultIfNull(reg.getMaritalStatus()));
         registrationBasicDto.setRegType(ObjectUtils.defaultIfNull(reg.getRegType()));
         registrationBasicDto.setServiceId(ObjectUtils.defaultIfNull(reg.getServiceId()));
         registrationBasicDto.setServiceName(ObjectUtils.defaultIfNull(reg.getServiceName()));
@@ -382,14 +395,18 @@ public class RegistrationService {
     
     public String getNewRegistrationNumber(String date, Long id) {
         
-        String year = date.substring(2,4); // Last two digit of year
-        String month = date.substring(5,7); // two digit of month
-        String day = date.substring(8,10); // two digit of day
+        String year = date.substring(3,4); // Last two digit of year
+        String month = date.substring(6,7); // two digit of month
+        String day = date.substring(9,10); // two digit of day
         return new StringBuilder()
             .append("01")
+            .append("-")
             .append(year)
+            .append("-")
             .append(month)
+            .append("-")
             .append(day)
+            .append("-")
             .append(id).toString();
         
     }

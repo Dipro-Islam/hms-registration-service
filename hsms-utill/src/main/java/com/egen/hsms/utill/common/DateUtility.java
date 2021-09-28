@@ -1,5 +1,6 @@
 package com.egen.hsms.utill.common;
 
+import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
@@ -7,6 +8,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
 import java.util.Locale;
+import java.util.Objects;
 
 public class DateUtility {
 	private static transient SimpleDateFormat date_Format_YYYY_MM_DD = new SimpleDateFormat("YYYY-MM-dd");
@@ -104,12 +106,23 @@ public class DateUtility {
 	}
 	
 	public static Date getDateByPattern(String dateString, String pattern) {
+		if(Objects.isNull(dateString)){
+			return null;
+		}
 		try {
 			SimpleDateFormat dateFormat = new SimpleDateFormat(pattern);
 			return dateFormat.parse(dateString);
 		} catch(ParseException pe) {
 			return null;
 		}
+	}
+	
+	public static String getDateStringByPattern(Date date, String pattern) {
+		if(Objects.isNull(date)){
+			return null;
+		}
+		DateFormat dateFormat = new SimpleDateFormat(pattern);
+		return dateFormat.format(date);
 	}
 	
 	

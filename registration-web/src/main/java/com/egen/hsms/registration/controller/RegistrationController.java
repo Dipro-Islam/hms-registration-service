@@ -16,40 +16,45 @@ import com.egen.hsms.registration.service.RegistrationService;
 
 import javax.validation.Valid;
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/v1/registration/patient-registration", produces = {"application/json"})
 public class RegistrationController {
-
+    
     private static final Logger logger = LoggerFactory.getLogger(RegistrationController.class);
-
+    
     private final RegistrationService registrationService;
     private final ApiResponseEntityFactory responseFactory;
-
+    
     @Autowired
     public RegistrationController(RegistrationService registrationService,
                                   ApiResponseEntityFactory responseFactory) {
         this.registrationService = registrationService;
         this.responseFactory = responseFactory;
     }
-
-
+    
+    
     @PostMapping()
-    public ResponseEntity<?> saveRegistration(@RequestBody RegistrationDto registrationDto) {
-
+    public ResponseEntity<?> saveRegistration(
+        @Valid @RequestBody RegistrationDto registrationDto) {
+        if(Objects.isNull(registrationDto.getRegistrationBasicDto().getMaritalStatus())){
+            System.out.println("matiral status null");
+        }
         try {
             String uid = registrationService.saveRegistration(registrationDto);
             return responseFactory.saveResponse(uid);
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
-
-
+    
+    
     @GetMapping("/{id}")
     public ResponseEntity<?> getRegistration(@PathVariable("id") Long id) {
-
+        
         try {
             RegistrationDto registrationDto = registrationService.getRegistration(id);
             return responseFactory.getResponse(registrationDto);
@@ -60,17 +65,17 @@ public class RegistrationController {
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
-
+        
     }
-
+    
     @PutMapping("/uid/{uid}")
     public ResponseEntity<?> updateRegistrationByUid(@PathVariable String uid,
                                                      @Valid @RequestBody RegistrationDto registrationDto) {
-
+        
         try {
             registrationService.updateRegistration(uid, registrationDto);
             return responseFactory.success("Successfully Updated", HttpStatus.OK);
-
+            
         } catch (NotFoundException e) {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -79,9 +84,9 @@ public class RegistrationController {
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
-
+        
     }
-
+    
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deletePatient(@PathVariable("id") Long id) {
         
@@ -97,7 +102,7 @@ public class RegistrationController {
         }
         
     }
-
+    
     @GetMapping("/search")
     public ResponseEntity<?> searchRegistration(@RequestParam(required = false) String regStartDate,
                                                 @RequestParam(required = false) String regEndDate,
@@ -110,12 +115,12 @@ public class RegistrationController {
         
         try {
             logger.info("regStartDate: {}, regEndDate: {}, regNo: {}, phone: {}, bloodGroup: {}, nid: {} ",
-                    regStartDate, regEndDate, regNo, phone, bloodGroup, nid);
-
+                        regStartDate, regEndDate, regNo, phone, bloodGroup, nid);
+            
             Page<RegistrationDto> registrationDtoList = registrationService
-                    .searchPatientRegistration(regStartDate, regEndDate,
-                            regNo, phone, bloodGroup, nid, page, size);
-
+                .searchPatientRegistration(regStartDate, regEndDate,
+                                           regNo, phone, bloodGroup, nid, page, size);
+            
             return responseFactory.getResponse(registrationDtoList);
         } catch (Exception e) {
             e.printStackTrace();
@@ -124,14 +129,14 @@ public class RegistrationController {
         }
         
     }
-
+    
     @GetMapping("/search/phone/{phone}")
     public ResponseEntity<?> searchRegistrationByPhone(@PathVariable("phone") String phone) {
-
+        
         try {
             logger.info("phone: {} ", phone);
             return responseFactory.getResponse(registrationService
-                    .searchPatientRegistrationByPhone(phone));
+                                                   .searchPatientRegistrationByPhone(phone));
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
@@ -139,21 +144,21 @@ public class RegistrationController {
         }
         
     }
-
-
+    
+    
     @GetMapping("/search/mobile")
     public ResponseEntity<?> searchRegistrationByMobile(@RequestParam("searchTerm") String searchTerm) {
-
+        
         try {
             logger.info("mobile: {} ", searchTerm);
             return responseFactory.getResponse(registrationService
-                    .searchPatientRegistrationByMobilOnly(searchTerm));
+                                                   .searchPatientRegistrationByMobilOnly(searchTerm));
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
-
+        
     }
-
+    
 }

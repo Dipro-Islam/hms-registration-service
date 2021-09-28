@@ -4,35 +4,42 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
-import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
+import javax.validation.constraints.*;
 
 @Getter
 @Setter
 @ToString
 public class RegistrationBasicDto {
-
-    private String registrationDate;
     
-    @NotNull
-    @NotEmpty
+    @NotBlank
+    @Size(min=2, message = "must be greater then 2")
     private String patientName;
     private String patientUid;
-    @NotEmpty
+    
+    @NotBlank
+    @Pattern(regexp="^\\d{2}-\\d{2}-\\d{4}$",
+        message = "date of birth must be in format DD/MM/YYYY")
     private String dob;
-    @NotEmpty
+    
+    @Min(value = 0, message = "can not be less then zero")
+    @Max(value = 150, message = "can not be greater then 150")
     private Integer age;
-    @NotEmpty
+    
+    @NotBlank
     private String gender;
-    @NotEmpty
+
     private String bloodGroup;
     
+    @NotBlank
     private String nationalId;
 
+    @NotBlank
     private String maritalStatus;
+    
     private String registrationType;
 
     private String regType;
+    private String registrationDate;
     
     private Long serviceId;
     private String serviceName;
