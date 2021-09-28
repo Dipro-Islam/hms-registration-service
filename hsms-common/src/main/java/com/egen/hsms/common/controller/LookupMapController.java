@@ -15,6 +15,7 @@ import org.springframework.beans.support.PagedListHolder;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -38,6 +39,7 @@ public class LookupMapController {
 
 
     @PostMapping("/setup/lookup-map")
+    @PreAuthorize("hasAnyRole('MANAGE_USER_PERMISSION')")
     public ResponseEntity<?> save(@Valid @RequestBody LookupMapDto lookupMapDto) {
 
         try {
@@ -73,6 +75,7 @@ public class LookupMapController {
 
 
     @PutMapping("/setup/lookup-map/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_USER_PERMISSION')")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @Valid @RequestBody LookupMapDto lookupMapDto) {
 
@@ -91,6 +94,7 @@ public class LookupMapController {
 
 
     @DeleteMapping("/setup/lookup-map/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_USER_PERMISSION')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
         try {

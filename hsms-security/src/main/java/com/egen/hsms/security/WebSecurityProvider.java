@@ -14,6 +14,7 @@ import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.Ordered;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
+import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.authority.mapping.SimpleAuthorityMapper;
@@ -28,6 +29,7 @@ import com.egen.hsms.security.model.AuthConstants;
 import com.egen.hsms.security.model.UserAccessType;
 
 @KeycloakConfiguration
+@EnableGlobalMethodSecurity(prePostEnabled = true,securedEnabled = true)
 class WebSecurityProvider extends KeycloakWebSecurityConfigurerAdapter {
 
 	@Autowired

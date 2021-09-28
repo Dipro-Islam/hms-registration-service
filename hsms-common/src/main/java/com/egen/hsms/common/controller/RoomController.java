@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -37,6 +38,7 @@ public class RoomController {
 
 
     @PostMapping("/setup/room")
+    @PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")
     public ResponseEntity<?> save(@Valid @RequestBody RoomDto roomDto) {
 
         try {
@@ -88,6 +90,7 @@ public class RoomController {
 
 
     @PutMapping("/setup/room/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")
     public ResponseEntity<?> updateRoom(@PathVariable("id") Long id,
                                         @Valid @RequestBody RoomDto roomDto) {
 
@@ -106,6 +109,7 @@ public class RoomController {
 
 
     @DeleteMapping("/setup/room/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
         try {

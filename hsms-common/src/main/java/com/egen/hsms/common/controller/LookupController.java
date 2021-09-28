@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Objects;
@@ -33,6 +34,7 @@ public class LookupController {
     }
 
     @PostMapping("/setup/lookup")
+    @PreAuthorize("hasAnyRole('MANAGE_LOOKUP')")
     public ResponseEntity<?> save(@Valid @RequestBody LookupDto lookupDto) {
         try {
             lookupService.saveLookup(lookupDto);
@@ -61,6 +63,7 @@ public class LookupController {
     }
 
     @PutMapping("/setup/lookup/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_LOOKUP')")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @Valid @RequestBody LookupDto lookupDto) {
 
@@ -75,6 +78,7 @@ public class LookupController {
 
 
     @DeleteMapping("/setup/lookup/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_LOOKUP')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
         try {
             lookupService.changeLookupStatus(id);
@@ -102,6 +106,7 @@ public class LookupController {
                                           @RequestParam(required = false) Integer size) {
 
         try {
+            logger.info("Retrieving data from active lookup....");
             if (Objects.nonNull(page)) {
                 return responseFactory.getResponse(lookupService.getAllActiveLookup(page, size));
             } else {

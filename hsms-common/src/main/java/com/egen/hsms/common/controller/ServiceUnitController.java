@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
@@ -34,6 +35,7 @@ public class ServiceUnitController {
     }
 
     @PostMapping("/setup/service-unit")
+    @PreAuthorize("hasAnyRole('MANAGE_SERVICE_UNIT')")
     public ResponseEntity<?> save(@Valid @RequestBody ServiceUnitDto serviceUnitDto) {
 
         try {
@@ -67,6 +69,7 @@ public class ServiceUnitController {
 
 
     @PutMapping("/setup/service-unit/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_SERVICE_UNIT')")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @Valid @RequestBody ServiceUnitDto serviceUnitDto) {
 
@@ -85,6 +88,7 @@ public class ServiceUnitController {
 
 
     @DeleteMapping("/setup/service-unit/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_SERVICE_UNIT')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
         try {

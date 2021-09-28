@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -35,6 +36,7 @@ public class LookupListController {
 
 
     @PostMapping("/setup/lookuplist")
+    @PreAuthorize("hasAnyRole('MANAGE_LOOKUP')")
     public ResponseEntity<?> save(@Valid @RequestBody LookupListDto lookupListDto) {
 
         try {
@@ -66,6 +68,7 @@ public class LookupListController {
 
 
     @PutMapping("/setup/lookuplist/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_LOOKUP')")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @Valid @RequestBody LookupListDto lookupListDto) {
         try {
@@ -83,6 +86,7 @@ public class LookupListController {
 
 
     @DeleteMapping("/setup/lookuplist/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_LOOKUP')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
         try {

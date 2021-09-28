@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -36,6 +37,7 @@ public class GrantServiceUnitController {
 
 
     @PostMapping("/setup/grant-service-unit")
+    @PreAuthorize("hasAnyRole('MANAGE_SERVICE_UNIT')")
     public ResponseEntity<?> save(@Valid @RequestBody GrantServiceUnitDto grantServiceUnitDto) {
 
         try {
@@ -70,6 +72,7 @@ public class GrantServiceUnitController {
 
 
     @PutMapping("/setup/grant-service-unit/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_SERVICE_UNIT')")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @Valid @RequestBody GrantServiceUnitDto grantServiceUnitDto) {
 
@@ -88,6 +91,7 @@ public class GrantServiceUnitController {
 
 
     @DeleteMapping("/setup/grant-service-unit/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_SERVICE_UNIT')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
         try {
