@@ -3,9 +3,8 @@ package com.egen.hsms.common.dto;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.validation.constraints.Min;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Size;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
 
 
 @Getter
@@ -13,10 +12,10 @@ import javax.validation.constraints.Size;
 public class LookupListDto {
 
     private Long id;
-    @NotBlank
-    @Size(min=2, message = "must be greater then 2")
+    @NotEmpty
     private String lookupListName;
     private String lookupListDesc;
+    @NotNull
     private Long lookupId;
     private Long lookupListParentId;
     private Integer serialNo;

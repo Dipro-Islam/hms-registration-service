@@ -3,6 +3,7 @@ package com.egen.hsms.common.controller;
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.LookupListDto;
 import com.egen.hsms.common.entity.LookupList;
+import com.egen.hsms.common.entity.LookupSetupView;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.LookupListService;
@@ -122,7 +123,7 @@ public class LookupListController {
 
         try {
             if(Objects.nonNull(page)) {
-                Page<LookupList> lookupList = lookupListService
+                Page<LookupSetupView> lookupList = lookupListService
                         .getActiveLookupList(page, size);
                 return responseFactory.getResponse(lookupList);
             } else {

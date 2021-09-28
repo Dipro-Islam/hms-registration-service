@@ -4,13 +4,19 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotEmpty;
+import javax.validation.constraints.NotNull;
+
 @Getter
 @Setter
 @ToString
 public class GrantServiceUnitDto {
 
     private Long id;
+    @NotNull
     private Long userId;
+    @NotNull
     private Long serviceUnitId;
     private Integer defaultInd;
     private Integer sampleReceiveInd;
