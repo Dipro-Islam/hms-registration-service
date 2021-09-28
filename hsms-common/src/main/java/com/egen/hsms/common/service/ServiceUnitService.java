@@ -35,7 +35,7 @@ public class ServiceUnitService {
 
     public void createNewServiceUnit(ServiceUnitDto serviceUnitDto) {
         ServiceUnit serviceUnit = new ModelMapper().map(serviceUnitDto, ServiceUnit.class);
-        serviceUnit.setSuUid(UUID.randomUUID().toString());
+        serviceUnit.setSuUid(serviceUnitDto.getSuUid());
         serviceUnitRepository.save(serviceUnit);
     }
 
@@ -116,8 +116,14 @@ public class ServiceUnitService {
                 .collect(Collectors.toList());
     }
 
-    public Page<ServiceUnit> getAllActiveServiceUnit(Integer page, Integer size) {
+    public List<ServiceUnitDto> getServiceUnitList() {
+        return serviceUnitRepository.findAll().stream()
+                .map(unit -> new ModelMapper().map(unit, ServiceUnitDto.class))
+                .collect(Collectors.toList());
+    }
+
+    public Page<ServiceUnit> getServiceUnitList(Integer page, Integer size) {
         PageRequest pageRequest = PageRequest.of(page,size, Sort.by("suName"));
-        return serviceUnitRepository.findAllByStatus(1, pageRequest);
+        return serviceUnitRepository.findAll(pageRequest);
     }
 }

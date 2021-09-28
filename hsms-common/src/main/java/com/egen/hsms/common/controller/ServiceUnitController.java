@@ -119,8 +119,9 @@ public class ServiceUnitController {
                                                          @RequestParam(required = false) Integer size) {
 
         try {
+
             if(Objects.nonNull(page)) {
-                Page<ServiceUnit> serviceUnits = serviceUnitService.getAllActiveServiceUnit(page, size);
+                Page<ServiceUnit> serviceUnits = serviceUnitService.getServiceUnitList(page, size);
                 return responseFactory.getResponse(serviceUnits);
             } else {
                 List<ServiceUnitDto> serviceUnitDtoList = serviceUnitService.getAllActiveServiceUnit();
