@@ -11,21 +11,22 @@ import javax.validation.constraints.*;
 @ToString
 public class RegistrationBasicDto {
     
-    @NotBlank
+    @NotBlank(message = "patient name must be blank")
     @Size(min=2, message = "must be greater then 2")
     private String patientName;
     private String patientUid;
     
-    @NotBlank
+    @NotBlank(message = "date of birth must be blank")
     @Pattern(regexp="^\\d{2}-\\d{2}-\\d{4}$",
         message = "date of birth must be in format DD/MM/YYYY")
     private String dob;
     
+    @NotNull(message = "age must be null")
     @Min(value = 0, message = "can not be less then zero")
     @Max(value = 150, message = "can not be greater then 150")
     private Integer age;
     
-    @NotBlank
+    @NotBlank(message = "gender must be blank")
     private String gender;
 
     private String bloodGroup;
