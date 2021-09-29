@@ -205,6 +205,14 @@ public class LookupListService {
             lookupMap.put("hrTypeList", getLookupListByUid(ApiConstants.HR_TYPE));
         }
 
+        if (uidList.contains(ApiConstants.CHIEF_COMPLAINT)) {
+            lookupMap.put("chiefComplaintList", getLookupListByUid(ApiConstants.CHIEF_COMPLAINT));
+        }
+
+        if (uidList.contains(ApiConstants.ADVICE)) {
+            lookupMap.put("adviceList", getLookupListByUid(ApiConstants.ADVICE));
+        }
+
 
         return lookupMap;
     }
