@@ -5,6 +5,7 @@ import com.egen.hsms.common.dto.LookupMapDto;
 import com.egen.hsms.common.dto.RoomDto;
 import com.egen.hsms.common.entity.GrantedUserRoomView;
 import com.egen.hsms.common.entity.LookupMap;
+import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.SharedResponse;
@@ -39,7 +40,6 @@ public class LookupMapService {
     private final RoomRepository roomRepository;
     private final LookupRepository lookupRepository;
     private final AdminServiceProxy adminServiceProxy;
-    private final JdbcTemplate jdbcTemplate;
     private final GrantedUserRoomViewRepository grantedUserRoomViewRepository;
 
     @Autowired
@@ -47,22 +47,20 @@ public class LookupMapService {
                             UserRepository userRepository,
                             RoomRepository roomRepository,
                             LookupRepository lookupRepository,
-                            AdminServiceProxy adminServiceProxy,
-                            JdbcTemplate jdbcTemplate,
+                            AdminServiceProxy adminServiceProxy,                           
                             GrantedUserRoomViewRepository grantedUserRoomViewRepository) {
         this.lookupMapRepository = lookupMapRepository;
         this.userRepository = userRepository;
         this.roomRepository = roomRepository;
         this.lookupRepository = lookupRepository;
         this.adminServiceProxy = adminServiceProxy;
-        this.jdbcTemplate = jdbcTemplate;
         this.grantedUserRoomViewRepository = grantedUserRoomViewRepository;
     }
 
 
     public void createLookupMap(LookupMapDto lookupMapDto) {
 
-        LookupMap lookupMap = new ModelMapper().map(lookupMapDto, LookupMap.class);
+       LookupMap lookupMap = new ModelMapper().map(lookupMapDto, LookupMap.class);
 
         Long userId = lookupMapDto.getUserId();
         User user = userRepository.findById(userId)
@@ -143,6 +141,10 @@ public class LookupMapService {
 
             lookupMapRepository.save(lookupMap);
         });
+        User user = userRepository.findById(lookupMapDto.getUserId())
+        .orElseThrow(() -> new NotFoundException(String
+                .format("Lookup Map pk1 not found with id [%s]", lookupMapDto.getUserId())));
+        updateUserAttribute(user);
 
     }
 
@@ -171,7 +173,10 @@ public class LookupMapService {
 
     private void updateUserAttribute(User user) {
 
-        List<String> units = getUserRoomList(user.getId());
+    	List<Room> rooms = lookupMapRepository.findAllByUser(user.getId());
+        List<String> units = rooms.stream().map(o -> o.getRoomUid())
+                .collect(Collectors.toList());
+        
         UserAttribute attr = new UserAttribute();
         attr.setEmailAddress(user.getEmail());
         attr.setKeycloakUserId(user.getKeycloakUserId());
@@ -181,12 +186,4 @@ public class LookupMapService {
         logger.info("User information update on IDP for id {}", useruid);
     }
 
-    public List<String> getUserRoomList(Long userId) {
-        String sql = "select distinct rom.room_uid from ssa_lookupmap map\n" +
-                "join ssa_room rom on map.mapping_pk_no1=rom.room_pk_no\n" +
-                "where rom.room_pk_no=?";
-        return jdbcTemplate.queryForList(sql, new Object[]{userId}).stream()
-                .map(o -> o.get("room_uid").toString())
-                .collect(Collectors.toList());
-    }
 }

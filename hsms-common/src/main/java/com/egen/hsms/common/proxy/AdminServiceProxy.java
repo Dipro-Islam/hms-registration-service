@@ -10,7 +10,7 @@ import com.egen.hsms.common.model.UserAttribute;
 @FeignClient(name = "admin-service",url = "http://127.0.0.1:8091", fallback = FallbackAdminService.class,configuration = AdminServiceProxyConfiguration.class)
 public interface AdminServiceProxy {
 	
-	@PutMapping("/admin/user-attr")
+	@PutMapping("/v1/admin/user-attr")
 	public SharedResponse updateUserInof(UserAttribute userAttribute);
 
 }
