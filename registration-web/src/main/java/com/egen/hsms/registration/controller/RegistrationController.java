@@ -1,22 +1,19 @@
 package com.egen.hsms.registration.controller;
 
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.registration.dto.RegistrationDto;
-import org.modelmapper.ModelMapper;
+import com.egen.hsms.registration.service.RegistrationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import com.egen.hsms.common.model.ApiResponseEntityFactory;
-import com.egen.hsms.registration.service.RegistrationService;
-
 import javax.validation.Valid;
-import java.util.List;
-import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/v1/registration/patient-registration", produces = {"application/json"})
@@ -36,11 +33,9 @@ public class RegistrationController {
     
     
     @PostMapping()
+    @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
     public ResponseEntity<?> saveRegistration(
         @Valid @RequestBody RegistrationDto registrationDto) {
-        if(Objects.isNull(registrationDto.getRegistrationBasicDto().getMaritalStatus())){
-            System.out.println("matiral status null");
-        }
         try {
             String uid = registrationService.saveRegistration(registrationDto);
             return responseFactory.saveResponse(uid);
@@ -51,24 +46,8 @@ public class RegistrationController {
         }
     }
     
-    
-    @GetMapping("/{id}")
-    public ResponseEntity<?> getRegistration(@PathVariable("id") Long id) {
-        
-        try {
-            RegistrationDto registrationDto = registrationService.getRegistration(id);
-            return responseFactory.getResponse(registrationDto);
-        } catch (NotFoundException e) {
-            logger.warn("{}", e.getMessage());
-            return responseFactory.notFound();
-        } catch (Exception e) {
-            logger.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-        
-    }
-    
     @PutMapping("/uid/{uid}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
     public ResponseEntity<?> updateRegistrationByUid(@PathVariable String uid,
                                                      @Valid @RequestBody RegistrationDto registrationDto) {
         
@@ -87,6 +66,7 @@ public class RegistrationController {
     }
     
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
     public ResponseEntity<?> deletePatient(@PathVariable("id") Long id) {
         
         try {
@@ -102,7 +82,25 @@ public class RegistrationController {
         
     }
     
+    @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_VIEW_REGISTRATION')")
+    public ResponseEntity<?> getRegistration(@PathVariable("id") Long id) {
+        
+        try {
+            RegistrationDto registrationDto = registrationService.getRegistration(id);
+            return responseFactory.getResponse(registrationDto);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound();
+        } catch (Exception e) {
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+        
+    }
+    
     @GetMapping("/search")
+    @PreAuthorize("hasRole('ROLE_VIEW_REGISTRATION')")
     public ResponseEntity<?> searchRegistration(@RequestParam(required = false) String regStartDate,
                                                 @RequestParam(required = false) String regEndDate,
                                                 @RequestParam(required = false) String regNo,
@@ -130,6 +128,7 @@ public class RegistrationController {
     }
     
     @GetMapping("/search/phone/{phone}")
+    @PreAuthorize("hasRole('ROLE_VIEW_REGISTRATION')")
     public ResponseEntity<?> searchRegistrationByPhone(@PathVariable("phone") String phone) {
         
         try {
@@ -146,6 +145,7 @@ public class RegistrationController {
     
     
     @GetMapping("/search/mobile")
+    @PreAuthorize("hasRole('ROLE_VIEW_REGISTRATION')")
     public ResponseEntity<?> searchRegistrationByMobile(@RequestParam("searchTerm") String searchTerm) {
         
         try {

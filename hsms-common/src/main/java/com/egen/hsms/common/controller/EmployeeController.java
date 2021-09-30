@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -33,6 +34,7 @@ public class EmployeeController {
 
 
     @PostMapping("/setup/employee")
+    @PreAuthorize("hasRole('ROLE_MANAGE_EMPLOYEE')")
     public ResponseEntity<?> save(@Valid @RequestBody PersonDto personDto) {
 
         try {
@@ -43,26 +45,9 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error", e);
         }
     }
-
-
-    @GetMapping("/setup/employee/{id}")
-    public ResponseEntity<?> getById(@PathVariable("id") Long id) {
-
-        try {
-            PersonDto personDto = personService.getPersonById(id);
-            return responseFactory.getResponse(personDto);
-        } catch (NotFoundException e) {
-            logger.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            logger.error("Error in getting employee info by id {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-
-    }
-
-
+    
     @PutMapping("/setup/employee/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_EMPLOYEE')")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @Valid @RequestBody PersonDto personDto) {
 
@@ -79,8 +64,8 @@ public class EmployeeController {
 
     }
 
-
     @DeleteMapping("/setup/employee/{id}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_EMPLOYEE')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
         try {
@@ -95,9 +80,26 @@ public class EmployeeController {
         }
 
     }
-
+    
+    @GetMapping("/setup/employee/{id}")
+    @PreAuthorize("hasRole('ROLE_VIEW_EMPLOYEE')")
+    public ResponseEntity<?> getById(@PathVariable("id") Long id) {
+        
+        try {
+            PersonDto personDto = personService.getPersonById(id);
+            return responseFactory.getResponse(personDto);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            logger.error("Error in getting employee info by id {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+        
+    }
 
     @GetMapping("/setup/employee-active/all")
+    @PreAuthorize("hasRole('ROLE_VIEW_EMPLOYEE')")
     public ResponseEntity<?> getAllActiveEmployee() {
 
         try {

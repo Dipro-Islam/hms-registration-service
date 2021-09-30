@@ -25,12 +25,6 @@ Accept: application/json
   "nationality": "nationality"
 }
 
-
-### getting employee by id
-GET http://localhost:9710/v1/setup/employee/8
-Accept: application/json
-
-
 ### update employee by id
 PUT http://localhost:9710/v1/setup/employee/8
 Content-Type: application/json
@@ -59,11 +53,14 @@ Content-Type: application/json
   "discAllowed": "1"
 }
 
-
 ### delete employee by id
 DELETE http://localhost:9710/v1/setup/employee/8
 Accept: application/json
 
+### getting employee by id
+GET http://localhost:9710/v1/setup/employee/8
+Accept: application/json
+Authorization: Bearer {{access_token}}
 
 ### getting all active employee
 GET http://localhost:9710/v1/setup/employee-active/all
