@@ -74,8 +74,7 @@ public class RegistrationController {
         
         try {
             registrationService.updateRegistration(uid, registrationDto);
-            return responseFactory.success("Successfully Updated", HttpStatus.OK);
-            
+            return responseFactory.updateResponse("Successfully Updated");
         } catch (NotFoundException e) {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
