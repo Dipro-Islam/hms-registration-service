@@ -13,6 +13,6 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Inherited
 @Documented
-@PreAuthorize("hasRole('SYSTEM')")
+@PreAuthorize("hasRole('ADMIN')")
 public @interface AdminOnly {
 }

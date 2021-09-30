@@ -2,6 +2,9 @@ package com.egen.hsms.registration.dto;
 
 import lombok.*;
 
+import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
+
 @Getter
 @Setter
 @EqualsAndHashCode
@@ -10,6 +13,8 @@ import lombok.*;
 public class RegistrationDto {
 
     private Long id;
+    @Valid
+    @NotNull
     private RegistrationBasicDto registrationBasicDto;
     private RegistrationOtherDto registrationOtherDto;
     private RegistrationCoDto registrationCoDto;
