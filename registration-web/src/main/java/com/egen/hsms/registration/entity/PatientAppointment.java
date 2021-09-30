@@ -1,5 +1,6 @@
 package com.egen.hsms.registration.entity;
 
+import com.egen.hsms.common.entity.Auditable;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,7 +16,7 @@ import java.util.Date;
 @Setter
 @Table(name = "ram_patappoint")
 @ToString
-public class PatientAppointment {
+public class PatientAppointment extends Auditable<String> {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
