@@ -10,11 +10,6 @@
   <name>hsms-security</name>
   <description>Security module for manage IDP</description>
   <dependencies>
-  		<dependency>
-			<artifactId>hsms-common</artifactId>
-  			<groupId>com.egen.hsms</groupId>
-			<version>1.0</version>
-		</dependency>
 		<dependency>
 			<artifactId>hsms-utill</artifactId>
   			<groupId>com.egen.hsms</groupId>
