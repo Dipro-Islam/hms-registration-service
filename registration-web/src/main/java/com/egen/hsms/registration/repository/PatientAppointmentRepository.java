@@ -9,10 +9,14 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface PatientAppointmentRepository
         extends JpaRepository<PatientAppointment, Long> {
+
+
+    Optional<PatientAppointment> findByAppointmentUid(String appointmentId);
 
 
     @Query(value = "select rm.room_name roomName, sum(case when ap.status = 1 then 1 else 0 end) inQueue,\n" +

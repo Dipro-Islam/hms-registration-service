@@ -86,14 +86,14 @@ public class PatientAppointmentController {
     }
 
 
-    @GetMapping("/opd-print-slip/{patientId}")
-    public ResponseEntity<?> printSlip(@PathVariable(name = "patientId") String patientId) {
+    @GetMapping("/opd-print-slip/{appointmentUid}")
+    public ResponseEntity<?> printSlip(@PathVariable(name = "appointmentUid") String appointmentUid) {
         try {
 
-            byte[] exportedReport = patientAppointmentService.generateOpdDepartmentSerialSlip(null, null);
+            byte[] exportedReport = patientAppointmentService.printOpdDepartmentSerialSlip(appointmentUid);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", patientId);
+            headers.setContentDispositionFormData("filename", appointmentUid);
             return ResponseEntity.status(HttpStatus.OK)
                     .headers(headers)
                     .body(exportedReport);

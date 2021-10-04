@@ -50,10 +50,7 @@ public class PatientAppointmentService {
 
         String patientUid = queueDto.getPatientUid().trim();
 
-        Registration registration = registrationRepository
-                .findByPatientUid(patientUid)
-                .orElseThrow(()-> new NotFoundException(String
-                        .format("Registration not found with id [%s]", patientUid)));
+        Registration registration = validateRegistration(patientUid);
 
         PatientAppointment patientAppointment = null;
 
@@ -80,6 +77,20 @@ public class PatientAppointmentService {
 
     }
 
+    private Registration validateRegistration(String patientUid) {
+        return registrationRepository
+                .findByPatientUid(patientUid)
+                .orElseThrow(()-> new NotFoundException(String
+                        .format("Registration not found with id [%s]", patientUid)));
+    }
+
+    private PatientAppointment validateAppointment(String appointmentId) {
+        return patientAppointmentRepository
+                .findByAppointmentUid(appointmentId)
+                .orElseThrow(()-> new NotFoundException(String
+                        .format("Appointment not found with id [%s]", appointmentId)));
+    }
+
     public List<PatientQueueRoomStatusDto> getPatientQueueRoomStatus() {
         return patientAppointmentRepository.getPatientQueueRoomStatus();
     }
@@ -96,14 +107,22 @@ public class PatientAppointmentService {
 
     }
 
+    public byte[] printOpdDepartmentSerialSlip(String appointmentUid) throws JRException, IOException {
+
+        PatientAppointment appointment = validateAppointment(appointmentUid);
+        Registration registration = validateRegistration(appointment.getPatientUid());
+        
+        return generateOpdDepartmentSerialSlip(appointment, registration);
+    }
+
 
     public byte[] generateOpdDepartmentSerialSlip(PatientAppointment appointment,
                                                   Registration registration) throws JRException, IOException {
 
-        String reportFilePath =  ResourceUtils.getFile("classpath:OpdDepartmentSerialSlip.jrxml")
+        String reportFilePath =  ResourceUtils.getFile("classpath:opt/OpdDepartmentSerialSlip.jrxml")
                 .getAbsolutePath();
 
-        String logoPath =  ResourceUtils.getFile("classpath:blank-circle.png")
+        String logoPath =  ResourceUtils.getFile("classpath:opt/blank-circle.png")
                 .getAbsolutePath();
 
         Long roomId = appointment.getRoomId();
