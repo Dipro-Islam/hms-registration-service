@@ -17,6 +17,7 @@ public class LookupMapDto {
     private Long userId;
     @NotNull
     private Long roomId;
+    private Long serviceUnitId;
     private String lookupMapDescription;
     private Integer serialNo;
     private Long lookupId;
