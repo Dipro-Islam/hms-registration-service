@@ -52,7 +52,7 @@
 	    </repository>
 	    <repository>
 	        <id>jaspersoft-third-party</id>
-	        <url>https://jaspersoft.artifactoryonline.com/jaspersoft/t‌​hird-party-ce-artifa‌​cts/</url>
+	        <url>https://jaspersoft.jfrog.io/jaspersoft/third-party-ce-artifacts/</url>
 	    </repository>
 	</repositories>
 	<profiles>
