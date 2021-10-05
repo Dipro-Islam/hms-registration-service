@@ -4,22 +4,30 @@ import com.egen.hsms.common.entity.RoomView;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.RoomViewRepository;
 import com.egen.hsms.registration.dto.PatientAddedQueueDto;
+import com.egen.hsms.registration.dto.PatientAppointmentDto;
 import com.egen.hsms.registration.dto.PatientQueueRoomStatusDto;
 import com.egen.hsms.registration.dto.RegistrationDto;
 import com.egen.hsms.registration.entity.PatientAppointment;
+import com.egen.hsms.registration.entity.QPatientAppointment;
+import com.egen.hsms.registration.entity.QRegistration;
 import com.egen.hsms.registration.entity.Registration;
 import com.egen.hsms.registration.repository.PatientAppointmentRepository;
 import com.egen.hsms.registration.repository.RegistrationRepository;
 import com.egen.hsms.utill.common.DateUtility;
+import com.egen.hsms.utill.common.ObjectUtils;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
 import net.sf.jasperreports.engine.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ResourceUtils;
 
 import javax.imageio.ImageIO;
+import javax.persistence.EntityManager;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -29,6 +37,7 @@ import java.util.stream.Collectors;
 @Service
 public class PatientAppointmentService {
 
+    private final EntityManager entityManager;
     private final RegistrationRepository registrationRepository;
     private final RegistrationService registrationService;
     private final PatientAppointmentRepository patientAppointmentRepository;
@@ -36,10 +45,12 @@ public class PatientAppointmentService {
 
 
     @Autowired
-    public PatientAppointmentService(RegistrationRepository registrationRepository,
+    public PatientAppointmentService(EntityManager entityManager,
+                                     RegistrationRepository registrationRepository,
                                      RegistrationService registrationService,
                                      PatientAppointmentRepository patientAppointmentRepository,
                                      RoomViewRepository roomViewRepository) {
+        this.entityManager = entityManager;
         this.registrationRepository = registrationRepository;
         this.registrationService = registrationService;
         this.patientAppointmentRepository = patientAppointmentRepository;
@@ -146,5 +157,47 @@ public class PatientAppointmentService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
 
         return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    public Page<PatientAppointmentDto> searchPatientAppointment(String startDate,
+                                                          String endDate,
+                                                          String patientUid,
+                                                          Long serviceUnitId,
+                                                          String consultation,
+                                                          Integer page,
+                                                          Integer size) {
+
+        final QPatientAppointment appointment = QPatientAppointment.patientAppointment;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        if (Objects.nonNull(startDate) && Objects.nonNull(endDate)) {
+            whereCondition.or(appointment.appointmentDate.between(
+                    DateUtility.getDateOrNullElse(startDate),
+                    DateUtility.getDateOrNullElse(endDate)));
+        }
+        if (Objects.nonNull(patientUid)) {
+            whereCondition.and(appointment.patientUid.like("%"+patientUid+"%"));
+        }
+        if (Objects.nonNull(serviceUnitId)) {
+            whereCondition.and(appointment.serviceUnitId.eq(serviceUnitId));
+        }
+
+        Pageable pageable = PageRequest.of(page, size);
+        final JPAQuery<PatientAppointment> query = new JPAQuery<>(entityManager);
+        query.from(appointment)
+                .orderBy(appointment.id.desc())
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        List<Long> appointmentIdList = query.fetch().stream()
+                .map(o-> o.getId())
+                .collect( Collectors.toList() );
+
+        List<PatientAppointmentDto> appointmentDtoList = patientAppointmentRepository
+                .getAppointedPatientList(appointmentIdList);
+
+        return new PageImpl<>(appointmentDtoList, pageable, query.fetchCount()) ;
+
     }
 }

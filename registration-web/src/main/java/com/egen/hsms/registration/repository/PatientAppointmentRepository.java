@@ -1,23 +1,33 @@
 package com.egen.hsms.registration.repository;
 
+import com.egen.hsms.registration.dto.PatientAppointmentDto;
 import com.egen.hsms.registration.dto.PatientQueueRoomStatusDto;
 import com.egen.hsms.registration.entity.PatientAppointment;
+import com.egen.hsms.registration.entity.QPatientAppointment;
 import com.egen.hsms.registration.entity.Registration;
+import com.querydsl.core.types.dsl.StringPath;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.querydsl.QuerydslPredicateExecutor;
+import org.springframework.data.querydsl.binding.QuerydslBinderCustomizer;
+import org.springframework.data.querydsl.binding.QuerydslBindings;
 import org.springframework.stereotype.Repository;
 
+import javax.ws.rs.QueryParam;
 import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface PatientAppointmentRepository
-        extends JpaRepository<PatientAppointment, Long> {
+public interface PatientAppointmentRepository extends JpaRepository<PatientAppointment, Long>,
+        QuerydslPredicateExecutor<PatientAppointment>, QuerydslBinderCustomizer<QPatientAppointment> {
 
+    @Override
+    default void customize(QuerydslBindings bindings, QPatientAppointment root) {
+        bindings.bind(String.class).first((StringPath path, String value) -> path.containsIgnoreCase(value));
+    }
 
     Optional<PatientAppointment> findByAppointmentUid(String appointmentId);
-
 
     @Query(value = "select rm.room_name roomName, sum(case when ap.status = 1 then 1 else 0 end) inQueue,\n" +
             "       sum(case when ap.status > 1 then 1 else 0 end) prescribed\n" +
@@ -26,9 +36,18 @@ public interface PatientAppointmentRepository
             "group by rm.room_pk_no", nativeQuery = true)
     List<PatientQueueRoomStatusDto> getPatientQueueRoomStatus();
 
-
     @Query("select reg from PatientAppointment pa join Registration reg on pa.patientId=reg.id join Room rm on pa.roomId=rm.id")
     List<Registration> getAllAppointedPatientList(Pageable pageable);
+
+    @Query(value = "select app.patient_pk_no appointmentId, app.patient_pk_no patientId, app.patient_uid patientUid, reg.patient_name,\n" +
+            "       reg.age, reg.gender_txt gender, reg.mobile1 phoneNumber, ser.su_name serviceUnitName,\n" +
+            "       app.patapp_date appointmentDate\n" +
+            "       from ram_patappoint app\n" +
+            "join ram_registration reg on app.patient_pk_no=reg.patient_pk_no\n" +
+            "join ssa_serviceunit ser on app.su_pk_no=ser.su_pk_no\n" +
+            "where app.patapp_pk_no in (:ids)", nativeQuery = true)
+    List<PatientAppointmentDto> getAppointedPatientList(List<Long> ids);
+
 
 
 

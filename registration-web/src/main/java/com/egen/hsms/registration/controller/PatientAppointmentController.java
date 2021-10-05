@@ -2,11 +2,12 @@ package com.egen.hsms.registration.controller;
 
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.registration.dto.PatientAddedQueueDto;
+import com.egen.hsms.registration.entity.PatientAppointment;
 import com.egen.hsms.registration.service.PatientAppointmentService;
-import net.sf.jasperreports.engine.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -14,7 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-import java.util.*;
+
 
 @RestController
 @RequestMapping(path = "/v1/registration/patient-appointment", produces = {"application/json"})
@@ -102,5 +103,31 @@ public class PatientAppointmentController {
             throw new RuntimeException("errror");
 
         }
+    }
+
+
+    @GetMapping("/search")
+//    @PreAuthorize("hasRole('ROLE_VIEW_REGISTRATION')")
+    public ResponseEntity<?> searchAppointment(@RequestParam(required = false) String startDate,
+                                               @RequestParam(required = false) String endDate,
+                                               @RequestParam(required = false) String patientUid,
+                                               @RequestParam(required = false) Long serviceUnitId,
+                                               @RequestParam(required = false) String consultation,
+                                               @RequestParam(defaultValue = "0") Integer page,
+                                               @RequestParam(defaultValue = "10") Integer size) {
+
+        try {
+            logger.info("startDate: {}, endDate: {}, patientUid: {}, serviceUnitId: {}, consultation: {} ",
+                    startDate, endDate, patientUid, serviceUnitId, consultation);
+
+            return responseFactory.getResponse(patientAppointmentService
+                    .searchPatientAppointment(startDate, endDate,
+                            patientUid, serviceUnitId, consultation, page, size));
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
     }
 }
