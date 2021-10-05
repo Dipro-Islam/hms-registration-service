@@ -5,11 +5,15 @@ public interface PatientAppointmentDto {
 
     String getAppointmentId();
 
+    String getAppointmentUid();
+
     String getAppointmentDate();
 
     Long getPatientId();
 
     String getPatientUid();
+
+    String getPatientName();
 
     String getAge();
 

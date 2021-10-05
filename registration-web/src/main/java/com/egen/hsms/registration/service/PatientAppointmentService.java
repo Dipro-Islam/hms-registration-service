@@ -25,6 +25,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ResourceUtils;
+import org.springframework.util.StringUtils;
 
 import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
@@ -170,7 +171,7 @@ public class PatientAppointmentService {
         final QPatientAppointment appointment = QPatientAppointment.patientAppointment;
         BooleanBuilder whereCondition = new BooleanBuilder();
 
-        if (Objects.nonNull(startDate) && Objects.nonNull(endDate)) {
+        if (!StringUtils.isEmpty(startDate) && !StringUtils.isEmpty(endDate)) {
             whereCondition.or(appointment.appointmentDate.between(
                     DateUtility.getDateOrNullElse(startDate),
                     DateUtility.getDateOrNullElse(endDate)));

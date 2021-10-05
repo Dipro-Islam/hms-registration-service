@@ -39,7 +39,8 @@ public interface PatientAppointmentRepository extends JpaRepository<PatientAppoi
     @Query("select reg from PatientAppointment pa join Registration reg on pa.patientId=reg.id join Room rm on pa.roomId=rm.id")
     List<Registration> getAllAppointedPatientList(Pageable pageable);
 
-    @Query(value = "select app.patient_pk_no appointmentId, app.patient_pk_no patientId, app.patient_uid patientUid, reg.patient_name,\n" +
+    @Query(value = "select app.patient_pk_no appointmentId, app.patient_pk_no patientId, app.patient_uid patientUid,\n" +
+            "       reg.patient_name patientName,app.patapp_uid appointmentUid,\n" +
             "       reg.age, reg.gender_txt gender, reg.mobile1 phoneNumber, ser.su_name serviceUnitName,\n" +
             "       app.patapp_date appointmentDate\n" +
             "       from ram_patappoint app\n" +
