@@ -24,8 +24,9 @@ public class PersonDto {
     private String dob;
     private Integer serviceUnitId;
     private String joinDate;
-    private Long jobTitleId;
+    private String jobTitle;
     private String jobType;
+    private String employeeType;
     private String bloodGroup;
     private String religion;
     private String phoneHome;
@@ -39,13 +40,13 @@ public class PersonDto {
     private String permanentAddressDistrict;
     
     private Double ipdConsultationFee;
-    private Double degree1;
-    private Double degree2;
-    private Double degree3;
-    private Double degree4;
+    private String degree1;
+    private String degree2;
+    private String degree3;
+    private String degree4;
    
-    private Double emailPersonal;
-    private Double emailOfficial;
+    private String emailPersonal;
+    private String emailOfficial;
     private String placeOfBirth;
     private String cardNo;
     
