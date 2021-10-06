@@ -159,5 +159,21 @@ public class RegistrationController {
         }
         
     }
+
+    @GetMapping("/search/{uid}")
+    public ResponseEntity<?> getRegistrationByUid(@PathVariable String uid) {
+        try {
+            logger.info("Searching registration by uid: {} ", uid);
+            return responseFactory.getResponse(registrationService
+                    .getRegistrationByPatientUid(uid));
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound();
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
     
 }

@@ -140,21 +140,14 @@ public class RegistrationService {
     
     public RegistrationDto getRegistrationByPatientUid(String uid) {
         logger.info("****getRegistrationByPatientUid info by uid {} *****", uid);
-        //Why it return new Registration instead of through exception
-        
+
         Optional<Registration> registrationOptional = registrationRepository.findByPatientUid(uid);
         
         if (!registrationOptional.isPresent()) {
             throw new NotFoundException(String.format("Patient registration not found with uid [%s]", uid));
         }
         
-        return RegistrationDto.builder()
-            .registrationBasicDto(new RegistrationBasicDto())
-            .registrationOtherDto(new RegistrationOtherDto())
-            .registrationCoDto(new RegistrationCoDto())
-            .registrationContactDto(new RegistrationContactDto())
-            .registrationEmergencyContactDto(new RegistrationEmergencyContactDto())
-            .build();
+        return getRegistrationDto(registrationOptional.get());
     }
     
     public List<Registration> getPatientRegistrationList(int page, int size) {
