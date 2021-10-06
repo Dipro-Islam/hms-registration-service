@@ -1,7 +1,7 @@
 package com.egen.hsms.registration.repository;
 
-import com.egen.hsms.registration.dto.PatientAppointmentDto;
-import com.egen.hsms.registration.dto.PatientQueueRoomStatusDto;
+import com.egen.hsms.registration.dto.view.PatientAppointmentDto;
+import com.egen.hsms.registration.dto.view.PatientQueueRoomStatusDto;
 import com.egen.hsms.registration.entity.PatientAppointment;
 import com.egen.hsms.registration.entity.QPatientAppointment;
 import com.egen.hsms.registration.entity.Registration;
@@ -12,9 +12,10 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.querydsl.QuerydslPredicateExecutor;
 import org.springframework.data.querydsl.binding.QuerydslBinderCustomizer;
 import org.springframework.data.querydsl.binding.QuerydslBindings;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import javax.ws.rs.QueryParam;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -28,6 +29,15 @@ public interface PatientAppointmentRepository extends JpaRepository<PatientAppoi
     }
 
     Optional<PatientAppointment> findByAppointmentUid(String appointmentId);
+
+//    List<PatientAppointment> findAllByAppointmentDateIsBetween(Date startDate, Date endDate);
+
+
+    @Query(value = "from PatientAppointment pa where pa.appointmentDate BETWEEN :startDate AND :endDate AND pa.serviceUnitId=:serviceUnitId AND pa.roomId=:roomId")
+    public List<PatientAppointment> getAllBetweenDateAndServiceUnitAndRoomId(@Param("startDate") Date startDate,
+                                                       @Param("endDate") Date endDate,
+                                                       @Param("serviceUnitId") Long serviceUnitId,
+                                                       @Param("roomId") Long roomId);
 
     @Query(value = "select rm.room_name roomName, sum(case when ap.status = 1 then 1 else 0 end) inQueue,\n" +
             "       sum(case when ap.status > 1 then 1 else 0 end) prescribed\n" +
@@ -48,8 +58,6 @@ public interface PatientAppointmentRepository extends JpaRepository<PatientAppoi
             "join ssa_serviceunit ser on app.su_pk_no=ser.su_pk_no\n" +
             "where app.patapp_pk_no in (:ids)", nativeQuery = true)
     List<PatientAppointmentDto> getAppointedPatientList(List<Long> ids);
-
-
 
 
 }

@@ -9,7 +9,7 @@
 	<parameter name="roomNo" class="java.lang.String"/>
 	<parameter name="appointmentDate" class="java.util.Date"/>
 	<parameter name="logo" class="java.awt.Image"/>
-	<parameter name="serialNo" class="java.lang.String"/>
+	<parameter name="serialNo" class="java.lang.Integer"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -27,7 +27,7 @@
 			</staticText>
 			<componentElement>
 				<reportElement x="0" y="31" width="180" height="30" uuid="7e1acd4c-7f35-47fb-a380-c2cf537fa360"/>
-				<jr:Code39 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+				<jr:Code39 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" textPosition="none">
 					<jr:codeExpression><![CDATA[$P{patientId}]]></jr:codeExpression>
 				</jr:Code39>
 			</componentElement>
@@ -35,7 +35,7 @@
 				<reportElement x="280" y="0" width="77" height="80" uuid="e7e33e1e-2877-4f1d-9065-b9d8d0d3e2a8"/>
 				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
 			</image>
-			<textField>
+			<textField pattern="00">
 				<reportElement x="281" y="23" width="76" height="30" uuid="bffd284c-9e05-4dee-8e30-a793a9234949"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="18" isBold="true"/>
@@ -175,21 +175,21 @@
 		<band height="100" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<textField pattern="MMM d, yyyy h:mm:ss a">
-				<reportElement x="174" y="7" width="166" height="30" forecolor="#3333FF" uuid="011fec46-24f3-4402-a5c4-4b417be0dfd1"/>
+				<reportElement x="146" y="2" width="166" height="30" forecolor="#3333FF" uuid="011fec46-24f3-4402-a5c4-4b417be0dfd1"/>
 				<textElement verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="91" y="7" width="83" height="30" forecolor="#3333FF" uuid="1c18f52c-a4f9-411b-a470-bee93b3e3762"/>
+				<reportElement x="63" y="2" width="83" height="30" forecolor="#3333FF" uuid="1c18f52c-a4f9-411b-a470-bee93b3e3762"/>
 				<textElement verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
 				<text><![CDATA[Printed On : ]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="91" y="38" width="250" height="30" uuid="93060fea-3c66-4598-b049-07ce938fd4ef"/>
+				<reportElement x="63" y="33" width="250" height="30" uuid="93060fea-3c66-4598-b049-07ce938fd4ef"/>
 				<textElement textAlignment="Center"/>
 				<text><![CDATA[Powered By: eGeneration]]></text>
 			</staticText>

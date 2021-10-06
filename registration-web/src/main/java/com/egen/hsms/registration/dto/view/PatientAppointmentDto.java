@@ -1,4 +1,4 @@
-package com.egen.hsms.registration.dto;
+package com.egen.hsms.registration.dto.view;
 
 
 public interface PatientAppointmentDto {

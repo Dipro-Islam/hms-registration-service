@@ -4,17 +4,16 @@ import com.egen.hsms.common.entity.RoomView;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.RoomViewRepository;
 import com.egen.hsms.registration.dto.PatientAddedQueueDto;
-import com.egen.hsms.registration.dto.PatientAppointmentDto;
-import com.egen.hsms.registration.dto.PatientQueueRoomStatusDto;
+import com.egen.hsms.registration.dto.view.PatientAppointmentDto;
+import com.egen.hsms.registration.dto.view.PatientQueueRoomStatusDto;
 import com.egen.hsms.registration.dto.RegistrationDto;
 import com.egen.hsms.registration.entity.PatientAppointment;
 import com.egen.hsms.registration.entity.QPatientAppointment;
-import com.egen.hsms.registration.entity.QRegistration;
 import com.egen.hsms.registration.entity.Registration;
 import com.egen.hsms.registration.repository.PatientAppointmentRepository;
 import com.egen.hsms.registration.repository.RegistrationRepository;
 import com.egen.hsms.utill.common.DateUtility;
-import com.egen.hsms.utill.common.ObjectUtils;
+import com.egen.hsms.utill.common.DateUtils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import net.sf.jasperreports.engine.*;
@@ -32,6 +31,9 @@ import javax.persistence.EntityManager;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -60,46 +62,46 @@ public class PatientAppointmentService {
 
     public byte[] addPatientToQueue(PatientAddedQueueDto queueDto) throws JRException, IOException {
 
-        String patientUid = queueDto.getPatientUid().trim();
+        synchronized (this) {
+            String patientUid = queueDto.getPatientUid().trim();
 
-        Registration registration = validateRegistration(patientUid);
+            Registration registration = validateRegistration(patientUid);
 
-        PatientAppointment patientAppointment = null;
+            PatientAppointment patientAppointment = null;
 
-        if(Objects.nonNull(registration)) {
-            registration.setDob(DateUtility.getDateByPattern(
-                    queueDto.getDob(), "dd/MM/yyyy"));
-            registrationRepository.save(registration);
+            if (Objects.nonNull(registration)) {
 
-            PatientAppointment appointment = new PatientAppointment();
-            // TODO: need to develop prescription id generator
-            appointment.setAppointmentUid(UUID.randomUUID().toString());
-            appointment.setPatientId(registration.getId());
-            appointment.setPatientUid(queueDto.getPatientUid());
-            appointment.setServiceUnitId(queueDto.getServiceUnitId());
-            appointment.setRoomId(queueDto.getRoomId());
-            appointment.setAge(queueDto.getAge());
-            appointment.setStatus(1);
-            appointment.setAppointStatus(1);
+                PatientAppointment appointment = new PatientAppointment();
+                // TODO: need to develop prescription id generator
+                appointment.setAppointmentUid(UUID.randomUUID().toString());
+                appointment.setPatientId(registration.getId());
+                appointment.setPatientUid(queueDto.getPatientUid());
+                appointment.setServiceUnitId(queueDto.getServiceUnitId());
+                appointment.setRoomId(queueDto.getRoomId());
+                appointment.setAge(queueDto.getAge());
+                appointment.setAppSerial(getAppointmentSerialNumber(queueDto));
+                appointment.setStatus(1);
+                appointment.setAppointStatus(1);
 
-            patientAppointment = patientAppointmentRepository.save(appointment);
+                patientAppointment = patientAppointmentRepository.save(appointment);
+            }
+
+            return generateOpdDepartmentSerialSlip(patientAppointment, registration);
         }
-
-        return generateOpdDepartmentSerialSlip(patientAppointment, registration);
 
     }
 
     private Registration validateRegistration(String patientUid) {
         return registrationRepository
                 .findByPatientUid(patientUid)
-                .orElseThrow(()-> new NotFoundException(String
+                .orElseThrow(() -> new NotFoundException(String
                         .format("Registration not found with id [%s]", patientUid)));
     }
 
     private PatientAppointment validateAppointment(String appointmentId) {
         return patientAppointmentRepository
                 .findByAppointmentUid(appointmentId)
-                .orElseThrow(()-> new NotFoundException(String
+                .orElseThrow(() -> new NotFoundException(String
                         .format("Appointment not found with id [%s]", appointmentId)));
     }
 
@@ -109,13 +111,13 @@ public class PatientAppointmentService {
 
     public Page<RegistrationDto> getAllAppointedPatientList(int page, int size) {
 
-        PageRequest pageRequest = PageRequest.of(page,size);
+        PageRequest pageRequest = PageRequest.of(page, size);
 
         List<RegistrationDto> registrationDtoList = patientAppointmentRepository.getAllAppointedPatientList(pageRequest).stream()
-                .map(reg-> registrationService.getRegistrationDto(reg))
+                .map(reg -> registrationService.getRegistrationDto(reg))
                 .collect(Collectors.toList());
 
-        return new PageImpl<>(registrationDtoList, pageRequest, patientAppointmentRepository.findAll().size()) ;
+        return new PageImpl<>(registrationDtoList, pageRequest, patientAppointmentRepository.findAll().size());
 
     }
 
@@ -123,7 +125,7 @@ public class PatientAppointmentService {
 
         PatientAppointment appointment = validateAppointment(appointmentUid);
         Registration registration = validateRegistration(appointment.getPatientUid());
-        
+
         return generateOpdDepartmentSerialSlip(appointment, registration);
     }
 
@@ -131,22 +133,22 @@ public class PatientAppointmentService {
     public byte[] generateOpdDepartmentSerialSlip(PatientAppointment appointment,
                                                   Registration registration) throws JRException, IOException {
 
-        String reportFilePath =  ResourceUtils.getFile("classpath:opt/OpdDepartmentSerialSlip.jrxml")
+        String reportFilePath = ResourceUtils.getFile("classpath:opt/OpdDepartmentSerialSlip.jrxml")
                 .getAbsolutePath();
 
-        String logoPath =  ResourceUtils.getFile("classpath:opt/blank-circle.png")
+        String logoPath = ResourceUtils.getFile("classpath:opt/blank-circle.png")
                 .getAbsolutePath();
 
         Long roomId = appointment.getRoomId();
         RoomView room = roomViewRepository.findById(roomId)
-                .orElseThrow(()-> new NotFoundException(String
+                .orElseThrow(() -> new NotFoundException(String
                         .format("Room not found with id [%s]", roomId)));
 
         Map<String, Object> params = new HashMap<>();
         BufferedImage logo = ImageIO.read(new File(logoPath));
         params.put("logo", logo);
         params.put("patientId", appointment.getAppointmentUid());
-        params.put("serialNo", "15");
+        params.put("serialNo", appointment.getAppSerial());
         params.put("patientName", registration.getPatientName());
         params.put("age", appointment.getAge());
         params.put("departmentName", room.getSuName());
@@ -161,12 +163,12 @@ public class PatientAppointmentService {
     }
 
     public Page<PatientAppointmentDto> searchPatientAppointment(String startDate,
-                                                          String endDate,
-                                                          String patientUid,
-                                                          Long serviceUnitId,
-                                                          String consultation,
-                                                          Integer page,
-                                                          Integer size) {
+                                                                String endDate,
+                                                                String patientUid,
+                                                                Long serviceUnitId,
+                                                                String consultation,
+                                                                Integer page,
+                                                                Integer size) {
 
         final QPatientAppointment appointment = QPatientAppointment.patientAppointment;
         BooleanBuilder whereCondition = new BooleanBuilder();
@@ -177,7 +179,7 @@ public class PatientAppointmentService {
                     DateUtility.getDateOrNullElse(endDate)));
         }
         if (Objects.nonNull(patientUid)) {
-            whereCondition.and(appointment.patientUid.like("%"+patientUid+"%"));
+            whereCondition.and(appointment.patientUid.like("%" + patientUid + "%"));
         }
         if (Objects.nonNull(serviceUnitId)) {
             whereCondition.and(appointment.serviceUnitId.eq(serviceUnitId));
@@ -192,13 +194,51 @@ public class PatientAppointmentService {
                 .offset(pageable.getOffset());
 
         List<Long> appointmentIdList = query.fetch().stream()
-                .map(o-> o.getId())
-                .collect( Collectors.toList() );
+                .map(o -> o.getId())
+                .collect(Collectors.toList());
 
         List<PatientAppointmentDto> appointmentDtoList = patientAppointmentRepository
                 .getAppointedPatientList(appointmentIdList);
 
-        return new PageImpl<>(appointmentDtoList, pageable, query.fetchCount()) ;
+        return new PageImpl<>(appointmentDtoList, pageable, query.fetchCount());
+
+    }
+
+
+    public List<PatientAppointment> findAllByAppointmentDateAndServiceUnitIdAndRoomId(
+            Date appointmentDate,
+            Long serviceUnitId,
+            Long roomId
+    ) {
+
+        LocalDateTime startDateTime = LocalDateTime.parse("2021-10-06T00:00:00");
+        LocalDateTime endDateTime = LocalDateTime.parse("2021-10-06T23:59:59");
+
+        String appointmentDate2 = DateUtils.formattedDate(new Date());
+        System.out.println(appointmentDate2);
+
+        Date startDate = DateUtility.convertToUtilDate(startDateTime);
+
+        Date endDate = DateUtility.convertToUtilDate(endDateTime);
+
+
+        return patientAppointmentRepository.getAllBetweenDateAndServiceUnitAndRoomId(startDate, endDate, 2L, 3L);
+    }
+
+
+    public Integer getAppointmentSerialNumber(PatientAddedQueueDto queueDto) {
+
+        synchronized (this) {
+            String appointmentDate = queueDto.getAppointmentDate();
+            Date startDate = DateUtility.convertToUtilDate(LocalDateTime
+                    .of(LocalDate.parse(appointmentDate), LocalTime.parse("00:00:00")));
+            Date endDate = DateUtility.convertToUtilDate(LocalDateTime
+                    .of(LocalDate.parse(appointmentDate), LocalTime.parse("23:59:59")));
+            Integer serialNo = patientAppointmentRepository
+                    .getAllBetweenDateAndServiceUnitAndRoomId(startDate, endDate,
+                            queueDto.getServiceUnitId(), queueDto.getRoomId()).size()+1;
+            return serialNo;
+        }
 
     }
 }

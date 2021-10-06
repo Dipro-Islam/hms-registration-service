@@ -5,6 +5,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
 import java.util.Locale;
@@ -16,6 +17,11 @@ public class DateUtility {
 
 	public static LocalDate convertToLocalDateViaDate(Date dateToConvert) {
 		return new java.sql.Date(dateToConvert.getTime()).toLocalDate();
+	}
+
+	public static Date convertToUtilDate(LocalDateTime localDateTime) {
+		return ObjectUtils.defaultIfNull(Date
+				.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant()));
 	}
 
 	public static Date getDate(LocalDate localDate) {

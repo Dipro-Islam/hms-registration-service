@@ -15,6 +15,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
 
 
 @RestController
@@ -130,4 +134,15 @@ public class PatientAppointmentController {
         }
 
     }
+
+    @GetMapping("/generate-sl")
+    public void getSerialNumber() throws ParseException {
+
+        SimpleDateFormat formatter = new SimpleDateFormat(
+                "yyyy-MM-dd");
+        List<PatientAppointment> patientAppointmentList  = patientAppointmentService
+                .findAllByAppointmentDateAndServiceUnitIdAndRoomId(new Date(), 2L, 3L);
+        System.out.println(patientAppointmentList.size());
+    }
+
 }
