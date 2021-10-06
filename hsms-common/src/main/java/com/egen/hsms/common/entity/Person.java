@@ -68,8 +68,14 @@ public class Person extends Auditable<String>{
     @Column(name = "jobtitle_pk_no")
     private Long jobTitleId;
 
+    @Column(name = "job_title")
+    private String jobTitle;
+    
     @Column(name = "job_type")
     private String jobType;
+    
+    @Column(name = "employee_type")
+    private String employeeType;
 
     @Column(name = "blood_group")
     private String bloodGroup;
@@ -231,28 +237,28 @@ public class Person extends Auditable<String>{
     private Double qualification;
 
     @Column(name = "degree1")
-    private Double degree1;
+    private String degree1;
 
     @Column(name = "degree2")
-    private Double degree2;
+    private String degree2;
 
     @Column(name = "degree3")
-    private Double degree3;
+    private String degree3;
 
     @Column(name = "degree4")
-    private Double degree4;
+    private String degree4;
 
     @Column(name = "remarks")
-    private Double remarks;
+    private String remarks;
 
     @Column(name = "email_personal")
-    private Double emailPersonal;
+    private String emailPersonal;
 
     @Column(name = "email_official")
-    private Double emailOfficial;
+    private String emailOfficial;
 
     @Column(name = "passport_no")
-    private Double passportNo;
+    private String passportNo;
 
     @Column(name = "reporting_to")
     private Double reportingTo;
