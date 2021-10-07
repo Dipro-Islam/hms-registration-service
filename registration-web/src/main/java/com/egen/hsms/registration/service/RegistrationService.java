@@ -429,6 +429,7 @@ public class RegistrationService {
         Map<String, Object> params = new HashMap<>();
         BufferedImage logo = ImageIO.read(new File(logoPath));
         params.put("logo", logo);
+        params.put("registrationNo", registration.getPatientUid());
         params.put("departmentName", registration.getServiceName());
         params.put("patientName", registration.getPatientName().toUpperCase());
         params.put("gender", ObjectUtils.defaultIfNull(registration.getGender()));

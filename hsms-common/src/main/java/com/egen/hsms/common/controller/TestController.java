@@ -28,4 +28,16 @@ public class TestController {
 
     }
 
+    @GetMapping("/hello")
+    public ResponseEntity<?> getText() {
+
+        try {
+            return ResponseEntity.ok("message");
+
+        } catch (Exception e) {
+            return ResponseEntity.ok(e.getMessage());
+        }
+
+    }
+
 }

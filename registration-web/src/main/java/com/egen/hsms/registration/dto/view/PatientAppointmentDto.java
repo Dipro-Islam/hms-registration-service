@@ -1,13 +1,15 @@
 package com.egen.hsms.registration.dto.view;
 
 
+import java.time.LocalDate;
+
 public interface PatientAppointmentDto {
 
     String getAppointmentId();
 
     String getAppointmentUid();
 
-    String getAppointmentDate();
+    LocalDate getAppointmentDate();
 
     Long getPatientId();
 
@@ -20,6 +22,8 @@ public interface PatientAppointmentDto {
     String getGender();
 
     String getPhoneNumber();
+
+    Long getServiceUnitId();
 
     String getServiceUnitName();
 

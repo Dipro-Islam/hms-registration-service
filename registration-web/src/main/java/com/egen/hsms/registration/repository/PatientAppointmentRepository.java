@@ -52,12 +52,23 @@ public interface PatientAppointmentRepository extends JpaRepository<PatientAppoi
     @Query(value = "select app.patient_pk_no appointmentId, app.patient_pk_no patientId, app.patient_uid patientUid,\n" +
             "       reg.patient_name patientName,app.patapp_uid appointmentUid,\n" +
             "       reg.age, reg.gender_txt gender, reg.mobile1 phoneNumber, ser.su_name serviceUnitName,\n" +
-            "       app.patapp_date appointmentDate\n" +
+            "       date(app.patapp_date) appointmentDate\n" +
             "       from ram_patappoint app\n" +
             "join ram_registration reg on app.patient_pk_no=reg.patient_pk_no\n" +
             "join ssa_serviceunit ser on app.su_pk_no=ser.su_pk_no\n" +
             "where app.patapp_pk_no in (:ids)", nativeQuery = true)
     List<PatientAppointmentDto> getAppointedPatientList(List<Long> ids);
+
+
+    @Query(value = "select app.patient_pk_no appointmentId, app.patient_pk_no patientId, app.patient_uid patientUid,\n" +
+            "       reg.patient_name patientName,app.patapp_uid appointmentUid,\n" +
+            "       reg.age, reg.gender_txt gender, reg.mobile1 phoneNumber, ser.su_name serviceUnitName,\n" +
+            "       date(app.patapp_date) appointmentDate, app.su_pk_no serviceUnitId\n" +
+            "       from ram_patappoint app\n" +
+            "join ram_registration reg on app.patient_pk_no=reg.patient_pk_no\n" +
+            "join ssa_serviceunit ser on app.su_pk_no=ser.su_pk_no\n" +
+            "", nativeQuery = true)
+    List<PatientAppointmentDto> getAppointedPatientListByStatus();
 
 
 }

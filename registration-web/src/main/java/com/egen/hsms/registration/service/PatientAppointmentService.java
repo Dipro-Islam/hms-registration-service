@@ -35,6 +35,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.*;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 @Service
@@ -205,6 +206,33 @@ public class PatientAppointmentService {
     }
 
 
+    public Page<PatientAppointmentDto> searchAppointedPatientList(String startDate,
+                                                                  String endDate,
+                                                                  String patientUid,
+                                                                  Long serviceUnitId,
+                                                                  String phoneNumber,
+                                                                  Integer page,
+                                                                  Integer size) {
+
+
+        List<PatientAppointmentDto> appointmentDtoList = patientAppointmentRepository
+                .getAppointedPatientListByStatus().stream()
+                .filter(str ->
+                        (str.getAppointmentDate().isAfter(startDate != null ? LocalDate.parse(startDate).minusDays(1) : LocalDate.MIN)
+                                && str.getAppointmentDate().isBefore(endDate != null ? LocalDate.parse(endDate).plusDays(1) : LocalDate.MAX)) ||
+                                str.getPatientUid().equals(patientUid) ||
+                                str.getServiceUnitId().equals(serviceUnitId) ||
+                                str.getPhoneNumber().equals(phoneNumber))
+                .collect(Collectors.toList());
+
+        System.out.println("size: " + appointmentDtoList.size());
+
+        Pageable pageable = PageRequest.of(page, size);
+        return new PageImpl<>(appointmentDtoList, pageable, appointmentDtoList.size());
+
+    }
+
+
     public List<PatientAppointment> findAllByAppointmentDateAndServiceUnitIdAndRoomId(
             Date appointmentDate,
             Long serviceUnitId,
@@ -236,7 +264,7 @@ public class PatientAppointmentService {
                     .of(LocalDate.parse(appointmentDate), LocalTime.parse("23:59:59")));
             Integer serialNo = patientAppointmentRepository
                     .getAllBetweenDateAndServiceUnitAndRoomId(startDate, endDate,
-                            queueDto.getServiceUnitId(), queueDto.getRoomId()).size()+1;
+                            queueDto.getServiceUnitId(), queueDto.getRoomId()).size() + 1;
             return serialNo;
         }
 

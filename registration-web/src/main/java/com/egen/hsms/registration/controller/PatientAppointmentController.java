@@ -111,14 +111,13 @@ public class PatientAppointmentController {
 
 
     @GetMapping("/search")
-//    @PreAuthorize("hasRole('ROLE_VIEW_REGISTRATION')")
-    public ResponseEntity<?> searchAppointment(@RequestParam(required = false) String startDate,
-                                               @RequestParam(required = false) String endDate,
-                                               @RequestParam(required = false) String patientUid,
-                                               @RequestParam(required = false) Long serviceUnitId,
-                                               @RequestParam(required = false) String consultation,
-                                               @RequestParam(defaultValue = "0") Integer page,
-                                               @RequestParam(defaultValue = "10") Integer size) {
+    public ResponseEntity<?> searchAppointQueueList(@RequestParam(required = false) String startDate,
+                                                    @RequestParam(required = false) String endDate,
+                                                    @RequestParam(required = false) String patientUid,
+                                                    @RequestParam(required = false) Long serviceUnitId,
+                                                    @RequestParam(required = false) String consultation,
+                                                    @RequestParam(defaultValue = "0") Integer page,
+                                                    @RequestParam(defaultValue = "10") Integer size) {
 
         try {
             logger.info("startDate: {}, endDate: {}, patientUid: {}, serviceUnitId: {}, consultation: {} ",
@@ -135,12 +134,36 @@ public class PatientAppointmentController {
 
     }
 
+    @GetMapping("/search/appointed-list")
+    public ResponseEntity<?> searchAppointedList(@RequestParam(required = false) String startDate,
+                                                 @RequestParam(required = false) String endDate,
+                                                 @RequestParam(required = false) String patientUid,
+                                                 @RequestParam(required = false) Long serviceUnitId,
+                                                 @RequestParam(required = false) String phoneNumber,
+                                                 @RequestParam(defaultValue = "0") Integer page,
+                                                 @RequestParam(defaultValue = "10") Integer size) {
+
+        try {
+            logger.info("startDate: {}, endDate: {}, patientUid: {}, serviceUnitId: {}, consultation: {} ",
+                    startDate, endDate, patientUid, serviceUnitId, phoneNumber);
+
+            return responseFactory.getResponse(patientAppointmentService
+                    .searchAppointedPatientList(startDate, endDate,
+                            patientUid, serviceUnitId, phoneNumber, page, size));
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
     @GetMapping("/generate-sl")
     public void getSerialNumber() throws ParseException {
 
         SimpleDateFormat formatter = new SimpleDateFormat(
                 "yyyy-MM-dd");
-        List<PatientAppointment> patientAppointmentList  = patientAppointmentService
+        List<PatientAppointment> patientAppointmentList = patientAppointmentService
                 .findAllByAppointmentDateAndServiceUnitIdAndRoomId(new Date(), 2L, 3L);
         System.out.println(patientAppointmentList.size());
     }
