@@ -1,11 +1,12 @@
 package com.egen.hsms.registration.service;
 
-import com.egen.hsms.common.entity.RoomView;
+import com.egen.hsms.common.dto.LookupMapDto;
 import com.egen.hsms.common.entity.ServiceUnit;
+import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.ServiceUnitRepository;
+import com.egen.hsms.common.repository.UserRepository;
 import com.egen.hsms.registration.dto.*;
-import com.egen.hsms.registration.entity.PatientAppointment;
 import com.egen.hsms.registration.entity.QRegistration;
 import com.egen.hsms.registration.entity.Registration;
 import com.egen.hsms.registration.repository.RegistrationRepository;
@@ -40,14 +41,17 @@ public class RegistrationService {
     private final EntityManager entityManager;
     private final RegistrationRepository registrationRepository;
     private final ServiceUnitRepository serviceUnitRepository;
+    private final UserRepository userRepository;
     
     @Autowired
     public RegistrationService(EntityManager entityManager,
                                RegistrationRepository registrationRepository,
-                               ServiceUnitRepository serviceUnitRepository) {
+                               ServiceUnitRepository serviceUnitRepository,
+                               UserRepository userRepository) {
         this.entityManager = entityManager;
         this.registrationRepository = registrationRepository;
         this.serviceUnitRepository = serviceUnitRepository;
+        this.userRepository = userRepository;
     }
     
     
@@ -425,14 +429,15 @@ public class RegistrationService {
         Map<String, Object> params = new HashMap<>();
         BufferedImage logo = ImageIO.read(new File(logoPath));
         params.put("logo", logo);
-        params.put("departmentName", "");
-        params.put("patientName", registration.getPatientName());
-        params.put("gender", "");
-        params.put("age", "");
-        params.put("phone", "");
-        params.put("upazila", "");
-        params.put("thana", "");
-        params.put("address", "");
+        params.put("departmentName", registration.getServiceName());
+        params.put("patientName", registration.getPatientName().toUpperCase());
+        params.put("gender", ObjectUtils.defaultIfNull(registration.getGender()));
+        params.put("age", ""+ObjectUtils.defaultIfNull(registration.getAge()));
+        params.put("phone", ObjectUtils.defaultIfNull(registration.getPhoneNumber()));
+        params.put("district", ObjectUtils.defaultIfNull(registration.getPermanentAddressDistrict()));
+        params.put("upazila", ObjectUtils.defaultIfNull(registration.getPermanentAddressUpazila()));
+        params.put("thana", ObjectUtils.defaultIfNull(registration.getPermanentAddressThana()));
+        params.put("address", ObjectUtils.defaultIfNull(registration.getPermanentAddress()));
         params.put("preparedBy", "Mahadi");
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFilePath);
@@ -447,5 +452,13 @@ public class RegistrationService {
                 .orElseThrow(()-> new NotFoundException(String
                         .format("Patient registration not found with uid [%s]", uid)));
     }
+
+    public User validateUser(Long userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new NotFoundException(String
+                        .format("Lookup Map pk1 not found with id [%s]", userId)));
+    }
+
+
 
 }
