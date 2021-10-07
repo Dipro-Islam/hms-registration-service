@@ -53,7 +53,7 @@ public class PersonService {
             throw new NotFoundException(String.format("Person not found with id [%s]", id));
         }
         
-        return personOptional.map(person -> new ModelMapper().map(person, PersonDto.class)).orElse(new PersonDto());
+        return personOptional.map(person -> getPersonDto(person) ).orElse(new PersonDto());
         
     }
     
@@ -136,7 +136,7 @@ public class PersonService {
         person.setMaritalTxt(ObjectUtils.defaultIfNull(personDto.getMaritalTxt()));
         person.setDob(DateUtility.getDateOrNullElse(personDto.getDob()));
         person.setServiceUnitId(ObjectUtils.defaultIfNull(personDto.getServiceUnitId()));
-        person.setJoinDate(DateUtility.getDateOrNullElse(personDto.getJoinDate()));
+        person.setJoinDate(DateUtility.getDateByPattern(personDto.getJoinDate(), "dd/MM/yyyy"));
         person.setJobTitle(ObjectUtils.defaultIfNull(personDto.getJobTitle()));
         person.setJobType(ObjectUtils.defaultIfNull(personDto.getJobType()));
         person.setEmployeeType(ObjectUtils.defaultIfNull(personDto.getEmployeeType()));
@@ -165,8 +165,9 @@ public class PersonService {
     
     
     public PersonDto getPersonDto(Person person){
-        return new ModelMapper().map(person, PersonDto.class);
+        PersonDto personDto= new ModelMapper().map(person, PersonDto.class);
+        personDto.setJoinDate(DateUtility.getDateStringByPattern(person.getJoinDate(), "dd/MM/yyyy"));
+        return personDto;
     }
-    
     
 }
