@@ -8,6 +8,10 @@ spring:
     name: registration-service
   profiles:
     active: '@spring.active.profile@'
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
 
 management:
   endpoints:
