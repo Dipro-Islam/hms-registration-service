@@ -1,9 +1,11 @@
 package com.egen.hsms.registration.service;
 
+import com.egen.hsms.common.entity.RoomView;
 import com.egen.hsms.common.entity.ServiceUnit;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.ServiceUnitRepository;
 import com.egen.hsms.registration.dto.*;
+import com.egen.hsms.registration.entity.PatientAppointment;
 import com.egen.hsms.registration.entity.QRegistration;
 import com.egen.hsms.registration.entity.Registration;
 import com.egen.hsms.registration.repository.RegistrationRepository;
@@ -12,6 +14,7 @@ import com.egen.hsms.utill.common.ObjectUtils;
 import com.egen.hsms.utill.common.RandomStringGenerator;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
+import net.sf.jasperreports.engine.*;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,11 +22,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.ResourceUtils;
+
+import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -404,4 +410,42 @@ public class RegistrationService {
             .append(id).toString();
         
     }
+
+
+    public byte[] generateRegistrationSlip(String uid) throws JRException, IOException {
+
+        String reportFilePath = ResourceUtils.getFile("classpath:opt/RegistrationPrintSlip.jrxml")
+                .getAbsolutePath();
+
+        String logoPath = ResourceUtils.getFile("classpath:opt/logo_somch.png")
+                .getAbsolutePath();
+
+        Registration registration = validateRegistrationByUid(uid);
+
+        Map<String, Object> params = new HashMap<>();
+        BufferedImage logo = ImageIO.read(new File(logoPath));
+        params.put("logo", logo);
+        params.put("departmentName", "");
+        params.put("patientName", registration.getPatientName());
+        params.put("gender", "");
+        params.put("age", "");
+        params.put("phone", "");
+        params.put("upazila", "");
+        params.put("thana", "");
+        params.put("address", "");
+        params.put("preparedBy", "Mahadi");
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFilePath);
+
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
+
+        return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    public Registration validateRegistrationByUid(String uid) {
+        return registrationRepository.findByPatientUid(uid)
+                .orElseThrow(()-> new NotFoundException(String
+                        .format("Patient registration not found with uid [%s]", uid)));
+    }
+
 }

@@ -3,12 +3,15 @@ package com.egen.hsms.registration.controller;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.registration.dto.RegistrationDto;
+import com.egen.hsms.registration.entity.Registration;
 import com.egen.hsms.registration.service.RegistrationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -166,6 +169,31 @@ public class RegistrationController {
             logger.info("Searching registration by uid: {} ", uid);
             return responseFactory.getResponse(registrationService
                     .getRegistrationByPatientUid(uid));
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound();
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
+
+    @GetMapping("/download-slip/{uid}")
+    public ResponseEntity<?> getRegistrationSlip(@PathVariable String uid) {
+        try {
+            logger.info("Searching registration by uid: {} ", uid);
+
+
+            byte[] exportedReport = registrationService.generateRegistrationSlip(uid);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", uid);
+            return ResponseEntity.status(HttpStatus.OK)
+                    .headers(headers)
+                    .body(exportedReport);
+
         } catch (NotFoundException e) {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound();
