@@ -3,6 +3,7 @@ package com.egen.hsms.common.service;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
@@ -79,9 +80,9 @@ public class GrantServiceUnitService {
     
     private void updateUserAttribute(User user) {
     	
-    	List<String> units = grantServiceUnitRepository.findAllByUserIdAndStatus(user.getId(), 1)
+    	Set<String> units = grantServiceUnitRepository.findAllByUserIdAndStatus(user.getId(), 1)
     													.stream().distinct().map(mapper->mapper.getServiceUnitName().trim())
-    													.collect(Collectors.toList());;
+    													.collect(Collectors.toSet());;
     	UserAttribute attr = new UserAttribute();
     	attr.setEmailAddress(user.getEmail());
     	attr.setKeycloakUserId(user.getKeycloakUserId());

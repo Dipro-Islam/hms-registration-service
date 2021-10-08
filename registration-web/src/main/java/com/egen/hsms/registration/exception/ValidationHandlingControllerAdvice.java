@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import com.egen.hsms.common.model.RestApiResponse;
 
-@RestControllerAdvice(basePackages = { "com.egen.hsms" })
+@RestControllerAdvice(basePackages = { "com.egen.hsms.registratin" })
 public class ValidationHandlingControllerAdvice {
 
 	@ResponseStatus(HttpStatus.BAD_REQUEST)

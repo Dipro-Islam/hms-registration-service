@@ -18,6 +18,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -164,16 +165,17 @@ public class LookupMapService {
     private void updateUserAttribute(User user) {
 
         List<Room> rooms = lookupMapRepository.findAllByUser(user.getId());
-        List<String> units = rooms.stream().map(o -> o.getRoomUid())
-                .collect(Collectors.toList());
+        Set<String> roomstr = rooms.stream().map(o -> o.getRoomUid())
+                .collect(Collectors.toSet());
 
         UserAttribute attr = new UserAttribute();
         attr.setEmailAddress(user.getEmail());
         attr.setKeycloakUserId(user.getKeycloakUserId());
-        attr.setRooms(units);
+        attr.setRooms(roomstr);
         SharedResponse response = adminServiceProxy.updateUserInof(attr);
         String userId = (String) response.getResponse();
         logger.info("User information update on IDP for id {}", userId);
+        
     }
 
 }
