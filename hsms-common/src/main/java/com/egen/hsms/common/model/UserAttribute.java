@@ -1,8 +1,6 @@
 package com.egen.hsms.common.model;
 
-import java.util.List;
 import java.util.Set;
-
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;

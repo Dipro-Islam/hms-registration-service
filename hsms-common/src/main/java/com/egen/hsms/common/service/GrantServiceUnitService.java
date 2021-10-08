@@ -1,5 +1,7 @@
 package com.egen.hsms.common.service;
 
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -11,13 +13,14 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import com.egen.hsms.common.dto.GrantServiceUnitDto;
 import com.egen.hsms.common.entity.GrantServiceUnit;
 import com.egen.hsms.common.entity.ServiceUnit;
 import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
-import com.egen.hsms.common.model.SharedResponse;
+import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.model.UserAttribute;
 import com.egen.hsms.common.proxy.AdminServiceProxy;
 import com.egen.hsms.common.repository.GrantServiceUnitRepository;
@@ -87,9 +90,9 @@ public class GrantServiceUnitService {
     	attr.setEmailAddress(user.getEmail());
     	attr.setKeycloakUserId(user.getKeycloakUserId());
     	attr.setServiceUnit(units);
-    	SharedResponse response = adminServiceProxy.updateUserInof(attr);
-    	String useruid = (String) response.getResponse();
-    	logger.info("User information update on IDP for id {}", useruid);
+    	ResponseEntity<Object> response = adminServiceProxy.updateUserInof(attr);
+    	LinkedHashMap<String, Object> apires = (LinkedHashMap) response.getBody();
+    	logger.info("User information update for id {}", apires.get(ApiResponseEntityFactory.MESSAGE));
     }
 
     public GrantServiceUnitDto getGrantServiceUnitById(Long id) {

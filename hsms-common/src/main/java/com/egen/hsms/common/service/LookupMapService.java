@@ -3,7 +3,7 @@ package com.egen.hsms.common.service;
 import com.egen.hsms.common.dto.LookupMapDto;
 import com.egen.hsms.common.entity.*;
 import com.egen.hsms.common.exception.NotFoundException;
-import com.egen.hsms.common.model.SharedResponse;
+import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.model.UserAttribute;
 import com.egen.hsms.common.proxy.AdminServiceProxy;
 import com.egen.hsms.common.repository.*;
@@ -14,8 +14,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
@@ -29,7 +30,6 @@ public class LookupMapService {
     private final LookupMapRepository lookupMapRepository;
     private final UserRepository userRepository;
     private final RoomRepository roomRepository;
-    private final LookupRepository lookupRepository;
     private final LookupListRepository lookupListRepository;
     private final AdminServiceProxy adminServiceProxy;
     private final GrantedUserRoomViewRepository grantedUserRoomViewRepository;
@@ -38,14 +38,12 @@ public class LookupMapService {
     public LookupMapService(LookupMapRepository lookupMapRepository,
                             UserRepository userRepository,
                             RoomRepository roomRepository,
-                            LookupRepository lookupRepository,
                             LookupListRepository lookupListRepository,
                             AdminServiceProxy adminServiceProxy,
                             GrantedUserRoomViewRepository grantedUserRoomViewRepository) {
         this.lookupMapRepository = lookupMapRepository;
         this.userRepository = userRepository;
         this.roomRepository = roomRepository;
-        this.lookupRepository = lookupRepository;
         this.lookupListRepository = lookupListRepository;
         this.adminServiceProxy = adminServiceProxy;
         this.grantedUserRoomViewRepository = grantedUserRoomViewRepository;
@@ -162,7 +160,8 @@ public class LookupMapService {
         return lookupMaps;
     }
 
-    private void updateUserAttribute(User user) {
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+	private void updateUserAttribute(User user) {
 
         List<Room> rooms = lookupMapRepository.findAllByUser(user.getId());
         Set<String> roomstr = rooms.stream().map(o -> o.getRoomUid())
@@ -172,9 +171,9 @@ public class LookupMapService {
         attr.setEmailAddress(user.getEmail());
         attr.setKeycloakUserId(user.getKeycloakUserId());
         attr.setRooms(roomstr);
-        SharedResponse response = adminServiceProxy.updateUserInof(attr);
-        String userId = (String) response.getResponse();
-        logger.info("User information update on IDP for id {}", userId);
+        ResponseEntity<Object> response = adminServiceProxy.updateUserInof(attr);
+        LinkedHashMap<String, Object> apires = (LinkedHashMap) response.getBody();
+    	logger.info("User information update for id {}", apires.get(ApiResponseEntityFactory.MESSAGE));
         
     }
 
