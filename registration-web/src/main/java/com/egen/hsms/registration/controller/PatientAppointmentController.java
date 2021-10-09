@@ -7,7 +7,6 @@ import com.egen.hsms.registration.service.PatientAppointmentService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -144,7 +143,7 @@ public class PatientAppointmentController {
                                                  @RequestParam(defaultValue = "10") Integer size) {
 
         try {
-            logger.info("startDate: {}, endDate: {}, patientUid: {}, serviceUnitId: {}, consultation: {} ",
+            logger.info("startDate: {}, endDate: {}, patientUid: {}, serviceUnitId: {}, phoneNumber: {} ",
                     startDate, endDate, patientUid, serviceUnitId, phoneNumber);
 
             return responseFactory.getResponse(patientAppointmentService
@@ -156,16 +155,6 @@ public class PatientAppointmentController {
             return responseFactory.errorResponse("Error", e);
         }
 
-    }
-
-    @GetMapping("/generate-sl")
-    public void getSerialNumber() throws ParseException {
-
-        SimpleDateFormat formatter = new SimpleDateFormat(
-                "yyyy-MM-dd");
-        List<PatientAppointment> patientAppointmentList = patientAppointmentService
-                .findAllByAppointmentDateAndServiceUnitIdAndRoomId(new Date(), 2L, 3L);
-        System.out.println(patientAppointmentList.size());
     }
 
 }

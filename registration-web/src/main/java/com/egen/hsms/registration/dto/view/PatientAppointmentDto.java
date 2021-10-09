@@ -1,6 +1,5 @@
 package com.egen.hsms.registration.dto.view;
 
-
 import java.time.LocalDate;
 
 public interface PatientAppointmentDto {

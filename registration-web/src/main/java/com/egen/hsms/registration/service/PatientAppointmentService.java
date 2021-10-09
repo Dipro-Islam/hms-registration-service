@@ -4,18 +4,18 @@ import com.egen.hsms.common.entity.RoomView;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.RoomViewRepository;
 import com.egen.hsms.registration.dto.PatientAddedQueueDto;
+import com.egen.hsms.registration.dto.RegistrationDto;
 import com.egen.hsms.registration.dto.view.PatientAppointmentDto;
 import com.egen.hsms.registration.dto.view.PatientQueueRoomStatusDto;
-import com.egen.hsms.registration.dto.RegistrationDto;
 import com.egen.hsms.registration.entity.PatientAppointment;
 import com.egen.hsms.registration.entity.QPatientAppointment;
 import com.egen.hsms.registration.entity.Registration;
 import com.egen.hsms.registration.repository.PatientAppointmentRepository;
 import com.egen.hsms.registration.repository.RegistrationRepository;
 import com.egen.hsms.utill.common.DateUtility;
-import com.egen.hsms.utill.common.DateUtils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
+import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -35,10 +35,10 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.*;
-import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 @Service
+@Slf4j
 public class PatientAppointmentService {
 
     private final EntityManager entityManager;
@@ -46,7 +46,6 @@ public class PatientAppointmentService {
     private final RegistrationService registrationService;
     private final PatientAppointmentRepository patientAppointmentRepository;
     private final RoomViewRepository roomViewRepository;
-
 
     @Autowired
     public PatientAppointmentService(EntityManager entityManager,
@@ -205,7 +204,6 @@ public class PatientAppointmentService {
 
     }
 
-
     public Page<PatientAppointmentDto> searchAppointedPatientList(String startDate,
                                                                   String endDate,
                                                                   String patientUid,
@@ -214,45 +212,28 @@ public class PatientAppointmentService {
                                                                   Integer page,
                                                                   Integer size) {
 
-
         List<PatientAppointmentDto> appointmentDtoList = patientAppointmentRepository
                 .getAppointedPatientListByStatus().stream()
-                .filter(str ->
-                        (str.getAppointmentDate().isAfter(startDate != null ? LocalDate.parse(startDate).minusDays(1) : LocalDate.MIN)
-                                && str.getAppointmentDate().isBefore(endDate != null ? LocalDate.parse(endDate).plusDays(1) : LocalDate.MAX)) ||
-                                str.getPatientUid().equals(patientUid) ||
-                                str.getServiceUnitId().equals(serviceUnitId) ||
-                                str.getPhoneNumber().equals(phoneNumber))
+                .filter(str -> (!startDate.equals("") ? str.getAppointmentDate().isAfter(LocalDate.parse(startDate).minusDays(1)) &&
+                        str.getAppointmentDate().isBefore(LocalDate.parse(endDate).plusDays(1)) : true))
+                .filter(str -> !patientUid.equals("") ? str.getPatientUid().equals(patientUid) : true)
+                .filter(str -> !serviceUnitId.equals(0L) ? str.getServiceUnitId().equals(serviceUnitId) : true)
+                .filter(str -> !phoneNumber.equals("") ? str.getPhoneNumber().equals(phoneNumber) : true)
                 .collect(Collectors.toList());
 
-        System.out.println("size: " + appointmentDtoList.size());
+        log.info("Total item count after search : {}", appointmentDtoList.size());
 
         Pageable pageable = PageRequest.of(page, size);
-        return new PageImpl<>(appointmentDtoList, pageable, appointmentDtoList.size());
 
+        List<PatientAppointmentDto> pageableList = appointmentDtoList.stream()
+                .skip(page > 0 ? page * size : 0).limit(size)
+                .collect(Collectors.toList());
+
+        log.info("Total item count after pageable : {}", pageableList.size());
+
+        //TODO: bug to fix while pagination
+        return new PageImpl<>(pageableList, pageable, appointmentDtoList.size());
     }
-
-
-    public List<PatientAppointment> findAllByAppointmentDateAndServiceUnitIdAndRoomId(
-            Date appointmentDate,
-            Long serviceUnitId,
-            Long roomId
-    ) {
-
-        LocalDateTime startDateTime = LocalDateTime.parse("2021-10-06T00:00:00");
-        LocalDateTime endDateTime = LocalDateTime.parse("2021-10-06T23:59:59");
-
-        String appointmentDate2 = DateUtils.formattedDate(new Date());
-        System.out.println(appointmentDate2);
-
-        Date startDate = DateUtility.convertToUtilDate(startDateTime);
-
-        Date endDate = DateUtility.convertToUtilDate(endDateTime);
-
-
-        return patientAppointmentRepository.getAllBetweenDateAndServiceUnitAndRoomId(startDate, endDate, 2L, 3L);
-    }
-
 
     public Integer getAppointmentSerialNumber(PatientAddedQueueDto queueDto) {
 
