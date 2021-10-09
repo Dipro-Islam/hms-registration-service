@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import com.egen.hsms.common.model.SharedResponse;
 import com.egen.hsms.common.model.UserAttribute;
 import com.egen.hsms.common.proxy.AdminServiceProxy;
 
@@ -19,8 +18,8 @@ public class TestController {
     public ResponseEntity<?> getRegistration() {
 
         try {
-        	SharedResponse post = client.updateUserInof(new UserAttribute());
-            return ResponseEntity.ok(post);
+        	ResponseEntity<Object> res = client.updateUserInof(new UserAttribute());
+            return ResponseEntity.ok(res);
 
         } catch (Exception e) {
             return ResponseEntity.ok(e.getMessage());
