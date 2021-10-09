@@ -224,7 +224,7 @@
 					<pen lineStyle="Dashed"/>
 				</graphicElement>
 			</line>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="110" y="74" width="270" height="25" uuid="eb65a33b-8775-43aa-92ed-5312a6ff5694">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -234,7 +234,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{patientName}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="110" y="47" width="270" height="25" uuid="a4336ee7-a5c0-42ac-8e06-9062d7b9276b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -244,7 +244,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{departmentName}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="110" y="102" width="125" height="25" uuid="21495030-f527-4a2d-8ef6-142fbbf61de3">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -254,7 +254,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{gender}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="283" y="102" width="101" height="25" uuid="7de26973-8a5c-4f9d-91f5-0f6b73737662">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -264,7 +264,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{age}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="110" y="128" width="101" height="25" uuid="691f9d5c-d518-4ca5-9b62-6d5eeffce7d0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -274,7 +274,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{phone}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="282" y="128" width="101" height="25" uuid="3c31cb32-2f3e-40eb-be1c-78d81fe43cc6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -285,7 +285,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{district}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="110" y="153" width="101" height="25" uuid="1276d0cc-4064-4725-a94e-0055d407844c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -295,7 +295,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{upazila}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="281" y="154" width="101" height="25" uuid="0a223452-5e78-4234-989e-fe04528f9e3e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -305,7 +305,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$P{thana}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="110" y="178" width="265" height="25" uuid="004e71a1-4643-4377-b3f2-75e8b4a2cb8e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>

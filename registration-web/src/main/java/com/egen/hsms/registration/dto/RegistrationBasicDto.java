@@ -33,12 +33,12 @@ public class RegistrationBasicDto {
     
     private String nationalId;
 
-    @NotBlank
     private String maritalStatus;
     
     private String registrationType;
 
     private String regType;
+
     private String registrationDate;
     
     private Long serviceId;

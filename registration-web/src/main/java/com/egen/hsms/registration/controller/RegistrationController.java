@@ -3,7 +3,6 @@ package com.egen.hsms.registration.controller;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.registration.dto.RegistrationDto;
-import com.egen.hsms.registration.entity.Registration;
 import com.egen.hsms.registration.service.RegistrationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -56,7 +55,14 @@ public class RegistrationController {
         
         try {
             registrationService.updateRegistration(uid, registrationDto);
-            return responseFactory.updateResponse("Successfully Updated");
+
+            byte[] exportedReport = registrationService.generateRegistrationSlip(uid);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", uid);
+            return ResponseEntity.status(HttpStatus.OK)
+                    .headers(headers)
+                    .body(exportedReport);
         } catch (NotFoundException e) {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());

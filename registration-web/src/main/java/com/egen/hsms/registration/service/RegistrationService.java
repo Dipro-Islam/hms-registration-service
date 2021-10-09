@@ -1,6 +1,5 @@
 package com.egen.hsms.registration.service;
 
-import com.egen.hsms.common.dto.LookupMapDto;
 import com.egen.hsms.common.entity.ServiceUnit;
 import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
@@ -101,6 +100,7 @@ public class RegistrationService {
 
             registrationDto.setId(registration.getId());
             registration = getRegistration(registrationDto);
+            registration.setPatientUid(uid);
             Long serviceUnitId = ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationBasicDto().getServiceId());
             if(!Objects.isNull(serviceUnitId)){
@@ -435,10 +435,10 @@ public class RegistrationService {
         params.put("gender", ObjectUtils.defaultIfNull(registration.getGender()));
         params.put("age", ""+ObjectUtils.defaultIfNull(registration.getAge()));
         params.put("phone", ObjectUtils.defaultIfNull(registration.getPhoneNumber()));
-        params.put("district", ObjectUtils.defaultIfNull(registration.getPermanentAddressDistrict()));
-        params.put("upazila", ObjectUtils.defaultIfNull(registration.getPermanentAddressUpazila()));
-        params.put("thana", ObjectUtils.defaultIfNull(registration.getPermanentAddressThana()));
-        params.put("address", ObjectUtils.defaultIfNull(registration.getPermanentAddress()));
+        params.put("district", ObjectUtils.defaultIfNull(registration.getPresentAddressDistrict()));
+        params.put("upazila", ObjectUtils.defaultIfNull(registration.getPresentAddressUpazila()));
+        params.put("thana", ObjectUtils.defaultIfNull(registration.getPresentAddressThana()));
+        params.put("address", ObjectUtils.defaultIfNull(registration.getPresentAddress()));
         params.put("preparedBy", "Mahadi");
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFilePath);
