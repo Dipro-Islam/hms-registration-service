@@ -22,4 +22,5 @@ public class ApiConstants {
     public static final String HR_TYPE = "HR_TYPE";
     public static final String CHIEF_COMPLAINT = "CHIEF_COMPLAINT";
     public static final String ADVICE = "ADVICE";
+    public static final String ROOM = "ROOM";
 }
