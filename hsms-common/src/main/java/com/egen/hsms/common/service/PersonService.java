@@ -3,10 +3,8 @@ package com.egen.hsms.common.service;
 import com.egen.hsms.common.dto.PersonDto;
 import com.egen.hsms.common.entity.Person;
 import com.egen.hsms.common.entity.QPerson;
-import com.egen.hsms.common.entity.ServiceUnit;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.PersonRepository;
-import com.egen.hsms.common.repository.ServiceUnitRepository;
 import com.egen.hsms.utill.common.DateUtility;
 import com.egen.hsms.utill.common.ObjectUtils;
 import com.querydsl.core.BooleanBuilder;
@@ -18,7 +16,6 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
 import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Objects;
@@ -136,7 +133,7 @@ public class PersonService {
         person.setMaritalTxt(ObjectUtils.defaultIfNull(personDto.getMaritalTxt()));
         person.setDob(DateUtility.getDateOrNullElse(personDto.getDob()));
         person.setServiceUnitId(ObjectUtils.defaultIfNull(personDto.getServiceUnitId()));
-        person.setJoinDate(DateUtility.getDateByPattern(personDto.getJoinDate(), "dd/MM/yyyy"));
+        person.setJoinDate(DateUtility.getDateByPattern(personDto.getJoinDate(), "yyyy-MM-dd"));
         person.setJobTitle(ObjectUtils.defaultIfNull(personDto.getJobTitle()));
         person.setJobType(ObjectUtils.defaultIfNull(personDto.getJobType()));
         person.setEmployeeType(ObjectUtils.defaultIfNull(personDto.getEmployeeType()));

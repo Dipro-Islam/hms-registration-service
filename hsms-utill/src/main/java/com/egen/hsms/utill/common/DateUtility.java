@@ -117,7 +117,7 @@ public class DateUtility {
 		}
 		try {
 			SimpleDateFormat dateFormat = new SimpleDateFormat(pattern);
-			return dateFormat.parse(dateString);
+			return dateFormat.parse(dateString.substring(0, 10));
 		} catch(ParseException pe) {
 			return null;
 		}
