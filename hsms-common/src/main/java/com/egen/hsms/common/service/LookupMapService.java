@@ -3,11 +3,11 @@ package com.egen.hsms.common.service;
 import com.egen.hsms.common.dto.LookupMapDto;
 import com.egen.hsms.common.entity.*;
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.model.ApiConstants;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.model.UserAttribute;
 import com.egen.hsms.common.proxy.AdminServiceProxy;
 import com.egen.hsms.common.repository.*;
-import com.egen.hsms.utill.common.ObjectUtils;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,6 +16,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
@@ -27,6 +28,7 @@ public class LookupMapService {
 
     private static final Logger logger = LoggerFactory.getLogger(LookupMapService.class);
 
+    private final LookupRepository lookupRepository;
     private final LookupMapRepository lookupMapRepository;
     private final UserRepository userRepository;
     private final RoomRepository roomRepository;
@@ -35,12 +37,14 @@ public class LookupMapService {
     private final GrantedUserRoomViewRepository grantedUserRoomViewRepository;
 
     @Autowired
-    public LookupMapService(LookupMapRepository lookupMapRepository,
+    public LookupMapService(LookupRepository lookupRepository,
+                            LookupMapRepository lookupMapRepository,
                             UserRepository userRepository,
                             RoomRepository roomRepository,
                             LookupListRepository lookupListRepository,
                             AdminServiceProxy adminServiceProxy,
                             GrantedUserRoomViewRepository grantedUserRoomViewRepository) {
+        this.lookupRepository = lookupRepository;
         this.lookupMapRepository = lookupMapRepository;
         this.userRepository = userRepository;
         this.roomRepository = roomRepository;
@@ -56,44 +60,38 @@ public class LookupMapService {
 
         User user = validateUser(lookupMapDto);
         Room room = validateRoom(lookupMapDto);
-        LookupList lookupList = validateLookupList(room);
 
         lookupMap.setMappingPk1(user.getId());
         lookupMap.setMappingPk2(room.getId());
-        lookupMap.setLookupId(lookupList.getLookupId());
-        lookupMap.setStatus(1);
+        lookupRepository.findByLookupName(ApiConstants.ROOM).ifPresent(lookup -> {
+            lookupMap.setLookupId(lookup.getId());
+        });
 
+        lookupMap.setStatus(1);
         lookupMapRepository.save(lookupMap);
         updateUserAttribute(user);
 
     }
 
-
     public User validateUser(LookupMapDto lookupMapDto) {
-
         Long userId = lookupMapDto.getUserId();
         return userRepository.findById(userId)
                 .orElseThrow(() -> new NotFoundException(String
                         .format("Lookup Map pk1 not found with id [%s]", userId)));
-
     }
 
     public Room validateRoom(LookupMapDto lookupMapDto) {
-
         Long roomId = lookupMapDto.getRoomId();
         return roomRepository.findById(roomId)
                 .orElseThrow(() -> new NotFoundException(String
                         .format("Lookup Map pk2 not found with id [%s]", roomId)));
-
     }
 
     public LookupList validateLookupList(Room room) {
-
         Long lookupListId = room.getFloorLookupListId();
         return lookupListRepository.findById(lookupListId)
                 .orElseThrow(() -> new NotFoundException(String
                         .format("Lookup List not found with id [%s]", lookupListId)));
-
     }
 
     public LookupMapDto getLookupMapById(Long id) {
@@ -121,16 +119,10 @@ public class LookupMapService {
 
         User user = validateUser(lookupMapDto);
         Room room = validateRoom(lookupMapDto);
-        LookupList lookupList = validateLookupList(room);
 
         lookupMapOptional.ifPresent(lookupMap -> {
             lookupMap.setMappingPk1(user.getId());
             lookupMap.setMappingPk2(room.getId());
-            lookupMap.setLookupMapDescription(ObjectUtils
-                    .defaultIfNull(lookupMapDto.getLookupMapDescription()));
-            lookupMap.setSerialNo(ObjectUtils.defaultIfNull(lookupMapDto.getSerialNo()));
-            lookupMap.setLookupId(lookupList.getLookupId());
-
             lookupMapRepository.save(lookupMap);
         });
 
@@ -160,8 +152,8 @@ public class LookupMapService {
         return lookupMaps;
     }
 
-    @SuppressWarnings({ "rawtypes", "unchecked" })
-	private void updateUserAttribute(User user) {
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private void updateUserAttribute(User user) {
 
         List<Room> rooms = lookupMapRepository.findAllByUser(user.getId());
         Set<String> roomstr = rooms.stream().map(o -> o.getRoomUid())
@@ -173,8 +165,8 @@ public class LookupMapService {
         attr.setRooms(roomstr);
         ResponseEntity<Object> response = adminServiceProxy.updateUserInof(attr);
         LinkedHashMap<String, Object> apires = (LinkedHashMap) response.getBody();
-    	logger.info("User information update for id {}", apires.get(ApiResponseEntityFactory.MESSAGE));
-        
+        logger.info("User information update for id {}", apires.get(ApiResponseEntityFactory.MESSAGE));
+
     }
 
 }

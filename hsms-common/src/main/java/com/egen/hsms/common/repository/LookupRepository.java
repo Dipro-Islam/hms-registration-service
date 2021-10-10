@@ -9,6 +9,8 @@ import org.springframework.data.querydsl.binding.QuerydslBinderCustomizer;
 import org.springframework.data.querydsl.binding.QuerydslBindings;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface LookupRepository extends JpaRepository<Lookup, Long>,
         QuerydslPredicateExecutor<Lookup>, QuerydslBinderCustomizer<QLookup> {
@@ -17,4 +19,7 @@ public interface LookupRepository extends JpaRepository<Lookup, Long>,
     default void customize(QuerydslBindings bindings, QLookup root) {
         bindings.bind(String.class).first((StringPath path, String value) -> path.containsIgnoreCase(value));
     }
+
+    Optional<Lookup> findByLookupName(String lookupName);
+
 }
