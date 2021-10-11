@@ -16,6 +16,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -25,16 +26,19 @@ import java.util.stream.Collectors;
 @Service
 public class RoomService {
 
+    private final EntityManager entityManager;
     private final RoomRepository roomRepository;
     private final RoomViewRepository roomViewRepository;
     private final LookupListRepository lookupListRepository;
     private final ServiceUnitRepository serviceUnitRepository;
 
     @Autowired
-    public RoomService(RoomRepository roomRepository,
+    public RoomService(EntityManager entityManager,
+                       RoomRepository roomRepository,
                        LookupListRepository lookupListRepository,
                        ServiceUnitRepository serviceUnitRepository,
                        RoomViewRepository roomViewRepository) {
+        this.entityManager =entityManager;
         this.roomRepository = roomRepository;
         this.lookupListRepository = lookupListRepository;
         this.serviceUnitRepository = serviceUnitRepository;
@@ -174,5 +178,9 @@ public class RoomService {
     public Page<RoomView> getAllActiveRooms(int page, int size) {
         PageRequest pageRequest = PageRequest.of(page,size, Sort.by("suName", "roomName"));
         return roomViewRepository.findAllByStatus(1, pageRequest);
+    }
+
+    public void test() {
+
     }
 }

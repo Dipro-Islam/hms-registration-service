@@ -15,6 +15,7 @@ import com.egen.hsms.utill.common.RandomStringGenerator;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import net.sf.jasperreports.engine.*;
+import org.apache.commons.lang.StringUtils;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,6 +30,9 @@ import javax.persistence.EntityManager;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -177,22 +181,24 @@ public class RegistrationService {
         
         final QRegistration registration = QRegistration.registration;
         BooleanBuilder whereCondition = new BooleanBuilder();
-        
-        if (!Objects.isNull(regStartDate) && !Objects.isNull(regEndDate)) {
-            whereCondition.or(registration.regDate.between(
-                DateUtility.getDateOrNullElse(regStartDate),
-                DateUtility.getDateOrNullElse(regEndDate)));
+
+        if (!StringUtils.isEmpty(regStartDate) && !StringUtils.isEmpty(regEndDate)) {
+            Date startDate = DateUtility.convertToUtilDate(LocalDateTime
+                    .of(LocalDate.parse(regStartDate), LocalTime.parse("00:00:00")));
+            Date endDate = DateUtility.convertToUtilDate(LocalDateTime
+                    .of(LocalDate.parse(regEndDate), LocalTime.parse("23:59:59")));
+            whereCondition.or(registration.regDate.between(startDate, endDate));
         }
-        if (regNo != null) {
+        if (!StringUtils.isEmpty(regNo)) {
             whereCondition.and(registration.patientUid.like("%"+regNo+"%"));
         }
-        if (phone != null) {
+        if (!StringUtils.isEmpty(phone)) {
             whereCondition.and(registration.phoneNumber.like("%"+phone+"%"));
         }
-        if (bloodGroup != null) {
+        if (!StringUtils.isEmpty(bloodGroup)) {
             whereCondition.and(registration.bloodGroup.eq(bloodGroup));
         }
-        if (nid != null) {
+        if (!StringUtils.isEmpty(nid)) {
             whereCondition.and(registration.nationalId.like("%"+nid+"%"));
         }
         
@@ -208,7 +214,7 @@ public class RegistrationService {
             return getRegistrationDto(reg);
         }).collect(Collectors.toList());
         
-        return new PageImpl<RegistrationDto>(registrationDtoList, pageable, query.fetchCount()) ;
+        return new PageImpl<>(registrationDtoList, pageable, query.fetchCount()) ;
         
     }
     
