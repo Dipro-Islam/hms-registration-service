@@ -21,15 +21,15 @@ import java.util.Objects;
 
 
 @ApiController
-public class ServiceUnitController {
+public class DepartmentController {
 
-    private static final Logger logger = LoggerFactory.getLogger(ServiceUnitController.class);
+    private static final Logger logger = LoggerFactory.getLogger(DepartmentController.class);
     private final ApiResponseEntityFactory responseFactory;
     private final ServiceUnitService serviceUnitService;
 
     @Autowired
-    public ServiceUnitController(ApiResponseEntityFactory responseFactory,
-                                 ServiceUnitService serviceUnitService) {
+    public DepartmentController(ApiResponseEntityFactory responseFactory,
+                                ServiceUnitService serviceUnitService) {
         this.responseFactory = responseFactory;
         this.serviceUnitService = serviceUnitService;
     }
