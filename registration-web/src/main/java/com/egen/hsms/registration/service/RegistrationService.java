@@ -1,9 +1,9 @@
 package com.egen.hsms.registration.service;
 
-import com.egen.hsms.common.entity.ServiceUnit;
+import com.egen.hsms.common.entity.Department;
 import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
-import com.egen.hsms.common.repository.ServiceUnitRepository;
+import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.repository.UserRepository;
 import com.egen.hsms.registration.dto.*;
 import com.egen.hsms.registration.entity.QRegistration;
@@ -43,17 +43,17 @@ public class RegistrationService {
     private static final Logger logger = LoggerFactory.getLogger(RegistrationService.class);
     private final EntityManager entityManager;
     private final RegistrationRepository registrationRepository;
-    private final ServiceUnitRepository serviceUnitRepository;
+    private final DepartmentRepository departmentRepository;
     private final UserRepository userRepository;
     
     @Autowired
     public RegistrationService(EntityManager entityManager,
                                RegistrationRepository registrationRepository,
-                               ServiceUnitRepository serviceUnitRepository,
+                               DepartmentRepository departmentRepository,
                                UserRepository userRepository) {
         this.entityManager = entityManager;
         this.registrationRepository = registrationRepository;
-        this.serviceUnitRepository = serviceUnitRepository;
+        this.departmentRepository = departmentRepository;
         this.userRepository = userRepository;
     }
     
@@ -65,9 +65,9 @@ public class RegistrationService {
         Long serviceUnitId = ObjectUtils.defaultIfNull(
             registrationDto.getRegistrationBasicDto().getServiceId());
         if(!Objects.isNull(serviceUnitId)){
-            ServiceUnit serviceUnit = serviceUnitRepository.findById(serviceUnitId).get();
-            registration.setServiceId(serviceUnit.getId());
-            registration.setServiceName(serviceUnit.getSuName());
+            Department department = departmentRepository.findById(serviceUnitId).get();
+            registration.setServiceId(department.getId());
+            registration.setServiceName(department.getDepartmentName());
         }
         registration.setRegDate(new Date());
         
@@ -108,9 +108,9 @@ public class RegistrationService {
             Long serviceUnitId = ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationBasicDto().getServiceId());
             if(!Objects.isNull(serviceUnitId)){
-                ServiceUnit serviceUnit = serviceUnitRepository.findById(serviceUnitId).get();
-                registration.setServiceId(serviceUnit.getId());
-                registration.setServiceName(serviceUnit.getSuName());
+                Department department = departmentRepository.findById(serviceUnitId).get();
+                registration.setServiceId(department.getId());
+                registration.setServiceName(department.getDepartmentName());
             }
            
             registrationRepository.save(registration);
@@ -339,10 +339,10 @@ public class RegistrationService {
 
         RegistrationBasicDto registrationBasicDto = new RegistrationBasicDto();
         if(!Objects.isNull(reg.getServiceId())){
-            Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository.findById(reg.getServiceId());
+            Optional<Department> serviceUnitOptional = departmentRepository.findById(reg.getServiceId());
             if(serviceUnitOptional.isPresent()) {
                 registrationBasicDto.setServiceId(reg.getServiceId());
-                registrationBasicDto.setServiceName(serviceUnitOptional.get().getSuName());
+                registrationBasicDto.setServiceName(serviceUnitOptional.get().getDepartmentName());
             }
         }
       

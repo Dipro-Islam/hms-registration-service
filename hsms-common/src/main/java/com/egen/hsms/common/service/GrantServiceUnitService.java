@@ -1,12 +1,16 @@
 package com.egen.hsms.common.service;
 
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Set;
-import java.util.stream.Collectors;
+import com.egen.hsms.common.dto.GrantServiceUnitDto;
+import com.egen.hsms.common.entity.Department;
+import com.egen.hsms.common.entity.GrantServiceUnit;
+import com.egen.hsms.common.entity.User;
+import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.model.ApiResponseEntityFactory;
+import com.egen.hsms.common.model.UserAttribute;
+import com.egen.hsms.common.proxy.AdminServiceProxy;
+import com.egen.hsms.common.repository.GrantServiceUnitRepository;
+import com.egen.hsms.common.repository.DepartmentRepository;
+import com.egen.hsms.common.repository.UserRepository;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,17 +19,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import com.egen.hsms.common.dto.GrantServiceUnitDto;
-import com.egen.hsms.common.entity.GrantServiceUnit;
-import com.egen.hsms.common.entity.ServiceUnit;
-import com.egen.hsms.common.entity.User;
-import com.egen.hsms.common.exception.NotFoundException;
-import com.egen.hsms.common.model.ApiResponseEntityFactory;
-import com.egen.hsms.common.model.UserAttribute;
-import com.egen.hsms.common.proxy.AdminServiceProxy;
-import com.egen.hsms.common.repository.GrantServiceUnitRepository;
-import com.egen.hsms.common.repository.ServiceUnitRepository;
-import com.egen.hsms.common.repository.UserRepository;
+
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class GrantServiceUnitService {
@@ -33,17 +29,17 @@ public class GrantServiceUnitService {
 	private static final Logger logger = LoggerFactory.getLogger(GrantServiceUnitService.class);
 
     private final UserRepository userRepository;
-    private final ServiceUnitRepository serviceUnitRepository;
+    private final DepartmentRepository departmentRepository;
     private final GrantServiceUnitRepository grantServiceUnitRepository;
     private final AdminServiceProxy adminServiceProxy;
 
     @Autowired
     public GrantServiceUnitService(UserRepository userRepository,
-                                   ServiceUnitRepository serviceUnitRepository,
+                                   DepartmentRepository departmentRepository,
                                    GrantServiceUnitRepository grantServiceUnitRepository,
                                    AdminServiceProxy adminServiceProxy) {
         this.userRepository = userRepository;
-        this.serviceUnitRepository = serviceUnitRepository;
+        this.departmentRepository = departmentRepository;
         this.grantServiceUnitRepository = grantServiceUnitRepository;
         this.adminServiceProxy = adminServiceProxy;
     }
@@ -66,12 +62,12 @@ public class GrantServiceUnitService {
 
         if (Objects.nonNull(grantServiceUnitDto.getServiceUnitId())) {
             Long serviceUnitId = grantServiceUnitDto.getServiceUnitId();
-            Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository.findById(serviceUnitId);
+            Optional<Department> serviceUnitOptional = departmentRepository.findById(serviceUnitId);
             if (!serviceUnitOptional.isPresent()) {
                 throw new NotFoundException(String
                         .format("Service unit not found with id [%s]", serviceUnitId));
             }
-            grantServiceUnit.setServiceUnitName(serviceUnitOptional.get().getSuName());
+            grantServiceUnit.setServiceUnitName(serviceUnitOptional.get().getDepartmentName());
             
         }
 
@@ -130,12 +126,12 @@ public class GrantServiceUnitService {
 
         if (Objects.nonNull(grantServiceUnitDto.getServiceUnitId())) {
             Long serviceUnitId = grantServiceUnitDto.getServiceUnitId();
-            Optional<ServiceUnit> serviceUnitOptional = serviceUnitRepository.findById(serviceUnitId);
+            Optional<Department> serviceUnitOptional = departmentRepository.findById(serviceUnitId);
             if (!serviceUnitOptional.isPresent()) {
                 throw new NotFoundException(String
                         .format("Service unit not found with id [%s]", serviceUnitId));
             }
-            grantServiceUnitDto.setServiceUnitName(serviceUnitOptional.get().getSuName());
+            grantServiceUnitDto.setServiceUnitName(serviceUnitOptional.get().getDepartmentName());
         }
         
 

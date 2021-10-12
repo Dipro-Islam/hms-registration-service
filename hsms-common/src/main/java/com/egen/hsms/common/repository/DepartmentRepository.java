@@ -1,18 +1,18 @@
 package com.egen.hsms.common.repository;
 
+import com.egen.hsms.common.entity.Department;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
-import com.egen.hsms.common.entity.ServiceUnit;
 
 import java.util.List;
 
 @Repository
-public interface ServiceUnitRepository extends JpaRepository<ServiceUnit, Long> {
+public interface DepartmentRepository extends JpaRepository<Department, Long> {
 
-    List<ServiceUnit> findAllByStatus(Integer status);
+    List<Department> findAllByStatus(Integer status);
 
-    Page<ServiceUnit> findAllByStatus(Integer status, Pageable pageable);
+    Page<Department> findAllByStatus(Integer status, Pageable pageable);
    
 }

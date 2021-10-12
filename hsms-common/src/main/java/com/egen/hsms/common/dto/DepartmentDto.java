@@ -7,14 +7,14 @@ import javax.validation.constraints.NotEmpty;
 
 @Getter
 @Setter
-public class ServiceUnitDto {
+public class DepartmentDto {
 
     private Long id;
     @NotEmpty
-    private String suUid;
-    private Long suParentId;
+    private String departmentUid;
+    private Long departmentParentId;
     @NotEmpty
-    private String suName;
+    private String departmentName;
     private String reportHeader;
     private Integer suHod;
     private Integer clinicalSuInd;

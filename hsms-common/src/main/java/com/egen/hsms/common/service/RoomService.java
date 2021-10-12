@@ -7,7 +7,7 @@ import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.LookupListRepository;
 import com.egen.hsms.common.repository.RoomRepository;
 import com.egen.hsms.common.repository.RoomViewRepository;
-import com.egen.hsms.common.repository.ServiceUnitRepository;
+import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.utill.common.RandomStringGenerator;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,18 +30,18 @@ public class RoomService {
     private final RoomRepository roomRepository;
     private final RoomViewRepository roomViewRepository;
     private final LookupListRepository lookupListRepository;
-    private final ServiceUnitRepository serviceUnitRepository;
+    private final DepartmentRepository departmentRepository;
 
     @Autowired
     public RoomService(EntityManager entityManager,
                        RoomRepository roomRepository,
                        LookupListRepository lookupListRepository,
-                       ServiceUnitRepository serviceUnitRepository,
+                       DepartmentRepository departmentRepository,
                        RoomViewRepository roomViewRepository) {
         this.entityManager =entityManager;
         this.roomRepository = roomRepository;
         this.lookupListRepository = lookupListRepository;
-        this.serviceUnitRepository = serviceUnitRepository;
+        this.departmentRepository = departmentRepository;
         this.roomViewRepository = roomViewRepository;
     }
 
@@ -103,8 +103,8 @@ public class RoomService {
                     roomDto.getRoomCapacity() : null);
             room.setSize(room.getSize() != null ?
                     roomDto.getSize() : null);
-            room.setServiceUnitId(room.getServiceUnitId() != null ?
-                    roomDto.getServiceUnitId() : null);
+            room.setDepartmentId(room.getDepartmentId() != null ?
+                    roomDto.getDepartmentId() : null);
             room.setWaitingRoomDisplay(room.getWaitingRoomDisplay() != null ?
                     roomDto.getWaitingRoomDisplay() : null);
             room.setRoomCategoryLookupListId(room.getRoomCategoryLookupListId() != null ?
@@ -133,11 +133,11 @@ public class RoomService {
                             .format("Floor LookupList not found with id [%s]", lookupListId)));
         }
 
-        if (Objects.nonNull(roomDto.getServiceUnitId())) {
-            Long serviceUnitId = roomDto.getServiceUnitId();
-            serviceUnitRepository.findById(serviceUnitId)
+        if (Objects.nonNull(roomDto.getDepartmentId())) {
+            Long departmentId = roomDto.getDepartmentId();
+            departmentRepository.findById(departmentId)
                     .orElseThrow(() -> new NotFoundException(String
-                            .format("Service unit not found with id [%s]", serviceUnitId)));
+                            .format("Department not found with id [%s]", departmentId)));
         }
 
         if (Objects.nonNull(roomDto.getRoomCategoryLookupListId())) {
@@ -163,8 +163,8 @@ public class RoomService {
         });
     }
 
-    public List<RoomDto> getAllRoomsByServiceUnitId(Long serviceUnitId) {
-        return roomRepository.findAllByServiceUnitIdAndStatus(serviceUnitId, 1).stream()
+    public List<RoomDto> getAllRoomsByServiceUnitId(Long departmentId) {
+        return roomRepository.findAllByDepartmentIdAndStatus(departmentId, 1).stream()
                 .map(room -> new ModelMapper().map(room, RoomDto.class))
                 .collect(Collectors.toList());
     }

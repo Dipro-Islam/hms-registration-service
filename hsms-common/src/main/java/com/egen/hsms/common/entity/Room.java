@@ -38,7 +38,7 @@ public class Room extends Auditable<String> {
     private String size;
 
     @Column(name = "su_pk_no")
-    private Long serviceUnitId;
+    private Long departmentId;
 
     @Column(name = "waiting_room_display")
     private Integer waitingRoomDisplay;

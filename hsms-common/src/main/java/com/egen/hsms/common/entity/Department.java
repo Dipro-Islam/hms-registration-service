@@ -1,22 +1,16 @@
 package com.egen.hsms.common.entity;
 
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Table;
-import javax.validation.constraints.NotBlank;
-
 import lombok.Getter;
 import lombok.Setter;
+
+import javax.persistence.*;
+import javax.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "ssa_serviceunit")
 @Getter
 @Setter
-public class ServiceUnit extends Auditable<String> {
+public class Department extends Auditable<String> {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,14 +19,14 @@ public class ServiceUnit extends Auditable<String> {
     private Long id;
 
     @Column(name = "su_uid")
-    private String suUid;
+    private String departmentUid;
 
     @Column(name = "su_pk_no_parent")
-    private Long suParentId;
+    private Long departmentParentId;
 
     @Column(name = "su_name")
     @NotBlank
-    private String suName;
+    private String departmentName;
 
     @Column(name = "report_header")
     private String reportHeader;

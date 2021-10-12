@@ -1,17 +1,13 @@
 package com.egen.hsms.common.repository;
 
 import com.egen.hsms.common.entity.Room;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Repository
 public interface RoomRepository extends JpaRepository<Room, Long> {
@@ -22,8 +18,8 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
     
     Page<Room> findAllByStatus(Integer status, Pageable pageable);
     
-    List<Room> findAllByServiceUnitId(Long id);
+    List<Room> findAllByDepartmentId(Long id);
     
-    List<Room> findAllByServiceUnitIdAndStatus(Long id, Integer status);
+    List<Room> findAllByDepartmentIdAndStatus(Long id, Integer status);
     
 }
