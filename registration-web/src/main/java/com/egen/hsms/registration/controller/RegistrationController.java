@@ -115,17 +115,18 @@ public class RegistrationController {
                                                 @RequestParam(required = false) String regNo,
                                                 @RequestParam(required = false) String phone,
                                                 @RequestParam(required = false) String bloodGroup,
+                                                @RequestParam(required = false) Long departmentId,
                                                 @RequestParam(required = false) String nid,
                                                 @RequestParam(defaultValue = "0") Integer page,
                                                 @RequestParam(defaultValue = "10") Integer size) {
         
         try {
-            logger.info("regStartDate: {}, regEndDate: {}, regNo: {}, phone: {}, bloodGroup: {}, nid: {} ",
-                        regStartDate, regEndDate, regNo, phone, bloodGroup, nid);
+            logger.info("regStartDate: {}, regEndDate: {}, regNo: {}, phone: {}, bloodGroup: {}, departmentId: {}, nid: {} ",
+                        regStartDate, regEndDate, regNo, phone, bloodGroup, departmentId, nid);
             
             Page<RegistrationDto> registrationDtoList = registrationService
                 .searchPatientRegistration(regStartDate, regEndDate,
-                                           regNo, phone, bloodGroup, nid, page, size);
+                                           regNo, phone, bloodGroup, departmentId, nid, page, size);
             
             return responseFactory.getResponse(registrationDtoList);
         } catch (Exception e) {

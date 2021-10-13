@@ -175,6 +175,7 @@ public class RegistrationService {
                                                            String regNo,
                                                            String phone,
                                                            String bloodGroup,
+                                                           Long departmentId,
                                                            String nid,
                                                            Integer page,
                                                            Integer size) {
@@ -197,6 +198,9 @@ public class RegistrationService {
         }
         if (!StringUtils.isEmpty(bloodGroup)) {
             whereCondition.and(registration.bloodGroup.eq(bloodGroup));
+        }
+        if (!Objects.isNull(departmentId)) {
+            whereCondition.and(registration.serviceId.eq(departmentId));
         }
         if (!StringUtils.isEmpty(nid)) {
             whereCondition.and(registration.nationalId.like("%"+nid+"%"));
