@@ -424,10 +424,10 @@ public class RegistrationService {
 
     public byte[] generateRegistrationSlip(String uid) throws JRException, IOException {
 
-        String reportFilePath = ResourceUtils.getFile("classpath:opt/RegistrationPrintSlip.jrxml")
+        String reportFilePath = ResourceUtils.getFile("classpath:opd/RegistrationPrintSlip.jrxml")
                 .getAbsolutePath();
 
-        String logoPath = ResourceUtils.getFile("classpath:opt/logo_somch.png")
+        String logoPath = ResourceUtils.getFile("classpath:opd/logo_somch.png")
                 .getAbsolutePath();
 
         Registration registration = validateRegistrationByUid(uid);

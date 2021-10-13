@@ -2,7 +2,6 @@ package com.egen.hsms.registration.controller;
 
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.registration.dto.PatientAddedQueueDto;
-import com.egen.hsms.registration.entity.PatientAppointment;
 import com.egen.hsms.registration.service.PatientAppointmentService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,10 +13,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.List;
 
 
 @RestController
@@ -113,18 +108,18 @@ public class PatientAppointmentController {
     public ResponseEntity<?> searchAppointQueueList(@RequestParam(required = false) String startDate,
                                                     @RequestParam(required = false) String endDate,
                                                     @RequestParam(required = false) String patientUid,
-                                                    @RequestParam(required = false) Long serviceUnitId,
+                                                    @RequestParam(required = false) Long departmentId,
                                                     @RequestParam(required = false) String consultation,
                                                     @RequestParam(defaultValue = "0") Integer page,
                                                     @RequestParam(defaultValue = "10") Integer size) {
 
         try {
             logger.info("startDate: {}, endDate: {}, patientUid: {}, serviceUnitId: {}, consultation: {} ",
-                    startDate, endDate, patientUid, serviceUnitId, consultation);
+                    startDate, endDate, patientUid, departmentId, consultation);
 
             return responseFactory.getResponse(patientAppointmentService
                     .searchPatientAppointment(startDate, endDate,
-                            patientUid, serviceUnitId, consultation, page, size));
+                            patientUid, departmentId, consultation, page, size));
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());

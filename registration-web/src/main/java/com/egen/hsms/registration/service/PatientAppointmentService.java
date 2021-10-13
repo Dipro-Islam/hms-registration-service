@@ -133,10 +133,10 @@ public class PatientAppointmentService {
     public byte[] generateOpdDepartmentSerialSlip(PatientAppointment appointment,
                                                   Registration registration) throws JRException, IOException {
 
-        String reportFilePath = ResourceUtils.getFile("classpath:opt/OpdDepartmentSerialSlip.jrxml")
+        String reportFilePath = ResourceUtils.getFile("classpath:opd/OpdDepartmentSerialSlip.jrxml")
                 .getAbsolutePath();
 
-        String logoPath = ResourceUtils.getFile("classpath:opt/blank-circle.png")
+        String logoPath = ResourceUtils.getFile("classpath:opd/blank-circle.png")
                 .getAbsolutePath();
 
         Long roomId = appointment.getRoomId();
@@ -165,7 +165,7 @@ public class PatientAppointmentService {
     public Page<PatientAppointmentDto> searchPatientAppointment(String startDate,
                                                                 String endDate,
                                                                 String patientUid,
-                                                                Long serviceUnitId,
+                                                                Long departmentId,
                                                                 String consultation,
                                                                 Integer page,
                                                                 Integer size) {
@@ -181,8 +181,8 @@ public class PatientAppointmentService {
         if (Objects.nonNull(patientUid)) {
             whereCondition.and(appointment.patientUid.like("%" + patientUid + "%"));
         }
-        if (Objects.nonNull(serviceUnitId)) {
-            whereCondition.and(appointment.serviceUnitId.eq(serviceUnitId));
+        if (Objects.nonNull(departmentId)) {
+            whereCondition.and(appointment.serviceUnitId.eq(departmentId));
         }
 
         Pageable pageable = PageRequest.of(page, size);
