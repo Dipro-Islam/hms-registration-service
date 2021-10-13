@@ -207,7 +207,7 @@ public class PatientAppointmentService {
     public Page<PatientAppointmentDto> searchAppointedPatientList(String startDate,
                                                                   String endDate,
                                                                   String patientUid,
-                                                                  Long serviceUnitId,
+                                                                  Long departmentId,
                                                                   String phoneNumber,
                                                                   Integer page,
                                                                   Integer size) {
@@ -217,7 +217,7 @@ public class PatientAppointmentService {
                 .filter(str -> (!startDate.equals("") ? str.getAppointmentDate().isAfter(LocalDate.parse(startDate).minusDays(1)) &&
                         str.getAppointmentDate().isBefore(LocalDate.parse(endDate).plusDays(1)) : true))
                 .filter(str -> !patientUid.equals("") ? str.getPatientUid().equals(patientUid) : true)
-                .filter(str -> !serviceUnitId.equals(0L) ? str.getServiceUnitId().equals(serviceUnitId) : true)
+                .filter(str -> !departmentId.equals(0L) ? str.getServiceUnitId().equals(departmentId) : true)
                 .filter(str -> !phoneNumber.equals("") ? str.getPhoneNumber().equals(phoneNumber) : true)
                 .collect(Collectors.toList());
 

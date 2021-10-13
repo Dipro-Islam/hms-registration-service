@@ -132,18 +132,18 @@ public class PatientAppointmentController {
     public ResponseEntity<?> searchAppointedList(@RequestParam(required = false) String startDate,
                                                  @RequestParam(required = false) String endDate,
                                                  @RequestParam(required = false) String patientUid,
-                                                 @RequestParam(required = false) Long serviceUnitId,
+                                                 @RequestParam(required = false) Long departmentId,
                                                  @RequestParam(required = false) String phoneNumber,
                                                  @RequestParam(defaultValue = "0") Integer page,
                                                  @RequestParam(defaultValue = "10") Integer size) {
 
         try {
-            logger.info("startDate: {}, endDate: {}, patientUid: {}, serviceUnitId: {}, phoneNumber: {} ",
-                    startDate, endDate, patientUid, serviceUnitId, phoneNumber);
+            logger.info("startDate: {}, endDate: {}, patientUid: {}, departmentId: {}, phoneNumber: {} ",
+                    startDate, endDate, patientUid, departmentId, phoneNumber);
 
             return responseFactory.getResponse(patientAppointmentService
                     .searchAppointedPatientList(startDate, endDate,
-                            patientUid, serviceUnitId, phoneNumber, page, size));
+                            patientUid, departmentId, phoneNumber, page, size));
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
