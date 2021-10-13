@@ -13,7 +13,7 @@ public class PatientAddedQueueDto {
     @NotBlank
     private String patientUid;
     @NotNull
-    private Long serviceUnitId;
+    private Long departmentId;
     @NotBlank
     private String appointmentDate;
     @NotNull

@@ -76,7 +76,7 @@ public class PatientAppointmentService {
                 appointment.setAppointmentUid(UUID.randomUUID().toString());
                 appointment.setPatientId(registration.getId());
                 appointment.setPatientUid(queueDto.getPatientUid());
-                appointment.setServiceUnitId(queueDto.getServiceUnitId());
+                appointment.setServiceUnitId(queueDto.getDepartmentId());
                 appointment.setRoomId(queueDto.getRoomId());
                 appointment.setAge(queueDto.getAge());
                 appointment.setAppSerial(getAppointmentSerialNumber(queueDto));
@@ -245,7 +245,7 @@ public class PatientAppointmentService {
                     .of(LocalDate.parse(appointmentDate), LocalTime.parse("23:59:59")));
             Integer serialNo = patientAppointmentRepository
                     .getAllBetweenDateAndServiceUnitAndRoomId(startDate, endDate,
-                            queueDto.getServiceUnitId(), queueDto.getRoomId()).size() + 1;
+                            queueDto.getDepartmentId(), queueDto.getRoomId()).size() + 1;
             return serialNo;
         }
 
