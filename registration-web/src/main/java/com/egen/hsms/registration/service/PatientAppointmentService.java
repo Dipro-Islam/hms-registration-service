@@ -3,6 +3,7 @@ package com.egen.hsms.registration.service;
 import com.egen.hsms.common.entity.RoomView;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.RoomViewRepository;
+import com.egen.hsms.registration.dto.AppointmentStatus;
 import com.egen.hsms.registration.dto.PatientAddedQueueDto;
 import com.egen.hsms.registration.dto.PatientAppointmentSearchDto;
 import com.egen.hsms.registration.dto.RegistrationDto;
@@ -35,6 +36,8 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.*;
 import java.util.stream.Collectors;
+
+import static com.egen.hsms.registration.dto.AppointmentStatus.*;
 
 @Service
 @Slf4j
@@ -271,12 +274,17 @@ public class PatientAppointmentService {
         if (Objects.nonNull(searchDto.getDepartmentName())) {
             whereCondition.and(appointment.departmentName.eq(searchDto.getDepartmentName()));
         }
-        if (Objects.nonNull(searchDto.getStatus())) {
+        if (Objects.nonNull(searchDto.getStatus()) &&
+                (searchDto.getStatus() == PENDING.getValue() || searchDto.getStatus() == COMPLETE.getValue())) {
             whereCondition.and(appointment.appointStatus.eq(searchDto.getStatus()));
         }
-        if (Objects.nonNull(searchDto.getSearchTerm())) {
+        if (Objects.nonNull(searchDto.getStatus()) && searchDto.getStatus() == REFERRED.getValue()) {
+            whereCondition.and(appointment.referredToDepartment.isNotNull());
+        }
+        if (!StringUtils.isEmpty((searchDto.getSearchTerm()))) {
             whereCondition.and(appointment.patientName.containsIgnoreCase(searchDto.getSearchTerm()));
         }
+        whereCondition.and(appointment.departmentId.isNotNull());
 
         Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
         final JPAQuery<PatientAppointmentView> query = new JPAQuery<>(entityManager);

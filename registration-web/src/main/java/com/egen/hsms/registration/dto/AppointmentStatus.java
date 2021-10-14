@@ -2,7 +2,9 @@ package com.egen.hsms.registration.dto;
 
 public enum AppointmentStatus {
 
-    PENDING(1), COMPLETE(3);
+    PENDING(1),
+    REFERRED(2),
+    COMPLETE(3);
 
     private final int value;
 
