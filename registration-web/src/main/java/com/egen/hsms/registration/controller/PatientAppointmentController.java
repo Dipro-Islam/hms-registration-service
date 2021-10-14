@@ -2,6 +2,7 @@ package com.egen.hsms.registration.controller;
 
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.registration.dto.PatientAddedQueueDto;
+import com.egen.hsms.registration.dto.PatientAppointmentSearchDto;
 import com.egen.hsms.registration.service.PatientAppointmentService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -144,6 +145,23 @@ public class PatientAppointmentController {
             return responseFactory.getResponse(patientAppointmentService
                     .searchAppointedPatientList(startDate, endDate,
                             patientUid, departmentId, phoneNumber, page, size));
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @PostMapping("/search")
+    public ResponseEntity<?> searchPatientAppointmentList(@RequestBody PatientAppointmentSearchDto appointmentSearchDto) {
+
+        try {
+            logger.info("searching patient appointment {} ", appointmentSearchDto);
+
+            return responseFactory.getResponse(patientAppointmentService
+                    .searchPatientAppointmentList(appointmentSearchDto));
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());

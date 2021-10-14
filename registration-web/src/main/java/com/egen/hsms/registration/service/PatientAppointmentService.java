@@ -4,12 +4,11 @@ import com.egen.hsms.common.entity.RoomView;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.RoomViewRepository;
 import com.egen.hsms.registration.dto.PatientAddedQueueDto;
+import com.egen.hsms.registration.dto.PatientAppointmentSearchDto;
 import com.egen.hsms.registration.dto.RegistrationDto;
 import com.egen.hsms.registration.dto.view.PatientAppointmentDto;
 import com.egen.hsms.registration.dto.view.PatientQueueRoomStatusDto;
-import com.egen.hsms.registration.entity.PatientAppointment;
-import com.egen.hsms.registration.entity.QPatientAppointment;
-import com.egen.hsms.registration.entity.Registration;
+import com.egen.hsms.registration.entity.*;
 import com.egen.hsms.registration.repository.PatientAppointmentRepository;
 import com.egen.hsms.registration.repository.RegistrationRepository;
 import com.egen.hsms.utill.common.DateUtility;
@@ -249,5 +248,44 @@ public class PatientAppointmentService {
             return serialNo;
         }
 
+    }
+
+    public Page<PatientAppointmentView> searchPatientAppointmentList(PatientAppointmentSearchDto searchDto) {
+        final QPatientAppointmentView appointment = QPatientAppointmentView.patientAppointmentView;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        if (!StringUtils.isEmpty(searchDto.getStartDate()) && !StringUtils.isEmpty(searchDto.getEndDate())) {
+            whereCondition.or(appointment.patientAppointmentDate.between(
+                    DateUtility.getDateOrNullElse(searchDto.getStartDate()),
+                    DateUtility.getDateOrNullElse(searchDto.getEndDate())));
+        }
+        if (Objects.nonNull(searchDto.getRegistrationNo())) {
+            whereCondition.and(appointment.registrationNo.eq(searchDto.getRegistrationNo()));
+        }
+        if (Objects.nonNull(searchDto.getMobile())) {
+            whereCondition.and(appointment.mobile.eq(searchDto.getMobile()));
+        }
+        if (Objects.nonNull(searchDto.getDepartmentId())) {
+            whereCondition.and(appointment.departmentId.eq(searchDto.getDepartmentId()));
+        }
+        if (Objects.nonNull(searchDto.getDepartmentName())) {
+            whereCondition.and(appointment.departmentName.eq(searchDto.getDepartmentName()));
+        }
+        if (Objects.nonNull(searchDto.getStatus())) {
+            whereCondition.and(appointment.appointStatus.eq(searchDto.getStatus()));
+        }
+        if (Objects.nonNull(searchDto.getSearchTerm())) {
+            whereCondition.and(appointment.patientName.containsIgnoreCase(searchDto.getSearchTerm()));
+        }
+
+        Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
+        final JPAQuery<PatientAppointmentView> query = new JPAQuery<>(entityManager);
+        query.from(appointment)
+                .orderBy(appointment.patientAppointmentNo.desc())
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        return new PageImpl<>(query.fetch(), pageable, query.fetchCount());
     }
 }
