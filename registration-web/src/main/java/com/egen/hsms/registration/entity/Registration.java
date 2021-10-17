@@ -24,7 +24,7 @@ public class Registration extends Auditable<String> {
     private Long id;
     
     @Column(name = "patient_uid")
-    private String patientUid = UUID.randomUUID().toString();
+    private String patientUid;
 
     @Column(name = "service_id")
     private Long serviceId;

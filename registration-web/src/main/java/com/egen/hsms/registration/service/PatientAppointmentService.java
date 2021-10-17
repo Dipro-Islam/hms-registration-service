@@ -149,7 +149,7 @@ public class PatientAppointmentService {
         Map<String, Object> params = new HashMap<>();
         BufferedImage logo = ImageIO.read(new File(logoPath));
         params.put("logo", logo);
-        params.put("patientId", appointment.getAppointmentUid());
+        params.put("patientId", registration.getPatientUid());
         params.put("serialNo", appointment.getAppSerial());
         params.put("patientName", registration.getPatientName());
         params.put("age", appointment.getAge());
