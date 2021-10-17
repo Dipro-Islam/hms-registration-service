@@ -3,26 +3,35 @@ package com.egen.hsms.common.controller;
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.PersonDto;
 import com.egen.hsms.common.dto.PersonSearchDto;
+import com.egen.hsms.common.entity.ResourceBucket;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.PersonService;
+import org.apache.commons.io.IOUtils;
+import org.modelmapper.ModelMapper;
+import org.modelmapper.PropertyMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
 
 @ApiController
 public class EmployeeController {
     
     private static final Logger logger = LoggerFactory.getLogger(EmployeeController.class);
-    
     
     private final PersonService personService;
     private final ApiResponseEntityFactory responseFactory;
@@ -124,5 +133,37 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error", e);
         }
         
+    }
+    
+    @PostMapping("/setup/employee-profile-image")
+    @PreAuthorize("hasRole('ROLE_VIEW_EMPLOYEE')")
+    public ResponseEntity<?> employeeProfileImageSave(
+        @RequestPart(value = "file") MultipartFile file,
+        @RequestPart(value = "employeeId") Long employeeId) {
+        try {
+            personService.employeeProfileImageSave(file, employeeId);
+            return responseFactory.getResponse(null);
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+    
+    @GetMapping(value ="/setup/employee-profile-image",produces = "application/octet-stream")
+    public ResponseEntity<?> employeeProfileImageGet(@RequestParam Long employeeId) {
+        try {
+            final HttpHeaders headers = new HttpHeaders();
+            headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=profile.jpg");
+            headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.CONTENT_DISPOSITION);
+            byte[] file = this.personService.employeeProfileImageGet(employeeId);
+            return ResponseEntity.ok()
+                .headers(headers)
+                .contentLength(file.length)
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .body(file);
+        }catch (RuntimeException re){
+            return responseFactory.errorResponse(re.getMessage(), re);
+        }
     }
 }

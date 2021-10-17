@@ -141,4 +141,13 @@ public class ApiResponseEntityFactory {
 		apiResponse.put(STATUS, Boolean.FALSE);
 		return new ResponseEntity<Object>(apiResponse, new HttpHeaders(), HttpStatus.BAD_REQUEST);
 	}
+	
+	public  ResponseEntity<Object> errorResponse(String message) {
+		LinkedHashMap<String, Object> apiResponse = new LinkedHashMap<>();
+		apiResponse.put(MESSAGE, message);
+		apiResponse.put(EXCEPTION, null);
+		apiResponse.put(CODE, HttpStatus.BAD_REQUEST.value());
+		apiResponse.put(STATUS, Boolean.FALSE);
+		return new ResponseEntity<Object>(apiResponse, new HttpHeaders(), HttpStatus.BAD_REQUEST);
+	}
 }
