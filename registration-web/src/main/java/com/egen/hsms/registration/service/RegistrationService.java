@@ -169,7 +169,7 @@ public class RegistrationService {
         Page<Registration> registrationPage = registrationRepository.findAll(paging);
         return registrationPage.getContent();
     }
-    
+
     public Page<RegistrationDto> searchPatientRegistration(String regStartDate,
                                                            String regEndDate,
                                                            String regNo,
@@ -179,7 +179,7 @@ public class RegistrationService {
                                                            String nid,
                                                            Integer page,
                                                            Integer size) {
-        
+
         final QRegistration registration = QRegistration.registration;
         BooleanBuilder whereCondition = new BooleanBuilder();
 
@@ -205,22 +205,76 @@ public class RegistrationService {
         if (!StringUtils.isEmpty(nid)) {
             whereCondition.and(registration.nationalId.like("%"+nid+"%"));
         }
-        
+
         Pageable pageable = PageRequest.of(page, size);
         final JPAQuery<Registration> query = new JPAQuery<>(entityManager);
         query.from(registration)
-            .orderBy(registration.id.desc())
-            .where(whereCondition)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset());
-        
+                .orderBy(registration.id.desc())
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
         List<RegistrationDto> registrationDtoList = query.fetch().stream().map(reg -> {
             return getRegistrationDto(reg);
         }).collect(Collectors.toList());
-        
+
         return new PageImpl<>(registrationDtoList, pageable, query.fetchCount()) ;
-        
+
     }
+
+
+    public Page<RegistrationDto> searchPatientRegistrationList(RegistrationSearchDto searchDto) {
+
+        final QRegistration registration = QRegistration.registration;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        if (!StringUtils.isEmpty(searchDto.getStartDate())
+                && !StringUtils.isEmpty(searchDto.getEndDate())) {
+            Date startDate = DateUtility.convertToUtilDate(LocalDateTime
+                    .of(LocalDate.parse(searchDto.getStartDate()), LocalTime.parse("00:00:00")));
+            Date endDate = DateUtility.convertToUtilDate(LocalDateTime
+                    .of(LocalDate.parse(searchDto.getEndDate()), LocalTime.parse("23:59:59")));
+            whereCondition.or(registration.regDate.between(startDate, endDate));
+        }
+        if (!StringUtils.isEmpty(searchDto.getRegistrationNo())) {
+            whereCondition.and(registration.patientUid.containsIgnoreCase(searchDto.getRegistrationNo()));
+        }
+        if (!StringUtils.isEmpty(searchDto.getPhone())) {
+            whereCondition.and(registration.phoneNumber.containsIgnoreCase(searchDto.getPhone()));
+        }
+        if (!StringUtils.isEmpty(searchDto.getBloodGroup())) {
+            whereCondition.and(registration.bloodGroup.eq(searchDto.getBloodGroup()));
+        }
+        if (!Objects.isNull(searchDto.getDepartmentId())) {
+            whereCondition.and(registration.serviceId.eq(searchDto.getDepartmentId()));
+        }
+        if (!StringUtils.isEmpty(searchDto.getNid())) {
+            whereCondition.and(registration.nationalId.containsIgnoreCase(searchDto.getNid()));
+        }
+        if(!StringUtils.isEmpty(searchDto.getSearchTerm())) {
+            whereCondition.or(registration.patientName.containsIgnoreCase(searchDto.getSearchTerm()));
+            whereCondition.or(registration.patientUid.containsIgnoreCase(searchDto.getSearchTerm()));
+            whereCondition.or(registration.phoneNumber.containsIgnoreCase(searchDto.getSearchTerm()));
+            whereCondition.or(registration.nationalId.containsIgnoreCase(searchDto.getSearchTerm()));
+        }
+
+
+        Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
+        final JPAQuery<Registration> query = new JPAQuery<>(entityManager);
+        query.from(registration)
+                .orderBy(registration.id.desc())
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        List<RegistrationDto> registrationDtoList = query.fetch().stream().map(reg -> {
+            return getRegistrationDto(reg);
+        }).collect(Collectors.toList());
+
+        return new PageImpl<>(registrationDtoList, pageable, query.fetchCount()) ;
+
+    }
+
     
     public List<RegistrationDto> searchPatientRegistrationByPhone(String phone) {
         return registrationRepository.findByPhoneNumber(phone)
