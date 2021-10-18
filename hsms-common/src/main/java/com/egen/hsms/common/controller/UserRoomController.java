@@ -1,0 +1,136 @@
+package com.egen.hsms.common.controller;
+
+import com.egen.hsms.annotation.ApiController;
+import com.egen.hsms.common.dto.LookupMapDto;
+import com.egen.hsms.common.dto.RoomDto;
+import com.egen.hsms.common.dto.UserRoomDto;
+import com.egen.hsms.common.entity.GrantedUserRoomView;
+import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.model.ApiResponseEntityFactory;
+import com.egen.hsms.common.service.RoomService;
+import com.egen.hsms.common.service.UserRoomService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
+
+@ApiController
+public class UserRoomController {
+
+    private static final Logger logger = LoggerFactory.getLogger(UserRoomController.class);
+
+    private final UserRoomService userRoomService;
+    private final ApiResponseEntityFactory responseFactory;
+
+    @Autowired
+    public UserRoomController(UserRoomService userRoomService,
+                              ApiResponseEntityFactory responseFactory) {
+        this.userRoomService = userRoomService;
+        this.responseFactory = responseFactory;
+    }
+
+
+    @PostMapping("/setup/user-room")
+    @PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")
+    public ResponseEntity<?> save(@Valid @RequestBody UserRoomDto userRoomDto) {
+
+        try {
+            logger.info("Saving user room info with user id [{}] and room id [{}]",
+                    userRoomDto.getUserId(), userRoomDto.getRoomId());
+            userRoomService.create(userRoomDto);
+            return responseFactory.saveResponse("user room save success");
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.badRequest(e.getMessage());
+        }  catch (Exception e) {
+            logger.error("Error in User Room {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+    @GetMapping("/setup/user-room/{id}")
+    public ResponseEntity<?> getById(@PathVariable("id") Long id) {
+
+        try {
+            return responseFactory.getResponse(userRoomService.getUserRoomById(id));
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in getting user room info by id {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+    @PutMapping("/setup/user-room/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")
+    public ResponseEntity<?> update(@PathVariable Long id,
+                                    @Valid @RequestBody UserRoomDto userRoomDto) {
+
+        try {
+            logger.info("update user room info with user id [{}] and room id [{}]",
+                    userRoomDto.getUserId(), userRoomDto.getRoomId());
+            userRoomService.update(id, userRoomDto);
+            return responseFactory.updateResponse("user room updated success");
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.badRequest(e.getMessage());
+        }  catch (Exception e) {
+            logger.error("Error in User Room {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @DeleteMapping("/setup/user-room/{id}")
+    @PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")
+    public ResponseEntity<?> delete(@PathVariable("id") Long id) {
+
+        try {
+            logger.info("Deleting user room with id [%s]", id);
+            userRoomService.delete(id);
+            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            logger.error("Error in user room delete {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @GetMapping("/setup/user-room-list")
+    public ResponseEntity<?> getActiveList(@RequestParam(value = "page", required = false) Integer page,
+                                           @RequestParam(value = "size", required = false) Integer size) {
+
+        try {
+            logger.info("****** Getting user room list ******");
+            return responseFactory.getResponse(userRoomService
+                    .getAllUserRoom(page, size));
+        } catch (Exception e) {
+            logger.error("Error in getting user room list {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+}
+
+
