@@ -1,5 +1,6 @@
 package com.egen.hsms.common.repository;
 
+import com.egen.hsms.common.entity.Department;
 import com.egen.hsms.common.entity.Room;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -20,6 +21,6 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
     
     List<Room> findAllByDepartmentId(Long id);
     
-    List<Room> findAllByDepartmentIdAndStatus(Long id, Integer status);
+    List<Room> findAllByDepartmentAndStatus(Department department, Integer status);
     
 }

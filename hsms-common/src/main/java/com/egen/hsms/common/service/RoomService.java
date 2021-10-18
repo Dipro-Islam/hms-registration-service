@@ -1,6 +1,7 @@
 package com.egen.hsms.common.service;
 
 import com.egen.hsms.common.dto.RoomDto;
+import com.egen.hsms.common.entity.Department;
 import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.entity.RoomView;
 import com.egen.hsms.common.exception.NotFoundException;
@@ -103,8 +104,8 @@ public class RoomService {
                     roomDto.getRoomCapacity() : null);
             room.setSize(room.getSize() != null ?
                     roomDto.getSize() : null);
-            room.setDepartmentId(room.getDepartmentId() != null ?
-                    roomDto.getDepartmentId() : null);
+//            room.setDepartmentId(room.getDepartmentId() != null ?
+//                    roomDto.getDepartmentId() : null);
             room.setWaitingRoomDisplay(room.getWaitingRoomDisplay() != null ?
                     roomDto.getWaitingRoomDisplay() : null);
             room.setRoomCategoryLookupListId(room.getRoomCategoryLookupListId() != null ?
@@ -164,7 +165,8 @@ public class RoomService {
     }
 
     public List<RoomDto> getAllRoomsByServiceUnitId(Long departmentId) {
-        return roomRepository.findAllByDepartmentIdAndStatus(departmentId, 1).stream()
+        Department department = validateDepartment(departmentId);
+        return roomRepository.findAllByDepartmentAndStatus(department, 1).stream()
                 .map(room -> new ModelMapper().map(room, RoomDto.class))
                 .collect(Collectors.toList());
     }
@@ -180,7 +182,9 @@ public class RoomService {
         return roomViewRepository.findAllByStatus(1, pageRequest);
     }
 
-    public void test() {
-
+    private Department validateDepartment(Long departmentId) {
+        return departmentRepository.findById(departmentId)
+                .orElseThrow(()-> new NotFoundException(String
+                        .format("Department not found with id [%s]", departmentId)));
     }
 }

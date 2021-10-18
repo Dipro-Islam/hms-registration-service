@@ -65,7 +65,7 @@ public class UserRoomService {
 
         userRoom.setUser(user);
         userRoom.setRoom(room);
-
+        userRoom.setStatus(1);
         userRoomRepository.save(userRoom);
     }
 
