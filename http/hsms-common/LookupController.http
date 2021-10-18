@@ -35,3 +35,14 @@ Authorization: Bearer {{access_token}}
 GET http://localhost:9710/v1/setup/lookup-active/all
 Accept: application/json
 Authorization: Bearer {{access_token}}
+
+### active lookup list
+GET http://localhost:9710/v1/setup/lookup-active
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
+### lookup list
+GET http://localhost:9710/v1/setup/lookuplist
+Accept: application/json
+Authorization: Bearer {{access_token}}
+

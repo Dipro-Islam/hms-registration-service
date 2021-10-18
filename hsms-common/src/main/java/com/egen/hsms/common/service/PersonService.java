@@ -1,22 +1,37 @@
 package com.egen.hsms.common.service;
 
+import com.egen.hsms.common.controller.EmployeeController;
+import com.egen.hsms.common.dto.FileInfoDto;
 import com.egen.hsms.common.dto.PersonDto;
-import com.egen.hsms.common.entity.Person;
-import com.egen.hsms.common.entity.QPerson;
+import com.egen.hsms.common.dto.ResourceBucketDto;
+import com.egen.hsms.common.dto.ResourceBucketRequestDto;
+import com.egen.hsms.common.entity.*;
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.proxy.ResourceBucketServiceProxy;
 import com.egen.hsms.common.repository.PersonRepository;
+import com.egen.hsms.common.repository.ResourceBucketRepository;
 import com.egen.hsms.utill.common.DateUtility;
 import com.egen.hsms.utill.common.ObjectUtils;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import org.modelmapper.ModelMapper;
+import org.modelmapper.PropertyMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
 import javax.persistence.EntityManager;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -25,22 +40,36 @@ import java.util.stream.Collectors;
 @Service
 public class PersonService {
     
+    private static final Logger logger = LoggerFactory.getLogger(EmployeeController.class);
     private final PersonRepository personRepository;
     private final EntityManager entityManager;
+    private final ResourceBucketServiceProxy resourceBucketServiceProxy;
+    private final ResourceBucketRepository resourceBucketRepository;
     
     @Autowired
     public PersonService(PersonRepository personRepository,
-                         EntityManager entityManager) {
+                         EntityManager entityManager,
+                         ResourceBucketServiceProxy resourceBucketServiceProxy,
+                         ResourceBucketRepository resourceBucketRepository) {
         this.personRepository = personRepository;
         this.entityManager = entityManager;
+        this.resourceBucketServiceProxy = resourceBucketServiceProxy;
+        this.resourceBucketRepository = resourceBucketRepository;
     }
-    
     
     public void createPerson(PersonDto personDto) {
         Person person = new ModelMapper().map(personDto, Person.class);
         person.setStatus(ObjectUtils
                              .requireNonNullElse(personDto.getStatus(), 1));
-        personRepository.save(person);
+        Person savedPerson =personRepository.save(person);
+        PersonDto personDtoTemp = new PersonDto();
+        personDtoTemp.setId(savedPerson.getId());
+    
+        ResourceBucket resourceBucket= resourceBucketRepository.findByEmployeeIdAndResourceBucketCategoryName(
+            savedPerson.getId(), ResourceCategoryConstants.EmployeeProfilePicture).get(0);
+        resourceBucket.setFileStatus(ResourceStatusConstants.Saved);
+        resourceBucketRepository.save(resourceBucket);
+        
     }
     
     public PersonDto getPersonById(Long id) {
@@ -165,6 +194,48 @@ public class PersonService {
         PersonDto personDto= new ModelMapper().map(person, PersonDto.class);
         personDto.setJoinDate(DateUtility.getDateStringByPattern(person.getJoinDate(), "dd/MM/yyyy"));
         return personDto;
+    }
+    
+    public void employeeProfileImageSave(MultipartFile file, Long employeeId) {
+        ResourceBucketRequestDto resourceBucketRequestDto = new ResourceBucketRequestDto(
+            employeeId, null, ResourceCategoryConstants.EmployeeProfilePicture);
+        ObjectMapper objectMapper = new ObjectMapper();
+        String resourceBucketRequestDtoStr;
+        try {
+            resourceBucketRequestDtoStr = objectMapper.writeValueAsString(resourceBucketRequestDto);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException("error");
+        }
+        
+        ResponseEntity<?> o =  this.resourceBucketServiceProxy.employeeProfileImageSave(file, resourceBucketRequestDtoStr);
+        LinkedHashMap<String, Object> lhm = (LinkedHashMap<String, Object>)o.getBody();
+        if((Boolean)lhm.get("Status")){
+            FileInfoDto fileInfoDto = objectMapper.convertValue(lhm.get("Data"), FileInfoDto.class);
+            ResourceBucket resourceBucket = new ResourceBucket();
+            resourceBucket.setFileNameWithoutExt(fileInfoDto.getFileNameWithoutExt());
+            resourceBucket.setFileExt(fileInfoDto.getFileExt());
+            resourceBucket.setFileRootLocation(fileInfoDto.getFileRootPath());
+            resourceBucket.setFileRelativeLocation(fileInfoDto.getFileRelativePath());
+            resourceBucket.setFileStatus(ResourceStatusConstants.Draft);
+            resourceBucket.setResourceBucketCategory(new ResourceBucketCategory(fileInfoDto.getFileCategory()));
+            resourceBucketRepository.save(resourceBucket);
+        }
+    }
+    
+    public byte[] employeeProfileImageGet(Long employeeId) {
+        
+        ResourceBucket resourceBucket = resourceBucketRepository.findByEmployeeIdAndResourceBucketCategoryName(
+            employeeId, ResourceCategoryConstants.PatientProfilePicture).get(0);
+        if(Objects.nonNull(resourceBucket)){
+            FileInfoDto fileInfoDto=new FileInfoDto(resourceBucket.getFileRootLocation(),
+                            resourceBucket.getFileRelativeLocation(),
+                            resourceBucket.getFileNameWithoutExt(),
+                            resourceBucket.getFileExt(),
+                            resourceBucket.getResourceBucketCategoryName(),
+                            null);
+            return this.resourceBucketServiceProxy.employeeProfileImageGet(fileInfoDto);
+        }
+        throw new NotFoundException("resource not found");
     }
     
 }
