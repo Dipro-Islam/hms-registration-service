@@ -305,4 +305,8 @@ public class Person extends Auditable<String>{
     private Integer status;
 
 
+    @Column(name = "profile_image_file_id")
+    private Integer profileImageFileId;
+
+
 }

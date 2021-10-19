@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.multipart.MultipartFile;
 
-@FeignClient(value = "resource-service",  fallbackFactory  = ResourceBucketServiceFallbackFactory.class,
+@FeignClient(value = "resourse-service",  fallbackFactory  = ResourceBucketServiceFallbackFactory.class,
 	configuration = ResourceBucketServiceProxyConfiguration.class)
 public interface ResourceBucketServiceProxy {
 	
