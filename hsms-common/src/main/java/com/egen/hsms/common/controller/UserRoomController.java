@@ -92,6 +92,7 @@ public class UserRoomController {
             logger.warn("{}", e.getMessage());
             return responseFactory.badRequest(e.getMessage());
         }  catch (Exception e) {
+            e.printStackTrace();
             logger.error("Error in User Room {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
