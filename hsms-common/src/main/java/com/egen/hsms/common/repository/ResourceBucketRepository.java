@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.querydsl.QuerydslPredicateExecutor;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigInteger;
 import java.util.List;
 
 @Repository
@@ -14,12 +15,6 @@ public interface ResourceBucketRepository extends JpaRepository<ResourceBucket, 
 	QuerydslPredicateExecutor<ResourceBucket> {
 	
 	Page<ResourceBucket> findAll(Pageable pageable);
+	List<ResourceBucket> findByIdAndResourceBucketCategoryName(BigInteger id, String category);
 	
-	ResourceBucket findByFileNameWithoutExt(String fileNameWithoutExt);
-	
-	List<ResourceBucket> findByPatientIdAndResourceBucketCategoryName(Long patientId, String category);
-	
-	List<ResourceBucket> findByIdAndResourceBucketCategoryName(Integer id, String category);
-	
-	List<ResourceBucket> findByEmployeeIdAndResourceBucketCategoryName(Long employeeId, String category);
 }

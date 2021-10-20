@@ -2,8 +2,10 @@ package com.egen.hsms.registration.dto;
 
 import lombok.*;
 
+import javax.persistence.Column;
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
+import java.math.BigInteger;
 
 @Getter
 @Setter
@@ -21,4 +23,6 @@ public class RegistrationDto {
     private RegistrationContactDto registrationContactDto;
     private RegistrationEmergencyContactDto registrationEmergencyContactDto;
     private Integer status;
+    
+
 }

@@ -7,4 +7,5 @@ public class ResourceCategoryConstants {
 	public static final String PatientTestReport = "PatientTestReport";
 	
 	public static final String EmployeeProfilePicture = "EmployeeProfilePicture";
+	public static final String EmployeeSignature = "EmployeeSignature";
 }

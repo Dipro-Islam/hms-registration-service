@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 import javax.persistence.*;
+import java.math.BigInteger;
 import java.util.Date;
 
 @Entity
@@ -304,9 +305,10 @@ public class Person extends Auditable<String>{
     @Column(name = "status")
     private Integer status;
 
-
     @Column(name = "profile_image_file_id")
-    private Integer profileImageFileId;
-
+    private BigInteger profileImageFileId;
+    
+    @Column(name = "signature_file_id")
+    private BigInteger signatureFileId;
 
 }

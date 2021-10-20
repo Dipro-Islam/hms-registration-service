@@ -5,6 +5,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import javax.validation.constraints.NotEmpty;
+import java.math.BigInteger;
 
 @Getter
 @Setter
@@ -52,5 +53,6 @@ public class PersonDto {
     
     private Integer status;
     
-    private Integer profileImageFileId;
+    private BigInteger profileImageFileId;
+    private BigInteger signatureFileId;
 }

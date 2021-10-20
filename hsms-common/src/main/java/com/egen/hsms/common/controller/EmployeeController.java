@@ -52,6 +52,7 @@ public class EmployeeController {
             personService.createPerson(personDto);
             return responseFactory.saveResponse("employee save success");
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error("Error in employee save {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
@@ -141,6 +142,19 @@ public class EmployeeController {
         @RequestPart(value = "file") MultipartFile file) {
         try {
             return responseFactory.getResponse(personService.employeeProfileImageSave(file));
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+    
+    @PostMapping("/setup/employee-signature")
+    @PreAuthorize("hasRole('ROLE_VIEW_EMPLOYEE')")
+    public ResponseEntity<?> employeeSignatureSave(
+        @RequestPart(value = "file") MultipartFile file) {
+        try {
+            return responseFactory.getResponse(personService.employeeSignatureSave(file));
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());

@@ -15,6 +15,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
 
@@ -232,5 +233,18 @@ public class RegistrationController {
             return responseFactory.errorResponse("Error", e);
         }
     }
-
+    
+    @PostMapping("/profile-image")
+    @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
+    public ResponseEntity<?> patientProfileImageSave(
+        @RequestPart(value = "file") MultipartFile file) {
+        try {
+            return responseFactory.getResponse(registrationService.patientProfileImageSave(file));
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+    
 }

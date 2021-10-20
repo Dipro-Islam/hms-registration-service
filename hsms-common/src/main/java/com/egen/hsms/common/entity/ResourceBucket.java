@@ -5,6 +5,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import javax.persistence.*;
+import java.math.BigInteger;
 
 @Entity
 @Getter
@@ -16,7 +17,7 @@ public class ResourceBucket extends Auditable<String> {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "id")
-	private Integer id;
+	private BigInteger id;
 	
 	@Column(name = "file_root_location")
 	private String fileRootLocation;
@@ -32,12 +33,6 @@ public class ResourceBucket extends Auditable<String> {
 	
 	@Column(name = "file_status")
 	private String fileStatus;
-	
-	@Column(name = "employee_id")
-	private Long employeeId;
-	
-	@Column(name = "patient_id")
-	private Long patientId;
 	
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "file_category", nullable = false)

@@ -1,10 +1,12 @@
 package com.egen.hsms.registration.service;
 
 import com.egen.hsms.common.entity.Department;
+import com.egen.hsms.common.entity.ResourceCategoryConstants;
 import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.repository.UserRepository;
+import com.egen.hsms.common.service.ResourceBucketService;
 import com.egen.hsms.registration.dto.*;
 import com.egen.hsms.registration.entity.QRegistration;
 import com.egen.hsms.registration.entity.Registration;
@@ -24,12 +26,14 @@ import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ResourceUtils;
+import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.math.BigInteger;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -45,39 +49,36 @@ public class RegistrationService {
     private final RegistrationRepository registrationRepository;
     private final DepartmentRepository departmentRepository;
     private final UserRepository userRepository;
+    private final ResourceBucketService resourceBucketService;
     
     @Autowired
     public RegistrationService(EntityManager entityManager,
                                RegistrationRepository registrationRepository,
                                DepartmentRepository departmentRepository,
-                               UserRepository userRepository) {
+                               UserRepository userRepository,
+                               ResourceBucketService resourceBucketService) {
         this.entityManager = entityManager;
         this.registrationRepository = registrationRepository;
         this.departmentRepository = departmentRepository;
         this.userRepository = userRepository;
+        this.resourceBucketService = resourceBucketService;
     }
     
-    
     public String saveRegistration(RegistrationDto registrationDto) {
-        
         Registration registration = getRegistration(registrationDto);
-        
-        Long serviceUnitId = ObjectUtils.defaultIfNull(
-            registrationDto.getRegistrationBasicDto().getServiceId());
+        Long serviceUnitId = ObjectUtils.defaultIfNull(registrationDto.getRegistrationBasicDto().getServiceId());
         if(!Objects.isNull(serviceUnitId)){
             Department department = departmentRepository.findById(serviceUnitId).get();
             registration.setServiceId(department.getId());
             registration.setServiceName(department.getDepartmentName());
         }
         registration.setRegDate(new Date());
-        
         registration = registrationRepository.save(registration);
         registration.setPatientUid(getNewRegistrationNumber(
             registrationDto.getRegistrationBasicDto().getDob(), registration.getId()));
         registrationRepository.save(registration);
         //@TODO we need separate function for generate unique patient id/patientUid
         return registration.getPatientUid();
-        
     }
     
     public String savePatientTicketCounter(PatientTicketCounterDto patientTicketCounterDto) {
@@ -320,6 +321,8 @@ public class RegistrationService {
                 registrationDto.getRegistrationBasicDto().getServiceId()));
             registration.setServiceName(ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationBasicDto().getServiceName()));
+            registration.setProfileImageFileId(ObjectUtils.defaultIfNull(
+                registrationDto.getRegistrationBasicDto().getProfileImageFileId()));
         }
         
         if(Objects.nonNull(registrationDto.getRegistrationOtherDto())) {
@@ -415,6 +418,7 @@ public class RegistrationService {
         registrationBasicDto.setRegType(ObjectUtils.defaultIfNull(reg.getRegType()));
         registrationBasicDto.setServiceId(ObjectUtils.defaultIfNull(reg.getServiceId()));
         registrationBasicDto.setServiceName(ObjectUtils.defaultIfNull(reg.getServiceName()));
+        registrationBasicDto.setProfileImageFileId(ObjectUtils.defaultIfNull(reg.getProfileImageFileId()));
         
         RegistrationOtherDto registrationOtherDto = new RegistrationOtherDto();
         registrationOtherDto.setNationality(ObjectUtils.defaultIfNull(reg.getNationality()));
@@ -460,7 +464,6 @@ public class RegistrationService {
             .build();
     }
     
-    
     public String getNewRegistrationNumber(String date, Long id) {
         
         String year = date.substring(3,4); // Last two digit of year
@@ -478,7 +481,6 @@ public class RegistrationService {
             .append(id).toString();
         
     }
-
 
     public byte[] generateRegistrationSlip(String uid) throws JRException, IOException {
 
@@ -523,7 +525,8 @@ public class RegistrationService {
                 .orElseThrow(() -> new NotFoundException(String
                         .format("Lookup Map pk1 not found with id [%s]", userId)));
     }
-
-
-
+	   
+    public BigInteger patientProfileImageSave(MultipartFile file) {
+        return resourceBucketService.fileUpload(file,ResourceCategoryConstants.PatientProfilePicture);
+    }
 }

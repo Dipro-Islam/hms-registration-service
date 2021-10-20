@@ -7,6 +7,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import javax.persistence.*;
+import java.math.BigInteger;
 import java.util.Date;
 import java.util.UUID;
 
@@ -160,6 +161,9 @@ public class Registration extends Auditable<String> {
     
     @Column(name = "service_category")
     private Double serviceCategory;
+    
+    @Column(name = "profile_image_file_id")
+    private BigInteger profileImageFileId;
 
     
 }

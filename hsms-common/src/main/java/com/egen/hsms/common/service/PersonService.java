@@ -31,6 +31,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.persistence.EntityManager;
+import java.math.BigInteger;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Objects;
@@ -44,17 +45,17 @@ public class PersonService {
     private final PersonRepository personRepository;
     private final EntityManager entityManager;
     private final ResourceBucketServiceProxy resourceBucketServiceProxy;
-    private final ResourceBucketRepository resourceBucketRepository;
+    private final ResourceBucketService resourceBucketService;
     
     @Autowired
     public PersonService(PersonRepository personRepository,
                          EntityManager entityManager,
                          ResourceBucketServiceProxy resourceBucketServiceProxy,
-                         ResourceBucketRepository resourceBucketRepository) {
+                         ResourceBucketService resourceBucketService) {
         this.personRepository = personRepository;
         this.entityManager = entityManager;
         this.resourceBucketServiceProxy = resourceBucketServiceProxy;
-        this.resourceBucketRepository = resourceBucketRepository;
+        this.resourceBucketService = resourceBucketService;
     }
     
     public void createPerson(PersonDto personDto) {
@@ -64,11 +65,14 @@ public class PersonService {
         Person person = new ModelMapper().map(personDto, Person.class);
         person.setStatus(ObjectUtils.requireNonNullElse(personDto.getStatus(), 1));
         personRepository.save(person);
-    
-        ResourceBucket resourceBucket= resourceBucketRepository.findByIdAndResourceBucketCategoryName(
-            personDto.getProfileImageFileId(), ResourceCategoryConstants.EmployeeProfilePicture).get(0);
-        resourceBucket.setFileStatus(ResourceStatusConstants.Saved);
-        resourceBucketRepository.save(resourceBucket);
+        if(person.getProfileImageFileId() != null){
+            resourceBucketService.updateResourceBucket(
+                person.getProfileImageFileId(),ResourceCategoryConstants.EmployeeProfilePicture);
+        }
+        if(person.getSignatureFileId() != null){
+            resourceBucketService.updateResourceBucket(
+                person.getSignatureFileId(),ResourceCategoryConstants.EmployeeSignature);
+        }
         
     }
     
@@ -109,7 +113,6 @@ public class PersonService {
         });
     }
     
-    
     public Page<PersonDto> getAllActiveEmployee(
         Integer serviceUnitId,
         String jobTitle,
@@ -149,8 +152,6 @@ public class PersonService {
         return new PageImpl<PersonDto>(personDtoList, pageable, query.fetchCount()) ;
     }
     
-    
-    
     public Person getPerson(PersonDto personDto){
         Person person = new ModelMapper().map(personDto, Person.class);
         person.setSalutation(ObjectUtils.defaultIfNull(personDto.getSalutation()));
@@ -187,9 +188,9 @@ public class PersonService {
         person.setCardNo(ObjectUtils.defaultIfNull(personDto.getCardNo()));
         person.setStatus(ObjectUtils.requireNonNullElse(personDto.getStatus(),1));
         person.setProfileImageFileId(ObjectUtils.defaultIfNull(personDto.getProfileImageFileId()));
+        person.setSignatureFileId(ObjectUtils.defaultIfNull(personDto.getSignatureFileId()));
         return person;
     }
-    
     
     public PersonDto getPersonDto(Person person){
         PersonDto personDto= new ModelMapper().map(person, PersonDto.class);
@@ -197,50 +198,20 @@ public class PersonService {
         return personDto;
     }
     
-    public Integer employeeProfileImageSave(MultipartFile file) {
-        ResourceBucketRequestDto resourceBucketRequestDto = new ResourceBucketRequestDto(
-            ResourceCategoryConstants.EmployeeProfilePicture);
-        ObjectMapper objectMapper = new ObjectMapper();
-        String resourceBucketRequestDtoStr;
-        try {
-            resourceBucketRequestDtoStr = objectMapper.writeValueAsString(resourceBucketRequestDto);
-        } catch (JsonProcessingException e) {
-            throw new RuntimeException("error");
-        }
-        
-        ResponseEntity<?> o =  this.resourceBucketServiceProxy
-            .employeeProfileImageSave(file, resourceBucketRequestDtoStr);
-        LinkedHashMap<String, Object> lhm = (LinkedHashMap<String, Object>)o.getBody();
-        if((Boolean)lhm.get("Status")){
-            FileInfoDto fileInfoDto = objectMapper.convertValue(lhm.get("Data"), FileInfoDto.class);
-            ResourceBucket resourceBucket = new ResourceBucket();
-            resourceBucket.setFileNameWithoutExt(fileInfoDto.getFileNameWithoutExt());
-            resourceBucket.setFileExt(fileInfoDto.getFileExt());
-            resourceBucket.setFileRootLocation(fileInfoDto.getFileRootPath());
-            resourceBucket.setFileRelativeLocation(fileInfoDto.getFileRelativePath());
-            resourceBucket.setFileStatus(ResourceStatusConstants.Draft);
-            resourceBucket.setResourceBucketCategory(new ResourceBucketCategory(fileInfoDto.getFileCategory()));
-            ResourceBucket resourceBucketSaved =resourceBucketRepository.save(resourceBucket);
-            return resourceBucketSaved.getId();
-        }else{
-            throw new RuntimeException("error");
-        }
+    public BigInteger employeeProfileImageSave(MultipartFile file) {
+        return resourceBucketService.fileUpload(file,ResourceCategoryConstants.EmployeeProfilePicture);
+    }
+    
+    public BigInteger employeeSignatureSave(MultipartFile file) {
+        return resourceBucketService.fileUpload(file,ResourceCategoryConstants.EmployeeSignature);
     }
     
     public byte[] employeeProfileImageGet(Long employeeId) {
-        
-        ResourceBucket resourceBucket = resourceBucketRepository.findByEmployeeIdAndResourceBucketCategoryName(
-            employeeId, ResourceCategoryConstants.PatientProfilePicture).get(0);
-        if(Objects.nonNull(resourceBucket)){
-            FileInfoDto fileInfoDto=new FileInfoDto(resourceBucket.getFileRootLocation(),
-                            resourceBucket.getFileRelativeLocation(),
-                            resourceBucket.getFileNameWithoutExt(),
-                            resourceBucket.getFileExt(),
-                            resourceBucket.getResourceBucketCategoryName(),
-                            null);
-            return this.resourceBucketServiceProxy.employeeProfileImageGet(fileInfoDto);
+        Optional<Person> personOptional = personRepository.findById(employeeId);
+        if(!personOptional.isPresent()) {
+            throw new NotFoundException(String.format("Person not found"));
         }
-        throw new NotFoundException("resource not found");
+        return resourceBucketService.getFile(personOptional.get().getProfileImageFileId());
     }
     
 }

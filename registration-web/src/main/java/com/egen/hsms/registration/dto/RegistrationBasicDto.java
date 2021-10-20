@@ -5,6 +5,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import javax.validation.constraints.*;
+import java.math.BigInteger;
 
 @Getter
 @Setter
@@ -43,6 +44,7 @@ public class RegistrationBasicDto {
     
     private Long serviceId;
     private String serviceName;
-
+    
+    private BigInteger profileImageFileId;
     
 }

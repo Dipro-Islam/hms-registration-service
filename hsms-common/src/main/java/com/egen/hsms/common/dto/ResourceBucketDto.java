@@ -2,6 +2,8 @@ package com.egen.hsms.common.dto;
 
 import lombok.*;
 
+import java.math.BigInteger;
+
 @Getter
 @Setter
 @ToString
@@ -9,14 +11,12 @@ import lombok.*;
 @AllArgsConstructor
 public class ResourceBucketDto {
 	
-	private Integer id;
+	private BigInteger id;
 	private String fileRootLocation;
 	private String fileRelativeLocation;
 	private String fileNameWithoutExt;
 	private String fileExt;
 	private String fileStatus;
-	private Long employeeId;
-	private Long patientId;
 	private ResourceBucketCategoryDto resourceBucketCategory;
 	private String resourceBucketCategoryName;
 	
