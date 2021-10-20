@@ -19,5 +19,7 @@ public interface ResourceBucketRepository extends JpaRepository<ResourceBucket, 
 	
 	List<ResourceBucket> findByPatientIdAndResourceBucketCategoryName(Long patientId, String category);
 	
+	List<ResourceBucket> findByIdAndResourceBucketCategoryName(Integer id, String category);
+	
 	List<ResourceBucket> findByEmployeeIdAndResourceBucketCategoryName(Long employeeId, String category);
 }

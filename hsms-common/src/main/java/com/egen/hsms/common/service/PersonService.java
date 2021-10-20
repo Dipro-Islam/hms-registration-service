@@ -58,15 +58,15 @@ public class PersonService {
     }
     
     public void createPerson(PersonDto personDto) {
+        if(Objects.isNull(personDto.getProfileImageFileId())){
+            throw new RuntimeException("upload a profile image first");
+        }
         Person person = new ModelMapper().map(personDto, Person.class);
-        person.setStatus(ObjectUtils
-                             .requireNonNullElse(personDto.getStatus(), 1));
-        Person savedPerson =personRepository.save(person);
-        PersonDto personDtoTemp = new PersonDto();
-        personDtoTemp.setId(savedPerson.getId());
+        person.setStatus(ObjectUtils.requireNonNullElse(personDto.getStatus(), 1));
+        personRepository.save(person);
     
-        ResourceBucket resourceBucket= resourceBucketRepository.findByEmployeeIdAndResourceBucketCategoryName(
-            savedPerson.getId(), ResourceCategoryConstants.EmployeeProfilePicture).get(0);
+        ResourceBucket resourceBucket= resourceBucketRepository.findByIdAndResourceBucketCategoryName(
+            personDto.getProfileImageFileId(), ResourceCategoryConstants.EmployeeProfilePicture).get(0);
         resourceBucket.setFileStatus(ResourceStatusConstants.Saved);
         resourceBucketRepository.save(resourceBucket);
         
@@ -186,6 +186,7 @@ public class PersonService {
         person.setPlaceOfBirth(ObjectUtils.defaultIfNull(personDto.getPlaceOfBirth()));
         person.setCardNo(ObjectUtils.defaultIfNull(personDto.getCardNo()));
         person.setStatus(ObjectUtils.requireNonNullElse(personDto.getStatus(),1));
+        person.setProfileImageFileId(ObjectUtils.defaultIfNull(personDto.getProfileImageFileId()));
         return person;
     }
     
@@ -196,9 +197,9 @@ public class PersonService {
         return personDto;
     }
     
-    public void employeeProfileImageSave(MultipartFile file, Long employeeId) {
+    public Integer employeeProfileImageSave(MultipartFile file) {
         ResourceBucketRequestDto resourceBucketRequestDto = new ResourceBucketRequestDto(
-            employeeId, null, ResourceCategoryConstants.EmployeeProfilePicture);
+            ResourceCategoryConstants.EmployeeProfilePicture);
         ObjectMapper objectMapper = new ObjectMapper();
         String resourceBucketRequestDtoStr;
         try {
@@ -207,7 +208,8 @@ public class PersonService {
             throw new RuntimeException("error");
         }
         
-        ResponseEntity<?> o =  this.resourceBucketServiceProxy.employeeProfileImageSave(file, resourceBucketRequestDtoStr);
+        ResponseEntity<?> o =  this.resourceBucketServiceProxy
+            .employeeProfileImageSave(file, resourceBucketRequestDtoStr);
         LinkedHashMap<String, Object> lhm = (LinkedHashMap<String, Object>)o.getBody();
         if((Boolean)lhm.get("Status")){
             FileInfoDto fileInfoDto = objectMapper.convertValue(lhm.get("Data"), FileInfoDto.class);
@@ -218,7 +220,10 @@ public class PersonService {
             resourceBucket.setFileRelativeLocation(fileInfoDto.getFileRelativePath());
             resourceBucket.setFileStatus(ResourceStatusConstants.Draft);
             resourceBucket.setResourceBucketCategory(new ResourceBucketCategory(fileInfoDto.getFileCategory()));
-            resourceBucketRepository.save(resourceBucket);
+            ResourceBucket resourceBucketSaved =resourceBucketRepository.save(resourceBucket);
+            return resourceBucketSaved.getId();
+        }else{
+            throw new RuntimeException("error");
         }
     }
     

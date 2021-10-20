@@ -138,11 +138,9 @@ public class EmployeeController {
     @PostMapping("/setup/employee-profile-image")
     @PreAuthorize("hasRole('ROLE_VIEW_EMPLOYEE')")
     public ResponseEntity<?> employeeProfileImageSave(
-        @RequestPart(value = "file") MultipartFile file,
-        @RequestPart(value = "employeeId") Long employeeId) {
+        @RequestPart(value = "file") MultipartFile file) {
         try {
-            personService.employeeProfileImageSave(file, employeeId);
-            return responseFactory.getResponse(null);
+            return responseFactory.getResponse(personService.employeeProfileImageSave(file));
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());

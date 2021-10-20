@@ -8,8 +8,6 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ResourceBucketRequestDto {
-	
-	private Long employeeId;
-	private Long patientId;
+
 	private String categoryName;
 }

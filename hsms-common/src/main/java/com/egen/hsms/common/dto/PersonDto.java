@@ -51,4 +51,6 @@ public class PersonDto {
     private String cardNo;
     
     private Integer status;
+    
+    private Integer profileImageFileId;
 }
