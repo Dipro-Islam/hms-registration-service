@@ -1,5 +1,6 @@
 package com.egen.hsms.registration.repository;
 
+import com.egen.hsms.registration.dto.AppointedPatientSummary;
 import com.egen.hsms.registration.dto.view.PatientAppointmentDto;
 import com.egen.hsms.registration.dto.view.PatientQueueRoomStatusDto;
 import com.egen.hsms.registration.entity.PatientAppointment;
@@ -33,7 +34,7 @@ public interface PatientAppointmentRepository extends JpaRepository<PatientAppoi
 //    List<PatientAppointment> findAllByAppointmentDateIsBetween(Date startDate, Date endDate);
 
 
-    @Query(value = "from PatientAppointment pa where pa.appointmentDate BETWEEN :startDate AND :endDate AND pa.serviceUnitId=:serviceUnitId AND pa.roomId=:roomId")
+    @Query(value = "from PatientAppointment pa where pa.appointmentDate BETWEEN :startDate AND :endDate AND pa.department.id=:serviceUnitId AND pa.room.id=:roomId")
     public List<PatientAppointment> getAllBetweenDateAndServiceUnitAndRoomId(@Param("startDate") Date startDate,
                                                        @Param("endDate") Date endDate,
                                                        @Param("serviceUnitId") Long serviceUnitId,
@@ -46,7 +47,7 @@ public interface PatientAppointmentRepository extends JpaRepository<PatientAppoi
             "group by rm.room_pk_no", nativeQuery = true)
     List<PatientQueueRoomStatusDto> getPatientQueueRoomStatus();
 
-    @Query("select reg from PatientAppointment pa join Registration reg on pa.patientId=reg.id join Room rm on pa.roomId=rm.id")
+    @Query("select reg from PatientAppointment pa join Registration reg on pa.patientId=reg.id join Room rm on pa.room.id=rm.id")
     List<Registration> getAllAppointedPatientList(Pageable pageable);
 
     @Query(value = "select app.patient_pk_no appointmentId, app.patient_pk_no patientId, app.patient_uid patientUid,\n" +
@@ -69,6 +70,13 @@ public interface PatientAppointmentRepository extends JpaRepository<PatientAppoi
             "join ssa_serviceunit ser on app.su_pk_no=ser.su_pk_no\n" +
             "", nativeQuery = true)
     List<PatientAppointmentDto> getAppointedPatientListByStatus();
+    
+    @Query("SELECT new com.egen.hsms.registration.dto.AppointedPatientSummary(count(p), p.department.departmentName, p.room.roomUid) "
+            + " FROM PatientAppointment p "
+            + " where p.status = 1 and appointStatus=1 and date(p.appointmentDate)=CURRENT_DATE"
+            + " GROUP BY p.department.departmentName, p.room.roomUid"
+            + " ORDER BY p.department.departmentName, p.room.roomUid")
+    List<AppointedPatientSummary> findAppointedPatientSummaryByDepartmentAndRoom();
 
 
 }

@@ -6,18 +6,16 @@ import com.egen.hsms.registration.dto.PatientAppointmentSearchDto;
 import com.egen.hsms.registration.service.PatientAppointmentService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import javax.validation.Valid;
 
 
 @RestController
-@RequestMapping(path = "/v1/registration/patient-appointment", produces = {"application/json"})
+@RequestMapping(path = "/v1/registration/appointment", produces = {"application/json"})
 public class PatientAppointmentController {
 
     private static final Logger logger = LoggerFactory.getLogger(PatientAppointmentController.class);
@@ -25,7 +23,7 @@ public class PatientAppointmentController {
     private final ApiResponseEntityFactory responseFactory;
     private final PatientAppointmentService patientAppointmentService;
 
-    @Autowired
+    
     public PatientAppointmentController(ApiResponseEntityFactory responseFactory,
                                         PatientAppointmentService patientAppointmentService) {
         this.responseFactory = responseFactory;
@@ -34,7 +32,7 @@ public class PatientAppointmentController {
 
 
     @PostMapping("/add-to-queue")
-    public ResponseEntity<?> addPatientToQueue(@Valid @RequestBody PatientAddedQueueDto queueDto) {
+    public ResponseEntity<Object> addPatientToQueue(@Valid @RequestBody PatientAddedQueueDto queueDto) {
 
         try {
             logger.info("Adding patient {} to queue ", queueDto.getPatientUid());
@@ -55,7 +53,7 @@ public class PatientAppointmentController {
 
     @GetMapping("/queue-room-status")
     // TODO: need to authorization validation
-    public ResponseEntity<?> getPatientQueueRoomStatus() {
+    public ResponseEntity<Object> getPatientQueueRoomStatus() {
 
         try {
             return responseFactory.getResponse(patientAppointmentService
@@ -146,7 +144,6 @@ public class PatientAppointmentController {
                     .searchAppointedPatientList(startDate, endDate,
                             patientUid, departmentId, phoneNumber, page, size));
         } catch (Exception e) {
-            e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
@@ -163,11 +160,22 @@ public class PatientAppointmentController {
             return responseFactory.getResponse(patientAppointmentService
                     .searchPatientAppointmentList(appointmentSearchDto));
         } catch (Exception e) {
-            e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
 
+    }
+    
+    @GetMapping("/docktor-desk")
+    public ResponseEntity<Object> appointedPatientSummary(){
+    	
+    	try {
+    		return responseFactory.getResponse(patientAppointmentService.findRoomwisePatient());
+    	} catch (Exception e) {
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    	
     }
 
 }

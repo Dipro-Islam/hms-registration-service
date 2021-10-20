@@ -1,14 +1,14 @@
 package com.egen.hsms.registration.entity;
 
 import com.egen.hsms.common.entity.Auditable;
+import com.egen.hsms.common.entity.Department;
+import com.egen.hsms.common.entity.Room;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-
 import javax.persistence.*;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.Date;
 
 @Entity
@@ -41,11 +41,13 @@ public class PatientAppointment extends Auditable<String> {
     @Column(name = "patient_uid")
     private String patientUid;
 
-    @Column(name = "su_pk_no")
-    private Long serviceUnitId;
+    @ManyToOne
+    @JoinColumn(name = "su_pk_no")
+    private Department department;
 
-    @Column(name = "room_pk_no")
-    private Long roomId;
+    @ManyToOne
+    @JoinColumn(name = "room_pk_no")
+    private Room room;
 
     @Column(name = "priority_lup_pk_no")
     private Long priorityLookupId;
