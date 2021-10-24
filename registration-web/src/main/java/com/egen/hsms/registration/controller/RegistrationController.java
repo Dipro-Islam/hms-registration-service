@@ -13,6 +13,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -38,13 +39,12 @@ public class RegistrationController {
 
     @PostMapping()
     @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
-    public ResponseEntity<?> saveRegistration(
+    public ResponseEntity<?> save(
             @Valid @RequestBody RegistrationDto registrationDto) {
         try {
             String uid = registrationService.saveRegistration(registrationDto);
             return responseFactory.saveResponse(uid);
         } catch (Exception e) {
-            e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
@@ -52,7 +52,7 @@ public class RegistrationController {
 
     @PutMapping("/uid/{uid}")
     @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
-    public ResponseEntity<?> updateRegistrationByUid(@PathVariable String uid,
+    public ResponseEntity<?> update(@PathVariable String uid,
                                                      @Valid @RequestBody RegistrationDto registrationDto) {
 
         try {
@@ -69,7 +69,6 @@ public class RegistrationController {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
@@ -78,7 +77,7 @@ public class RegistrationController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
-    public ResponseEntity<?> deletePatient(@PathVariable("id") Long id) {
+    public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
         try {
             registrationService.changePatientStatusByUid(id);
@@ -142,7 +141,7 @@ public class RegistrationController {
 
     @PostMapping("/search-patient")
     @PreAuthorize("hasRole('ROLE_VIEW_REGISTRATION')")
-    public ResponseEntity<?> searchPatientRegistrationList(@RequestBody RegistrationSearchDto searchDto) {
+    public ResponseEntity<?> search(@RequestBody RegistrationSearchDto searchDto) {
 
         try {
             logger.info("RegistrationSearchDto: {}", searchDto);
@@ -194,6 +193,7 @@ public class RegistrationController {
     }
 
     @GetMapping("/search/{uid}")
+    @Secured("authenticated")
     public ResponseEntity<?> getRegistrationByUid(@PathVariable String uid) {
         try {
             logger.info("Searching registration by uid: {} ", uid);
@@ -203,7 +203,6 @@ public class RegistrationController {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound();
         } catch (Exception e) {
-            e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
@@ -211,10 +210,10 @@ public class RegistrationController {
 
 
     @GetMapping("/download-slip/{uid}")
+    @Secured("authenticated")
     public ResponseEntity<?> getRegistrationSlip(@PathVariable String uid) {
         try {
             logger.info("Searching registration by uid: {} ", uid);
-
 
             byte[] exportedReport = registrationService.generateRegistrationSlip(uid);
             HttpHeaders headers = new HttpHeaders();
@@ -228,20 +227,18 @@ public class RegistrationController {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound();
         } catch (Exception e) {
-            e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
     
     @PostMapping("/profile-image")
-    @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
-    public ResponseEntity<?> patientProfileImageSave(
+    @PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
+    public ResponseEntity<?> save(
         @RequestPart(value = "file") MultipartFile file) {
         try {
             return responseFactory.getResponse(registrationService.patientProfileImageSave(file));
         } catch (Exception e) {
-            e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }

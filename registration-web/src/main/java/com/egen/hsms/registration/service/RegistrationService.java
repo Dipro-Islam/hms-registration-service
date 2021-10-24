@@ -66,13 +66,13 @@ public class RegistrationService {
     
     public String saveRegistration(RegistrationDto registrationDto) {
         Registration registration = getRegistration(registrationDto);
-        Long serviceUnitId = ObjectUtils.defaultIfNull(registrationDto.getRegistrationBasicDto().getServiceId());
+        Long serviceUnitId = ObjectUtils.defaultIfNull(registrationDto.getRegistrationBasicDto().getServiceId());//what is important for this check
         if(!Objects.isNull(serviceUnitId)){
             Department department = departmentRepository.findById(serviceUnitId).get();
             registration.setServiceId(department.getId());
             registration.setServiceName(department.getDepartmentName());
         }
-        registration.setRegDate(new Date());
+        registration.setRegDate(new Date());//in entity it already define new date then why we need this
         registration = registrationRepository.save(registration);
         registration.setPatientUid(getNewRegistrationNumber(
             registrationDto.getRegistrationBasicDto().getDob(), registration.getId()));
@@ -294,8 +294,7 @@ public class RegistrationService {
     public Registration getRegistration(RegistrationDto registrationDto){
         
         Registration registration = new ModelMapper().map(registrationDto, Registration.class);
-        registration.setId(ObjectUtils.defaultIfNull(
-            registrationDto.getId()));
+        registration.setId(ObjectUtils.defaultIfNull(registrationDto.getId()));
         if(Objects.nonNull(registrationDto.getRegistrationBasicDto())) {
             registration.setPatientName(ObjectUtils.defaultIfNull(
                 registrationDto.getRegistrationBasicDto().getPatientName()));
@@ -465,18 +464,14 @@ public class RegistrationService {
     }
     
     public String getNewRegistrationNumber(String date, Long id) {
-        
-        String year = date.substring(3,4); // Last two digit of year
+        //Why not use calendar date
+        String pdate = date.replaceAll(date, "/"); // Last two digit of year
         String month = date.substring(6,7); // two digit of month
         String day = date.substring(9,10); // two digit of day
         return new StringBuilder()
-            .append("01")
+            .append("01")//later this one should be id of patient hospital
             .append("-")
-            .append(year)
-            .append("-")
-            .append(month)
-            .append("-")
-            .append(day)
+            .append(pdate)
             .append("-")
             .append(id).toString();
         
