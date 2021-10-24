@@ -35,9 +35,13 @@ public class PatientAppointment extends Auditable<String> {
     @Column(name = "doctor_person_pk_no")
     private Long doctorPersonId;
 
-    @Column(name = "patient_pk_no")
+    @ManyToOne
+    @JoinColumn(name = "patient_pk_no")
+    private Registration registration;
+    
+    @Column(name = "patient_pk_no", insertable = false, updatable = false)
     private Long patientId;
-
+    
     @Column(name = "patient_uid")
     private String patientUid;
 
@@ -48,6 +52,9 @@ public class PatientAppointment extends Auditable<String> {
     @ManyToOne
     @JoinColumn(name = "room_pk_no")
     private Room room;
+    
+    @Column(name = "room_pk_no", insertable = false, updatable = false)
+    private Long roomId;
 
     @Column(name = "priority_lup_pk_no")
     private Long priorityLookupId;

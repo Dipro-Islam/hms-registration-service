@@ -1,6 +1,7 @@
 package com.egen.hsms.registration.service;
 
 import com.egen.hsms.common.dto.DoctorRoom;
+import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.RoomRepository;
 import com.egen.hsms.registration.dto.AppointedPatientSummary;
@@ -8,6 +9,7 @@ import com.egen.hsms.registration.dto.DoctorDeskPayload;
 import com.egen.hsms.registration.dto.PatientAddedQueueDto;
 import com.egen.hsms.registration.dto.PatientAppointmentSearchDto;
 import com.egen.hsms.registration.dto.RegistrationDto;
+import com.egen.hsms.registration.dto.view.AppointedPatientView;
 import com.egen.hsms.registration.dto.view.PatientAppointmentDto;
 import com.egen.hsms.registration.dto.view.PatientQueueRoomStatusDto;
 import com.egen.hsms.registration.entity.*;
@@ -16,6 +18,7 @@ import com.egen.hsms.registration.repository.RegistrationRepository;
 import com.egen.hsms.security.model.CurrentUser;
 import com.egen.hsms.security.model.CurrentUserProvider;
 import com.egen.hsms.utill.common.DateUtility;
+import com.egen.hsms.utill.common.ListUtil;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
@@ -345,5 +348,26 @@ public class PatientAppointmentService {
     		
     }
     
+    
+    public List<AppointedPatientView> searchByRoom(Long roomId, Integer page, Integer size) {
+        CurrentUser currentUser = currentUserProvider.getCurrentUser();
+        log.info("user room : {}", currentUser.getRooms());
+        
+        //todo cheack if this doctor have this room
+        List<Room> roomList = roomRepository.findByRoomUidIn(currentUser.getRooms());
+        List<Long> roomIdList = roomList.stream().map(r -> r.getId()).collect(Collectors.toList());
+        
+        if(!ListUtil.isInList(roomIdList, roomId)){
+            throw new RuntimeException("Doctor do not have access to this room id "+roomId);
+        }
+        
+        Date startDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.now(), LocalTime.parse("00:00:00")));
+        Date endDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.now(), LocalTime.parse("23:59:59")));
+        
+        List<AppointedPatientView> patientAppointmentList = patientAppointmentRepository.findAppointedByRoomId(startDate, endDate, roomId);
+        
+        return patientAppointmentList;
+        
+    }
     
 }

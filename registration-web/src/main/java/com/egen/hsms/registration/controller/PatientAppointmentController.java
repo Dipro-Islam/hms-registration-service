@@ -3,6 +3,7 @@ package com.egen.hsms.registration.controller;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.registration.dto.PatientAddedQueueDto;
 import com.egen.hsms.registration.dto.PatientAppointmentSearchDto;
+import com.egen.hsms.registration.dto.view.AppointedPatientView;
 import com.egen.hsms.registration.service.PatientAppointmentService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -10,8 +11,11 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
 import javax.validation.Valid;
+import java.util.List;
 
 
 @RestController
@@ -175,7 +179,24 @@ public class PatientAppointmentController {
             logger.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
-    	
     }
-
+    
+    
+    @GetMapping("/search-by-room")
+    @PreAuthorize("hasRole('ROLE_VIEW_REGISTRATION')")
+    public ResponseEntity<?> searchRegistration(@RequestParam(required = false) Long roomId,
+                                                @RequestParam(defaultValue = "0") Integer page,
+                                                @RequestParam(defaultValue = "10") Integer size) {
+        try {
+            logger.info(" {}", roomId);
+            List<AppointedPatientView> patientAppointmentList = patientAppointmentService.searchByRoom(roomId, page, size);
+            
+            return responseFactory.getResponse(patientAppointmentList);
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+        
+    }
 }
