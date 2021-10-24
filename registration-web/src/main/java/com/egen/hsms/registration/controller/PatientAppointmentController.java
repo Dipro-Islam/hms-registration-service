@@ -36,6 +36,7 @@ public class PatientAppointmentController {
 
 
     @PostMapping("/add-to-queue")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATIENT_QUEUE')")
     public ResponseEntity<Object> addPatientToQueue(@Valid @RequestBody PatientAddedQueueDto queueDto) {
 
         try {
@@ -56,7 +57,7 @@ public class PatientAppointmentController {
     }
 
     @GetMapping("/queue-room-status")
-    // TODO: need to authorization validation
+    @PreAuthorize("hasRole('VIEW_PATIENT_QUEUE_LIST')")
     public ResponseEntity<Object> getPatientQueueRoomStatus() {
 
         try {
@@ -72,7 +73,7 @@ public class PatientAppointmentController {
 
 
     @GetMapping("/appointed-patient-list")
-    // TODO: need to authorization validation
+    @PreAuthorize("hasRole('VIEW_PATIENT_QUEUE_LIST')")
     public ResponseEntity<?> getAllAppointedPatientList(@RequestParam(required = false, defaultValue = "0") Integer page,
                                                         @RequestParam(required = false, defaultValue = "10") Integer size) {
 
@@ -108,6 +109,7 @@ public class PatientAppointmentController {
 
 
     @GetMapping("/search")
+    @PreAuthorize("hasRole('VIEW_PATIENT_QUEUE_LIST')")
     public ResponseEntity<?> searchAppointQueueList(@RequestParam(required = false) String startDate,
                                                     @RequestParam(required = false) String endDate,
                                                     @RequestParam(required = false) String patientUid,
@@ -132,6 +134,7 @@ public class PatientAppointmentController {
     }
 
     @GetMapping("/search/appointed-list")
+    @PreAuthorize("hasRole('VIEW_PATIENT_QUEUE_LIST')")
     public ResponseEntity<?> searchAppointedList(@RequestParam(required = false) String startDate,
                                                  @RequestParam(required = false) String endDate,
                                                  @RequestParam(required = false) String patientUid,
@@ -156,6 +159,7 @@ public class PatientAppointmentController {
 
 
     @PostMapping("/search")
+    @PreAuthorize("hasRole('VIEW_PATIENT_QUEUE_LIST')")
     public ResponseEntity<?> searchPatientAppointmentList(@RequestBody PatientAppointmentSearchDto appointmentSearchDto) {
 
         try {
@@ -170,7 +174,8 @@ public class PatientAppointmentController {
 
     }
     
-    @GetMapping("/docktor-desk")
+    @GetMapping("/doctor-desk")
+    @PreAuthorize("hasRole('MANAGE_DOCTOR_DESK')")
     public ResponseEntity<Object> appointedPatientSummary(){
     	
     	try {

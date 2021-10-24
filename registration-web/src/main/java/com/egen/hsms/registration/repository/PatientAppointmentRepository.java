@@ -8,6 +8,8 @@ import com.egen.hsms.registration.entity.PatientAppointment;
 import com.egen.hsms.registration.entity.QPatientAppointment;
 import com.egen.hsms.registration.entity.Registration;
 import com.querydsl.core.types.dsl.StringPath;
+
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -49,7 +51,7 @@ public interface PatientAppointmentRepository extends JpaRepository<PatientAppoi
     List<PatientQueueRoomStatusDto> getPatientQueueRoomStatus();
 
     @Query("select reg from PatientAppointment pa join Registration reg on pa.patientId=reg.id join Room rm on pa.room.id=rm.id")
-    List<Registration> getAllAppointedPatientList(Pageable pageable);
+    Page<Registration> getAllAppointedPatientList(Pageable pageable);
 
     @Query(value = "select app.patient_pk_no appointmentId, app.patient_pk_no patientId, app.patient_uid patientUid,\n" +
             "       reg.patient_name patientName,app.patapp_uid appointmentUid,\n" +

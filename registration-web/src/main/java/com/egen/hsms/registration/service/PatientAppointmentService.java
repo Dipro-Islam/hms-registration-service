@@ -70,8 +70,7 @@ public class PatientAppointmentService {
     }
 
     public byte[] addPatientToQueue(PatientAddedQueueDto queueDto) throws JRException, IOException {
-
-        synchronized (this) {
+        
             String patientUid = queueDto.getPatientUid().trim();
 
             Registration registration = validateRegistration(patientUid);
@@ -79,7 +78,7 @@ public class PatientAppointmentService {
             PatientAppointment patientAppointment = null;
 
             if (Objects.nonNull(registration)) {
-
+            	synchronized (this) {
                 PatientAppointment appointment = new PatientAppointment();
                 // TODO: need to develop prescription id generator
                 appointment.setAppointmentUid(UUID.randomUUID().toString());
@@ -90,13 +89,14 @@ public class PatientAppointmentService {
                 appointment.setAge(queueDto.getAge());
                 appointment.setAppSerial(getAppointmentSerialNumber(queueDto));
                 appointment.setStatus(1);
-                appointment.setAppointStatus(1);
+                appointment.setAppointStatus(1);//use enum for set status
 
                 patientAppointment = patientAppointmentRepository.save(appointment);
+            	}
             }
 
             return generateOpdDepartmentSerialSlip(patientAppointment, registration);
-        }
+        
 
     }
 
@@ -120,13 +120,8 @@ public class PatientAppointmentService {
 
     public Page<RegistrationDto> getAllAppointedPatientList(int page, int size) {
 
-        PageRequest pageRequest = PageRequest.of(page, size);
-
-        List<RegistrationDto> registrationDtoList = patientAppointmentRepository.getAllAppointedPatientList(pageRequest).stream()
-                .map(reg -> registrationService.getRegistrationDto(reg))
-                .collect(Collectors.toList());
-
-        return new PageImpl<>(registrationDtoList, pageRequest, patientAppointmentRepository.findAll().size());
+        return patientAppointmentRepository.getAllAppointedPatientList(PageRequest.of(page, size))
+                .map(reg -> registrationService.getRegistrationDto(reg));
 
     }
 
@@ -317,6 +312,7 @@ public class PatientAppointmentService {
     }
     
     public Set<DoctorDeskPayload> findRoomwisePatient(){
+    	
     	CurrentUser currentUser = currentUserProvider.getCurrentUser();
     	log.info("user room : {}", currentUser.getRooms());
     	
