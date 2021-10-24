@@ -33,15 +33,6 @@ public class Registration extends Auditable<String> {
     @Column(name = "service_name")
     private String serviceName;
 
-    @Column(name = "service_no_prefix")
-    private String serviceNoPrefix;
-
-    @Column(name = "service_number")
-    private String serviceNumber;
-
-    @Column(name = "ref_service_number")
-    private String refServiceNumber;
-
     @JsonFormat(pattern = "dd/MM/yyyy")
     @Column(name = "reg_date")
     @Temporal(TemporalType.TIMESTAMP)
