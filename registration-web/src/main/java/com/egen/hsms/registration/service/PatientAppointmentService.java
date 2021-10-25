@@ -20,6 +20,7 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.*;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -27,7 +28,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ResourceUtils;
-import org.springframework.util.StringUtils;
+import org.apache.commons.lang.StringUtils;
 import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
 import java.awt.image.BufferedImage;
@@ -79,7 +80,7 @@ public class PatientAppointmentService {
                 PatientAppointment appointment = new PatientAppointment();
                 // TODO: need to develop prescription id generator
                 appointment.setAppointmentUid(UUID.randomUUID().toString());
-                appointment.setPatientId(registration.getId());
+                appointment.setRegistration(registration);
                 appointment.setPatientUid(queueDto.getPatientUid());
                // appointment.setServiceUnitId(queueDto.getDepartmentId());
                // appointment.setRoom(queueDto.getRoomId());
@@ -205,35 +206,48 @@ public class PatientAppointmentService {
 
     }
 
-    public Page<PatientAppointmentDto> searchAppointedPatientList(String startDate,
-                                                                  String endDate,
-                                                                  String patientUid,
-                                                                  Long departmentId,
-                                                                  String phoneNumber,
-                                                                  Integer page,
-                                                                  Integer size) {
+    public Page<PatientAppointment> searchAppointedPatientList(PatientAppointmentSearchDto searchDto) {
 
-        List<PatientAppointmentDto> appointmentDtoList = patientAppointmentRepository
-                .getAppointedPatientListByStatus().stream()
-                .filter(str -> (!startDate.equals("") ? str.getAppointmentDate().isAfter(LocalDate.parse(startDate).minusDays(1)) &&
-                        str.getAppointmentDate().isBefore(LocalDate.parse(endDate).plusDays(1)) : true))
-                .filter(str -> !patientUid.equals("") ? str.getPatientUid().equals(patientUid) : true)
-                .filter(str -> !departmentId.equals(0L) ? str.getServiceUnitId().equals(departmentId) : true)
-                .filter(str -> !phoneNumber.equals("") ? str.getPhoneNumber().equals(phoneNumber) : true)
-                .collect(Collectors.toList());
 
-        log.info("Total item count after search : {}", appointmentDtoList.size());
+        final QPatientAppointment appointment = QPatientAppointment.patientAppointment;
+        BooleanBuilder whereCondition = new BooleanBuilder();
 
-        Pageable pageable = PageRequest.of(page, size);
+        if (!StringUtils.isEmpty(searchDto.getStartDate())
+                && !StringUtils.isEmpty(searchDto.getEndDate())) {
+            Date startDate = DateUtility.convertToUtilDate(LocalDateTime
+                    .of(LocalDate.parse(searchDto.getStartDate()), LocalTime.parse("00:00:00")));
+            Date endDate = DateUtility.convertToUtilDate(LocalDateTime
+                    .of(LocalDate.parse(searchDto.getEndDate()), LocalTime.parse("23:59:59")));
+            whereCondition.or(appointment.appointmentDate.between(startDate, endDate));
+        }
 
-        List<PatientAppointmentDto> pageableList = appointmentDtoList.stream()
-                .skip(page > 0 ? page * size : 0).limit(size)
-                .collect(Collectors.toList());
+        if (Objects.nonNull(searchDto.getDepartmentId())) {
+            whereCondition.and(appointment.department.id.eq(searchDto.getDepartmentId()));
+        }
+        if (!StringUtils.isEmpty(searchDto.getRegistrationNo())) {
+            whereCondition.and(appointment.registration.patientUid.eq(searchDto.getRegistrationNo()));
+        }
+        if (!StringUtils.isEmpty(searchDto.getMobile())) {
+            whereCondition.and(appointment.registration.phoneNumber.eq(searchDto.getMobile()));
+        }
+        if (!StringUtils.isEmpty((searchDto.getSearchTerm()))) {
+            BooleanBuilder termCondition = new BooleanBuilder();
+            termCondition.or(appointment.registration.patientUid.containsIgnoreCase(searchDto.getSearchTerm()));
+            termCondition.or(appointment.registration.patientName.containsIgnoreCase(searchDto.getSearchTerm()));
+            termCondition.or(appointment.registration.phoneNumber.containsIgnoreCase(searchDto.getSearchTerm()));
+            termCondition.or(appointment.department.departmentName.containsIgnoreCase(searchDto.getSearchTerm()));
+            whereCondition.and(termCondition);
+        }
 
-        log.info("Total item count after pageable : {}", pageableList.size());
+        Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
+        final JPAQuery<PatientAppointment> query = new JPAQuery<>(entityManager);
+        query.from(appointment)
+                .orderBy(appointment.id.desc())
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
 
-        //TODO: bug to fix while pagination
-        return new PageImpl<>(pageableList, pageable, appointmentDtoList.size());
+        return new PageImpl<>(query.fetch(), pageable, query.fetchCount());
     }
 
     public Integer getAppointmentSerialNumber(PatientAddedQueueDto queueDto) {

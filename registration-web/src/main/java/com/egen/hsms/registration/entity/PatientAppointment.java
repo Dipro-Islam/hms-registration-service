@@ -35,8 +35,9 @@ public class PatientAppointment extends Auditable<String> {
     @Column(name = "doctor_person_pk_no")
     private Long doctorPersonId;
 
-    @Column(name = "patient_pk_no")
-    private Long patientId;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "patient_pk_no")
+    private Registration registration;
 
     @Column(name = "patient_uid")
     private String patientUid;

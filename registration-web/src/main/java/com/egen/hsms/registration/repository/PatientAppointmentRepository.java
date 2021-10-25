@@ -49,7 +49,7 @@ public interface PatientAppointmentRepository extends JpaRepository<PatientAppoi
             "group by rm.room_pk_no", nativeQuery = true)
     List<PatientQueueRoomStatusDto> getPatientQueueRoomStatus();
 
-    @Query("select reg from PatientAppointment pa join Registration reg on pa.patientId=reg.id join Room rm on pa.room.id=rm.id")
+    @Query("select reg from PatientAppointment pa join Registration reg on pa.registration.id=reg.id join Room rm on pa.room.id=rm.id")
     Page<Registration> getAllAppointedPatientList(Pageable pageable);
 
     @Query(value = "select app.patient_pk_no appointmentId, app.patient_pk_no patientId, app.patient_uid patientUid,\n" +
