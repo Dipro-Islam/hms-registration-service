@@ -12,6 +12,9 @@ spring:
     multipart:
       max-file-size: 500MB
       max-request-size: 500MB
+  jackson:
+    serialization:
+      FAIL_ON_EMPTY_BEANS: false
 
 management:
   endpoints:
