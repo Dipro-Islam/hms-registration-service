@@ -105,26 +105,18 @@ public class PatientAppointmentController {
     }
 
 
-    @GetMapping("/search")
+    @PostMapping("/search/patient-queue")
     @PreAuthorize("hasRole('VIEW_PATIENT_QUEUE_LIST')")
-    public ResponseEntity<?> searchAppointQueueList(@RequestParam(required = false) String startDate,
-                                                    @RequestParam(required = false) String endDate,
-                                                    @RequestParam(required = false) String patientUid,
-                                                    @RequestParam(required = false) Long departmentId,
-                                                    @RequestParam(required = false) String consultation,
-                                                    @RequestParam(defaultValue = "0") Integer page,
-                                                    @RequestParam(defaultValue = "10") Integer size) {
+    public ResponseEntity<?> searchAppointQueueList(@ RequestBody PatientAppointmentSearchDto searchDto) {
 
         try {
-            logger.info("startDate: {}, endDate: {}, patientUid: {}, serviceUnitId: {}, consultation: {} ",
-                    startDate, endDate, patientUid, departmentId, consultation);
+            logger.info("searchAppointQueueList: {}", searchDto);
 
             return responseFactory.getResponse(patientAppointmentService
-                    .searchPatientAppointment(startDate, endDate,
-                            patientUid, departmentId, consultation, page, size));
+                    .searchPatientAppointment(searchDto));
         } catch (Exception e) {
             e.printStackTrace();
-            logger.error("Error in patient registration {}", e.getMessage());
+            logger.error("Error in patient queue list {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
 
