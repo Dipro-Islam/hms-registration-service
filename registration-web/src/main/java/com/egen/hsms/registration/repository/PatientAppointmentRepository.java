@@ -1,6 +1,7 @@
 package com.egen.hsms.registration.repository;
 
 import com.egen.hsms.registration.dto.AppointedPatientSummary;
+import com.egen.hsms.registration.dto.view.AppointedPatientView;
 import com.egen.hsms.registration.dto.view.PatientAppointmentDto;
 import com.egen.hsms.registration.dto.view.PatientQueueRoomStatusDto;
 import com.egen.hsms.registration.entity.PatientAppointment;
@@ -79,6 +80,17 @@ public interface PatientAppointmentRepository extends JpaRepository<PatientAppoi
             + " GROUP BY p.department.departmentName, p.room.roomUid"
             + " ORDER BY p.department.departmentName, p.room.roomUid")
     List<AppointedPatientSummary> findAppointedPatientSummaryByDepartmentAndRoom();
-
-
+    
+    
+    @Query(value = "SELECT p from PatientAppointment p where p.status=1 and p.roomId in (:roomIdList) and p.appointmentDate BETWEEN :startDate AND :endDate")
+    List<PatientAppointment> findAppointedByRoomIdList(Date startDate, Date endDate, List<Long> roomIdList);
+    
+    @Query(value = "SELECT new com.egen.hsms.registration.dto.view.AppointedPatientView" +
+        "(p.id,p.appointmentUid, p.appointmentDate, r.id, r.patientUid, r.patientName) " +
+        " FROM PatientAppointment p " +
+        " left join p.registration r" +
+        " where p.roomId=:roomId and p.appointmentDate BETWEEN :startDate AND :endDate")
+    List<AppointedPatientView> findAppointedByRoomId(Date startDate, Date endDate, Long roomId);
+    
+  
 }

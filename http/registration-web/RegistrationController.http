@@ -125,3 +125,4 @@ Accept: application/json
 ### search registration by page and size
 GET http://localhost:9710/v1/registration/search?page=1&size=3
 Accept: application/json
+

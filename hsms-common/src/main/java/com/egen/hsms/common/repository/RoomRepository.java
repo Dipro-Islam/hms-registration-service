@@ -35,4 +35,5 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
             + " ORDER BY r.department.departmentName")
     List<DoctorRoom> findAllRoomWithAssignDoctor(@Param("rooms")Set<String> rooms);
     
+    List<Room> findByRoomUidIn(Set<String> roomUidList);
 }
