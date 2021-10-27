@@ -1,7 +1,6 @@
 package com.egen.hsms.common.proxy;
 
 import com.egen.hsms.common.dto.FileInfoDto;
-import com.egen.hsms.common.dto.PersonDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -11,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.multipart.MultipartFile;
 
-@FeignClient(value = "resourse-service",  fallbackFactory  = ResourceBucketServiceFallbackFactory.class,
+@FeignClient(name="resource-service", url = "http://116.68.206.152:8091/resource-bucket",  fallbackFactory  = ResourceBucketServiceFallbackFactory.class,
 	configuration = ResourceBucketServiceProxyConfiguration.class)
 public interface ResourceBucketServiceProxy {
 	
