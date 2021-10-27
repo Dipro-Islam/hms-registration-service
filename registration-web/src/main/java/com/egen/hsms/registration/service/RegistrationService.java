@@ -72,7 +72,7 @@ public class RegistrationService {
             registration.setServiceId(department.getId());
             registration.setServiceName(department.getDepartmentName());
         }
-        registration.setRegDate(new Date());//in entity it already define new date then why we need this
+        registration.setRegDate(new Date());
         registration = registrationRepository.save(registration);
         registration.setPatientUid(getNewRegistrationNumber(
             registrationDto.getRegistrationBasicDto().getDob(), registration.getId()));
@@ -465,7 +465,7 @@ public class RegistrationService {
     
     public String getNewRegistrationNumber(String date, Long id) {
         //Why not use calendar date
-        String pdate = date.replaceAll(date, "/"); // Last two digit of year
+        String pdate = date.substring(8,10); // Last two digit of year
         String month = date.substring(6,7); // two digit of month
         String day = date.substring(9,10); // two digit of day
         return new StringBuilder()

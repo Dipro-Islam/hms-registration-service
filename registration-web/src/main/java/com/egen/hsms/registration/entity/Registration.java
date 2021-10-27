@@ -36,7 +36,7 @@ public class Registration extends Auditable<String> {
     @JsonFormat(pattern = "dd/MM/yyyy")
     @Column(name = "reg_date")
     @Temporal(TemporalType.TIMESTAMP)
-    private Date regDate = new Date();
+    private Date regDate;
 
     @Column(name = "patient_name")
     private String patientName;
