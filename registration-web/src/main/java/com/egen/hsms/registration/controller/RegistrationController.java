@@ -53,7 +53,7 @@ public class RegistrationController {
     @PutMapping("/uid/{uid}")
     @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
     public ResponseEntity<?> update(@PathVariable String uid,
-                                                     @Valid @RequestBody RegistrationDto registrationDto) {
+                                    @Valid @RequestBody RegistrationDto registrationDto) {
 
         try {
             registrationService.updateRegistration(uid, registrationDto);
@@ -193,7 +193,7 @@ public class RegistrationController {
     }
 
     @GetMapping("/search/{uid}")
-    @Secured("authenticated")
+    @PreAuthorize("hasRole('ROLE_VIEW_REGISTRATION')")
     public ResponseEntity<?> getRegistrationByUid(@PathVariable String uid) {
         try {
             logger.info("Searching registration by uid: {} ", uid);
@@ -231,11 +231,11 @@ public class RegistrationController {
             return responseFactory.errorResponse("Error", e);
         }
     }
-    
+
     @PostMapping("/profile-image")
     @PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
     public ResponseEntity<?> save(
-        @RequestPart(value = "file") MultipartFile file) {
+            @RequestPart(value = "file") MultipartFile file) {
         try {
             return responseFactory.getResponse(registrationService.patientProfileImageSave(file));
         } catch (Exception e) {
@@ -243,5 +243,5 @@ public class RegistrationController {
             return responseFactory.errorResponse("Error", e);
         }
     }
-    
+
 }
