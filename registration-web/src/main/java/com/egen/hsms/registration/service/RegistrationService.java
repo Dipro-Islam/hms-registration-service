@@ -5,6 +5,8 @@ import com.egen.hsms.common.entity.ResourceCategoryConstants;
 import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.DepartmentRepository;
+import com.egen.hsms.common.repository.LookupListRepository;
+import com.egen.hsms.common.repository.LookupRepository;
 import com.egen.hsms.common.repository.UserRepository;
 import com.egen.hsms.common.service.ResourceBucketService;
 import com.egen.hsms.registration.dto.*;
@@ -43,31 +45,34 @@ import java.util.stream.Collectors;
 @Service
 @Transactional
 public class RegistrationService {
-    
+
     private static final Logger logger = LoggerFactory.getLogger(RegistrationService.class);
     private final EntityManager entityManager;
     private final RegistrationRepository registrationRepository;
     private final DepartmentRepository departmentRepository;
     private final UserRepository userRepository;
     private final ResourceBucketService resourceBucketService;
-    
+    private final LookupListRepository lookupListRepository;
+
     @Autowired
     public RegistrationService(EntityManager entityManager,
                                RegistrationRepository registrationRepository,
                                DepartmentRepository departmentRepository,
                                UserRepository userRepository,
-                               ResourceBucketService resourceBucketService) {
+                               ResourceBucketService resourceBucketService,
+                               LookupListRepository lookupListRepository) {
         this.entityManager = entityManager;
         this.registrationRepository = registrationRepository;
         this.departmentRepository = departmentRepository;
         this.userRepository = userRepository;
         this.resourceBucketService = resourceBucketService;
+        this.lookupListRepository = lookupListRepository;
     }
-    
+
     public String saveRegistration(RegistrationDto registrationDto) {
         Registration registration = getRegistration(registrationDto);
         Long serviceUnitId = ObjectUtils.defaultIfNull(registrationDto.getRegistrationBasicDto().getServiceId());//what is important for this check
-        if(!Objects.isNull(serviceUnitId)){
+        if (!Objects.isNull(serviceUnitId)) {
             Department department = departmentRepository.findById(serviceUnitId).get();
             registration.setServiceId(department.getId());
             registration.setServiceName(department.getDepartmentName());
@@ -75,96 +80,96 @@ public class RegistrationService {
         registration.setRegDate(new Date());
         registration = registrationRepository.save(registration);
         registration.setPatientUid(getNewRegistrationNumber(
-            registrationDto.getRegistrationBasicDto().getDob(), registration.getId()));
+                registrationDto.getRegistrationBasicDto().getDob(), registration.getId()));
         registrationRepository.save(registration);
         //@TODO we need separate function for generate unique patient id/patientUid
         return registration.getPatientUid();
     }
-    
+
     public String savePatientTicketCounter(PatientTicketCounterDto patientTicketCounterDto) {
         logger.info("**** savePatientTicketCounter *****");
-        
+
         Registration registration = new ModelMapper().map(patientTicketCounterDto, Registration.class);
         registration = registrationRepository.save(registration);
-        
+
         registration.setPatientUid(RandomStringGenerator.uid(registration.getId()));
         registrationRepository.save(registration);
         return registration.getPatientUid();
     }
-    
+
     public void updateRegistration(String uid, RegistrationDto registrationDto) {
-        
+
         Objects.requireNonNull(registrationDto);
         Optional<Registration> registrationOptional = registrationRepository.findByPatientUid(uid);
-        
+
         if (!registrationOptional.isPresent()) {
             throw new NotFoundException(String.format("Registration not found with uid [%s]", uid));
         }
-        
+
         registrationOptional.ifPresent(registration -> {
 
             registrationDto.setId(registration.getId());
             registration = getRegistration(registrationDto);
             registration.setPatientUid(uid);
             Long serviceUnitId = ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationBasicDto().getServiceId());
-            if(!Objects.isNull(serviceUnitId)){
+                    registrationDto.getRegistrationBasicDto().getServiceId());
+            if (!Objects.isNull(serviceUnitId)) {
                 Department department = departmentRepository.findById(serviceUnitId).get();
                 registration.setServiceId(department.getId());
                 registration.setServiceName(department.getDepartmentName());
             }
-           
+
             registrationRepository.save(registration);
         });
     }
-    
+
     public void changePatientStatusByUid(Long id) {
-        
+
         Optional<Registration> registrationOptional = registrationRepository.findById(id);
         if (!registrationOptional.isPresent()) {
             throw new NotFoundException(String.format("Registration not found with id [%s]", id));
         }
-        
+
         registrationOptional.ifPresent(registration -> {
             registration.setStatus(0);
             registrationRepository.save(registration);
         });
     }
-    
+
     public void deletePatientByUid(String id) {
-        
+
         Optional<Registration> registrationOptional = registrationRepository.findByPatientUid(id);
         if (!registrationOptional.isPresent()) {
             throw new IllegalArgumentException(String.format("Patient not found with uid [%s]", id));
         }
-        
+
         registrationOptional.ifPresent(registration -> {
             registrationRepository.deleteById(registration.getId());
         });
     }
-    
+
     public RegistrationDto getRegistration(Long id) {
         logger.info("****getRegistration info by id {} *****", id);
-        
+
         Optional<Registration> registrationOptional = registrationRepository.findById(id);
         if (!registrationOptional.isPresent()) {
             throw new NotFoundException(String.format("Patient registration not found with id [%s]", id));
         }
         return getRegistrationDto(registrationOptional.get());
     }
-    
+
     public RegistrationDto getRegistrationByPatientUid(String uid) {
         logger.info("****getRegistrationByPatientUid info by uid {} *****", uid);
 
         Optional<Registration> registrationOptional = registrationRepository.findByPatientUid(uid);
-        
+
         if (!registrationOptional.isPresent()) {
             throw new NotFoundException(String.format("Patient registration not found with uid [%s]", uid));
         }
-        
+
         return getRegistrationDto(registrationOptional.get());
     }
-    
+
     public List<Registration> getPatientRegistrationList(int page, int size) {
         Pageable paging = PageRequest.of(page - 1, size, Sort.by("regDate"));
         Page<Registration> registrationPage = registrationRepository.findAll(paging);
@@ -192,10 +197,10 @@ public class RegistrationService {
             whereCondition.or(registration.regDate.between(startDate, endDate));
         }
         if (!StringUtils.isEmpty(regNo)) {
-            whereCondition.and(registration.patientUid.like("%"+regNo+"%"));
+            whereCondition.and(registration.patientUid.like("%" + regNo + "%"));
         }
         if (!StringUtils.isEmpty(phone)) {
-            whereCondition.and(registration.phoneNumber.like("%"+phone+"%"));
+            whereCondition.and(registration.phoneNumber.like("%" + phone + "%"));
         }
         if (!StringUtils.isEmpty(bloodGroup)) {
             whereCondition.and(registration.bloodGroup.eq(bloodGroup));
@@ -204,7 +209,7 @@ public class RegistrationService {
             whereCondition.and(registration.serviceId.eq(departmentId));
         }
         if (!StringUtils.isEmpty(nid)) {
-            whereCondition.and(registration.nationalId.like("%"+nid+"%"));
+            whereCondition.and(registration.nationalId.like("%" + nid + "%"));
         }
 
         Pageable pageable = PageRequest.of(page, size);
@@ -219,7 +224,7 @@ public class RegistrationService {
             return getRegistrationDto(reg);
         }).collect(Collectors.toList());
 
-        return new PageImpl<>(registrationDtoList, pageable, query.fetchCount()) ;
+        return new PageImpl<>(registrationDtoList, pageable, query.fetchCount());
 
     }
 
@@ -252,7 +257,7 @@ public class RegistrationService {
         if (!StringUtils.isEmpty(searchDto.getNid())) {
             whereCondition.and(registration.nationalId.containsIgnoreCase(searchDto.getNid()));
         }
-        if(!StringUtils.isEmpty(searchDto.getSearchTerm())) {
+        if (!StringUtils.isEmpty(searchDto.getSearchTerm())) {
             whereCondition.or(registration.patientName.containsIgnoreCase(searchDto.getSearchTerm()));
             whereCondition.or(registration.patientUid.containsIgnoreCase(searchDto.getSearchTerm()));
             whereCondition.or(registration.phoneNumber.containsIgnoreCase(searchDto.getSearchTerm()));
@@ -272,140 +277,140 @@ public class RegistrationService {
             return getRegistrationDto(reg);
         }).collect(Collectors.toList());
 
-        return new PageImpl<>(registrationDtoList, pageable, query.fetchCount()) ;
+        return new PageImpl<>(registrationDtoList, pageable, query.fetchCount());
 
     }
 
-    
+
     public List<RegistrationDto> searchPatientRegistrationByPhone(String phone) {
         return registrationRepository.findByPhoneNumber(phone)
-            .stream()
-            .map(reg -> getRegistration(reg.getId()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(reg -> getRegistration(reg.getId()))
+                .collect(Collectors.toList());
     }
-    
+
     public List<RegistrationDto> searchPatientRegistrationByMobilOnly(String mobile) {
         return registrationRepository.findByPhoneNumberIgnoreCaseContaining(mobile)
-            .stream()
-            .map(reg -> getRegistration(reg.getId()))
-            .collect(Collectors.toList());
+                .stream()
+                .map(reg -> getRegistration(reg.getId()))
+                .collect(Collectors.toList());
     }
-    
-    public Registration getRegistration(RegistrationDto registrationDto){
-        
+
+    public Registration getRegistration(RegistrationDto registrationDto) {
+
         Registration registration = new ModelMapper().map(registrationDto, Registration.class);
         registration.setId(ObjectUtils.defaultIfNull(registrationDto.getId()));
-        if(Objects.nonNull(registrationDto.getRegistrationBasicDto())) {
+        if (Objects.nonNull(registrationDto.getRegistrationBasicDto())) {
             registration.setPatientName(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationBasicDto().getPatientName()));
+                    registrationDto.getRegistrationBasicDto().getPatientName()));
             registration.setPatientUid(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationBasicDto().getPatientUid()));
+                    registrationDto.getRegistrationBasicDto().getPatientUid()));
             registration.setDob(DateUtility.getDateByPattern(
-                registrationDto.getRegistrationBasicDto().getDob(), "dd/MM/yyyy"));
+                    registrationDto.getRegistrationBasicDto().getDob(), "dd/MM/yyyy"));
             registration.setAge(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationBasicDto().getAge()));
+                    registrationDto.getRegistrationBasicDto().getAge()));
             registration.setGender(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationBasicDto().getGender()));
+                    registrationDto.getRegistrationBasicDto().getGender()));
             registration.setBloodGroup(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationBasicDto().getBloodGroup()));
+                    registrationDto.getRegistrationBasicDto().getBloodGroup()));
             registration.setNationalId(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationBasicDto().getNationalId()));
+                    registrationDto.getRegistrationBasicDto().getNationalId()));
             registration.setMaritalStatus(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationBasicDto().getMaritalStatus()));
+                    registrationDto.getRegistrationBasicDto().getMaritalStatus()));
             registration.setRegType(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationBasicDto().getRegType()));
+                    registrationDto.getRegistrationBasicDto().getRegType()));
             registration.setRegDate(DateUtility.getDateByPattern(
-                registrationDto.getRegistrationBasicDto().getRegistrationDate(), "dd/MM/yyyy"));
+                    registrationDto.getRegistrationBasicDto().getRegistrationDate(), "dd/MM/yyyy"));
             registration.setServiceId(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationBasicDto().getServiceId()));
+                    registrationDto.getRegistrationBasicDto().getServiceId()));
             registration.setServiceName(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationBasicDto().getServiceName()));
+                    registrationDto.getRegistrationBasicDto().getServiceName()));
             registration.setProfileImageFileId(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationBasicDto().getProfileImageFileId()));
+                    registrationDto.getRegistrationBasicDto().getProfileImageFileId()));
         }
-        
-        if(Objects.nonNull(registrationDto.getRegistrationOtherDto())) {
+
+        if (Objects.nonNull(registrationDto.getRegistrationOtherDto())) {
             registration.setNationality(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationOtherDto().getNationality()));
+                    registrationDto.getRegistrationOtherDto().getNationality()));
             registration.setReligion(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationOtherDto().getReligion()));
+                    registrationDto.getRegistrationOtherDto().getReligion()));
             registration.setIdentityMark(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationOtherDto().getIdentityMark()));
+                    registrationDto.getRegistrationOtherDto().getIdentityMark()));
             registration.setOccupation(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationOtherDto().getOccupation()));
+                    registrationDto.getRegistrationOtherDto().getOccupation()));
         }
-        
-        if(Objects.nonNull(registrationDto.getRegistrationCoDto())) {
+
+        if (Objects.nonNull(registrationDto.getRegistrationCoDto())) {
             registration.setCoName(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationCoDto().getCoName()));
+                    registrationDto.getRegistrationCoDto().getCoName()));
             registration.setCoRelationship(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationCoDto().getCoRelationship()));
+                    registrationDto.getRegistrationCoDto().getCoRelationship()));
         }
-        
-        if(Objects.nonNull(registrationDto.getRegistrationContactDto())) {
+
+        if (Objects.nonNull(registrationDto.getRegistrationContactDto())) {
             registration.setPhoneNumber(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPhoneNumber()));
+                    registrationDto.getRegistrationContactDto().getPhoneNumber()));
             registration.setEmail(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getEmail()));
+                    registrationDto.getRegistrationContactDto().getEmail()));
             registration.setPassportNumber(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPassportNumber()));
-            
+                    registrationDto.getRegistrationContactDto().getPassportNumber()));
+
             registration.setPresentAddressDivision(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPresentAddressDivision()));
+                    registrationDto.getRegistrationContactDto().getPresentAddressDivision()));
             registration.setPresentAddressDistrict(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPresentAddressDistrict()));
+                    registrationDto.getRegistrationContactDto().getPresentAddressDistrict()));
             registration.setPresentDistrictId(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationContactDto().getPresentDistrictId()));
             registration.setPresentUpazilaId(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationContactDto().getPresentUpazilaId()));
             registration.setPresentAddressUpazila(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPresentAddressUpazila()));
+                    registrationDto.getRegistrationContactDto().getPresentAddressUpazila()));
             registration.setPresentAddressThana(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPresentAddressThana()));
+                    registrationDto.getRegistrationContactDto().getPresentAddressThana()));
             registration.setPresentAddressUpazila(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPresentAddressUpazila()));
+                    registrationDto.getRegistrationContactDto().getPresentAddressUpazila()));
             registration.setPresentAddress(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPresentAddress()));
-            
+                    registrationDto.getRegistrationContactDto().getPresentAddress()));
+
             registration.setPermanentAddressDivision(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPermanentAddressDivision()));
+                    registrationDto.getRegistrationContactDto().getPermanentAddressDivision()));
             registration.setPermanentAddressDistrict(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPermanentAddressDistrict()));
+                    registrationDto.getRegistrationContactDto().getPermanentAddressDistrict()));
             registration.setPermanentAddressUpazila(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPermanentAddressUpazila()));
+                    registrationDto.getRegistrationContactDto().getPermanentAddressUpazila()));
             registration.setPermanentAddressThana(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPermanentAddressThana()));
+                    registrationDto.getRegistrationContactDto().getPermanentAddressThana()));
             registration.setPermanentAddressUpazila(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPermanentAddressUpazila()));
+                    registrationDto.getRegistrationContactDto().getPermanentAddressUpazila()));
             registration.setPermanentAddress(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationContactDto().getPermanentAddress()));
+                    registrationDto.getRegistrationContactDto().getPermanentAddress()));
         }
-        
-        if(Objects.nonNull(registrationDto.getRegistrationEmergencyContactDto())) {
+
+        if (Objects.nonNull(registrationDto.getRegistrationEmergencyContactDto())) {
             registration.setEmergencyContractName(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationEmergencyContactDto().getContactName()));
+                    registrationDto.getRegistrationEmergencyContactDto().getContactName()));
             registration.setEmergencyContractPhoneNumber(ObjectUtils.defaultIfNull(
-                registrationDto .getRegistrationEmergencyContactDto().getPhoneNumber()));
+                    registrationDto.getRegistrationEmergencyContactDto().getPhoneNumber()));
             registration.setEmergencyContractRelationship(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationEmergencyContactDto().getRelationship()));
+                    registrationDto.getRegistrationEmergencyContactDto().getRelationship()));
             registration.setEmergencyContractAddress(ObjectUtils.defaultIfNull(
-                registrationDto.getRegistrationEmergencyContactDto().getAddress()));
+                    registrationDto.getRegistrationEmergencyContactDto().getAddress()));
         }
-        
+
         return registration;
     }
-    
-    public RegistrationDto getRegistrationDto(Registration reg){
+
+    public RegistrationDto getRegistrationDto(Registration reg) {
 
         RegistrationBasicDto registrationBasicDto = new RegistrationBasicDto();
-        if(!Objects.isNull(reg.getServiceId())){
+        if (!Objects.isNull(reg.getServiceId())) {
             Optional<Department> serviceUnitOptional = departmentRepository.findById(reg.getServiceId());
-            if(serviceUnitOptional.isPresent()) {
+            if (serviceUnitOptional.isPresent()) {
                 registrationBasicDto.setServiceId(reg.getServiceId());
                 registrationBasicDto.setServiceName(serviceUnitOptional.get().getDepartmentName());
             }
         }
-      
+
         registrationBasicDto.setPatientName(reg.getPatientName());
         registrationBasicDto.setPatientUid(reg.getPatientUid());
         registrationBasicDto.setDob(DateUtility.getDateStringByPattern(reg.getDob(), "dd/MM/yyyy"));
@@ -418,17 +423,17 @@ public class RegistrationService {
         registrationBasicDto.setServiceId(ObjectUtils.defaultIfNull(reg.getServiceId()));
         registrationBasicDto.setServiceName(ObjectUtils.defaultIfNull(reg.getServiceName()));
         registrationBasicDto.setProfileImageFileId(ObjectUtils.defaultIfNull(reg.getProfileImageFileId()));
-        
+
         RegistrationOtherDto registrationOtherDto = new RegistrationOtherDto();
         registrationOtherDto.setNationality(ObjectUtils.defaultIfNull(reg.getNationality()));
         registrationOtherDto.setReligion(ObjectUtils.defaultIfNull(reg.getReligion()));
         registrationOtherDto.setOccupation(ObjectUtils.defaultIfNull(reg.getOccupation()));
         registrationOtherDto.setIdentityMark(ObjectUtils.defaultIfNull(reg.getIdentityMark()));
-        
+
         RegistrationCoDto registrationCoDto = new RegistrationCoDto();
         registrationCoDto.setCoName(reg.getCoName());
         registrationCoDto.setCoRelationship(reg.getCoRelationship());
-        
+
         RegistrationContactDto registrationContactDto = new RegistrationContactDto();
         registrationContactDto.setPhoneNumber(ObjectUtils.defaultIfNull(reg.getPhoneNumber()));
         registrationContactDto.setEmail(ObjectUtils.defaultIfNull(reg.getEmail()));
@@ -446,35 +451,35 @@ public class RegistrationService {
         registrationContactDto.setPermanentAddressUpazila(ObjectUtils.defaultIfNull(reg.getPermanentAddressUpazila()));
         registrationContactDto.setPermanentAddressThana(ObjectUtils.defaultIfNull(reg.getPermanentAddressThana()));
         registrationContactDto.setPermanentAddress(ObjectUtils.defaultIfNull(reg.getPermanentAddress()));
-        
+
         RegistrationEmergencyContactDto registrationEmergencyContactDto = new RegistrationEmergencyContactDto();
         registrationEmergencyContactDto.setContactName(ObjectUtils.defaultIfNull(reg.getEmergencyContractName()));
         registrationEmergencyContactDto.setPhoneNumber(ObjectUtils.defaultIfNull(reg.getEmergencyContractPhoneNumber()));
         registrationEmergencyContactDto.setRelationship(ObjectUtils.defaultIfNull(reg.getEmergencyContractRelationship()));
         registrationEmergencyContactDto.setAddress(ObjectUtils.defaultIfNull(reg.getEmergencyContractAddress()));
-        
+
         return RegistrationDto.builder()
-            .id(reg.getId())
-            .registrationBasicDto(registrationBasicDto)
-            .registrationOtherDto(registrationOtherDto)
-            .registrationCoDto(registrationCoDto)
-            .registrationContactDto(registrationContactDto)
-            .registrationEmergencyContactDto(registrationEmergencyContactDto)
-            .build();
+                .id(reg.getId())
+                .registrationBasicDto(registrationBasicDto)
+                .registrationOtherDto(registrationOtherDto)
+                .registrationCoDto(registrationCoDto)
+                .registrationContactDto(registrationContactDto)
+                .registrationEmergencyContactDto(registrationEmergencyContactDto)
+                .build();
     }
-    
+
     public String getNewRegistrationNumber(String date, Long id) {
         //Why not use calendar date
-        String pdate = date.substring(8,10); // Last two digit of year
-        String month = date.substring(6,7); // two digit of month
-        String day = date.substring(9,10); // two digit of day
+        String pdate = date.substring(8, 10); // Last two digit of year
+        String month = date.substring(6, 7); // two digit of month
+        String day = date.substring(9, 10); // two digit of day
         return new StringBuilder()
-            .append("01")//later this one should be id of patient hospital
-            .append("-")
-            .append(pdate)
-            .append("-")
-            .append(id).toString();
-        
+                .append("01")//later this one should be id of patient hospital
+                .append("-")
+                .append(pdate)
+                .append("-")
+                .append(id).toString();
+
     }
 
     public byte[] generateRegistrationSlip(String uid) throws JRException, IOException {
@@ -487,6 +492,8 @@ public class RegistrationService {
 
         Registration registration = validateRegistrationByUid(uid);
 
+        System.out.println(registration);
+
         Map<String, Object> params = new HashMap<>();
         BufferedImage logo = ImageIO.read(new File(logoPath));
         params.put("logo", logo);
@@ -494,10 +501,20 @@ public class RegistrationService {
         params.put("departmentName", registration.getServiceName());
         params.put("patientName", registration.getPatientName().toUpperCase());
         params.put("gender", ObjectUtils.defaultIfNull(registration.getGender()));
-        params.put("age", ""+ObjectUtils.defaultIfNull(registration.getAge()));
+        params.put("age", "" + ObjectUtils.defaultIfNull(registration.getAge()));
         params.put("phone", ObjectUtils.defaultIfNull(registration.getPhoneNumber()));
-        params.put("district", ObjectUtils.defaultIfNull(registration.getPresentAddressDistrict()));
-        params.put("upazila", ObjectUtils.defaultIfNull(registration.getPresentAddressUpazila()));
+        if(Objects.nonNull(registration.getPresentDistrictId())) {
+            lookupListRepository.findById(registration.getPresentDistrictId())
+                    .ifPresent(district-> {
+                        params.put("district", district.getLookupListName());
+                    });
+        }
+        if(Objects.nonNull(registration.getPresentUpazilaId())) {
+            lookupListRepository.findById(registration.getPresentUpazilaId())
+                    .ifPresent(district-> {
+                        params.put("upazila", district.getLookupListName());
+                    });
+        }
         params.put("thana", ObjectUtils.defaultIfNull(registration.getPresentAddressThana()));
         params.put("address", ObjectUtils.defaultIfNull(registration.getPresentAddress()));
         params.put("preparedBy", "Mahadi");
@@ -511,7 +528,7 @@ public class RegistrationService {
 
     public Registration validateRegistrationByUid(String uid) {
         return registrationRepository.findByPatientUid(uid)
-                .orElseThrow(()-> new NotFoundException(String
+                .orElseThrow(() -> new NotFoundException(String
                         .format("Patient registration not found with uid [%s]", uid)));
     }
 
@@ -520,8 +537,8 @@ public class RegistrationService {
                 .orElseThrow(() -> new NotFoundException(String
                         .format("Lookup Map pk1 not found with id [%s]", userId)));
     }
-	   
+
     public BigInteger patientProfileImageSave(MultipartFile file) {
-        return resourceBucketService.fileUpload(file,ResourceCategoryConstants.PatientProfilePicture);
+        return resourceBucketService.fileUpload(file, ResourceCategoryConstants.PatientProfilePicture);
     }
 }
