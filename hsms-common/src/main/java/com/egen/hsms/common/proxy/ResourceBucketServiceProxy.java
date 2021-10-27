@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.multipart.MultipartFile;
 
-@FeignClient(name = "resource-service",  fallbackFactory  = ResourceBucketServiceFallbackFactory.class,
+@FeignClient(url = "http://116.68.206.152:8091/resource-bucket",  fallbackFactory  = ResourceBucketServiceFallbackFactory.class,
 	configuration = ResourceBucketServiceProxyConfiguration.class)
 public interface ResourceBucketServiceProxy {
 	
