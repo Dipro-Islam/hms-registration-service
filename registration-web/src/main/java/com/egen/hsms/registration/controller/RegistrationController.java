@@ -210,7 +210,6 @@ public class RegistrationController {
 
 
     @GetMapping("/download-slip/{uid}")
-    @Secured("authenticated")
     public ResponseEntity<?> getRegistrationSlip(@PathVariable String uid) {
         try {
             logger.info("Searching registration by uid: {} ", uid);
