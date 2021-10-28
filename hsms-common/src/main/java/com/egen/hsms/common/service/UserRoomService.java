@@ -65,7 +65,7 @@ public class UserRoomService {
 
         userRoom.setUser(user);
         userRoom.setRoom(room);
-        userRoom.setStatus(1);
+        userRoom.setStatus(userRoomDto.getStatus());
         userRoomRepository.save(userRoom);
     }
 
@@ -84,6 +84,7 @@ public class UserRoomService {
             userRoom.setUser(user);
             userRoom.setRoom(room);
         }
+        userRoom.setStatus(userRoomDto.getStatus());
         userRoomRepository.save(userRoom);
 
     }
