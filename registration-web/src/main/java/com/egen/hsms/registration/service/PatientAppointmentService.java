@@ -1,8 +1,10 @@
 package com.egen.hsms.registration.service;
 
 import com.egen.hsms.common.dto.DoctorRoom;
+import com.egen.hsms.common.entity.Department;
 import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.repository.RoomRepository;
 import com.egen.hsms.registration.dto.AppointedPatientSummary;
 import com.egen.hsms.registration.dto.DoctorDeskPayload;
@@ -23,7 +25,6 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.*;
-import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -56,6 +57,7 @@ public class PatientAppointmentService {
     private final PatientAppointmentRepository patientAppointmentRepository;
     private final RoomRepository roomRepository;
     private final CurrentUserProvider currentUserProvider;
+    private final DepartmentRepository departmentRepository;
 
     @Autowired
     public PatientAppointmentService(EntityManager entityManager,
@@ -63,13 +65,15 @@ public class PatientAppointmentService {
                                      RegistrationRepository registrationRepository,
                                      RegistrationService registrationService,
                                      PatientAppointmentRepository patientAppointmentRepository,
-                                     RoomRepository roomRepository) {
+                                     RoomRepository roomRepository,
+                                     DepartmentRepository departmentRepository) {
         this.entityManager = entityManager;
         this.registrationRepository = registrationRepository;
         this.registrationService = registrationService;
         this.patientAppointmentRepository = patientAppointmentRepository;
         this.roomRepository = roomRepository;
         this.currentUserProvider = currentUserProvider;
+        this.departmentRepository = departmentRepository;
     }
 
     public byte[] addPatientToQueue(PatientAddedQueueDto queueDto) throws JRException, IOException {
@@ -87,12 +91,12 @@ public class PatientAppointmentService {
                 appointment.setAppointmentUid(UUID.randomUUID().toString());
                 appointment.setRegistration(registration);
                 appointment.setPatientUid(queueDto.getPatientUid());
-                // appointment.setServiceUnitId(queueDto.getDepartmentId());
-                // appointment.setRoom(queueDto.getRoomId());
+                appointment.setDepartment(validateDepartment(queueDto));
+                appointment.setRoom(validateRoom(queueDto));
                 appointment.setAge(queueDto.getAge());
                 appointment.setAppSerial(getAppointmentSerialNumber(queueDto));
                 appointment.setStatus(1);
-                appointment.setAppointStatus(1);//use enum for set status
+                appointment.setAppointStatus(PENDING.getValue());
 
                 patientAppointment = patientAppointmentRepository.save(appointment);
             }
@@ -104,17 +108,29 @@ public class PatientAppointmentService {
     }
 
     private Registration validateRegistration(String patientUid) {
-        return registrationRepository
-                .findByPatientUid(patientUid)
+        return registrationRepository.findByPatientUid(patientUid)
                 .orElseThrow(() -> new NotFoundException(String
                         .format("Registration not found with id [%s]", patientUid)));
     }
 
     private PatientAppointment validateAppointment(String appointmentId) {
-        return patientAppointmentRepository
-                .findByAppointmentUid(appointmentId)
+        return patientAppointmentRepository.findByAppointmentUid(appointmentId)
                 .orElseThrow(() -> new NotFoundException(String
                         .format("Appointment not found with id [%s]", appointmentId)));
+    }
+
+    public Department validateDepartment(PatientAddedQueueDto queueDto) {
+        Long departmentId = queueDto.getDepartmentId();
+        return departmentRepository.findById(departmentId)
+                .orElseThrow(() -> new NotFoundException(String
+                        .format("Department not found with id [%s]", departmentId)));
+    }
+
+    public Room validateRoom(PatientAddedQueueDto queueDto) {
+        Long id = queueDto.getRoomId();
+        return roomRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException(String
+                        .format("Room not found with id [%s]", id)));
     }
 
     public List<PatientQueueRoomStatusDto> getPatientQueueRoomStatus() {
@@ -402,26 +418,26 @@ public class PatientAppointmentService {
         return items;
 
     }
-    
-    
+
+
     public List<AppointedPatientView> searchByRoom(Long roomId, Integer page, Integer size) {
         CurrentUser currentUser = currentUserProvider.getCurrentUser();
         log.info("user room : {}", currentUser.getRooms());
-        
+
         //todo cheack if this doctor have this room
         List<Room> roomList = roomRepository.findByRoomUidIn(currentUser.getRooms());
         List<Long> roomIdList = roomList.stream().map(r -> r.getId()).collect(Collectors.toList());
-        
-        if(!ListUtil.isInList(roomIdList, roomId)){
-            throw new RuntimeException("Doctor do not have access to this room id "+roomId);
+
+        if (!ListUtil.isInList(roomIdList, roomId)) {
+            throw new RuntimeException("Doctor do not have access to this room id " + roomId);
         }
-        
+
         Date startDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.now(), LocalTime.parse("00:00:00")));
         Date endDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.now(), LocalTime.parse("23:59:59")));
-        
+
         List<AppointedPatientView> patientAppointmentList = patientAppointmentRepository.findAppointedByRoomId(startDate, endDate, roomId);
-        
+
         return patientAppointmentList;
-        
+
     }
 }
