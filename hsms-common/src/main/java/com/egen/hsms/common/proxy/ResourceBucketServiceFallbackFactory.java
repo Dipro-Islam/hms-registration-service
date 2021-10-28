@@ -20,9 +20,10 @@ public class ResourceBucketServiceFallbackFactory implements FallbackFactory<Res
 	public ResourceBucketServiceProxy create(Throwable cause) {
 		return new ResourceBucketServiceProxy() {
 			
-			public ResponseEntity<?> employeeProfileImageSave(MultipartFile file, String resourceBucketRequestDtoStr) {
+			public ResponseEntity<Object> employeeProfileImageSave(MultipartFile file, String resourceBucketRequestDtoStr) {
 				cause.printStackTrace();
-				throw new RuntimeException("error");
+				//throw new RuntimeException("error");
+				return responseFactory.errorResponse("Resourse-service fallback ERROR", new Exception(cause));
 			}
 			
 			public byte[] employeeProfileImageGet(FileInfoDto fileInfoDto) {

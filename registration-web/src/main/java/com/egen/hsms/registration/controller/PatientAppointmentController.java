@@ -2,8 +2,10 @@ package com.egen.hsms.registration.controller;
 
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.registration.dto.PatientAddedQueueDto;
+import com.egen.hsms.registration.dto.PatientAppointmentDto;
 import com.egen.hsms.registration.dto.PatientAppointmentSearchDto;
 import com.egen.hsms.registration.dto.view.AppointedPatientView;
+
 import com.egen.hsms.registration.service.PatientAppointmentService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -48,6 +50,20 @@ public class PatientAppointmentController {
             return ResponseEntity.status(HttpStatus.OK)
                     .headers(headers)
                     .body(exportedReport);
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+    
+    @PostMapping("/doctor-appointment")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATIENT_QUEUE')")
+    public ResponseEntity<Object> doctorAppointment(@Valid @RequestBody PatientAppointmentDto patientAppointmentDto) {
+        try {
+            patientAppointmentService.saveAppointment(patientAppointmentDto);
+           return responseFactory.saveResponse("saved");
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());

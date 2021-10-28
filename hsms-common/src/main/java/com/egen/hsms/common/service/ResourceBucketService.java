@@ -13,6 +13,9 @@ import com.egen.hsms.common.repository.PersonRepository;
 import com.egen.hsms.common.repository.ResourceBucketRepository;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+import lombok.extern.slf4j.Slf4j;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,15 +24,18 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.persistence.EntityManager;
+import javax.transaction.Transactional;
+
 import java.math.BigInteger;
 import java.util.LinkedHashMap;
 import java.util.Objects;
 
 
 @Service
+@Transactional
+@Slf4j
 public class ResourceBucketService {
 	
-	private static final Logger logger = LoggerFactory.getLogger(EmployeeController.class);
 	private final EntityManager entityManager;
 	private final ResourceBucketServiceProxy resourceBucketServiceProxy;
 	private final ResourceBucketRepository resourceBucketRepository;
@@ -52,6 +58,8 @@ public class ResourceBucketService {
 		} catch (JsonProcessingException e) {
 			throw new RuntimeException("error");
 		}
+		
+		log.info("Request to upload file request {}",file.getName());
 		
 		ResponseEntity<?> o =  this.resourceBucketServiceProxy.employeeProfileImageSave(file, resourceBucketRequestDtoStr);
 		LinkedHashMap<String, Object> lhm = (LinkedHashMap<String, Object>)o.getBody();
