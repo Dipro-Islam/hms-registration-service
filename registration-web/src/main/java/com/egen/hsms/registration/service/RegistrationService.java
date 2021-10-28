@@ -518,6 +518,8 @@ public class RegistrationService {
         params.put("thana", ObjectUtils.defaultIfNull(registration.getPresentAddressThana()));
         params.put("address", ObjectUtils.defaultIfNull(registration.getPresentAddress()));
         params.put("preparedBy", "Mahadi");
+        
+        //TODO userRepository findByUid using updatedby or createdby then name 
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFilePath);
 

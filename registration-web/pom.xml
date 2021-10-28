@@ -26,6 +26,11 @@
 		  </exclusions>
 	  </dependency>
 	  <dependency>
+    <groupId>net.sf.jasperreports</groupId>
+	    <artifactId>jasperreports-fonts</artifactId>
+	    <version>6.16.0</version>
+	</dependency>
+	  <dependency>
 		  <groupId>com.lowagie</groupId>
 		  <artifactId>itext</artifactId>
 		  <version>2.1.7</version>
