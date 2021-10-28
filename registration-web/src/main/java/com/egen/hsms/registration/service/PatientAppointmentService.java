@@ -163,12 +163,7 @@ public class PatientAppointmentService {
         
         String logoPath = ResourceUtils.getFile("classpath:opd/blank-circle.png")
             .getAbsolutePath();
-        // @TODO Room exist check
-        // Long roomId = appointment.getRoomId();
-        // RoomView room = roomViewRepository.findById(roomId)
-        //          .orElseThrow(() -> new NotFoundException(String
-        //                 .format("Room not found with id [%s]", roomId)));
-        
+
         Map<String, Object> params = new HashMap<>();
         BufferedImage logo = ImageIO.read(new File(logoPath));
         params.put("logo", logo);
