@@ -9,13 +9,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import com.egen.hsms.annotation.ApiController;
+import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.dto.UserDto;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.UserService;
 
-@ApiController
+@ApiSetupController
 public class UserController {
 
     private static final Logger logger = LoggerFactory.getLogger(UserController.class);
@@ -30,7 +30,7 @@ public class UserController {
         this.responseFactory = responseFactory;
     }
 
-    @GetMapping("/setup/users/active")
+    @GetMapping("/users/active")
     public ResponseEntity<?> getActiveUserList() {
 
         try {
@@ -42,7 +42,7 @@ public class UserController {
         }
     }
 
-    @DeleteMapping("/setup/users/{id}")
+    @DeleteMapping("/users/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id) {
 
         try {

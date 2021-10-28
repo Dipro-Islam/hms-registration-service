@@ -1,8 +1,7 @@
 package com.egen.hsms.common.controller;
 
-import com.egen.hsms.annotation.ApiController;
+import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.dto.RoomDto;
-import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.entity.RoomView;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
@@ -20,7 +19,7 @@ import javax.validation.Valid;
 import java.util.List;
 import java.util.Objects;
 
-@ApiController
+@ApiSetupController
 public class RoomController {
 
     private static final Logger logger = LoggerFactory.getLogger(RoomController.class);
@@ -37,7 +36,7 @@ public class RoomController {
     }
 
 
-    @PostMapping("/setup/room")
+    @PostMapping("/room")
     @PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")
     public ResponseEntity<?> save(@Valid @RequestBody RoomDto roomDto) {
 
@@ -55,7 +54,7 @@ public class RoomController {
     }
 
 
-    @GetMapping("/setup/room/{id}")
+    @GetMapping("/room/{id}")
     public ResponseEntity<?> getById(@PathVariable("id") Long id) {
 
         try {
@@ -72,7 +71,7 @@ public class RoomController {
     }
 
 
-    @GetMapping("/setup/room/uid/{uid}")
+    @GetMapping("/room/uid/{uid}")
     public ResponseEntity<?> getByUid(@PathVariable("uid") String uid) {
 
         try {
@@ -89,7 +88,7 @@ public class RoomController {
     }
 
 
-    @PutMapping("/setup/room/{id}")
+    @PutMapping("/room/{id}")
     @PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")
     public ResponseEntity<?> updateRoom(@PathVariable("id") Long id,
                                         @Valid @RequestBody RoomDto roomDto) {
@@ -108,7 +107,7 @@ public class RoomController {
     }
 
 
-    @DeleteMapping("/setup/room/{id}")
+    @DeleteMapping("/room/{id}")
     @PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
@@ -126,7 +125,7 @@ public class RoomController {
     }
 
 
-    @GetMapping("/setup/room/service-unit/{unitId}")
+    @GetMapping("/room/service-unit/{unitId}")
     public ResponseEntity<?> getRoomListByServiceUnitId(@PathVariable Long unitId) {
 
         try {
@@ -141,7 +140,7 @@ public class RoomController {
     }
 
 
-    @GetMapping("/setup/room-active")
+    @GetMapping("/room-active")
     public ResponseEntity<?> getActiveList(@RequestParam(required = false) Integer page,
                                            @RequestParam(required = false) Integer size) {
 

@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 import java.util.List;
 
-@ApiController
+@ApiController//if this class not use plz remove
 public class LookupMapController {
 
     private static final Logger logger = LoggerFactory.getLogger(LookupMapController.class);

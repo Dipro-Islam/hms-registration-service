@@ -20,10 +20,10 @@ public class GrantServiceUnit extends Auditable<String>{
     private Long id;
 
     @Column(name = "user_pk_no")
-    private Long userId;
+    private Long userId;//why not to map with user
 
     @Column(name = "su_pk_no")
-    private Long serviceUnitId;
+    private Long serviceUnitId;//why no to map with department
 
     @Column(name = "default_ind")
     private Integer defaultInd;
@@ -53,10 +53,10 @@ public class GrantServiceUnit extends Auditable<String>{
     private Integer allSuInd;
 
     @Column(name = "user_name")
-    private String username;
+    private String username;//this is redundant if map with user
 
     @Column(name = "su_name")
-    private String serviceUnitName;
+    private String serviceUnitName;//redundant when map with dept
 
     @Column(name = "status")
     private Integer status;

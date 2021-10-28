@@ -1,5 +1,18 @@
 package com.egen.hsms.common.service;
 
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import javax.persistence.EntityManager;
+import javax.transaction.Transactional;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
 import com.egen.hsms.common.dto.UserRoomDto;
 import com.egen.hsms.common.dto.UserRoomRest;
 import com.egen.hsms.common.entity.QUserRoom;
@@ -10,30 +23,10 @@ import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.RoomRepository;
 import com.egen.hsms.common.repository.UserRepository;
 import com.egen.hsms.common.repository.UserRoomRepository;
-import com.egen.hsms.utill.common.DateUtility;
-import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
-import org.apache.commons.lang.StringUtils;
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
-
-import javax.persistence.EntityManager;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.util.Date;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.stream.Collectors;
-
 
 @Service
+@Transactional
 public class UserRoomService {
 
     private final EntityManager entityManager;
@@ -104,6 +97,7 @@ public class UserRoomService {
 
     }
 
+    //i don't see any benefit using querydsl where there is no query 
     public Page<UserRoomRest> getAllUserRoom(int page, int size) {
 
         final QUserRoom userRoom = QUserRoom.userRoom;

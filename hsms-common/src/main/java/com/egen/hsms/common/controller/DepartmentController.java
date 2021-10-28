@@ -11,16 +11,15 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import com.egen.hsms.annotation.ApiController;
+import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.DepartmentService;
-
 import javax.validation.Valid;
 import java.util.List;
 import java.util.Objects;
 
 
-@ApiController
+@ApiSetupController
 public class DepartmentController {
 
     private static final Logger logger = LoggerFactory.getLogger(DepartmentController.class);
@@ -34,7 +33,7 @@ public class DepartmentController {
         this.departmentService = departmentService;
     }
 
-    @PostMapping("/setup/department")
+    @PostMapping("/department")
     @PreAuthorize("hasAnyRole('MANAGE_SERVICE_UNIT')")
     public ResponseEntity<?> save(@Valid @RequestBody DepartmentDto departmentDto) {
 
@@ -51,7 +50,7 @@ public class DepartmentController {
     }
 
 
-    @GetMapping("/setup/department/{id}")
+    @GetMapping("/department/{id}")
     public ResponseEntity<?> getById(@PathVariable("id") Long id) {
 
         try {
@@ -68,7 +67,7 @@ public class DepartmentController {
     }
 
 
-    @PutMapping("/setup/department/{id}")
+    @PutMapping("/department/{id}")
     @PreAuthorize("hasAnyRole('MANAGE_SERVICE_UNIT')")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @Valid @RequestBody DepartmentDto departmentDto) {
@@ -87,7 +86,7 @@ public class DepartmentController {
     }
 
 
-    @DeleteMapping("/setup/department/{id}")
+    @DeleteMapping("/department/{id}")
     @PreAuthorize("hasAnyRole('MANAGE_SERVICE_UNIT')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
@@ -104,7 +103,7 @@ public class DepartmentController {
 
     }
 
-    @GetMapping("/setup/department/all")
+    @GetMapping("/department/all")
     public ResponseEntity<?> getAll() {
 
         try {
@@ -116,7 +115,7 @@ public class DepartmentController {
 
     }
 
-    @GetMapping("/setup/departments")
+    @GetMapping("/departments")
     public ResponseEntity<?> getAllActiveDepartment(@RequestParam(required = false) Integer page,
                                                     @RequestParam(required = false) Integer size) {
 

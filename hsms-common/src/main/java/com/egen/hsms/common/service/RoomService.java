@@ -18,6 +18,8 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import javax.transaction.Transactional;
+
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -25,21 +27,19 @@ import java.util.stream.Collectors;
 
 
 @Service
+@Transactional
 public class RoomService {
 
-    private final EntityManager entityManager;
     private final RoomRepository roomRepository;
     private final RoomViewRepository roomViewRepository;
     private final LookupListRepository lookupListRepository;
     private final DepartmentRepository departmentRepository;
 
     @Autowired
-    public RoomService(EntityManager entityManager,
-                       RoomRepository roomRepository,
+    public RoomService(RoomRepository roomRepository,
                        LookupListRepository lookupListRepository,
                        DepartmentRepository departmentRepository,
                        RoomViewRepository roomViewRepository) {
-        this.entityManager =entityManager;
         this.roomRepository = roomRepository;
         this.lookupListRepository = lookupListRepository;
         this.departmentRepository = departmentRepository;
@@ -48,10 +48,9 @@ public class RoomService {
 
 
     public void createNewRoom(RoomDto roomDto) {
+    	
+    	validate(roomDto);
         Room room = new ModelMapper().map(roomDto, Room.class);
-
-        validate(roomDto);
-
         room = roomRepository.save(room);
         room.setRoomUid(RandomStringGenerator.uid(room.getId()));
         roomRepository.save(room);

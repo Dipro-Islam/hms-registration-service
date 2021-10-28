@@ -1,6 +1,6 @@
 package com.egen.hsms.common.controller;
 
-import com.egen.hsms.annotation.ApiController;
+import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.dto.GrantServiceUnitDto;
 import com.egen.hsms.common.entity.GrantServiceUnit;
 import com.egen.hsms.common.exception.NotFoundException;
@@ -14,12 +14,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
 import javax.validation.Valid;
 import java.util.List;
 import java.util.Objects;
 
-@ApiController
+@ApiSetupController
 public class GrantServiceUnitController {
 
 
@@ -36,7 +35,7 @@ public class GrantServiceUnitController {
     }
 
 
-    @PostMapping("/setup/grant-service-unit")
+    @PostMapping("/grant-service-unit")
     @PreAuthorize("hasAnyRole('MANAGE_SERVICE_UNIT')")
     public ResponseEntity<?> save(@Valid @RequestBody GrantServiceUnitDto grantServiceUnitDto) {
 
@@ -54,7 +53,7 @@ public class GrantServiceUnitController {
     }
 
 
-    @GetMapping("/setup/grant-service-unit/{id}")
+    @GetMapping("/grant-service-unit/{id}")
     public ResponseEntity<?> getById(@PathVariable("id") Long id) {
 
         try {
@@ -71,7 +70,7 @@ public class GrantServiceUnitController {
     }
 
 
-    @PutMapping("/setup/grant-service-unit/{id}")
+    @PutMapping("/grant-service-unit/{id}")
     @PreAuthorize("hasAnyRole('MANAGE_SERVICE_UNIT')")
     public ResponseEntity<?> update(@PathVariable("id") Long id,
                                     @Valid @RequestBody GrantServiceUnitDto grantServiceUnitDto) {
@@ -90,7 +89,7 @@ public class GrantServiceUnitController {
     }
 
 
-    @DeleteMapping("/setup/grant-service-unit/{id}")
+    @DeleteMapping("/grant-service-unit/{id}")
     @PreAuthorize("hasAnyRole('MANAGE_SERVICE_UNIT')")
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
@@ -108,7 +107,7 @@ public class GrantServiceUnitController {
     }
 
 
-    @GetMapping("/setup/grant-service-units")
+    @GetMapping("/grant-service-units")
     public ResponseEntity<?> getActiveList(@RequestParam(required = false) Integer page,
                                            @RequestParam(required = false) Integer size) {
 
@@ -132,7 +131,7 @@ public class GrantServiceUnitController {
     }
 
 
-    @GetMapping("/setup/grant-service-unit/user/{userId}")
+    @GetMapping("/grant-service-unit/user/{userId}")
     public ResponseEntity<?> getUserGrantedServiceUnitList(@PathVariable Long userId) {
 
         try {

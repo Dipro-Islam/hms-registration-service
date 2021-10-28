@@ -23,7 +23,10 @@ import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.stream.Collectors;
 
+import javax.transaction.Transactional;
+
 @Service
+@Transactional
 public class GrantServiceUnitService {
 	
 	private static final Logger logger = LoggerFactory.getLogger(GrantServiceUnitService.class);
@@ -72,12 +75,13 @@ public class GrantServiceUnitService {
         }
 
         grantServiceUnitRepository.save(grantServiceUnit); 
-        this.updateUserAttribute(user);
+        this.updateUserAttribute(user);//TODO need to track event
         return grantServiceUnit.getId();
         
     }
     
-    private void updateUserAttribute(User user) {
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+	private void updateUserAttribute(User user) {
     	
     	Set<String> units = grantServiceUnitRepository.findAllByUserIdAndStatus(user.getId(), 1)
     													.stream().distinct().map(mapper->mapper.getServiceUnitName().trim())

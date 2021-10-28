@@ -32,10 +32,10 @@ public class DepartmentService {
         this.departmentRepository = departmentRepository;
     }
 
-    public void createNewDepartment(DepartmentDto departmentDto) {
+    public Department createNewDepartment(DepartmentDto departmentDto) {
         Department department = new ModelMapper().map(departmentDto, Department.class);
         department.setDepartmentUid(departmentDto.getDepartmentUid());
-        departmentRepository.save(department);
+        return departmentRepository.save(department);
     }
 
     public DepartmentDto getDepartmentById(Long id) {
