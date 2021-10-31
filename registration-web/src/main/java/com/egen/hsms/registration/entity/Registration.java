@@ -1,6 +1,7 @@
 package com.egen.hsms.registration.entity;
 
 import com.egen.hsms.common.entity.Auditable;
+import com.egen.hsms.common.entity.User;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
@@ -152,6 +153,11 @@ public class Registration extends Auditable<String> {
     
     @Column(name = "profile_image_file_id")
     private BigInteger profileImageFileId;
+
+    @Transient
+    public String  getUserId() {
+        return super.createdBy;
+    }
 
     
 }

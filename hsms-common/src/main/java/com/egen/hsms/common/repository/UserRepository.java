@@ -11,6 +11,7 @@ import com.egen.hsms.common.entity.User;
 import com.querydsl.core.types.dsl.StringPath;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface UserRepository extends JpaRepository<User, Long>,
@@ -22,5 +23,7 @@ public interface UserRepository extends JpaRepository<User, Long>,
     }
 
     List<User> findAllByStatus(Integer status);
+
+    Optional<User> findByKeycloakUserId(String uid);
 
 }
