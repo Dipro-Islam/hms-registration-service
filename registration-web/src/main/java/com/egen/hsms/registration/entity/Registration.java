@@ -146,9 +146,6 @@ public class Registration extends Auditable<String> {
     
     @Column(name = "emergency_contract_address")
     private String emergencyContractAddress;
-
-    @Column(name = "status")
-    private Integer status;
     
     @Column(name = "service_category")
     private Double serviceCategory;
