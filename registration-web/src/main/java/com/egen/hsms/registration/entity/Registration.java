@@ -154,10 +154,5 @@ public class Registration extends Auditable<String> {
     @Column(name = "profile_image_file_id")
     private BigInteger profileImageFileId;
 
-    @Transient
-    public String  getUserId() {
-        return super.createdBy;
-    }
 
-    
 }
