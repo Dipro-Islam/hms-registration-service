@@ -34,11 +34,8 @@ public interface PatientAppointmentRepository extends JpaRepository<PatientAppoi
 
     Optional<PatientAppointment> findByAppointmentUid(String appointmentId);
 
-//    List<PatientAppointment> findAllByAppointmentDateIsBetween(Date startDate, Date endDate);
-
-
     @Query(value = "from PatientAppointment pa where pa.appointmentDate BETWEEN :startDate AND :endDate AND pa.department.id=:serviceUnitId AND pa.room.id=:roomId")
-    public List<PatientAppointment> getAllBetweenDateAndServiceUnitAndRoomId(@Param("startDate") Date startDate,
+    List<PatientAppointment> getAllBetweenDateAndServiceUnitAndRoomId(@Param("startDate") Date startDate,
                                                        @Param("endDate") Date endDate,
                                                        @Param("serviceUnitId") Long serviceUnitId,
                                                        @Param("roomId") Long roomId);

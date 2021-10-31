@@ -59,6 +59,7 @@ public class PatientAppointmentService {
     private final RoomRepository roomRepository;
     private final CurrentUserProvider currentUserProvider;
     private final DepartmentRepository departmentRepository;
+    private final IdGeneratorService idGeneratorService;
 
     
     @Autowired
@@ -68,7 +69,8 @@ public class PatientAppointmentService {
                                      RegistrationService registrationService,
                                      PatientAppointmentRepository patientAppointmentRepository,
                                      RoomRepository roomRepository,
-                                     DepartmentRepository departmentRepository) {
+                                     DepartmentRepository departmentRepository,
+                                     IdGeneratorService idGeneratorService) {
         this.entityManager = entityManager;
         this.registrationRepository = registrationRepository;
         this.registrationService = registrationService;
@@ -76,6 +78,7 @@ public class PatientAppointmentService {
         this.roomRepository = roomRepository;
         this.currentUserProvider = currentUserProvider;
         this.departmentRepository = departmentRepository;
+        this.idGeneratorService = idGeneratorService;
     }
     
     public byte[] addPatientToQueue(PatientAddedQueueDto queueDto) throws JRException, IOException {
@@ -89,8 +92,8 @@ public class PatientAppointmentService {
         if (Objects.nonNull(registration)) {
             synchronized (this) {
                 PatientAppointment appointment = new PatientAppointment();
-                // TODO: need to develop prescription id generator
-                appointment.setAppointmentUid(UUID.randomUUID().toString());
+                // TODO: need to develop prescription id generator (DONE)
+                appointment.setAppointmentUid(idGeneratorService.getAppointmentId());
                 appointment.setRegistration(registration);
                 appointment.setPatientUid(queueDto.getPatientUid());
                 appointment.setDepartment(validateDepartment(queueDto));
@@ -442,4 +445,8 @@ public class PatientAppointmentService {
         PatientAppointment patientAppointment = new ModelMapper().map(patientAppointmentDto, PatientAppointment.class);
         patientAppointmentRepository.save(patientAppointment);
     }
+
+
+
+
 }
