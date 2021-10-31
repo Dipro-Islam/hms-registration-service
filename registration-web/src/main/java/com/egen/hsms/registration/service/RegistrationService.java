@@ -70,7 +70,8 @@ public class RegistrationService {
     }
 
     public String saveRegistration(RegistrationDto registrationDto) {
-        Registration registration = getRegistration(registrationDto);
+    	Registration registrationNew = new ModelMapper().map(registrationDto, Registration.class);
+        Registration registration = mapRegistration(registrationNew,registrationDto);
         Long serviceUnitId = ObjectUtils.defaultIfNull(registrationDto.getRegistrationBasicDto().getServiceId());//what is important for this check
         if (!Objects.isNull(serviceUnitId)) {
             Department department = departmentRepository.findById(serviceUnitId).get();
@@ -78,6 +79,7 @@ public class RegistrationService {
             registration.setServiceName(department.getDepartmentName());
         }
         registration.setRegDate(new Date());
+        registration.setStatus(1);
         registration = registrationRepository.save(registration);
         registration.setPatientUid(getNewRegistrationNumber(
                 registrationDto.getRegistrationBasicDto().getDob(), registration.getId()));
@@ -109,7 +111,7 @@ public class RegistrationService {
         registrationOptional.ifPresent(registration -> {
 
             registrationDto.setId(registration.getId());
-            registration = getRegistration(registrationDto);
+            registration = mapRegistration(registration,registrationDto);
             registration.setPatientUid(uid);
             Long serviceUnitId = ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationBasicDto().getServiceId());
@@ -119,7 +121,7 @@ public class RegistrationService {
                 registration.setServiceName(department.getDepartmentName());
             }
 
-            registrationRepository.save(registration);
+            registrationRepository.saveAndFlush(registration);
         });
     }
 
@@ -296,10 +298,8 @@ public class RegistrationService {
                 .collect(Collectors.toList());
     }
 
-    public Registration getRegistration(RegistrationDto registrationDto) {
-
-        Registration registration = new ModelMapper().map(registrationDto, Registration.class);
-        registration.setId(ObjectUtils.defaultIfNull(registrationDto.getId()));
+    public Registration mapRegistration(Registration registration,RegistrationDto registrationDto) {
+    
         if (Objects.nonNull(registrationDto.getRegistrationBasicDto())) {
             registration.setPatientName(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationBasicDto().getPatientName()));
@@ -489,10 +489,11 @@ public class RegistrationService {
 
         String logoPath = ResourceUtils.getFile("classpath:opd/logo_somch.png")
                 .getAbsolutePath();
-
+        
         Registration registration = validateRegistrationByUid(uid);
 
-        System.out.println(registration);
+        System.out.println(registration.getCreatedBy());
+        System.out.println(registration.getLastModifiedBy());
 
         Map<String, Object> params = new HashMap<>();
         BufferedImage logo = ImageIO.read(new File(logoPath));
