@@ -53,6 +53,7 @@ public class RegistrationService {
     private final UserRepository userRepository;
     private final ResourceBucketService resourceBucketService;
     private final LookupListRepository lookupListRepository;
+    private final IdGeneratorService idGeneratorService;
 
     @Autowired
     public RegistrationService(EntityManager entityManager,
@@ -60,18 +61,20 @@ public class RegistrationService {
                                DepartmentRepository departmentRepository,
                                UserRepository userRepository,
                                ResourceBucketService resourceBucketService,
-                               LookupListRepository lookupListRepository) {
+                               LookupListRepository lookupListRepository,
+                               IdGeneratorService idGeneratorService) {
         this.entityManager = entityManager;
         this.registrationRepository = registrationRepository;
         this.departmentRepository = departmentRepository;
         this.userRepository = userRepository;
         this.resourceBucketService = resourceBucketService;
         this.lookupListRepository = lookupListRepository;
+        this.idGeneratorService = idGeneratorService;
     }
 
     public String saveRegistration(RegistrationDto registrationDto) {
-    	Registration registrationNew = new ModelMapper().map(registrationDto, Registration.class);
-        Registration registration = mapRegistration(registrationNew,registrationDto);
+        Registration registrationNew = new ModelMapper().map(registrationDto, Registration.class);
+        Registration registration = mapRegistration(registrationNew, registrationDto);
         Long serviceUnitId = ObjectUtils.defaultIfNull(registrationDto.getRegistrationBasicDto().getServiceId());//what is important for this check
         if (!Objects.isNull(serviceUnitId)) {
             Department department = departmentRepository.findById(serviceUnitId).get();
@@ -81,11 +84,12 @@ public class RegistrationService {
         registration.setRegDate(new Date());
         registration.setStatus(1);
         registration = registrationRepository.save(registration);
-        registration.setPatientUid(getNewRegistrationNumber(
-                registrationDto.getRegistrationBasicDto().getDob(), registration.getId()));
+        String newRegistrationNumber = this.idGeneratorService.getNewRegistrationNumber(
+                registrationDto.getRegistrationBasicDto().getDob(), registration.getId());
+        registration.setPatientUid(newRegistrationNumber);
         registrationRepository.save(registration);
-        //@TODO we need separate function for generate unique patient id/patientUid
-        return registration.getPatientUid();
+        //@TODO we need separate function for generate unique patient id/patientUid (DONE)
+        return newRegistrationNumber;
     }
 
     public String savePatientTicketCounter(PatientTicketCounterDto patientTicketCounterDto) {
@@ -111,7 +115,7 @@ public class RegistrationService {
         registrationOptional.ifPresent(registration -> {
 
             registrationDto.setId(registration.getId());
-            registration = mapRegistration(registration,registrationDto);
+            registration = mapRegistration(registration, registrationDto);
             registration.setPatientUid(uid);
             Long serviceUnitId = ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationBasicDto().getServiceId());
@@ -298,8 +302,8 @@ public class RegistrationService {
                 .collect(Collectors.toList());
     }
 
-    public Registration mapRegistration(Registration registration,RegistrationDto registrationDto) {
-    
+    public Registration mapRegistration(Registration registration, RegistrationDto registrationDto) {
+
         if (Objects.nonNull(registrationDto.getRegistrationBasicDto())) {
             registration.setPatientName(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationBasicDto().getPatientName()));
@@ -468,19 +472,6 @@ public class RegistrationService {
                 .build();
     }
 
-    public String getNewRegistrationNumber(String date, Long id) {
-        //Why not use calendar date
-        String pdate = date.substring(8, 10); // Last two digit of year
-        String month = date.substring(6, 7); // two digit of month
-        String day = date.substring(9, 10); // two digit of day
-        return new StringBuilder()
-                .append("01")//later this one should be id of patient hospital
-                .append("-")
-                .append(pdate)
-                .append("-")
-                .append(id).toString();
-
-    }
 
     public byte[] generateRegistrationSlip(String uid) throws JRException, IOException {
 
@@ -489,7 +480,7 @@ public class RegistrationService {
 
         String logoPath = ResourceUtils.getFile("classpath:opd/logo_somch.png")
                 .getAbsolutePath();
-        
+
         Registration registration = validateRegistrationByUid(uid);
 
         System.out.println(registration.getCreatedBy());
@@ -504,24 +495,24 @@ public class RegistrationService {
         params.put("gender", ObjectUtils.defaultIfNull(registration.getGender()));
         params.put("age", "" + ObjectUtils.defaultIfNull(registration.getAge()));
         params.put("phone", ObjectUtils.defaultIfNull(registration.getPhoneNumber()));
-        if(Objects.nonNull(registration.getPresentDistrictId())) {
+        if (Objects.nonNull(registration.getPresentDistrictId())) {
             lookupListRepository.findById(registration.getPresentDistrictId())
-                    .ifPresent(district-> {
+                    .ifPresent(district -> {
                         params.put("district", district.getLookupListName());
                     });
         }
-        if(Objects.nonNull(registration.getPresentUpazilaId())) {
+        if (Objects.nonNull(registration.getPresentUpazilaId())) {
             lookupListRepository.findById(registration.getPresentUpazilaId())
-                    .ifPresent(district-> {
+                    .ifPresent(district -> {
                         params.put("upazila", district.getLookupListName());
                     });
         }
         params.put("thana", ObjectUtils.defaultIfNull(registration.getPresentAddressThana()));
         params.put("address", ObjectUtils.defaultIfNull(registration.getPresentAddress()));
-        getUserByRegistration(registration).ifPresent(user-> {
+        getUserByRegistration(registration).ifPresent(user -> {
             params.put("preparedBy", user.getName());
         });
-        
+
         //TODO userRepository findByUid using updatedby or createdby then name (DONE)
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFilePath);
@@ -549,7 +540,7 @@ public class RegistrationService {
 
     public Optional<User> getUserByRegistration(Registration registration) {
 
-        if(Objects.nonNull(registration.getLastModifiedBy())) {
+        if (Objects.nonNull(registration.getLastModifiedBy())) {
             return userRepository.findByKeycloakUserId(registration.getLastModifiedBy());
         }
         return userRepository.findByKeycloakUserId(registration.getCreatedBy());

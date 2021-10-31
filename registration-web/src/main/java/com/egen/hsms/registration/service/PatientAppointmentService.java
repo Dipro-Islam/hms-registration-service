@@ -6,6 +6,7 @@ import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.repository.RoomRepository;
+import com.egen.hsms.common.repository.UserRoomRepository;
 import com.egen.hsms.registration.dto.AppointedPatientSummary;
 import com.egen.hsms.registration.dto.DoctorDeskPayload;
 import com.egen.hsms.registration.dto.PatientAddedQueueDto;
@@ -60,6 +61,7 @@ public class PatientAppointmentService {
     private final CurrentUserProvider currentUserProvider;
     private final DepartmentRepository departmentRepository;
     private final IdGeneratorService idGeneratorService;
+    private final UserRoomRepository userRoomRepository;
 
     
     @Autowired
@@ -70,7 +72,8 @@ public class PatientAppointmentService {
                                      PatientAppointmentRepository patientAppointmentRepository,
                                      RoomRepository roomRepository,
                                      DepartmentRepository departmentRepository,
-                                     IdGeneratorService idGeneratorService) {
+                                     IdGeneratorService idGeneratorService,
+                                     UserRoomRepository userRoomRepository) {
         this.entityManager = entityManager;
         this.registrationRepository = registrationRepository;
         this.registrationService = registrationService;
@@ -79,6 +82,7 @@ public class PatientAppointmentService {
         this.currentUserProvider = currentUserProvider;
         this.departmentRepository = departmentRepository;
         this.idGeneratorService = idGeneratorService;
+        this.userRoomRepository = userRoomRepository;
     }
     
     public byte[] addPatientToQueue(PatientAddedQueueDto queueDto) throws JRException, IOException {
@@ -425,6 +429,7 @@ public class PatientAppointmentService {
         log.info("user room : {}", currentUser.getRooms());
 
         //todo cheack if this doctor have this room
+//        List<UserRoom> userRoomList = userRoomRepository.findAllByUser();
         List<Room> roomList = roomRepository.findByRoomUidIn(currentUser.getRooms());
         List<Long> roomIdList = roomList.stream().map(r -> r.getId()).collect(Collectors.toList());
 

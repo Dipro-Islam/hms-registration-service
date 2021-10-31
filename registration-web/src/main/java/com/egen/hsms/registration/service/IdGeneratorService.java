@@ -40,4 +40,19 @@ public class IdGeneratorService {
         }
     }
 
+
+    public String getNewRegistrationNumber(String date, Long id) {
+        //Why not use calendar date
+        String pdate = date.substring(8, 10); // Last two digit of year
+        String month = date.substring(6, 7); // two digit of month
+        String day = date.substring(9, 10); // two digit of day
+        return new StringBuilder()
+                .append("01")//later this one should be id of patient hospital
+                .append("-")
+                .append(pdate)
+                .append("-")
+                .append(id).toString();
+
+    }
+
 }
