@@ -518,9 +518,11 @@ public class RegistrationService {
         }
         params.put("thana", ObjectUtils.defaultIfNull(registration.getPresentAddressThana()));
         params.put("address", ObjectUtils.defaultIfNull(registration.getPresentAddress()));
-        params.put("preparedBy", "Mahadi");
+        getUserByRegistration(registration).ifPresent(user-> {
+            params.put("preparedBy", user.getName());
+        });
         
-        //TODO userRepository findByUid using updatedby or createdby then name 
+        //TODO userRepository findByUid using updatedby or createdby then name (DONE)
 
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFilePath);
 
@@ -543,5 +545,14 @@ public class RegistrationService {
 
     public BigInteger patientProfileImageSave(MultipartFile file) {
         return resourceBucketService.fileUpload(file, ResourceCategoryConstants.PatientProfilePicture);
+    }
+
+    public Optional<User> getUserByRegistration(Registration registration) {
+
+        if(Objects.nonNull(registration.getLastModifiedBy())) {
+            return userRepository.findByKeycloakUserId(registration.getLastModifiedBy());
+        }
+        return userRepository.findByKeycloakUserId(registration.getCreatedBy());
+
     }
 }
