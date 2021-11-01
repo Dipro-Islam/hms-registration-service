@@ -84,11 +84,11 @@ public interface PatientAppointmentRepository extends JpaRepository<PatientAppoi
     List<PatientAppointment> findAppointedByRoomIdList(Date startDate, Date endDate, List<Long> roomIdList);
     
     @Query(value = "SELECT new com.egen.hsms.registration.dto.view.AppointedPatientView" +
-        "(p.id,p.appointmentUid, p.appointmentDate, r.id, r.patientUid, r.patientName) " +
+        "(p.id,p.appointmentUid, p.appointmentDate,p.appointStatus, r.id, r.patientUid, r.patientName) " +
         " FROM PatientAppointment p " +
         " left join p.registration r" +
-        " where p.roomId=:roomId and p.appointmentDate BETWEEN :startDate AND :endDate")
-    List<AppointedPatientView> findAppointedByRoomId(Date startDate, Date endDate, Long roomId);
+        " where p.roomId=:roomId and p.appointmentDate BETWEEN :startDate AND :endDate and p.appointStatus=:appointmentStatus")
+    List<AppointedPatientView> findAppointedByRoomId(Date startDate, Date endDate, Long roomId, Integer appointmentStatus);
     
   
 }

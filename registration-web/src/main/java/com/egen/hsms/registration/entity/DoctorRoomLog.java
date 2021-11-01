@@ -4,6 +4,7 @@ import com.egen.hsms.common.entity.Auditable;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+
 import javax.persistence.*;
 import java.math.BigInteger;
 
@@ -30,8 +31,5 @@ public class DoctorRoomLog extends Auditable<String> {
 	
 	@Column(name = "room_pk_no")
 	private BigInteger roomId;
-	
-	@Column(name = "state")
-	private Integer state;
 	
 }

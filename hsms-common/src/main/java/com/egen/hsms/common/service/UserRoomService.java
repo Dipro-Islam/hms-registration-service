@@ -6,6 +6,11 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
+
+import com.egen.hsms.common.entity.*;
+import com.egen.hsms.security.model.CurrentUser;
+import com.egen.hsms.security.model.CurrentUserProvider;
+import com.egen.hsms.utill.common.ListUtil;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -15,10 +20,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import com.egen.hsms.common.dto.UserRoomDto;
 import com.egen.hsms.common.dto.UserRoomRest;
-import com.egen.hsms.common.entity.QUserRoom;
-import com.egen.hsms.common.entity.Room;
-import com.egen.hsms.common.entity.User;
-import com.egen.hsms.common.entity.UserRoom;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.RoomRepository;
 import com.egen.hsms.common.repository.UserRepository;
@@ -28,116 +29,163 @@ import com.querydsl.jpa.impl.JPAQuery;
 @Service
 @Transactional
 public class UserRoomService {
-
+    
     private final EntityManager entityManager;
     private final UserRoomRepository userRoomRepository;
     private final UserRepository userRepository;
     private final RoomRepository roomRepository;
-
+    private final CurrentUserProvider currentUserProvider;
+    
     @Autowired
     public UserRoomService(EntityManager entityManager,
                            UserRoomRepository userRoomRepository,
                            UserRepository userRepository,
-                           RoomRepository roomRepository) {
+                           RoomRepository roomRepository,
+                           CurrentUserProvider currentUserProvider) {
         this.entityManager = entityManager;
         this.userRoomRepository = userRoomRepository;
         this.userRepository = userRepository;
         this.roomRepository = roomRepository;
+        this.currentUserProvider = currentUserProvider;
     }
-
+    
     public void create(UserRoomDto userRoomDto) {
-
+        
         UserRoom userRoom = new ModelMapper().map(userRoomDto, UserRoom.class);
         User user = validateUser(userRoomDto.getUserId());
         Room room = validateRoom(userRoomDto.getRoomId());
-
+        
         if (userRoomRepository.findByUserAndRoom(user, room).isPresent()) {
             throw new IllegalArgumentException(String
-                    .format("User room exists by user [%s] and room [%s]", user.getId(), room.getId()));
+                                                   .format("User room exists by user [%s] and room [%s]", user.getId(), room.getId()));
         }
-
+        
         userRoom.setUser(user);
         userRoom.setRoom(room);
         userRoom.setStatus(userRoomDto.getStatus());
         userRoomRepository.save(userRoom);
     }
-
+    
     public void update(Long id, UserRoomDto userRoomDto) {
-
+        
         User user = validateUser(userRoomDto.getUserId());
         Room room = validateRoom(userRoomDto.getRoomId());
         UserRoom userRoom = validateUserRoom(id);
         if (!Objects.equals(userRoom.getUser().getId(), userRoomDto.getUserId())
-                || !Objects.equals(userRoom.getRoom().getId(), userRoomDto.getRoomId())) {
+            || !Objects.equals(userRoom.getRoom().getId(), userRoomDto.getRoomId())) {
             Optional<UserRoom> userRoomOpt = userRoomRepository.findByUserAndRoom(user, room);
             if (userRoomOpt.isPresent()) {
                 throw new IllegalArgumentException(String
-                        .format("User room exists by user [%s] and room [%s]", user.getId(), room.getId()));
+                                                       .format("User room exists by user [%s] and room [%s]", user.getId(), room.getId()));
             }
             userRoom.setUser(user);
             userRoom.setRoom(room);
         }
         userRoom.setStatus(userRoomDto.getStatus());
         userRoomRepository.save(userRoom);
-
+        
     }
-
+    
+    public UserRoom roomStateChange(Long roomId, String state) {
+        CurrentUser currentUser = currentUserProvider.getCurrentUser();
+        List<Room> roomList = roomRepository.findByRoomUidIn(currentUser.getRooms());
+        List<Long> roomIdList = roomList.stream().map(r -> r.getId()).collect(Collectors.toList());
+        
+        if (!ListUtil.isInList(roomIdList, roomId)) {
+            throw new RuntimeException("Doctor do not have access to this room id " + roomId);
+        }
+    
+        Optional<User> userOp = userRepository.findByKeycloakUserId(currentUser.getUserId());
+        if (userOp.isPresent()) {
+            Optional<UserRoom> userRoomOp = userRoomRepository.findByUserIdAndRoomId(userOp.get().getId(), roomId);
+            if (userRoomOp.isPresent()) {
+                UserRoom userRoom = userRoomOp.get();
+                if(Objects.equals(state, UserRoomStateConstant.PAUSE) || Objects.equals(state, UserRoomStateConstant.RESUME)){
+                    userRoom.setState(state);
+                    return userRoomRepository.save(userRoom);
+                }else{
+                    throw new RuntimeException("illegal value");
+                }
+            }else{
+                throw new RuntimeException("no room found");
+            }
+        }else{
+            throw new RuntimeException("current user data not found");
+        }
+       
+    }
+    
     public UserRoomRest getUserRoomById(Long id) {
         return userRoomRepository.findById(id)
-                .map(userRoom -> new ModelMapper().map(userRoom, UserRoomRest.class))
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("User room not found with id[%s]", id)));
+            .map(userRoom -> new ModelMapper().map(userRoom, UserRoomRest.class))
+            .orElseThrow(() -> new NotFoundException(String
+                                                         .format("User room not found with id[%s]", id)));
     }
-
+    
     public void delete(Long id) {
-
+        
         UserRoom userRoom = validateUserRoom(id);
         userRoom.setStatus(0);
         userRoomRepository.save(userRoom);
-
+        
     }
-
+    
     //i don't see any benefit using querydsl where there is no query 
     public Page<UserRoomRest> getAllUserRoom(int page, int size) {
-
+        
         final QUserRoom userRoom = QUserRoom.userRoom;
         Pageable pageable = PageRequest.of(page, size);
         final JPAQuery<UserRoom> query = new JPAQuery<>(entityManager);
         query.from(userRoom)
-                .orderBy(userRoom.id.asc())
-                .limit(pageable.getPageSize())
-                .offset(pageable.getOffset());
-
+            .orderBy(userRoom.id.asc())
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset());
+        
         List<UserRoomRest> userRoomList = query.fetch().stream()
-                .map(itm -> new ModelMapper().map(itm, UserRoomRest.class))
-                .collect(Collectors.toList());
-
+            .map(itm -> new ModelMapper().map(itm, UserRoomRest.class))
+            .collect(Collectors.toList());
+        
         return new PageImpl<>(userRoomList, pageable, query.fetchCount());
     }
-
+    
     public List<UserRoomDto> getUserRoomByUserId(Long userId) {
         return userRoomRepository.findAllByUser(validateUser(userId)).stream()
-                .map(userRoom -> new ModelMapper().map(userRoom, UserRoomDto.class))
-                .collect(Collectors.toList());
+            .map(userRoom -> new ModelMapper().map(userRoom, UserRoomDto.class))
+            .collect(Collectors.toList());
     }
-
+    
     private User validateUser(Long userId) {
         return userRepository.findById(userId)
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("User not found with id [%s]", userId)));
+            .orElseThrow(() -> new NotFoundException(String
+                                                         .format("User not found with id [%s]", userId)));
     }
-
+    
     private Room validateRoom(Long roomId) {
         return roomRepository.findById(roomId)
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("Room not found with id [%s]", roomId)));
+            .orElseThrow(() -> new NotFoundException(String
+                                                         .format("Room not found with id [%s]", roomId)));
     }
-
+    
     private UserRoom validateUserRoom(Long id) {
         return userRoomRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("User room not found with id [%s]", id)));
+            .orElseThrow(() -> new NotFoundException(String
+                                                         .format("User room not found with id [%s]", id)));
     }
-
-
+    
+    
+    public UserRoom getUserRoomByRoomId(Long roomId) {
+        CurrentUser currentUser = currentUserProvider.getCurrentUser();
+        List<Room> roomList = roomRepository.findByRoomUidIn(currentUser.getRooms());
+        List<Long> roomIdList = roomList.stream().map(r -> r.getId()).collect(Collectors.toList());
+        if (!ListUtil.isInList(roomIdList, roomId)) {
+            throw new RuntimeException("Doctor do not have access to this room id " + roomId);
+        }
+        Optional<User> userOp = userRepository.findByKeycloakUserId(currentUser.getUserId());
+        if (userOp.isPresent()) {
+            return userRoomRepository.findByUserIdAndRoomId(userOp.get().getId(), roomId)
+                .orElseThrow(() -> new NotFoundException(String.format("User room not found with id [%s]", roomId)));
+        }else{
+            throw new RuntimeException("current user data not found");
+        }
+    }
 }

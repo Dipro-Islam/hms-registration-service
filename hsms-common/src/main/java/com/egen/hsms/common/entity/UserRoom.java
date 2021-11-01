@@ -23,11 +23,17 @@ public class UserRoom extends Auditable<String>{
     @ManyToOne(optional = false)
     @JoinColumn(name = "user_pk_no")
     private User user;
-
+    
+    @Column(name = "user_pk_no", insertable = false, updatable = false)
+    private Long userId;
+    
     @ManyToOne(optional = false)
     @JoinColumn(name = "room_pk_no")
     private Room room;
-
-    @NotNull
-    private Integer status;
+    
+    @Column(name = "room_pk_no", insertable = false, updatable = false)
+    private Long roomId;
+    
+    @Column(name = "state")
+    private String state;
 }

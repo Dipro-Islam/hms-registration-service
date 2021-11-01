@@ -25,4 +25,8 @@ public interface UserRoomRepository extends JpaRepository<UserRoom, Long> ,
 
     List<UserRoom> findAllByUser(User user);
     Optional<UserRoom> findByUserAndRoom(User user, Room room);
+    
+    Optional<UserRoom> findByUserIdAndRoomId(Long userId,Long roomId);
+	
+    
 }

@@ -31,3 +31,9 @@ Accept: application/json
 ### geting user room active list
 GET http://localhost:9710/v1/setup/user-room-list?page=1&size=2
 Accept: application/json
+
+###
+GET http://localhost:9710/v1/setup/user-room/state-change?roomId=2&state=RESUME
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{access_token}}

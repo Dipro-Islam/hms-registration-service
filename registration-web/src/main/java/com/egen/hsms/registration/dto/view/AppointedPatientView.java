@@ -12,6 +12,7 @@ public class AppointedPatientView {
 	private Long id;
 	private String appointmentUid;
 	private Date appointmentDate;
+	private Integer appointmentStatus;
 	
 	private Long registrationId;
 	private String registrationPatientUid;
