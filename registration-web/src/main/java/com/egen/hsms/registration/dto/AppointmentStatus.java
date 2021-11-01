@@ -6,7 +6,7 @@ public enum AppointmentStatus {
     PATIENT_ROOM_IN(2),
     PATIENT_ROOM_OUT(3),
 	ABSENT(4),
-	CANCEL(5),
+	CANCEL(9),
 	REFERRED(6);
 
     private final int value;
@@ -17,5 +17,16 @@ public enum AppointmentStatus {
 
     public int getValue() {
         return value;
+    }
+    
+    public static AppointmentStatus parse(int id) {
+    	AppointmentStatus status = null;
+        for (AppointmentStatus item : AppointmentStatus.values()) {
+            if (item.getValue()==id) {
+            	status = item;
+                break;
+            }
+        }
+        return status;
     }
 }

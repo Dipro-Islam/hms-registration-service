@@ -40,14 +40,15 @@ public interface PatientAppointmentRepository extends JpaRepository<PatientAppoi
                                                        @Param("serviceUnitId") Long serviceUnitId,
                                                        @Param("roomId") Long roomId);
 
-    @Query(value = "select rm.room_name roomName, sum(case when ap.status = 1 then 1 else 0 end) inQueue,\n" +
-            "       sum(case when ap.status > 1 then 1 else 0 end) prescribed\n" +
-            "from ram_patappoint ap\n" +
-            "join ssa_room rm on ap.room_pk_no=rm.room_pk_no\n" +
-            "group by rm.room_pk_no", nativeQuery = true)
+    @Query(value = "select rm.room_name roomName, sum(case when ap.appoint_status = 1 then 1 else 0 end) inQueue,\n" +
+            "       sum(case when ap.appoint_status = 3 then 1 else 0 end) prescribed\n" +
+            " from ram_patappoint ap\n" +
+            " join ssa_room rm on ap.room_pk_no=rm.room_pk_no\n" +
+            " where date(ap.patapp_date)=CURRENT_DATE"+
+            " group by rm.room_pk_no", nativeQuery = true)
     List<PatientQueueRoomStatusDto> getPatientQueueRoomStatus();
 
-    @Query("select reg from PatientAppointment pa join Registration reg on pa.registration.id=reg.id join Room rm on pa.room.id=rm.id")
+    @Query("select reg from PatientAppointment pa join Registration reg on pa.registration.id=reg.id join Room rm on pa.room.id=rm.id where date(pa.appointmentDate)=CURRENT_DATE and pa.status=1")
     Page<Registration> getAllAppointedPatientList(Pageable pageable);
 
     @Query(value = "select app.patient_pk_no appointmentId, app.patient_pk_no patientId, app.patient_uid patientUid,\n" +

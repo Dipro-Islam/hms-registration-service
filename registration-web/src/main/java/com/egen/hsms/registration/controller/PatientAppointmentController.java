@@ -80,7 +80,6 @@ public class PatientAppointmentController {
             return responseFactory.getResponse(patientAppointmentService
                     .getPatientQueueRoomStatus());
         } catch (Exception e) {
-            e.printStackTrace();
             logger.error("Error in patient queue room status {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }

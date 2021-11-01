@@ -41,6 +41,6 @@ public class Auditable<T> {
     protected Date lastModifiedDate;
     
     @Column(name = "status")
-    private Integer status;
+    protected Integer status;
 
 }

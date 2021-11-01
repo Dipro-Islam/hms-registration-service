@@ -3,6 +3,7 @@ package com.egen.hsms.registration.entity;
 import com.egen.hsms.common.entity.Auditable;
 import com.egen.hsms.common.entity.Department;
 import com.egen.hsms.common.entity.Room;
+import com.egen.hsms.registration.dto.AppointmentStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
@@ -81,7 +82,7 @@ public class PatientAppointment extends Auditable<String> {
     private String appointType;
 
     @Column(name = "appoint_status")
-    private Integer appointStatus;
+    private Integer appointStatus;// 1- pending, 2-in ,3-out,4-absent,9-cancel
 
     @Column(name = "cancel_reason")
     private String cancelReason;
@@ -137,9 +138,14 @@ public class PatientAppointment extends Auditable<String> {
 
     @Column(name = "region_pk_no")
     private BigDecimal regionId;
+    
+    public AppointmentStatus getAppointStatus () {
+        return AppointmentStatus.parse(this.appointStatus);
+    }
 
-    @Column(name = "status")
-    private Integer status;
+    public void setAppointStatus(AppointmentStatus right) {
+        this.appointStatus = right.getValue();
+    }
 
 
 }

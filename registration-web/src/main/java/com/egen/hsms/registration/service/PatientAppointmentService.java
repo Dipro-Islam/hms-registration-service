@@ -8,6 +8,7 @@ import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.repository.RoomRepository;
 import com.egen.hsms.common.repository.UserRoomRepository;
 import com.egen.hsms.registration.dto.AppointedPatientSummary;
+import com.egen.hsms.registration.dto.AppointmentStatus;
 import com.egen.hsms.registration.dto.DoctorDeskPayload;
 import com.egen.hsms.registration.dto.PatientAddedQueueDto;
 import com.egen.hsms.registration.dto.PatientAppointmentSearchDto;
@@ -88,7 +89,7 @@ public class PatientAppointmentService {
     public byte[] addPatientToQueue(PatientAddedQueueDto queueDto) throws JRException, IOException {
         
         String patientUid = queueDto.getPatientUid().trim();
-        
+        //TODO check already appointed or not
         Registration registration = validateRegistration(patientUid);
         
         PatientAppointment patientAppointment = null;
@@ -105,7 +106,7 @@ public class PatientAppointmentService {
                 appointment.setAge(queueDto.getAge());
                 appointment.setAppSerial(getAppointmentSerialNumber(queueDto));
                 appointment.setStatus(1);
-                appointment.setAppointStatus(PENDING.getValue());
+                appointment.setAppointStatus(PENDING);
 
                 patientAppointment = patientAppointmentRepository.save(appointment);
             }
@@ -235,7 +236,7 @@ public class PatientAppointmentService {
         
         final QPatientAppointment appointment = QPatientAppointment.patientAppointment;
         BooleanBuilder whereCondition = new BooleanBuilder();
-        
+        whereCondition.and(appointment.appointStatus.eq(AppointmentStatus.PENDING.getValue()));
         if (!StringUtils.isEmpty(searchDto.getStartDate())
             && !StringUtils.isEmpty(searchDto.getEndDate())) {
             Date startDate = DateUtility.convertToUtilDate(LocalDateTime
@@ -250,6 +251,7 @@ public class PatientAppointmentService {
         if (Objects.nonNull(searchDto.getDepartmentId())) {
             whereCondition.and(appointment.department.id.eq(searchDto.getDepartmentId()));
         }
+        
         if (!StringUtils.isEmpty((searchDto.getSearchTerm()))) {
             BooleanBuilder termCondition = new BooleanBuilder();
             termCondition.or(appointment.registration.patientUid.containsIgnoreCase(searchDto.getSearchTerm()));
@@ -261,6 +263,8 @@ public class PatientAppointmentService {
             
             whereCondition.and(termCondition);
         }
+        
+        //TODO where is consultation
         
         Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
         final JPAQuery<PatientAppointment> query = new JPAQuery<>(entityManager);
@@ -280,7 +284,7 @@ public class PatientAppointmentService {
         
         final QPatientAppointment appointment = QPatientAppointment.patientAppointment;
         BooleanBuilder whereCondition = new BooleanBuilder();
-        
+        whereCondition.and(appointment.appointStatus.eq(AppointmentStatus.PATIENT_ROOM_OUT.getValue()));
         if (!StringUtils.isEmpty(searchDto.getStartDate())
             && !StringUtils.isEmpty(searchDto.getEndDate())) {
             Date startDate = DateUtility.convertToUtilDate(LocalDateTime
@@ -299,6 +303,7 @@ public class PatientAppointmentService {
         if (!StringUtils.isEmpty(searchDto.getMobile())) {
             whereCondition.and(appointment.registration.phoneNumber.eq(searchDto.getMobile()));
         }
+        //TODO this is not need search term
         if (!StringUtils.isEmpty((searchDto.getSearchTerm()))) {
             BooleanBuilder termCondition = new BooleanBuilder();
             termCondition.or(appointment.registration.patientUid.containsIgnoreCase(searchDto.getSearchTerm()));
