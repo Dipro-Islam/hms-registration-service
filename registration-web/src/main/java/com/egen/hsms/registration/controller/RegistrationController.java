@@ -57,6 +57,25 @@ public class RegistrationController {
 
         try {
             registrationService.updateRegistration(uid, registrationDto);
+            return responseFactory.updateResponse(uid);
+        } catch (NotFoundException e) {
+            logger.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            logger.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+
+    }
+
+
+    @PutMapping("/ticket-counter/{uid}")
+    @PreAuthorize("hasRole('ROLE_MANAGE_REGISTRATION')")
+    public ResponseEntity<?> ticketCounter(@PathVariable String uid,
+                                           @Valid @RequestBody RegistrationDto registrationDto) {
+
+        try {
+            registrationService.updateRegistration(uid, registrationDto);
 
             byte[] exportedReport = registrationService.generateRegistrationSlip(uid);
             HttpHeaders headers = new HttpHeaders();
