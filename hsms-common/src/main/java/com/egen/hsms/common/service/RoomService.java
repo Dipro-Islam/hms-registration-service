@@ -2,6 +2,7 @@ package com.egen.hsms.common.service;
 
 import com.egen.hsms.common.dto.RoomDto;
 import com.egen.hsms.common.entity.Department;
+import com.egen.hsms.common.entity.LookupList;
 import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.entity.RoomView;
 import com.egen.hsms.common.exception.NotFoundException;
@@ -48,9 +49,9 @@ public class RoomService {
 
 
     public void createNewRoom(RoomDto roomDto) {
-    	
-    	validate(roomDto);
+
         Room room = new ModelMapper().map(roomDto, Room.class);
+        room.setDepartment(validateDepartment(roomDto));
         room = roomRepository.save(room);
         room.setRoomUid(RandomStringGenerator.uid(room.getId()));
         roomRepository.save(room);
@@ -90,8 +91,6 @@ public class RoomService {
                     .format("Room not found with id [%s]", id));
         }
 
-        validate(roomDto);
-
         roomOptional.ifPresent(room -> {
             room.setRoomName(room.getRoomName() != null ?
                     roomDto.getRoomName() : null);
@@ -103,8 +102,7 @@ public class RoomService {
                     roomDto.getRoomCapacity() : null);
             room.setSize(room.getSize() != null ?
                     roomDto.getSize() : null);
-//            room.setDepartmentId(room.getDepartmentId() != null ?
-//                    roomDto.getDepartmentId() : null);
+            room.setDepartment(validateDepartment(roomDto));
             room.setWaitingRoomDisplay(room.getWaitingRoomDisplay() != null ?
                     roomDto.getWaitingRoomDisplay() : null);
             room.setRoomCategoryLookupListId(room.getRoomCategoryLookupListId() != null ?
@@ -125,27 +123,19 @@ public class RoomService {
     }
 
 
-    private void validate(RoomDto roomDto) {
-        if (Objects.nonNull(roomDto.getFloorLookupListId())) {
-            Long lookupListId = roomDto.getFloorLookupListId();
-            lookupListRepository.findById(lookupListId)
-                    .orElseThrow(() -> new NotFoundException(String
-                            .format("Floor LookupList not found with id [%s]", lookupListId)));
-        }
+    private LookupList validateRoom(RoomDto roomDto) {
+        Long lookupListId = roomDto.getFloorLookupListId();
+        return lookupListRepository.findById(lookupListId)
+                .orElseThrow(() -> new NotFoundException(String
+                        .format("Floor LookupList not found with id [%s]", lookupListId)));
 
-        if (Objects.nonNull(roomDto.getDepartmentId())) {
-            Long departmentId = roomDto.getDepartmentId();
-            departmentRepository.findById(departmentId)
-                    .orElseThrow(() -> new NotFoundException(String
-                            .format("Department not found with id [%s]", departmentId)));
-        }
+    }
 
-        if (Objects.nonNull(roomDto.getRoomCategoryLookupListId())) {
-            Long lookupListId = roomDto.getRoomCategoryLookupListId();
-            lookupListRepository.findById(lookupListId)
-                    .orElseThrow(() -> new NotFoundException(String
-                            .format("Room Category LookupList not found with id [%s]", lookupListId)));
-        }
+    private Department validateDepartment(RoomDto roomDto) {
+        Long departmentId = roomDto.getDepartmentId();
+        return departmentRepository.findById(departmentId)
+                .orElseThrow(() -> new NotFoundException(String
+                        .format("Department not found with id [%s]", departmentId)));
     }
 
 
@@ -172,18 +162,18 @@ public class RoomService {
 
     public List<RoomDto> getAllActiveRooms() {
         return roomRepository.findAllByStatus(1).stream()
-                .map(room-> new ModelMapper().map(room, RoomDto.class))
+                .map(room -> new ModelMapper().map(room, RoomDto.class))
                 .collect(Collectors.toList());
     }
 
     public Page<RoomView> getAllActiveRooms(int page, int size) {
-        PageRequest pageRequest = PageRequest.of(page,size, Sort.by("suName", "roomName"));
+        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("suName", "roomName"));
         return roomViewRepository.findAllByStatus(1, pageRequest);
     }
 
     private Department validateDepartment(Long departmentId) {
         return departmentRepository.findById(departmentId)
-                .orElseThrow(()-> new NotFoundException(String
+                .orElseThrow(() -> new NotFoundException(String
                         .format("Department not found with id [%s]", departmentId)));
     }
 }
