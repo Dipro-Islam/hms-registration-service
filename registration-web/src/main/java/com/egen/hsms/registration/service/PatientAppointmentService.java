@@ -429,26 +429,17 @@ public class PatientAppointmentService {
     }
 
 
-    public List<AppointedPatientView> searchByRoom(Long roomId, Integer page, Integer size) {
+    public List<AppointedPatientView> searchByRoom(Long roomId, Integer page, Integer size, Integer appointmentStatus) {
         CurrentUser currentUser = currentUserProvider.getCurrentUser();
-        log.info("user room : {}", currentUser.getRooms());
-
-        //todo cheack if this doctor have this room
-//        List<UserRoom> userRoomList = userRoomRepository.findAllByUser();
         List<Room> roomList = roomRepository.findByRoomUidIn(currentUser.getRooms());
         List<Long> roomIdList = roomList.stream().map(r -> r.getId()).collect(Collectors.toList());
-
         if (!ListUtil.isInList(roomIdList, roomId)) {
             throw new RuntimeException("Doctor do not have access to this room id " + roomId);
         }
-
         Date startDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.now(), LocalTime.parse("00:00:00")));
         Date endDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.now(), LocalTime.parse("23:59:59")));
-
-        List<AppointedPatientView> patientAppointmentList = patientAppointmentRepository.findAppointedByRoomId(startDate, endDate, roomId);
-
+        List<AppointedPatientView> patientAppointmentList = patientAppointmentRepository.findAppointedByRoomId(startDate, endDate, roomId, appointmentStatus);
         return patientAppointmentList;
-
     }
     
     public void saveAppointment(com.egen.hsms.registration.dto.PatientAppointmentDto patientAppointmentDto) {

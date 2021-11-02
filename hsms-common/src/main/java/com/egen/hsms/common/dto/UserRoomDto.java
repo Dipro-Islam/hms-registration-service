@@ -18,4 +18,6 @@ public class UserRoomDto {
     private Long roomId;
 
     private Integer status;
+    
+    private String state;
 }

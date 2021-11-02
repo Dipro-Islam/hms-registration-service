@@ -99,6 +99,30 @@ public class UserRoomController {
 
     }
 
+    @GetMapping("/user-room/state-change")
+    public ResponseEntity<?> roomStateChange(
+        @RequestParam Long roomId,
+        @RequestParam String state) {
+        try {
+            return responseFactory.updateResponse("user room updated success",
+                                                  userRoomService.roomStateChange(roomId, state));
+        } catch (RuntimeException e) {
+            e.printStackTrace();
+            logger.error("Error in User Room {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+    
+    @GetMapping("/user-room-by-room-id")
+    public ResponseEntity<?> getUserRoomByRoomId(@RequestParam Long roomId) {
+        try {
+            return responseFactory.getResponse(userRoomService.getUserRoomByRoomId(roomId));
+        } catch (Exception e) {
+            logger.error("Error in getting user room list {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
 
     @DeleteMapping("/user-room/{id}")
     @PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")

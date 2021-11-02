@@ -7,7 +7,8 @@ public enum AppointmentStatus {
     PATIENT_ROOM_OUT(3),
 	ABSENT(4),
 	CANCEL(9),
-	REFERRED(6);
+	REFERRED(6),
+	COMPLETED(7);
 
     private final int value;
 

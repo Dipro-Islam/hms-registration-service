@@ -187,13 +187,14 @@ public class PatientAppointmentController {
     
     
     @GetMapping("/search-by-room")
-    @PreAuthorize("hasRole('ROLE_VIEW_REGISTRATION')")
+    //@PreAuthorize("hasRole('VIEW_PATIENT_QUEUE_LIST')")
     public ResponseEntity<?> searchRegistration(@RequestParam(required = false) Long roomId,
                                                 @RequestParam(defaultValue = "0") Integer page,
-                                                @RequestParam(defaultValue = "10") Integer size) {
+                                                @RequestParam(defaultValue = "10") Integer size,
+                                                @RequestParam Integer appointmentStatus) {
         try {
             logger.info(" {}", roomId);
-            List<AppointedPatientView> patientAppointmentList = patientAppointmentService.searchByRoom(roomId, page, size);
+            List<AppointedPatientView> patientAppointmentList = patientAppointmentService.searchByRoom(roomId, page, size, appointmentStatus);
             
             return responseFactory.getResponse(patientAppointmentList);
         } catch (Exception e) {
