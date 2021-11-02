@@ -143,8 +143,8 @@ public class PatientAppointment extends Auditable<String> {
         return AppointmentStatus.parse(this.appointStatus);
     }
 
-    public void setAppointStatus(AppointmentStatus right) {
-        this.appointStatus = right.getValue();
+    public void setAppointStatus(AppointmentStatus appointStatus) {
+        this.appointStatus = appointStatus.getValue();
     }
 
 
