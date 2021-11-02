@@ -57,16 +57,11 @@ public class RoomService {
         roomRepository.save(room);
     }
 
-    public RoomDto getRoomById(Long id) {
+    public RoomDto getRoomById(Long id) throws Exception{
 
-        Optional<Room> roomOptional = roomRepository.findById(id);
-        if (!roomOptional.isPresent()) {
-            throw new NotFoundException(String
-                    .format("Room not found with id [%s]", id));
-        }
-        return roomOptional.map(room -> new ModelMapper().map(room, RoomDto.class))
-                .orElse(new RoomDto());
-
+        Room room = roomRepository.findById(id).orElseThrow(()->new Exception("Room not found"));       
+        return  new ModelMapper().map(room, RoomDto.class);
+        
     }
 
 

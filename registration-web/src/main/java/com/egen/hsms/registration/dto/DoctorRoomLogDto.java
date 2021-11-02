@@ -15,12 +15,11 @@ public class DoctorRoomLogDto {
 	
 	private String fullName;
 	
-	private BigInteger userId;
+	private Long userId;
 	
-	private BigInteger departmentId;
+	private Long departmentId;
 	
-	private BigInteger roomId;
-	
+	private Long roomId;
 	
 	private Integer state;
 	
