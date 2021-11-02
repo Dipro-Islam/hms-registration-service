@@ -3,9 +3,6 @@ package com.egen.hsms.common.dto;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 
 @Getter
@@ -17,7 +14,7 @@ public class GrantServiceUnitDto {
     @NotNull
     private Long userId;
     @NotNull
-    private Long serviceUnitId;
+    private Long departmentId;
     private Integer defaultInd;
     private Integer sampleReceiveInd;
     private Integer saveInd;

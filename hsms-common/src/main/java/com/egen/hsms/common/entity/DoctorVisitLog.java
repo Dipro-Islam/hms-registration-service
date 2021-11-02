@@ -4,6 +4,8 @@ import lombok.Getter;
 import lombok.Setter;
 import javax.persistence.*;
 
+import com.egen.hsms.common.dto.DoctorRoomStatus;
+
 @Entity
 @Table(name = "doctor_room_in_log")
 @Getter
@@ -29,6 +31,20 @@ public class DoctorVisitLog extends Auditable<String> {
     private Department department;
 
     @Column(name = "doctor_person_pk_no")
-    private String reportHeader;
+    private Long employee;
+    
+    @Column(name = "state")
+	private Integer state;
+    
+    @Column(name = "full_name")
+	private String fullName;
+	
+	public DoctorRoomStatus getState () {
+        return DoctorRoomStatus.parse(this.state);
+    }
+
+    public void setState(DoctorRoomStatus state) {
+        this.state = state.getValue();
+    }
 
 }

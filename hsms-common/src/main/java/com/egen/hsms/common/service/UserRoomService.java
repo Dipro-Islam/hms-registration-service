@@ -4,13 +4,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
+
 import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
 
-import com.egen.hsms.common.entity.*;
-import com.egen.hsms.security.model.CurrentUser;
-import com.egen.hsms.security.model.CurrentUserProvider;
-import com.egen.hsms.utill.common.ListUtil;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -18,16 +15,28 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
 import com.egen.hsms.common.dto.UserRoomDto;
 import com.egen.hsms.common.dto.UserRoomRest;
+import com.egen.hsms.common.entity.QUserRoom;
+import com.egen.hsms.common.entity.Room;
+import com.egen.hsms.common.entity.User;
+import com.egen.hsms.common.entity.UserRoom;
+import com.egen.hsms.common.entity.UserRoomStateConstant;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.RoomRepository;
 import com.egen.hsms.common.repository.UserRepository;
 import com.egen.hsms.common.repository.UserRoomRepository;
+import com.egen.hsms.security.model.CurrentUser;
+import com.egen.hsms.security.model.CurrentUserProvider;
+import com.egen.hsms.utill.common.ListUtil;
 import com.querydsl.jpa.impl.JPAQuery;
+
+import lombok.extern.slf4j.Slf4j;
 
 @Service
 @Transactional
+@Slf4j
 public class UserRoomService {
     
     private final EntityManager entityManager;
@@ -49,40 +58,34 @@ public class UserRoomService {
         this.currentUserProvider = currentUserProvider;
     }
     
-    public void create(UserRoomDto userRoomDto) {
+    public UserRoom create(UserRoomDto userRoomDto) {
         
         UserRoom userRoom = new ModelMapper().map(userRoomDto, UserRoom.class);
         User user = validateUser(userRoomDto.getUserId());
         Room room = validateRoom(userRoomDto.getRoomId());
-        
-        if (userRoomRepository.findByUserAndRoom(user, room).isPresent()) {
-            throw new IllegalArgumentException(String
-                                                   .format("User room exists by user [%s] and room [%s]", user.getId(), room.getId()));
-        }
-        
         userRoom.setUser(user);
         userRoom.setRoom(room);
         userRoom.setStatus(userRoomDto.getStatus());
-        userRoomRepository.save(userRoom);
+        userRoom = userRoomRepository.save(userRoom);
+        log.info("Room {} has been permit to user {}",user.getUsername(),room.getRoomName());
+        return userRoom;
+        
     }
     
-    public void update(Long id, UserRoomDto userRoomDto) {
+    public UserRoom update(Long id, UserRoomDto userRoomDto) {
         
         User user = validateUser(userRoomDto.getUserId());
         Room room = validateRoom(userRoomDto.getRoomId());
         UserRoom userRoom = validateUserRoom(id);
         if (!Objects.equals(userRoom.getUser().getId(), userRoomDto.getUserId())
             || !Objects.equals(userRoom.getRoom().getId(), userRoomDto.getRoomId())) {
-            Optional<UserRoom> userRoomOpt = userRoomRepository.findByUserAndRoom(user, room);
-            if (userRoomOpt.isPresent()) {
-                throw new IllegalArgumentException(String
-                                                       .format("User room exists by user [%s] and room [%s]", user.getId(), room.getId()));
-            }
             userRoom.setUser(user);
             userRoom.setRoom(room);
         }
         userRoom.setStatus(userRoomDto.getStatus());
-        userRoomRepository.save(userRoom);
+        userRoom = userRoomRepository.save(userRoom);
+        log.info("Room {} has been permit to user {}",user.getUsername(),room.getRoomName());
+        return userRoom;
         
     }
     
@@ -188,4 +191,6 @@ public class UserRoomService {
             throw new RuntimeException("current user data not found");
         }
     }
+    
+    
 }

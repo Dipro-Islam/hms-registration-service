@@ -127,7 +127,7 @@ public class RoomService {
     }
 
     private Department validateDepartment(RoomDto roomDto) {
-        Long departmentId = roomDto.getDepartmentId();
+        Long departmentId = roomDto.getDepartment().getId();
         return departmentRepository.findById(departmentId)
                 .orElseThrow(() -> new NotFoundException(String
                         .format("Department not found with id [%s]", departmentId)));

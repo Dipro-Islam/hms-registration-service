@@ -1,4 +1,4 @@
-package com.egen.hsms.registration.entity;
+package com.egen.hsms.common.dto;
 
 public enum DoctorRoomStatus {
 	

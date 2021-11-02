@@ -5,14 +5,16 @@ import java.math.BigInteger;
 import java.util.Objects;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import com.egen.hsms.common.dto.DoctorRoomStatus;
+import com.egen.hsms.common.entity.DoctorVisitLog;
 import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.repository.RoomRepository;
 import com.egen.hsms.common.repository.UserRepository;
 import com.egen.hsms.registration.dto.DoctorRoomLogDto;
-import com.egen.hsms.registration.entity.DoctorRoomLog;
-import com.egen.hsms.registration.entity.DoctorRoomStatus;
 import com.egen.hsms.registration.repository.DoctorRoomLogRepository;
 import com.egen.hsms.security.model.CurrentUser;
 import com.egen.hsms.security.model.CurrentUserProvider;
@@ -25,10 +27,12 @@ public class DoctorRoomLogService {
 	private final CurrentUserProvider currentUserProvider;
 	private final DoctorRoomLogRepository doctorRoomLogRepository;
 	private final UserRepository userRepository;
+	private final  DepartmentRepository departmentRepository;
 	private final RoomRepository roomRepository;
 	
 	@Autowired
 	public DoctorRoomLogService(CurrentUserProvider currentUserProvider,
+								DepartmentRepository departmentRepository,
 								UserRepository userRepository,
 								RoomRepository roomRepository,
 	                            DoctorRoomLogRepository doctorRoomLogRepository) {
@@ -36,10 +40,11 @@ public class DoctorRoomLogService {
 		this.userRepository = userRepository;
 		this.roomRepository = roomRepository;
 		this.doctorRoomLogRepository = doctorRoomLogRepository;
+		this.departmentRepository = departmentRepository;
 	}
 	
 	
-	public DoctorRoomLog save(DoctorRoomLogDto doctorRoomLogDto) throws Exception{
+	public DoctorVisitLog save(DoctorRoomLogDto doctorRoomLogDto) throws Exception{
 		
 		CurrentUser currentUser = currentUserProvider.getCurrentUser();
 		Room room = roomRepository.findById(doctorRoomLogDto.getRoomId()).orElseThrow(()->new RuntimeException("Room Id not found"));
@@ -47,13 +52,13 @@ public class DoctorRoomLogService {
 			throw new Exception("Not Permit");
 		}
 		User user = userRepository.findByKeycloakUserId(currentUser.getUserId()).orElseThrow(()->new RuntimeException("Sever error no user session"));
-		DoctorRoomLog doctorRoomLog = doctorRoomLogRepository.findCurrentUserLog(user.getId(),doctorRoomLogDto.getDepartmentId(),doctorRoomLogDto.getRoomId());
+		DoctorVisitLog doctorRoomLog = doctorRoomLogRepository.findCurrentUserLog(user.getId(),doctorRoomLogDto.getDepartmentId(),doctorRoomLogDto.getRoomId());
 		log.info("Doctor room log call for updated {}",doctorRoomLogDto.getState());
 		if(Objects.isNull(doctorRoomLog)) { 
-			doctorRoomLog = new DoctorRoomLog();
-			doctorRoomLog.setDepartmentId(doctorRoomLogDto.getDepartmentId());
-			doctorRoomLog.setRoomId(doctorRoomLogDto.getRoomId());
-			doctorRoomLog.setUserId(user.getId());
+			doctorRoomLog = new DoctorVisitLog();
+			doctorRoomLog.setDepartment(departmentRepository.findById(doctorRoomLogDto.getDepartmentId()).orElseThrow(()->new Exception("Department not found")));
+			doctorRoomLog.setRoom(room);
+			doctorRoomLog.setUser(user);
 			doctorRoomLog.setFullName(user.getName());
 			doctorRoomLog.setStatus(1);
 		}
@@ -62,7 +67,7 @@ public class DoctorRoomLogService {
 				
 	}
 	
-	public DoctorRoomLog findById(BigInteger id) {
+	public DoctorVisitLog findById(BigInteger id) {
 		return doctorRoomLogRepository
 			.findById(id)
 			.orElseThrow(() -> new NotFoundException(

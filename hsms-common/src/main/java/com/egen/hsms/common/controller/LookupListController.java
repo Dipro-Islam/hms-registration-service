@@ -2,7 +2,6 @@ package com.egen.hsms.common.controller;
 
 import com.egen.hsms.annotation.ApiController;
 import com.egen.hsms.common.dto.LookupListDto;
-import com.egen.hsms.common.entity.LookupList;
 import com.egen.hsms.common.entity.LookupSetupView;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;

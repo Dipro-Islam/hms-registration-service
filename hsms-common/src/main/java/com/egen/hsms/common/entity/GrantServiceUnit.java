@@ -19,11 +19,13 @@ public class GrantServiceUnit extends Auditable<String>{
     @Column(name = "grantsu_pk_no")
     private Long id;
 
-    @Column(name = "user_pk_no")
-    private Long userId;//why not to map with user
+    @JoinColumn(name = "user_pk_no")
+    @ManyToOne()
+    private User user;
 
-    @Column(name = "su_pk_no")
-    private Long serviceUnitId;//why no to map with department
+    @JoinColumn(name = "su_pk_no")
+    @ManyToOne()
+    private Department department;
 
     @Column(name = "default_ind")
     private Integer defaultInd;

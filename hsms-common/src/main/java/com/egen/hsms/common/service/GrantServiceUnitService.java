@@ -5,8 +5,6 @@ import com.egen.hsms.common.entity.Department;
 import com.egen.hsms.common.entity.GrantServiceUnit;
 import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
-import com.egen.hsms.common.model.ApiResponseEntityFactory;
-import com.egen.hsms.common.model.UserAttribute;
 import com.egen.hsms.common.proxy.AdminServiceProxy;
 import com.egen.hsms.common.repository.GrantServiceUnitRepository;
 import com.egen.hsms.common.repository.DepartmentRepository;
@@ -17,12 +15,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
 import java.util.*;
 import java.util.stream.Collectors;
-
 import javax.transaction.Transactional;
 
 @Service
@@ -34,7 +29,7 @@ public class GrantServiceUnitService {
     private final UserRepository userRepository;
     private final DepartmentRepository departmentRepository;
     private final GrantServiceUnitRepository grantServiceUnitRepository;
-    private final AdminServiceProxy adminServiceProxy;
+    
 
     @Autowired
     public GrantServiceUnitService(UserRepository userRepository,
@@ -44,27 +39,22 @@ public class GrantServiceUnitService {
         this.userRepository = userRepository;
         this.departmentRepository = departmentRepository;
         this.grantServiceUnitRepository = grantServiceUnitRepository;
-        this.adminServiceProxy = adminServiceProxy;
     }
 
 
-    public Long createGrantServiceUnit(GrantServiceUnitDto grantServiceUnitDto) {
+    public GrantServiceUnit createGrantServiceUnit(GrantServiceUnitDto grantServiceUnitDto) {
 
         GrantServiceUnit grantServiceUnit = new ModelMapper().map(grantServiceUnitDto, GrantServiceUnit.class);
-        User user = null;
         if (Objects.nonNull(grantServiceUnitDto.getUserId())) {
             Long userId = grantServiceUnitDto.getUserId();
-            Optional<User> userOptional = userRepository.findById(userId);
-            if (!userOptional.isPresent()) {
-                throw new NotFoundException(String
-                        .format("User not found with id [%s]", userId));
-            }
-            user = userOptional.get();
+            User user = userRepository.findById(userId).orElseThrow(()->new NotFoundException(String
+                    .format("User not found with id [%s]", userId)));
+            grantServiceUnit.setUser(user);
             grantServiceUnit.setUsername(user.getUsername());
         }
 
-        if (Objects.nonNull(grantServiceUnitDto.getServiceUnitId())) {
-            Long serviceUnitId = grantServiceUnitDto.getServiceUnitId();
+        if (Objects.nonNull(grantServiceUnitDto.getDepartmentId())) {
+            Long serviceUnitId = grantServiceUnitDto.getDepartmentId();
             Optional<Department> serviceUnitOptional = departmentRepository.findById(serviceUnitId);
             if (!serviceUnitOptional.isPresent()) {
                 throw new NotFoundException(String
@@ -74,26 +64,11 @@ public class GrantServiceUnitService {
             
         }
 
-        grantServiceUnitRepository.save(grantServiceUnit); 
-        this.updateUserAttribute(user);//TODO need to track event
-        return grantServiceUnit.getId();
+        return grantServiceUnitRepository.save(grantServiceUnit); 
         
     }
     
-    @SuppressWarnings({ "unchecked", "rawtypes" })
-	private void updateUserAttribute(User user) {
-    	
-    	Set<String> units = grantServiceUnitRepository.findAllByUserIdAndStatus(user.getId(), 1)
-    													.stream().distinct().map(mapper->mapper.getServiceUnitName().trim())
-    													.collect(Collectors.toSet());;
-    	UserAttribute attr = new UserAttribute();
-    	attr.setEmailAddress(user.getEmail());
-    	attr.setKeycloakUserId(user.getKeycloakUserId());
-    	attr.setServiceUnit(units);
-    	ResponseEntity<Object> response = adminServiceProxy.updateUserInof(attr);
-    	LinkedHashMap<String, Object> apires = (LinkedHashMap) response.getBody();
-    	logger.info("User information update for id {}", apires.get(ApiResponseEntityFactory.MESSAGE));
-    }
+    
 
     public GrantServiceUnitDto getGrantServiceUnitById(Long id) {
 
@@ -107,71 +82,54 @@ public class GrantServiceUnitService {
                 .orElse(new GrantServiceUnitDto());
     }
 
-    public void updateServiceUnit(Long id, GrantServiceUnitDto grantServiceUnitDto) {
+    public GrantServiceUnit updateServiceUnit(Long id, GrantServiceUnitDto grantServiceUnitDto) throws Exception{
 
-        Optional<GrantServiceUnit> grantServiceUnitOptional = grantServiceUnitRepository.findById(id);
-        User user = null;
+        GrantServiceUnit grantServiceUnit = grantServiceUnitRepository.findById(id).orElseThrow(()->new Exception("Not found"));
         if (Objects.nonNull(grantServiceUnitDto.getUserId())) {
-            Long userId = grantServiceUnitDto.getUserId();
-            Optional<User> userOptional = userRepository.findById(userId);
+            Optional<User> userOptional = userRepository.findById(grantServiceUnitDto.getUserId());
             if (!userOptional.isPresent()) {
                 throw new NotFoundException(String
-                        .format("User not found with id [%s]", userId));
+                        .format("User not found with id [%s]", grantServiceUnitDto.getUserId()));
             }
+            grantServiceUnit.setUser(userOptional.get());
             grantServiceUnitDto.setUsername(userOptional.get().getUsername());
         }
 
-        if (Objects.nonNull(grantServiceUnitDto.getUserId())) {
-            Long userId = grantServiceUnitDto.getUserId();
-            user = userRepository.findById(userId)
-                    .orElseThrow(() -> new NotFoundException(String
-                            .format("User not found with id [%s]", userId)));
-        }
-
-        if (Objects.nonNull(grantServiceUnitDto.getServiceUnitId())) {
-            Long serviceUnitId = grantServiceUnitDto.getServiceUnitId();
-            Optional<Department> serviceUnitOptional = departmentRepository.findById(serviceUnitId);
+        if (Objects.nonNull(grantServiceUnitDto.getDepartmentId())) {
+            Optional<Department> serviceUnitOptional = departmentRepository.findById(grantServiceUnitDto.getDepartmentId());
             if (!serviceUnitOptional.isPresent()) {
                 throw new NotFoundException(String
-                        .format("Service unit not found with id [%s]", serviceUnitId));
+                        .format("Service unit not found with id [%s]", grantServiceUnitDto.getDepartmentId()));
             }
+            grantServiceUnit.setDepartment(serviceUnitOptional.get());
             grantServiceUnitDto.setServiceUnitName(serviceUnitOptional.get().getDepartmentName());
         }
         
-
-        grantServiceUnitOptional.ifPresent(gsu -> {
-            gsu.setUserId(grantServiceUnitDto.getUserId() != null ?
-                    grantServiceUnitDto.getUserId() : null);
-            gsu.setServiceUnitId(grantServiceUnitDto.getServiceUnitId() != null ?
-                    grantServiceUnitDto.getServiceUnitId() : null);
-            gsu.setDefaultInd(grantServiceUnitDto.getDefaultInd() != null ?
+        grantServiceUnit.setDefaultInd(grantServiceUnitDto.getDefaultInd() != null ?
                     grantServiceUnitDto.getDefaultInd() : null);
-            gsu.setSampleReceiveInd(grantServiceUnitDto.getSampleReceiveInd() != null ?
+        grantServiceUnit.setSampleReceiveInd(grantServiceUnitDto.getSampleReceiveInd() != null ?
                     grantServiceUnitDto.getDefaultInd() : null);
-            gsu.setSaveInd(grantServiceUnitDto.getSaveInd() != null ?
+        grantServiceUnit.setSaveInd(grantServiceUnitDto.getSaveInd() != null ?
                     grantServiceUnitDto.getSaveInd() : null);
-            gsu.setVerifyInd(grantServiceUnitDto.getVerifyInd() != null ?
+        grantServiceUnit.setVerifyInd(grantServiceUnitDto.getVerifyInd() != null ?
                     grantServiceUnitDto.getVerifyInd() : null);
-            gsu.setFinalizeInd(grantServiceUnitDto.getFinalizeInd() != null ?
+        grantServiceUnit.setFinalizeInd(grantServiceUnitDto.getFinalizeInd() != null ?
                     grantServiceUnitDto.getFinalizeInd() : null);
-            gsu.setPreviewInd(grantServiceUnitDto.getPreviewInd() != null ?
+        grantServiceUnit.setPreviewInd(grantServiceUnitDto.getPreviewInd() != null ?
                     grantServiceUnitDto.getFinalizeInd() : null);
-            gsu.setPrintFinalInd(grantServiceUnitDto.getPrintFinalInd() != null ?
+        grantServiceUnit.setPrintFinalInd(grantServiceUnitDto.getPrintFinalInd() != null ?
                     grantServiceUnitDto.getPrintFinalInd() : null);
-            gsu.setResultEditInd(grantServiceUnitDto.getResultEditInd() != null ?
+        grantServiceUnit.setResultEditInd(grantServiceUnitDto.getResultEditInd() != null ?
                     grantServiceUnitDto.getResultEditInd() : null);
-            gsu.setAllSuInd(grantServiceUnitDto.getAllSuInd() != null ?
+        grantServiceUnit.setAllSuInd(grantServiceUnitDto.getAllSuInd() != null ?
                     grantServiceUnitDto.getAllSuInd() : null);
-            gsu.setUsername(grantServiceUnitDto.getUsername() !=null ?
+        grantServiceUnit.setUsername(grantServiceUnitDto.getUsername() !=null ?
                     grantServiceUnitDto.getUsername() : null);
-            gsu.setServiceUnitName(grantServiceUnitDto.getServiceUnitName() != null ?
+        grantServiceUnit.setServiceUnitName(grantServiceUnitDto.getServiceUnitName() != null ?
                     grantServiceUnitDto.getServiceUnitName() : null);
 
-            grantServiceUnitRepository.save(gsu);
-
-        });
-        
-        this.updateUserAttribute(user);
+        return grantServiceUnitRepository.save(grantServiceUnit);
+ 
     }
 
     public void changeGrantServiceUnitStatus(Long id) {

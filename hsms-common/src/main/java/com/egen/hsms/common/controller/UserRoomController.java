@@ -16,8 +16,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import com.egen.hsms.annotation.ApiSetupController;
 import com.egen.hsms.common.dto.UserRoomDto;
+import com.egen.hsms.common.entity.UserRoom;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
+import com.egen.hsms.common.proxy.AdminServiceProxyImpl;
 import com.egen.hsms.common.service.UserRoomService;
 
 @ApiSetupController
@@ -27,11 +29,14 @@ public class UserRoomController {
 
     private final UserRoomService userRoomService;
     private final ApiResponseEntityFactory responseFactory;
+    private final AdminServiceProxyImpl adminServiceProxyImpl;
 
     @Autowired
     public UserRoomController(UserRoomService userRoomService,
+    						  AdminServiceProxyImpl adminServiceProxyImpl,
                               ApiResponseEntityFactory responseFactory) {
         this.userRoomService = userRoomService;
+        this.adminServiceProxyImpl = adminServiceProxyImpl;
         this.responseFactory = responseFactory;
     }
 
@@ -43,7 +48,8 @@ public class UserRoomController {
         try {
             logger.info("Saving user room info with user id [{}] and room id [{}]",
                     userRoomDto.getUserId(), userRoomDto.getRoomId());
-            userRoomService.create(userRoomDto);
+            UserRoom userroom = userRoomService.create(userRoomDto);
+            adminServiceProxyImpl.updateUserRoomAttribute(userroom.getUser());
             return responseFactory.saveResponse("user room save success");
         } catch (NotFoundException e) {
             logger.warn("{}", e.getMessage());

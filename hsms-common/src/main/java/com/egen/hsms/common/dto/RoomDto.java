@@ -21,9 +21,9 @@ public class RoomDto {
     private Long floorLookupListId;
     private Integer roomCapacity;
     private String size;
-    @NotNull
-    private Long departmentId;
-    //private DepartmentDto department;
+    //@NotNull
+    //private Long departmentId;
+    private DepartmentDto department;
     private Integer waitingRoomDisplay;
     private Long roomCategoryLookupListId;
     private String floorName;
