@@ -81,12 +81,12 @@ public class RegistrationService {
             registration.setServiceId(department.getId());
             registration.setServiceName(department.getDepartmentName());
         }
-        registration.setRegDate(new Date());
         registration.setStatus(1);
         registration = registrationRepository.save(registration);
         String newRegistrationNumber = this.idGeneratorService.getNewRegistrationNumber(
                 registrationDto.getRegistrationBasicDto().getDob(), registration.getId());
         registration.setPatientUid(newRegistrationNumber);
+        registration.setRegDate(new Date());
         registrationRepository.save(registration);
         //@TODO we need separate function for generate unique patient id/patientUid (DONE)
         return newRegistrationNumber;
@@ -106,27 +106,20 @@ public class RegistrationService {
     public void updateRegistration(String uid, RegistrationDto registrationDto) {
 
         Objects.requireNonNull(registrationDto);
-        Optional<Registration> registrationOptional = registrationRepository.findByPatientUid(uid);
+        Registration registration = validateRegistrationByUid(uid);
 
-        if (!registrationOptional.isPresent()) {
-            throw new NotFoundException(String.format("Registration not found with uid [%s]", uid));
+        registrationDto.setId(registration.getId());
+        registration = mapRegistration(registration, registrationDto);
+        registration.setPatientUid(uid);
+        Long serviceUnitId = ObjectUtils.defaultIfNull(
+                registrationDto.getRegistrationBasicDto().getServiceId());
+        if (!Objects.isNull(serviceUnitId)) {
+            Department department = departmentRepository.findById(serviceUnitId).get();
+            registration.setServiceId(department.getId());
+            registration.setServiceName(department.getDepartmentName());
         }
+        registrationRepository.save(registration);
 
-        registrationOptional.ifPresent(registration -> {
-
-            registrationDto.setId(registration.getId());
-            registration = mapRegistration(registration, registrationDto);
-            registration.setPatientUid(uid);
-            Long serviceUnitId = ObjectUtils.defaultIfNull(
-                    registrationDto.getRegistrationBasicDto().getServiceId());
-            if (!Objects.isNull(serviceUnitId)) {
-                Department department = departmentRepository.findById(serviceUnitId).get();
-                registration.setServiceId(department.getId());
-                registration.setServiceName(department.getDepartmentName());
-            }
-
-            registrationRepository.saveAndFlush(registration);
-        });
     }
 
     public void changePatientStatusByUid(Long id) {
@@ -323,8 +316,6 @@ public class RegistrationService {
                     registrationDto.getRegistrationBasicDto().getMaritalStatus()));
             registration.setRegType(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationBasicDto().getRegType()));
-            registration.setRegDate(DateUtility.getDateByPattern(
-                    registrationDto.getRegistrationBasicDto().getRegistrationDate(), "dd/MM/yyyy"));
             registration.setServiceId(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationBasicDto().getServiceId()));
             registration.setServiceName(ObjectUtils.defaultIfNull(
