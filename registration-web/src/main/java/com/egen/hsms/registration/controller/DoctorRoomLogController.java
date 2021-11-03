@@ -20,13 +20,13 @@ import lombok.extern.slf4j.Slf4j;
 @RequestMapping(path = "/v1/registration/doctor-log", produces = {"application/json"})
 @Slf4j
 public class DoctorRoomLogController {
-		
+	
 	private final DoctorRoomLogService doctorRoomLogService;
 	private final ApiResponseEntityFactory responseFactory;
 	
 	@Autowired
 	public DoctorRoomLogController(	DoctorRoomLogService doctorRoomLogService,
-									ApiResponseEntityFactory responseFactory) {
+	                                   ApiResponseEntityFactory responseFactory) {
 		this.doctorRoomLogService = doctorRoomLogService;
 		this.responseFactory = responseFactory;
 	}
@@ -35,8 +35,7 @@ public class DoctorRoomLogController {
 	@PreAuthorize("hasRole('ROLE_MANAGE_PATIENT_QUEUE')")
 	public ResponseEntity<?> saveDoctorRoomLog(@Valid @RequestBody DoctorRoomLogDto doctorRoomLogDto) {
 		try {
-			doctorRoomLogService.save(doctorRoomLogDto);
-			return responseFactory.saveResponse("saved");
+			return responseFactory.saveResponse("saved",doctorRoomLogService.save(doctorRoomLogDto));
 		} catch (Exception e) {
 			log.error("Internal error doctor room entry {}",e.getMessage());
 			return responseFactory.errorResponse("Error", e);
@@ -49,6 +48,19 @@ public class DoctorRoomLogController {
 		
 		try {
 			return responseFactory.getResponse(doctorRoomLogService.findById(id));
+		} catch (Exception e) {
+			log.error("Internal error doctor room view {}",e.getMessage());
+			return responseFactory.errorResponse("Error", e);
+		}
+		
+	}
+	
+	@GetMapping("/search-by-room-id")
+	@PreAuthorize("hasRole('VIEW_PATIENT_QUEUE_LIST')")
+	public ResponseEntity<?> getDoctorRoomLogByRoomId(@RequestParam Long roomId) {
+		
+		try {
+			return responseFactory.getResponse(doctorRoomLogService.findByRoomId(roomId));
 		} catch (Exception e) {
 			log.error("Internal error doctor room view {}",e.getMessage());
 			return responseFactory.errorResponse("Error", e);

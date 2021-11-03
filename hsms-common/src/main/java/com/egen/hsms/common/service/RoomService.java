@@ -60,7 +60,7 @@ public class RoomService {
 
     public RoomDto getRoomById(Long id) throws Exception{
 
-        Room room = roomRepository.findById(id).orElseThrow(()->new Exception("Room not found"));       
+        Room room = roomRepository.findById(id).orElseThrow(()->new Exception("Room not found"));
         return  new ModelMapper().map(room, RoomDto.class);
         
     }
