@@ -108,7 +108,7 @@ public class UserRoomController {
     @GetMapping("/user-room/state-change")
     public ResponseEntity<?> roomStateChange(
         @RequestParam Long roomId,
-        @RequestParam String state) {
+        @RequestParam Integer state) {
         try {
             return responseFactory.updateResponse("user room updated success",
                                                   userRoomService.roomStateChange(roomId, state));

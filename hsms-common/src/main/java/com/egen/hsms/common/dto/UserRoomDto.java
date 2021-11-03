@@ -19,5 +19,5 @@ public class UserRoomDto {
 
     private Integer status;
     
-    private String state;
+    private Integer state;
 }

@@ -26,4 +26,13 @@ public enum DoctorRoomStatus {
         return status;
     }
 	
+    public static boolean isValid(int id) {
+        for (DoctorRoomStatus item : DoctorRoomStatus.values()) {
+            if (item.getValue()==id) {
+	            return true;
+            }
+        }
+        return false;
+    }
+	
 }
