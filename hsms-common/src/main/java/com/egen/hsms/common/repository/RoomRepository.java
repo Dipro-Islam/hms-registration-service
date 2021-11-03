@@ -33,7 +33,7 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
             + " FROM Room r Left JOIN DoctorVisitLog dv on r.id = dv.room.id and date(dv.createdDate)=CURRENT_DATE"
             + " Left JOIN Department d on r.department.id = d.id"
             + " Left JOIN User u on dv.user.id = u.id"
-            + " where r.status = 1"
+            + " where r.status = 1 and r.roomUid IN (:rooms)"
             + " ORDER BY r.department.departmentName")
     List<DoctorRoom> findAllRoomWithAssignDoctor(@Param("rooms") Set<String> rooms);
     

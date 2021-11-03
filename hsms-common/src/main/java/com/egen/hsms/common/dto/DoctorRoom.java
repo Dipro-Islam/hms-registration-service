@@ -1,11 +1,13 @@
 package com.egen.hsms.common.dto;
 
+import java.util.Objects;
 import java.util.Set;
-
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 public class DoctorRoom {
 	
@@ -28,5 +30,18 @@ public class DoctorRoom {
 		this.doctor = doctor;
 		this.state = state;
 	}
+	
+	@Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        DoctorRoom that = (DoctorRoom) o;
+        return Objects.equals(this.getRoom(),that.getRoom());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(this.getRoom());
+    }
 
 }
