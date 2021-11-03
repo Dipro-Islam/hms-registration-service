@@ -1,31 +1,46 @@
 package com.egen.hsms.common.service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import com.egen.hsms.common.dto.PersonDto;
+import com.egen.hsms.common.entity.Person;
+import com.egen.hsms.common.entity.QLookup;
+import com.egen.hsms.common.entity.QPerson;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.utill.common.ObjectUtils;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
+import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import com.egen.hsms.common.dto.LookupDto;
 import com.egen.hsms.common.entity.Lookup;
 import com.egen.hsms.common.mapper.SimpleConverter;
 import com.egen.hsms.common.repository.LookupRepository;
 
+import javax.persistence.EntityManager;
+
 @Service
 public class LookupService {
 
+    private final EntityManager entityManager;
     private final LookupRepository lookupRepository;
     private final SimpleConverter commonMapper;
 
     @Autowired
-    public LookupService(LookupRepository lookupRepository,
+    public LookupService(EntityManager entityManager,
+                         LookupRepository lookupRepository,
                          SimpleConverter commonMapper) {
+        this.entityManager = entityManager;
         this.lookupRepository = lookupRepository;
         this.commonMapper = commonMapper;
     }
@@ -96,8 +111,25 @@ public class LookupService {
                 .collect(Collectors.toList());
     }
 
-    public Page<Lookup> getAllActiveLookup(int page, int size) {
-        PageRequest  pageRequest = PageRequest.of(page, size);
-        return lookupRepository.findAll(pageRequest);
+    public Page<Lookup> getAllActiveLookup(String searchTerm, int page, int size) {
+
+        final QLookup lookup = QLookup.lookup;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        if (!StringUtils.isEmpty(searchTerm)) {
+            whereCondition.or(lookup.lookupUid.containsIgnoreCase(searchTerm));
+            whereCondition.or(lookup.lookupName.containsIgnoreCase(searchTerm));
+            whereCondition.or(lookup.lookupDescription.containsIgnoreCase(searchTerm));
+        }
+
+        Pageable pageable = PageRequest.of(page, size);
+        final JPAQuery<Lookup> query = new JPAQuery<>(entityManager);
+        query.from(lookup)
+                .orderBy(lookup.id.asc())
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        return new PageImpl<>(query.fetch(), pageable, query.fetchCount()) ;
     }
 }

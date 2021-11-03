@@ -102,13 +102,14 @@ public class LookupController {
 
 
     @GetMapping("/setup/lookup-active")
-    public ResponseEntity<?> getAllActive(@RequestParam(required = false) Integer page,
+    public ResponseEntity<?> getAllActive(@RequestParam(required = false) String searchTerm,
+                                          @RequestParam(required = false) Integer page,
                                           @RequestParam(required = false) Integer size) {
 
         try {
             logger.info("Retrieving data from active lookup....");
             if (Objects.nonNull(page)) {
-                return responseFactory.getResponse(lookupService.getAllActiveLookup(page, size));
+                return responseFactory.getResponse(lookupService.getAllActiveLookup(searchTerm, page, size));
             } else {
                 return responseFactory.getResponse(lookupService.findAllActiveLookup());
             }
