@@ -27,5 +27,5 @@ public class UserRoom extends Auditable<String>{
     private Room room;
     
     @Column(name = "state")
-    private String state;
+    private Integer state;
 }

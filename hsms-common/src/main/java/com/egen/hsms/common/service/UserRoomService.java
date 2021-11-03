@@ -1,28 +1,11 @@
 package com.egen.hsms.common.service;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.stream.Collectors;
-
-import javax.persistence.EntityManager;
-import javax.transaction.Transactional;
-
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
-
+import com.egen.hsms.common.dto.DoctorRoomStatus;
 import com.egen.hsms.common.dto.UserRoomDto;
-import com.egen.hsms.common.dto.UserRoomRest;
 import com.egen.hsms.common.entity.QUserRoom;
 import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.entity.UserRoom;
-import com.egen.hsms.common.entity.UserRoomStateConstant;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.RoomRepository;
 import com.egen.hsms.common.repository.UserRepository;
@@ -31,8 +14,21 @@ import com.egen.hsms.security.model.CurrentUser;
 import com.egen.hsms.security.model.CurrentUserProvider;
 import com.egen.hsms.utill.common.ListUtil;
 import com.querydsl.jpa.impl.JPAQuery;
-
 import lombok.extern.slf4j.Slf4j;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import javax.persistence.EntityManager;
+import javax.transaction.Transactional;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -66,6 +62,7 @@ public class UserRoomService {
         userRoom.setUser(user);
         userRoom.setRoom(room);
         userRoom.setStatus(userRoomDto.getStatus());
+        userRoom.setState(DoctorRoomStatus.PAUSE.getValue());
         userRoom = userRoomRepository.save(userRoom);
         log.info("Room {} has been permit to user {}",user.getUsername(),room.getRoomName());
         return userRoom;
@@ -83,13 +80,14 @@ public class UserRoomService {
             userRoom.setRoom(room);
         }
         userRoom.setStatus(userRoomDto.getStatus());
+        userRoom.setState(userRoomDto.getState());
         userRoom = userRoomRepository.save(userRoom);
         log.info("Room {} has been permit to user {}",user.getUsername(),room.getRoomName());
         return userRoom;
         
     }
     
-    public UserRoom roomStateChange(Long roomId, String state) {
+    public UserRoom roomStateChange(Long roomId, Integer state) {
         CurrentUser currentUser = currentUserProvider.getCurrentUser();
         List<Room> roomList = roomRepository.findByRoomUidIn(currentUser.getRooms());
         List<Long> roomIdList = roomList.stream().map(r -> r.getId()).collect(Collectors.toList());
@@ -103,7 +101,7 @@ public class UserRoomService {
             Optional<UserRoom> userRoomOp = userRoomRepository.findByUserIdAndRoomId(userOp.get().getId(), roomId);
             if (userRoomOp.isPresent()) {
                 UserRoom userRoom = userRoomOp.get();
-                if(Objects.equals(state, UserRoomStateConstant.PAUSE) || Objects.equals(state, UserRoomStateConstant.RESUME)){
+                if(DoctorRoomStatus.isValid(state)){
                     userRoom.setState(state);
                     return userRoomRepository.save(userRoom);
                 }else{
@@ -118,9 +116,9 @@ public class UserRoomService {
        
     }
     
-    public UserRoomRest getUserRoomById(Long id) {
+    public UserRoomDto getUserRoomById(Long id) {
         return userRoomRepository.findById(id)
-            .map(userRoom -> new ModelMapper().map(userRoom, UserRoomRest.class))
+            .map(userRoom -> new ModelMapper().map(userRoom, UserRoomDto.class))
             .orElseThrow(() -> new NotFoundException(String
                                                          .format("User room not found with id[%s]", id)));
     }
@@ -134,7 +132,7 @@ public class UserRoomService {
     }
     
     //i don't see any benefit using querydsl where there is no query 
-    public Page<UserRoomRest> getAllUserRoom(int page, int size) {
+    public Page<UserRoomDto> getAllUserRoom(int page, int size) {
         
         final QUserRoom userRoom = QUserRoom.userRoom;
         Pageable pageable = PageRequest.of(page, size);
@@ -144,8 +142,8 @@ public class UserRoomService {
             .limit(pageable.getPageSize())
             .offset(pageable.getOffset());
         
-        List<UserRoomRest> userRoomList = query.fetch().stream()
-            .map(itm -> new ModelMapper().map(itm, UserRoomRest.class))
+        List<UserRoomDto> userRoomList = query.fetch().stream()
+            .map(itm -> new ModelMapper().map(itm, UserRoomDto.class))
             .collect(Collectors.toList());
         
         return new PageImpl<>(userRoomList, pageable, query.fetchCount());
