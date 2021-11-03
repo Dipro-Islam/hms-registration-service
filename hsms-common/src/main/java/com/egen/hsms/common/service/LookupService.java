@@ -34,15 +34,12 @@ public class LookupService {
 
     private final EntityManager entityManager;
     private final LookupRepository lookupRepository;
-    private final SimpleConverter commonMapper;
 
     @Autowired
     public LookupService(EntityManager entityManager,
-                         LookupRepository lookupRepository,
-                         SimpleConverter commonMapper) {
+                         LookupRepository lookupRepository) {
         this.entityManager = entityManager;
         this.lookupRepository = lookupRepository;
-        this.commonMapper = commonMapper;
     }
 
     public void saveLookup(LookupDto lookupDto) {

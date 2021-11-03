@@ -2,6 +2,7 @@ package com.egen.hsms.common.controller;
 
 import java.util.List;
 import java.util.Objects;
+import javax.persistence.EntityManager;
 import javax.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -28,14 +29,17 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class GrantServiceUnitController {
 
+    private final EntityManager entityManager;
     private final GrantServiceUnitService grantServiceUnitService;
     private final AdminServiceProxyImpl adminServiceProxyImpl;
     private final ApiResponseEntityFactory responseFactory;
 
     @Autowired
-    public GrantServiceUnitController(GrantServiceUnitService grantServiceUnitService,
+    public GrantServiceUnitController(EntityManager entityManager,
+                                      GrantServiceUnitService grantServiceUnitService,
     								  AdminServiceProxyImpl adminServiceProxyImpl,
                                       ApiResponseEntityFactory responseFactory) {
+        this.entityManager = entityManager;
         this.grantServiceUnitService = grantServiceUnitService;
         this.adminServiceProxyImpl = adminServiceProxyImpl;
         this.responseFactory = responseFactory;
@@ -117,14 +121,15 @@ public class GrantServiceUnitController {
 
 
     @GetMapping("/grant-service-units")
-    public ResponseEntity<?> getActiveList(@RequestParam(required = false) Integer page,
+    public ResponseEntity<?> getActiveList(@RequestParam(required = false) String searchTerm,
+                                           @RequestParam(required = false) Integer page,
                                            @RequestParam(required = false) Integer size) {
 
         try {
 
             if (Objects.nonNull(page)) {
                 Page<GrantServiceUnit> grantServiceUnitList = grantServiceUnitService
-                        .getAllGrantServiceUnit(page, size);
+                        .getAllGrantServiceUnit(searchTerm, page, size);
                 return responseFactory.getResponse(grantServiceUnitList);
             } else {
                 List<GrantServiceUnitDto> grantServiceUnitDtoList = grantServiceUnitService

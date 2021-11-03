@@ -1,23 +1,27 @@
 package com.egen.hsms.common.service;
 
 import com.egen.hsms.common.dto.GrantServiceUnitDto;
-import com.egen.hsms.common.entity.Department;
-import com.egen.hsms.common.entity.GrantServiceUnit;
-import com.egen.hsms.common.entity.User;
+import com.egen.hsms.common.entity.*;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.proxy.AdminServiceProxy;
 import com.egen.hsms.common.repository.GrantServiceUnitRepository;
 import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.repository.UserRepository;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
+import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import java.util.*;
 import java.util.stream.Collectors;
+import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
 
 @Service
@@ -26,16 +30,18 @@ public class GrantServiceUnitService {
 	
 	private static final Logger logger = LoggerFactory.getLogger(GrantServiceUnitService.class);
 
+    private final EntityManager entityManager;
     private final UserRepository userRepository;
     private final DepartmentRepository departmentRepository;
     private final GrantServiceUnitRepository grantServiceUnitRepository;
     
 
     @Autowired
-    public GrantServiceUnitService(UserRepository userRepository,
+    public GrantServiceUnitService(EntityManager entityManager,
+                                   UserRepository userRepository,
                                    DepartmentRepository departmentRepository,
-                                   GrantServiceUnitRepository grantServiceUnitRepository,
-                                   AdminServiceProxy adminServiceProxy) {
+                                   GrantServiceUnitRepository grantServiceUnitRepository) {
+        this.entityManager = entityManager;
         this.userRepository = userRepository;
         this.departmentRepository = departmentRepository;
         this.grantServiceUnitRepository = grantServiceUnitRepository;
@@ -152,10 +158,28 @@ public class GrantServiceUnitService {
                 .collect(Collectors.toList());
     }
 
-    public Page<GrantServiceUnit> getAllGrantServiceUnit(int page, int size) {
-        logger.info("Getting grant user service unit pageable list page {}, size {}", page, size);
-        PageRequest pageRequest = PageRequest.of(page,size);
-        return grantServiceUnitRepository.findAllByStatus(1, pageRequest);
+    public Page<GrantServiceUnit> getAllGrantServiceUnit(String searchTerm, int page, int size) {
+
+        final QGrantServiceUnit userDepartment = QGrantServiceUnit.grantServiceUnit;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        userDepartment.status.eq(1);
+        if (!StringUtils.isEmpty(searchTerm)) {
+            whereCondition.or(userDepartment.user.username.containsIgnoreCase(searchTerm));
+            whereCondition.or(userDepartment.user.email.containsIgnoreCase(searchTerm));
+            whereCondition.or(userDepartment.department.departmentName.containsIgnoreCase(searchTerm));
+            whereCondition.or(userDepartment.department.departmentUid.containsIgnoreCase(searchTerm));
+        }
+
+        Pageable pageable = PageRequest.of(page, size);
+        final JPAQuery<GrantServiceUnit> query = new JPAQuery<>(entityManager);
+        query.from(userDepartment)
+                .orderBy(userDepartment.user.email.asc())
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        return new PageImpl<>(query.fetch(), pageable, query.fetchCount()) ;
     }
 
 
