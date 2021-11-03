@@ -116,13 +116,14 @@ public class DepartmentController {
     }
 
     @GetMapping("/departments")
-    public ResponseEntity<?> getAllActiveDepartment(@RequestParam(required = false) Integer page,
+    public ResponseEntity<?> getAllActiveDepartment(@RequestParam(required = false) String searchTerm,
+                                                    @RequestParam(required = false) Integer page,
                                                     @RequestParam(required = false) Integer size) {
 
         try {
 
             if (Objects.nonNull(page)) {
-                Page<Department> serviceUnits = departmentService.getServiceUnitList(page, size);
+                Page<Department> serviceUnits = departmentService.getServiceUnitList(searchTerm, page, size);
                 return responseFactory.getResponse(serviceUnits);
             } else {
                 List<DepartmentDto> departmentDtoList = departmentService.getAllActiveDepartment();
