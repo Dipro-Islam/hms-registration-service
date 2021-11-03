@@ -108,6 +108,15 @@ public class ApiResponseEntityFactory {
 		apiResponse.put(STATUS, Boolean.TRUE);
 		return new ResponseEntity<Object>(apiResponse, new HttpHeaders(), HttpStatus.OK);
 	}
+	
+	public  ResponseEntity<Object> saveResponse(String message, Object object) {
+		LinkedHashMap<String, Object> apiResponse = new LinkedHashMap<>();
+		apiResponse.put(DATA, object);
+		apiResponse.put(MESSAGE, message);
+		apiResponse.put(CODE, HttpStatus.CREATED.value());
+		apiResponse.put(STATUS, Boolean.TRUE);
+		return new ResponseEntity<Object>(apiResponse, new HttpHeaders(), HttpStatus.OK);
+	}
 
 	public  ResponseEntity<Object> updateResponse(String message) {
 		LinkedHashMap<String, Object> apiResponse = new LinkedHashMap<>();

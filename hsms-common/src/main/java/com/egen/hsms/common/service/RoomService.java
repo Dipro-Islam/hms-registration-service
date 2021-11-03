@@ -1,21 +1,19 @@
 package com.egen.hsms.common.service;
 
 import com.egen.hsms.common.dto.RoomDto;
-import com.egen.hsms.common.entity.Department;
-import com.egen.hsms.common.entity.LookupList;
-import com.egen.hsms.common.entity.Room;
-import com.egen.hsms.common.entity.RoomView;
+import com.egen.hsms.common.entity.*;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.LookupListRepository;
 import com.egen.hsms.common.repository.RoomRepository;
 import com.egen.hsms.common.repository.RoomViewRepository;
 import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.utill.common.RandomStringGenerator;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
+import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
@@ -31,16 +29,19 @@ import java.util.stream.Collectors;
 @Transactional
 public class RoomService {
 
+    private final EntityManager entityManager;
     private final RoomRepository roomRepository;
     private final RoomViewRepository roomViewRepository;
     private final LookupListRepository lookupListRepository;
     private final DepartmentRepository departmentRepository;
 
     @Autowired
-    public RoomService(RoomRepository roomRepository,
+    public RoomService(EntityManager entityManager,
+                       RoomRepository roomRepository,
                        LookupListRepository lookupListRepository,
                        DepartmentRepository departmentRepository,
                        RoomViewRepository roomViewRepository) {
+        this.entityManager = entityManager;
         this.roomRepository = roomRepository;
         this.lookupListRepository = lookupListRepository;
         this.departmentRepository = departmentRepository;
@@ -59,7 +60,7 @@ public class RoomService {
 
     public RoomDto getRoomById(Long id) throws Exception{
 
-        Room room = roomRepository.findById(id).orElseThrow(()->new Exception("Room not found"));       
+        Room room = roomRepository.findById(id).orElseThrow(()->new Exception("Room not found"));
         return  new ModelMapper().map(room, RoomDto.class);
         
     }
@@ -87,29 +88,31 @@ public class RoomService {
         }
 
         roomOptional.ifPresent(room -> {
-            room.setRoomName(room.getRoomName() != null ?
+            room.setRoomName(roomDto.getRoomName() != null ?
                     roomDto.getRoomName() : null);
-            room.setRoomDescription(room.getRoomDescription() != null ?
+            room.setRoomDescription(roomDto.getRoomDescription() != null ?
                     roomDto.getRoomDescription() : null);
-            room.setFloorLookupListId(room.getFloorLookupListId() != null ?
-                    roomDto.getFloorLookupListId() : null);
-            room.setRoomCapacity(room.getRoomCapacity() != null ?
+            room.setFloorLookupListId(roomDto.getFloorLookupListId() != null ?
+                    validateRoom(roomDto).getId() : null);
+            room.setRoomCapacity(roomDto.getRoomCapacity() != null ?
                     roomDto.getRoomCapacity() : null);
             room.setSize(room.getSize() != null ?
                     roomDto.getSize() : null);
             room.setDepartment(validateDepartment(roomDto));
-            room.setWaitingRoomDisplay(room.getWaitingRoomDisplay() != null ?
+            room.setWaitingRoomDisplay(roomDto.getWaitingRoomDisplay() != null ?
                     roomDto.getWaitingRoomDisplay() : null);
-            room.setRoomCategoryLookupListId(room.getRoomCategoryLookupListId() != null ?
+            room.setRoomCategoryLookupListId(roomDto.getRoomCategoryLookupListId() != null ?
                     roomDto.getRoomCategoryLookupListId() : null);
-            room.setFloorName(room.getFloorName() != null ?
+            room.setFloorName(roomDto.getFloorName() != null ?
                     roomDto.getFloorName() : null);
-            room.setOtInd(room.getOtInd() != null ?
+            room.setOtInd(roomDto.getOtInd() != null ?
                     roomDto.getOtInd() : null);
-            room.setOpdInd(room.getOtInd() != null ?
+            room.setOpdInd(roomDto.getOtInd() != null ?
                     roomDto.getOpdInd() : null);
-            room.setStatus(room.getStatus() != null ?
+            room.setStatus(roomDto.getStatus() != null ?
                     roomDto.getStatus() : null);
+
+            System.out.println(room);
 
             roomRepository.save(room);
 
@@ -127,7 +130,7 @@ public class RoomService {
     }
 
     private Department validateDepartment(RoomDto roomDto) {
-        Long departmentId = roomDto.getDepartment().getId();
+        Long departmentId = roomDto.getDepartmentId();
         return departmentRepository.findById(departmentId)
                 .orElseThrow(() -> new NotFoundException(String
                         .format("Department not found with id [%s]", departmentId)));
@@ -161,9 +164,28 @@ public class RoomService {
                 .collect(Collectors.toList());
     }
 
-    public Page<RoomView> getAllActiveRooms(int page, int size) {
-        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("suName", "roomName"));
-        return roomViewRepository.findAllByStatus(1, pageRequest);
+    public Page<Room> getAllActiveRooms(String searchTerm, int page, int size) {
+
+        final QRoom room = QRoom.room;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        if (!StringUtils.isEmpty(searchTerm)) {
+            whereCondition.or(room.department.departmentName.containsIgnoreCase(searchTerm));
+            whereCondition.or(room.department.departmentUid.containsIgnoreCase(searchTerm));
+            whereCondition.or(room.roomUid.containsIgnoreCase(searchTerm));
+            whereCondition.or(room.roomName.containsIgnoreCase(searchTerm));
+            whereCondition.or(room.roomDescription.containsIgnoreCase(searchTerm));
+        }
+
+        Pageable pageable = PageRequest.of(page, size);
+        final JPAQuery<Room> query = new JPAQuery<>(entityManager);
+        query.from(room)
+                .orderBy(room.department.departmentName.asc(), room.roomName.asc())
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        return new PageImpl<>(query.fetch(), pageable, query.fetchCount()) ;
     }
 
     private Department validateDepartment(Long departmentId) {

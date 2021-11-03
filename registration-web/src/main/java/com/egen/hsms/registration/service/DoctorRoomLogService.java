@@ -47,16 +47,20 @@ public class DoctorRoomLogService {
 	public DoctorVisitLog save(DoctorRoomLogDto doctorRoomLogDto) throws Exception{
 		
 		CurrentUser currentUser = currentUserProvider.getCurrentUser();
-		Room room = roomRepository.findById(doctorRoomLogDto.getRoomId()).orElseThrow(()->new RuntimeException("Room Id not found"));
+		Room room = roomRepository.findById(doctorRoomLogDto.getRoomId())
+			.orElseThrow(()->new RuntimeException("Room Id not found"));
 		if(!currentUser.getRooms().contains(room.getRoomUid())) {
 			throw new Exception("Not Permit");
 		}
-		User user = userRepository.findByKeycloakUserId(currentUser.getUserId()).orElseThrow(()->new RuntimeException("Sever error no user session"));
-		DoctorVisitLog doctorRoomLog = doctorRoomLogRepository.findCurrentUserLog(user.getId(),doctorRoomLogDto.getDepartmentId(),doctorRoomLogDto.getRoomId());
+		User user = userRepository.findByKeycloakUserId(currentUser.getUserId())
+			.orElseThrow(()->new RuntimeException("Sever error no user session"));
+		DoctorVisitLog doctorRoomLog = doctorRoomLogRepository
+			.findCurrentUserLog(user.getId(),doctorRoomLogDto.getDepartmentId(),doctorRoomLogDto.getRoomId());
 		log.info("Doctor room log call for updated {}",doctorRoomLogDto.getState());
 		if(Objects.isNull(doctorRoomLog)) { 
 			doctorRoomLog = new DoctorVisitLog();
-			doctorRoomLog.setDepartment(departmentRepository.findById(doctorRoomLogDto.getDepartmentId()).orElseThrow(()->new Exception("Department not found")));
+			doctorRoomLog.setDepartment(departmentRepository.findById(doctorRoomLogDto.getDepartmentId())
+				                            .orElseThrow(()->new Exception("Department not found")));
 			doctorRoomLog.setRoom(room);
 			doctorRoomLog.setUser(user);
 			doctorRoomLog.setFullName(user.getName());
@@ -73,5 +77,16 @@ public class DoctorRoomLogService {
 			.orElseThrow(() -> new NotFoundException(
 				String.format("Not found with id [%s]", id)));
 	}
+	
+	public DoctorVisitLog findByRoomId(Long roomId) {
+		CurrentUser currentUser = currentUserProvider.getCurrentUser();
+		User user = userRepository.findByKeycloakUserId(currentUser.getUserId())
+			.orElseThrow(()->new RuntimeException("Sever error no user session"));
+		return doctorRoomLogRepository.findByUserIdAndRoomId(user.getId(), roomId)
+			.orElseThrow(()->new RuntimeException("Room Id not found"));
+
+	}
+	
+	
 	
 }

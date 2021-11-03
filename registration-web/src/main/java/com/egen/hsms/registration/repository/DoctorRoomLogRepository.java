@@ -15,7 +15,12 @@ public interface DoctorRoomLogRepository extends JpaRepository<DoctorVisitLog, B
 
     Optional<DoctorVisitLog> findById(BigInteger id);
     
-    @Query("select l from DoctorVisitLog l where l.user.id=:userId and l.department.id=:departmentid and l.room.id=:roomId and date(l.createdDate) = CURRENT_DATE")
+    @Query("select l from DoctorVisitLog l where l.user.id=:userId and l.department.id=:departmentid " +
+        "and l.room.id=:roomId and date(l.createdDate) = CURRENT_DATE")
     DoctorVisitLog findCurrentUserLog(Long userId,Long departmentid,Long roomId);
+  
+    @Query("select l from DoctorVisitLog l where l.user.id=:userId " +
+        "and l.room.id=:roomId and date(l.createdDate) = CURRENT_DATE")
+    Optional<DoctorVisitLog> findByUserIdAndRoomId(Long userId, Long roomId);
   
 }

@@ -100,6 +100,7 @@ public class RoomController {
             logger.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error("Error in Lookup {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
@@ -141,14 +142,14 @@ public class RoomController {
 
 
     @GetMapping("/room-active")
-    public ResponseEntity<?> getActiveList(@RequestParam(required = false) Integer page,
+    public ResponseEntity<?> getActiveList(@RequestParam(required = false) String searchTerm,
+                                           @RequestParam(required = false) Integer page,
                                            @RequestParam(required = false) Integer size) {
 
         try {
 
             if(Objects.nonNull(page)) {
-                Page<RoomView> roomList = roomService.getAllActiveRooms(page, size);
-                return responseFactory.getResponse(roomList);
+                return responseFactory.getResponse(roomService.getAllActiveRooms(searchTerm, page, size));
             } else {
                 List<RoomDto> roomDtoList = roomService.getAllActiveRooms();
                 return responseFactory.getResponse(roomDtoList);
