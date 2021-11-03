@@ -14,7 +14,6 @@
   <description>Registration service for the hsms project</description>
   <modules>
   	<module>hsms-common</module>
-  	<module>hsms-utill</module>
   	<module>hsms-security</module>
   	<module>registration-web</module>
   </modules>

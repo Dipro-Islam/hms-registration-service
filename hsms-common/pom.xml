@@ -8,11 +8,6 @@
   <artifactId>hsms-common</artifactId>
   <packaging>jar</packaging>
   <dependencies>
-		<dependency>
-			<artifactId>hsms-utill</artifactId>
-  			<groupId>com.egen.hsms</groupId>
-			<version>1.0</version>
-		</dependency>
       <dependency>
           <groupId>com.egen.hsms</groupId>
           <artifactId>hsms-security</artifactId>

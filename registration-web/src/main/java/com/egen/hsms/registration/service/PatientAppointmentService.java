@@ -22,7 +22,7 @@ import com.egen.hsms.registration.repository.RegistrationRepository;
 import com.egen.hsms.security.model.CurrentUser;
 import com.egen.hsms.security.model.CurrentUserProvider;
 import com.egen.hsms.utill.common.DateUtility;
-import com.egen.hsms.utill.common.ListUtil;
+import com.egen.hsms.common.utill.ListUtil;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;

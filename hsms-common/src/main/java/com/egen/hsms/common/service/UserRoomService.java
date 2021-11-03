@@ -10,10 +10,11 @@ import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.RoomRepository;
 import com.egen.hsms.common.repository.UserRepository;
 import com.egen.hsms.common.repository.UserRoomRepository;
+import com.egen.hsms.common.utill.ListUtil;
 import com.egen.hsms.security.model.CurrentUser;
 import com.egen.hsms.security.model.CurrentUserProvider;
-import com.egen.hsms.utill.common.ListUtil;
 import com.querydsl.jpa.impl.JPAQuery;
+
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;

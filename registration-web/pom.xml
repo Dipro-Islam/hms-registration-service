@@ -54,11 +54,6 @@
 			<artifactId>hsms-common</artifactId>
   			<groupId>com.egen.hsms</groupId>
 			<version>1.0</version>
-		</dependency>
-		<dependency>
-			<artifactId>hsms-utill</artifactId>
-  			<groupId>com.egen.hsms</groupId>
-			<version>1.0</version>
 		</dependency>	
 	</dependencies>
 	<repositories> 
