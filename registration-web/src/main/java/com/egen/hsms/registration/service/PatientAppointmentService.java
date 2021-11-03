@@ -418,12 +418,12 @@ public class PatientAppointmentService {
             DoctorDeskPayload payload = new DoctorDeskPayload();
             payload.setDepartment(departmentName);
             List<DoctorRoom> departmentrooms = rooms.stream().filter(mapper -> mapper.getDepartment().equals(departmentName)).collect(Collectors.toList());
-            List<String> uniroom = departmentrooms.stream().map(mapper -> mapper.getRoom()).distinct().collect(Collectors.toList());
+            Set<String> uniroom = departmentrooms.stream().map(mapper -> mapper.getRoom()).distinct().collect(Collectors.toSet());
             Set<DoctorRoom> unqdepartmentrooms = new HashSet<>();
             for(String ruid:uniroom) {
             	Set<String> doctors = new HashSet<>();
             	for(DoctorRoom dc:departmentrooms) {
-            		if(dc.getRoom().equals(ruid)) {
+            		if(dc.getRoom().equals(ruid) && Objects.nonNull(dc.getState()) && dc.getState().equals(1)) {
             			doctors.add(dc.getDoctor());
             			dc.setDoctors(doctors);
             		}
