@@ -24,7 +24,7 @@ import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import com.egen.hsms.common.service.LookupMapService;
 
-@ApiController//if this class not use plz remove
+@ApiController//TODO if this class not use plz remove
 public class LookupMapController {
 
     private static final Logger logger = LoggerFactory.getLogger(LookupMapController.class);

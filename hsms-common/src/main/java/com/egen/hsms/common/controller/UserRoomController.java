@@ -88,9 +88,9 @@ public class UserRoomController {
                                     @Valid @RequestBody UserRoomDto userRoomDto) {
 
         try {
-            logger.info("update user room info with user id [{}] and room id [{}]",
-                    userRoomDto.getUserId(), userRoomDto.getRoomId());
-            userRoomService.update(id, userRoomDto);
+            logger.info("update user room info with user id [{}] and room id [{}]",userRoomDto.getUserId(), userRoomDto.getRoomId());
+            UserRoom userroom = userRoomService.update(id, userRoomDto);
+            adminServiceProxyImpl.updateUserRoomAttribute(userroom.getUser());
             return responseFactory.updateResponse("user room updated success");
         } catch (NotFoundException e) {
             logger.warn("{}", e.getMessage());

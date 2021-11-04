@@ -1,8 +1,6 @@
 package com.egen.hsms.common.proxy;
 
 import com.egen.hsms.common.dto.FileInfoDto;
-import com.egen.hsms.common.dto.PersonDto;
-import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiResponseEntityFactory;
 import feign.hystrix.FallbackFactory;
 import org.springframework.beans.factory.annotation.Autowired;
