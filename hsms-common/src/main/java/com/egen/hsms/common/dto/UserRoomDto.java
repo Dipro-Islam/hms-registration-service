@@ -18,12 +18,12 @@ public class UserRoomDto {
     @NotNull
     private Long userId;
 
-    private User user;
+    private UserDto user;
 
     @NotNull
     private Long roomId;
 
-    private Room room;
+    private RoomDto room;
 
     private Integer status;
     

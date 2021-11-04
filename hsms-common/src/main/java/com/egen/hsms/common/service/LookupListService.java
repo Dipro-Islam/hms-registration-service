@@ -27,17 +27,14 @@ public class LookupListService {
     private final EntityManager entityManager;
     private final LookupRepository lookupRepository;
     private final LookupListRepository lookupListRepository;
-    private final LookupSetupViewRepository lookupSetupViewRepository;
 
     @Autowired
     public LookupListService(EntityManager entityManager,
                              LookupRepository lookupRepository,
-                             LookupListRepository lookupListRepository,
-                             LookupSetupViewRepository lookupSetupViewRepository) {
+                             LookupListRepository lookupListRepository) {
         this.entityManager = entityManager;
         this.lookupRepository = lookupRepository;
         this.lookupListRepository = lookupListRepository;
-        this.lookupSetupViewRepository = lookupSetupViewRepository;
     }
 
     public void saveLookupList(LookupListDto lookupListDto) {

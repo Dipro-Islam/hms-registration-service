@@ -1,5 +1,6 @@
 package com.egen.hsms.common.service;
 
+import com.egen.hsms.common.confiq.CustomModelMapper;
 import com.egen.hsms.common.dto.DoctorRoomStatus;
 import com.egen.hsms.common.dto.UserRoomDto;
 import com.egen.hsms.common.entity.QUserRoom;
@@ -19,6 +20,7 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
+import org.modelmapper.PropertyMap;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -57,9 +59,10 @@ public class UserRoomService {
         this.currentUserProvider = currentUserProvider;
     }
 
+
     public UserRoom create(UserRoomDto userRoomDto) {
 
-        UserRoom userRoom = new ModelMapper().map(userRoomDto, UserRoom.class);
+        UserRoom userRoom = new CustomModelMapper().mapper().map(userRoomDto, UserRoom.class);
         User user = validateUser(userRoomDto.getUserId());
         Room room = validateRoom(userRoomDto.getRoomId());
         userRoom.setUser(user);
