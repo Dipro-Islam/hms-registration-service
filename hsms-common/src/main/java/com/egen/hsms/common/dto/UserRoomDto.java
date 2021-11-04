@@ -1,5 +1,9 @@
 package com.egen.hsms.common.dto;
 
+import com.egen.hsms.common.entity.Room;
+import com.egen.hsms.common.entity.User;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonView;
 import lombok.Data;
 import lombok.ToString;
 
@@ -14,8 +18,12 @@ public class UserRoomDto {
     @NotNull
     private Long userId;
 
+    private User user;
+
     @NotNull
     private Long roomId;
+
+    private Room room;
 
     private Integer status;
     

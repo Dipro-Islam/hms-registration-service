@@ -1,6 +1,7 @@
 package com.egen.hsms.common.controller;
 
 import javax.validation.Valid;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,7 +34,7 @@ public class UserRoomController {
 
     @Autowired
     public UserRoomController(UserRoomService userRoomService,
-    						  AdminServiceProxyImpl adminServiceProxyImpl,
+                              AdminServiceProxyImpl adminServiceProxyImpl,
                               ApiResponseEntityFactory responseFactory) {
         this.userRoomService = userRoomService;
         this.adminServiceProxyImpl = adminServiceProxyImpl;
@@ -57,7 +58,7 @@ public class UserRoomController {
         } catch (IllegalArgumentException e) {
             logger.warn("{}", e.getMessage());
             return responseFactory.badRequest(e.getMessage());
-        }  catch (Exception e) {
+        } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in User Room {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -97,7 +98,7 @@ public class UserRoomController {
         } catch (IllegalArgumentException e) {
             logger.warn("{}", e.getMessage());
             return responseFactory.badRequest(e.getMessage());
-        }  catch (Exception e) {
+        } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in User Room {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -107,18 +108,18 @@ public class UserRoomController {
 
     @GetMapping("/user-room/state-change")
     public ResponseEntity<?> roomStateChange(
-        @RequestParam Long roomId,
-        @RequestParam Integer state) {
+            @RequestParam Long roomId,
+            @RequestParam Integer state) {
         try {
             return responseFactory.updateResponse("user room updated success",
-                                                  userRoomService.roomStateChange(roomId, state));
+                    userRoomService.roomStateChange(roomId, state));
         } catch (RuntimeException e) {
             e.printStackTrace();
             logger.error("Error in User Room {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
-    
+
     @GetMapping("/user-room-by-room-id")
     public ResponseEntity<?> getUserRoomByRoomId(@RequestParam Long roomId) {
         try {
@@ -150,13 +151,14 @@ public class UserRoomController {
 
 
     @GetMapping("/user-room-list")
-    public ResponseEntity<?> getActiveList(@RequestParam(value = "page", required = false) Integer page,
+    public ResponseEntity<?> getActiveList(@RequestParam(value = "searchTerm", required = false) String searchTerm,
+                                           @RequestParam(value = "page", required = false) Integer page,
                                            @RequestParam(value = "size", required = false) Integer size) {
 
         try {
             logger.info("****** Getting user room list ******");
             return responseFactory.getResponse(userRoomService
-                    .getAllUserRoom(page, size));
+                    .getAllUserRoom(searchTerm, page, size));
         } catch (Exception e) {
             logger.error("Error in getting user room list {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
