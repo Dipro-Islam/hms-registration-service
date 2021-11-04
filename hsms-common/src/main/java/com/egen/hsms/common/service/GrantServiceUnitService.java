@@ -51,9 +51,10 @@ public class GrantServiceUnitService {
     public GrantServiceUnit createGrantServiceUnit(GrantServiceUnitDto grantServiceUnitDto) {
 
         GrantServiceUnit grantServiceUnit = new ModelMapper().map(grantServiceUnitDto, GrantServiceUnit.class);
+        User user = null; Department department = null;
         if (Objects.nonNull(grantServiceUnitDto.getUserId())) {
             Long userId = grantServiceUnitDto.getUserId();
-            User user = userRepository.findById(userId).orElseThrow(()->new NotFoundException(String
+            user = userRepository.findById(userId).orElseThrow(()->new NotFoundException(String
                     .format("User not found with id [%s]", userId)));
             grantServiceUnit.setUser(user);
             grantServiceUnit.setUsername(user.getUsername());
@@ -66,10 +67,14 @@ public class GrantServiceUnitService {
                 throw new NotFoundException(String
                         .format("Service unit not found with id [%s]", serviceUnitId));
             }
+            department = serviceUnitOptional.get();
             grantServiceUnit.setServiceUnitName(serviceUnitOptional.get().getDepartmentName());
             
         }
-
+        Optional<GrantServiceUnit> item = grantServiceUnitRepository.findFirstByUserAndDepartment(user, department);
+        if(item.isPresent()) {
+        	return item.get();
+        }
         return grantServiceUnitRepository.save(grantServiceUnit); 
         
     }

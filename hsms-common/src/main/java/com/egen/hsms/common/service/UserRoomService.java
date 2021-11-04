@@ -65,10 +65,13 @@ public class UserRoomService {
         UserRoom userRoom = new CustomModelMapper().mapper().map(userRoomDto, UserRoom.class);
         User user = validateUser(userRoomDto.getUserId());
         Room room = validateRoom(userRoomDto.getRoomId());
+        Optional<UserRoom> userRoomOpt = userRoomRepository.findFirstByUserAndRoom(user, room);
+        if (userRoomOpt.isPresent()) {
+        	userRoom = userRoomOpt.get();
+        }
         userRoom.setUser(user);
         userRoom.setRoom(room);
-        userRoom.setStatus(userRoomDto.getStatus());
-        userRoom.setState(DoctorRoomStatus.PAUSE.getValue());
+        userRoom.setStatus(userRoomDto.getStatus());       
         userRoom = userRoomRepository.save(userRoom);
         log.info("Room {} has been permit to user {}", user.getUsername(), room.getRoomName());
         return userRoom;
