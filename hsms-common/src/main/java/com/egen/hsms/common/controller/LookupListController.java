@@ -115,16 +115,15 @@ public class LookupListController {
 
     }
 
-
     @GetMapping("/setup/lookuplist")
-    public ResponseEntity<?> getLookupList(@RequestParam(required = false) Integer page,
+    public ResponseEntity<?> getLookupList(@RequestParam(required = false) String searchTerm,
+                                           @RequestParam(required = false) Integer page,
                                            @RequestParam(required = false) Integer size) {
 
         try {
             if(Objects.nonNull(page)) {
-                Page<LookupSetupView> lookupList = lookupListService
-                        .getActiveLookupList(page, size);
-                return responseFactory.getResponse(lookupList);
+                return responseFactory.getResponse(lookupListService
+                        .getActiveLookupList(searchTerm, page, size));
             } else {
                 List<LookupListDto> lookupList = lookupListService.getAllActiveLookupList();
                 return responseFactory.getResponse(lookupList);

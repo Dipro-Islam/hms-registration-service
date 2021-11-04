@@ -1,5 +1,6 @@
 package com.egen.hsms.common.dto;
 
+import com.egen.hsms.common.entity.Lookup;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,6 +18,7 @@ public class LookupListDto {
     private String lookupListDesc;
     @NotNull
     private Long lookupId;
+    private Lookup lookup;
     private Long lookupListParentId;
     private Integer serialNo;
     private Integer defaultInd;

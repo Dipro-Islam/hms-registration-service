@@ -1,35 +1,40 @@
 package com.egen.hsms.common.service;
 
 import com.egen.hsms.common.dto.LookupListDto;
-import com.egen.hsms.common.entity.LookupList;
-import com.egen.hsms.common.entity.LookupSetupView;
+import com.egen.hsms.common.dto.UserRoomDto;
+import com.egen.hsms.common.entity.*;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.model.ApiConstants;
 import com.egen.hsms.common.repository.LookupListRepository;
 import com.egen.hsms.common.repository.LookupRepository;
 import com.egen.hsms.common.repository.LookupSetupViewRepository;
 import com.egen.hsms.utill.common.ObjectUtils;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
+import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityManager;
 import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
 public class LookupListService {
 
+    private final EntityManager entityManager;
     private final LookupRepository lookupRepository;
     private final LookupListRepository lookupListRepository;
     private final LookupSetupViewRepository lookupSetupViewRepository;
 
     @Autowired
-    public LookupListService(LookupRepository lookupRepository,
+    public LookupListService(EntityManager entityManager,
+                             LookupRepository lookupRepository,
                              LookupListRepository lookupListRepository,
                              LookupSetupViewRepository lookupSetupViewRepository) {
+        this.entityManager = entityManager;
         this.lookupRepository = lookupRepository;
         this.lookupListRepository = lookupListRepository;
         this.lookupSetupViewRepository = lookupSetupViewRepository;
@@ -37,13 +42,9 @@ public class LookupListService {
 
     public void saveLookupList(LookupListDto lookupListDto) {
         LookupList lookupList = new ModelMapper().map(lookupListDto, LookupList.class);
-        lookupRepository.findById(lookupList.getLookupId())
-                .orElseThrow(() -> new IllegalArgumentException(String
-                        .format("Lookup not found with id [%s]", lookupList.getLookupId())));
-
+        lookupList.setLookup(validateLookup(lookupListDto));
         lookupList.setLookupListUid(UUID.randomUUID().toString());
-        lookupList.setStatus(ObjectUtils
-                .requireNonNullElse(lookupListDto.getStatus(),1));
+        lookupList.setStatus(lookupListDto.getStatus());
         lookupListRepository.save(lookupList);
     }
 
@@ -73,8 +74,8 @@ public class LookupListService {
                     lookupListDto.getLookupListName() : null);
             lookupUpdate.setLookupListDesc(Objects.nonNull(lookupListDto.getLookupListDesc()) ?
                     lookupListDto.getLookupListDesc() : null);
-            lookupUpdate.setLookupId(Objects.nonNull(lookupListDto.getLookupId()) ?
-                    lookupListDto.getLookupId() : null);
+            lookupUpdate.setLookup(Objects.nonNull(lookupListDto.getLookupId()) ?
+                    validateLookup(lookupListDto) : null);
             lookupUpdate.setLookupListParentId(Objects.nonNull(lookupListDto.getLookupListParentId()) ?
                     lookupListDto.getLookupListParentId() : null);
             lookupUpdate.setSerialNo(Objects.nonNull(lookupListDto.getSerialNo()) ?
@@ -122,9 +123,28 @@ public class LookupListService {
     }
 
 
-    public Page<LookupSetupView> getActiveLookupList(int page, int size) {
-        PageRequest pageRequest = PageRequest.of(page, size, Sort.by("lookupName", "lookupListName"));
-        return lookupSetupViewRepository.findAll(pageRequest);
+    public Page<LookupList> getActiveLookupList(String searchTerm, int page, int size) {
+
+        final QLookupList lookupList = QLookupList.lookupList;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        final JPAQuery<LookupList> query = new JPAQuery<>(entityManager);
+        if (!StringUtils.isEmpty(searchTerm)) {
+            whereCondition.or(lookupList.lookupList.lookupListName.containsIgnoreCase(searchTerm));
+            whereCondition.or(lookupList.lookupList.lookupListUid.containsIgnoreCase(searchTerm));
+            whereCondition.or(lookupList.lookup.lookupUid.containsIgnoreCase(searchTerm));
+            whereCondition.or(lookupList.lookup.lookupName.containsIgnoreCase(searchTerm));
+        }
+
+        Pageable pageable = PageRequest.of(page, size);
+        query.from(lookupList)
+                .orderBy(lookupList.lookup.lookupName.asc(),
+                        lookupList.lookupList.lookupListName.asc())
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+
+        return new PageImpl<>(query.fetch(), pageable, query.fetchCount());
     }
 
 
@@ -215,5 +235,13 @@ public class LookupListService {
 
 
         return lookupMap;
+    }
+
+
+    private Lookup validateLookup(LookupListDto lookupListDto) {
+        Long lookupId = lookupListDto.getLookupId();
+        return lookupRepository.findById(lookupId)
+                .orElseThrow(() -> new NotFoundException(String
+                        .format("Lookup not found with id [%s]", lookupId)));
     }
 }

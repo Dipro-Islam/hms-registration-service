@@ -28,8 +28,11 @@ public class LookupList extends Auditable<String> {
     @Column(name = "lookuplist_desc")
     private String lookupListDesc;
 
-    @Column(name = "lookup_pk_no")
-    private Long lookupId;
+    //    @Column(name = "lookup_pk_no")
+//    private Long lookupId;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "lookup_pk_no")
+    private Lookup lookup;
 
     @Column(name = "lookuplist_pk_no_parent")
     private Long lookupListParentId;
