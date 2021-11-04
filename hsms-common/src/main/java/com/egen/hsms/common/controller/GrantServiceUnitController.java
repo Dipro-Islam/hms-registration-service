@@ -2,7 +2,6 @@ package com.egen.hsms.common.controller;
 
 import java.util.List;
 import java.util.Objects;
-import javax.persistence.EntityManager;
 import javax.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -29,17 +28,14 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class GrantServiceUnitController {
 
-    private final EntityManager entityManager;
     private final GrantServiceUnitService grantServiceUnitService;
     private final AdminServiceProxyImpl adminServiceProxyImpl;
     private final ApiResponseEntityFactory responseFactory;
 
     @Autowired
-    public GrantServiceUnitController(EntityManager entityManager,
-                                      GrantServiceUnitService grantServiceUnitService,
+    public GrantServiceUnitController(GrantServiceUnitService grantServiceUnitService,
     								  AdminServiceProxyImpl adminServiceProxyImpl,
                                       ApiResponseEntityFactory responseFactory) {
-        this.entityManager = entityManager;
         this.grantServiceUnitService = grantServiceUnitService;
         this.adminServiceProxyImpl = adminServiceProxyImpl;
         this.responseFactory = responseFactory;

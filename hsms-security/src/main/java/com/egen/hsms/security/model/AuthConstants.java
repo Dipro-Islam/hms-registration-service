@@ -9,6 +9,9 @@ public class AuthConstants {
             , "/swagger-resources/**"
             , "/v2/api-docs/**"
             , "/components**"
+            , "/**/swagger-ui.html"
+            , "/webjars/**"
+            , "/v2/api-docs/**"
             , "/assets/**"
             , "/actuator/**"
     };
