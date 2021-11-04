@@ -8,13 +8,13 @@ import org.springframework.data.querydsl.QuerydslPredicateExecutor;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigInteger;
-import java.util.List;
 
 @Repository
 public interface ResourceBucketRepository extends JpaRepository<ResourceBucket, Long>,
 	QuerydslPredicateExecutor<ResourceBucket> {
 	
 	Page<ResourceBucket> findAll(Pageable pageable);
-	List<ResourceBucket> findByIdAndResourceBucketCategoryName(BigInteger id, String category);
+	
+	ResourceBucket findFirstByIdAndResourceBucketCategoryName(BigInteger id, String category);
 	
 }

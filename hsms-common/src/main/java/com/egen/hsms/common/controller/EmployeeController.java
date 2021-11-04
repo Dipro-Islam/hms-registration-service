@@ -114,9 +114,9 @@ public class EmployeeController {
                                          @RequestParam(defaultValue = "10") Integer size) {
         
         try {
-            logger.info("serviceUnitId {} jobTitle {} jobType {} employeeType {}",
+            logger.info("serviceUnitId {} jobTitle {} jobType {} employeeType {} page {} size {}",
                         personSearchDto.getServiceUnitId(), personSearchDto.getJobTitle(),
-                        personSearchDto.getJobType(), personSearchDto.getEmployeeType());
+                        personSearchDto.getJobType(), personSearchDto.getEmployeeType(), page , size);
             
             return responseFactory.getResponse(personService.getAllActiveEmployee(
                 personSearchDto.getServiceUnitId(),

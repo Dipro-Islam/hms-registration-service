@@ -80,15 +80,15 @@ public class ResourceBucketService {
 	}
 	
 	public Boolean updateResourceBucket(BigInteger id, String type) {
-		ResourceBucket resourceBucket= resourceBucketRepository.findByIdAndResourceBucketCategoryName(id, type).get(0);
+		ResourceBucket resourceBucket= resourceBucketRepository.findFirstByIdAndResourceBucketCategoryName(id, type);
 		resourceBucket.setFileStatus(ResourceStatusConstants.Saved);
 		resourceBucketRepository.save(resourceBucket);
 		return true;
 	}
 	
-	public byte[] getFile(BigInteger id) {
-		ResourceBucket resourceBucket = resourceBucketRepository.findByIdAndResourceBucketCategoryName(
-			id, ResourceCategoryConstants.PatientProfilePicture).get(0);
+	public byte[] getFile(BigInteger id,String categoryName) {
+		ResourceBucket resourceBucket = resourceBucketRepository
+			.findFirstByIdAndResourceBucketCategoryName(id, categoryName);
 		if(Objects.nonNull(resourceBucket)){
 			FileInfoDto fileInfoDto=new FileInfoDto(resourceBucket.getFileRootLocation(),
 			                                        resourceBucket.getFileRelativeLocation(),

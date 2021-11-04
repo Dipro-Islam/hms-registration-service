@@ -211,7 +211,8 @@ public class PersonService {
         if(!personOptional.isPresent()) {
             throw new NotFoundException(String.format("Person not found"));
         }
-        return resourceBucketService.getFile(personOptional.get().getProfileImageFileId());
+        return resourceBucketService.getFile(personOptional.get().getProfileImageFileId(),
+                                             ResourceCategoryConstants.EmployeeProfilePicture);
     }
     
 }
