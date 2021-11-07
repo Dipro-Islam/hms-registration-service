@@ -315,8 +315,8 @@ public class RegistrationService {
                     registrationDto.getRegistrationBasicDto().getNationalId()));
             registration.setMaritalStatus(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationBasicDto().getMaritalStatus()));
-//            registration.setRegType(ObjectUtils.defaultIfNull(
-//                    registrationDto.getRegistrationBasicDto().getRegType()));
+            registration.setRegType(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationBasicDto().getRegType()));
             registration.setServiceId(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationBasicDto().getServiceId()));
             registration.setServiceName(ObjectUtils.defaultIfNull(
