@@ -257,12 +257,13 @@ public class RegistrationService {
             whereCondition.and(registration.nationalId.containsIgnoreCase(searchDto.getNid()));
         }
         if (!StringUtils.isEmpty(searchDto.getSearchTerm())) {
-            whereCondition.or(registration.patientName.containsIgnoreCase(searchDto.getSearchTerm()));
-            whereCondition.or(registration.patientUid.containsIgnoreCase(searchDto.getSearchTerm()));
-            whereCondition.or(registration.phoneNumber.containsIgnoreCase(searchDto.getSearchTerm()));
-            whereCondition.or(registration.nationalId.containsIgnoreCase(searchDto.getSearchTerm()));
+            BooleanBuilder termCondition = new BooleanBuilder();
+            termCondition.or(registration.patientName.containsIgnoreCase(searchDto.getSearchTerm()));
+            termCondition.or(registration.patientUid.containsIgnoreCase(searchDto.getSearchTerm()));
+            termCondition.or(registration.phoneNumber.containsIgnoreCase(searchDto.getSearchTerm()));
+            termCondition.or(registration.nationalId.containsIgnoreCase(searchDto.getSearchTerm()));
+            whereCondition.and(termCondition);
         }
-
 
         Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
         final JPAQuery<Registration> query = new JPAQuery<>(entityManager);
@@ -272,9 +273,9 @@ public class RegistrationService {
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset());
 
-        List<RegistrationDto> registrationDtoList = query.fetch().stream().map(reg -> {
-            return getRegistrationDto(reg);
-        }).collect(Collectors.toList());
+        List<RegistrationDto> registrationDtoList = query.fetch().stream()
+                .map(reg -> getRegistrationDto(reg))
+                .collect(Collectors.toList());
 
         return new PageImpl<>(registrationDtoList, pageable, query.fetchCount());
 
