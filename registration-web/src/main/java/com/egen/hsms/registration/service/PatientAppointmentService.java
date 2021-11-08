@@ -20,6 +20,7 @@ import com.egen.hsms.registration.dto.view.PatientQueueRoomStatusDto;
 import com.egen.hsms.registration.entity.*;
 import com.egen.hsms.registration.exception.AppointmentFoundException;
 import com.egen.hsms.registration.exception.DoctorNotAvailableException;
+import com.egen.hsms.registration.exception.RegistrationNotCompleteException;
 import com.egen.hsms.registration.repository.PatientAppointmentRepository;
 import com.egen.hsms.registration.repository.RegistrationRepository;
 import com.egen.hsms.security.model.CurrentUser;
@@ -91,19 +92,26 @@ public class PatientAppointmentService {
     
     public byte[] addPatientToQueue(PatientAddedQueueDto queueDto) throws JRException, IOException {
 
-        System.out.println(queueDto);
         String patientUid = queueDto.getPatientUid().trim();
+
         if(!isDoctorAvailable(queueDto)) {
             throw new DoctorNotAvailableException(String
                     .format("Doctor not available registration id [%s] !!!!", queueDto.getPatientUid()));
         }
+
         //TODO check already appointed or not (DONE)
         if(isPatientAlreadyInQueue(queueDto)) {
             throw new AppointmentFoundException(String
                     .format("Patient already in queue registration id [%s] !!!!", queueDto.getPatientUid()));
         }
 
-        Registration registration = validateRegistration(patientUid);       
+        Registration registration = validateRegistration(patientUid);
+
+        if(Objects.isNull(registration.getServiceId())) {
+            throw new RegistrationNotCompleteException(String
+                    .format("Registration not complete with id [%s] !!!!", queueDto.getPatientUid()));
+        }
+
         PatientAppointment appointment = null;
         
         if (Objects.nonNull(registration)) {
@@ -436,6 +444,7 @@ public class PatientAppointmentService {
         Date startDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.parse(queueDto.getAppointmentDate()), LocalTime.parse("00:00:00")));
         Date endDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.parse(queueDto.getAppointmentDate()), LocalTime.parse("23:59:59")));
 
+        whereCondition.and(appointment.appointmentUid.eq(queueDto.getPatientUid()));
         whereCondition.and(appointment.appointmentDate.between(startDate, endDate));
         whereCondition.and(appointment.department.id.eq(queueDto.getDepartmentId()));
         whereCondition.and(appointment.room.id.eq(queueDto.getRoomId()));
