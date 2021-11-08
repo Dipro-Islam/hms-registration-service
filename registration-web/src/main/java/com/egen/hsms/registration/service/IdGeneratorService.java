@@ -5,6 +5,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
+import com.egen.hsms.common.dto.IDPrefix;
+
 import java.time.LocalDate;
 
 @Service
@@ -17,15 +19,15 @@ public class IdGeneratorService {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    public String getAppointmentId() {
+    public String getAppointmentId(long id) {
         LocalDate currentDate = LocalDate.now();
-        Integer appointmentNo = getTotalAppointmentByYearAndMonth(currentDate.getYear(), currentDate.getMonthValue()) + 1;
+        //Integer appointmentNo = getTotalAppointmentByYearAndMonth(currentDate.getYear(), currentDate.getMonthValue()) + 1;
         return new StringBuilder()
-                .append("R01")
+                .append(IDPrefix.APPOINTMENT.getValue())
+                .append("001")//TODO get from DB or current user later
                 .append(currentDate.toString().substring(2, 4))
                 .append(StringUtils.leftPad(String.valueOf(currentDate.getMonthValue()), 2, "0"))
-                .append(" ")
-                .append(StringUtils.leftPad(String.valueOf(appointmentNo),6,"0"))
+                .append(StringUtils.leftPad(String.valueOf(id),6,"0"))
                 .toString();
     }
 
@@ -42,15 +44,11 @@ public class IdGeneratorService {
 
 
     public String getNewRegistrationNumber(String date, Long id) {
-        //Why not use calendar date
-        String pdate = date.substring(8, 10); // Last two digit of year
-        String month = date.substring(6, 7); // two digit of month
-        String day = date.substring(9, 10); // two digit of day
+        String pdate = date.replaceAll("\\/", ""); // Last two digit of year
         return new StringBuilder()
-                .append("01")//later this one should be id of patient hospital
-                .append("-")
+                .append(IDPrefix.REGISTRATION.getValue())
+                .append("001")//TODO get from DB or current user later
                 .append(pdate)
-                .append("-")
                 .append(id).toString();
 
     }

@@ -90,15 +90,13 @@ public class PatientAppointmentService {
         
         String patientUid = queueDto.getPatientUid().trim();
         //TODO check already appointed or not
-        Registration registration = validateRegistration(patientUid);
-        
-        PatientAppointment patientAppointment = null;
+        Registration registration = validateRegistration(patientUid);       
+        PatientAppointment appointment = null;
         
         if (Objects.nonNull(registration)) {
             synchronized (this) {
-                PatientAppointment appointment = new PatientAppointment();
-                // TODO: need to develop prescription id generator (DONE)
-                appointment.setAppointmentUid(idGeneratorService.getAppointmentId());
+                appointment = new PatientAppointment();
+                // TODO: need to develop prescription id generator (DONE)           
                 appointment.setRegistration(registration);
                 appointment.setPatientUid(queueDto.getPatientUid());
                 appointment.setDepartment(validateDepartment(queueDto));
@@ -107,12 +105,13 @@ public class PatientAppointmentService {
                 appointment.setAppSerial(getAppointmentSerialNumber(queueDto));
                 appointment.setStatus(1);
                 appointment.setAppointStatus(PENDING);
-
-                patientAppointment = patientAppointmentRepository.save(appointment);
+                appointment = patientAppointmentRepository.save(appointment);
+                appointment.setAppointmentUid(idGeneratorService.getAppointmentId(appointment.getId()));
+                appointment = patientAppointmentRepository.save(appointment);
             }
         }
         
-        return generateOpdDepartmentSerialSlip(patientAppointment, registration);
+        return generateOpdDepartmentSerialSlip(appointment, registration);
         
         
     }
