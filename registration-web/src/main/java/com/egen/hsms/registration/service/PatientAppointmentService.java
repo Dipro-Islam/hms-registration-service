@@ -90,14 +90,14 @@ public class PatientAppointmentService {
         this.userRoomRepository = userRoomRepository;
     }
     
-    public byte[] addPatientToQueue(PatientAddedQueueDto queueDto) throws JRException, IOException {
+    public String addPatientToQueue(PatientAddedQueueDto queueDto) throws JRException, IOException {
 
         String patientUid = queueDto.getPatientUid().trim();
 
-        if(!isDoctorAvailable(queueDto)) {
-            throw new DoctorNotAvailableException(String
-                    .format("Doctor not available registration id [%s] !!!!", queueDto.getPatientUid()));
-        }
+//        if(!isDoctorAvailable(queueDto)) {
+//            throw new DoctorNotAvailableException(String
+//                    .format("Doctor not available registration id [%s] !!!!", queueDto.getPatientUid()));
+//        }
 
         //TODO check already appointed or not (DONE)
         if(isPatientAlreadyInQueue(queueDto)) {
@@ -132,8 +132,7 @@ public class PatientAppointmentService {
             }
         }
         
-        return generateOpdDepartmentSerialSlip(appointment, registration);
-        
+        return appointment.getAppointmentUid();
         
     }
     
@@ -444,7 +443,7 @@ public class PatientAppointmentService {
         Date startDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.parse(queueDto.getAppointmentDate()), LocalTime.parse("00:00:00")));
         Date endDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.parse(queueDto.getAppointmentDate()), LocalTime.parse("23:59:59")));
 
-        whereCondition.and(appointment.appointmentUid.eq(queueDto.getPatientUid()));
+        whereCondition.and(appointment.registration.patientUid.eq(queueDto.getPatientUid()));
         whereCondition.and(appointment.appointmentDate.between(startDate, endDate));
         whereCondition.and(appointment.department.id.eq(queueDto.getDepartmentId()));
         whereCondition.and(appointment.room.id.eq(queueDto.getRoomId()));

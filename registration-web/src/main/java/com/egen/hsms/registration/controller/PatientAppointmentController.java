@@ -20,6 +20,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.Collections;
 import java.util.List;
 
 
@@ -46,13 +47,9 @@ public class PatientAppointmentController {
 
         try {
             logger.info("Adding patient {} to queue ", queueDto.getPatientUid());
-            byte[] exportedReport = patientAppointmentService.addPatientToQueue(queueDto);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", queueDto.getPatientUid());
+            String appointmentNo = patientAppointmentService.addPatientToQueue(queueDto);
             return ResponseEntity.status(HttpStatus.OK)
-                    .headers(headers)
-                    .body(exportedReport);
+                    .body(Collections.singletonMap("appointmentNo", appointmentNo));
         } catch (AppointmentFoundException e) {
             e.printStackTrace();
             logger.error("Appointment found with patient registration {}", e.getMessage());
