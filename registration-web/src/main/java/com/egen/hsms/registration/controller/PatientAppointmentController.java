@@ -6,6 +6,8 @@ import com.egen.hsms.registration.dto.PatientAppointmentDto;
 import com.egen.hsms.registration.dto.PatientAppointmentSearchDto;
 import com.egen.hsms.registration.dto.view.AppointedPatientView;
 
+import com.egen.hsms.registration.exception.AppointmentFoundException;
+import com.egen.hsms.registration.exception.DoctorNotAvailableException;
 import com.egen.hsms.registration.service.PatientAppointmentService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -50,6 +52,14 @@ public class PatientAppointmentController {
             return ResponseEntity.status(HttpStatus.OK)
                     .headers(headers)
                     .body(exportedReport);
+        } catch (AppointmentFoundException e) {
+            e.printStackTrace();
+            logger.error("Appointment found with patient registration {}", e.getMessage());
+            return responseFactory.badRequest("appointment-found");
+        } catch (DoctorNotAvailableException e) {
+            e.printStackTrace();
+            logger.error("Doctor not available {}", e.getMessage());
+            return responseFactory.badRequest("doctor-not-available");
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());

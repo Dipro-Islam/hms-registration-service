@@ -2,6 +2,7 @@ package com.egen.hsms.registration.service;
 
 import com.egen.hsms.common.dto.DoctorRoom;
 import com.egen.hsms.common.entity.Department;
+import com.egen.hsms.common.entity.QDoctorVisitLog;
 import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.DepartmentRepository;
@@ -17,6 +18,8 @@ import com.egen.hsms.registration.dto.view.AppointedPatientView;
 import com.egen.hsms.registration.dto.view.PatientAppointmentDto;
 import com.egen.hsms.registration.dto.view.PatientQueueRoomStatusDto;
 import com.egen.hsms.registration.entity.*;
+import com.egen.hsms.registration.exception.AppointmentFoundException;
+import com.egen.hsms.registration.exception.DoctorNotAvailableException;
 import com.egen.hsms.registration.repository.PatientAppointmentRepository;
 import com.egen.hsms.registration.repository.RegistrationRepository;
 import com.egen.hsms.security.model.CurrentUser;
@@ -87,9 +90,19 @@ public class PatientAppointmentService {
     }
     
     public byte[] addPatientToQueue(PatientAddedQueueDto queueDto) throws JRException, IOException {
-        
+
+        System.out.println(queueDto);
         String patientUid = queueDto.getPatientUid().trim();
-        //TODO check already appointed or not
+        if(!isDoctorAvailable(queueDto)) {
+            throw new DoctorNotAvailableException(String
+                    .format("Doctor not available registration id [%s] !!!!", queueDto.getPatientUid()));
+        }
+        //TODO check already appointed or not (DONE)
+        if(isPatientAlreadyInQueue(queueDto)) {
+            throw new AppointmentFoundException(String
+                    .format("Patient already in queue registration id [%s] !!!!", queueDto.getPatientUid()));
+        }
+
         Registration registration = validateRegistration(patientUid);       
         PatientAppointment appointment = null;
         
@@ -187,48 +200,6 @@ public class PatientAppointmentService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
         
         return JasperExportManager.exportReportToPdf(jasperPrint);
-    }
-    
-    public Page<PatientAppointmentDto> searchPatientAppointment(String startDate,
-                                                                String endDate,
-                                                                String patientUid,
-                                                                Long departmentId,
-                                                                String consultation,
-                                                                Integer page,
-                                                                Integer size) {
-        
-        final QPatientAppointment appointment = QPatientAppointment.patientAppointment;
-        BooleanBuilder whereCondition = new BooleanBuilder();
-        
-        if (!StringUtils.isEmpty(startDate) && !StringUtils.isEmpty(endDate)) {
-            whereCondition.or(appointment.appointmentDate.between(
-                DateUtility.getDateOrNullElse(startDate),
-                DateUtility.getDateOrNullElse(endDate)));
-        }
-        if (Objects.nonNull(patientUid)) {
-            whereCondition.and(appointment.patientUid.like("%" + patientUid + "%"));
-        }
-        if (Objects.nonNull(departmentId)) {
-            whereCondition.and(appointment.department.id.eq(departmentId));
-        }
-        
-        Pageable pageable = PageRequest.of(page, size);
-        final JPAQuery<PatientAppointment> query = new JPAQuery<>(entityManager);
-        query.from(appointment)
-            .orderBy(appointment.id.desc())
-            .where(whereCondition)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset());
-        
-        List<Long> appointmentIdList = query.fetch().stream()
-            .map(o -> o.getId())
-            .collect(Collectors.toList());
-        
-        List<PatientAppointmentDto> appointmentDtoList = patientAppointmentRepository
-            .getAppointedPatientList(appointmentIdList);
-        
-        return new PageImpl<>(appointmentDtoList, pageable, query.fetchCount());
-        
     }
     
     public Page<PatientAppointment> searchPatientAppointment(PatientAppointmentSearchDto searchDto) {
@@ -456,6 +427,46 @@ public class PatientAppointmentService {
     public void saveAppointment(com.egen.hsms.registration.dto.PatientAppointmentDto patientAppointmentDto) {
         PatientAppointment patientAppointment = new ModelMapper().map(patientAppointmentDto, PatientAppointment.class);
         patientAppointmentRepository.save(patientAppointment);
+    }
+
+    public boolean isPatientAlreadyInQueue(PatientAddedQueueDto queueDto) {
+        final QPatientAppointment appointment = QPatientAppointment.patientAppointment;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        Date startDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.parse(queueDto.getAppointmentDate()), LocalTime.parse("00:00:00")));
+        Date endDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.parse(queueDto.getAppointmentDate()), LocalTime.parse("23:59:59")));
+
+        whereCondition.and(appointment.appointmentDate.between(startDate, endDate));
+        whereCondition.and(appointment.department.id.eq(queueDto.getDepartmentId()));
+        whereCondition.and(appointment.room.id.eq(queueDto.getRoomId()));
+
+        final JPAQuery<QPatientAppointment> query = new JPAQuery<>(entityManager);
+
+        return query.from(appointment)
+                .where(whereCondition).fetchCount() > 1;
+
+    }
+
+    public boolean isDoctorAvailable(PatientAddedQueueDto queueDto) {
+        final QDoctorVisitLog doctorVisitLog = QDoctorVisitLog.doctorVisitLog;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        Date startDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.parse(queueDto.getAppointmentDate()), LocalTime.parse("00:00:00")));
+        Date endDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.parse(queueDto.getAppointmentDate()), LocalTime.parse("23:59:59")));
+
+
+        whereCondition.and(doctorVisitLog.createdDate.between(startDate, endDate));
+        whereCondition.and(doctorVisitLog.department.id.eq(queueDto.getDepartmentId()));
+        whereCondition.and(doctorVisitLog.room.id.eq(queueDto.getRoomId()));
+        whereCondition.and(doctorVisitLog.state.eq(1)); // available
+
+        final JPAQuery<QPatientAppointment> query = new JPAQuery<>(entityManager);
+
+        long count = query.from(doctorVisitLog)
+                .where(whereCondition).fetchCount();
+        System.out.println("total count: "+ count);
+        return query.from(doctorVisitLog)
+                .where(whereCondition).fetchCount() == 1;
     }
 
 
