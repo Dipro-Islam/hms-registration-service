@@ -355,6 +355,8 @@ public class RegistrationService {
                     registrationDto.getRegistrationContactDto().getPresentAddressDivision()));
             registration.setPresentAddressDistrict(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationContactDto().getPresentAddressDistrict()));
+            registration.setPresentDivisionId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPresentDivisionId()));
             registration.setPresentDistrictId(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationContactDto().getPresentDistrictId()));
             registration.setPresentUpazilaId(ObjectUtils.defaultIfNull(
@@ -368,6 +370,12 @@ public class RegistrationService {
             registration.setPresentAddress(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationContactDto().getPresentAddress()));
 
+            registration.setPermanentDivisionId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPermanentDivisionId()));
+            registration.setPermanentDistrictId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPermanentDistrictId()));
+            registration.setPermanentUpazilaId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPermanentUpazilaId()));
             registration.setPermanentAddressDivision(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationContactDto().getPermanentAddressDivision()));
             registration.setPermanentAddressDistrict(ObjectUtils.defaultIfNull(
@@ -439,9 +447,13 @@ public class RegistrationService {
         registrationContactDto.setPresentAddressUpazila(ObjectUtils.defaultIfNull(reg.getPresentAddressUpazila()));
         registrationContactDto.setPresentAddressThana(ObjectUtils.defaultIfNull(reg.getPresentAddressThana()));
         registrationContactDto.setPresentAddress(ObjectUtils.defaultIfNull(reg.getPresentAddress()));
+        registrationContactDto.setPresentDivisionId(ObjectUtils.defaultIfNull(reg.getPresentDivisionId()));
         registrationContactDto.setPresentDistrictId(ObjectUtils.defaultIfNull(reg.getPresentDistrictId()));
         registrationContactDto.setPresentUpazilaId(ObjectUtils.defaultIfNull(reg.getPresentUpazilaId()));
 
+        registrationContactDto.setPermanentDivisionId(ObjectUtils.defaultIfNull(reg.getPermanentDivisionId()));
+        registrationContactDto.setPermanentDistrictId(ObjectUtils.defaultIfNull(reg.getPermanentDistrictId()));
+        registrationContactDto.setPermanentUpazilaId(ObjectUtils.defaultIfNull(reg.getPermanentUpazilaId()));
         registrationContactDto.setPermanentAddressDivision(ObjectUtils.defaultIfNull(reg.getPermanentAddressDivision()));
         registrationContactDto.setPermanentAddressDistrict(ObjectUtils.defaultIfNull(reg.getPermanentAddressDistrict()));
         registrationContactDto.setPermanentAddressUpazila(ObjectUtils.defaultIfNull(reg.getPermanentAddressUpazila()));

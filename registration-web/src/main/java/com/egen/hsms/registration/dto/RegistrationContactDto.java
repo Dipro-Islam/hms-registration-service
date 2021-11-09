@@ -12,16 +12,16 @@ public class RegistrationContactDto {
     private String phoneNumber;
     private String email;
     private String passportNo;
-    private String presentDivisionId;
+    private Long presentDivisionId;
     private Long presentDistrictId;
     private Long presentUpazilaId;
     private Long presentThanaId;
     private String presentAddr;
 
-    private String permanentDivisionId;
-    private String permanentDistrictId;
-    private String permanentUpazilaId;
-    private String permanentThanaId;
+    private Long permanentDivisionId;
+    private Long permanentDistrictId;
+    private Long permanentUpazilaId;
+    private Long permanentThanaId;
     private String passportNumber;
     
     private String presentAddressDivision;
