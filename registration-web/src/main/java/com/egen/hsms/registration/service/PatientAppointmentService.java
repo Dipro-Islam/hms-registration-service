@@ -7,7 +7,6 @@ import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.repository.RoomRepository;
-import com.egen.hsms.common.repository.UserRoomRepository;
 import com.egen.hsms.registration.dto.AppointedPatientSummary;
 import com.egen.hsms.registration.dto.AppointmentStatus;
 import com.egen.hsms.registration.dto.DoctorDeskPayload;
@@ -15,11 +14,9 @@ import com.egen.hsms.registration.dto.PatientAddedQueueDto;
 import com.egen.hsms.registration.dto.PatientAppointmentSearchDto;
 import com.egen.hsms.registration.dto.RegistrationDto;
 import com.egen.hsms.registration.dto.view.AppointedPatientView;
-import com.egen.hsms.registration.dto.view.PatientAppointmentDto;
 import com.egen.hsms.registration.dto.view.PatientQueueRoomStatusDto;
 import com.egen.hsms.registration.entity.*;
 import com.egen.hsms.registration.exception.AppointmentFoundException;
-import com.egen.hsms.registration.exception.DoctorNotAvailableException;
 import com.egen.hsms.registration.exception.RegistrationNotCompleteException;
 import com.egen.hsms.registration.repository.PatientAppointmentRepository;
 import com.egen.hsms.registration.repository.RegistrationRepository;
@@ -66,7 +63,6 @@ public class PatientAppointmentService {
     private final CurrentUserProvider currentUserProvider;
     private final DepartmentRepository departmentRepository;
     private final IdGeneratorService idGeneratorService;
-    private final UserRoomRepository userRoomRepository;
 
     
     @Autowired
@@ -77,8 +73,7 @@ public class PatientAppointmentService {
                                      PatientAppointmentRepository patientAppointmentRepository,
                                      RoomRepository roomRepository,
                                      DepartmentRepository departmentRepository,
-                                     IdGeneratorService idGeneratorService,
-                                     UserRoomRepository userRoomRepository) {
+                                     IdGeneratorService idGeneratorService) {
         this.entityManager = entityManager;
         this.registrationRepository = registrationRepository;
         this.registrationService = registrationService;
@@ -87,7 +82,6 @@ public class PatientAppointmentService {
         this.currentUserProvider = currentUserProvider;
         this.departmentRepository = departmentRepository;
         this.idGeneratorService = idGeneratorService;
-        this.userRoomRepository = userRoomRepository;
     }
     
     public String addPatientToQueue(PatientAddedQueueDto queueDto) throws JRException, IOException {
@@ -380,29 +374,29 @@ public class PatientAppointmentService {
         List<DoctorRoom> rooms = roomRepository.findAllRoomWithAssignDoctor(currentUser.getRooms());
         List<String> departments = rooms.stream().map(mapper -> mapper.getDepartment()).distinct().collect(Collectors.toList());
         
-        List<AppointedPatientSummary> appintmentPendingList = patientAppointmentRepository.findAppointedPatientSummaryByDepartmentAndRoom();
-        
-        rooms.forEach(obj -> {
-            appintmentPendingList.forEach(item -> {
-                if (obj.getDepartment().equals(item.getDepartment()) && obj.getRoom().equals(item.getRoomNumber())) {
-                    obj.setPatients(item.getPatients());
-                }
-            });
-        });
-        
+        List<AppointedPatientSummary> appintmentPendingList = patientAppointmentRepository.findAppointedPatientSummaryByDepartmentAndRoom();//TODO plz use index for better performance
+        Map<String,Long> patientRoom = appintmentPendingList.stream()
+        					.filter(a->a.getPatients()>0)
+        					.collect(Collectors.toMap(e->e.getRoomNumber(), e->e.getPatients()));
+        					
         Set<DoctorDeskPayload> items = new HashSet<>();
         for (String departmentName : departments) {
             DoctorDeskPayload payload = new DoctorDeskPayload();
             payload.setDepartment(departmentName);
-            List<DoctorRoom> departmentrooms = rooms.stream().filter(mapper -> mapper.getDepartment().equals(departmentName)).collect(Collectors.toList());
-            Set<String> uniroom = departmentrooms.stream().map(mapper -> mapper.getRoom()).distinct().collect(Collectors.toSet());
+            Set<String> uniroom = rooms.stream()
+		            		.filter(mapper -> mapper.getDepartment().equals(departmentName))
+		            		.map(mapper -> mapper.getRoom()).distinct().collect(Collectors.toSet());
             Set<DoctorRoom> unqdepartmentrooms = new HashSet<>();
             for(String ruid:uniroom) {
             	Set<String> doctors = new HashSet<>();
-            	for(DoctorRoom dc:departmentrooms) {
+            	for(DoctorRoom dc:rooms) {
+            		if(!dc.getDepartment().equals(departmentName)) continue;
             		if(dc.getRoom().equals(ruid) && Objects.nonNull(dc.getState()) && dc.getState().equals(1)) {
             			doctors.add(dc.getDoctor());
             			dc.setDoctors(doctors);
+            		}
+            		if(patientRoom.containsKey(ruid)) {
+            			dc.setPatients(patientRoom.get(ruid));
             		}
             		unqdepartmentrooms.add(dc);
             	}
