@@ -383,6 +383,7 @@ public class PatientAppointmentService {
         	if(uniroommap.containsKey(dc.getRoom())) {
         		uniroommap.get(dc.getRoom()).getDoctors().add(dc.getDoctor());
     		} else if(Objects.nonNull(dc.getState()) && dc.getState().equals(1)){
+    			dc.getDoctors().add(dc.getDoctor());
     			uniroommap.put(dc.getRoom(), dc);
     		}
         	if(patientRoom.containsKey(dc.getRoom())) {
