@@ -378,29 +378,27 @@ public class PatientAppointmentService {
         Map<String,Long> patientRoom = appintmentPendingList.stream()
         					.filter(a->a.getPatients()>0)
         					.collect(Collectors.toMap(e->e.getRoomNumber(), e->e.getPatients()));
+        Map<String,DoctorRoom> uniroommap = new LinkedHashMap<>();
+        for(DoctorRoom dc:rooms) {
+        	if(uniroommap.containsKey(dc.getRoom())) {
+        		uniroommap.get(dc.getRoom()).getDoctors().add(dc.getDoctor());
+    		} else if(Objects.nonNull(dc.getState()) && dc.getState().equals(1)){
+    			uniroommap.put(dc.getRoom(), dc);
+    		}
+        	if(patientRoom.containsKey(dc.getRoom())) {
+    			dc.setPatients(patientRoom.get(dc.getRoom()));
+    		}
+        }
         					
         Set<DoctorDeskPayload> items = new HashSet<>();
         for (String departmentName : departments) {
             DoctorDeskPayload payload = new DoctorDeskPayload();
             payload.setDepartment(departmentName);
-            Set<String> uniroom = rooms.stream()
-		            		.filter(mapper -> mapper.getDepartment().equals(departmentName))
-		            		.map(mapper -> mapper.getRoom()).distinct().collect(Collectors.toSet());
-            Set<DoctorRoom> unqdepartmentrooms = new HashSet<>();
-            for(String ruid:uniroom) {
-            	Set<String> doctors = new HashSet<>();
-            	for(DoctorRoom dc:rooms) {
-            		if(!dc.getDepartment().equals(departmentName)) continue;
-            		if(dc.getRoom().equals(ruid) && Objects.nonNull(dc.getState()) && dc.getState().equals(1)) {
-            			doctors.add(dc.getDoctor());
-            			dc.setDoctors(doctors);
-            		}
-            		if(patientRoom.containsKey(ruid)) {
-            			dc.setPatients(patientRoom.get(ruid));
-            		}
-            		unqdepartmentrooms.add(dc);
-            	}
-            }
+            Set<DoctorRoom> unqdepartmentrooms = uniroommap.entrySet().stream()
+            		.filter(mapper -> mapper.getValue().getDepartment().equals(departmentName))
+            		.map(mapper->mapper.getValue())
+            		.distinct()
+            		.collect(Collectors.toSet());
             payload.setDoctorrooms(unqdepartmentrooms);
             payload.setRooms(unqdepartmentrooms.size());
             payload.setPatients(unqdepartmentrooms.stream().mapToLong(obj -> obj.getPatients()).sum());
