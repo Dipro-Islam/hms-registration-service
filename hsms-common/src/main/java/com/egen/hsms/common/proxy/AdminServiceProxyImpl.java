@@ -39,7 +39,7 @@ public class AdminServiceProxyImpl {
 	@SuppressWarnings({"rawtypes", "unchecked"})
 	public void updateUserRoomAttribute(User user) {
 
-        List<UserRoom> rooms = userRoomRepository.findAllByUser(user);
+        List<UserRoom> rooms = userRoomRepository.findAllByUserAndStatus(user, 1);
         Set<String> roomstr = rooms.stream().map(o -> o.getRoom().getRoomUid())
                 .collect(Collectors.toSet());
 

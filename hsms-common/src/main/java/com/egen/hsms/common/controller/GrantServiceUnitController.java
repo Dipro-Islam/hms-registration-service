@@ -103,7 +103,8 @@ public class GrantServiceUnitController {
     public ResponseEntity<?> delete(@PathVariable("id") Long id) {
 
         try {
-            grantServiceUnitService.changeGrantServiceUnitStatus(id);
+        	GrantServiceUnit grantServiceUnit = grantServiceUnitService.changeGrantServiceUnitStatus(id);
+            adminServiceProxyImpl.updateUserDepartmentAttribute(grantServiceUnit.getUser());
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());

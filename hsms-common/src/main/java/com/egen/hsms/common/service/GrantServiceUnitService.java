@@ -143,17 +143,15 @@ public class GrantServiceUnitService {
  
     }
 
-    public void changeGrantServiceUnitStatus(Long id) {
+    public GrantServiceUnit changeGrantServiceUnitStatus(Long id) {
 
-        Optional<GrantServiceUnit> grantServiceUnitOptional = grantServiceUnitRepository.findById(id);
-        if (!grantServiceUnitOptional.isPresent()) {
-            throw new NotFoundException(String
-                    .format("Grant service unit not found with id [%s]", id));
-        }
-        grantServiceUnitOptional.ifPresent(grantServiceUnit -> {
-            grantServiceUnit.setStatus(0);
-            grantServiceUnitRepository.save(grantServiceUnit);
-        });
+        GrantServiceUnit grantServiceUnit = grantServiceUnitRepository
+        		.findById(id)
+        		.orElseThrow(()->new NotFoundException(String.format("Grant service unit not found with id [%s]", id) ));
+        
+        grantServiceUnit.setStatus(0);
+        return grantServiceUnitRepository.save(grantServiceUnit);
+       
     }
 
     public List<GrantServiceUnitDto> getAllGrantServiceUnit() {
