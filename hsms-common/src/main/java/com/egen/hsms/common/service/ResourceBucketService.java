@@ -96,6 +96,7 @@ public class ResourceBucketService {
 			                                        resourceBucket.getFileExt(),
 			                                        resourceBucket.getResourceBucketCategoryName(),
 			                                        null);
+			System.out.println(fileInfoDto);
 			return this.resourceBucketServiceProxy.employeeProfileImageGet(fileInfoDto);
 		}
 		throw new NotFoundException("resource not found");

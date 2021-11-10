@@ -1,6 +1,7 @@
 package com.egen.hsms.registration.service;
 
 import com.egen.hsms.common.entity.Department;
+import com.egen.hsms.common.entity.Person;
 import com.egen.hsms.common.entity.ResourceCategoryConstants;
 import com.egen.hsms.common.entity.User;
 import com.egen.hsms.common.exception.NotFoundException;
@@ -549,5 +550,14 @@ public class RegistrationService {
         }
         return userRepository.findByKeycloakUserId(registration.getCreatedBy());
 
+    }
+
+    public byte[] getPatientProfileImage(Long registrationId) {
+        Registration registration = registrationRepository.findById(registrationId)
+                .orElseThrow(()-> new NotFoundException(String
+                        .format("Registration not found with id [%s]", registrationId)));
+
+        return resourceBucketService.getFile(registration.getProfileImageFileId(),
+                ResourceCategoryConstants.PatientProfilePicture);
     }
 }

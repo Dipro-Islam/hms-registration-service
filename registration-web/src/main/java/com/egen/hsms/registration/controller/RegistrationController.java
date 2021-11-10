@@ -262,4 +262,24 @@ public class RegistrationController {
         }
     }
 
+
+    @GetMapping(value ="/profile-image",produces = "application/octet-stream")
+    public ResponseEntity<?> patientProfileImageGet(@RequestParam Long registrationId) {
+        try {
+            final HttpHeaders headers = new HttpHeaders();
+            headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=profile.jpg");
+            headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.CONTENT_DISPOSITION);
+            byte[] file = this.registrationService.getPatientProfileImage(registrationId);
+            return ResponseEntity.ok()
+                    .headers(headers)
+                    .contentLength(file.length)
+                    .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                    .body(file);
+        } catch (Exception e){
+            e.printStackTrace();
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
+
 }
