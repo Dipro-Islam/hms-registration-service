@@ -471,8 +471,17 @@ public class PatientAppointmentService {
         return query.from(doctorVisitLog)
                 .where(whereCondition).fetchCount() == 1;
     }
-
-
-
-
+    
+    
+    public PatientAppointment changeStatus(Long appointmentId, Integer appointmentStatus) {
+        Optional<PatientAppointment> patientAppointmentOptional = patientAppointmentRepository
+            .findById(appointmentId);
+        return patientAppointmentOptional
+            .map( pao -> {
+                pao.setAppointStatus(AppointmentStatus.parse(appointmentStatus));
+                return patientAppointmentRepository.save(pao);
+            })
+            .orElseThrow(() -> new RuntimeException("No data found"));
+    }
+    
 }
