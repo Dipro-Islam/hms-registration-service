@@ -137,7 +137,8 @@ public class UserRoomController {
 
         try {
             logger.info("Deleting user room with id [%s]", id);
-            userRoomService.delete(id);
+            UserRoom userRoom = userRoomService.delete(id);
+            adminServiceProxyImpl.updateUserRoomAttribute(userRoom.getUser());
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (NotFoundException e) {
             logger.warn("{}", e.getMessage());

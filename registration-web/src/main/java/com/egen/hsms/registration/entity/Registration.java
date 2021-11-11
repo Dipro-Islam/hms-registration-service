@@ -110,11 +110,23 @@ public class Registration extends Auditable<String> {
     @Column(name = "present_addr")
     private String presentAddress;
 
+    @Column(name = "present_division_lookup_list_pk_no")
+    private Long presentDivisionId;
+
     @Column(name = "present_district_lookup_list_pk_no")
     private Long presentDistrictId;
 
     @Column(name = "present_upazila_lookup_list_pk_no")
     private Long presentUpazilaId;
+
+    @Column(name = "permanent_division_lookup_list_pk_no")
+    private Long permanentDivisionId;
+
+    @Column(name = "permanent_district_lookup_list_pk_no")
+    private Long permanentDistrictId;
+
+    @Column(name = "permanent_upazila_lookup_list_pk_no")
+    private Long permanentUpazilaId;
 
     @JsonFormat(pattern = "dd/MM/yyyy")
     @Column(name = "past_illness_date")

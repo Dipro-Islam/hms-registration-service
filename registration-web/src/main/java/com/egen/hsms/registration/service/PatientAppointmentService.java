@@ -2,11 +2,11 @@ package com.egen.hsms.registration.service;
 
 import com.egen.hsms.common.dto.DoctorRoom;
 import com.egen.hsms.common.entity.Department;
+import com.egen.hsms.common.entity.QDoctorVisitLog;
 import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.repository.RoomRepository;
-import com.egen.hsms.common.repository.UserRoomRepository;
 import com.egen.hsms.registration.dto.AppointedPatientSummary;
 import com.egen.hsms.registration.dto.AppointmentStatus;
 import com.egen.hsms.registration.dto.DoctorDeskPayload;
@@ -14,9 +14,10 @@ import com.egen.hsms.registration.dto.PatientAddedQueueDto;
 import com.egen.hsms.registration.dto.PatientAppointmentSearchDto;
 import com.egen.hsms.registration.dto.RegistrationDto;
 import com.egen.hsms.registration.dto.view.AppointedPatientView;
-import com.egen.hsms.registration.dto.view.PatientAppointmentDto;
 import com.egen.hsms.registration.dto.view.PatientQueueRoomStatusDto;
 import com.egen.hsms.registration.entity.*;
+import com.egen.hsms.registration.exception.AppointmentFoundException;
+import com.egen.hsms.registration.exception.RegistrationNotCompleteException;
 import com.egen.hsms.registration.repository.PatientAppointmentRepository;
 import com.egen.hsms.registration.repository.RegistrationRepository;
 import com.egen.hsms.security.model.CurrentUser;
@@ -62,8 +63,7 @@ public class PatientAppointmentService {
     private final CurrentUserProvider currentUserProvider;
     private final DepartmentRepository departmentRepository;
     private final IdGeneratorService idGeneratorService;
-    private final UserRoomRepository userRoomRepository;
-    
+
     
     @Autowired
     public PatientAppointmentService(EntityManager entityManager,
@@ -73,8 +73,7 @@ public class PatientAppointmentService {
                                      PatientAppointmentRepository patientAppointmentRepository,
                                      RoomRepository roomRepository,
                                      DepartmentRepository departmentRepository,
-                                     IdGeneratorService idGeneratorService,
-                                     UserRoomRepository userRoomRepository) {
+                                     IdGeneratorService idGeneratorService) {
         this.entityManager = entityManager;
         this.registrationRepository = registrationRepository;
         this.registrationService = registrationService;
@@ -83,22 +82,36 @@ public class PatientAppointmentService {
         this.currentUserProvider = currentUserProvider;
         this.departmentRepository = departmentRepository;
         this.idGeneratorService = idGeneratorService;
-        this.userRoomRepository = userRoomRepository;
     }
     
-    public byte[] addPatientToQueue(PatientAddedQueueDto queueDto) throws JRException, IOException {
-        
+    public String addPatientToQueue(PatientAddedQueueDto queueDto) throws JRException, IOException {
+
         String patientUid = queueDto.getPatientUid().trim();
-        //TODO check already appointed or not
+
+//        if(!isDoctorAvailable(queueDto)) {
+//            throw new DoctorNotAvailableException(String
+//                    .format("Doctor not available registration id [%s] !!!!", queueDto.getPatientUid()));
+//        }
+
+        //TODO check already appointed or not (DONE)
+        if(isPatientAlreadyInQueue(queueDto)) {
+            throw new AppointmentFoundException(String
+                    .format("Patient already in queue registration id [%s] !!!!", queueDto.getPatientUid()));
+        }
+
         Registration registration = validateRegistration(patientUid);
-        
-        PatientAppointment patientAppointment = null;
+
+        if(Objects.isNull(registration.getServiceId())) {
+            throw new RegistrationNotCompleteException(String
+                    .format("Registration not complete with id [%s] !!!!", queueDto.getPatientUid()));
+        }
+
+        PatientAppointment appointment = null;
         
         if (Objects.nonNull(registration)) {
             synchronized (this) {
-                PatientAppointment appointment = new PatientAppointment();
-                // TODO: need to develop prescription id generator (DONE)
-                appointment.setAppointmentUid(idGeneratorService.getAppointmentId());
+                appointment = new PatientAppointment();
+                // TODO: need to develop prescription id generator (DONE)           
                 appointment.setRegistration(registration);
                 appointment.setPatientUid(queueDto.getPatientUid());
                 appointment.setDepartment(validateDepartment(queueDto));
@@ -107,42 +120,42 @@ public class PatientAppointmentService {
                 appointment.setAppSerial(getAppointmentSerialNumber(queueDto));
                 appointment.setStatus(1);
                 appointment.setAppointStatus(PENDING);
-                
-                patientAppointment = patientAppointmentRepository.save(appointment);
+                appointment = patientAppointmentRepository.save(appointment);
+                appointment.setAppointmentUid(idGeneratorService.getAppointmentId(appointment.getId()));
+                appointment = patientAppointmentRepository.save(appointment);
             }
         }
         
-        return generateOpdDepartmentSerialSlip(patientAppointment, registration);
-        
+        return appointment.getAppointmentUid();
         
     }
     
     private Registration validateRegistration(String patientUid) {
         return registrationRepository.findByPatientUid(patientUid)
-            .orElseThrow(() -> new NotFoundException(String
-                                                         .format("Registration not found with id [%s]", patientUid)));
+                .orElseThrow(() -> new NotFoundException(String
+                        .format("Registration not found with id [%s]", patientUid)));
     }
     
     private PatientAppointment validateAppointment(String appointmentId) {
         return patientAppointmentRepository.findByAppointmentUid(appointmentId)
-            .orElseThrow(() -> new NotFoundException(String
-                                                         .format("Appointment not found with id [%s]", appointmentId)));
+                .orElseThrow(() -> new NotFoundException(String
+                        .format("Appointment not found with id [%s]", appointmentId)));
     }
-    
+
     public Department validateDepartment(PatientAddedQueueDto queueDto) {
         Long departmentId = queueDto.getDepartmentId();
         return departmentRepository.findById(departmentId)
-            .orElseThrow(() -> new NotFoundException(String
-                                                         .format("Department not found with id [%s]", departmentId)));
+                .orElseThrow(() -> new NotFoundException(String
+                        .format("Department not found with id [%s]", departmentId)));
     }
-    
+
     public Room validateRoom(PatientAddedQueueDto queueDto) {
         Long id = queueDto.getRoomId();
         return roomRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException(String
-                                                         .format("Room not found with id [%s]", id)));
+                .orElseThrow(() -> new NotFoundException(String
+                        .format("Room not found with id [%s]", id)));
     }
-    
+
     public List<PatientQueueRoomStatusDto> getPatientQueueRoomStatus() {
         return patientAppointmentRepository.getPatientQueueRoomStatus();
     }
@@ -171,7 +184,7 @@ public class PatientAppointmentService {
         
         String logoPath = ResourceUtils.getFile("classpath:opd/blank-circle.png")
             .getAbsolutePath();
-        
+
         Map<String, Object> params = new HashMap<>();
         BufferedImage logo = ImageIO.read(new File(logoPath));
         params.put("logo", logo);
@@ -188,48 +201,6 @@ public class PatientAppointmentService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
         
         return JasperExportManager.exportReportToPdf(jasperPrint);
-    }
-    
-    public Page<PatientAppointmentDto> searchPatientAppointment(String startDate,
-                                                                String endDate,
-                                                                String patientUid,
-                                                                Long departmentId,
-                                                                String consultation,
-                                                                Integer page,
-                                                                Integer size) {
-        
-        final QPatientAppointment appointment = QPatientAppointment.patientAppointment;
-        BooleanBuilder whereCondition = new BooleanBuilder();
-        
-        if (!StringUtils.isEmpty(startDate) && !StringUtils.isEmpty(endDate)) {
-            whereCondition.or(appointment.appointmentDate.between(
-                DateUtility.getDateOrNullElse(startDate),
-                DateUtility.getDateOrNullElse(endDate)));
-        }
-        if (Objects.nonNull(patientUid)) {
-            whereCondition.and(appointment.patientUid.like("%" + patientUid + "%"));
-        }
-        if (Objects.nonNull(departmentId)) {
-            whereCondition.and(appointment.department.id.eq(departmentId));
-        }
-        
-        Pageable pageable = PageRequest.of(page, size);
-        final JPAQuery<PatientAppointment> query = new JPAQuery<>(entityManager);
-        query.from(appointment)
-            .orderBy(appointment.id.desc())
-            .where(whereCondition)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset());
-        
-        List<Long> appointmentIdList = query.fetch().stream()
-            .map(o -> o.getId())
-            .collect(Collectors.toList());
-        
-        List<PatientAppointmentDto> appointmentDtoList = patientAppointmentRepository
-            .getAppointedPatientList(appointmentIdList);
-        
-        return new PageImpl<>(appointmentDtoList, pageable, query.fetchCount());
-        
     }
     
     public Page<PatientAppointment> searchPatientAppointment(PatientAppointmentSearchDto searchDto) {
@@ -403,33 +374,34 @@ public class PatientAppointmentService {
         List<DoctorRoom> rooms = roomRepository.findAllRoomWithAssignDoctor(currentUser.getRooms());
         List<String> departments = rooms.stream().map(mapper -> mapper.getDepartment()).distinct().collect(Collectors.toList());
         
-        List<AppointedPatientSummary> appintmentPendingList = patientAppointmentRepository.findAppointedPatientSummaryByDepartmentAndRoom();
-        
-        rooms.forEach(obj -> {
-            appintmentPendingList.forEach(item -> {
-                if (obj.getDepartment().equals(item.getDepartment()) && obj.getRoom().equals(item.getRoomNumber())) {
-                    obj.setPatients(item.getPatients());
-                }
-            });
-        });
-        
+        List<AppointedPatientSummary> appintmentPendingList = patientAppointmentRepository.findAppointedPatientSummaryByDepartmentAndRoom();//TODO plz use index for better performance
+        Map<String,Long> patientRoom = appintmentPendingList.stream()
+        					.filter(a->a.getPatients()>0)
+        					.collect(Collectors.toMap(e->e.getRoomNumber(), e->e.getPatients()));
+        Map<String,DoctorRoom> uniroommap = new LinkedHashMap<>();
+        for(DoctorRoom dc:rooms) {
+        	if(uniroommap.containsKey(dc.getRoom())) {
+        		uniroommap.get(dc.getRoom()).getDoctors().add(dc.getDoctor());
+    		} else {
+    			if(Objects.nonNull(dc.getState()) && dc.getState().equals(1)) {
+    				dc.getDoctors().add(dc.getDoctor());
+    			}   			
+    			uniroommap.put(dc.getRoom(), dc);
+    		}
+        	if(patientRoom.containsKey(dc.getRoom())) {
+    			dc.setPatients(patientRoom.get(dc.getRoom()));
+    		}
+        }
+        					
         Set<DoctorDeskPayload> items = new HashSet<>();
         for (String departmentName : departments) {
             DoctorDeskPayload payload = new DoctorDeskPayload();
             payload.setDepartment(departmentName);
-            List<DoctorRoom> departmentrooms = rooms.stream().filter(mapper -> mapper.getDepartment().equals(departmentName)).collect(Collectors.toList());
-            Set<String> uniroom = departmentrooms.stream().map(mapper -> mapper.getRoom()).distinct().collect(Collectors.toSet());
-            Set<DoctorRoom> unqdepartmentrooms = new HashSet<>();
-            for(String ruid:uniroom) {
-                Set<String> doctors = new HashSet<>();
-                for(DoctorRoom dc:departmentrooms) {
-                    if(dc.getRoom().equals(ruid) && Objects.nonNull(dc.getState()) && dc.getState().equals(1)) {
-                        doctors.add(dc.getDoctor());
-                        dc.setDoctors(doctors);
-                    }
-                    unqdepartmentrooms.add(dc);
-                }
-            }
+            Set<DoctorRoom> unqdepartmentrooms = uniroommap.entrySet().stream()
+            		.filter(mapper -> mapper.getValue().getDepartment().equals(departmentName))
+            		.map(mapper->mapper.getValue())
+            		.distinct()
+            		.collect(Collectors.toSet());
             payload.setDoctorrooms(unqdepartmentrooms);
             payload.setRooms(unqdepartmentrooms.size());
             payload.setPatients(unqdepartmentrooms.stream().mapToLong(obj -> obj.getPatients()).sum());
@@ -439,8 +411,8 @@ public class PatientAppointmentService {
         return items;
         
     }
-    
-    
+
+
     public List<AppointedPatientView> searchByRoom(Long roomId, Integer page, Integer size, Integer appointmentStatus) {
         CurrentUser currentUser = currentUserProvider.getCurrentUser();
         List<Room> roomList = roomRepository.findByRoomUidIn(currentUser.getRooms());
@@ -458,16 +430,49 @@ public class PatientAppointmentService {
         PatientAppointment patientAppointment = new ModelMapper().map(patientAppointmentDto, PatientAppointment.class);
         patientAppointmentRepository.save(patientAppointment);
     }
-    
-    
-    public PatientAppointment changeStatus(Long appointmentId, Integer appointmentStatus) {
-        Optional<PatientAppointment> patientAppointmentOptional = patientAppointmentRepository
-            .findById(appointmentId);
-        return patientAppointmentOptional
-            .map( pao -> {
-                pao.setAppointStatus(AppointmentStatus.parse(appointmentStatus));
-                return patientAppointmentRepository.save(pao);
-            })
-            .orElseThrow(() -> new RuntimeException("No data found"));
+
+    public boolean isPatientAlreadyInQueue(PatientAddedQueueDto queueDto) {
+        final QPatientAppointment appointment = QPatientAppointment.patientAppointment;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        Date startDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.parse(queueDto.getAppointmentDate()), LocalTime.parse("00:00:00")));
+        Date endDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.parse(queueDto.getAppointmentDate()), LocalTime.parse("23:59:59")));
+
+        whereCondition.and(appointment.registration.patientUid.eq(queueDto.getPatientUid()));
+        whereCondition.and(appointment.appointmentDate.between(startDate, endDate));
+        whereCondition.and(appointment.department.id.eq(queueDto.getDepartmentId()));
+        whereCondition.and(appointment.room.id.eq(queueDto.getRoomId()));
+
+        final JPAQuery<QPatientAppointment> query = new JPAQuery<>(entityManager);
+
+        return query.from(appointment)
+                .where(whereCondition).fetchCount() > 1;
+
     }
+
+    public boolean isDoctorAvailable(PatientAddedQueueDto queueDto) {
+        final QDoctorVisitLog doctorVisitLog = QDoctorVisitLog.doctorVisitLog;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+
+        Date startDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.parse(queueDto.getAppointmentDate()), LocalTime.parse("00:00:00")));
+        Date endDate = DateUtility.convertToUtilDate(LocalDateTime.of(LocalDate.parse(queueDto.getAppointmentDate()), LocalTime.parse("23:59:59")));
+
+
+        whereCondition.and(doctorVisitLog.createdDate.between(startDate, endDate));
+        whereCondition.and(doctorVisitLog.department.id.eq(queueDto.getDepartmentId()));
+        whereCondition.and(doctorVisitLog.room.id.eq(queueDto.getRoomId()));
+        whereCondition.and(doctorVisitLog.state.eq(1)); // available
+
+        final JPAQuery<QPatientAppointment> query = new JPAQuery<>(entityManager);
+
+        long count = query.from(doctorVisitLog)
+                .where(whereCondition).fetchCount();
+        System.out.println("total count: "+ count);
+        return query.from(doctorVisitLog)
+                .where(whereCondition).fetchCount() == 1;
+    }
+
+
+
+
 }

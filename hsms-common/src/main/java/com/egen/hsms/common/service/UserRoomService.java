@@ -132,11 +132,11 @@ public class UserRoomService {
                         .format("User room not found with id[%s]", id)));
     }
 
-    public void delete(Long id) {
+    public UserRoom delete(Long id) {
 
         UserRoom userRoom = validateUserRoom(id);
         userRoom.setStatus(0);
-        userRoomRepository.save(userRoom);
+        return userRoomRepository.save(userRoom);
 
     }
 
@@ -169,7 +169,7 @@ public class UserRoomService {
     }
 
     public List<UserRoomDto> getUserRoomByUserId(Long userId) {
-        return userRoomRepository.findAllByUser(validateUser(userId)).stream()
+        return userRoomRepository.findAllByUserAndStatus(validateUser(userId),1).stream()
                 .map(userRoom -> new ModelMapper().map(userRoom, UserRoomDto.class))
                 .collect(Collectors.toList());
     }

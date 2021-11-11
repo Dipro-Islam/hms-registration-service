@@ -32,7 +32,7 @@ public class DoctorRoomLogController {
 	}
 	
 	@PostMapping()
-	@PreAuthorize("hasRole('ROLE_MANAGE_PATIENT_QUEUE')")
+	@PreAuthorize("hasRole('MANAGE_DOCTOR_DESK')")
 	public ResponseEntity<?> saveDoctorRoomLog(@Valid @RequestBody DoctorRoomLogDto doctorRoomLogDto) {
 		try {
 			return responseFactory.saveResponse("saved",doctorRoomLogService.save(doctorRoomLogDto));

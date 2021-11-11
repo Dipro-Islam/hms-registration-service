@@ -28,11 +28,9 @@ public interface RoomRepository extends JpaRepository<Room, Long> {
     List<Room> findAllByIdAndDepartmentAndStatus(Long id, Department department, Integer status);
     
     List<Room> findAllByDepartmentAndStatus(Department department, Integer status);
-    //and r.roomUid IN (:rooms)
-    @Query("SELECT new com.egen.hsms.common.dto.DoctorRoom(r.id,d.id,r.roomUid, r.roomName, d.departmentName, u.name, dv.state) "
+    @Query("SELECT new com.egen.hsms.common.dto.DoctorRoom(r.id,d.id,r.roomUid, r.roomName, d.departmentName, dv.fullName, dv.state) "
             + " FROM Room r Left JOIN DoctorVisitLog dv on r.id = dv.room.id and date(dv.createdDate)=CURRENT_DATE"
             + " Left JOIN Department d on r.department.id = d.id"
-            + " Left JOIN User u on dv.user.id = u.id"
             + " where r.status = 1 and r.roomUid IN (:rooms)"
             + " ORDER BY r.department.departmentName")
     List<DoctorRoom> findAllRoomWithAssignDoctor(@Param("rooms") Set<String> rooms);

@@ -1,5 +1,6 @@
 package com.egen.hsms.common.dto;
 
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 import lombok.Getter;
@@ -19,7 +20,7 @@ public class DoctorRoom {
 	private String department;
 	private String doctor;
 	private Integer state;
-	private Set<String> doctors; 
+	private Set<String> doctors = new HashSet<>(); 
 	
 	public DoctorRoom(long id,long departmentId,String room, String roomname, String department, String doctor,Integer state) {
 		this.id = id;

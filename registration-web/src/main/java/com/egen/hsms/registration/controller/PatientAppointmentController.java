@@ -6,6 +6,9 @@ import com.egen.hsms.registration.dto.PatientAppointmentDto;
 import com.egen.hsms.registration.dto.PatientAppointmentSearchDto;
 import com.egen.hsms.registration.dto.view.AppointedPatientView;
 
+import com.egen.hsms.registration.exception.AppointmentFoundException;
+import com.egen.hsms.registration.exception.DoctorNotAvailableException;
+import com.egen.hsms.registration.exception.RegistrationNotCompleteException;
 import com.egen.hsms.registration.service.PatientAppointmentService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,6 +20,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.Collections;
 import java.util.List;
 
 
@@ -43,13 +47,21 @@ public class PatientAppointmentController {
 
         try {
             logger.info("Adding patient {} to queue ", queueDto.getPatientUid());
-            byte[] exportedReport = patientAppointmentService.addPatientToQueue(queueDto);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", queueDto.getPatientUid());
+            String appointmentNo = patientAppointmentService.addPatientToQueue(queueDto);
             return ResponseEntity.status(HttpStatus.OK)
-                    .headers(headers)
-                    .body(exportedReport);
+                    .body(Collections.singletonMap("appointmentNo", appointmentNo));
+        } catch (AppointmentFoundException e) {
+            e.printStackTrace();
+            logger.error("Appointment found with patient registration {}", e.getMessage());
+            return responseFactory.badRequest("appointment-found");
+        } catch (DoctorNotAvailableException e) {
+            e.printStackTrace();
+            logger.error("Doctor not available {}", e.getMessage());
+            return responseFactory.badRequest("doctor-not-available");
+        } catch (RegistrationNotCompleteException e) {
+            e.printStackTrace();
+            logger.error("Registration not complete {}", e.getMessage());
+            return responseFactory.badRequest("registration-not-complete");
         } catch (Exception e) {
             e.printStackTrace();
             logger.error("Error in patient registration {}", e.getMessage());

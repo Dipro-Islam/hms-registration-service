@@ -23,7 +23,7 @@ public interface UserRoomRepository extends JpaRepository<UserRoom, Long> ,
         bindings.bind(String.class).first((StringPath path, String value) -> path.containsIgnoreCase(value));
     }
 
-    List<UserRoom> findAllByUser(User user);
+    List<UserRoom> findAllByUserAndStatus(User user,Integer status);
     Optional<UserRoom> findFirstByUserAndRoom(User user, Room room);
     
     Optional<UserRoom> findByUserIdAndRoomId(Long userId,Long roomId);
