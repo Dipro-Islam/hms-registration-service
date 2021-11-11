@@ -175,4 +175,21 @@ public class EmployeeController {
             return responseFactory.errorResponse(re.getMessage(), re);
         }
     }
+    
+    @GetMapping(value ="/setup/employee-signature-image",produces = "application/octet-stream")
+    public ResponseEntity<?> employeeSignatureImageGet(@RequestParam Long employeeId) {
+        try {
+            final HttpHeaders headers = new HttpHeaders();
+            headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=profile.jpg");
+            headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.CONTENT_DISPOSITION);
+            byte[] file = this.personService.employeeSignatureImageGet(employeeId);
+            return ResponseEntity.ok()
+                .headers(headers)
+                .contentLength(file.length)
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .body(file);
+        }catch (RuntimeException re){
+            return responseFactory.errorResponse(re.getMessage(), re);
+        }
+    }
 }
