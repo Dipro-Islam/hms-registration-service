@@ -63,7 +63,7 @@ public class PatientAppointmentService {
     private final DepartmentRepository departmentRepository;
     private final IdGeneratorService idGeneratorService;
     private final UserRoomRepository userRoomRepository;
-
+    
     
     @Autowired
     public PatientAppointmentService(EntityManager entityManager,
@@ -107,7 +107,7 @@ public class PatientAppointmentService {
                 appointment.setAppSerial(getAppointmentSerialNumber(queueDto));
                 appointment.setStatus(1);
                 appointment.setAppointStatus(PENDING);
-
+                
                 patientAppointment = patientAppointmentRepository.save(appointment);
             }
         }
@@ -119,30 +119,30 @@ public class PatientAppointmentService {
     
     private Registration validateRegistration(String patientUid) {
         return registrationRepository.findByPatientUid(patientUid)
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("Registration not found with id [%s]", patientUid)));
+            .orElseThrow(() -> new NotFoundException(String
+                                                         .format("Registration not found with id [%s]", patientUid)));
     }
     
     private PatientAppointment validateAppointment(String appointmentId) {
         return patientAppointmentRepository.findByAppointmentUid(appointmentId)
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("Appointment not found with id [%s]", appointmentId)));
+            .orElseThrow(() -> new NotFoundException(String
+                                                         .format("Appointment not found with id [%s]", appointmentId)));
     }
-
+    
     public Department validateDepartment(PatientAddedQueueDto queueDto) {
         Long departmentId = queueDto.getDepartmentId();
         return departmentRepository.findById(departmentId)
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("Department not found with id [%s]", departmentId)));
+            .orElseThrow(() -> new NotFoundException(String
+                                                         .format("Department not found with id [%s]", departmentId)));
     }
-
+    
     public Room validateRoom(PatientAddedQueueDto queueDto) {
         Long id = queueDto.getRoomId();
         return roomRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("Room not found with id [%s]", id)));
+            .orElseThrow(() -> new NotFoundException(String
+                                                         .format("Room not found with id [%s]", id)));
     }
-
+    
     public List<PatientQueueRoomStatusDto> getPatientQueueRoomStatus() {
         return patientAppointmentRepository.getPatientQueueRoomStatus();
     }
@@ -171,7 +171,7 @@ public class PatientAppointmentService {
         
         String logoPath = ResourceUtils.getFile("classpath:opd/blank-circle.png")
             .getAbsolutePath();
-
+        
         Map<String, Object> params = new HashMap<>();
         BufferedImage logo = ImageIO.read(new File(logoPath));
         params.put("logo", logo);
@@ -421,14 +421,14 @@ public class PatientAppointmentService {
             Set<String> uniroom = departmentrooms.stream().map(mapper -> mapper.getRoom()).distinct().collect(Collectors.toSet());
             Set<DoctorRoom> unqdepartmentrooms = new HashSet<>();
             for(String ruid:uniroom) {
-            	Set<String> doctors = new HashSet<>();
-            	for(DoctorRoom dc:departmentrooms) {
-            		if(dc.getRoom().equals(ruid) && Objects.nonNull(dc.getState()) && dc.getState().equals(1)) {
-            			doctors.add(dc.getDoctor());
-            			dc.setDoctors(doctors);
-            		}
-            		unqdepartmentrooms.add(dc);
-            	}
+                Set<String> doctors = new HashSet<>();
+                for(DoctorRoom dc:departmentrooms) {
+                    if(dc.getRoom().equals(ruid) && Objects.nonNull(dc.getState()) && dc.getState().equals(1)) {
+                        doctors.add(dc.getDoctor());
+                        dc.setDoctors(doctors);
+                    }
+                    unqdepartmentrooms.add(dc);
+                }
             }
             payload.setDoctorrooms(unqdepartmentrooms);
             payload.setRooms(unqdepartmentrooms.size());
@@ -439,8 +439,8 @@ public class PatientAppointmentService {
         return items;
         
     }
-
-
+    
+    
     public List<AppointedPatientView> searchByRoom(Long roomId, Integer page, Integer size, Integer appointmentStatus) {
         CurrentUser currentUser = currentUserProvider.getCurrentUser();
         List<Room> roomList = roomRepository.findByRoomUidIn(currentUser.getRooms());
@@ -458,8 +458,16 @@ public class PatientAppointmentService {
         PatientAppointment patientAppointment = new ModelMapper().map(patientAppointmentDto, PatientAppointment.class);
         patientAppointmentRepository.save(patientAppointment);
     }
-
-
-
-
+    
+    
+    public PatientAppointment changeStatus(Long appointmentId, Integer appointmentStatus) {
+        Optional<PatientAppointment> patientAppointmentOptional = patientAppointmentRepository
+            .findById(appointmentId);
+        return patientAppointmentOptional
+            .map( pao -> {
+                pao.setAppointStatus(AppointmentStatus.parse(appointmentStatus));
+                return patientAppointmentRepository.save(pao);
+            })
+            .orElseThrow(() -> new RuntimeException("No data found"));
+    }
 }

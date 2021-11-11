@@ -107,7 +107,6 @@ public class PatientAppointmentController {
     @GetMapping("/opd-print-slip/{appointmentUid}")
     public ResponseEntity<?> printSlip(@PathVariable(name = "appointmentUid") String appointmentUid) {
         try {
-
             byte[] exportedReport = patientAppointmentService.printOpdDepartmentSerialSlip(appointmentUid);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
@@ -117,11 +116,19 @@ public class PatientAppointmentController {
                     .body(exportedReport);
         } catch (Exception e) {
             e.printStackTrace();
-            throw new RuntimeException("errror");
-
+            throw new RuntimeException("error");
         }
     }
 
+    @PutMapping("/change-status")
+    @PreAuthorize("hasRole('ROLE_MANAGE_PATIENT_QUEUE')")
+    public ResponseEntity<?> changeStatus(
+        @RequestParam Long appointmentId,
+        @RequestParam Integer appointmentStatus
+    ) {
+            return responseFactory.getResponse(patientAppointmentService
+                    .changeStatus(appointmentId,appointmentStatus));
+    }
 
     @PostMapping("/search/patient-queue")
     @PreAuthorize("hasRole('VIEW_PATIENT_QUEUE_LIST')")
@@ -137,7 +144,7 @@ public class PatientAppointmentController {
             logger.error("Error in patient queue list {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
-
+        
     }
 
     @PostMapping("/search/appointed-list")
