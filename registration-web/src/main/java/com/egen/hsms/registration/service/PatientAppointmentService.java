@@ -377,7 +377,12 @@ public class PatientAppointmentService {
         List<AppointedPatientSummary> appintmentPendingList = patientAppointmentRepository.findAppointedPatientSummaryByDepartmentAndRoom();//TODO plz use index for better performance
         Map<String,Long> patientRoom = appintmentPendingList.stream()
         					.filter(a->a.getPatients()>0)
-        					.collect(Collectors.toMap(e->e.getRoomNumber(), e->e.getPatients()));
+        					.collect(Collectors.toMap(
+        							e->e.getRoomNumber(), 
+        							e->e.getPatients(),
+        							(room1, room2)->{
+        								return room1;
+        							}));
         Map<String,DoctorRoom> uniroommap = new LinkedHashMap<>();
         for(DoctorRoom dc:rooms) {
         	if(uniroommap.containsKey(dc.getRoom())) {
