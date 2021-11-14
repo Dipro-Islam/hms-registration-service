@@ -1,26 +1,30 @@
 package com.egen.hsms.common.service;
 
 import com.egen.hsms.common.dto.RoomDto;
-import com.egen.hsms.common.entity.*;
+import com.egen.hsms.common.entity.Department;
+import com.egen.hsms.common.entity.LookupList;
+import com.egen.hsms.common.entity.QRoom;
+import com.egen.hsms.common.entity.Room;
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.repository.DepartmentRepository;
 import com.egen.hsms.common.repository.LookupListRepository;
 import com.egen.hsms.common.repository.RoomRepository;
 import com.egen.hsms.common.repository.RoomViewRepository;
-import com.egen.hsms.common.repository.DepartmentRepository;
-import com.egen.hsms.utill.common.RandomStringGenerator;
+import com.egen.hsms.common.utill.RandomStringGenerator;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
-
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 

@@ -7,7 +7,7 @@ import com.egen.hsms.common.entity.QDepartment;
 import com.egen.hsms.common.entity.QLookup;
 import com.egen.hsms.common.exception.NotFoundException;
 import com.egen.hsms.common.repository.DepartmentRepository;
-import com.egen.hsms.utill.common.ObjectUtils;
+import com.egen.hsms.common.utill.ObjectUtils;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import org.apache.commons.lang3.StringUtils;
