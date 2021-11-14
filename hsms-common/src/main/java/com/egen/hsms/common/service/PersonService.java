@@ -223,5 +223,13 @@ public class PersonService {
         return resourceBucketService.getFile(personOptional.get().getProfileImageFileId(),
                                              ResourceCategoryConstants.EmployeeProfilePicture);
     }
+    public byte[] employeeSignatureImageGet(Long employeeId) {
+        Optional<Person> personOptional = personRepository.findById(employeeId);
+        if(!personOptional.isPresent()) {
+            throw new NotFoundException(String.format("Person not found"));
+        }
+        return resourceBucketService.getFile(personOptional.get().getSignatureFileId(),
+                                             ResourceCategoryConstants.EmployeeSignature);
+    }
     
 }

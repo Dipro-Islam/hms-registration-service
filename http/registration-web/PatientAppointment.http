@@ -8,3 +8,8 @@ Authorization: Bearer {{access_token}}
 GET http://localhost:9710/v1/registration/appointment/doctor-desk
 Accept: application/json
 Authorization: Bearer {{access_token}}
+
+###
+PUT http://localhost:9710/v1/registration/appointment/change-status?appointmentId=104&appointmentStatus=1
+Accept: application/json
+Authorization: Bearer {{access_token}}
