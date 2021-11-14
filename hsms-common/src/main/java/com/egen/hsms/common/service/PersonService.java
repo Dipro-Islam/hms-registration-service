@@ -7,6 +7,7 @@ import com.egen.hsms.common.dto.ResourceBucketDto;
 import com.egen.hsms.common.dto.ResourceBucketRequestDto;
 import com.egen.hsms.common.entity.*;
 import com.egen.hsms.common.exception.NotFoundException;
+import com.egen.hsms.common.model.UserBasicInformationDTO;
 import com.egen.hsms.common.proxy.ResourceBucketServiceProxy;
 import com.egen.hsms.common.repository.PersonRepository;
 import com.egen.hsms.common.repository.ResourceBucketRepository;
@@ -74,6 +75,14 @@ public class PersonService {
                 person.getSignatureFileId(),ResourceCategoryConstants.EmployeeSignature);
         }
         
+    }
+
+    public String createNewUser(PersonDto personDto) {
+
+        UserBasicInformationDTO basicInformation = new UserBasicInformationDTO();
+//        basicInformation.setDesignation(personDto.get);
+
+        return null;
     }
     
     public PersonDto getPersonById(Long id) {

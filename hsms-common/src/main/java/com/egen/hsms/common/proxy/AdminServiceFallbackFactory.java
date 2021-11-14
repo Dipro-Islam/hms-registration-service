@@ -1,5 +1,6 @@
 package com.egen.hsms.common.proxy;
 
+import com.egen.hsms.common.model.UserBasicInformationDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
@@ -18,6 +19,11 @@ public class AdminServiceFallbackFactory implements FallbackFactory<AdminService
 		return new AdminServiceProxy() {
 			@Override
 			public ResponseEntity<Object> updateUserInof(UserAttribute userAttribute) {
+				return responseFactory.errorResponse("Admin-service ERROR", new Exception(cause));
+			}
+
+			@Override
+			public ResponseEntity<Object> createNewUser(UserBasicInformationDTO basicInformation) {
 				return responseFactory.errorResponse("Admin-service ERROR", new Exception(cause));
 			}
 		};
