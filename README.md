@@ -20,4 +20,8 @@ sudo docker push egen2021/registration-service:21v11.1
 sudo docker run --name registration-service-v1 -e 'spring.profiles.active=prod' -d -p 9710:9710 egen2021/registration-service:21v11.1
 
 
+#### Running Redis Container
+sudo docker run --name redis-container-name -d -p 6379:6379  redis
+
+
 

@@ -11,6 +11,7 @@ import com.querydsl.jpa.impl.JPAQuery;
 import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -23,6 +24,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
+@CacheConfig(cacheNames = "lookupCache")
 public class LookupService {
 
     private final EntityManager entityManager;
@@ -35,12 +37,14 @@ public class LookupService {
         this.lookupRepository = lookupRepository;
     }
 
+    @CacheEvict(cacheNames = "lookups", allEntries = true)
     public void saveLookup(LookupDto lookupDto) {
         Lookup lookup = new ModelMapper().map(lookupDto, Lookup.class);
         lookup.setStatus(1);
         lookupRepository.save(lookup);
     }
 
+    @Cacheable(value = "lookups", key = "#id")
     public LookupDto getLookupById(Long id) {
         Optional<Lookup> lookupOptional = lookupRepository.findById(id);
         if (!lookupOptional.isPresent()) {
@@ -51,6 +55,8 @@ public class LookupService {
                 .orElse(new LookupDto());
     }
 
+    @Caching(evict = {@CacheEvict(cacheNames = "lookups", allEntries = true)},
+            put = {@CachePut(value = "lookups", key = "#id")})
     public void updateLookup(Long id, LookupDto lookupDto) {
         Optional<Lookup> lookupOptional = lookupRepository.findById(id);
         if (!lookupOptional.isPresent()) {
@@ -80,7 +86,8 @@ public class LookupService {
         lookupRepository.deleteById(id);
     }
 
-
+    @Caching(evict = {@CacheEvict(cacheNames = "lookups", allEntries = true)},
+            put = {@CachePut(value = "lookups", key = "#id")})
     public void changeLookupStatus(Long id) {
         Optional<Lookup> lookupOptional = lookupRepository.findById(id);
         if (!lookupOptional.isPresent()) {
@@ -91,6 +98,7 @@ public class LookupService {
             lookup.setStatus(0);
             lookupRepository.save(lookup);
         });
+
     }
 
 
@@ -101,8 +109,8 @@ public class LookupService {
                 .collect(Collectors.toList());
     }
 
-    public Page<Lookup> getAllActiveLookup(String searchTerm, int page, int size) {
-
+    @Cacheable(cacheNames = "lookups")
+    public List<Lookup> getAllActiveLookupCache(String searchTerm, int page, int size) {
         final QLookup lookup = QLookup.lookup;
         BooleanBuilder whereCondition = new BooleanBuilder();
 
@@ -111,15 +119,18 @@ public class LookupService {
             whereCondition.or(lookup.lookupName.containsIgnoreCase(searchTerm));
             whereCondition.or(lookup.lookupDescription.containsIgnoreCase(searchTerm));
         }
+        final JPAQuery<Lookup> query = new JPAQuery<>(entityManager);
+        return query.from(lookup)
+                .orderBy(lookup.id.asc())
+                .where(whereCondition).fetch();
+    }
+
+    public Page<Lookup> getAllActiveLookup(String searchTerm, int page, int size) {
 
         Pageable pageable = PageRequest.of(page, size);
-        final JPAQuery<Lookup> query = new JPAQuery<>(entityManager);
-        query.from(lookup)
-                .orderBy(lookup.id.asc())
-                .where(whereCondition)
-                .limit(pageable.getPageSize())
-                .offset(pageable.getOffset());
-
-        return new PageImpl<>(query.fetch(), pageable, query.fetchCount()) ;
+        List<Lookup> lookupList = getAllActiveLookupCache(searchTerm, page, size);
+        final int start = (int)pageable.getOffset();
+        final int end = Math.min((start + pageable.getPageSize()), lookupList.size());
+        return new PageImpl<>(lookupList.subList(start, end), pageable, lookupList.size()) ;
     }
 }

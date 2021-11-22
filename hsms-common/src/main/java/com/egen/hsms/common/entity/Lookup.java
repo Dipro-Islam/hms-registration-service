@@ -4,13 +4,16 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 import javax.persistence.*;
+import java.io.Serializable;
 
 @Entity
 @Table(name = "ssa_lookup")
 @Getter
 @Setter
 @ToString
-public class Lookup extends Auditable<String> {
+public class Lookup extends Auditable<String> implements Serializable {
+
+    private static final long serialVersionUID = -4439114469417994311L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
