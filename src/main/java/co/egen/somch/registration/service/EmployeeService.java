@@ -1,31 +1,24 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.model.UserBasicInformationDTO;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.ObjectUtils;
-import co.egen.somch.registration.constant.ResourceCategoryConstant;
-import co.egen.somch.registration.controller.EmployeeController;
 import co.egen.somch.registration.dto.EmployeeDto;
 import co.egen.somch.registration.entity.Employee;
 import co.egen.somch.registration.entity.QEmployee;
-import co.egen.somch.registration.proxy.ResourceBucketServiceProxy;
 import co.egen.somch.registration.repository.EmployeeRepository;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
+
 import javax.persistence.EntityManager;
-import java.math.BigInteger;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -55,45 +48,40 @@ public class EmployeeService {
         employeeRepository.save(employee);
 
     }
-
-    public String createNewUser(EmployeeDto employeeDto) {
-        UserBasicInformationDTO basicInformation = new UserBasicInformationDTO();
-        return null;
-    }
     
-    public EmployeeDto getPersonById(String id) {
-        Optional<Employee> personOptional = employeeRepository.findById(id);
-        if(!personOptional.isPresent()) {
+    public EmployeeDto getEmployeeById(String id) {
+        Optional<Employee> employeeOptional = employeeRepository.findById(id);
+        if(!employeeOptional.isPresent()) {
             throw new NotFoundException(String.format("Employee not found with id [%s]", id));
         }
-        return personOptional.map(employee -> getPersonDto(employee) ).orElse(new EmployeeDto());
+        return employeeOptional.map(employee -> getEmployeeDto(employee) ).orElse(new EmployeeDto());
         
     }
     
-    public void updatePerson(String id, EmployeeDto employeeDto) {
-        Optional<Employee> personOptional = employeeRepository.findById(id);
-        if(!personOptional.isPresent()) {
+    public void updateEmployee(String id, EmployeeDto employeeDto) {
+        Optional<Employee> employeeOptional = employeeRepository.findById(id);
+        if(!employeeOptional.isPresent()) {
             throw new NotFoundException(String.format("Employee not found with id [%s]", id));
         }
-        personOptional.ifPresent(employee -> {
-            employee = getPerson(employeeDto);
+        employeeOptional.ifPresent(employee -> {
+            employee = getEmployee(employeeDto);
             employeeRepository.save(employee);
         });
     }
     
-    public void changePersonStatus(String id) {
-        Optional<Employee> personOptional = employeeRepository.findById(id);
-        if(!personOptional.isPresent()) {
+    public void changeEmployeeStatus(String id) {
+        Optional<Employee> employeeOptional = employeeRepository.findById(id);
+        if(!employeeOptional.isPresent()) {
             throw new NotFoundException(String.format("Employee not found with id [%s]", id));
         }
-        personOptional.ifPresent(employee -> {
+        employeeOptional.ifPresent(employee -> {
             employee.setStatus(0);
             employeeRepository.save(employee);
         });
     }
     
     public Page<EmployeeDto> getAllActiveEmployee(
-        Integer serviceUnitId,
+        String departmentId,
         String jobTitle,
         String jobType,
         String employeeType,
@@ -119,13 +107,13 @@ public class EmployeeService {
             .offset(pageable.getOffset());
         
         List<EmployeeDto> employeeDtoList = query.fetch().stream().map(pers -> {
-            return getPersonDto(pers);
+            return getEmployeeDto(pers);
         }).collect(Collectors.toList());
         
         return new PageImpl<EmployeeDto>(employeeDtoList, pageable, query.fetchCount()) ;
     }
     
-    public Employee getPerson(EmployeeDto employeeDto){
+    public Employee getEmployee(EmployeeDto employeeDto){
         Employee employee = new ModelMapper().map(employeeDto, Employee.class);
         employee.setSalutation(ObjectUtils.defaultIfNull(employeeDto.getSalutation()));
         employee.setFullName(ObjectUtils.defaultIfNull(employeeDto.getFullName()));
@@ -164,7 +152,7 @@ public class EmployeeService {
         return employee;
     }
     
-    public EmployeeDto getPersonDto(Employee employee){
+    public EmployeeDto getEmployeeDto(Employee employee){
         EmployeeDto employeeDto = new ModelMapper().map(employee, EmployeeDto.class);
         employeeDto.setJoinDate(DateUtility.getDateStringByPattern(employee.getJoinDate(), "dd/MM/yyyy"));
         return employeeDto;
@@ -179,19 +167,19 @@ public class EmployeeService {
     }
     
     public byte[] employeeProfileImageGet(String employeeId) {
-        Optional<Employee> personOptional = employeeRepository.findById(employeeId);
-        if(!personOptional.isPresent()) {
+        Optional<Employee> employeeOptional = employeeRepository.findById(employeeId);
+        if(!employeeOptional.isPresent()) {
             throw new NotFoundException(String.format("Employee not found"));
         }
-        return resourceBucketService.getFile(personOptional.get().getProfileImageFileId(),
+        return resourceBucketService.getFile(employeeOptional.get().getProfileImageFileId(),
                                              ResourceCategoryConstant.EmployeeProfilePicture);
     }
     public byte[] employeeSignatureImageGet(String employeeId) {
-        Optional<Employee> personOptional = employeeRepository.findById(employeeId);
-        if(!personOptional.isPresent()) {
+        Optional<Employee> employeeOptional = employeeRepository.findById(employeeId);
+        if(!employeeOptional.isPresent()) {
             throw new NotFoundException(String.format("Employee not found"));
         }
-        return resourceBucketService.getFile(personOptional.get().getSignatureFileId(),
+        return resourceBucketService.getFile(employeeOptional.get().getSignatureFileId(),
                                              ResourceCategoryConstant.EmployeeSignature);
     }*/
     

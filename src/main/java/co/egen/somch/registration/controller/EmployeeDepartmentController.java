@@ -44,7 +44,7 @@ public class EmployeeDepartmentController {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in grant service unit {}", e.getMessage());
+            log.error("Error in grant department {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
@@ -76,7 +76,7 @@ public class EmployeeDepartmentController {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in grant service unit delete {}", e.getMessage());
+            log.error("Error in grant department delete {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
@@ -89,13 +89,13 @@ public class EmployeeDepartmentController {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in grant service unit by id {}", e.getMessage());
+            log.error("Error in grant department by id {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
     
     @GetMapping()
-    public ResponseEntity<?> getActiveList(@RequestParam(required = false) String searchTerm,
+    public ResponseEntity<?> getAll(@RequestParam(required = false) String searchTerm,
                                            @RequestParam(required = false) Integer page,
                                            @RequestParam(required = false) Integer size) {
         try {
@@ -107,12 +107,12 @@ public class EmployeeDepartmentController {
             }
             
         } catch (Exception e) {
-            log.error("Error in getting active grant service unit list {}", e.getMessage());
+            log.error("Error in getting active department list {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
     
-    /*@GetMapping("/grant-service-unit/user/{userId}")
+    /*@GetMapping("/department/user/{userId}")
     public ResponseEntity<?> getUserGrantedServiceUnitList(@PathVariable Long userId) {
         try {
             List<GrantServiceUnitDto> grantServiceUnitDtoList = employeeDepartmentService
