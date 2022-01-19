@@ -38,10 +38,11 @@ public class EmployeeDepartmentController {
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> save(@Valid @RequestBody EmployeeDepartmentDto employeeDepartmentDto) {
         try {
-            EmployeeDepartment employeeDepartment = employeeDepartmentService.saveEmployeeDepartment(employeeDepartmentDto);
-            return responseFactory.saveResponse("room save success");
+            return responseFactory.saveResponse(
+                "room save success",
+                employeeDepartmentService.saveEmployeeDepartment(employeeDepartmentDto));
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in grant department {}", e.getMessage());
@@ -58,7 +59,7 @@ public class EmployeeDepartmentController {
             employeeDepartmentService.updateEmployeeDepartment(id, employeeDepartmentDto);
             return responseFactory.updateResponse("Successfully Updated");
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in grant service unit update {}", e.getMessage());
@@ -73,7 +74,7 @@ public class EmployeeDepartmentController {
             employeeDepartmentService.updateEmployeeDepartment(id);
             return responseFactory.deleteResponse("Successfully Deleted");
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in grant department delete {}", e.getMessage());
@@ -86,7 +87,7 @@ public class EmployeeDepartmentController {
         try {
             return responseFactory.getResponse(employeeDepartmentService.getEmployeeDepartmentById(id));
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in grant department by id {}", e.getMessage());
@@ -96,8 +97,8 @@ public class EmployeeDepartmentController {
     
     @GetMapping()
     public ResponseEntity<?> getAll(@RequestParam(required = false) String searchTerm,
-                                           @RequestParam(required = false) Integer page,
-                                           @RequestParam(required = false) Integer size) {
+                                    @RequestParam(required = false) Integer page,
+                                    @RequestParam(required = false) Integer size) {
         try {
             if (Objects.nonNull(page)) {
                 return responseFactory.getResponse(

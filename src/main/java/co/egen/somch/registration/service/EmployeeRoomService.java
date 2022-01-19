@@ -1,17 +1,16 @@
 package co.egen.somch.registration.service;
 
-import co.egen.somch.common.confiq.CustomModelMapper;
+import co.egen.somch.common.dto.CurrentEmployeeDto;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.security.model.CurrentUser;
-import co.egen.somch.common.security.model.CurrentUserProvider;
+import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.dto.EmployeeRoomDto;
+import co.egen.somch.registration.entity.EmployeeRoom;
 import co.egen.somch.registration.entity.QEmployeeRoom;
 import co.egen.somch.registration.entity.Room;
 import co.egen.somch.registration.entity.User;
-import co.egen.somch.registration.entity.EmployeeRoom;
+import co.egen.somch.registration.repository.EmployeeRoomRepository;
 import co.egen.somch.registration.repository.RoomRepository;
 import co.egen.somch.registration.repository.UserRepository;
-import co.egen.somch.registration.repository.EmployeeRoomRepository;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
@@ -23,10 +22,9 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
 import javax.persistence.EntityManager;
-import javax.transaction.Transactional;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -38,34 +36,24 @@ public class EmployeeRoomService {
     private final EmployeeRoomRepository employeeRoomRepository;
     private final UserRepository userRepository;
     private final RoomRepository roomRepository;
-    private final CurrentUserProvider currentUserProvider;
+    private final CurrentEmployeeProvider currentEmployeeProvider;
 
     @Autowired
     public EmployeeRoomService(EntityManager entityManager,
                                EmployeeRoomRepository employeeRoomRepository,
                                UserRepository userRepository,
                                RoomRepository roomRepository,
-                               CurrentUserProvider currentUserProvider) {
+                               CurrentEmployeeProvider currentEmployeeProvider) {
         this.entityManager = entityManager;
         this.employeeRoomRepository = employeeRoomRepository;
         this.userRepository = userRepository;
         this.roomRepository = roomRepository;
-        this.currentUserProvider = currentUserProvider;
+        this.currentEmployeeProvider = currentEmployeeProvider;
     }
 
     public EmployeeRoom create(EmployeeRoomDto employeeRoomDto) {
-        /*EmployeeRoom employeeRoom = new CustomModelMapper().mapper().map(employeeRoomDto, EmployeeRoom.class);
-        User user = validateUser(employeeRoomDto.getUserId());
-        Room room = validateRoom(employeeRoomDto.getRoomId());
-        Optional<EmployeeRoom> userRoomOpt = employeeRoomRepository.findFirstByEmployeeAndRoom(user, room);
-        if (userRoomOpt.isPresent()) {
-        	employeeRoom = userRoomOpt.get();
-        }
-        employeeRoom.setRoom(room);
-        employeeRoom.setStatus(employeeRoomDto.getStatus());
-        employeeRoom = employeeRoomRepository.save(employeeRoom);
-        return employeeRoom;*/
-        return null;
+        EmployeeRoom employeeRoom = new ModelMapper().map(employeeRoomDto, EmployeeRoom.class);
+        return employeeRoomRepository.save(employeeRoom);
     }
 
     public EmployeeRoom update(String id, EmployeeRoomDto employeeRoomDto) {
@@ -84,7 +72,7 @@ public class EmployeeRoomService {
     }
 
     public EmployeeRoom roomStateChange(String roomId, Integer state) {
-        /*CurrentUser currentUser = currentUserProvider.getCurrentUser();
+        /*CurrentUser currentUser = currentEmployeeProvider.getCurrentUser();
         List<Room> roomList = roomRepository.findByRoomUidIn(currentUser.getRooms());
         List<Long> roomIdList = roomList.stream().map(r -> r.getId()).collect(Collectors.toList());
         if (!ListUtil.isInList(roomIdList, roomId)) {
@@ -118,7 +106,7 @@ public class EmployeeRoomService {
 
     public EmployeeRoom delete(String id) {
         EmployeeRoom employeeRoom = validateUserRoom(id);
-        employeeRoom.setStatus(0);
+        employeeRoom.setEnabled(false);
         return employeeRoomRepository.save(employeeRoom);
     }
 
@@ -129,9 +117,8 @@ public class EmployeeRoomService {
         if (!StringUtils.isEmpty(searchTerm)) {
             whereCondition.or(qEmployeeRoom.employee.username.containsIgnoreCase(searchTerm));
             whereCondition.or(qEmployeeRoom.employee.email.containsIgnoreCase(searchTerm));
-            whereCondition.or(qEmployeeRoom.room.department.name.containsIgnoreCase(searchTerm));
-            whereCondition.or(qEmployeeRoom.room.roomUid.containsIgnoreCase(searchTerm));
-            whereCondition.or(qEmployeeRoom.room.roomName.containsIgnoreCase(searchTerm));
+            whereCondition.or(qEmployeeRoom.room.id.containsIgnoreCase(searchTerm));
+            whereCondition.or(qEmployeeRoom.room.name.containsIgnoreCase(searchTerm));
         }
         Pageable pageable = PageRequest.of(page, size);
         query.from(qEmployeeRoom)
@@ -169,7 +156,7 @@ public class EmployeeRoomService {
     }
 
     public EmployeeRoom getUserRoomByRoomId(String roomId) {
-        CurrentUser currentUser = currentUserProvider.getCurrentUser();
+        CurrentEmployeeDto currentEmployee = currentEmployeeProvider.getCurrentEmployee();
         /*List<Room> roomList = roomRepository.findByRoomUidIn(currentUser.getRooms());
         List<Long> roomIdList = roomList.stream().map(r -> r.getId()).collect(Collectors.toList());
         if (!ListUtil.isInList(roomIdList, roomId)) {

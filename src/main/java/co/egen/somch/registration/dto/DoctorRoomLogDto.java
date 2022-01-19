@@ -11,7 +11,7 @@ import java.math.BigInteger;
 @ToString
 public class DoctorRoomLogDto {
 
-	private BigInteger id;
+	private String id;
 	
 	private String fullName;
 	
@@ -19,8 +19,10 @@ public class DoctorRoomLogDto {
 	
 	private Long departmentId;
 	
-	private Long roomId;
+	private String roomId;
 	
-	private Integer state;
+	private Boolean enabled;
+	
+	
 	
 }

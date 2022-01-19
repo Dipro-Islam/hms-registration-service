@@ -15,6 +15,6 @@ public class DepartmentDto {
     private Long departmentParentId;
     @NotEmpty
     private String name;
-    private Integer status;
+    private Boolean status;
     
 }

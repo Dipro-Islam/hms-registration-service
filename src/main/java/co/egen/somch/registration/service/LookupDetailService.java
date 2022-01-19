@@ -2,7 +2,6 @@ package co.egen.somch.registration.service;
 
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.model.ApiConstants;
 import co.egen.somch.common.utill.ObjectUtils;
 import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.entity.LookupDetail;
@@ -40,7 +39,8 @@ public class LookupDetailService {
         LookupDetail lookupDetail = new ModelMapper().map(lookupDetailDto, LookupDetail.class);
         /*Long lookupId = lookupDetailDto.getLookupId();
         lookupDetail.setLookup(lookupRepository.findById(lookupId)
-                                   .orElseThrow(() -> new NotFoundException(String.format("Lookup not found with id [%s]", lookupId))));
+                                   .orElseThrow(() -> new NotFoundException(
+                                   String.format("Lookup not found with id [%s]", lookupId))));
         lookupDetail.setLookupDetailUid(UUID.randomUUID().toString());
         lookupDetail.setStatus(lookupDetailDto.getStatus());*/
         lookupDetailRepository.save(lookupDetail);
@@ -118,7 +118,7 @@ public class LookupDetailService {
         return null;
     }
     
-    public Map<String, Object> getLookupDetailByUidList(List<String> uidList) {
+    /*public Map<String, Object> getLookupDetailByUidList(List<String> uidList) {
         Map<String, Object> lookupMap = new HashMap<>();
         if (uidList.contains(ApiConstants.GENDER)) {
             lookupMap.put("genderList", getLookupDetailByUid(ApiConstants.GENDER));
@@ -192,7 +192,7 @@ public class LookupDetailService {
             lookupMap.put("adviceList", getLookupDetailByUid(ApiConstants.ADVICE));
         }
         return lookupMap;
-    }
+    }*/
     
     
     public Object getLookupDetailPage(String searchTerm, Integer page, Integer size) {

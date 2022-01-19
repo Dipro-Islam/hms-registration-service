@@ -1,25 +1,15 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.utill.ObjectUtils;
 import co.egen.somch.registration.dto.DepartmentDto;
 import co.egen.somch.registration.entity.Department;
-import co.egen.somch.registration.entity.QDepartment;
 import co.egen.somch.registration.repository.DepartmentRepository;
-import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import com.querydsl.core.BooleanBuilder;
+
 import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
@@ -41,7 +31,7 @@ public class DepartmentService {
 
     public Department createNewDepartment(DepartmentDto departmentDto) {
         Department department = new ModelMapper().map(departmentDto, Department.class);
-        department.setId(departmentDto.getDepartmentUid());
+        department.setId(departmentDto.getId());
         return departmentRepository.save(department);
     }
 
@@ -64,8 +54,8 @@ public class DepartmentService {
         };
         departmentOptional.ifPresent(deptUpdate -> {
             deptUpdate.setDepartmentParentId(Optional.ofNullable(departmentDto.getDepartmentParentId()).orElse(null));
-            deptUpdate.setName(departmentDto.getDepartmentName());
-            deptUpdate.setStatus(ObjectUtils.requireNonNullElse(departmentDto.getStatus(), 1));
+            deptUpdate.setName(departmentDto.getName());
+            deptUpdate.setEnabled(departmentDto.getStatus());
             ref.updatedDepartment = departmentRepository.save(deptUpdate);
         });
         return ref.updatedDepartment;
@@ -85,9 +75,9 @@ public class DepartmentService {
         if (departmentOptional.isEmpty()) {
             throw new NotFoundException(String.format("department not found with id [%s]", id));
         }
-        departmentOptional.ifPresent(unit-> {
-            unit.setStatus(0);
-            departmentRepository.save(unit);
+        departmentOptional.ifPresent(d-> {
+            d.setEnabled(true);
+            departmentRepository.save(d);
         });
     }
 
@@ -97,7 +87,7 @@ public class DepartmentService {
 
     public List<DepartmentDto> getAllActiveDepartment() {
         return departmentRepository.findAll().stream()
-                .filter(o-> o.getStatus() == 1)
+                .filter(o-> o.getEnabled().equals(true))
                 .map(unit -> new ModelMapper().map(unit, DepartmentDto.class))
                 .collect(Collectors.toList());
     }

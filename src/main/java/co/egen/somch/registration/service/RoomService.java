@@ -2,13 +2,11 @@ package co.egen.somch.registration.service;
 
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.utill.RandomStringGenerator;
 import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.QRoom;
 import co.egen.somch.registration.entity.Room;
 import co.egen.somch.registration.repository.DepartmentRepository;
-import co.egen.somch.registration.repository.LookupDetailRepository;
 import co.egen.somch.registration.repository.RoomRepository;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -25,7 +23,6 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 
 @Service
@@ -45,12 +42,8 @@ public class RoomService {
         this.departmentRepository = departmentRepository;
     }
 
-
     public Room saveRoom(RoomDto roomDto) {
         Room room = new ModelMapper().map(roomDto, Room.class);
-        room.setDepartment(validateDepartment(roomDto));
-        room = roomRepository.save(room);
-        room.setRoomUid(RandomStringGenerator.uid(room.getId()));
         return roomRepository.save(room);
     }
 
@@ -64,11 +57,7 @@ public class RoomService {
         Room room = roomRepository.findById(id).orElseThrow(()->new Exception("Room not found"));
         return  new ModelMapper().map(room, RoomDto.class);
     }
-
-
-
-
-
+    
     public void updateRoom(String id, RoomDto roomDto) {
         Optional<Room> roomOptional = roomRepository.findById(id);
         if (!roomOptional.isPresent()) {
@@ -76,13 +65,11 @@ public class RoomService {
                     .format("Room not found with id [%s]", id));
         }
         roomOptional.ifPresent(room -> {
-            room.setRoomName(roomDto.getRoomName() != null ? roomDto.getRoomName() : null);
-            room.setRoomDescription(roomDto.getRoomDescription() != null ? roomDto.getRoomDescription() : null);
-            room.setRoomCapacity(roomDto.getRoomCapacity() != null ? roomDto.getRoomCapacity() : null);
+            room.setName(roomDto.getRoomName() != null ? roomDto.getRoomName() : null);
+            room.setDescription(roomDto.getRoomDescription() != null ? roomDto.getRoomDescription() : null);
+            room.setCapacity(roomDto.getRoomCapacity() != null ? roomDto.getRoomCapacity() : null);
             room.setSize(room.getSize() != null ? roomDto.getSize() : null);
-            room.setDepartment(validateDepartment(roomDto));
             room.setFloorName(roomDto.getFloorName() != null ? roomDto.getFloorName() : null);
-            room.setStatus(roomDto.getStatus() != null ? roomDto.getStatus() : null);
             roomRepository.save(room);
         });
     }
@@ -102,7 +89,7 @@ public class RoomService {
                     .format("Room not found with id [%s]", id));
         }
         roomOptional.ifPresent(room -> {
-            room.setStatus(0);
+            room.setEnabled(true);
             roomRepository.save(room);
         });
     }
@@ -126,15 +113,14 @@ public class RoomService {
         final QRoom room = QRoom.room;
         BooleanBuilder whereCondition = new BooleanBuilder();
         if (!StringUtils.isEmpty(searchTerm)) {
-            whereCondition.or(room.department.name.containsIgnoreCase(searchTerm));
-            whereCondition.or(room.roomUid.containsIgnoreCase(searchTerm));
-            whereCondition.or(room.roomName.containsIgnoreCase(searchTerm));
-            whereCondition.or(room.roomDescription.containsIgnoreCase(searchTerm));
+            whereCondition.or(room.id.containsIgnoreCase(searchTerm));
+            whereCondition.or(room.name.containsIgnoreCase(searchTerm));
+            whereCondition.or(room.description.containsIgnoreCase(searchTerm));
         }
         Pageable pageable = PageRequest.of(page, size);
         final JPAQuery<Room> query = new JPAQuery<>(entityManager);
         query.from(room)
-                .orderBy(room.department.name.asc(), room.roomName.asc())
+                .orderBy(room.name.asc())
                 .where(whereCondition)
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset());

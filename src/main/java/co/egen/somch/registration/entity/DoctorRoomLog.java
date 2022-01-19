@@ -18,8 +18,8 @@ public class DoctorRoomLog extends Auditable {
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
     
-    @Column(name = "state")
-	private Integer state;
+    @Column(name = "status")
+	private Integer status;
     
     /*@ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "employee_id")
@@ -35,12 +35,12 @@ public class DoctorRoomLog extends Auditable {
     @Column(name = "room_id", insertable = false, updatable = false)
     private String roomId;*/
     
-    public DoctorRoomStatusEnum getState () {
-        return DoctorRoomStatusEnum.parse(this.state);
+    public DoctorRoomStatusEnum getStatus () {
+        return DoctorRoomStatusEnum.parse(this.status);
     }
 
-    public void setState(DoctorRoomStatusEnum state) {
-        this.state = state.getValue();
+    public void setStatus(DoctorRoomStatusEnum state) {
+        this.status = state.getValue();
     }
 
 }

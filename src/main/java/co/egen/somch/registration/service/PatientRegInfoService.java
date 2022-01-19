@@ -64,7 +64,7 @@ public class PatientRegInfoService {
     public String saveRegistration(RegistrationDto registrationDto) {
         PatientRegInfo patientRegInfoNew = new ModelMapper().map(registrationDto, PatientRegInfo.class);
         PatientRegInfo patientRegInfo = mapRegistration(patientRegInfoNew, registrationDto);
-        patientRegInfo.setStatus(1);
+        patientRegInfo.setEnabled(true);
         patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
         String newRegistrationNumber = getNewRegistrationNumber(
             registrationDto.getRegistrationBasicDto().getDob(), patientRegInfo.getId());
@@ -93,7 +93,7 @@ public class PatientRegInfoService {
             throw new NotFoundException(String.format("PatientRegInfo not found with id [%s]", id));
         }
         registrationOptional.ifPresent(registration -> {
-            registration.setStatus(0);
+            registration.setEnabled(false);
             patientRegInfoRepository.save(registration);
         });
     }

@@ -33,6 +33,4 @@ public class EmployeeRoom extends Auditable {
     @Column(name = "room_id", insertable = false, updatable = false)
     private String roomId;
     
-    @Column(name = "state")
-    private Integer state;
 }

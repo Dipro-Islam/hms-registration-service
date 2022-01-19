@@ -26,11 +26,10 @@ public class Department extends Auditable {
     @NotBlank
     private String name;
     
-    @Column(name = "status")
-    private Integer status;
-    
     @OneToMany(mappedBy = "department",fetch = FetchType.LAZY)
     private List<EmployeeDepartment> employeeDepartmentList;
-    
+
+    @OneToMany(mappedBy = "department",fetch = FetchType.LAZY)
+    private List<DepartmentRoom> departmentRoomList;
 
 }

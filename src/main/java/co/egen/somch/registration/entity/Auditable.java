@@ -35,7 +35,7 @@ public class Auditable {
     @Column(name = "update_at")
     protected Date lastModifiedDate;
     
-    @Column(name = "status")
-    protected Integer status;
+    @Column(name = "enabled")
+    protected Boolean enabled;
 
 }

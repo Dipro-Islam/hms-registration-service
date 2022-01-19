@@ -44,7 +44,7 @@ public class UserService {
             throw new NotFoundException(String.format("User not found with id [%s]", id));
         }
         userOptional.ifPresent(user -> {
-            user.setStatus(0);
+            user.setEnabled(false);
             userRepository.save(user);
         });
     }
