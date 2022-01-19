@@ -1,0 +1,446 @@
+package co.egen.somch.registration.service;
+
+import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.utill.DateUtility;
+import co.egen.somch.common.utill.ObjectUtils;
+import co.egen.somch.registration.constant.ResourceCategoryConstant;
+import co.egen.somch.registration.dto.*;
+import co.egen.somch.registration.entity.Department;
+import co.egen.somch.registration.entity.PatientRegInfo;
+import co.egen.somch.registration.entity.QPatientRegInfo;
+import co.egen.somch.registration.entity.User;
+import co.egen.somch.registration.repository.DepartmentRepository;
+import co.egen.somch.registration.repository.LookupDetailRepository;
+import co.egen.somch.registration.repository.PatientRegInfoRepository;
+import co.egen.somch.registration.repository.UserRepository;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
+import lombok.extern.slf4j.Slf4j;
+import net.sf.jasperreports.engine.*;
+import org.apache.commons.lang.StringUtils;
+import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.*;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.ResourceUtils;
+import org.springframework.web.multipart.MultipartFile;
+
+import javax.imageio.ImageIO;
+import javax.persistence.EntityManager;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.util.*;
+import java.util.stream.Collectors;
+
+@Service
+@Slf4j
+public class PatientRegInfoService {
+
+    private final EntityManager entityManager;
+    private final PatientRegInfoRepository patientRegInfoRepository;
+    private final DepartmentRepository departmentRepository;
+    private final UserRepository userRepository;
+    private final LookupDetailRepository lookupDetailRepository;
+
+    @Autowired
+    public PatientRegInfoService(EntityManager entityManager,
+                                 PatientRegInfoRepository patientRegInfoRepository,
+                                 DepartmentRepository departmentRepository,
+                                 UserRepository userRepository,
+                      
+                                 LookupDetailRepository lookupDetailRepository) {
+        this.entityManager = entityManager;
+        this.patientRegInfoRepository = patientRegInfoRepository;
+        this.departmentRepository = departmentRepository;
+        this.userRepository = userRepository;
+        this.lookupDetailRepository = lookupDetailRepository;
+    }
+
+    public String saveRegistration(RegistrationDto registrationDto) {
+        PatientRegInfo patientRegInfoNew = new ModelMapper().map(registrationDto, PatientRegInfo.class);
+        PatientRegInfo patientRegInfo = mapRegistration(patientRegInfoNew, registrationDto);
+        patientRegInfo.setStatus(1);
+        patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
+        String newRegistrationNumber = getNewRegistrationNumber(
+            registrationDto.getRegistrationBasicDto().getDob(), patientRegInfo.getId());
+        patientRegInfo.setPatientRegId(newRegistrationNumber);
+        patientRegInfoRepository.save(patientRegInfo);
+        return newRegistrationNumber;
+    }
+    
+    private String getNewRegistrationNumber(String dob, String id) {
+        return null;
+    }
+    
+    public void updateRegistration(String uid, RegistrationDto registrationDto) {
+        Objects.requireNonNull(registrationDto);
+        PatientRegInfo patientRegInfo = validateRegistrationByUid(uid);
+        registrationDto.setId(patientRegInfo.getId());
+        patientRegInfo = mapRegistration(patientRegInfo, registrationDto);
+        patientRegInfo.setPatientRegId(uid);
+        String departmentId = ObjectUtils.defaultIfNull(registrationDto.getRegistrationBasicDto().getDepartmentId());
+        patientRegInfoRepository.save(patientRegInfo);
+    }
+
+    public void changePatientStatusByUid(String id) {
+        Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findById(id);
+        if (!registrationOptional.isPresent()) {
+            throw new NotFoundException(String.format("PatientRegInfo not found with id [%s]", id));
+        }
+        registrationOptional.ifPresent(registration -> {
+            registration.setStatus(0);
+            patientRegInfoRepository.save(registration);
+        });
+    }
+
+    public void deletePatientByUid(String id) {
+        /*Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findByPatientUid(id);
+        if (!registrationOptional.isPresent()) {
+            throw new IllegalArgumentException(String.format("Patient not found with uid [%s]", id));
+        }
+        registrationOptional.ifPresent(registration -> {
+            patientRegInfoRepository.deleteById(registration.getId());
+        });*/
+    }
+
+    public RegistrationDto getRegistration(String id) {
+        Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findById(id);
+        if (!registrationOptional.isPresent()) {
+            throw new NotFoundException(String.format("Patient registration not found with id [%s]", id));
+        }
+        return getRegistrationDto(registrationOptional.get());
+    }
+
+    public RegistrationDto getRegistrationByPatientUid(String uid) {
+        /*Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findByPatientUid(uid);
+        if (!registrationOptional.isPresent()) {
+            throw new NotFoundException(String.format("Patient registration not found with uid [%s]", uid));
+        }
+        return getRegistrationDto(registrationOptional.get());*/
+    
+        return null;
+    }
+
+    public List<PatientRegInfo> getPatientRegistrationList(int page, int size) {
+        Pageable paging = PageRequest.of(page - 1, size, Sort.by("regDate"));
+        Page<PatientRegInfo> registrationPage = patientRegInfoRepository.findAll(paging);
+        return registrationPage.getContent();
+    }
+
+    public Page<RegistrationDto> searchPatientRegistration(String regStartDate,
+                                                           String regEndDate,
+                                                           String regNo,
+                                                           String phone,
+                                                           String bloodGroup,
+                                                           String departmentId,
+                                                           String nid,
+                                                           Integer page,
+                                                           Integer size) {
+        final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+        if (!StringUtils.isEmpty(regStartDate) && !StringUtils.isEmpty(regEndDate)) {
+            Date startDate = DateUtility.convertToUtilDate(LocalDateTime
+                    .of(LocalDate.parse(regStartDate), LocalTime.parse("00:00:00")));
+            Date endDate = DateUtility.convertToUtilDate(LocalDateTime
+                    .of(LocalDate.parse(regEndDate), LocalTime.parse("23:59:59")));
+            whereCondition.or(qPatientRegInfo.createdDate.between(startDate, endDate));
+        }
+        if (!StringUtils.isEmpty(regNo)) {
+            whereCondition.and(qPatientRegInfo.patientRegId.like("%" + regNo + "%"));
+        }
+        if (!StringUtils.isEmpty(phone)) {
+            whereCondition.and(qPatientRegInfo.phoneNumber.like("%" + phone + "%"));
+        }
+        if (!StringUtils.isEmpty(bloodGroup)) {
+            whereCondition.and(qPatientRegInfo.bloodGroupId.eq(bloodGroup));
+        }
+        if (!StringUtils.isEmpty(nid)) {
+            whereCondition.and(qPatientRegInfo.nationalId.like("%" + nid + "%"));
+        }
+        Pageable pageable = PageRequest.of(page, size);
+        final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+        query.from(qPatientRegInfo)
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+        List<RegistrationDto> registrationDtoList = query.fetch().stream().map(reg -> {
+            return getRegistrationDto(reg);
+        }).collect(Collectors.toList());
+        return new PageImpl<>(registrationDtoList, pageable, query.fetchCount());
+    }
+
+    public Page<RegistrationDto> searchPatientRegistrationList(RegistrationSearchDto searchDto) {
+        final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+        BooleanBuilder whereCondition = new BooleanBuilder();
+        if (!StringUtils.isEmpty(searchDto.getStartDate())
+                && !StringUtils.isEmpty(searchDto.getEndDate())) {
+            Date startDate = DateUtility.convertToUtilDate(
+                LocalDateTime.of(LocalDate.parse(searchDto.getStartDate()), LocalTime.parse("00:00:00")));
+            Date endDate = DateUtility.convertToUtilDate(
+                LocalDateTime.of(LocalDate.parse(searchDto.getEndDate()), LocalTime.parse("23:59:59")));
+            whereCondition.or(qPatientRegInfo.createdDate.between(startDate, endDate));
+        }
+        if (!StringUtils.isEmpty(searchDto.getRegistrationNo())) {
+            whereCondition.and(qPatientRegInfo.patientRegId.containsIgnoreCase(searchDto.getRegistrationNo()));
+        }
+        if (!StringUtils.isEmpty(searchDto.getPhone())) {
+            whereCondition.and(qPatientRegInfo.phoneNumber.containsIgnoreCase(searchDto.getPhone()));
+        }
+        if (!StringUtils.isEmpty(searchDto.getBloodGroup())) {
+            whereCondition.and(qPatientRegInfo.bloodGroupId.eq(searchDto.getBloodGroup()));
+        }
+        if (!StringUtils.isEmpty(searchDto.getNid())) {
+            whereCondition.and(qPatientRegInfo.nationalId.containsIgnoreCase(searchDto.getNid()));
+        }
+        if (!StringUtils.isEmpty(searchDto.getSearchTerm())) {
+            BooleanBuilder termCondition = new BooleanBuilder();
+            termCondition.or(qPatientRegInfo.patientName.containsIgnoreCase(searchDto.getSearchTerm()));
+            termCondition.or(qPatientRegInfo.patientRegId.containsIgnoreCase(searchDto.getSearchTerm()));
+            termCondition.or(qPatientRegInfo.phoneNumber.containsIgnoreCase(searchDto.getSearchTerm()));
+            termCondition.or(qPatientRegInfo.nationalId.containsIgnoreCase(searchDto.getSearchTerm()));
+            whereCondition.and(termCondition);
+        }
+        Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
+        final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+        query.from(qPatientRegInfo)
+                .where(whereCondition)
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset());
+        List<RegistrationDto> registrationDtoList = query.fetch().stream()
+                .map(reg -> getRegistrationDto(reg))
+                .collect(Collectors.toList());
+        return new PageImpl<>(registrationDtoList, pageable, query.fetchCount());
+    }
+
+    public List<RegistrationDto> searchPatientRegistrationByPhone(String phone) {
+        /*return patientRegInfoRepository.findByPhoneNumber(phone)
+                .stream()
+                .map(reg -> getRegistration(reg.getId()))
+                .collect(Collectors.toList());*/
+        return null;
+    }
+
+    public List<RegistrationDto> searchPatientRegistrationByMobilOnly(String mobile) {
+        /*return patientRegInfoRepository.findByPhoneNumberIgnoreCaseContaining(mobile)
+                .stream()
+                .map(reg -> getRegistration(reg.getId()))
+                .collect(Collectors.toList());*/
+        return null;
+    }
+
+    public PatientRegInfo mapRegistration(PatientRegInfo patientRegInfo, RegistrationDto registrationDto) {
+        if (Objects.nonNull(registrationDto.getRegistrationBasicDto())) {
+            patientRegInfo.setPatientName(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationBasicDto().getPatientName()));
+            patientRegInfo.setPatientRegId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationBasicDto().getPatientUid()));
+            patientRegInfo.setDob(DateUtility.getDateByPattern(
+                    registrationDto.getRegistrationBasicDto().getDob(), "dd/MM/yyyy"));
+            patientRegInfo.setAge(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationBasicDto().getAge()));
+        }
+
+        if (Objects.nonNull(registrationDto.getRegistrationOtherDto())) {
+            patientRegInfo.setNationalId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationOtherDto().getNationality()));
+            patientRegInfo.setReligionId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationOtherDto().getReligion()));
+            patientRegInfo.setIdentityMark(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationOtherDto().getIdentityMark()));
+            patientRegInfo.setOccupation(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationOtherDto().getOccupation()));
+        }
+
+        if (Objects.nonNull(registrationDto.getRegistrationCoDto())) {
+            patientRegInfo.setCoName(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationCoDto().getCoName()));
+            patientRegInfo.setCoRelationship(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationCoDto().getCoRelationship()));
+        }
+
+        if (Objects.nonNull(registrationDto.getRegistrationContactDto())) {
+            patientRegInfo.setPhoneNumber(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPhoneNumber()));
+            patientRegInfo.setEmail(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getEmail()));
+            patientRegInfo.setPassportNumber(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPassportNumber()));
+
+            patientRegInfo.setPresentAddressDivision(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPresentAddressDivision()));
+            patientRegInfo.setPresentAddressDistrict(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPresentAddressDistrict()));
+            patientRegInfo.setPresentDivisionId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPresentDivisionId()));
+            patientRegInfo.setPresentDistrictId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPresentDistrictId()));
+            patientRegInfo.setPresentUpazilaId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPresentUpazilaId()));
+            patientRegInfo.setPresentAddressUpazila(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPresentAddressUpazila()));
+            patientRegInfo.setPresentAddressThana(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPresentAddressThana()));
+            patientRegInfo.setPresentAddressUpazila(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPresentAddressUpazila()));
+            patientRegInfo.setPresentAddress(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPresentAddress()));
+            
+            patientRegInfo.setPermanentDivisionId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPermanentDivisionId()));
+            patientRegInfo.setPermanentDistrictId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPermanentDistrictId()));
+            patientRegInfo.setPermanentUpazilaId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPermanentUpazilaId()));
+            patientRegInfo.setPermanentAddressDivision(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPermanentAddressDivision()));
+            patientRegInfo.setPermanentAddressDistrict(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPermanentAddressDistrict()));
+            patientRegInfo.setPermanentAddressUpazila(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPermanentAddressUpazila()));
+            patientRegInfo.setPermanentAddressThana(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPermanentAddressThana()));
+            patientRegInfo.setPermanentAddressUpazila(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPermanentAddressUpazila()));
+            patientRegInfo.setPermanentAddress(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationContactDto().getPermanentAddress()));
+        }
+        if (Objects.nonNull(registrationDto.getRegistrationEmergencyContactDto())) {
+            patientRegInfo.setEmergencyContractName(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationEmergencyContactDto().getContactName()));
+            patientRegInfo.setEmergencyContractPhoneNumber(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationEmergencyContactDto().getPhoneNumber()));
+            patientRegInfo.setEmergencyContractRelationship(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationEmergencyContactDto().getRelationship()));
+            patientRegInfo.setEmergencyContractAddress(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationEmergencyContactDto().getAddress()));
+        }
+        return patientRegInfo;
+    }
+
+    public RegistrationDto getRegistrationDto(PatientRegInfo reg) {
+        RegistrationBasicDto registrationBasicDto = new RegistrationBasicDto();
+        registrationBasicDto.setPatientName(reg.getPatientName());
+        registrationBasicDto.setPatientUid(reg.getPatientRegId());
+        registrationBasicDto.setDob(DateUtility.getDateStringByPattern(reg.getDob(), "dd/MM/yyyy"));
+        registrationBasicDto.setAge(ObjectUtils.defaultIfNull(reg.getAge()));
+        
+        RegistrationOtherDto registrationOtherDto = new RegistrationOtherDto();
+        registrationOtherDto.setNationality(ObjectUtils.defaultIfNull(reg.getNationalityId()));
+        registrationOtherDto.setReligion(ObjectUtils.defaultIfNull(reg.getReligionId()));
+        registrationOtherDto.setOccupation(ObjectUtils.defaultIfNull(reg.getOccupation()));
+        registrationOtherDto.setIdentityMark(ObjectUtils.defaultIfNull(reg.getIdentityMark()));
+
+        RegistrationCoDto registrationCoDto = new RegistrationCoDto();
+        registrationCoDto.setCoName(reg.getCoName());
+        registrationCoDto.setCoRelationship(reg.getCoRelationship());
+
+        RegistrationContactDto registrationContactDto = new RegistrationContactDto();
+        registrationContactDto.setPhoneNumber(ObjectUtils.defaultIfNull(reg.getPhoneNumber()));
+        registrationContactDto.setEmail(ObjectUtils.defaultIfNull(reg.getEmail()));
+        registrationContactDto.setPassportNumber(ObjectUtils.defaultIfNull(reg.getPassportNumber()));
+        registrationContactDto.setPresentAddressDivision(ObjectUtils.defaultIfNull(reg.getPresentAddressDivision()));
+        registrationContactDto.setPresentAddressDistrict(ObjectUtils.defaultIfNull(reg.getPresentAddressDistrict()));
+        registrationContactDto.setPresentAddressUpazila(ObjectUtils.defaultIfNull(reg.getPresentAddressUpazila()));
+        registrationContactDto.setPresentAddressThana(ObjectUtils.defaultIfNull(reg.getPresentAddressThana()));
+        registrationContactDto.setPresentAddress(ObjectUtils.defaultIfNull(reg.getPresentAddress()));
+        registrationContactDto.setPresentDivisionId(ObjectUtils.defaultIfNull(reg.getPresentDivisionId()));
+        registrationContactDto.setPresentDistrictId(ObjectUtils.defaultIfNull(reg.getPresentDistrictId()));
+        registrationContactDto.setPresentUpazilaId(ObjectUtils.defaultIfNull(reg.getPresentUpazilaId()));
+
+        registrationContactDto.setPermanentDivisionId(ObjectUtils.defaultIfNull(reg.getPermanentDivisionId()));
+        registrationContactDto.setPermanentDistrictId(ObjectUtils.defaultIfNull(reg.getPermanentDistrictId()));
+        registrationContactDto.setPermanentUpazilaId(ObjectUtils.defaultIfNull(reg.getPermanentUpazilaId()));
+        registrationContactDto.setPermanentAddressDivision(ObjectUtils.defaultIfNull(reg.getPermanentAddressDivision()));
+        registrationContactDto.setPermanentAddressDistrict(ObjectUtils.defaultIfNull(reg.getPermanentAddressDistrict()));
+        registrationContactDto.setPermanentAddressUpazila(ObjectUtils.defaultIfNull(reg.getPermanentAddressUpazila()));
+        registrationContactDto.setPermanentAddressThana(ObjectUtils.defaultIfNull(reg.getPermanentAddressThana()));
+        registrationContactDto.setPermanentAddress(ObjectUtils.defaultIfNull(reg.getPermanentAddress()));
+
+        RegistrationEmergencyContactDto registrationEmergencyContactDto = new RegistrationEmergencyContactDto();
+        registrationEmergencyContactDto.setContactName(ObjectUtils.defaultIfNull(reg.getEmergencyContractName()));
+        registrationEmergencyContactDto.setPhoneNumber(ObjectUtils.defaultIfNull(reg.getEmergencyContractPhoneNumber()));
+        registrationEmergencyContactDto.setRelationship(ObjectUtils.defaultIfNull(reg.getEmergencyContractRelationship()));
+        registrationEmergencyContactDto.setAddress(ObjectUtils.defaultIfNull(reg.getEmergencyContractAddress()));
+
+        return RegistrationDto.builder()
+                .id(reg.getId())
+                .registrationBasicDto(registrationBasicDto)
+                .registrationOtherDto(registrationOtherDto)
+                .registrationCoDto(registrationCoDto)
+                .registrationContactDto(registrationContactDto)
+                .registrationEmergencyContactDto(registrationEmergencyContactDto)
+                .build();
+    }
+    
+    public byte[] generateRegistrationSlip(String uid) throws JRException, IOException {
+        String reportFilePath = ResourceUtils
+            .getFile("classpath:opd/RegistrationPrintSlip.jrxml").getAbsolutePath();
+        String logoPath = ResourceUtils.getFile("classpath:opd/logo_somch.png")
+                .getAbsolutePath();
+        PatientRegInfo patientRegInfo = validateRegistrationByUid(uid);
+        System.out.println(patientRegInfo.getCreatedBy());
+        System.out.println(patientRegInfo.getLastModifiedBy());
+        Map<String, Object> params = new HashMap<>();
+        BufferedImage logo = ImageIO.read(new File(logoPath));
+        params.put("logo", logo);
+        params.put("registrationNo", patientRegInfo.getPatientRegId());
+        params.put("departmentName", "");
+        params.put("patientName", patientRegInfo.getPatientName().toUpperCase());
+        params.put("gender", ObjectUtils.defaultIfNull(patientRegInfo.getGenderName()));
+        params.put("age", "" + ObjectUtils.defaultIfNull(patientRegInfo.getAge()));
+        params.put("phone", ObjectUtils.defaultIfNull(patientRegInfo.getPhoneNumber()));
+        /*if (Objects.nonNull(patientRegInfo.getPresentDistrictId())) {
+            lookupDetailRepository.findById(patientRegInfo.getPresentDistrictId())
+                    .ifPresent(ld -> {
+                        params.put("district", ld.getName());
+                    });
+        }
+        if (Objects.nonNull(patientRegInfo.getPresentUpazilaId())) {
+            lookupDetailRepository.findById(patientRegInfo.getPresentUpazilaId())
+                    .ifPresent(ld -> {
+                        params.put("upazila", ld.getName());
+                    });
+        }*/
+        params.put("thana", ObjectUtils.defaultIfNull(patientRegInfo.getPresentAddressThana()));
+        params.put("address", ObjectUtils.defaultIfNull(patientRegInfo.getPresentAddress()));
+        getUserByRegistration(patientRegInfo).ifPresent(user -> {
+            params.put("preparedBy", user.getName());
+        });
+        //TODO userRepository findByUid using updatedby or createdby then name (DONE)
+        JasperReport jasperReport = JasperCompileManager.compileReport(reportFilePath);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
+        return JasperExportManager.exportReportToPdf(jasperPrint);
+    }
+
+    public PatientRegInfo validateRegistrationByUid(String uid) {
+        /*return patientRegInfoRepository.findByPatientUid(uid)
+                .orElseThrow(() -> new NotFoundException(String
+                        .format("Patient registration not found with uid [%s]", uid)));*/
+        return null;
+    }
+    
+    /*public String patientProfileImageSave(MultipartFile file) {
+        return resourceBucketService.fileUpload(file, ResourceCategoryConstant.PatientProfilePicture);
+    }*/
+
+    public Optional<User> getUserByRegistration(PatientRegInfo patientRegInfo) {
+        /*if (Objects.nonNull(patientRegInfo.getLastModifiedBy())) {
+            return userRepository.findByKeycloakUserId(patientRegInfo.getLastModifiedBy());
+        }
+        return userRepository.findByKeycloakUserId(patientRegInfo.getCreatedBy());*/
+        return null;
+    }
+
+    /*public byte[] getPatientProfileImage(String registrationId) {
+        PatientRegInfo patientRegInfo = patientRegInfoRepository.findById(registrationId)
+                .orElseThrow(()-> new NotFoundException(String
+                        .format("PatientRegInfo not found with id [%s]", registrationId)));
+        return resourceBucketService.getFile(patientRegInfo.getProfileImageFileId(),
+                                             ResourceCategoryConstant.PatientProfilePicture);
+    }*/
+}

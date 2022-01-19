@@ -1,0 +1,50 @@
+package co.egen.somch.registration.dto;
+
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+
+import javax.validation.constraints.*;
+import java.math.BigInteger;
+
+@Getter
+@Setter
+@ToString
+public class RegistrationBasicDto {
+    
+    @NotBlank(message = "patient name must not be blank")
+    @Size(min=2, message = "must be greater then 2 letter")
+    private String patientName;
+    private String patientUid;
+    
+    @NotBlank(message = "date of birth must not be blank")
+    @Pattern(regexp="^\\d{2}/\\d{2}/\\d{4}$",
+        message = "date of birth must be in format DD/MM/YYYY")
+    private String dob;
+    
+    @NotNull(message = "age must be null")
+    @Min(value = 0, message = "can not be less then zero")
+    @Max(value = 150, message = "can not be greater then 150")
+    private Integer age;
+    
+    @NotBlank(message = "gender must not be blank")
+    private String gender;
+
+    private String bloodGroup;
+    
+    private String nationalId;
+
+    private String maritalStatus;
+    
+    private String registrationType;
+
+    private String regType;
+
+    private String registrationDate;
+    
+    private String departmentId;
+    private String departmentName;
+    
+    private BigInteger profileImageFileId;
+    
+}

@@ -1,0 +1,11 @@
+server:
+  port: ${PORT:9014}
+
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  application:
+    name: registration-service
+  profiles:
+    active: '@spring.active.profile@'
+
