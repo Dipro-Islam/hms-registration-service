@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>co.egen.somch</groupId>
-	<artifactId>patientRegInfo-service</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
-	<name>patientRegInfo-service</name>
-	<description>patientRegInfo-service</description>
+	<artifactId>registration-service</artifactId>
+	<version>0.0.1</version>
+	<name>registration-service</name>
+	<description>registration-service</description>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

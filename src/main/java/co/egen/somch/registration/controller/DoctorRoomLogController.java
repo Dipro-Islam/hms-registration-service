@@ -10,7 +10,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-import java.math.BigInteger;
 
 @RestController
 @RequestMapping(path = "/api/v1/registration/doctor-room-log", produces = {"application/json"})

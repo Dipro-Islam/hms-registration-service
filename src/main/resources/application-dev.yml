@@ -4,7 +4,7 @@
 eureka:
   client:
     serviceUrl:
-      defaultZone: http://localhost:9011/eureka/
+      defaultZone: http://116.68.206.155:9011/eureka/
 
 hystrix:
   shareSecurityContext: true
@@ -24,12 +24,12 @@ feign:
 ########################################################
 keycloak:
   realm: somch-dev-realm
-  auth-server-url: http://localhost:9010/auth
+  auth-server-url: http://116.68.206.155:9010/auth
   resource: somch-dev-client
   public-client: false
   cors: true
   credentials:
-    secret: mhUjKUjQpLrVkeCYFT96PklFyqUYFO32
+    secret: KcmdiwqCxgHBFqwcFxKbf0o6bcYQkIRz
   principal-attribute: preferred_username
   autodetect-bearer-only: true
   use-resource-role-mappings: true
@@ -49,10 +49,10 @@ spring:
       maximum-pool-size: 100
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/somch_registration_dev
-    name: somch_registration
-    username: postgres
-    password: 123456
+    url: jdbc:postgresql://116.68.206.155:5432/somch_registration_dev
+    name: somch_registration_dev
+    username: somch_user
+    password: Keycl0ak_somch_dev
 
   jpa:
     hibernate:
@@ -86,7 +86,7 @@ logging:
   #         Zipkin Properties                            #
   ########################################################
   zipkin:
-    base-url: http://localhost:9411
+    base-url: http://116.68.206.155:9411
 
 management:
   endpoints:

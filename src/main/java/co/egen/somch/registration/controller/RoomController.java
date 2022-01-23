@@ -16,7 +16,6 @@ import javax.validation.Valid;
 import java.util.List;
 import java.util.Objects;
 
-
 @RestController
 @RequestMapping(path = "/api/v1/registration/room", produces = {"application/json"})
 @Slf4j
@@ -36,7 +35,6 @@ public class RoomController {
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> save(@Valid @RequestBody RoomDto roomDto) {
         try {
-            ;
             return responseFactory.saveResponse("room save success", roomService.saveRoom(roomDto));
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
@@ -95,8 +93,8 @@ public class RoomController {
     
     @GetMapping()
     public ResponseEntity<?> getRooms(@RequestParam(required = false) String searchTerm,
-                                           @RequestParam(required = false) Integer page,
-                                           @RequestParam(required = false) Integer size) {
+                                      @RequestParam(required = false) Integer page,
+                                      @RequestParam(required = false) Integer size) {
         try {
             if(Objects.nonNull(page)) {
                 return responseFactory.getResponse(roomService.getAllRooms(searchTerm, page, size));

@@ -6,7 +6,6 @@ import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.dto.DoctorRoomLogDto;
 import co.egen.somch.registration.entity.DoctorRoomLog;
 import co.egen.somch.registration.entity.Room;
-import co.egen.somch.registration.enums.DoctorRoomStatusEnum;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.repository.DoctorRoomLogRepository;
 import co.egen.somch.registration.repository.RoomRepository;
@@ -43,7 +42,7 @@ public class DoctorRoomLogService {
 		CurrentEmployeeDto currentEmployeeDto = currentEmployeeProvider.getCurrentEmployee();
 		Room room = roomRepository.findById(doctorRoomLogDto.getRoomId())
 			.orElseThrow(()->new RuntimeException("Room Id not found"));
-		if(!currentEmployeeDto.getRooms().contains(room.getId())) {
+		if(!currentEmployeeDto.getRoomIdList().contains(room.getId())) {
 			throw new Exception("Not Permit");
 		}
 		return doctorRoomLogRepository.save(null);

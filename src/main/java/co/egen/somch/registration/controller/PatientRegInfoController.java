@@ -6,8 +6,6 @@ import co.egen.somch.registration.dto.RegistrationDto;
 import co.egen.somch.registration.dto.RegistrationSearchDto;
 import co.egen.somch.registration.service.PatientRegInfoService;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
@@ -16,7 +14,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
 
@@ -132,7 +129,7 @@ public class PatientRegInfoController {
                                                 @RequestParam(defaultValue = "10") Integer size) {
         try {
             log.info("regStartDate: {}, regEndDate: {}, regNo: {}, phone: {}, bloodGroup: {}, departmentId: {}, nid: {} ",
-                        regStartDate, regEndDate, regNo, phone, bloodGroup, departmentId, nid);
+                     regStartDate, regEndDate, regNo, phone, bloodGroup, departmentId, nid);
             
             Page<RegistrationDto> registrationDtoList = patientRegInfoService
                 .searchPatientRegistration(

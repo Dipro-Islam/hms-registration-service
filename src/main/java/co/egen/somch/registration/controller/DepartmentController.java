@@ -6,8 +6,6 @@ import co.egen.somch.registration.dto.DepartmentDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.service.DepartmentService;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -37,7 +35,6 @@ public class DepartmentController {
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> save(@Valid @RequestBody DepartmentDto departmentDto) {
         try {
-            ;
             return responseFactory.saveResponse(
                 "department save success",
                 departmentService.createNewDepartment(departmentDto));

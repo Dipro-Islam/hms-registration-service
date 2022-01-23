@@ -65,23 +65,15 @@ public class RoomService {
                     .format("Room not found with id [%s]", id));
         }
         roomOptional.ifPresent(room -> {
-            room.setName(roomDto.getRoomName() != null ? roomDto.getRoomName() : null);
-            room.setDescription(roomDto.getRoomDescription() != null ? roomDto.getRoomDescription() : null);
-            room.setCapacity(roomDto.getRoomCapacity() != null ? roomDto.getRoomCapacity() : null);
-            room.setSize(room.getSize() != null ? roomDto.getSize() : null);
-            room.setFloorName(roomDto.getFloorName() != null ? roomDto.getFloorName() : null);
+            room.setName(roomDto.getName());
+            room.setDescription(roomDto.getDescription());
+            room.setCapacity(roomDto.getCapacity());
+            room.setSize(room.getSize());
+            room.setFloorName(roomDto.getFloorName());
             roomRepository.save(room);
         });
     }
     
-
-    private Department validateDepartment(RoomDto roomDto) {
-        String departmentId = roomDto.getDepartmentId();
-        return departmentRepository.findById(departmentId)
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("Department not found with id [%s]", departmentId)));
-    }
-
     public void changeRoomStatus(String id) {
         Optional<Room> roomOptional = roomRepository.findById(id);
         if (!roomOptional.isPresent()) {
