@@ -15,7 +15,7 @@ import javax.validation.Valid;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/api/v1/registration/employee-department", produces = {"application/json"})
+@RequestMapping(path = "/employee-department", produces = {"application/json"})
 @Slf4j
 public class EmployeeDepartmentController {
     

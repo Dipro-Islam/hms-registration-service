@@ -10,7 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping(path = "/api/v1/registration/user", produces = {"application/json"})
+@RequestMapping(path = "/user", produces = {"application/json"})
 @Slf4j
 public class UserController {
     

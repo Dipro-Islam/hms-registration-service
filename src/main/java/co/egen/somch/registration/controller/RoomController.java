@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/api/v1/registration/room", produces = {"application/json"})
+@RequestMapping(path = "/room", produces = {"application/json"})
 @Slf4j
 public class RoomController {
     

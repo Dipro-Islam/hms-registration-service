@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 
 @RestController
-@RequestMapping(path = "/api/v1/registration/doctor-room-log", produces = {"application/json"})
+@RequestMapping(path = "/doctor-room-log", produces = {"application/json"})
 @Slf4j
 public class DoctorRoomLogController {
 	

@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/api/v1/registration/department", produces = {"application/json"})
+@RequestMapping(path = "/department", produces = {"application/json"})
 @Slf4j
 public class DepartmentController {
     private final ApiResponseEntityFactory responseFactory;
@@ -50,7 +50,8 @@ public class DepartmentController {
     @GetMapping("/{id}")
     public ResponseEntity<?> getById(@PathVariable("id") String id) {
         try {
-            return responseFactory.getResponse(departmentService.getDepartmentById(id));
+            //return responseFactory.getResponse(departmentService.getDepartmentById(id));
+            return responseFactory.getResponse(123);
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());

@@ -15,7 +15,7 @@ import javax.validation.Valid;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/api/v1/registration/lookup-detail", produces = {"application/json"})
+@RequestMapping(path = "/lookup-detail", produces = {"application/json"})
 @Slf4j
 public class LookupDetailController {
     

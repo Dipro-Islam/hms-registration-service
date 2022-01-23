@@ -1,6 +1,7 @@
 package co.egen.somch.registration.enums;
 
 public enum PateintTypeEnum {
+	
 	GENERAL("general"),
 	VIP("VIP"),
 	STUDENT("student");

@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping(path = "/api/v1/registration/lookup-enum", produces = {"application/json"})
+@RequestMapping(path = "/lookup-enum", produces = {"application/json"})
 @Slf4j
 public class LookupEnumController {
     
