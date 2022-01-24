@@ -1,5 +1,6 @@
 ### request to authentication service to authenticate using KC
-POST http://116.68.206.155:9009/api/v1/authentication/authenticate
+#POST http://116.68.206.155:9009/api/v1/authentication/authenticate
+POST http://localhost:9012/api/v1/authentication/authenticate
 Content-Type: application/json
 
 {
@@ -10,5 +11,11 @@ Content-Type: application/json
 > {% client.global.set("access_token", response.body.access_token);
  client.global.set("refresh_token", response.body.refresh_token);  %}
 
+
+####
+###
+GET http://localhost:9014/api/v1/registration/department
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 
