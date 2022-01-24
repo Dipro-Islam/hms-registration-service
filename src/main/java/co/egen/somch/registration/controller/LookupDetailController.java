@@ -30,10 +30,10 @@ public class LookupDetailController {
         this.responseFactory = responseFactory;
     }
     
-    @PostMapping("/uids")
-    public ResponseEntity<?> getListByLookupUidList(@RequestBody String uid) {
+    @PostMapping("/{id}")
+    public ResponseEntity<?> getListByLookupUidList( @PathVariable("id") String id) {
         try {
-            return responseFactory.getResponse(lookupDetailService.getLookupDetailByUid(uid));
+            return responseFactory.getResponse(lookupDetailService.getLookupDetailById(id));
         } catch (Exception e) {
             log.error("Error in LookupDetail {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);

@@ -3,22 +3,19 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.dto.DepartmentDto;
-import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.service.DepartmentService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-import java.util.List;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/department", produces = {"application/json"})
+@RequestMapping(path = "/api/v1/registration/department", produces = {"application/json"})
 @Slf4j
 public class DepartmentController {
     private final ApiResponseEntityFactory responseFactory;
@@ -31,7 +28,7 @@ public class DepartmentController {
         this.departmentService = departmentService;
     }
     
-    @PostMapping("")
+    @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> save(@Valid @RequestBody DepartmentDto departmentDto) {
         try {
@@ -48,10 +45,11 @@ public class DepartmentController {
     }
     
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getById(@PathVariable("id") String id) {
         try {
             //return responseFactory.getResponse(departmentService.getDepartmentById(id));
-            return responseFactory.getResponse(123);
+            return responseFactory.getResponse(id);
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -93,18 +91,17 @@ public class DepartmentController {
         }
     }
     
-    @GetMapping("")
+    @GetMapping()
+    @PreAuthorize("hasAnyRole('ROLE_system-admin')")
     public ResponseEntity<?> getAllDepartment(
         @RequestParam(required = false) String searchTerm,
         @RequestParam(required = false) Integer page,
         @RequestParam(required = false) Integer size) {
         try {
             if (Objects.nonNull(page)) {
-                Page<Department> serviceUnits = departmentService.getDepartmentList(searchTerm, page, size);
-                return responseFactory.getResponse(serviceUnits);
+                return responseFactory.getResponse(departmentService.getDepartmentPage(searchTerm, page, size));
             } else {
-                List<DepartmentDto> departmentDtoList = departmentService.getAllActiveDepartment();
-                return responseFactory.getResponse(departmentDtoList);
+                return responseFactory.getResponse(departmentService.getAllDepartmentList());
             }
         } catch (Exception e) {
             log.error("Error in lookup setup {}", e.getMessage());

@@ -48,7 +48,7 @@ public class LookupDetailService {
     
     public void updateLookupDetail(String id, LookupDetailDto lookupDetailDto) {
         Optional<LookupDetail> lookupDetailOptional = lookupDetailRepository.findById(id);
-        if (!lookupDetailOptional.isPresent()) {
+        if (lookupDetailOptional.isEmpty()) {
             throw new NotFoundException(String.format("LookupDetail not found with id [%s]", id));
         }
         lookupDetailOptional.ifPresent(lookupUpdate -> {
@@ -60,24 +60,22 @@ public class LookupDetailService {
     
     public void deleteLookupDetail(String id) {
         Optional<LookupDetail> lookupOptional = lookupDetailRepository.findById(id);
-        if (!lookupOptional.isPresent()) {
+        if (lookupOptional.isEmpty()) {
             throw new NotFoundException(String.format("Lookup List not found with id %s", id));
         }
         lookupDetailRepository.deleteById(id);
     }
     
     public LookupDetailDto getLookupDetailById(String id) {
-        /*return lookupDetailRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException(String.format("Lookup detail not found with id [%s]", id)));*/
         Optional<LookupDetail> lookupListOptional = lookupDetailRepository.findById(id);
-        if (!lookupListOptional.isPresent()) {
+        if (lookupListOptional.isEmpty()) {
             throw new NotFoundException(String.format("LookupDetail not found with id [%s]", id));
         }
         return lookupListOptional
             .map(lookupList -> new ModelMapper().map(lookupList, LookupDetailDto.class))
             .orElse(new LookupDetailDto());
     }
-    
+
     public List<LookupDetail> getLookupDetail() {
         return lookupDetailRepository.findAll();
     }
@@ -108,10 +106,7 @@ public class LookupDetailService {
         return new PageImpl<>(query.fetch(), pageable, query.fetchCount());
     }*/
     
-    public List<LookupDetail> getLookupDetailByUid(String uid) {
-        //return lookupDetailRepository.getListByUid(uid);
-        return null;
-    }
+
     
     public List<LookupDetail> getLookupDetailByParentId(Long parentId) {
         //return lookupDetailRepository.findAllByLookupListParentIdAndStatus(parentId, 1);
