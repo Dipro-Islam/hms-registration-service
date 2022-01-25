@@ -5,15 +5,12 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.service.RoomService;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
 import javax.validation.Valid;
-import java.util.List;
 import java.util.Objects;
 
 @RestController
@@ -32,12 +29,12 @@ public class RoomController {
     }
     
     @PostMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
+    //@PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> save(@Valid @RequestBody RoomDto roomDto) {
         try {
             return responseFactory.saveResponse("room save success", roomService.saveRoom(roomDto));
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in Lookup {}", e.getMessage());
@@ -46,28 +43,28 @@ public class RoomController {
     }
     
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
+    //@PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> updateRoom(
         @PathVariable("id") String id,
         @Valid @RequestBody RoomDto roomDto) {
         try {
-            roomService.updateRoom(id, roomDto);
-            return responseFactory.success("Successfully Updated", HttpStatus.OK);
+            return responseFactory.updateResponse("Successfully Updated",
+                roomService.updateRoom(id, roomDto));
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
-            log.error("Error in Lookup {}", e.getMessage());
+            log.error("Error in room update {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
     
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")
+    //@PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
         try {
-            roomService.changeRoomStatus(id);
+            roomService.disableRoom(id);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
@@ -92,14 +89,14 @@ public class RoomController {
     }
     
     @GetMapping()
-    public ResponseEntity<?> getRooms(@RequestParam(required = false) String searchTerm,
+    public ResponseEntity<?> getAllRoom(@RequestParam(required = false) String searchTerm,
                                       @RequestParam(required = false) Integer page,
                                       @RequestParam(required = false) Integer size) {
         try {
             if(Objects.nonNull(page)) {
-                return responseFactory.getResponse(roomService.getAllRooms(searchTerm, page, size));
+                return responseFactory.getResponse(roomService.getAllRoomPage(searchTerm, page, size));
             } else {
-                return responseFactory.getResponse( roomService.getAllRooms());
+                return responseFactory.getResponse(roomService.getAllRoomList());
             }
         } catch (Exception e) {
             log.error("Error in getting active room list {}", e.getMessage());
@@ -107,13 +104,13 @@ public class RoomController {
         }
     }
     
-    @GetMapping("/room/department/{departmentId}")
+/*    @GetMapping("/department/{departmentId}")
     public ResponseEntity<?> getRoomListByDepartmentId(@PathVariable String departmentId) {
         try {
-            return responseFactory.getResponse(roomService.getAllRoomsByDepartmentId(departmentId));
+            return responseFactory.getResponse(roomService.getAllRoomByDepartmentId(departmentId));
         } catch (Exception e) {
             log.error("Error in getting active room list {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
-    }
+    }*/
 }

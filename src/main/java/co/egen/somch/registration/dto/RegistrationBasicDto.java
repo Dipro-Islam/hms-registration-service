@@ -18,8 +18,8 @@ public class RegistrationBasicDto {
     private String patientUid;
     
     @NotBlank(message = "date of birth must not be blank")
-    @Pattern(regexp="^\\d{2}/\\d{2}/\\d{4}$",
-        message = "date of birth must be in format DD/MM/YYYY")
+    @Pattern(regexp="^\\d{4}-\\d{2}-\\d{2}$",
+        message = "date of birth must be in format yyyy-MM-dd")
     private String dob;
     
     @NotNull(message = "age must be null")

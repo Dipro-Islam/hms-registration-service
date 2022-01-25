@@ -2,7 +2,6 @@ package co.egen.somch.registration.entity;
 
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
@@ -12,7 +11,6 @@ import java.util.List;
 @Table(name = "reg_room")
 @Getter
 @Setter
-@ToString
 public class Room extends Auditable {
 
     @Id

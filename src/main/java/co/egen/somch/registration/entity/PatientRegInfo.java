@@ -5,10 +5,10 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 import org.hibernate.annotations.GenericGenerator;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
-import java.math.BigInteger;
-import java.util.Date;
+import java.time.LocalDate;
 
 @Entity
 @Getter
@@ -27,11 +27,11 @@ public class PatientRegInfo extends Auditable {
     
     @Column(name = "patient_name")
     private String patientName;
-    
-    @JsonFormat(pattern = "dd/MM/yyyy")
+
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @JsonFormat(pattern = "yyyy-MM-dd")
     @Column(name = "dob")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date dob;
+    private LocalDate dob;
     
     @Column(name = "age")
     private Integer age;
