@@ -4,10 +4,11 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.math.BigInteger;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 @Entity
@@ -63,15 +64,15 @@ public class Employee extends Auditable {
     @Column(name = "marital_txt")
     private String maritalTxt;
 
-    @JsonFormat(pattern = "dd/MM/yyyy")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @JsonFormat(pattern = "yyyy-MM-dd")
     @Column(name = "dob")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date dob;
+    private LocalDate dob;
 
-    @JsonFormat(pattern = "dd/MM/yyyy")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @JsonFormat(pattern = "yyyy-MM-dd")
     @Column(name = "join_date")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date joinDate;
+    private LocalDate joinDate;
 
     @Column(name = "jobtitle_pk_no")
     private Long jobTitleId;
@@ -88,8 +89,14 @@ public class Employee extends Auditable {
     @Column(name = "blood_group")
     private String bloodGroup;
 
+    @Column(name = "blood_group_id")
+    private String bloodGroupId;
+
     @Column(name = "religion")
     private String religion;
+
+    @Column(name = "religion_id")
+    private String religionId;
 
     @Column(name = "phone_home")
     private String phoneHome;
@@ -121,7 +128,7 @@ public class Employee extends Auditable {
     @Column(name = "pe_addr_country")
     private String presentAddressCountry;
 
-    @Column(name = "pr_care_of_addr")
+    @Column(name = "pre_care_of_addr")
     private String presentCareOfAddress;
 
     @Column(name = "pr_addr1")

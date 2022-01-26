@@ -144,11 +144,8 @@ public class PatientRegInfoService {
         final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
         BooleanBuilder whereCondition = new BooleanBuilder();
         if (!StringUtils.isEmpty(regStartDate) && !StringUtils.isEmpty(regEndDate)) {
-            Date startDate = DateUtility.convertToUtilDate(LocalDateTime
-                    .of(LocalDate.parse(regStartDate), LocalTime.parse("00:00:00")));
-            Date endDate = DateUtility.convertToUtilDate(LocalDateTime
-                    .of(LocalDate.parse(regEndDate), LocalTime.parse("23:59:59")));
-            whereCondition.or(qPatientRegInfo.createdDate.between(startDate, endDate));
+            //todo: need to use co.egen.somch.common.utill functions for Localdate
+            whereCondition.or(qPatientRegInfo.createdDate.between(LocalDateTime.of(LocalDate.parse(regStartDate), LocalTime.parse("00:00:00")), LocalDateTime.of(LocalDate.parse(regEndDate), LocalTime.parse("23:59:59"))));
         }
         if (!StringUtils.isEmpty(regNo)) {
             whereCondition.and(qPatientRegInfo.patientRegId.like("%" + regNo + "%"));
@@ -179,11 +176,8 @@ public class PatientRegInfoService {
         BooleanBuilder whereCondition = new BooleanBuilder();
         if (!StringUtils.isEmpty(searchDto.getStartDate())
                 && !StringUtils.isEmpty(searchDto.getEndDate())) {
-            Date startDate = DateUtility.convertToUtilDate(
-                LocalDateTime.of(LocalDate.parse(searchDto.getStartDate()), LocalTime.parse("00:00:00")));
-            Date endDate = DateUtility.convertToUtilDate(
-                LocalDateTime.of(LocalDate.parse(searchDto.getEndDate()), LocalTime.parse("23:59:59")));
-            whereCondition.or(qPatientRegInfo.createdDate.between(startDate, endDate));
+            //todo: need to use co.egen.somch.common.utill functions for date
+           whereCondition.or(qPatientRegInfo.createdDate.between(LocalDateTime.of(LocalDate.parse(searchDto.getStartDate()), LocalTime.parse("00:00:00")), LocalDateTime.of(LocalDate.parse(searchDto.getEndDate()), LocalTime.parse("23:59:59"))));
         }
         if (!StringUtils.isEmpty(searchDto.getRegistrationNo())) {
             whereCondition.and(qPatientRegInfo.patientRegId.containsIgnoreCase(searchDto.getRegistrationNo()));
@@ -239,8 +233,7 @@ public class PatientRegInfoService {
                     registrationDto.getRegistrationBasicDto().getPatientName()));
             patientRegInfo.setPatientRegId(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationBasicDto().getPatientUid()));
-            patientRegInfo.setDob(DateUtility.getDateByPattern(
-                    registrationDto.getRegistrationBasicDto().getDob(), "dd/MM/yyyy"));
+            patientRegInfo.setDob(LocalDate.parse(registrationDto.getRegistrationBasicDto().getDob()));
             patientRegInfo.setAge(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationBasicDto().getAge()));
         }
@@ -323,10 +316,11 @@ public class PatientRegInfoService {
     }
 
     public RegistrationDto getRegistrationDto(PatientRegInfo reg) {
+        //todo: need to use co.egen.somch.common.utill functions for date
         RegistrationBasicDto registrationBasicDto = new RegistrationBasicDto();
         registrationBasicDto.setPatientName(reg.getPatientName());
         registrationBasicDto.setPatientUid(reg.getPatientRegId());
-        registrationBasicDto.setDob(DateUtility.getDateStringByPattern(reg.getDob(), "dd/MM/yyyy"));
+        registrationBasicDto.setDob("dd/MM/yyyy");
         registrationBasicDto.setAge(ObjectUtils.defaultIfNull(reg.getAge()));
         
         RegistrationOtherDto registrationOtherDto = new RegistrationOtherDto();

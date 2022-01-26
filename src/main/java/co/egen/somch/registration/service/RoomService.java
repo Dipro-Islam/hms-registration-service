@@ -3,17 +3,16 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.dto.RoomDto;
-import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.QRoom;
 import co.egen.somch.registration.entity.Room;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.repository.RoomRepository;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -23,106 +22,99 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 
 @Service
 @Slf4j
+@RequiredArgsConstructor
 public class RoomService {
 
     private final EntityManager entityManager;
     private final RoomRepository roomRepository;
     private final DepartmentRepository departmentRepository;
 
-    @Autowired
-    public RoomService(EntityManager entityManager,
-                       RoomRepository roomRepository,
-                       DepartmentRepository departmentRepository) {
-        this.entityManager = entityManager;
-        this.roomRepository = roomRepository;
-        this.departmentRepository = departmentRepository;
-    }
-
     public Room saveRoom(RoomDto roomDto) {
         Room room = new ModelMapper().map(roomDto, Room.class);
         return roomRepository.save(room);
     }
 
-    public RoomDto getRoomById(String id) throws Exception{
-         /*Optional<Room> roomOptional = roomRepository.findByRoomUid(uid);
-        if (!roomOptional.isPresent()) {
-            throw new NotFoundException(String.format("Room not found with uid [%s]", uid));
-        }
-        return roomOptional.map(room -> new ModelMapper().map(room, RoomDto.class))
-                .orElse(new RoomDto());*/
-        Room room = roomRepository.findById(id).orElseThrow(()->new Exception("Room not found"));
-        return  new ModelMapper().map(room, RoomDto.class);
-    }
-    
-    public void updateRoom(String id, RoomDto roomDto) {
+    public Room updateRoom(String id, RoomDto roomDto) {
         Optional<Room> roomOptional = roomRepository.findById(id);
-        if (!roomOptional.isPresent()) {
-            throw new NotFoundException(String
-                    .format("Room not found with id [%s]", id));
+        if (roomOptional.isEmpty()) {
+            throw new NotFoundException(String.format("Room not found with id [%s]", id));
         }
+        var ref = new Object() {
+            Room updatedRoom;
+        };
         roomOptional.ifPresent(room -> {
             room.setName(roomDto.getName());
             room.setDescription(roomDto.getDescription());
             room.setCapacity(roomDto.getCapacity());
-            room.setSize(room.getSize());
+            room.setSize(roomDto.getSize());
             room.setFloorName(roomDto.getFloorName());
-            roomRepository.save(room);
+            ref.updatedRoom = roomRepository.save(room);
         });
+        return ref.updatedRoom;
     }
-    
-    public void changeRoomStatus(String id) {
+
+    public void disableRoom(String id) {
         Optional<Room> roomOptional = roomRepository.findById(id);
-        if (!roomOptional.isPresent()) {
-            throw new NotFoundException(String
-                    .format("Room not found with id [%s]", id));
+        if (roomOptional.isEmpty()) {
+            throw new NotFoundException(String.format("Room not found with id [%s]", id));
         }
         roomOptional.ifPresent(room -> {
-            room.setEnabled(true);
+            room.setEnabled(false);
             roomRepository.save(room);
         });
     }
 
-    public List<RoomDto> getAllRoomsByDepartmentId(String departmentId) {
-        /*Department department = validateDepartment(departmentId);
-        return roomRepository.findAllByDepartmentAndStatus(department, 1).stream()
-                .map(room -> new ModelMapper().map(room, RoomDto.class))
-                .collect(Collectors.toList());*/
-        return null;
+    public RoomDto getRoomById(String id) throws Exception{
+         Room room = roomRepository.findById(id).orElseThrow(()->new Exception("Room not found"));
+        return  new ModelMapper().map(room, RoomDto.class);
     }
 
-    public List<RoomDto> getAllRooms() {
-        /*return roomRepository.findAllByStatus(1).stream()
-                .map(room -> new ModelMapper().map(room, RoomDto.class))
-                .collect(Collectors.toList());*/
-        return null;
-    }
-
-    public Page<Room> getAllRooms(String searchTerm, int page, int size) {
+    public Page<RoomDto> getAllRoomPage(String searchTerm, Integer page, Integer size) {
         final QRoom room = QRoom.room;
         BooleanBuilder whereCondition = new BooleanBuilder();
         if (!StringUtils.isEmpty(searchTerm)) {
             whereCondition.or(room.id.containsIgnoreCase(searchTerm));
             whereCondition.or(room.name.containsIgnoreCase(searchTerm));
-            whereCondition.or(room.description.containsIgnoreCase(searchTerm));
         }
         Pageable pageable = PageRequest.of(page, size);
         final JPAQuery<Room> query = new JPAQuery<>(entityManager);
         query.from(room)
                 .orderBy(room.name.asc())
-                .where(whereCondition)
+                .where(
+                    whereCondition
+                    .and(room.enabled.eq(true))
+                )
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset());
-        return new PageImpl<>(query.fetch(), pageable, query.fetchCount()) ;
+        List<Room> roomList = query.fetch();
+        List<RoomDto> roomDtoList = roomList.stream()
+            .map(rm -> new ModelMapper().map(rm, RoomDto.class))
+            .collect(Collectors.toList());
+        return new PageImpl<>(roomDtoList, pageable, query.fetchCount()) ;
     }
 
+    public List<RoomDto> getAllRoomList() {
+        return roomRepository.findAll().stream()
+            .filter(o-> o.getEnabled().equals(true))
+            .map(room -> new ModelMapper().map(room, RoomDto.class))
+            .collect(Collectors.toList());
+    }
+
+/*    public List<RoomDto> getAllRoomByDepartmentId(String departmentId) {
+         return roomRepository.findAllByDepartmentAndStatus(department, 1).stream()
+                .map(room -> new ModelMapper().map(room, RoomDto.class))
+                .collect(Collectors.toList());
+    }*/
+/*
     private Department validateDepartment(String departmentId) {
         return departmentRepository.findById(departmentId)
                 .orElseThrow(() -> new NotFoundException(String
                         .format("Department not found with id [%s]", departmentId)));
-    }
+    }*/
 
 }

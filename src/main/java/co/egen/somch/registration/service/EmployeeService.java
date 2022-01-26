@@ -122,8 +122,8 @@ public class EmployeeService {
         employee.setSpouseName(ObjectUtils.defaultIfNull(employeeDto.getSpouseName()));
         employee.setGenderName(ObjectUtils.defaultIfNull(employeeDto.getGenderTxt()));
         employee.setMaritalTxt(ObjectUtils.defaultIfNull(employeeDto.getMaritalTxt()));
-        employee.setDob(DateUtility.getDateOrNullElse(employeeDto.getDob()));
-        employee.setJoinDate(DateUtility.getDateByPattern(employeeDto.getJoinDate(), "yyyy-MM-dd"));
+        //employee.setDob(DateUtility.getDateOrNullElse(employeeDto.getDob()));
+        //employee.setJoinDate(DateUtility.getDateByPattern(employeeDto.getJoinDate(), "yyyy-MM-dd"));
         employee.setJobTitle(ObjectUtils.defaultIfNull(employeeDto.getJobTitle()));
         employee.setJobType(ObjectUtils.defaultIfNull(employeeDto.getJobType()));
         employee.setEmployeeType(ObjectUtils.defaultIfNull(employeeDto.getEmployeeType()));
@@ -154,7 +154,7 @@ public class EmployeeService {
     
     public EmployeeDto getEmployeeDto(Employee employee){
         EmployeeDto employeeDto = new ModelMapper().map(employee, EmployeeDto.class);
-        employeeDto.setJoinDate(DateUtility.getDateStringByPattern(employee.getJoinDate(), "dd/MM/yyyy"));
+        //employeeDto.setJoinDate(DateUtility.getDateStringByPattern(employee.getJoinDate(), "dd/MM/yyyy"));
         return employeeDto;
     }
     
