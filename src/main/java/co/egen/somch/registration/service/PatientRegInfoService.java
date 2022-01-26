@@ -3,6 +3,7 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.ObjectUtils;
+import co.egen.somch.common.utill.RandomStringGenerator;
 import co.egen.somch.registration.constant.ResourceCategoryConstant;
 import co.egen.somch.registration.dto.*;
 import co.egen.somch.registration.entity.Department;
@@ -52,7 +53,7 @@ public class PatientRegInfoService {
                                  PatientRegInfoRepository patientRegInfoRepository,
                                  DepartmentRepository departmentRepository,
                                  UserRepository userRepository,
-                      
+
                                  LookupDetailRepository lookupDetailRepository) {
         this.entityManager = entityManager;
         this.patientRegInfoRepository = patientRegInfoRepository;
@@ -65,18 +66,11 @@ public class PatientRegInfoService {
         PatientRegInfo patientRegInfoNew = new ModelMapper().map(registrationDto, PatientRegInfo.class);
         PatientRegInfo patientRegInfo = mapRegistration(patientRegInfoNew, registrationDto);
         patientRegInfo.setEnabled(true);
+        patientRegInfo.setPatientRegId(RandomStringGenerator.registrationIdGenerator("R"));
         patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
-        String newRegistrationNumber = getNewRegistrationNumber(
-            registrationDto.getRegistrationBasicDto().getDob(), patientRegInfo.getId());
-        patientRegInfo.setPatientRegId(newRegistrationNumber);
-        patientRegInfoRepository.save(patientRegInfo);
-        return newRegistrationNumber;
+        return patientRegInfo.getPatientRegId();
     }
-    
-    private String getNewRegistrationNumber(String dob, String id) {
-        return null;
-    }
-    
+
     public void updateRegistration(String uid, RegistrationDto registrationDto) {
         Objects.requireNonNull(registrationDto);
         PatientRegInfo patientRegInfo = validateRegistrationByUid(uid);
@@ -122,7 +116,7 @@ public class PatientRegInfoService {
             throw new NotFoundException(String.format("Patient registration not found with uid [%s]", uid));
         }
         return getRegistrationDto(registrationOptional.get());*/
-    
+
         return null;
     }
 
@@ -282,7 +276,7 @@ public class PatientRegInfoService {
                     registrationDto.getRegistrationContactDto().getPresentAddressUpazila()));
             patientRegInfo.setPresentAddress(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationContactDto().getPresentAddress()));
-            
+
             patientRegInfo.setPermanentDivisionId(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationContactDto().getPermanentDivisionId()));
             patientRegInfo.setPermanentDistrictId(ObjectUtils.defaultIfNull(
@@ -322,7 +316,7 @@ public class PatientRegInfoService {
         registrationBasicDto.setPatientUid(reg.getPatientRegId());
         registrationBasicDto.setDob("dd/MM/yyyy");
         registrationBasicDto.setAge(ObjectUtils.defaultIfNull(reg.getAge()));
-        
+
         RegistrationOtherDto registrationOtherDto = new RegistrationOtherDto();
         registrationOtherDto.setNationality(ObjectUtils.defaultIfNull(reg.getNationalityId()));
         registrationOtherDto.setReligion(ObjectUtils.defaultIfNull(reg.getReligionId()));
@@ -370,7 +364,7 @@ public class PatientRegInfoService {
                 .registrationEmergencyContactDto(registrationEmergencyContactDto)
                 .build();
     }
-    
+
     public byte[] generateRegistrationSlip(String uid) throws JRException, IOException {
         String reportFilePath = ResourceUtils
             .getFile("classpath:opd/RegistrationPrintSlip.jrxml").getAbsolutePath();
@@ -417,7 +411,7 @@ public class PatientRegInfoService {
                         .format("Patient registration not found with uid [%s]", uid)));*/
         return null;
     }
-    
+
     /*public String patientProfileImageSave(MultipartFile file) {
         return resourceBucketService.fileUpload(file, ResourceCategoryConstant.PatientProfilePicture);
     }*/
