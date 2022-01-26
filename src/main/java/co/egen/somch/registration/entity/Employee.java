@@ -12,7 +12,9 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Table(name = "reg_employee")
+@Table(name = "reg_employee", uniqueConstraints={
+    @UniqueConstraint( name = "uk_reg_employee_username",  columnNames ="username")
+})
 @Getter
 @Setter
 public class Employee extends Auditable {
@@ -63,6 +65,9 @@ public class Employee extends Auditable {
 
     @Column(name = "marital_txt")
     private String maritalTxt;
+
+    @Column(name = "marital_id")
+    private String maritalId;
 
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     @JsonFormat(pattern = "yyyy-MM-dd")
@@ -316,9 +321,6 @@ public class Employee extends Auditable {
 
     @Column(name = "doc_lic_no")
     private String docLicenceNo;
-
-    @Column(name = "status")
-    private Integer status;
 
     @Column(name = "profile_image_file_id")
     private BigInteger profileImageFileId;

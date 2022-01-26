@@ -145,7 +145,9 @@ public class PatientRegInfoService {
         BooleanBuilder whereCondition = new BooleanBuilder();
         if (!StringUtils.isEmpty(regStartDate) && !StringUtils.isEmpty(regEndDate)) {
             //todo: need to use co.egen.somch.common.utill functions for Localdate
-            whereCondition.or(qPatientRegInfo.createdDate.between(LocalDateTime.of(LocalDate.parse(regStartDate), LocalTime.parse("00:00:00")), LocalDateTime.of(LocalDate.parse(regEndDate), LocalTime.parse("23:59:59"))));
+            whereCondition.or(qPatientRegInfo.createdDate.between(
+                LocalDateTime.of(LocalDate.parse(regStartDate), LocalTime.parse("00:00:00")),
+                LocalDateTime.of(LocalDate.parse(regEndDate), LocalTime.parse("23:59:59"))));
         }
         if (!StringUtils.isEmpty(regNo)) {
             whereCondition.and(qPatientRegInfo.patientRegId.like("%" + regNo + "%"));
@@ -177,7 +179,9 @@ public class PatientRegInfoService {
         if (!StringUtils.isEmpty(searchDto.getStartDate())
                 && !StringUtils.isEmpty(searchDto.getEndDate())) {
             //todo: need to use co.egen.somch.common.utill functions for date
-           whereCondition.or(qPatientRegInfo.createdDate.between(LocalDateTime.of(LocalDate.parse(searchDto.getStartDate()), LocalTime.parse("00:00:00")), LocalDateTime.of(LocalDate.parse(searchDto.getEndDate()), LocalTime.parse("23:59:59"))));
+           whereCondition.or(qPatientRegInfo.createdDate.between(
+               LocalDateTime.of(LocalDate.parse(searchDto.getStartDate()), LocalTime.parse("00:00:00")),
+               LocalDateTime.of(LocalDate.parse(searchDto.getEndDate()), LocalTime.parse("23:59:59"))));
         }
         if (!StringUtils.isEmpty(searchDto.getRegistrationNo())) {
             whereCondition.and(qPatientRegInfo.patientRegId.containsIgnoreCase(searchDto.getRegistrationNo()));

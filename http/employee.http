@@ -1,0 +1,56 @@
+
+###
+POST http://localhost:9014/api/v1/registration/employee
+Content-Type: application/json
+#Authorization: Bearer {{access_token}}
+
+{
+  "username": "emp101",
+  "fullName":  "fullName 101",
+  "firstName": "firstName 101",
+  "lastName":  "lastName 101",
+  "fatherName": "fatherName 101",
+  "motherName":  "motherName 101",
+  "spouseName": "spouseName 101",
+  "dob": "1990-03-09",
+  "joinDate": "2000-03-09",
+  "phoneHome": "019187770087",
+  "nationality": "Bangladeshi"
+}
+
+######
+PUT http://localhost:9014/api/v1/registration/employee/0a65e4f9-59ec-446a-ae0a-eb9c59869b46
+Content-Type: application/json
+#Authorization: Bearer {{my_jwt}}
+
+{
+  "id": "0a65e4f9-59ec-446a-ae0a-eb9c59869b46",
+  "fullName":  "up fullName 101",
+  "firstName": "firstName 101",
+  "lastName":  "lastName 101",
+  "fatherName": "fatherName 101",
+  "motherName":  "motherName 101",
+  "spouseName": "spouseName 101",
+  "dob": "1991-03-09",
+  "joinDate": "2001-03-09",
+  "phoneHome": "019187770087",
+  "nationality": "Bangladeshi"
+}
+
+#####
+DELETE http://localhost:9014/api/v1/registration/employee/0a65e4f9-59ec-446a-ae0a-eb9c59869b46
+Content-Type: application/json
+#Authorization: Bearer {{my_jwt}}
+####
+
+###
+GET http://localhost:9014/api/v1/registration/employee/0a65e4f9-59ec-446a-ae0a-eb9c59869b46
+Content-Type: application/json
+#Authorization: Bearer {{my_jwt}}
+####
+
+###
+GET http://localhost:9014/api/v1/registration/employee?page=0&size=10
+Content-Type: application/json
+#Authorization: Bearer {{my_jwt}}
+####

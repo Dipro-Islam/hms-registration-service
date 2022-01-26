@@ -42,8 +42,8 @@ public class Auditable {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     protected LocalDateTime lastModifiedDate;
-    
-    @Column(name = "enabled")
-    protected Boolean enabled=true;
+
+    @Column(name = "enabled", nullable = false)
+    protected Boolean enabled = true;
 
 }
