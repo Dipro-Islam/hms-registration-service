@@ -2,7 +2,7 @@ package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.service.UserService;
+import co.egen.somch.registration.service.PatientService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -10,25 +10,25 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping(path = "/user", produces = {"application/json"})
+@RequestMapping(path = "/patient", produces = {"application/json"})
 @Slf4j
-public class UserController {
+public class PatientController {
     
-    private final UserService userService;
+    private final PatientService patientService;
     private final ApiResponseEntityFactory responseFactory;
     
     @Autowired
-    public UserController(
-        UserService userService,
+    public PatientController(
+        PatientService patientService,
         ApiResponseEntityFactory responseFactory) {
-        this.userService = userService;
+        this.patientService = patientService;
         this.responseFactory = responseFactory;
     }
     
     @GetMapping()
-    public ResponseEntity<?> getUserList() {
+    public ResponseEntity<?> getAll() {
         try {
-            return responseFactory.getResponse(userService.getActiveUserList());
+            return responseFactory.getResponse(patientService.findAll());
         } catch (Exception e) {
             log.error("Error in active user list {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
@@ -38,7 +38,7 @@ public class UserController {
     @DeleteMapping("/{id}")
     public ResponseEntity<?> delete(@PathVariable String id) {
         try {
-            userService.changeUserStatus(id);
+            patientService.removePatient(id);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());

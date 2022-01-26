@@ -52,7 +52,7 @@ public class EmployeeRoomController {
             return responseFactory.badRequest(e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
-            log.error("Error in User Room {}", e.getMessage());
+            log.error("Error in Patient Room {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
@@ -90,7 +90,7 @@ public class EmployeeRoomController {
             return responseFactory.badRequest(e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
-            log.error("Error in User Room {}", e.getMessage());
+            log.error("Error in Patient Room {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
@@ -104,7 +104,7 @@ public class EmployeeRoomController {
                                                   employeeRoomService.roomStateChange(roomId, state));
         } catch (RuntimeException e) {
             e.printStackTrace();
-            log.error("Error in User Room {}", e.getMessage());
+            log.error("Error in Patient Room {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }

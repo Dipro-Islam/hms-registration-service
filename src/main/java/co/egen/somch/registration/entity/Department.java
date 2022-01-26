@@ -20,7 +20,7 @@ public class Department extends Auditable {
     private String id;
 
     @Column(name = "department_parent_id")
-    private Long departmentParentId;
+    private String departmentParentId;
 
     @Column(name = "name")
     @NotBlank

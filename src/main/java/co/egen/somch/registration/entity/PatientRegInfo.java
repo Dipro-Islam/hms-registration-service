@@ -155,6 +155,6 @@ public class PatientRegInfo extends Auditable {
     private String emergencyContractAddress;
     
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
-    private User user;
+    @JoinColumn(name = "patient_id")
+    private Patient patient;
 }

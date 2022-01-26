@@ -37,7 +37,7 @@ public class AuthorizationServiceProxyImpl {
 		employeeAttributeDto.setRooms(roomstr);
 		ResponseEntity<Object> response = authorizationServiceProxy.updateEmployeeAttribute(employeeAttributeDto);
 		LinkedHashMap<String, Object> res = (LinkedHashMap) response.getBody();
-		log.info("User information update for id {}", res.get(ApiResponseEntityFactory.MESSAGE));
+		log.info("Patient information update for id {}", res.get(ApiResponseEntityFactory.MESSAGE));
 	}
 	
 	@SuppressWarnings({"rawtypes", "unchecked"})
@@ -49,7 +49,7 @@ public class AuthorizationServiceProxyImpl {
         employeeAttributeDto.setRooms(roomstr);
         ResponseEntity<Object> response = authorizationServiceProxy.updateEmployeeAttribute(employeeAttributeDto);
         LinkedHashMap<String, Object> res = (LinkedHashMap) response.getBody();
-        log.info("User information update for id {}", res.get(ApiResponseEntityFactory.MESSAGE));
+        log.info("Patient information update for id {}", res.get(ApiResponseEntityFactory.MESSAGE));
     }
 	
 	@SuppressWarnings({ "unchecked", "rawtypes" })
@@ -61,7 +61,7 @@ public class AuthorizationServiceProxyImpl {
     	employeeAttributeDto.setServiceUnit(unitSet);
     	ResponseEntity<Object> response = authorizationServiceProxy.updateEmployeeAttribute(employeeAttributeDto);
     	LinkedHashMap<String, Object> res = (LinkedHashMap) response.getBody();
-    	log.info("User information update for id {}", res.get(ApiResponseEntityFactory.MESSAGE));
+    	log.info("Patient information update for id {}", res.get(ApiResponseEntityFactory.MESSAGE));
     }
 
 }

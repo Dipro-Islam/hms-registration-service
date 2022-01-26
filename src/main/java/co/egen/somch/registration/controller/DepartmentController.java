@@ -15,7 +15,7 @@ import javax.validation.Valid;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/api/v1/registration/department", produces = {"application/json"})
+@RequestMapping(path = "/department", produces = {"application/json"})
 @Slf4j
 public class DepartmentController {
     private final ApiResponseEntityFactory responseFactory;
@@ -34,22 +34,7 @@ public class DepartmentController {
         try {
             return responseFactory.saveResponse(
                 "department save success",
-                departmentService.createNewDepartment(departmentDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in department {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-    }
-    
-    @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getById(@PathVariable("id") String id) {
-        try {
-            //return responseFactory.getResponse(departmentService.getDepartmentById(id));
-            return responseFactory.getResponse(id);
+                departmentService.saveDepartment(departmentDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -80,7 +65,7 @@ public class DepartmentController {
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
         try {
-            departmentService.changeDepartmentStatus(id);
+            departmentService.disableDepartment(id);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
@@ -91,8 +76,23 @@ public class DepartmentController {
         }
     }
     
+    @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<?> getById(@PathVariable("id") String id) {
+        try {
+            return responseFactory.getResponse(departmentService.getDepartmentById(id));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            log.error("Error in department {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+    
+    
     @GetMapping()
-    @PreAuthorize("hasAnyRole('ROLE_system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getAllDepartment(
         @RequestParam(required = false) String searchTerm,
         @RequestParam(required = false) Integer page,
