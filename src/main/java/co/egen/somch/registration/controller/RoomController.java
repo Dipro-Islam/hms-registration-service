@@ -37,7 +37,7 @@ public class RoomController {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in Lookup {}", e.getMessage());
+            log.error("Error in room save {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
