@@ -2,8 +2,17 @@
 ###
 POST http://localhost:9014/api/v1/registration/department
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name" : "dental"
+}
+
+
 
 ###
 GET http://localhost:9014/api/v1/registration/department
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+

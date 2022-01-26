@@ -5,12 +5,12 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.dto.EmployeeRoomDto;
 import co.egen.somch.registration.entity.EmployeeRoom;
+import co.egen.somch.registration.entity.Patient;
 import co.egen.somch.registration.entity.QEmployeeRoom;
 import co.egen.somch.registration.entity.Room;
-import co.egen.somch.registration.entity.User;
 import co.egen.somch.registration.repository.EmployeeRoomRepository;
+import co.egen.somch.registration.repository.PatientRepository;
 import co.egen.somch.registration.repository.RoomRepository;
-import co.egen.somch.registration.repository.UserRepository;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
@@ -25,7 +25,6 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -34,19 +33,19 @@ public class EmployeeRoomService {
 
     private final EntityManager entityManager;
     private final EmployeeRoomRepository employeeRoomRepository;
-    private final UserRepository userRepository;
+    private final PatientRepository patientRepository;
     private final RoomRepository roomRepository;
     private final CurrentEmployeeProvider currentEmployeeProvider;
 
     @Autowired
     public EmployeeRoomService(EntityManager entityManager,
                                EmployeeRoomRepository employeeRoomRepository,
-                               UserRepository userRepository,
+                               PatientRepository patientRepository,
                                RoomRepository roomRepository,
                                CurrentEmployeeProvider currentEmployeeProvider) {
         this.entityManager = entityManager;
         this.employeeRoomRepository = employeeRoomRepository;
-        this.userRepository = userRepository;
+        this.patientRepository = patientRepository;
         this.roomRepository = roomRepository;
         this.currentEmployeeProvider = currentEmployeeProvider;
     }
@@ -57,7 +56,7 @@ public class EmployeeRoomService {
     }
 
     public EmployeeRoom update(String id, EmployeeRoomDto employeeRoomDto) {
-        /*User user = validateUser(employeeRoomDto.getUserId());
+        /*Patient user = validateUser(employeeRoomDto.getUserId());
         Room room = validateRoom(employeeRoomDto.getRoomId());
         EmployeeRoom employeeRoom = validateUserRoom(id);
         if (!Objects.equals(employeeRoom.getEmployee().getId(), employeeRoomDto.getUserId())
@@ -78,7 +77,7 @@ public class EmployeeRoomService {
         if (!ListUtil.isInList(roomIdList, roomId)) {
             throw new RuntimeException("Doctor do not have access to this room id " + roomId);
         }
-        Optional<User> userOp = userRepository.findByKeycloakUserId(currentUser.getUserId());
+        Optional<Patient> userOp = userRepository.findByKeycloakUserId(currentUser.getUserId());
         if (userOp.isPresent()) {
             Optional<EmployeeRoom> userRoomOp = employeeRoomRepository.findByEmployeeIdAndRoomId(userOp.get().getId(), roomId);
             if (userRoomOp.isPresent()) {
@@ -101,7 +100,7 @@ public class EmployeeRoomService {
     public EmployeeRoomDto getUserRoomById(String id) {
         return employeeRoomRepository.findById(id)
                 .map(employeeRoom -> new ModelMapper().map(employeeRoom, EmployeeRoomDto.class))
-                .orElseThrow(() -> new NotFoundException(String.format("User room not found with id[%s]", id)));
+                .orElseThrow(() -> new NotFoundException(String.format("Patient room not found with id[%s]", id)));
     }
 
     public EmployeeRoom delete(String id) {
@@ -139,9 +138,9 @@ public class EmployeeRoomService {
         return null;
     }
 
-    private User validateUser(String userId) {
-        return userRepository.findById(userId)
-                .orElseThrow(() -> new NotFoundException(String.format("User not found with id [%s]", userId)));
+    private Patient validateUser(String userId) {
+        return patientRepository.findById(userId)
+                .orElseThrow(() -> new NotFoundException(String.format("Patient not found with id [%s]", userId)));
     }
 
     private Room validateRoom(String roomId) {
@@ -152,7 +151,7 @@ public class EmployeeRoomService {
     private EmployeeRoom validateUserRoom(String id) {
         return employeeRoomRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException(String
-                        .format("User room not found with id [%s]", id)));
+                        .format("Patient room not found with id [%s]", id)));
     }
 
     public EmployeeRoom getUserRoomByRoomId(String roomId) {
@@ -162,10 +161,10 @@ public class EmployeeRoomService {
         if (!ListUtil.isInList(roomIdList, roomId)) {
             throw new RuntimeException("Doctor do not have access to this room id " + roomId);
         }
-        Optional<User> userOp = userRepository.findByKeycloakUserId(currentUser.getUserId());
+        Optional<Patient> userOp = userRepository.findByKeycloakUserId(currentUser.getUserId());
         if (userOp.isPresent()) {
             return employeeRoomRepository.findByEmployeeIdAndRoomId(userOp.get().getId(), roomId)
-                    .orElseThrow(() -> new NotFoundException(String.format("User room not found with id [%s]", roomId)));
+                    .orElseThrow(() -> new NotFoundException(String.format("Patient room not found with id [%s]", roomId)));
         } else {
             throw new RuntimeException("current user data not found");
         }*/

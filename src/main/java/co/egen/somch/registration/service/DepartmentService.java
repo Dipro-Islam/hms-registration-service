@@ -36,21 +36,12 @@ public class DepartmentService {
         this.departmentRepository = departmentRepository;
     }
 
-    public Department createNewDepartment(DepartmentDto departmentDto) {
+    public Department saveDepartment(DepartmentDto departmentDto) {
         Department department = new ModelMapper().map(departmentDto, Department.class);
         department.setId(departmentDto.getId());
         return departmentRepository.save(department);
     }
-
-    public DepartmentDto getDepartmentById(String id) {
-        Optional<Department> departmentOptional = departmentRepository.findById(id);
-        if(!departmentOptional.isPresent()) {
-            throw new NotFoundException(String.format("Department not found with id [%s]", id));
-        }
-        return departmentOptional.map(unit -> new ModelMapper().map(unit, DepartmentDto.class))
-                .orElse(new DepartmentDto());
-    }
-
+    
     public Department updateDepartment(String id, DepartmentDto departmentDto) {
         Optional<Department> departmentOptional = departmentRepository.findById(id);
         if(departmentOptional.isEmpty()) {
@@ -62,30 +53,30 @@ public class DepartmentService {
         departmentOptional.ifPresent(deptUpdate -> {
             deptUpdate.setDepartmentParentId(Optional.ofNullable(departmentDto.getDepartmentParentId()).orElse(null));
             deptUpdate.setName(departmentDto.getName());
-            deptUpdate.setEnabled(departmentDto.getStatus());
+            deptUpdate.setEnabled(departmentDto.getEnabled());
             ref.updatedDepartment = departmentRepository.save(deptUpdate);
         });
         return ref.updatedDepartment;
     }
     
-    public void deleteDepartment(String id) {
+    public void disableDepartment(String id) {
         Optional<Department> departmentOptional = departmentRepository.findById(id);
         if (departmentOptional.isEmpty()) {
             throw new NotFoundException(String.format("Department not found with id [%s]", id));
         }
-        departmentRepository.deleteById(id);
-    }
-
-
-    public void changeDepartmentStatus(String id) {
-        Optional<Department> departmentOptional = departmentRepository.findById(id);
-        if (departmentOptional.isEmpty()) {
-            throw new NotFoundException(String.format("department not found with id [%s]", id));
-        }
-        departmentOptional.ifPresent(d-> {
-            d.setEnabled(true);
-            departmentRepository.save(d);
+        departmentOptional.ifPresent(department -> {
+            department.setEnabled(false);
+            departmentRepository.save(department);
         });
+    }
+    
+    public DepartmentDto getDepartmentById(String id) {
+        Optional<Department> departmentOptional = departmentRepository.findById(id);
+        if(!departmentOptional.isPresent()) {
+            throw new NotFoundException(String.format("Department not found with id [%s]", id));
+        }
+        return departmentOptional.map(unit -> new ModelMapper().map(unit, DepartmentDto.class))
+            .orElse(new DepartmentDto());
     }
     
     public List<DepartmentDto> getAllDepartmentList() {
@@ -109,6 +100,5 @@ public class DepartmentService {
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset());
         return new PageImpl<>(query.fetch(), pageable, query.fetchCount()) ;
-
     }
 }

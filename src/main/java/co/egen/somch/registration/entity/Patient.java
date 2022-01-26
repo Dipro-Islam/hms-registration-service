@@ -13,12 +13,12 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Table(name = "reg_user")
+@Table(name = "reg_patient")
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class User extends Auditable {
+public class Patient extends Auditable {
 	@Id
 	@GeneratedValue(generator="uuid")
 	@GenericGenerator(name = "uuid", strategy = "uuid2")
@@ -33,14 +33,7 @@ public class User extends Auditable {
 	@Column(name = "name")
 	private String name;
 	
-	@Column(name = "person_id")
-	private Long personId;
-
-	@Column(name = "status")
-	@ColumnDefault("1")
-	private Integer status;
-	
-	@OneToMany(mappedBy = "user",fetch = FetchType.LAZY)
+	@OneToMany(mappedBy = "patient",fetch = FetchType.LAZY)
 	private List<PatientRegInfo> patientRegInfoList;
 	
 	

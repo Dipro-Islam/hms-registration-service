@@ -6,7 +6,7 @@ import co.egen.somch.registration.entity.EmployeeDepartment;
 import co.egen.somch.registration.proxy.AuthorizationServiceProxyImpl;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.repository.EmployeeDepartmentRepository;
-import co.egen.somch.registration.repository.UserRepository;
+import co.egen.somch.registration.repository.PatientRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,34 +22,34 @@ import java.util.stream.Collectors;
 public class EmployeeDepartmentService {
     
     private final EntityManager entityManager;
-    private final UserRepository userRepository;
+    private final PatientRepository patientRepository;
     private final DepartmentRepository departmentRepository;
     private final EmployeeDepartmentRepository employeeDepartmentRepository;
     private final AuthorizationServiceProxyImpl authorizationServiceProxyImpl;
     
     @Autowired
     public EmployeeDepartmentService(EntityManager entityManager,
-                                     UserRepository userRepository,
+                                     PatientRepository patientRepository,
                                      DepartmentRepository departmentRepository,
                                      EmployeeDepartmentRepository employeeDepartmentRepository,
                                      AuthorizationServiceProxyImpl authorizationServiceProxyImpl) {
         this.entityManager = entityManager;
-        this.userRepository = userRepository;
+        this.patientRepository = patientRepository;
         this.departmentRepository = departmentRepository;
         this.employeeDepartmentRepository = employeeDepartmentRepository;
         this.authorizationServiceProxyImpl = authorizationServiceProxyImpl;
     }
     
     public EmployeeDepartment saveEmployeeDepartment(EmployeeDepartmentDto employeeDepartmentDto) {
-        //this.adminServiceProxyImpl.updateEmployeeDepartmentAttribute(employeeDepartmentDto.getUser());
+        //this.adminServiceProxyImpl.updateEmployeeDepartmentAttribute(employeeDepartmentDto.getPatient());
        /* EmployeeDepartment employeeDepartment = new ModelMapper().map(grantServiceUnitDto, EmployeeDepartment.class);
-        User user = null;
+        Patient user = null;
         Department department = null;
         if (Objects.nonNull(grantServiceUnitDto.getUserId())) {
             Long userId = grantServiceUnitDto.getUserId();
             user = userRepository.findById(userId).orElseThrow(()->new NotFoundException(String
-                    .format("User not found with id [%s]", userId)));
-            employeeDepartment.setUser(user);
+                    .format("Patient not found with id [%s]", userId)));
+            employeeDepartment.setPatient(user);
             employeeDepartment.setUsername(user.getUsername());
         }
         if (Objects.nonNull(grantServiceUnitDto.getDepartmentId())) {
@@ -85,12 +85,12 @@ public class EmployeeDepartmentService {
     public EmployeeDepartment updateEmployeeDepartment(String id, EmployeeDepartmentDto employeeDepartmentDto) throws Exception{
         /*EmployeeDepartment employeeDepartment = employeeDepartmentRepository.findById(id).orElseThrow(()->new Exception("Not found"));
         if (Objects.nonNull(grantServiceUnitDto.getUserId())) {
-            Optional<User> userOptional = userRepository.findById(grantServiceUnitDto.getUserId());
+            Optional<Patient> userOptional = userRepository.findById(grantServiceUnitDto.getUserId());
             if (!userOptional.isPresent()) {
                 throw new NotFoundException(String
-                        .format("User not found with id [%s]", grantServiceUnitDto.getUserId()));
+                        .format("Patient not found with id [%s]", grantServiceUnitDto.getUserId()));
             }
-            employeeDepartment.setUser(userOptional.get());
+            employeeDepartment.setPatient(userOptional.get());
             grantServiceUnitDto.setUsername(userOptional.get().getUsername());
         }
         if (Objects.nonNull(grantServiceUnitDto.getDepartmentId())) {
@@ -125,7 +125,7 @@ public class EmployeeDepartmentService {
         employeeDepartment.setServiceUnitName(grantServiceUnitDto.getServiceUnitName() != null ?
                     grantServiceUnitDto.getServiceUnitName() : null);
         return grantServiceUnitRepository.save(employeeDepartment);*/
-        //adminServiceProxyImpl.updateEmployeeDepartmentAttribute(employeeDepartment.getUser());
+        //adminServiceProxyImpl.updateEmployeeDepartmentAttribute(employeeDepartment.getPatient());
         return null;
     }
     
@@ -134,7 +134,7 @@ public class EmployeeDepartmentService {
             .findById(id)
             .orElseThrow(()->new NotFoundException(String.format("Grant service unit not found with id [%s]", id) ));
         employeeDepartment.setStatus(0);
-        //adminServiceProxyImpl.updateEmployeeDepartmentAttribute(employeeDepartment.getUser());
+        //adminServiceProxyImpl.updateEmployeeDepartmentAttribute(employeeDepartment.getPatient());
         return employeeDepartmentRepository.save(employeeDepartment);
     }
     

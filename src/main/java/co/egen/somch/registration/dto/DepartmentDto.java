@@ -12,9 +12,11 @@ import javax.validation.constraints.NotEmpty;
 public class DepartmentDto {
     
     private String id;
-    private Long departmentParentId;
+    private String departmentParentId;
+    
     @NotEmpty
     private String name;
-    private Boolean status;
+    
+    private Boolean enabled;
     
 }
