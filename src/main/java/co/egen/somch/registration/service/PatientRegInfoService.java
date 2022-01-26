@@ -1,19 +1,14 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.ObjectUtils;
-import co.egen.somch.common.utill.RandomStringGenerator;
-import co.egen.somch.registration.constant.ResourceCategoryConstant;
 import co.egen.somch.registration.dto.*;
-import co.egen.somch.registration.entity.Department;
+import co.egen.somch.registration.entity.Patient;
 import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.entity.QPatientRegInfo;
-import co.egen.somch.registration.entity.User;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.repository.LookupDetailRepository;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
-import co.egen.somch.registration.repository.UserRepository;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
@@ -23,9 +18,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.ResourceUtils;
-import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
@@ -44,29 +37,20 @@ public class PatientRegInfoService {
 
     private final EntityManager entityManager;
     private final PatientRegInfoRepository patientRegInfoRepository;
-    private final DepartmentRepository departmentRepository;
-    private final UserRepository userRepository;
-    private final LookupDetailRepository lookupDetailRepository;
 
     @Autowired
     public PatientRegInfoService(EntityManager entityManager,
-                                 PatientRegInfoRepository patientRegInfoRepository,
-                                 DepartmentRepository departmentRepository,
-                                 UserRepository userRepository,
-
-                                 LookupDetailRepository lookupDetailRepository) {
+                                 PatientRegInfoRepository patientRegInfoRepository) {
         this.entityManager = entityManager;
         this.patientRegInfoRepository = patientRegInfoRepository;
-        this.departmentRepository = departmentRepository;
-        this.userRepository = userRepository;
-        this.lookupDetailRepository = lookupDetailRepository;
     }
 
     public String saveRegistration(RegistrationDto registrationDto) {
         PatientRegInfo patientRegInfoNew = new ModelMapper().map(registrationDto, PatientRegInfo.class);
         PatientRegInfo patientRegInfo = mapRegistration(patientRegInfoNew, registrationDto);
         patientRegInfo.setEnabled(true);
-        patientRegInfo.setPatientRegId(RandomStringGenerator.registrationIdGenerator("R"));
+        //todo implement patient reg id generator algorithm
+        patientRegInfo.setPatientRegId("");
         patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
         return patientRegInfo.getPatientRegId();
     }
@@ -396,8 +380,8 @@ public class PatientRegInfoService {
         }*/
         params.put("thana", ObjectUtils.defaultIfNull(patientRegInfo.getPresentAddressThana()));
         params.put("address", ObjectUtils.defaultIfNull(patientRegInfo.getPresentAddress()));
-        getUserByRegistration(patientRegInfo).ifPresent(user -> {
-            params.put("preparedBy", user.getName());
+        getUserByRegistration(patientRegInfo).ifPresent(patient -> {
+            params.put("preparedBy", patient.getName());
         });
         //TODO userRepository findByUid using updatedby or createdby then name (DONE)
         JasperReport jasperReport = JasperCompileManager.compileReport(reportFilePath);
@@ -416,7 +400,7 @@ public class PatientRegInfoService {
         return resourceBucketService.fileUpload(file, ResourceCategoryConstant.PatientProfilePicture);
     }*/
 
-    public Optional<User> getUserByRegistration(PatientRegInfo patientRegInfo) {
+    public Optional<Patient> getUserByRegistration(PatientRegInfo patientRegInfo) {
         /*if (Objects.nonNull(patientRegInfo.getLastModifiedBy())) {
             return userRepository.findByKeycloakUserId(patientRegInfo.getLastModifiedBy());
         }
