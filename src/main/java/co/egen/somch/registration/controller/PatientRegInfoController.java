@@ -47,10 +47,9 @@ public class PatientRegInfoController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> update(
-            @PathVariable String id,
-            @Valid @RequestBody RegistrationDto registrationDto) {
+//    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<?> update(@PathVariable String id,
+                                    @Valid @RequestBody RegistrationDto registrationDto) {
         try {
             patientRegInfoService.updateRegistration(id, registrationDto);
             return responseFactory.updateResponse("updated successfully", id);
@@ -58,6 +57,7 @@ public class PatientRegInfoController {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
+            e.printStackTrace();
             log.error("Error in update patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }

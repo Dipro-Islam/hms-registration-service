@@ -1,21 +1,21 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.ObjectUtils;
 import co.egen.somch.registration.dto.*;
 import co.egen.somch.registration.entity.Patient;
 import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.entity.QPatientRegInfo;
-import co.egen.somch.registration.repository.DepartmentRepository;
-import co.egen.somch.registration.repository.LookupDetailRepository;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.*;
 import org.apache.commons.lang.StringUtils;
 import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ResourceUtils;
@@ -33,17 +33,12 @@ import java.util.stream.Collectors;
 
 @Service
 @Slf4j
+@AllArgsConstructor
 public class PatientRegInfoService {
 
     private final EntityManager entityManager;
     private final PatientRegInfoRepository patientRegInfoRepository;
-
-    @Autowired
-    public PatientRegInfoService(EntityManager entityManager,
-                                 PatientRegInfoRepository patientRegInfoRepository) {
-        this.entityManager = entityManager;
-        this.patientRegInfoRepository = patientRegInfoRepository;
-    }
+    private final EntityValidationService entityValidationService;
 
     public String saveRegistration(RegistrationDto registrationDto) {
         PatientRegInfo patientRegInfoNew = new ModelMapper().map(registrationDto, PatientRegInfo.class);
@@ -57,7 +52,7 @@ public class PatientRegInfoService {
 
     public void updateRegistration(String uid, RegistrationDto registrationDto) {
         Objects.requireNonNull(registrationDto);
-        PatientRegInfo patientRegInfo = validateRegistrationByUid(uid);
+        PatientRegInfo patientRegInfo = entityValidationService.validateRegistrationById(uid);
         registrationDto.setId(patientRegInfo.getId());
         patientRegInfo = mapRegistration(patientRegInfo, registrationDto);
         patientRegInfo.setPatientRegId(uid);
@@ -87,19 +82,46 @@ public class PatientRegInfoService {
     }
 
     public RegistrationDto getRegistration(String id) {
-        Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findById(id);
-        if (!registrationOptional.isPresent()) {
-            throw new NotFoundException(String.format("Patient registration not found with id [%s]", id));
-        }
-        return getRegistrationDto(registrationOptional.get());
+
+        var patientRegInfo = entityValidationService.validateRegistrationById(id);
+
+        var registrationBasicDto = new RegistrationBasicDto();
+        BeanUtils.copyProperties(patientRegInfo, registrationBasicDto);
+        registrationBasicDto.setBloodGroup(patientRegInfo.getBloodGroupName());
+        registrationBasicDto.setMaritalStatus(patientRegInfo.getMaritalStatusName());
+        registrationBasicDto.setDob(DateUtility.formatDateSql(patientRegInfo.getDob()));
+
+        var registrationOtherDto = new RegistrationOtherDto();
+        BeanUtils.copyProperties(patientRegInfo, registrationOtherDto);
+        registrationOtherDto.setNationality(patientRegInfo.getNationalityName());
+        registrationOtherDto.setReligion(patientRegInfo.getReligionName());
+
+        var registrationCoDto = new RegistrationCoDto();
+        BeanUtils.copyProperties(patientRegInfo, registrationCoDto);
+
+        var registrationContactDto = new RegistrationContactDto();
+        BeanUtils.copyProperties(patientRegInfo, registrationContactDto);
+
+        var registrationEmergencyContactDto = new RegistrationEmergencyContactDto();
+        BeanUtils.copyProperties(patientRegInfo, registrationEmergencyContactDto);
+        registrationEmergencyContactDto.setContactName(patientRegInfo.getEmergencyContractName());
+        registrationEmergencyContactDto.setAddress(patientRegInfo.getEmergencyContractAddress());
+        registrationEmergencyContactDto.setRelationship(patientRegInfo.getEmergencyContractRelationship());
+        registrationEmergencyContactDto.setPhoneNumber(patientRegInfo.getEmergencyContractPhoneNumber());
+
+
+        return RegistrationDto.builder()
+                .id(id)
+                .registrationBasicDto(registrationBasicDto)
+                .registrationOtherDto(registrationOtherDto)
+                .registrationCoDto(registrationCoDto)
+                .registrationContactDto(registrationContactDto)
+                .registrationEmergencyContactDto(registrationEmergencyContactDto)
+                .enabled(patientRegInfo.getEnabled())
+                .build();
     }
 
     public RegistrationDto getRegistrationByPatientUid(String uid) {
-        /*Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findByPatientUid(uid);
-        if (!registrationOptional.isPresent()) {
-            throw new NotFoundException(String.format("Patient registration not found with uid [%s]", uid));
-        }
-        return getRegistrationDto(registrationOptional.get());*/
 
         return null;
     }
@@ -215,15 +237,28 @@ public class PatientRegInfoService {
                     registrationDto.getRegistrationBasicDto().getPatientName()));
             patientRegInfo.setPatientRegId(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationBasicDto().getPatientUid()));
-            patientRegInfo.setDob(LocalDate.parse(registrationDto.getRegistrationBasicDto().getDob()));
+            patientRegInfo.setDob(ObjectUtils.defaultIfNull(
+                    LocalDate.parse(registrationDto.getRegistrationBasicDto().getDob())));
             patientRegInfo.setAge(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationBasicDto().getAge()));
+            patientRegInfo.setGenderId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationBasicDto().getGenderId()));
+            patientRegInfo.setGenderName(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationBasicDto().getGenderName()));
+            patientRegInfo.setBloodGroupName(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationBasicDto().getBloodGroup()));
+            patientRegInfo.setNationalId(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationBasicDto().getNationalId()));
+            patientRegInfo.setMaritalStatusName(ObjectUtils.defaultIfNull(
+                    registrationDto.getRegistrationBasicDto().getMaritalStatus()));
+            patientRegInfo.setRegistrationDate(Objects.requireNonNullElse(registrationDto
+                    .getRegistrationBasicDto().getRegistrationDate(), LocalDate.now()));
         }
 
         if (Objects.nonNull(registrationDto.getRegistrationOtherDto())) {
-            patientRegInfo.setNationalId(ObjectUtils.defaultIfNull(
+            patientRegInfo.setNationalityName(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationOtherDto().getNationality()));
-            patientRegInfo.setReligionId(ObjectUtils.defaultIfNull(
+            patientRegInfo.setReligionName(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationOtherDto().getReligion()));
             patientRegInfo.setIdentityMark(ObjectUtils.defaultIfNull(
                     registrationDto.getRegistrationOtherDto().getIdentityMark()));
@@ -302,7 +337,7 @@ public class PatientRegInfoService {
         RegistrationBasicDto registrationBasicDto = new RegistrationBasicDto();
         registrationBasicDto.setPatientName(reg.getPatientName());
         registrationBasicDto.setPatientUid(reg.getPatientRegId());
-        registrationBasicDto.setDob("dd/MM/yyyy");
+        registrationBasicDto.setDob(DateUtility.formatDateSql(reg.getDob()));
         registrationBasicDto.setAge(ObjectUtils.defaultIfNull(reg.getAge()));
 
         RegistrationOtherDto registrationOtherDto = new RegistrationOtherDto();
