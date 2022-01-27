@@ -4,6 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.dto.EmployeeDto;
 import co.egen.somch.registration.service.EmployeeService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -12,58 +13,53 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/employee", produces = {"application/json"})
 @Slf4j
+@RequiredArgsConstructor
 public class EmployeeController {
-    
+
     private final EmployeeService employeeService;
     private final ApiResponseEntityFactory responseFactory;
-    
-    @Autowired
-    public EmployeeController(
-        EmployeeService employeeService,
-        ApiResponseEntityFactory responseFactory) {
-        this.employeeService = employeeService;
-        this.responseFactory = responseFactory;
-    }
-    
+
     @PostMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
+    //@PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> save(@Valid @RequestBody EmployeeDto employeeDto) {
         try {
-            employeeService.saveEmployee(employeeDto);
-            return responseFactory.saveResponse("employee save success");
+            return responseFactory.saveResponse("employee save success",
+                employeeService.saveEmployee(employeeDto));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            e.printStackTrace();
             log.error("Error in employee save {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
-    
+
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
+    //@PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> update(@PathVariable("id") String id,
                                     @Valid @RequestBody EmployeeDto employeeDto) {
         try {
-            employeeService.updateEmployee(id, employeeDto);
-            return responseFactory.updateResponse("employee updated success");
+            return responseFactory.updateResponse("employee updated success",
+                employeeService.updateEmployee(id, employeeDto));
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            e.printStackTrace();
             log.error("Error in employee update {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
-    
+
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
+    //@PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
         try {
-            employeeService.changeEmployeeStatus(id);
+            employeeService.disableEmployee(id);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
@@ -73,9 +69,9 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error", e);
         }
     }
-    
+
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
+    //@PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(employeeService.getEmployeeById(id));
@@ -87,9 +83,26 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error", e);
         }
     }
-    
-    @PostMapping("/search")
-    @PreAuthorize("hasAnyRole('system-admin')")
+
+    @GetMapping()
+    public ResponseEntity<?> getAllEmployee(@RequestParam(required = false) String searchTerm,
+                                            @RequestParam(required = false) Integer page,
+                                            @RequestParam(required = false) Integer size) {
+        try {
+            if(Objects.nonNull(page)) {
+                return responseFactory.getResponse(employeeService.getAllEmployeePage(searchTerm, page, size));
+            } else {
+                return responseFactory.getResponse(employeeService.getAllEmployeeList());
+            }
+        } catch (Exception e) {
+            log.error("Error in getting active Employee list {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
+
+/*    @PostMapping("/search")
+    //@PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getEmployee(
         @RequestParam String departmentId,
         @RequestParam String jobTitle,
@@ -105,8 +118,9 @@ public class EmployeeController {
             log.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
-    }
-    
+    }*/
+
+
     /*@PostMapping("/setup/employee-profile-image")
     @PreAuthorize("hasRole('ROLE_VIEW_EMPLOYEE')")
     public ResponseEntity<?> employeeProfileImageSave(
