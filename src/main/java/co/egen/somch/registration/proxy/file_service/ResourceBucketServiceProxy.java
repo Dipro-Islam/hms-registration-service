@@ -1,4 +1,4 @@
-package co.egen.somch.registration.proxy;
+package co.egen.somch.registration.proxy.file_service;
 
 import co.egen.somch.common.dto.FileInfoDto;
 import org.springframework.cloud.openfeign.FeignClient;

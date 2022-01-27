@@ -3,7 +3,7 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.dto.EmployeeDepartmentDto;
-import co.egen.somch.registration.proxy.AuthorizationServiceProxyImpl;
+import co.egen.somch.registration.proxy.authorization_service.AuthorizationServiceProxyImpl;
 import co.egen.somch.registration.service.EmployeeDepartmentService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;

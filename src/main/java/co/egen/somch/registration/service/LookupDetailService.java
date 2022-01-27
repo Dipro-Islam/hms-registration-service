@@ -5,7 +5,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.ObjectUtils;
 import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.entity.LookupDetail;
-import co.egen.somch.registration.proxy.AuthorizationServiceProxy;
+import co.egen.somch.registration.proxy.authorization_service.AuthorizationServiceProxy;
 import co.egen.somch.registration.repository.LookupDetailRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
