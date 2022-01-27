@@ -20,7 +20,7 @@ public class RegistrationDto {
     private RegistrationCoDto registrationCoDto;
     private RegistrationContactDto registrationContactDto;
     private RegistrationEmergencyContactDto registrationEmergencyContactDto;
-    private Integer status;
+    private Boolean enabled;
     
 
 }
