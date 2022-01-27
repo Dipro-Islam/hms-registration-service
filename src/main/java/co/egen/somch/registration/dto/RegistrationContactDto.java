@@ -11,7 +11,6 @@ public class RegistrationContactDto {
 
     private String phoneNumber;
     private String email;
-    private String passportNo;
     private Long presentDivisionId;
     private Long presentDistrictId;
     private Long presentUpazilaId;

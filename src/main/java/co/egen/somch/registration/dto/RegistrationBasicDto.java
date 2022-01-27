@@ -6,6 +6,7 @@ import lombok.ToString;
 
 import javax.validation.constraints.*;
 import java.math.BigInteger;
+import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -39,7 +40,7 @@ public class RegistrationBasicDto {
 
     private String registrationType;
 
-    private String registrationDate;
+    private LocalDate registrationDate;
 
     private String departmentId;
     private String departmentName;
