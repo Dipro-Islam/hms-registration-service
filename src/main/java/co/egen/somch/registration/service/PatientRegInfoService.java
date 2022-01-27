@@ -38,7 +38,6 @@ public class PatientRegInfoService {
 
     private final EntityManager entityManager;
     private final PatientRegInfoRepository patientRegInfoRepository;
-    private final EntityValidationService entityValidationService;
 
     public String saveRegistration(RegistrationDto registrationDto) {
         PatientRegInfo patientRegInfoNew = new ModelMapper().map(registrationDto, PatientRegInfo.class);
@@ -52,7 +51,7 @@ public class PatientRegInfoService {
 
     public void updateRegistration(String uid, RegistrationDto registrationDto) {
         Objects.requireNonNull(registrationDto);
-        PatientRegInfo patientRegInfo = entityValidationService.validateRegistrationById(uid);
+        PatientRegInfo patientRegInfo = validateRegistrationById(uid);
         registrationDto.setId(patientRegInfo.getId());
         patientRegInfo = mapRegistration(patientRegInfo, registrationDto);
         patientRegInfo.setPatientRegId(uid);
@@ -83,13 +82,13 @@ public class PatientRegInfoService {
 
     public RegistrationDto getRegistration(String id) {
 
-        var patientRegInfo = entityValidationService.validateRegistrationById(id);
+        var patientRegInfo = validateRegistrationById(id);
 
         var registrationBasicDto = new RegistrationBasicDto();
         BeanUtils.copyProperties(patientRegInfo, registrationBasicDto);
         registrationBasicDto.setBloodGroup(patientRegInfo.getBloodGroupName());
         registrationBasicDto.setMaritalStatus(patientRegInfo.getMaritalStatusName());
-        registrationBasicDto.setDob(DateUtility.formatDateSql(patientRegInfo.getDob()));
+        registrationBasicDto.setDob(DateUtility.getStringFromDate(patientRegInfo.getDob(),"yyyy-MM-dd"));
 
         var registrationOtherDto = new RegistrationOtherDto();
         BeanUtils.copyProperties(patientRegInfo, registrationOtherDto);
@@ -337,7 +336,7 @@ public class PatientRegInfoService {
         RegistrationBasicDto registrationBasicDto = new RegistrationBasicDto();
         registrationBasicDto.setPatientName(reg.getPatientName());
         registrationBasicDto.setPatientUid(reg.getPatientRegId());
-        registrationBasicDto.setDob(DateUtility.formatDateSql(reg.getDob()));
+        registrationBasicDto.setDob(DateUtility.getStringFromDate(reg.getDob(),"yyyy-MM-dd"));
         registrationBasicDto.setAge(ObjectUtils.defaultIfNull(reg.getAge()));
 
         RegistrationOtherDto registrationOtherDto = new RegistrationOtherDto();
@@ -454,4 +453,11 @@ public class PatientRegInfoService {
         return resourceBucketService.getFile(patientRegInfo.getProfileImageFileId(),
                                              ResourceCategoryConstant.PatientProfilePicture);
     }*/
+    
+    
+    public PatientRegInfo validateRegistrationById(String id) {
+        return patientRegInfoRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException(String
+                                                         .format("Patient registration not found with id [%s]", id)));
+    }
 }
