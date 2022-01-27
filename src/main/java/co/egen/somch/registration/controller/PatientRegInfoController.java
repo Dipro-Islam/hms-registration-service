@@ -2,8 +2,10 @@ package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.dto.EmergencyDTO;
 import co.egen.somch.registration.dto.RegistrationDto;
 import co.egen.somch.registration.dto.RegistrationSearchDto;
+import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.service.PatientRegInfoService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -249,11 +251,11 @@ public class PatientRegInfoController {
     }*/
 
     @PostMapping("/emergency-registration")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> saveRegistration(@Valid @RequestBody RegistrationDto registrationDto) {
+//    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<?> emergencyRegistration(@RequestBody EmergencyDTO emergencyDTO) {
         try {
-            String uid = patientRegInfoService.saveRegistration(registrationDto);
-            return responseFactory.saveResponse(uid);
+            PatientRegInfo patientRegInfo = patientRegInfoService.emergencyRegistration(emergencyDTO);
+            return responseFactory.saveResponse(String.format("Emergency patient registration successfully with id {}", patientRegInfo.getId()));
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in saving emergency registration {}", e.getMessage());
@@ -261,4 +263,22 @@ public class PatientRegInfoController {
         }
 
     }
+
+    @GetMapping("/emergency-list")
+//    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<?> getAllEmergencyList() {
+        try {
+            return responseFactory.getResponse(patientRegInfoService.getAllEmergencyList());
+        } catch (Exception ex) {
+            log.error("Error in saving emergency registration {}", ex.getMessage());
+            return responseFactory.errorResponse("Error", ex);
+        }
+    }
+
+    @PostMapping("/search-emergency-list") // parameter may more than one
+    public ResponseEntity<?> searchingToEmergencyList() {
+        return null;
+    }
+
+
 }
