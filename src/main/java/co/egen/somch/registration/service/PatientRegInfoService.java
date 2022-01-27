@@ -1,8 +1,8 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.ObjectUtils;
+import co.egen.somch.registration.config.AutoGenerator;
 import co.egen.somch.registration.dto.*;
 import co.egen.somch.registration.entity.Patient;
 import co.egen.somch.registration.entity.PatientRegInfo;
@@ -10,7 +10,7 @@ import co.egen.somch.registration.entity.QPatientRegInfo;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
-import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.*;
 import org.apache.commons.lang.StringUtils;
@@ -33,11 +33,12 @@ import java.util.stream.Collectors;
 
 @Service
 @Slf4j
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class PatientRegInfoService {
 
     private final EntityManager entityManager;
     private final PatientRegInfoRepository patientRegInfoRepository;
+    private final EntityValidationService entityValidationService;
 
     public String saveRegistration(RegistrationDto registrationDto) {
         PatientRegInfo patientRegInfoNew = new ModelMapper().map(registrationDto, PatientRegInfo.class);
@@ -51,7 +52,7 @@ public class PatientRegInfoService {
 
     public void updateRegistration(String uid, RegistrationDto registrationDto) {
         Objects.requireNonNull(registrationDto);
-        PatientRegInfo patientRegInfo = validateRegistrationById(uid);
+        PatientRegInfo patientRegInfo = entityValidationService.validateRegistrationById(uid);
         registrationDto.setId(patientRegInfo.getId());
         patientRegInfo = mapRegistration(patientRegInfo, registrationDto);
         patientRegInfo.setPatientRegId(uid);
@@ -82,14 +83,13 @@ public class PatientRegInfoService {
 
     public RegistrationDto getRegistration(String id) {
 
-        var patientRegInfo = validateRegistrationById(id);
+        var patientRegInfo = entityValidationService.validateRegistrationById(id);
 
         var registrationBasicDto = new RegistrationBasicDto();
         BeanUtils.copyProperties(patientRegInfo, registrationBasicDto);
         registrationBasicDto.setBloodGroup(patientRegInfo.getBloodGroupName());
         registrationBasicDto.setMaritalStatus(patientRegInfo.getMaritalStatusName());
         registrationBasicDto.setDob(DateUtility.getStringFromDate(patientRegInfo.getDob(),"yyyy-MM-dd"));
-
         var registrationOtherDto = new RegistrationOtherDto();
         BeanUtils.copyProperties(patientRegInfo, registrationOtherDto);
         registrationOtherDto.setNationality(patientRegInfo.getNationalityName());
@@ -145,8 +145,8 @@ public class PatientRegInfoService {
         if (!StringUtils.isEmpty(regStartDate) && !StringUtils.isEmpty(regEndDate)) {
             //todo: need to use co.egen.somch.common.utill functions for Localdate
             whereCondition.or(qPatientRegInfo.createdDate.between(
-                LocalDateTime.of(LocalDate.parse(regStartDate), LocalTime.parse("00:00:00")),
-                LocalDateTime.of(LocalDate.parse(regEndDate), LocalTime.parse("23:59:59"))));
+                    LocalDateTime.of(LocalDate.parse(regStartDate), LocalTime.parse("00:00:00")),
+                    LocalDateTime.of(LocalDate.parse(regEndDate), LocalTime.parse("23:59:59"))));
         }
         if (!StringUtils.isEmpty(regNo)) {
             whereCondition.and(qPatientRegInfo.patientRegId.like("%" + regNo + "%"));
@@ -178,9 +178,9 @@ public class PatientRegInfoService {
         if (!StringUtils.isEmpty(searchDto.getStartDate())
                 && !StringUtils.isEmpty(searchDto.getEndDate())) {
             //todo: need to use co.egen.somch.common.utill functions for date
-           whereCondition.or(qPatientRegInfo.createdDate.between(
-               LocalDateTime.of(LocalDate.parse(searchDto.getStartDate()), LocalTime.parse("00:00:00")),
-               LocalDateTime.of(LocalDate.parse(searchDto.getEndDate()), LocalTime.parse("23:59:59"))));
+            whereCondition.or(qPatientRegInfo.createdDate.between(
+                    LocalDateTime.of(LocalDate.parse(searchDto.getStartDate()), LocalTime.parse("00:00:00")),
+                    LocalDateTime.of(LocalDate.parse(searchDto.getEndDate()), LocalTime.parse("23:59:59"))));
         }
         if (!StringUtils.isEmpty(searchDto.getRegistrationNo())) {
             whereCondition.and(qPatientRegInfo.patientRegId.containsIgnoreCase(searchDto.getRegistrationNo()));
@@ -389,7 +389,7 @@ public class PatientRegInfoService {
 
     public byte[] generateRegistrationSlip(String uid) throws JRException, IOException {
         String reportFilePath = ResourceUtils
-            .getFile("classpath:opd/RegistrationPrintSlip.jrxml").getAbsolutePath();
+                .getFile("classpath:opd/RegistrationPrintSlip.jrxml").getAbsolutePath();
         String logoPath = ResourceUtils.getFile("classpath:opd/logo_somch.png")
                 .getAbsolutePath();
         PatientRegInfo patientRegInfo = validateRegistrationByUid(uid);
@@ -453,7 +453,66 @@ public class PatientRegInfoService {
         return resourceBucketService.getFile(patientRegInfo.getProfileImageFileId(),
                                              ResourceCategoryConstant.PatientProfilePicture);
     }*/
-    
+
+    public PatientRegInfo emergencyRegistration(EmergencyDTO emergencyDTO) {
+        PatientRegInfo patientRegInfo = null;
+        if (emergencyDTO.getId() == null || emergencyDTO.getId().equals("")) {
+            /*new record insert for new patient*/
+            patientRegInfo = new PatientRegInfo();
+            patientRegInfo.setPatientRegId(AutoGenerator.autoGeneratedPatientNumber());
+        } else {
+            /*update patient record*/
+            patientRegInfo = patientRegInfoRepository.findById(emergencyDTO.getId()).get();
+        }
+        patientRegInfo.setPatientName(emergencyDTO.getPatientName());
+        patientRegInfo.setDob(LocalDate.now());
+        patientRegInfo.setAge(emergencyDTO.getAge());
+        patientRegInfo.setGenderName(emergencyDTO.getGenderName());
+        patientRegInfo.setBloodGroupName(emergencyDTO.getBloodGroupName());
+        patientRegInfo.setNationalId(emergencyDTO.getNationalId());
+        patientRegInfo.setMaritalStatusName(emergencyDTO.getMaritalStatusName());
+        patientRegInfo.setPhoneNumber(emergencyDTO.getPhoneNumber());
+        patientRegInfo.setPresentAddressDistrict(emergencyDTO.getPresentAddressDistrict());
+        patientRegInfo.setPresentAddress(emergencyDTO.getPresentAddress());
+        patientRegInfo.setPermanentDistrictId(emergencyDTO.getPermanentDistrict());
+        patientRegInfo.setPermanentAddress(emergencyDTO.getPermanentAddress());
+        patientRegInfoRepository.save(patientRegInfo);
+        return patientRegInfo;
+    }
+
+    public List<EmergencyDTO> getAllEmergencyList() { // It need to be Pagination
+        List<PatientRegInfo> patientRegInfoList = patientRegInfoRepository.findAll();
+        List<EmergencyDTO> emergencyDTOList = patientRegInfoList.stream().map(PatientRegInfoService::emergencyDTO).collect(Collectors.toList());
+        return emergencyDTOList;
+    }
+
+    public List<EmergencyDTO> searchingToEmergencyList() {
+        return null;
+    }
+
+
+    public static  EmergencyDTO emergencyDTO(PatientRegInfo patientRegInfo) {
+//        ModelMapper modelMapper = new ModelMapper();
+//        return modelMapper.map(patientRegInfo, EmergencyDTO.class);
+
+        EmergencyDTO emergencyDTO = new EmergencyDTO();
+        emergencyDTO.setId(patientRegInfo.getId());
+        emergencyDTO.setPatientRegId(patientRegInfo.getPatientRegId());
+        emergencyDTO.setPatientName(patientRegInfo.getPatientName());
+        emergencyDTO.setDob(patientRegInfo.getDob().toString());
+        emergencyDTO.setAge(patientRegInfo.getAge());
+        emergencyDTO.setGenderName(patientRegInfo.getGenderName());
+        emergencyDTO.setBloodGroupName(patientRegInfo.getBloodGroupName());
+        emergencyDTO.setNationalId(patientRegInfo.getNationalId());
+        emergencyDTO.setMaritalStatusName(patientRegInfo.getMaritalStatusName());
+        emergencyDTO.setPhoneNumber(patientRegInfo.getPhoneNumber());
+        emergencyDTO.setPresentAddressDistrict(patientRegInfo.getPresentAddressDistrict());
+        emergencyDTO.setPresentAddress(patientRegInfo.getPresentAddress());
+        emergencyDTO.setPermanentDistrict(patientRegInfo.getPermanentDistrictId());
+        emergencyDTO.setPermanentAddress(patientRegInfo.getPermanentAddress());
+        return emergencyDTO;
+    }
+
     
     public PatientRegInfo validateRegistrationById(String id) {
         return patientRegInfoRepository.findById(id)
