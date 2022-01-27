@@ -4,7 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.dto.EmployeeRoomDto;
 import co.egen.somch.registration.entity.EmployeeRoom;
-import co.egen.somch.registration.proxy.AuthorizationServiceProxyImpl;
+import co.egen.somch.registration.proxy.authorization_service.AuthorizationServiceProxyImpl;
 import co.egen.somch.registration.service.EmployeeRoomService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;

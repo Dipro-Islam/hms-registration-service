@@ -25,8 +25,18 @@ public class LookupEnumController {
         this.responseFactory = responseFactory;
     }
     
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getById() {
+        try {
+            return responseFactory.getResponse(lookupEnumService.getAllLookupEnum());
+        } catch (Exception e) {
+            log.error("Error in lookup enum {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+    
     @GetMapping()
-    public ResponseEntity<?> getAllActive() {
+    public ResponseEntity<?> getAll() {
         try {
             return responseFactory.getResponse(lookupEnumService.getAllLookupEnum());
         } catch (Exception e) {

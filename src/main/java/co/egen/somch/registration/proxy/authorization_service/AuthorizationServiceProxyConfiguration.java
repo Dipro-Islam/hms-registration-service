@@ -1,4 +1,4 @@
-package co.egen.somch.registration.proxy;
+package co.egen.somch.registration.proxy.authorization_service;
 
 import co.egen.somch.common.interceptor.AuthInterceptor;
 import org.springframework.context.annotation.Bean;

@@ -89,8 +89,7 @@ public class PatientRegInfoService {
         BeanUtils.copyProperties(patientRegInfo, registrationBasicDto);
         registrationBasicDto.setBloodGroup(patientRegInfo.getBloodGroupName());
         registrationBasicDto.setMaritalStatus(patientRegInfo.getMaritalStatusName());
-//        registrationBasicDto.setDob(DateUtility.formatDateSql(patientRegInfo.getDob()));
-
+        registrationBasicDto.setDob(DateUtility.getStringFromDate(patientRegInfo.getDob(),"yyyy-MM-dd"));
         var registrationOtherDto = new RegistrationOtherDto();
         BeanUtils.copyProperties(patientRegInfo, registrationOtherDto);
         registrationOtherDto.setNationality(patientRegInfo.getNationalityName());
@@ -337,7 +336,7 @@ public class PatientRegInfoService {
         RegistrationBasicDto registrationBasicDto = new RegistrationBasicDto();
         registrationBasicDto.setPatientName(reg.getPatientName());
         registrationBasicDto.setPatientUid(reg.getPatientRegId());
-//        registrationBasicDto.setDob(DateUtility.formatDateSql(reg.getDob()));
+        registrationBasicDto.setDob(DateUtility.getStringFromDate(reg.getDob(),"yyyy-MM-dd"));
         registrationBasicDto.setAge(ObjectUtils.defaultIfNull(reg.getAge()));
 
         RegistrationOtherDto registrationOtherDto = new RegistrationOtherDto();
@@ -514,4 +513,10 @@ public class PatientRegInfoService {
         return emergencyDTO;
     }
 
+    
+    public PatientRegInfo validateRegistrationById(String id) {
+        return patientRegInfoRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException(String
+                                                         .format("Patient registration not found with id [%s]", id)));
+    }
 }

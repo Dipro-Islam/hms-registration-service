@@ -3,7 +3,7 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.dto.EmployeeDepartmentDto;
 import co.egen.somch.registration.entity.EmployeeDepartment;
-import co.egen.somch.registration.proxy.AuthorizationServiceProxyImpl;
+import co.egen.somch.registration.proxy.authorization_service.AuthorizationServiceProxyImpl;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.repository.EmployeeDepartmentRepository;
 import co.egen.somch.registration.repository.PatientRepository;

@@ -20,10 +20,6 @@ keycloak:
     secret: GTiXng4w6246mkzS3Pc8kswQwS4Tior3
   ssl-required: none
 
-kc-admin:
-  username: system-admin-shaiful
-  password: 123456
-
 ########################################################
 #         JPA Properties                               #
 ########################################################
