@@ -2,7 +2,6 @@ package co.egen.somch.registration.dto;
 
 import lombok.*;
 import lombok.experimental.Accessors;
-import javax.validation.constraints.NotBlank;
 
 
 @Getter
@@ -14,7 +13,6 @@ import javax.validation.constraints.NotBlank;
 public class RoomDto {
     
     private String id;
-    @NotBlank
     private String name;
     private String description;
     private Integer capacity;

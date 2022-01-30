@@ -2,7 +2,7 @@
 ###
 POST http://localhost:9014/api/v1/registration/room
 Content-Type: application/json
-#Authorization: Bearer {{access_token}}
+Authorization: Bearer {{access_token}}
 
 {
   "name": "room-101",
@@ -15,7 +15,7 @@ Content-Type: application/json
 ######
 PUT http://localhost:9014/api/v1/registration/room/de8e5db6-ed7a-4479-b0c4-f9d10671c74b
 Content-Type: application/json
-#Authorization: Bearer {{my_jwt}}
+Authorization: Bearer {{access_token}}
 
 {
   "id": "de8e5db6-ed7a-4479-b0c4-f9d10671c74b",
@@ -29,17 +29,23 @@ Content-Type: application/json
 #####
 DELETE http://localhost:9014/api/v1/registration/room/de8e5db6-ed7a-4479-b0c4-f9d10671c74b
 Content-Type: application/json
-#Authorization: Bearer {{my_jwt}}
+Authorization: Bearer {{access_token}}
 ####
 
 ###
 GET http://localhost:9014/api/v1/registration/room/de8e5db6-ed7a-4479-b0c4-f9d10671c74b
 Content-Type: application/json
-#Authorization: Bearer {{my_jwt}}
+Authorization: Bearer {{access_token}}
+####
+
+###
+GET http://localhost:9014/api/v1/registration/room?page=0&size=1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 ####
 
 ###
 GET http://localhost:9014/api/v1/registration/room
 Content-Type: application/json
-#Authorization: Bearer {{my_jwt}}
+Authorization: Bearer {{access_token}}
 ####

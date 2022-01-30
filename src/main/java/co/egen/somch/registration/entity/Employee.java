@@ -2,6 +2,7 @@ package co.egen.somch.registration.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -17,6 +18,7 @@ import java.util.List;
 })
 @Getter
 @Setter
+@NoArgsConstructor
 public class Employee extends Auditable {
 
     @Id
@@ -336,7 +338,8 @@ public class Employee extends Auditable {
     
     @OneToMany(mappedBy = "employee",fetch = FetchType.LAZY)
     private List<EmployeeRoom> employeeRoomList;
-    
-    
-    
+
+    public Employee(String id) {
+        this.id = id;
+    }
 }
