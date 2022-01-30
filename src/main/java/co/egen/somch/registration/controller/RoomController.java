@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -29,7 +30,7 @@ public class RoomController {
     }
     
     @PostMapping()
-    //@PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> save(@Valid @RequestBody RoomDto roomDto) {
         try {
             return responseFactory.saveResponse("room save success", roomService.saveRoom(roomDto));
@@ -43,7 +44,7 @@ public class RoomController {
     }
     
     @PutMapping("/{id}")
-    //@PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> updateRoom(
         @PathVariable("id") String id,
         @Valid @RequestBody RoomDto roomDto) {
@@ -61,13 +62,13 @@ public class RoomController {
     }
     
     @DeleteMapping("/{id}")
-    //@PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
         try {
             roomService.disableRoom(id);
             return responseFactory.success("Successfully Deleted", HttpStatus.OK);
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in room delete {}", e.getMessage());
@@ -76,11 +77,13 @@ public class RoomController {
     }
     
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getById(@PathVariable("id") String id) {
         try {
+            log.info("getById {}", id);
             return responseFactory.getResponse(roomService.getRoomById(id));
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in getting room info by id {}", e.getMessage());
@@ -89,6 +92,7 @@ public class RoomController {
     }
     
     @GetMapping()
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getAllRoom(@RequestParam(required = false) String searchTerm,
                                       @RequestParam(required = false) Integer page,
                                       @RequestParam(required = false) Integer size) {

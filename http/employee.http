@@ -2,7 +2,7 @@
 ###
 POST http://localhost:9014/api/v1/registration/employee
 Content-Type: application/json
-#Authorization: Bearer {{access_token}}
+Authorization: Bearer {{access_token}}
 
 {
   "username": "emp101",
@@ -21,7 +21,7 @@ Content-Type: application/json
 ######
 PUT http://localhost:9014/api/v1/registration/employee/0a65e4f9-59ec-446a-ae0a-eb9c59869b46
 Content-Type: application/json
-#Authorization: Bearer {{my_jwt}}
+Authorization: Bearer {{access_token}}
 
 {
   "id": "0a65e4f9-59ec-446a-ae0a-eb9c59869b46",
@@ -40,17 +40,23 @@ Content-Type: application/json
 #####
 DELETE http://localhost:9014/api/v1/registration/employee/0a65e4f9-59ec-446a-ae0a-eb9c59869b46
 Content-Type: application/json
-#Authorization: Bearer {{my_jwt}}
+Authorization: Bearer {{access_token}}
 ####
 
 ###
 GET http://localhost:9014/api/v1/registration/employee/0a65e4f9-59ec-446a-ae0a-eb9c59869b46
 Content-Type: application/json
-#Authorization: Bearer {{my_jwt}}
+Authorization: Bearer {{access_token}}
 ####
 
 ###
 GET http://localhost:9014/api/v1/registration/employee?page=0&size=10
 Content-Type: application/json
-#Authorization: Bearer {{my_jwt}}
+Authorization: Bearer {{access_token}}
+####
+
+###
+GET http://localhost:9014/api/v1/registration/employee
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 ####

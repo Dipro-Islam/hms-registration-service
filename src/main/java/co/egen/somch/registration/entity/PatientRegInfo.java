@@ -24,12 +24,13 @@ public class PatientRegInfo extends Auditable {
     
     @Column(name = "patientRegId")
     private String patientRegId;
+
+    @Column(name = "registration_date")
+    private LocalDate registrationDate;
     
     @Column(name = "patient_name")
     private String patientName;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    @JsonFormat(pattern = "yyyy-MM-dd")
     @Column(name = "dob")
     private LocalDate dob;
     

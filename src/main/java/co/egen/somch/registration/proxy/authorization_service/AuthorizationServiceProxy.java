@@ -1,4 +1,4 @@
-package co.egen.somch.registration.proxy;
+package co.egen.somch.registration.proxy.authorization_service;
 
 import co.egen.somch.registration.dto.EmployeeAclDto;
 import co.egen.somch.registration.dto.EmployeeAttributeDto;

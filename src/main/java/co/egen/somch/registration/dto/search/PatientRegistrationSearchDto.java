@@ -1,22 +1,19 @@
-package co.egen.somch.registration.dto;
+package co.egen.somch.registration.dto.search;
 
 import lombok.Data;
-import lombok.ToString;
+
+import java.time.LocalDate;
 
 @Data
-@ToString
-public class RegistrationSearchDto {
+public class PatientRegistrationSearchDto {
 
-    private String startDate;
-    private String endDate;
+    private LocalDate startDate;
+    private LocalDate endDate;
     private String registrationNo;
     private String phone;
     private String bloodGroup;
-    private String departmentId;
     private String nid;
     private String searchTerm;
     private int page = 0;
     private int size = 10;
-
-
 }

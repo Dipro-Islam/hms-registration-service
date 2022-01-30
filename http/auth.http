@@ -11,10 +11,5 @@ Content-Type: application/json
  client.global.set("refresh_token", response.body.data.refresh_token);  %}
 
 
-####
-###
-GET http://localhost:9014/api/v1/registration/department
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
 
 

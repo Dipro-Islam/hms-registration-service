@@ -1,0 +1,15 @@
+
+
+### Search registration
+POST http://localhost:9014/api/v1/registration/patient-reg-info/search
+Content-Type: application/json
+
+{
+  "startDate":"2022-01-28",
+  "endDate":"2022-01-28",
+  "registrationNo":"",
+  "phone":"01733456789",
+  "bloodGroup":"",
+  "nid":"",
+  "searchTerm":""
+}

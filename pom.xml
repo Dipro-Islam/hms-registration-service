@@ -21,7 +21,6 @@
 		<spring-cloud-dependencies.version>2021.0.0</spring-cloud-dependencies.version>
 		<keycloak.version>16.1.0</keycloak.version>
 		<spring-boot-admin-dependencies.version>2.5.5</spring-boot-admin-dependencies.version>
-		<springfox-swagger.version>2.8.0</springfox-swagger.version>
 	</properties>
 
 	<dependencyManagement>
@@ -48,7 +47,6 @@
 	</repositories>
 
 	<dependencies>
-
 		<dependency>
 			<groupId>co.egen.somch</groupId>
 			<artifactId>somch-common</artifactId>
@@ -153,25 +151,6 @@
 			<artifactId>javax.mail</artifactId>
 			<version>1.6.2</version>
 		</dependency>
-		<dependency>
-			<groupId>io.springfox</groupId>
-			<artifactId>springfox-swagger2</artifactId>
-			<version>${springfox-swagger.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>io.springfox</groupId>
-			<artifactId>springfox-swagger-ui</artifactId>
-			<version>${springfox-swagger.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-test</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-thymeleaf</artifactId>
-		</dependency>
 
 		<dependency>
 			<groupId>com.querydsl</groupId>
@@ -185,6 +164,13 @@
 			<groupId>com.querydsl</groupId>
 			<artifactId>querydsl-apt</artifactId>
 		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
 		<dependency>
 			<groupId>org.junit.vintage</groupId>
 			<artifactId>junit-vintage-engine</artifactId>

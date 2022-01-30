@@ -5,6 +5,7 @@ import co.egen.somch.registration.dto.DepartmentDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.QDepartment;
 import co.egen.somch.registration.repository.DepartmentRepository;
+import co.egen.somch.registration.service.transform.DepartmentTransformService;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
@@ -20,7 +21,6 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -36,10 +36,11 @@ public class DepartmentService {
         this.departmentRepository = departmentRepository;
     }
 
-    public Department saveDepartment(DepartmentDto departmentDto) {
-        Department department = new ModelMapper().map(departmentDto, Department.class);
+    public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
+        Department department = DepartmentTransformService.getDepartment(departmentDto);
         department.setId(departmentDto.getId());
-        return departmentRepository.save(department);
+        Department department2 = departmentRepository.save(department);
+        return DepartmentTransformService.getDepartmentDto(department2);
     }
     
     public Department updateDepartment(String id, DepartmentDto departmentDto) {
@@ -72,18 +73,15 @@ public class DepartmentService {
     
     public DepartmentDto getDepartmentById(String id) {
         Optional<Department> departmentOptional = departmentRepository.findById(id);
-        if(!departmentOptional.isPresent()) {
+        if(departmentOptional.isEmpty()) {
             throw new NotFoundException(String.format("Department not found with id [%s]", id));
         }
         return departmentOptional.map(unit -> new ModelMapper().map(unit, DepartmentDto.class))
             .orElse(new DepartmentDto());
     }
     
-    public List<DepartmentDto> getAllDepartmentList() {
-        return departmentRepository.findAll().stream()
-                .filter(o-> o.getEnabled().equals(true))
-                .map(unit -> new ModelMapper().map(unit, DepartmentDto.class))
-                .collect(Collectors.toList());
+    public List<Department> getAllDepartmentList() {
+        return departmentRepository.findAll();
     }
 
     public Page<Department> getDepartmentPage(String searchTerm, Integer page, Integer size) {
@@ -101,4 +99,6 @@ public class DepartmentService {
                 .offset(pageable.getOffset());
         return new PageImpl<>(query.fetch(), pageable, query.fetchCount()) ;
     }
+    
+
 }
