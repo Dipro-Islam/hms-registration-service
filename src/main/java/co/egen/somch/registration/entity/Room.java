@@ -1,9 +1,9 @@
 package co.egen.somch.registration.entity;
 
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;
-
 import javax.persistence.*;
 import java.util.List;
 
@@ -11,6 +11,7 @@ import java.util.List;
 @Table(name = "reg_room")
 @Getter
 @Setter
+@NoArgsConstructor
 public class Room extends Auditable {
 
     @Id
@@ -42,6 +43,8 @@ public class Room extends Auditable {
     
     @OneToMany(mappedBy = "room",fetch = FetchType.LAZY)
     private List<DepartmentRoom> departmentRoomList;
-    
 
+    public Room(String id) {
+        this.id = id;
+    }
 }

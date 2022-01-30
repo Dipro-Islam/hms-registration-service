@@ -1,0 +1,53 @@
+
+###
+POST http://localhost:9014/api/v1/registration/employee-room
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "employee": {
+    "id": "0a65e4f9-59ec-446a-ae0a-eb9c59869b46"
+  },
+  "room": {
+    "id": "de8e5db6-ed7a-4479-b0c4-f9d10671c74b"
+  }
+}
+
+######
+PUT http://localhost:9014/api/v1/registration/employee-room/
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "id": "de8e5db6-ed7a-4479-b0c4-f9d10671c74b",
+  "employee": {
+    "id": ""
+  },
+  "room": {
+    "id": ""
+  }
+}
+
+#####
+DELETE http://localhost:9014/api/v1/registration/employee-room/0e3cb3fd-dc00-40a0-86d8-e770894dac4e
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+####
+
+###
+GET http://localhost:9014/api/v1/registration/employee-room/0e3cb3fd-dc00-40a0-86d8-e770894dac5c
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+####
+
+###
+GET http://localhost:9014/api/v1/registration/employee-room?page=0&size=1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+####
+
+###
+GET http://localhost:9014/api/v1/registration/employee-room
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+####

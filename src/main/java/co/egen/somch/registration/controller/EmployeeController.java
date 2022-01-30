@@ -25,7 +25,7 @@ public class EmployeeController {
     private final ApiResponseEntityFactory responseFactory;
 
     @PostMapping()
-    //@PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> save(@Valid @RequestBody EmployeeDto employeeDto) {
         try {
             return responseFactory.saveResponse("employee save success",
@@ -40,7 +40,7 @@ public class EmployeeController {
     }
 
     @PutMapping("/{id}")
-    //@PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> update(@PathVariable("id") String id,
                                     @Valid @RequestBody EmployeeDto employeeDto) {
         try {
@@ -56,7 +56,7 @@ public class EmployeeController {
     }
 
     @DeleteMapping("/{id}")
-    //@PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
         try {
             employeeService.disableEmployee(id);
@@ -71,7 +71,7 @@ public class EmployeeController {
     }
 
     @GetMapping("/{id}")
-    //@PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(employeeService.getEmployeeById(id));
@@ -85,6 +85,7 @@ public class EmployeeController {
     }
 
     @GetMapping()
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getAllEmployee(@RequestParam(required = false) String searchTerm,
                                             @RequestParam(required = false) Integer page,
                                             @RequestParam(required = false) Integer size) {

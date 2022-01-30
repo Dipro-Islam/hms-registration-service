@@ -44,7 +44,7 @@ public class RoomController {
     }
     
     @PutMapping("/{id}")
-    //@PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> updateRoom(
         @PathVariable("id") String id,
         @Valid @RequestBody RoomDto roomDto) {
@@ -62,7 +62,7 @@ public class RoomController {
     }
     
     @DeleteMapping("/{id}")
-    //@PreAuthorize("hasAnyRole('MANAGE_USER_ROOM')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
         try {
             roomService.disableRoom(id);
@@ -92,6 +92,7 @@ public class RoomController {
     }
     
     @GetMapping()
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getAllRoom(@RequestParam(required = false) String searchTerm,
                                       @RequestParam(required = false) Integer page,
                                       @RequestParam(required = false) Integer size) {
