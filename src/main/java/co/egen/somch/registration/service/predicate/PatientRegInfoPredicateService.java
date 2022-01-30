@@ -8,10 +8,9 @@ import org.apache.commons.lang3.StringUtils;
 
 import java.util.Objects;
 
-public class PatientRegInfoPredicate {
+public class PatientRegInfoPredicateService {
 	
-	
-	private final static QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+	private static final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
 	
 	public static Predicate getPatientRegInfoSearchPredicate (PatientRegistrationSearchDto searchDto) {
 		
