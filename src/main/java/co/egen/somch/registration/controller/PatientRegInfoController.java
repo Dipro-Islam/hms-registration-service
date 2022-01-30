@@ -208,20 +208,6 @@ public class PatientRegInfoController {
         }
     }
     
-    @GetMapping("/search/mobile")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> searchRegistrationByMobile(@RequestParam("searchTerm") String searchTerm) {
-        try {
-            log.info("mobile: {} ", searchTerm);
-            return responseFactory.getResponse(patientRegInfoService.searchPatientRegistrationByMobilOnly(searchTerm));
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-    }
-    
-    
     @GetMapping("/download-slip/{id}")
     public ResponseEntity<?> getRegistrationSlip(@PathVariable String id) {
         try {

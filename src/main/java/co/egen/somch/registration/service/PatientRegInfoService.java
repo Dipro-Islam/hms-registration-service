@@ -3,22 +3,17 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.ObjectUtils;
-import co.egen.somch.registration.constant.ResourceCategoryConstant;
 import co.egen.somch.registration.dto.*;
 import co.egen.somch.registration.dto.search.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.Patient;
 import co.egen.somch.registration.entity.PatientRegInfo;
-import co.egen.somch.registration.entity.QPatientRegInfo;
-import co.egen.somch.registration.factory.PredicateFactory;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.IdGenerator;
-import com.querydsl.core.BooleanBuilder;
+import co.egen.somch.registration.service.predicate.PatientRegInfoPredicate;
 import com.querydsl.core.types.Predicate;
-import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.*;
-import org.apache.commons.lang.StringUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
@@ -30,8 +25,6 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -400,7 +393,7 @@ public class PatientRegInfoService {
     
     public Page<RegistrationDto> searchPatientRegistration(PatientRegistrationSearchDto searchDto) {
 
-        Predicate predicate = PredicateFactory.patientRegistrationInfoSearch(searchDto);
+        Predicate predicate = PatientRegInfoPredicate.getPatientRegInfoSearchPredicate(searchDto);
 
         Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
                 Sort.by("registrationDate").ascending());
