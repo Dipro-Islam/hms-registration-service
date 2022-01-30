@@ -35,11 +35,12 @@ public class PredicateFactory {
 
         BooleanBuilder orBuilder = new BooleanBuilder();
         if(!StringUtils.isEmpty(searchDto.getSearchTerm())) {
-            orBuilder.or(qPatientRegInfo.registrationDate.stringValue().containsIgnoreCase(searchDto.getStartDate().toString()));
-            orBuilder.or(qPatientRegInfo.patientRegId.containsIgnoreCase(searchDto.getNid()));
-            orBuilder.or(qPatientRegInfo.phoneNumber.containsIgnoreCase(searchDto.getNid()));
-            orBuilder.or(qPatientRegInfo.bloodGroupName.containsIgnoreCase(searchDto.getNid()));
-            orBuilder.or(qPatientRegInfo.nationalId.containsIgnoreCase(searchDto.getNid()));
+            String searchTerm = searchDto.getSearchTerm();
+            orBuilder.or(qPatientRegInfo.registrationDate.stringValue().containsIgnoreCase(searchTerm));
+            orBuilder.or(qPatientRegInfo.patientRegId.containsIgnoreCase(searchTerm));
+            orBuilder.or(qPatientRegInfo.phoneNumber.containsIgnoreCase(searchTerm));
+            orBuilder.or(qPatientRegInfo.bloodGroupName.containsIgnoreCase(searchTerm));
+            orBuilder.or(qPatientRegInfo.nationalId.containsIgnoreCase(searchTerm));
         }
         return builder.and(orBuilder);
     }
