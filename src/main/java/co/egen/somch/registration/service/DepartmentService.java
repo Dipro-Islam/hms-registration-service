@@ -99,6 +99,5 @@ public class DepartmentService {
                 .offset(pageable.getOffset());
         return new PageImpl<>(query.fetch(), pageable, query.fetchCount()) ;
     }
-    
 
 }

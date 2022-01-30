@@ -3,8 +3,7 @@ package co.egen.somch.registration.service;
 import co.egen.somch.registration.dto.DepartmentDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.repository.DepartmentRepository;
-import org.junit.Before;
-import org.junit.Test;
+
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
