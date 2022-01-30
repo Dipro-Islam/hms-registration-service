@@ -20,7 +20,6 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -36,10 +35,11 @@ public class DepartmentService {
         this.departmentRepository = departmentRepository;
     }
 
-    public Department saveDepartment(DepartmentDto departmentDto) {
+    public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
         Department department = new ModelMapper().map(departmentDto, Department.class);
         department.setId(departmentDto.getId());
-        return departmentRepository.save(department);
+        Department department2 = departmentRepository.save(department);
+        return getDepartmentDto(department2);
     }
     
     public Department updateDepartment(String id, DepartmentDto departmentDto) {
@@ -79,11 +79,8 @@ public class DepartmentService {
             .orElse(new DepartmentDto());
     }
     
-    public List<DepartmentDto> getAllDepartmentList() {
-        return departmentRepository.findAll().stream()
-                .filter(o-> o.getEnabled().equals(true))
-                .map(unit -> new ModelMapper().map(unit, DepartmentDto.class))
-                .collect(Collectors.toList());
+    public List<Department> getAllDepartmentList() {
+        return departmentRepository.findAll();
     }
 
     public Page<Department> getDepartmentPage(String searchTerm, Integer page, Integer size) {
@@ -100,5 +97,18 @@ public class DepartmentService {
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset());
         return new PageImpl<>(query.fetch(), pageable, query.fetchCount()) ;
+    }
+    
+    public DepartmentDto getDepartmentDto(Department department){
+        return new DepartmentDto()
+            .setId(department.getId())
+            .setDepartmentParentId(department.getDepartmentParentId())
+            .setEnabled(department.getEnabled());
+    }
+    
+    public Department getDepartment(DepartmentDto departmentDto){
+        return new Department()
+            .setId(departmentDto.getId())
+            .setDepartmentParentId(departmentDto.getDepartmentParentId());
     }
 }
