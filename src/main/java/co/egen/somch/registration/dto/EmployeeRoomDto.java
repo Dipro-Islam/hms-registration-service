@@ -1,27 +1,18 @@
 package co.egen.somch.registration.dto;
 
-import lombok.Data;
-import lombok.ToString;
+import lombok.*;
+import lombok.experimental.Accessors;
 
-import javax.validation.constraints.NotNull;
-
-@Data
-@ToString
+@Getter
+@Setter
+@Accessors(chain = true)
+@EqualsAndHashCode(of = {"id"})
+@NoArgsConstructor
+@AllArgsConstructor
 public class EmployeeRoomDto {
-
-    private Long id;
-
-    @NotNull
-    private String userId;
-
-    private UserDto user;
-
-    @NotNull
-    private Long roomId;
-
+    private String id;
+    private String employeeId;
+    private EmployeeDto employee;
+    private String roomId;
     private RoomDto room;
-
-    private Integer status;
-    
-    private Integer state;
 }

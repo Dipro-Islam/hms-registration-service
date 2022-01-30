@@ -2,7 +2,7 @@ package co.egen.somch.registration.entity;
 
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
+import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
@@ -11,7 +11,7 @@ import javax.persistence.*;
 @Table(name = "reg_employee_room")
 @Getter
 @Setter
-@ToString
+@Accessors(chain = true)
 public class EmployeeRoom extends Auditable {
 
     @Id
@@ -19,18 +19,17 @@ public class EmployeeRoom extends Auditable {
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
 
-    @ManyToOne
-    @JoinColumn(name = "employee_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "employee_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reg_employee_room_employee_id"))
     private Employee employee;
     
     @Column(name = "employee_id", insertable = false, updatable = false)
     private String employeeId;
     
-    @ManyToOne
-    @JoinColumn(name = "room_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "room_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reg_employee_room_room_id"))
     private Room room;
     
     @Column(name = "room_id", insertable = false, updatable = false)
     private String roomId;
-    
 }
