@@ -5,12 +5,15 @@ import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.ObjectUtils;
 import co.egen.somch.registration.constant.ResourceCategoryConstant;
 import co.egen.somch.registration.dto.*;
+import co.egen.somch.registration.dto.search.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.Patient;
 import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.entity.QPatientRegInfo;
+import co.egen.somch.registration.factory.PredicateFactory;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.IdGenerator;
 import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -395,45 +398,20 @@ public class PatientRegInfoService {
             .orElseThrow(() -> new NotFoundException(String.format("Patient registration not found with id [%s]", id)));
     }
     
-    public Page<RegistrationDto> searchPatientRegistration(String regStartDate,
-                                                           String regEndDate,
-                                                           String patientRegId,
-                                                           String phone,
-                                                           String bloodGroup,
-                                                           String departmentId,
-                                                           String nid,
-                                                           Integer page,
-                                                           Integer size) {
-        final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
-        BooleanBuilder whereCondition = new BooleanBuilder();
-        if (StringUtils.isNotEmpty(regStartDate)
-            && !StringUtils.isNotEmpty(regEndDate)) {
-            //todo use dateUtility
-            whereCondition.or(qPatientRegInfo.createdDate.between(
-                LocalDateTime.of(LocalDate.parse(regStartDate), LocalTime.parse("00:00:00")),
-                LocalDateTime.of(LocalDate.parse(regEndDate), LocalTime.parse("23:59:59"))));
-        }
-        if (StringUtils.isNotEmpty(patientRegId)) {
-            whereCondition.and(qPatientRegInfo.patientRegId.like("%" + patientRegId + "%"));
-        }
-        if (StringUtils.isNotEmpty(phone)) {
-            whereCondition.and(qPatientRegInfo.phoneNumber.like("%" + phone + "%"));
-        }
-        if (StringUtils.isNotEmpty(bloodGroup)) {
-            whereCondition.and(qPatientRegInfo.bloodGroupId.eq(bloodGroup));
-        }
-        if (StringUtils.isNotEmpty(nid)) {
-            whereCondition.and(qPatientRegInfo.nationalId.like("%" + nid + "%"));
-        }
-        Pageable pageable = PageRequest.of(page, size);
-        final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
-        query.from(qPatientRegInfo)
-            .where(whereCondition)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset());
-        List<RegistrationDto> registrationDtoList = query.fetch().stream().map(this::getRegistrationDto)
-            .collect(Collectors.toList());
-        return new PageImpl<>(registrationDtoList, pageable, query.fetchCount());
+    public Page<RegistrationDto> searchPatientRegistration(PatientRegistrationSearchDto searchDto) {
+
+        Predicate predicate = PredicateFactory.patientRegistrationInfoSearch(searchDto);
+
+        Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
+                Sort.by("registrationDate").ascending());
+
+        Page<PatientRegInfo> resultPageList = patientRegInfoRepository.findAll(predicate, pageable);
+
+        var resultList = resultPageList.getContent().stream()
+                .map(itm -> getPatientRegInfo(itm.getId()))
+                .collect(Collectors.toList());
+
+        return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
     }
     
 }

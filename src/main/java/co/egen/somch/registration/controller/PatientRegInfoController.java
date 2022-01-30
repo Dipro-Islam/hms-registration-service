@@ -4,6 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.dto.EmergencyDTO;
 import co.egen.somch.registration.dto.RegistrationDto;
+import co.egen.somch.registration.dto.search.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.service.PatientRegInfoService;
 import lombok.extern.slf4j.Slf4j;
@@ -178,31 +179,21 @@ public class PatientRegInfoController {
     public ResponseEntity<?> searchingToEmergencyList() {
         return null;
     }
-    
-    @GetMapping("/search")
+
+    @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> searchRegistration(@RequestParam(required = false) String regStartDate,
-                                                @RequestParam(required = false) String regEndDate,
-                                                @RequestParam(required = false) String patientRegId,
-                                                @RequestParam(required = false) String phone,
-                                                @RequestParam(required = false) String bloodGroup,
-                                                @RequestParam(required = false) String departmentId,
-                                                @RequestParam(required = false) String nid,
-                                                @RequestParam(defaultValue = "0") Integer page,
-                                                @RequestParam(defaultValue = "10") Integer size) {
+    public ResponseEntity<?> searchRegistration(@RequestBody PatientRegistrationSearchDto searchDto) {
         try {
-            log.info("regStartDate: {}, regEndDate: {}, patientRegId: {}, phone: {}, bloodGroup: {}, departmentId: {}, nid: {} ",
-                     regStartDate, regEndDate, patientRegId, phone, bloodGroup, departmentId, nid);
-            Page<RegistrationDto> registrationDtoList = patientRegInfoService
-                .searchPatientRegistration(
-                    regStartDate, regEndDate, patientRegId, phone, bloodGroup, departmentId, nid, page, size);
-            return responseFactory.getResponse(registrationDtoList);
+            var resultList = patientRegInfoService
+                    .searchPatientRegistration(searchDto);
+            return responseFactory.getResponse(resultList);
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }
+
     
     @GetMapping("/search/phone/{phone}")
     @PreAuthorize("hasAnyRole('system-admin')")
