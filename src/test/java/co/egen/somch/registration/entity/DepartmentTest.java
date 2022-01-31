@@ -15,6 +15,7 @@ class DepartmentTest {
 		department = new Department();
 	}
 	
+	
 	@Test
 	public void getId() {
 		String id = "1";

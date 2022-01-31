@@ -66,7 +66,7 @@ public class DepartmentController {
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
         try {
             departmentService.disableDepartment(id);
-            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+            return responseFactory.deleteResponse();
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());

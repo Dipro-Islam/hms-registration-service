@@ -6,16 +6,18 @@ import co.egen.somch.registration.entity.Department;
 public class DepartmentTransformService {
 	
 	
-	public static DepartmentDto getDepartmentDto(Department department){
-		return new DepartmentDto()
+	public static DepartmentDto getDepartmentDto(Department department,DepartmentDto departmentDto){
+		return departmentDto
 			.setId(department.getId())
+			.setName(department.getName())
 			.setDepartmentParentId(department.getDepartmentParentId())
 			.setEnabled(department.getEnabled());
 	}
 	
-	public static Department getDepartment(DepartmentDto departmentDto){
-		return new Department()
+	public static Department getDepartment(Department department,DepartmentDto departmentDto){
+		return department
 			.setId(departmentDto.getId())
+			.setName(department.getName())
 			.setDepartmentParentId(departmentDto.getDepartmentParentId());
 	}
 }

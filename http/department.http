@@ -8,6 +8,11 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
+GET http://localhost:9014/api/v1/registration/department/a5079e98-888e-4883-ba60-7735c74f64b3
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
 GET http://localhost:9014/api/v1/registration/department
 Content-Type: application/json
 Authorization: Bearer {{access_token}}

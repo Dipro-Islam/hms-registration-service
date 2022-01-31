@@ -66,7 +66,7 @@ public class RoomController {
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
         try {
             roomService.disableRoom(id);
-            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+            return responseFactory.deleteResponse();
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());

@@ -39,7 +39,7 @@ public class PatientController {
     public ResponseEntity<?> delete(@PathVariable String id) {
         try {
             patientService.removePatient(id);
-            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+            return responseFactory.deleteResponse();
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());

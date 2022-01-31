@@ -84,7 +84,7 @@ public class EmployeeRoomController {
 
             //todo: update room attribute in keyclock
             //authorizationServiceProxyImpl.updateEmployeeRoomAttribute(employeeRoom.getEmployee());
-            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+            return responseFactory.deleteResponse("Successfully Deleted");
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());

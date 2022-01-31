@@ -2,13 +2,9 @@ package co.egen.somch.registration.service.transform;
 
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.ObjectUtils;
+import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
 import co.egen.somch.registration.dto.*;
-import co.egen.somch.registration.dto.search.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.PatientRegInfo;
-import co.egen.somch.registration.entity.QPatientRegInfo;
-import com.querydsl.core.BooleanBuilder;
-import com.querydsl.core.types.Predicate;
-import org.apache.commons.lang3.StringUtils;
 
 import java.time.LocalDate;
 import java.util.Objects;

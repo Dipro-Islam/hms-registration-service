@@ -1,4 +1,4 @@
-package co.egen.somch.registration.dto;
+package co.egen.somch.registration.controller.request_dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -1,6 +1,6 @@
 package co.egen.somch.registration.service.predicate;
 
-import co.egen.somch.registration.dto.search.PatientRegistrationSearchDto;
+import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.QPatientRegInfo;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;

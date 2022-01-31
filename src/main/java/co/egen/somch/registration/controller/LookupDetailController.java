@@ -59,7 +59,7 @@ public class LookupDetailController {
         @Valid @RequestBody LookupDetailDto lookupDetailDto) {
         try {
             lookupDetailService.updateLookupDetail(id, lookupDetailDto);
-            return responseFactory.success("Successfully Updated", HttpStatus.OK);
+            return responseFactory.deleteResponse();
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -74,7 +74,7 @@ public class LookupDetailController {
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
         try {
             lookupDetailService.deleteLookupDetail(id);
-            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+            return responseFactory.deleteResponse();
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());

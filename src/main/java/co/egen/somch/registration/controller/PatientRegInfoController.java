@@ -2,14 +2,13 @@ package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.dto.EmergencyDTO;
+import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
 import co.egen.somch.registration.dto.RegistrationDto;
-import co.egen.somch.registration.dto.search.PatientRegistrationSearchDto;
+import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.service.PatientRegInfoService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -106,7 +105,7 @@ public class PatientRegInfoController {
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
         try {
             patientRegInfoService.disablePatientRegInfo(id);
-            return responseFactory.success("Successfully Deleted", HttpStatus.OK);
+            return responseFactory.deleteResponse();
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -193,7 +192,6 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error", e);
         }
     }
-
     
     @GetMapping("/search/phone/{phone}")
     @PreAuthorize("hasAnyRole('system-admin')")

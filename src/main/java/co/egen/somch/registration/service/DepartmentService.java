@@ -10,7 +10,6 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -28,19 +27,19 @@ public class DepartmentService {
     
     private final EntityManager entityManager;
     private final DepartmentRepository departmentRepository;
-
+    
     @Autowired
     public DepartmentService(EntityManager entityManager,
                              DepartmentRepository departmentRepository) {
         this.entityManager = entityManager;
         this.departmentRepository = departmentRepository;
     }
-
+    
     public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
-        Department department = DepartmentTransformService.getDepartment(departmentDto);
+        Department department = DepartmentTransformService.getDepartment(new Department(),departmentDto);
         department.setId(departmentDto.getId());
         Department department2 = departmentRepository.save(department);
-        return DepartmentTransformService.getDepartmentDto(department2);
+        return DepartmentTransformService.getDepartmentDto(department2,new DepartmentDto());
     }
     
     public Department updateDepartment(String id, DepartmentDto departmentDto) {
@@ -52,7 +51,8 @@ public class DepartmentService {
             Department updatedDepartment;
         };
         departmentOptional.ifPresent(deptUpdate -> {
-            deptUpdate.setDepartmentParentId(Optional.ofNullable(departmentDto.getDepartmentParentId()).orElse(null));
+            deptUpdate.setDepartmentParentId
+                (Optional.ofNullable(departmentDto.getDepartmentParentId()).orElse(null));
             deptUpdate.setName(departmentDto.getName());
             deptUpdate.setEnabled(departmentDto.getEnabled());
             ref.updatedDepartment = departmentRepository.save(deptUpdate);
@@ -76,14 +76,15 @@ public class DepartmentService {
         if(departmentOptional.isEmpty()) {
             throw new NotFoundException(String.format("Department not found with id [%s]", id));
         }
-        return departmentOptional.map(unit -> new ModelMapper().map(unit, DepartmentDto.class))
+        return departmentOptional.map(
+                department -> DepartmentTransformService.getDepartmentDto(department,new DepartmentDto()))
             .orElse(new DepartmentDto());
     }
     
     public List<Department> getAllDepartmentList() {
         return departmentRepository.findAll();
     }
-
+    
     public Page<Department> getDepartmentPage(String searchTerm, Integer page, Integer size) {
         final QDepartment department = QDepartment.department;
         BooleanBuilder whereCondition = new BooleanBuilder();
@@ -93,11 +94,11 @@ public class DepartmentService {
         Pageable pageable = PageRequest.of(page, size);
         final JPAQuery<Department> query = new JPAQuery<>(entityManager);
         query.from(department)
-                .orderBy(department.name.asc())
-                .where(whereCondition)
-                .limit(pageable.getPageSize())
-                .offset(pageable.getOffset());
+            .orderBy(department.name.asc())
+            .where(whereCondition)
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset());
         return new PageImpl<>(query.fetch(), pageable, query.fetchCount()) ;
     }
-
+    
 }
