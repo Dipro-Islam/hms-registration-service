@@ -34,12 +34,13 @@ public class RoomService {
     private final RoomRepository roomRepository;
     private final DepartmentRepository departmentRepository;
 
-    public Room saveRoom(RoomDto roomDto) {
+    public RoomDto saveRoom(RoomDto roomDto) {
         Room room = new ModelMapper().map(roomDto, Room.class);
-        return roomRepository.save(room);
+        Room roomDb = roomRepository.save(room);
+        return  new ModelMapper().map(roomDb, RoomDto.class);
     }
 
-    public Room updateRoom(String id, RoomDto roomDto) {
+    public RoomDto updateRoom(String id, RoomDto roomDto) {
         Optional<Room> roomOptional = roomRepository.findById(id);
         if (roomOptional.isEmpty()) {
             throw new NotFoundException(String.format("Room not found with id [%s]", id));
@@ -55,7 +56,7 @@ public class RoomService {
             room.setFloorName(roomDto.getFloorName());
             ref.updatedRoom = roomRepository.save(room);
         });
-        return ref.updatedRoom;
+        return  new ModelMapper().map(ref.updatedRoom, RoomDto.class);
     }
 
     public void disableRoom(String id) {
@@ -86,8 +87,7 @@ public class RoomService {
         query.from(room)
                 .orderBy(room.name.asc())
                 .where(
-                    whereCondition
-                    .and(room.enabled.eq(true))
+                    whereCondition.and(room.enabled.eq(true))
                 )
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset());
