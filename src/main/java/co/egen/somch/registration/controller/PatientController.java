@@ -31,7 +31,7 @@ public class PatientController {
             return responseFactory.getResponse(patientService.findAll());
         } catch (Exception e) {
             log.error("Error in active user list {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -45,7 +45,7 @@ public class PatientController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in deleting user {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     

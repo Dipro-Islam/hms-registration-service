@@ -45,7 +45,7 @@ public class EmployeeRoomController {
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in Employee Room {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 
@@ -71,7 +71,7 @@ public class EmployeeRoomController {
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in Patient Room {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 
@@ -90,7 +90,7 @@ public class EmployeeRoomController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in employee room delete {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 
@@ -105,7 +105,7 @@ public class EmployeeRoomController {
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in getting employee room info by id {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 
@@ -124,7 +124,7 @@ public class EmployeeRoomController {
 
         } catch (Exception e) {
             log.error("Error in getting user room list {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 }

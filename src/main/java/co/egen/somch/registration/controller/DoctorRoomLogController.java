@@ -33,7 +33,7 @@ public class DoctorRoomLogController {
 			return responseFactory.saveResponse("saved",doctorRoomLogService.save(doctorRoomLogDto));
 		} catch (Exception e) {
 			log.error("Internal error doctor room entry {}",e.getMessage());
-			return responseFactory.errorResponse("Error", e);
+			return responseFactory.errorResponse("Error");
 		}
 	}
 	
@@ -44,7 +44,7 @@ public class DoctorRoomLogController {
 			return responseFactory.getResponse(doctorRoomLogService.findById(id));
 		} catch (Exception e) {
 			log.error("Internal error doctor room view {}",e.getMessage());
-			return responseFactory.errorResponse("Error", e);
+			return responseFactory.errorResponse("Error");
 		}
 	}
 	
@@ -55,7 +55,7 @@ public class DoctorRoomLogController {
 			return responseFactory.getResponse(doctorRoomLogService.findByRoomId(roomId));
 		} catch (Exception e) {
 			log.error("Internal error doctor room view {}",e.getMessage());
-			return responseFactory.errorResponse("Error", e);
+			return responseFactory.errorResponse("Error");
 		}
 	}
 }

@@ -1,25 +1,19 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.registration.controller.request_dto.DepatmentSearchDto;
 import co.egen.somch.registration.dto.DepartmentDto;
-import co.egen.somch.registration.dto.search.SearchDto;
 import co.egen.somch.registration.entity.Department;
-import co.egen.somch.registration.entity.QDepartment;
-import co.egen.somch.registration.factory.PredicateFactory;
 import co.egen.somch.registration.repository.DepartmentRepository;
+import co.egen.somch.registration.service.predicate.DepartmentPredicateService;
 import co.egen.somch.registration.service.transform.DepartmentTransformService;
-import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
-import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
-import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -33,10 +27,9 @@ public class DepartmentService {
     private final DepartmentRepository departmentRepository;
 
     public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
-        Department department = DepartmentTransformService.getDepartment(departmentDto);
-        department.setId(departmentDto.getId());
-        Department department2 = departmentRepository.save(department);
-        return DepartmentTransformService.getDepartmentDto(department2);
+        Department department = DepartmentTransformService.getDepartment(new Department(),departmentDto);
+        Department savedDepartment = departmentRepository.save(department);
+        return DepartmentTransformService.getDepartmentDto(savedDepartment, new DepartmentDto());
     }
     
     public Department updateDepartment(String id, DepartmentDto departmentDto) {
@@ -84,11 +77,11 @@ public class DepartmentService {
                     .collect(Collectors.toList());
     }
 
-    public Page<DepartmentDto> searchDepartment(SearchDto searchDto) {
+    public Page<DepartmentDto> searchDepartment(DepatmentSearchDto depatmentSearchDto) {
 
-        Predicate predicate = PredicateFactory.departmentSearch(searchDto);
+        Predicate predicate = DepartmentPredicateService.departmentSearch(depatmentSearchDto);
 
-        Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
+        Pageable pageable = PageRequest.of(depatmentSearchDto.getPage(), depatmentSearchDto.getSize(),
                 Sort.by("name").ascending());
 
         var resultPageList = departmentRepository.findAll(predicate, pageable);

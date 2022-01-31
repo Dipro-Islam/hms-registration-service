@@ -1,6 +1,7 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.service.RoomService;
@@ -34,7 +35,7 @@ public class RoomController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in room save {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -52,7 +53,7 @@ public class RoomController {
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in room update {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -67,13 +68,13 @@ public class RoomController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in room delete {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getById(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<RoomDto>> getById(@PathVariable("id") String id) {
         try {
             log.info("getById {}", id);
             return responseFactory.getResponse(roomService.getRoomById(id));
@@ -82,7 +83,7 @@ public class RoomController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in getting room info by id {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -99,7 +100,7 @@ public class RoomController {
             }
         } catch (Exception e) {
             log.error("Error in getting active room list {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     

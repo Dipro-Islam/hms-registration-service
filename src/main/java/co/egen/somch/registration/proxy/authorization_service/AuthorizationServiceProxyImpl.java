@@ -1,7 +1,10 @@
 package co.egen.somch.registration.proxy.authorization_service;
 
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.dto.EmployeeAclDto;
 import co.egen.somch.registration.dto.EmployeeAttributeDto;
+import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.Employee;
 import co.egen.somch.registration.repository.EmployeeRoomRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -34,10 +37,9 @@ public class AuthorizationServiceProxyImpl {
 		EmployeeAttributeDto employeeAttributeDto = new EmployeeAttributeDto();
 		employeeAttributeDto.setEmailAddress("");
 		employeeAttributeDto.setKeycloakUserId(employee.getKeycloakEmployeeId());
-		employeeAttributeDto.setRooms(roomstr);
-		ResponseEntity<Object> response = authorizationServiceProxy.updateEmployeeAttribute(employeeAttributeDto);
-		LinkedHashMap<String, Object> res = (LinkedHashMap) response.getBody();
-		log.info("Patient information update for id {}", res.get(ApiResponseEntityFactory.MESSAGE));
+		employeeAttributeDto.setRoomIdList(roomstr);
+		ResponseEntity<ApiResponse<EmployeeAttributeDto>> res = authorizationServiceProxy.updateEmployeeAttribute(employeeAttributeDto);
+		System.out.println(res.getBody().getData().getEmailAddress());
 	}
 	
 	@SuppressWarnings({"rawtypes", "unchecked"})
@@ -46,22 +48,10 @@ public class AuthorizationServiceProxyImpl {
 		EmployeeAttributeDto employeeAttributeDto = new EmployeeAttributeDto();
         employeeAttributeDto.setEmailAddress("");
         employeeAttributeDto.setKeycloakUserId(employee.getKeycloakEmployeeId());
-        employeeAttributeDto.setRooms(roomstr);
-        ResponseEntity<Object> response = authorizationServiceProxy.updateEmployeeAttribute(employeeAttributeDto);
-        LinkedHashMap<String, Object> res = (LinkedHashMap) response.getBody();
-        log.info("Patient information update for id {}", res.get(ApiResponseEntityFactory.MESSAGE));
+        employeeAttributeDto.setRoomIdList(roomstr);
+		ResponseEntity<ApiResponse<EmployeeAttributeDto>> res = authorizationServiceProxy.updateEmployeeAttribute(employeeAttributeDto);
+		System.out.println(res.getBody().getData().getEmailAddress());
     }
 	
-	@SuppressWarnings({ "unchecked", "rawtypes" })
-	public void updateEmployeeDepartmentAttribute(Employee employee) {
-    	Set<String> unitSet = Set.of("101", "102");
-		EmployeeAttributeDto employeeAttributeDto = new EmployeeAttributeDto();
-    	employeeAttributeDto.setEmailAddress("");
-    	employeeAttributeDto.setKeycloakUserId(employee.getKeycloakEmployeeId());
-    	employeeAttributeDto.setServiceUnit(unitSet);
-    	ResponseEntity<Object> response = authorizationServiceProxy.updateEmployeeAttribute(employeeAttributeDto);
-    	LinkedHashMap<String, Object> res = (LinkedHashMap) response.getBody();
-    	log.info("Patient information update for id {}", res.get(ApiResponseEntityFactory.MESSAGE));
-    }
 
 }

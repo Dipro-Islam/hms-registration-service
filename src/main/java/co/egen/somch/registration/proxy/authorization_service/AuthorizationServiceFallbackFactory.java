@@ -1,8 +1,10 @@
 package co.egen.somch.registration.proxy.authorization_service;
 
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.dto.EmployeeAclDto;
 import co.egen.somch.registration.dto.EmployeeAttributeDto;
+import co.egen.somch.registration.entity.Department;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.openfeign.FallbackFactory;
 import org.springframework.http.ResponseEntity;
@@ -19,13 +21,13 @@ public class AuthorizationServiceFallbackFactory implements FallbackFactory<Auth
 	public AuthorizationServiceProxy create(Throwable cause) {
 		return new AuthorizationServiceProxy() {
 			@Override
-			public ResponseEntity<Object> updateEmployeeAttribute(EmployeeAttributeDto employeeAttributeDto) {
-				return responseFactory.errorResponse("Authorization-service ERROR", new Exception(cause));
+			public ResponseEntity<ApiResponse<EmployeeAttributeDto>> updateEmployeeAttribute(EmployeeAttributeDto employeeAttributeDto) {
+				return responseFactory.errorResponse("update employee attribute error");
 			}
 
 			@Override
-			public ResponseEntity<Object> addNewEmployeeAcl(EmployeeAclDto employeeAclDto) {
-				return responseFactory.errorResponse("Authorization-service ERROR", new Exception(cause));
+			public ResponseEntity<ApiResponse<EmployeeAclDto>> addNewEmployeeAcl(EmployeeAclDto employeeAclDto) {
+				return responseFactory.errorResponse("add new employee error");
 			}
 		};
 	}

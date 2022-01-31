@@ -35,7 +35,7 @@ public class EmployeeController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in employee save {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 
@@ -51,7 +51,7 @@ public class EmployeeController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in employee update {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 
@@ -66,7 +66,7 @@ public class EmployeeController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in employee delete {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 
@@ -80,7 +80,7 @@ public class EmployeeController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in getting employee info by id {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 
@@ -97,7 +97,7 @@ public class EmployeeController {
             }
         } catch (Exception e) {
             log.error("Error in getting active Employee list {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 

@@ -36,14 +36,14 @@ public class PatientRegInfoController {
 
     @PostMapping("")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<Object> save(@Valid @RequestBody RegistrationDto registrationDto) {
+    public ResponseEntity<?> save(@Valid @RequestBody RegistrationDto registrationDto) {
         try {
             String uid = patientRegInfoService.saveRegistration(registrationDto);
             log.error("Success in save patient registration {}", uid);
             return responseFactory.saveResponse("patient registration successful with id " + uid);
         } catch (Exception e) {
             log.error("Error in save patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -56,7 +56,7 @@ public class PatientRegInfoController {
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in saving emergency registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 
@@ -73,7 +73,7 @@ public class PatientRegInfoController {
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in update patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 
@@ -111,7 +111,7 @@ public class PatientRegInfoController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in Lookup {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -126,7 +126,7 @@ public class PatientRegInfoController {
             return responseFactory.notFound();
         } catch (Exception e) {
             log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -169,7 +169,7 @@ public class PatientRegInfoController {
             return responseFactory.getResponse(patientRegInfoService.getAllEmergencyList());
         } catch (Exception ex) {
             log.error("Error in saving emergency registration {}", ex.getMessage());
-            return responseFactory.errorResponse("Error", ex);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -189,7 +189,7 @@ public class PatientRegInfoController {
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -202,7 +202,7 @@ public class PatientRegInfoController {
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -221,7 +221,7 @@ public class PatientRegInfoController {
             return responseFactory.notFound();
         } catch (Exception e) {
             log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
 }

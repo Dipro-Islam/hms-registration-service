@@ -45,7 +45,7 @@ public class EmployeeDepartmentController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in grant department {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -62,7 +62,7 @@ public class EmployeeDepartmentController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in grant service unit update {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -77,7 +77,7 @@ public class EmployeeDepartmentController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in grant department delete {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -90,7 +90,7 @@ public class EmployeeDepartmentController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in grant department by id {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -108,7 +108,7 @@ public class EmployeeDepartmentController {
             
         } catch (Exception e) {
             log.error("Error in getting active department list {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     

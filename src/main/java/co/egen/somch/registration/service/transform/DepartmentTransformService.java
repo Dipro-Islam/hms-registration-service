@@ -17,7 +17,7 @@ public class DepartmentTransformService {
 	public static Department getDepartment(Department department,DepartmentDto departmentDto){
 		return department
 			.setId(departmentDto.getId())
-			.setName(department.getName())
+			.setName(departmentDto.getName())
 			.setDepartmentParentId(departmentDto.getDepartmentParentId());
 	}
 }

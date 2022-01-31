@@ -36,7 +36,7 @@ public class LookupDetailController {
             return responseFactory.getResponse(lookupDetailService.getLookupDetailById(id));
         } catch (Exception e) {
             log.error("Error in LookupDetail {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -48,7 +48,7 @@ public class LookupDetailController {
             return responseFactory.saveResponse("lookup list save success");
         } catch (Exception e) {
             log.error("Error in LookupDetail {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -65,7 +65,7 @@ public class LookupDetailController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in LookupDetail {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -80,7 +80,7 @@ public class LookupDetailController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in LookupDetail {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -93,7 +93,7 @@ public class LookupDetailController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in LookupDetail {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -110,7 +110,7 @@ public class LookupDetailController {
             }
         } catch (Exception e) {
             log.error("Error in LookupDetail {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -120,7 +120,7 @@ public class LookupDetailController {
             return responseFactory.getResponse(lookupDetailService.getLookupListByParentId(parentId));
         } catch (Exception e) {
             log.error("Error in LookupDetail {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     

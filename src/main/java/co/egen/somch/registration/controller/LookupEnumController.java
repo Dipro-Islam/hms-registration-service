@@ -31,7 +31,7 @@ public class LookupEnumController {
             return responseFactory.getResponse(lookupEnumService.getAllLookupEnum());
         } catch (Exception e) {
             log.error("Error in lookup enum {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     
@@ -41,7 +41,7 @@ public class LookupEnumController {
             return responseFactory.getResponse(lookupEnumService.getAllLookupEnum());
         } catch (Exception e) {
             log.error("Error in lookup enum {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            return responseFactory.errorResponse("Error");
         }
     }
     

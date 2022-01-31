@@ -14,8 +14,7 @@ public class EmployeeAttributeDto {
 	
 	private String keycloakUserId;
 	private String emailAddress;
-	private Set<String> serviceUnit;
-	private Set<String> rooms;
-	private Set<String> hospital;
+	private Set<String> departmentIdList;
+	private Set<String> roomIdList;
 	
 }
