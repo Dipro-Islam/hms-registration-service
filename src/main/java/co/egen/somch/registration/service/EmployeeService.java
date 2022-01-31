@@ -32,15 +32,16 @@ public class EmployeeService {
     private final EmployeeRepository employeeRepository;
     private final EntityManager entityManager;
 
-    public Employee saveEmployee(EmployeeDto employeeDto) {
+    public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
         /*if(Objects.isNull(employeeDto.getProfileImageFileId())){
             throw new RuntimeException("upload a profile image first");
         }*/
         Employee employee = new ModelMapper().map(employeeDto, Employee.class);
-        return employeeRepository.save(employee);
+        Employee employeeDb =  employeeRepository.save(employee);
+        return new ModelMapper().map(employeeDb, EmployeeDto.class);
     }
 
-    public Employee updateEmployee(String id, EmployeeDto employeeDto) {
+    public EmployeeDto updateEmployee(String id, EmployeeDto employeeDto) {
         Optional<Employee> employeeOptional = employeeRepository.findById(id);
         if(employeeOptional.isEmpty()) {
             throw new NotFoundException(String.format("Employee not found with id [%s]", id));
@@ -48,11 +49,12 @@ public class EmployeeService {
         var ref = new Object() {
             Employee updatedEmployee;
         };
+        //todo need to update this service
         employeeOptional.ifPresent(employee -> {
             employee = getEmployee(employeeDto);
             ref.updatedEmployee = employeeRepository.save(employee);
         });
-        return ref.updatedEmployee;
+        return new ModelMapper().map(ref.updatedEmployee, EmployeeDto.class);
     }
 
     public void disableEmployee(String id) {
