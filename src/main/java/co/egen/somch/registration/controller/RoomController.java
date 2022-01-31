@@ -4,6 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.service.RoomService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -17,17 +18,11 @@ import java.util.Objects;
 @RestController
 @RequestMapping(path = "/room", produces = {"application/json"})
 @Slf4j
+@RequiredArgsConstructor
 public class RoomController {
     
     private final RoomService roomService;
     private final ApiResponseEntityFactory responseFactory;
-    
-    @Autowired
-    public RoomController(RoomService roomService,
-                          ApiResponseEntityFactory responseFactory) {
-        this.roomService = roomService;
-        this.responseFactory = responseFactory;
-    }
     
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
