@@ -37,7 +37,7 @@ public class DepartmentServiceTest {
 	@BeforeEach
 	void setUp() {
 		MockitoAnnotations.openMocks(this);
-		departmentService = new DepartmentService(entityManager, departmentRepository);
+		departmentService = new DepartmentService(departmentRepository);
 	}
 	
 	@Test

@@ -3,6 +3,7 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.dto.DepartmentDto;
+import co.egen.somch.registration.dto.search.SearchDto;
 import co.egen.somch.registration.service.DepartmentService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -89,22 +90,28 @@ public class DepartmentController {
             return responseFactory.errorResponse("Error", e);
         }
     }
-    
-    
+
     @GetMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getAllDepartment(
-        @RequestParam(required = false) String searchTerm,
-        @RequestParam(required = false) Integer page,
-        @RequestParam(required = false) Integer size) {
+//    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<?> getAllDepartment() {
         try {
-            if (Objects.nonNull(page)) {
-                return responseFactory.getResponse(departmentService.getDepartmentPage(searchTerm, page, size));
-            } else {
-                return responseFactory.getResponse(departmentService.getAllDepartmentList());
-            }
+            return responseFactory.getResponse(departmentService.getAllDepartmentList());
         } catch (Exception e) {
+            e.printStackTrace();
             log.error("Error in lookup setup {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }
+
+
+    @PostMapping("/search")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<?> searchDepartment(@RequestBody SearchDto searchDto) {
+        try {
+            var result = departmentService.searchDepartment(searchDto);
+            return responseFactory.getResponse(result);
+        } catch (Exception e) {
+            log.error("Error in searchDepartment {}", e.getMessage());
             return responseFactory.errorResponse("Error", e);
         }
     }

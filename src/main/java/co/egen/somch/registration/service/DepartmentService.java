@@ -2,39 +2,35 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.dto.DepartmentDto;
+import co.egen.somch.registration.dto.search.SearchDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.QDepartment;
+import co.egen.somch.registration.factory.PredicateFactory;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.service.transform.DepartmentTransformService;
 import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
+@AllArgsConstructor
 public class DepartmentService {
     
-    private final EntityManager entityManager;
     private final DepartmentRepository departmentRepository;
-
-    @Autowired
-    public DepartmentService(EntityManager entityManager,
-                             DepartmentRepository departmentRepository) {
-        this.entityManager = entityManager;
-        this.departmentRepository = departmentRepository;
-    }
 
     public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
         Department department = DepartmentTransformService.getDepartment(departmentDto);
@@ -80,24 +76,28 @@ public class DepartmentService {
             .orElse(new DepartmentDto());
     }
     
-    public List<Department> getAllDepartmentList() {
-        return departmentRepository.findAll();
+
+    public List<DepartmentDto> getAllDepartmentList() {
+            return departmentRepository.findAll().stream()
+                    .filter(o-> Objects.requireNonNullElse(o.getEnabled(), true))
+                    .map(unit -> new ModelMapper().map(unit, DepartmentDto.class))
+                    .collect(Collectors.toList());
     }
 
-    public Page<Department> getDepartmentPage(String searchTerm, Integer page, Integer size) {
-        final QDepartment department = QDepartment.department;
-        BooleanBuilder whereCondition = new BooleanBuilder();
-        if (!StringUtils.isEmpty(searchTerm)) {
-            whereCondition.or(department.name.containsIgnoreCase(searchTerm));
-        }
-        Pageable pageable = PageRequest.of(page, size);
-        final JPAQuery<Department> query = new JPAQuery<>(entityManager);
-        query.from(department)
-                .orderBy(department.name.asc())
-                .where(whereCondition)
-                .limit(pageable.getPageSize())
-                .offset(pageable.getOffset());
-        return new PageImpl<>(query.fetch(), pageable, query.fetchCount()) ;
+    public Page<DepartmentDto> searchDepartment(SearchDto searchDto) {
+
+        Predicate predicate = PredicateFactory.departmentSearch(searchDto);
+
+        Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
+                Sort.by("name").ascending());
+
+        var resultPageList = departmentRepository.findAll(predicate, pageable);
+
+        var resultList = resultPageList.getContent().stream()
+                .map(itm -> new ModelMapper().map(itm, DepartmentDto.class))
+                .collect(Collectors.toList());
+
+        return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
     }
 
 }
