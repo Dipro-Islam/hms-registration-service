@@ -2,6 +2,7 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.ObjectUtils;
+import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.dto.EmployeeDto;
 import co.egen.somch.registration.entity.Employee;
 import co.egen.somch.registration.entity.QEmployee;
@@ -20,7 +21,6 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -38,6 +38,7 @@ public class EmployeeService {
         }*/
         Employee employee = new ModelMapper().map(employeeDto, Employee.class);
         Employee employeeDb =  employeeRepository.save(employee);
+        //todo use transform service
         return new ModelMapper().map(employeeDb, EmployeeDto.class);
     }
 
@@ -49,11 +50,11 @@ public class EmployeeService {
         var ref = new Object() {
             Employee updatedEmployee;
         };
-        //todo need to update this service
         employeeOptional.ifPresent(employee -> {
             employee = getEmployee(employeeDto);
             ref.updatedEmployee = employeeRepository.save(employee);
         });
+        //todo use transform service
         return new ModelMapper().map(ref.updatedEmployee, EmployeeDto.class);
     }
 
@@ -68,28 +69,20 @@ public class EmployeeService {
         });
     }
 
-    public EmployeeDto getEmployeeById(String id) throws Exception{
-        Employee employee = employeeRepository.findById(id).orElseThrow(()->new Exception("Employee not found"));
+    public EmployeeDto getEmployeeById(String id){
+        Employee employee = employeeRepository.findById(id).orElseThrow(
+            ()->new NotFoundException(String.format("Employee not found with id [%s]", id)));
+        //todo use transform service
         return new ModelMapper().map(employee, EmployeeDto.class);
     }
 
-    public List<EmployeeDto> getAllEmployeeList() {
-        return employeeRepository.findAll().stream()
-            .filter(o-> o.getEnabled().equals(true))
-            .map(employee -> new ModelMapper().map(employee, EmployeeDto.class))
-            .collect(Collectors.toList());
-    }
-
-    public Page<EmployeeDto> getAllEmployeePage(String searchTerm, Integer page, Integer size) {
+    public Page<EmployeeDto> getAllEmployeePage(EmployeeSearchDto employeeSearchDto) {
         final QEmployee qEmployee = QEmployee.employee;
         BooleanBuilder whereCondition = new BooleanBuilder();
-        if (!StringUtils.isEmpty(searchTerm)) {
-            whereCondition.or(qEmployee.id.eq(searchTerm));
-            whereCondition.or(qEmployee.jobType.eq(searchTerm));
-            whereCondition.or(qEmployee.jobTitle.eq(searchTerm));
-            whereCondition.or(qEmployee.employeeType.eq(searchTerm));
+        if (!StringUtils.isEmpty(employeeSearchDto.getSearchTerm())) {
+            whereCondition.or(qEmployee.id.eq(employeeSearchDto.getSearchTerm()));
         }
-        Pageable pageable = PageRequest.of(page, size);
+        Pageable pageable = PageRequest.of(employeeSearchDto.getPage(), employeeSearchDto.getSize());
         final JPAQuery<Employee> query = new JPAQuery<>(entityManager);
         query.from(qEmployee)
             .orderBy(qEmployee.id.desc())
@@ -97,10 +90,20 @@ public class EmployeeService {
             .limit(pageable.getPageSize())
             .offset(pageable.getOffset());
         List<Employee> employeeList = query.fetch();
+        //todo use transform service
         List<EmployeeDto> employeeDtoList = employeeList.stream()
             .map(employee -> new ModelMapper().map(employee, EmployeeDto.class))
             .collect(Collectors.toList());
         return new PageImpl<>(employeeDtoList, pageable, query.fetchCount()) ;
+    }
+
+    public Page<EmployeeDto> getAllEmployeeList() {
+        //todo use transform service
+        List<EmployeeDto> employeeDtoList = employeeRepository.findAll().stream()
+            .filter(o-> o.getEnabled().equals(true))
+            .map(employee -> new ModelMapper().map(employee, EmployeeDto.class))
+            .collect(Collectors.toList());
+        return new PageImpl<>(employeeDtoList);
     }
 
     public Employee getEmployee(EmployeeDto employeeDto){
@@ -158,39 +161,6 @@ public class EmployeeService {
         employee.setSignatureFileId(ObjectUtils.defaultIfNull(employeeDto.getSignatureFileId()));
         return employee;
     }
-
-   /* public Page<EmployeeDto> getAllActiveEmployee(
-        String departmentId,
-        String jobTitle,
-        String jobType,
-        String employeeType,
-        Integer page,
-        Integer size) {
-        final QEmployee qEmployee = QEmployee.employee;
-        BooleanBuilder whereCondition = new BooleanBuilder();
-        if (!Objects.isNull(jobType)) {
-            whereCondition.and(qEmployee.jobType.eq(jobType));
-        }
-        if (!Objects.isNull(jobTitle)) {
-            whereCondition.and(qEmployee.jobTitle.eq(jobTitle));
-        }
-        if (!Objects.isNull(employeeType)) {
-            whereCondition.and(qEmployee.employeeType.eq(employeeType));
-        }
-        Pageable pageable = PageRequest.of(page, size);
-        final JPAQuery<Employee> query = new JPAQuery<>(entityManager);
-        query.from(qEmployee)
-            .orderBy(qEmployee.id.desc())
-            .where(whereCondition)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset());
-
-        List<EmployeeDto> employeeDtoList = query.fetch().stream().map(pers -> {
-            return getEmployeeDto(pers);
-        }).collect(Collectors.toList());
-
-        return new PageImpl<EmployeeDto>(employeeDtoList, pageable, query.fetchCount()) ;
-    }*/
 
 /*    public EmployeeDto getEmployeeDto(Employee employee){
         EmployeeDto employeeDto = new ModelMapper().map(employee, EmployeeDto.class);
