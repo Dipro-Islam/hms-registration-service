@@ -1,16 +1,18 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.controller.request_dto.EmployeeRoomSearchDto;
 import co.egen.somch.registration.dto.EmployeeRoomDto;
-import co.egen.somch.registration.entity.EmployeeRoom;
+import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
 import co.egen.somch.registration.service.EmployeeRoomService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpStatus;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.Objects;
@@ -27,15 +29,15 @@ public class EmployeeRoomController {
 
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> save(@Valid @RequestBody EmployeeRoomDto employeeRoomDto) {
+    public ResponseEntity<ApiResponse<EmployeeRoomDto>> save(@Valid @RequestBody EmployeeRoomDto employeeRoomDto) {
         try {
             log.info("Saving user room info with user id [{}] and room id [{}]",
                 employeeRoomDto.getEmployee().getId(), employeeRoomDto.getRoom().getId());
-            EmployeeRoom employeeRoom = employeeRoomService.save(employeeRoomDto);
+            EmployeeRoomDto savedEmployeeRoomDto = employeeRoomService.save(employeeRoomDto);
 
             //todo: save room attribute in keyclock
             //authorizationServiceProxyImpl.updateEmployeeRoomAttribute(employeeRoom.getEmployee());
-            return responseFactory.saveResponse("Employee room save success", employeeRoom);
+            return responseFactory.saveResponse("Employee room save success", savedEmployeeRoomDto);
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -51,17 +53,17 @@ public class EmployeeRoomController {
 
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> update(
+    public ResponseEntity<ApiResponse<EmployeeRoomDto>> update(
         @PathVariable String id,
         @Valid @RequestBody EmployeeRoomDto employeeRoomDto) {
         try {
             log.info("update user room info with user id [{}] and room id [{}]",
                 employeeRoomDto.getEmployee().getId(), employeeRoomDto.getRoom().getId());
-            EmployeeRoom employeeRoom = employeeRoomService.update(id, employeeRoomDto);
+            EmployeeRoomDto savedEmployeeRoomDto = employeeRoomService.update(id, employeeRoomDto);
 
             //todo: update room attribute in keyclock
             //authorizationServiceProxyImpl.updateEmployeeRoomAttribute(employeeRoom.getEmployee());
-            return responseFactory.updateResponse("Employee room updated success", employeeRoom);
+            return responseFactory.updateResponse("Employee room updated success", savedEmployeeRoomDto);
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -77,7 +79,7 @@ public class EmployeeRoomController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> delete(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
         try {
             log.info("Deleting Employee room with id [%s]", id);
             employeeRoomService.disableEmployeeRoom(id);
@@ -96,7 +98,7 @@ public class EmployeeRoomController {
 
     @GetMapping("{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getById(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<EmployeeRoomProjection>> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(employeeRoomService.getEmployeeRoomById(id));
         } catch (NotFoundException e) {
@@ -109,19 +111,15 @@ public class EmployeeRoomController {
         }
     }
 
-
-    @GetMapping()
+    @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getActiveList(@RequestParam(value = "searchTerm", required = false) String searchTerm,
-                                           @RequestParam(value = "page", required = false) Integer page,
-                                           @RequestParam(value = "size", required = false) Integer size) {
+    public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> getAllEmployeeRoom(@RequestBody EmployeeRoomSearchDto employeeRoomSearchDto) {
         try {
-            if(Objects.nonNull(page)) {
-                return responseFactory.getResponse(employeeRoomService.getAllEmployeeRoomPage(searchTerm, page, size));
+            if(Objects.nonNull(employeeRoomSearchDto.getPage())) {
+                return responseFactory.getResponse(employeeRoomService.getAllEmployeeRoomPage(employeeRoomSearchDto));
             } else {
                 return responseFactory.getResponse(employeeRoomService.getAllEmployeeRoomList());
             }
-
         } catch (Exception e) {
             log.error("Error in getting user room list {}", e.getMessage());
             return responseFactory.errorResponse("Error");

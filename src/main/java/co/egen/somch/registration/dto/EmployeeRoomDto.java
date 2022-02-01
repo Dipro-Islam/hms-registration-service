@@ -3,16 +3,18 @@ package co.egen.somch.registration.dto;
 import lombok.*;
 import lombok.experimental.Accessors;
 
-@Getter
-@Setter
+@Data
+@NoArgsConstructor
 @Accessors(chain = true)
 @EqualsAndHashCode(of = {"id"})
-@NoArgsConstructor
-@AllArgsConstructor
 public class EmployeeRoomDto {
     private String id;
     private String employeeId;
     private EmployeeDto employee;
     private String roomId;
     private RoomDto room;
+
+    public EmployeeRoomDto(String id) {
+        this.id = id;
+    }
 }

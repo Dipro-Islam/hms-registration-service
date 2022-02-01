@@ -5,7 +5,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name": "room-101",
+  "name": "room-1020",
   "description": "",
   "capacity": 40,
   "size": "small",
@@ -13,13 +13,13 @@ Authorization: Bearer {{access_token}}
 }
 
 ######
-PUT http://localhost:9014/api/v1/registration/room/de8e5db6-ed7a-4479-b0c4-f9d10671c74b
+PUT http://localhost:9014/api/v1/registration/room/4ea3b2d5-740f-471e-8990-3e5cdd2e6b86
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "id": "de8e5db6-ed7a-4479-b0c4-f9d10671c74b",
-  "name": "room-101",
+  "id": "4ea3b2d5-740f-471e-8990-3e5cdd2e6b86",
+  "name": "room-1020",
   "description": "",
   "capacity": 45,
   "size": "small",
@@ -33,19 +33,31 @@ Authorization: Bearer {{access_token}}
 ####
 
 ###
-GET http://localhost:9014/api/v1/registration/room/de8e5db6-ed7a-4479-b0c4-f9d10671c74b
+GET http://localhost:9014/api/v1/registration/room/4ea3b2d5-740f-471e-8990-3e5cdd2e6b86
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 ####
 
 ###
-GET http://localhost:9014/api/v1/registration/room?page=0&size=1
+POST http://localhost:9014/api/v1/registration/room/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "",
+  "page": 0,
+  "size": 10
+}
 ####
 
 ###
-GET http://localhost:9014/api/v1/registration/room
+POST http://localhost:9014/api/v1/registration/room/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "",
+  "page": null,
+  "size": null
+}
 ####

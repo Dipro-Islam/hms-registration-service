@@ -41,13 +41,25 @@ Authorization: Bearer {{access_token}}
 ####
 
 ###
-GET http://localhost:9014/api/v1/registration/employee-room?page=0&size=1
+POST http://localhost:9014/api/v1/registration/employee-room/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "",
+  "page": 0,
+  "size": 1
+}
 ####
 
 ###
-GET http://localhost:9014/api/v1/registration/employee-room
+POST http://localhost:9014/api/v1/registration/employee-room/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "",
+  "page": null,
+  "size": null
+}
 ####

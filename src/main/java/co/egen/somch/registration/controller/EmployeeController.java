@@ -1,12 +1,17 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
+import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
 import co.egen.somch.registration.dto.EmployeeDto;
+import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -26,7 +31,7 @@ public class EmployeeController {
 
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> save(@Valid @RequestBody EmployeeDto employeeDto) {
+    public ResponseEntity<ApiResponse<EmployeeDto>> save(@Valid @RequestBody EmployeeDto employeeDto) {
         try {
             return responseFactory.saveResponse("employee save success",
                 employeeService.saveEmployee(employeeDto));
@@ -41,8 +46,8 @@ public class EmployeeController {
 
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> update(@PathVariable("id") String id,
-                                    @Valid @RequestBody EmployeeDto employeeDto) {
+    public ResponseEntity<ApiResponse<EmployeeDto>> update(@PathVariable("id") String id,
+                                                       @Valid @RequestBody EmployeeDto employeeDto) {
         try {
             return responseFactory.updateResponse("employee updated success",
                 employeeService.updateEmployee(id, employeeDto));
@@ -57,7 +62,7 @@ public class EmployeeController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> delete(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
         try {
             employeeService.disableEmployee(id);
             return responseFactory.deleteResponse();
@@ -72,7 +77,7 @@ public class EmployeeController {
 
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getById(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<EmployeeDto>> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(employeeService.getEmployeeById(id));
         } catch (NotFoundException e) {
@@ -84,14 +89,12 @@ public class EmployeeController {
         }
     }
 
-    @GetMapping()
+    @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getAllEmployee(@RequestParam(required = false) String searchTerm,
-                                            @RequestParam(required = false) Integer page,
-                                            @RequestParam(required = false) Integer size) {
+    public ResponseEntity<ApiResponse<Page<EmployeeDto>>> getAllEmployee(@RequestBody EmployeeSearchDto employeeSearchDto) {
         try {
-            if(Objects.nonNull(page)) {
-                return responseFactory.getResponse(employeeService.getAllEmployeePage(searchTerm, page, size));
+            if(Objects.nonNull(employeeSearchDto.getPage())) {
+                return responseFactory.getResponse(employeeService.getAllEmployeePage(employeeSearchDto));
             } else {
                 return responseFactory.getResponse(employeeService.getAllEmployeeList());
             }

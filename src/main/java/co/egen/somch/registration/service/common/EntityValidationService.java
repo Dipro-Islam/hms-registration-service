@@ -4,6 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.*;
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -11,7 +12,7 @@ import java.util.Objects;
 
 @Service
 @Slf4j
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class EntityValidationService {
 
     private final RoomRepository roomRepository;
@@ -19,6 +20,8 @@ public class EntityValidationService {
     private final DepartmentRepository departmentRepository;
     private final PatientRegInfoRepository patientRegInfoRepository;
     private final LookupDetailRepository lookupDetailRepository;
+    private final EmployeeRoomRepository employeeRoomRepository;
+    private final EmployeeRepository employeeRepository;
 
     public Department validateDepartment(String id) {
         Objects.requireNonNull(id);
@@ -30,8 +33,22 @@ public class EntityValidationService {
     public Room validateRoom(String id) {
         Objects.requireNonNull(id);
         return roomRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("Room not found with id: [%s]", id)));
+                .orElseThrow(() -> new NotFoundException(
+                    String.format("Room not found with id: [%s]", id)));
+    }
+
+    public Employee validateEmployee(String id) {
+        Objects.requireNonNull(id);
+        return employeeRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException(
+                String.format("Employee not found with id [%s]", id)));
+    }
+
+    public EmployeeRoom validateEmployeeRoom(String id) {
+        Objects.requireNonNull(id);
+        return employeeRoomRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException(
+                String.format("Employee room not found with id [%s]", id)));
     }
 
     public Patient validatePatient(String id) {
