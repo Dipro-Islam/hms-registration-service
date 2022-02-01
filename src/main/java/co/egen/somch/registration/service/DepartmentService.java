@@ -27,12 +27,12 @@ public class DepartmentService {
     private final DepartmentRepository departmentRepository;
 
     public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
-        Department department = DepartmentTransformService.getDepartment(new Department(),departmentDto);
+        Department department = DepartmentTransformService.mapDepartment(new Department(),departmentDto);
         Department savedDepartment = departmentRepository.save(department);
-        return DepartmentTransformService.getDepartmentDto(savedDepartment, new DepartmentDto());
+        return DepartmentTransformService.mapDepartmentDto(savedDepartment, new DepartmentDto());
     }
     
-    public Department updateDepartment(String id, DepartmentDto departmentDto) {
+    public DepartmentDto updateDepartment(String id, DepartmentDto departmentDto) {
         Optional<Department> departmentOptional = departmentRepository.findById(id);
         if(departmentOptional.isEmpty()) {
             throw new NotFoundException(String.format("Department not found with id [%s]", id));
@@ -46,7 +46,7 @@ public class DepartmentService {
             deptUpdate.setEnabled(departmentDto.getEnabled());
             ref.updatedDepartment = departmentRepository.save(deptUpdate);
         });
-        return ref.updatedDepartment;
+        return DepartmentTransformService.mapDepartmentDto(ref.updatedDepartment,new DepartmentDto());
     }
     
     public void disableDepartment(String id) {
@@ -69,7 +69,6 @@ public class DepartmentService {
             .orElse(new DepartmentDto());
     }
     
-
     public List<DepartmentDto> getAllDepartmentList() {
             return departmentRepository.findAll().stream()
                     .filter(o-> Objects.requireNonNullElse(o.getEnabled(), true))

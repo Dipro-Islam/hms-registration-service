@@ -8,10 +8,12 @@ import co.egen.somch.registration.dto.DepartmentDto;
 import co.egen.somch.registration.service.DepartmentService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
+import java.util.List;
 
 @RestController
 @RequestMapping(path = "/department", produces = {"application/json"})
@@ -29,7 +31,7 @@ public class DepartmentController {
     
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> save(@Valid @RequestBody DepartmentDto departmentDto) {
+    public ResponseEntity<ApiResponse<DepartmentDto>> save(@Valid @RequestBody DepartmentDto departmentDto) {
         try {
             return responseFactory.saveResponse(
                 "department save success",
@@ -46,14 +48,14 @@ public class DepartmentController {
     
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> update(
+    public ResponseEntity<ApiResponse<DepartmentDto>> update(
         @PathVariable("id") String id,
         @Valid @RequestBody DepartmentDto departmentDto) {
         try {
             return responseFactory.updateResponse("updated successfully",
                                                   departmentService.updateDepartment(id, departmentDto));
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in department {}", e.getMessage());
@@ -63,12 +65,12 @@ public class DepartmentController {
     
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> delete(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
         try {
             departmentService.disableDepartment(id);
             return responseFactory.deleteResponse();
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in department {}", e.getMessage());
@@ -91,8 +93,8 @@ public class DepartmentController {
     }
 
     @GetMapping()
-//    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getAllDepartment() {
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<List<DepartmentDto>>> getAllDepartment() {
         try {
             return responseFactory.getResponse(departmentService.getAllDepartmentList());
         } catch (Exception e) {
@@ -105,7 +107,7 @@ public class DepartmentController {
 
     @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> searchDepartment(@RequestBody DepatmentSearchDto depatmentSearchDto) {
+    public ResponseEntity<ApiResponse<Page<DepartmentDto>>> searchDepartment(@RequestBody DepatmentSearchDto depatmentSearchDto) {
         try {
             return responseFactory.getResponse(departmentService.searchDepartment(depatmentSearchDto));
         } catch (Exception e) {

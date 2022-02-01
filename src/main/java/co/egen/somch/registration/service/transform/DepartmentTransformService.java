@@ -6,7 +6,7 @@ import co.egen.somch.registration.entity.Department;
 public class DepartmentTransformService {
 	
 	
-	public static DepartmentDto getDepartmentDto(Department department,DepartmentDto departmentDto){
+	public static DepartmentDto mapDepartmentDto(Department department,DepartmentDto departmentDto){
 		return departmentDto
 			.setId(department.getId())
 			.setName(department.getName())
@@ -14,7 +14,7 @@ public class DepartmentTransformService {
 			.setEnabled(department.getEnabled());
 	}
 	
-	public static Department getDepartment(Department department,DepartmentDto departmentDto){
+	public static Department mapDepartment(Department department,DepartmentDto departmentDto){
 		return department
 			.setId(departmentDto.getId())
 			.setName(departmentDto.getName())
