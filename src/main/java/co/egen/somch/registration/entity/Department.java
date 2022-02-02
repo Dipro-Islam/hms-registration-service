@@ -1,7 +1,9 @@
 package co.egen.somch.registration.entity;
 
 import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
@@ -34,4 +36,7 @@ public class Department extends Auditable {
     @OneToMany(mappedBy = "department",fetch = FetchType.LAZY)
     private List<DepartmentRoom> departmentRoomList;
 
+    public Department(String id) {
+        this.id = id;
+    }
 }

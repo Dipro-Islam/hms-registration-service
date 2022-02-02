@@ -1,0 +1,65 @@
+
+###
+POST http://localhost:9014/api/v1/registration/department-room
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "department": {
+    "id": "2f2c057b-4760-4d5f-8852-59b22725a2fe"
+  },
+  "room": {
+    "id": "de8e5db6-ed7a-4479-b0c4-f9d10671c74b"
+  }
+}
+
+######
+PUT http://localhost:9014/api/v1/registration/department-room/cb9eba26-83b8-4e9f-9b1a-f14a8b2e86ed
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "id": "cb9eba26-83b8-4e9f-9b1a-f14a8b2e86ed",
+  "department": {
+    "id": "2f2c057b-4760-4d5f-8852-59b22725a2fe"
+  },
+  "room": {
+    "id": "de8e5db6-ed7a-4479-b0c4-f9d10671c74b"
+  }
+}
+
+#####
+DELETE http://localhost:9014/api/v1/registration/department-room/cb9eba26-83b8-4e9f-9b1a-f14a8b2e86ed
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+####
+
+###
+GET http://localhost:9014/api/v1/registration/department-room/cb9eba26-83b8-4e9f-9b1a-f14a8b2e86ed
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+####
+
+###
+POST http://localhost:9014/api/v1/registration/department-room/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "",
+  "page": 0,
+  "size": 1
+}
+####
+
+###
+POST http://localhost:9014/api/v1/registration/department-room/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "",
+  "page": null,
+  "size": null
+}
+####
