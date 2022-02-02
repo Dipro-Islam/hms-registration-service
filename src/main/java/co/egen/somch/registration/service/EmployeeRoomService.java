@@ -97,7 +97,13 @@ public class EmployeeRoomService {
     final JPAQuery<EmployeeRoom> query = new JPAQuery<>(entityManager);
     if (!StringUtils.isEmpty(employeeRoomSearchDto.getSearchTerm())) {
       whereCondition.or(er.employeeId.containsIgnoreCase(employeeRoomSearchDto.getSearchTerm()));
+      whereCondition.or(er.employee.fullName.eq(employeeRoomSearchDto.getSearchTerm()));
+      whereCondition.or(er.employee.firstName.eq(employeeRoomSearchDto.getSearchTerm()));
+      whereCondition.or(er.employee.lastName.eq(employeeRoomSearchDto.getSearchTerm()));
       whereCondition.or(er.roomId.containsIgnoreCase(employeeRoomSearchDto.getSearchTerm()));
+      whereCondition.or(er.room.name.containsIgnoreCase(employeeRoomSearchDto.getSearchTerm()));
+      whereCondition.or(er.room.floorName.containsIgnoreCase(employeeRoomSearchDto.getSearchTerm()));
+
     }
     Pageable pageable = PageRequest.of(employeeRoomSearchDto.getPage(), employeeRoomSearchDto.getSize());
     query.from(er)

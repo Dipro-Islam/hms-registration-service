@@ -86,6 +86,7 @@ public class RoomService {
         if (!StringUtils.isEmpty(roomSearchDto.getSearchTerm())) {
             whereCondition.or(room.id.containsIgnoreCase(roomSearchDto.getSearchTerm()));
             whereCondition.or(room.name.containsIgnoreCase(roomSearchDto.getSearchTerm()));
+            whereCondition.or(room.floorName.containsIgnoreCase(roomSearchDto.getSearchTerm()));
         }
         Pageable pageable = PageRequest.of(roomSearchDto.getPage(), roomSearchDto.getSize());
         final JPAQuery<Room> query = new JPAQuery<>(entityManager);
