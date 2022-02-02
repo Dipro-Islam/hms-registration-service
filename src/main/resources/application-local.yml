@@ -7,8 +7,8 @@ eureka:
       defaultZone: http://localhost:9011/eureka
       #      defaultZone: http://116.68.206.155:9011/eureka
   instance:
-    instance-id: ${spring.application.name}:${server.port}
-#eureka.instance.instance-id=${spring.application.name}:${server.port}
+    hostname: localhost
+
 ########################################################
 #         KeyCloak Properties                          #
 ########################################################
@@ -37,7 +37,9 @@ spring:
     name: somch_registration_dev
     username: somch_user
     password: Keycl0ak_somch_dev
-
+  cloud:
+    config:
+      uri: http://localhost:9014
   jpa:
     hibernate:
       naming:
