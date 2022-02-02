@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -103,7 +104,7 @@ public class EmployeeService {
     public Page<EmployeeDto> getAllEmployeeList() {
         //todo use transform service
         List<EmployeeDto> employeeDtoList = employeeRepository.findAll().stream()
-            .filter(o-> o.getEnabled().equals(true))
+            .filter(o-> Objects.requireNonNullElse(o.getEnabled(), true))
             .map(employee -> new ModelMapper().map(employee, EmployeeDto.class))
             .collect(Collectors.toList());
         return new PageImpl<>(employeeDtoList);

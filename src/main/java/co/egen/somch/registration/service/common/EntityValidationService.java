@@ -22,6 +22,7 @@ public class EntityValidationService {
     private final LookupDetailRepository lookupDetailRepository;
     private final EmployeeRoomRepository employeeRoomRepository;
     private final EmployeeRepository employeeRepository;
+    private final DepartmentRoomRepository departmentRoomRepository;
 
     public Department validateDepartment(String id) {
         Objects.requireNonNull(id);
@@ -49,6 +50,13 @@ public class EntityValidationService {
         return employeeRoomRepository.findById(id)
             .orElseThrow(() -> new NotFoundException(
                 String.format("Employee room not found with id [%s]", id)));
+    }
+
+    public DepartmentRoom validateDepartmentRoom(String id) {
+        Objects.requireNonNull(id);
+        return departmentRoomRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException(
+                String.format("Department Room not found with id [%s]", id)));
     }
 
     public Patient validatePatient(String id) {

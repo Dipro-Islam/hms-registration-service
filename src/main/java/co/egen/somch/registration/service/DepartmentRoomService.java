@@ -1,0 +1,138 @@
+package co.egen.somch.registration.service;
+
+import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.registration.controller.request_dto.DepartmentRoomSearchDto;
+import co.egen.somch.registration.dto.DepartmentRoomDto;
+import co.egen.somch.registration.dto.projection.DepartmentRoomProjection;
+import co.egen.somch.registration.dto.projection.QDepartmentRoomProjection;
+import co.egen.somch.registration.entity.*;
+import co.egen.somch.registration.repository.DepartmentRoomRepository;
+import co.egen.somch.registration.service.common.EntityValidationService;
+import co.egen.somch.registration.service.transform.DepartmentRoomTransformService;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.jpa.impl.JPAQuery;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import javax.persistence.EntityManager;
+import java.util.List;
+import java.util.Optional;
+
+@Service
+@Slf4j
+@RequiredArgsConstructor
+public class DepartmentRoomService {
+
+  private final EntityManager entityManager;
+  private final DepartmentRoomRepository departmentRoomRepository;
+  private final EntityValidationService entityValidationService;
+
+  public DepartmentRoomDto save(DepartmentRoomDto departmentRoomDto) {
+    entityValidationService.validateDepartment(departmentRoomDto.getDepartment().getId());
+    entityValidationService.validateRoom(departmentRoomDto.getRoom().getId());
+
+    DepartmentRoom departmentRoom = DepartmentRoomTransformService.mapDepartmentRoom(new DepartmentRoom(),departmentRoomDto);
+    DepartmentRoom savedDepartmentRoom =departmentRoomRepository.save(departmentRoom);
+    return DepartmentRoomTransformService.mapDepartmentRoomDto(savedDepartmentRoom, new DepartmentRoomDto());
+  }
+
+  public DepartmentRoomDto update(String id, DepartmentRoomDto departmentRoomDto) {
+    Optional<DepartmentRoom> departmentRoomOptional = departmentRoomRepository.findById(id);
+    if (departmentRoomOptional.isEmpty()) {
+      throw new NotFoundException(String.format("DepartmentRoom not found with id [%s]", id));
+    }
+    var ref = new Object() {
+      DepartmentRoom updatedDepartmentRoom;
+    };
+    Department department = entityValidationService.validateDepartment(departmentRoomDto.getDepartment().getId());
+    Room room = entityValidationService.validateRoom(departmentRoomDto.getRoom().getId());
+    departmentRoomOptional.ifPresent(departmentRoom -> {
+      departmentRoom.setDepartment(department);
+      departmentRoom.setRoom(room);
+      ref.updatedDepartmentRoom = departmentRoomRepository.save(departmentRoom);
+    });
+    return DepartmentRoomTransformService.mapDepartmentRoomDto(ref.updatedDepartmentRoom, new DepartmentRoomDto());
+  }
+
+  public void disableDepartmentRoom(String id) {
+    Optional<DepartmentRoom> departmentRoomOptional = departmentRoomRepository.findById(id);
+    if (departmentRoomOptional.isEmpty()) {
+      throw new NotFoundException(String.format("DepartmentRoom not found with id [%s]", id));
+    }
+    departmentRoomOptional.ifPresent(departmentRoom -> {
+      departmentRoom.setEnabled(false);
+      departmentRoomRepository.save(departmentRoom);
+    });
+  }
+
+  public DepartmentRoomProjection getDepartmentRoomById(String id) {
+    entityValidationService.validateDepartmentRoom(id);
+    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
+    final QRoom r = QRoom.room;
+    final QDepartment d = QDepartment.department;
+    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+
+    return query.from(dr)
+        .leftJoin(dr.department, d)
+        .leftJoin(dr.room, r)
+        .where(dr.enabled.eq(true).and(dr.id.eq(id)))
+        .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
+            r.name, r.description, r.capacity, r.size, r.floorName))
+        .fetchFirst();
+  }
+
+  public Page<DepartmentRoomProjection> getAllDepartmentRoomPage(DepartmentRoomSearchDto departmentRoomSearchDto) {
+    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
+    final QRoom r = QRoom.room;
+    final QDepartment d = QDepartment.department;
+
+    BooleanBuilder whereCondition = new BooleanBuilder();
+    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+    if (!StringUtils.isEmpty(departmentRoomSearchDto.getSearchTerm())) {
+      whereCondition.or(dr.departmentId.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
+      whereCondition.or(dr.department.name.eq(departmentRoomSearchDto.getSearchTerm()));
+      whereCondition.or(dr.roomId.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
+      whereCondition.or(dr.room.name.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
+      whereCondition.or(dr.room.floorName.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
+
+    }
+    Pageable pageable = PageRequest.of(departmentRoomSearchDto.getPage(), departmentRoomSearchDto.getSize());
+    query.from(dr)
+        .leftJoin(dr.department, d)
+        .leftJoin(dr.room, r)
+        .where(whereCondition.and(dr.enabled.eq(true)))
+        .orderBy(dr.createdBy.desc())
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset());
+
+    List<DepartmentRoomProjection> departmentRoomProjectionList = query
+        .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
+            r.name, r.description, r.capacity, r.size, r.floorName))
+        .fetch();
+    return new PageImpl<>(departmentRoomProjectionList, pageable, query.fetchCount());
+  }
+
+  public Page<DepartmentRoomProjection> getAllDepartmentRoomList() {
+    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
+    final QRoom r = QRoom.room;
+    final QDepartment d = QDepartment.department;
+    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+
+    List<DepartmentRoomProjection> departmentRoomProjectionList = query.from(dr)
+        .leftJoin(dr.department, d)
+        .leftJoin(dr.room, r)
+        .where(dr.enabled.eq(true))
+        .orderBy(dr.createdBy.desc())
+        .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
+            r.name, r.description, r.capacity, r.size, r.floorName))
+        .fetch();
+    return new PageImpl<>(departmentRoomProjectionList);
+  }
+
+}
