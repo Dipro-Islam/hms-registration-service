@@ -81,6 +81,9 @@ public class EmployeeService {
         BooleanBuilder whereCondition = new BooleanBuilder();
         if (!StringUtils.isEmpty(employeeSearchDto.getSearchTerm())) {
             whereCondition.or(qEmployee.id.eq(employeeSearchDto.getSearchTerm()));
+            whereCondition.or(qEmployee.fullName.eq(employeeSearchDto.getSearchTerm()));
+            whereCondition.or(qEmployee.firstName.eq(employeeSearchDto.getSearchTerm()));
+            whereCondition.or(qEmployee.lastName.eq(employeeSearchDto.getSearchTerm()));
         }
         Pageable pageable = PageRequest.of(employeeSearchDto.getPage(), employeeSearchDto.getSize());
         final JPAQuery<Employee> query = new JPAQuery<>(entityManager);
