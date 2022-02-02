@@ -7,18 +7,11 @@ Authorization: Bearer {{access_token}}
   "name" : "mental"
 }
 
-###
-GET http://localhost:9014/api/v1/registration/department/a5079e98-888e-4883-ba60-7735c74f64b3
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-###
-GET http://localhost:9014/api/v1/registration/department
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
 ### through gateway
-GET http://localhost:9009/registration-service/api/v1/registration/department
+POST http://localhost:9009/registration-service/api/v1/registration/department/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
+{
+  "searchTerm" : "mental"
+}

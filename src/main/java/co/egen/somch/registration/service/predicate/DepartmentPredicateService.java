@@ -1,6 +1,6 @@
 package co.egen.somch.registration.service.predicate;
 
-import co.egen.somch.registration.controller.request_dto.DepatmentSearchDto;
+import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
 import co.egen.somch.registration.entity.QDepartment;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
@@ -10,10 +10,10 @@ public class DepartmentPredicateService {
 	
 	private final static QDepartment qDepartment = QDepartment.department;
 	
-	public static Predicate departmentSearch (DepatmentSearchDto depatmentSearchDto) {
-		String searchTerm = depatmentSearchDto.getSearchTerm();
+	public static Predicate departmentSearch (DepartmentSearchDto departmentSearchDto) {
+		String searchTerm = departmentSearchDto.getSearchTerm();
 		BooleanBuilder builder = new BooleanBuilder();
-		if (!StringUtils.isEmpty(depatmentSearchDto.getSearchTerm())) {
+		if (!StringUtils.isEmpty(departmentSearchDto.getSearchTerm())) {
 			builder.or(qDepartment.name.containsIgnoreCase(searchTerm));
 			builder.or(qDepartment.departmentParentId.containsIgnoreCase(searchTerm));
 		}

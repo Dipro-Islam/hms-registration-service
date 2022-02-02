@@ -1,19 +1,19 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.registration.controller.request_dto.DepatmentSearchDto;
+import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
 import co.egen.somch.registration.dto.DepartmentDto;
+import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.service.predicate.DepartmentPredicateService;
 import co.egen.somch.registration.service.transform.DepartmentTransformService;
+import co.egen.somch.registration.service.transform.RoomTransformService;
 import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -65,31 +65,28 @@ public class DepartmentService {
         if(departmentOptional.isEmpty()) {
             throw new NotFoundException(String.format("Department not found with id [%s]", id));
         }
-        return departmentOptional.map(unit -> new ModelMapper().map(unit, DepartmentDto.class))
+        return departmentOptional.map(d -> DepartmentTransformService.mapDepartmentDto(d, new DepartmentDto()))
             .orElse(new DepartmentDto());
     }
     
-    public List<DepartmentDto> getAllDepartmentList() {
-            return departmentRepository.findAll().stream()
-                    .filter(o-> Objects.requireNonNullElse(o.getEnabled(), true))
-                    .map(unit -> new ModelMapper().map(unit, DepartmentDto.class))
-                    .collect(Collectors.toList());
-    }
-
-    public Page<DepartmentDto> searchDepartment(DepatmentSearchDto depatmentSearchDto) {
-
-        Predicate predicate = DepartmentPredicateService.departmentSearch(depatmentSearchDto);
-
-        Pageable pageable = PageRequest.of(depatmentSearchDto.getPage(), depatmentSearchDto.getSize(),
-                Sort.by("name").ascending());
-
+    public Page<DepartmentDto> searchDepartment(DepartmentSearchDto departmentSearchDto) {
+        Predicate predicate = DepartmentPredicateService.departmentSearch(departmentSearchDto);
+        Pageable pageable = PageRequest.of(departmentSearchDto.getPage(), departmentSearchDto.getSize(),
+                                           Sort.by("name").ascending());
         var resultPageList = departmentRepository.findAll(predicate, pageable);
-
         var resultList = resultPageList.getContent().stream()
-                .map(itm -> new ModelMapper().map(itm, DepartmentDto.class))
+                .map(d -> DepartmentTransformService.mapDepartmentDto(d, new DepartmentDto()) )
                 .collect(Collectors.toList());
-
         return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
+    }
+    
+    public Page<DepartmentDto> getAllDepartmentPage() {
+        System.out.println("ssssss");
+        List<DepartmentDto> departmentDtoList = departmentRepository.findByEnabledTrue().stream()
+            .map(d -> DepartmentTransformService.mapDepartmentDto(d, new DepartmentDto()))
+            .peek(System.out::println)
+            .collect(Collectors.toList());
+        return new PageImpl<>(departmentDtoList);
     }
 
 }

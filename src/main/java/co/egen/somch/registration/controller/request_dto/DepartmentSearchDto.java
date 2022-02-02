@@ -4,9 +4,9 @@ package co.egen.somch.registration.controller.request_dto;
 import lombok.Data;
 
 @Data
-public class DepatmentSearchDto {
+public class DepartmentSearchDto {
 	
 	private String searchTerm;
-	private int page = 0;
-	private int size = 10;
+	private Integer page;
+	private Integer size = 10;
 }
