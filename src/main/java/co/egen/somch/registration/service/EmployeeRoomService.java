@@ -1,13 +1,14 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.registration.controller.request_dto.EmployeeRoomSearchDto;
 import co.egen.somch.registration.dto.EmployeeRoomDto;
 import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
 import co.egen.somch.registration.dto.projection.QEmployeeRoomProjection;
 import co.egen.somch.registration.entity.*;
-import co.egen.somch.registration.repository.EmployeeRepository;
 import co.egen.somch.registration.repository.EmployeeRoomRepository;
-import co.egen.somch.registration.repository.RoomRepository;
+import co.egen.somch.registration.service.common.EntityValidationService;
+import co.egen.somch.registration.service.transform.EmployeeRoomTransformService;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
@@ -30,16 +31,18 @@ public class EmployeeRoomService {
 
   private final EntityManager entityManager;
   private final EmployeeRoomRepository employeeRoomRepository;
-  private final EmployeeRepository employeeRepository;
-  private final RoomRepository roomRepository;
+  private final EntityValidationService entityValidationService;
 
-  public EmployeeRoom save(EmployeeRoomDto employeeRoomDto) {
-    EmployeeRoom employeeRoom = getDtoToEntity(employeeRoomDto);
-    return employeeRoomRepository.save(employeeRoom);
+  public EmployeeRoomDto save(EmployeeRoomDto employeeRoomDto) {
+    entityValidationService.validateEmployee(employeeRoomDto.getEmployee().getId());
+    entityValidationService.validateRoom(employeeRoomDto.getRoom().getId());
+
+    EmployeeRoom employeeRoom = EmployeeRoomTransformService.mapEmployeeRoom(new EmployeeRoom(),employeeRoomDto);
+    EmployeeRoom savedEmployeeRoom =employeeRoomRepository.save(employeeRoom);
+    return EmployeeRoomTransformService.mapEmployeeRoomDto(savedEmployeeRoom, new EmployeeRoomDto());
   }
 
-
-  public EmployeeRoom update(String id, EmployeeRoomDto employeeRoomDto) {
+  public EmployeeRoomDto update(String id, EmployeeRoomDto employeeRoomDto) {
     Optional<EmployeeRoom> employeeRoomOptional = employeeRoomRepository.findById(id);
     if (employeeRoomOptional.isEmpty()) {
       throw new NotFoundException(String.format("EmployeeRoom not found with id [%s]", id));
@@ -47,20 +50,20 @@ public class EmployeeRoomService {
     var ref = new Object() {
       EmployeeRoom updatedEmployeeRoom;
     };
-    Employee employee = validateEmployee(employeeRoomDto.getEmployee().getId());
-    Room room = validateRoom(employeeRoomDto.getRoom().getId());
+    Employee employee = entityValidationService.validateEmployee(employeeRoomDto.getEmployee().getId());
+    Room room = entityValidationService.validateRoom(employeeRoomDto.getRoom().getId());
     employeeRoomOptional.ifPresent(employeeRoom -> {
       employeeRoom.setEmployee(employee);
       employeeRoom.setRoom(room);
       ref.updatedEmployeeRoom = employeeRoomRepository.save(employeeRoom);
     });
-    return ref.updatedEmployeeRoom;
+    return EmployeeRoomTransformService.mapEmployeeRoomDto(ref.updatedEmployeeRoom, new EmployeeRoomDto());
   }
 
   public void disableEmployeeRoom(String id) {
     Optional<EmployeeRoom> employeeRoomOptional = employeeRoomRepository.findById(id);
     if (employeeRoomOptional.isEmpty()) {
-      throw new NotFoundException(String.format("Employee Room not found with id [%s]", id));
+      throw new NotFoundException(String.format("EmployeeRoom not found with id [%s]", id));
     }
     employeeRoomOptional.ifPresent(employeeRoom -> {
       employeeRoom.setEnabled(false);
@@ -69,6 +72,7 @@ public class EmployeeRoomService {
   }
 
   public EmployeeRoomProjection getEmployeeRoomById(String id) {
+    entityValidationService.validateEmployeeRoom(id);
     final QEmployeeRoom er = QEmployeeRoom.employeeRoom;
     final QRoom r = QRoom.room;
     final QEmployee e = QEmployee.employee;
@@ -84,22 +88,29 @@ public class EmployeeRoomService {
         .fetchFirst();
   }
 
-  public Page<EmployeeRoomProjection> getAllEmployeeRoomPage(String searchTerm, int page, int size) {
+  public Page<EmployeeRoomProjection> getAllEmployeeRoomPage(EmployeeRoomSearchDto employeeRoomSearchDto) {
     final QEmployeeRoom er = QEmployeeRoom.employeeRoom;
     final QRoom r = QRoom.room;
     final QEmployee e = QEmployee.employee;
 
     BooleanBuilder whereCondition = new BooleanBuilder();
     final JPAQuery<EmployeeRoom> query = new JPAQuery<>(entityManager);
-    if (!StringUtils.isEmpty(searchTerm)) {
-      whereCondition.or(er.employeeId.containsIgnoreCase(searchTerm));
-      whereCondition.or(er.roomId.containsIgnoreCase(searchTerm));
+    if (!StringUtils.isEmpty(employeeRoomSearchDto.getSearchTerm())) {
+      whereCondition.or(er.employeeId.containsIgnoreCase(employeeRoomSearchDto.getSearchTerm()));
+      whereCondition.or(er.employee.fullName.eq(employeeRoomSearchDto.getSearchTerm()));
+      whereCondition.or(er.employee.firstName.eq(employeeRoomSearchDto.getSearchTerm()));
+      whereCondition.or(er.employee.lastName.eq(employeeRoomSearchDto.getSearchTerm()));
+      whereCondition.or(er.roomId.containsIgnoreCase(employeeRoomSearchDto.getSearchTerm()));
+      whereCondition.or(er.room.name.containsIgnoreCase(employeeRoomSearchDto.getSearchTerm()));
+      whereCondition.or(er.room.floorName.containsIgnoreCase(employeeRoomSearchDto.getSearchTerm()));
+
     }
-    Pageable pageable = PageRequest.of(page, size);
+    Pageable pageable = PageRequest.of(employeeRoomSearchDto.getPage(), employeeRoomSearchDto.getSize());
     query.from(er)
         .leftJoin(er.employee, e)
         .leftJoin(er.room, r)
         .where(whereCondition.and(er.enabled.eq(true)))
+        .orderBy(er.createdBy.desc())
         .limit(pageable.getPageSize())
         .offset(pageable.getOffset());
 
@@ -111,45 +122,22 @@ public class EmployeeRoomService {
     return new PageImpl<>(employeeRoomProjectionList, pageable, query.fetchCount());
   }
 
-  public List<EmployeeRoomProjection> getAllEmployeeRoomList() {
+  public Page<EmployeeRoomProjection> getAllEmployeeRoomList() {
     final QEmployeeRoom er = QEmployeeRoom.employeeRoom;
     final QRoom r = QRoom.room;
     final QEmployee e = QEmployee.employee;
     final JPAQuery<EmployeeRoom> query = new JPAQuery<>(entityManager);
 
-    return query.from(er)
+    List<EmployeeRoomProjection> employeeRoomProjectionList = query.from(er)
         .leftJoin(er.employee, e)
         .leftJoin(er.room, r)
         .where(er.enabled.eq(true))
+        .orderBy(er.createdBy.desc())
         .select(new QEmployeeRoomProjection(er.id, e.id, e.username, e.email, e.designation,
             e.fullName, e.firstName, e.lastName, e.fatherName, e.motherName, r.id,
             r.name, r.description, r.capacity, r.size, r.floorName))
         .fetch();
-  }
-
-  private Employee validateEmployee(String employeeId) {
-    return employeeRepository.findById(employeeId)
-        .orElseThrow(() -> new NotFoundException(
-            String.format("Employee not found with id [%s]", employeeId)));
-  }
-
-  private Room validateRoom(String roomId) {
-    return roomRepository.findById(roomId)
-        .orElseThrow(() -> new NotFoundException(
-            String.format("Room not found with id [%s]", roomId)));
-  }
-
-  private EmployeeRoom validateEmployeeRoom(String id) {
-    return employeeRoomRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException(
-            String.format("Employee room not found with id [%s]", id)));
-  }
-
-  public EmployeeRoom getDtoToEntity(EmployeeRoomDto employeeRoomDto){
-    return new EmployeeRoom()
-        .setId(employeeRoomDto.getId())
-        .setRoom(new Room(employeeRoomDto.getRoom().getId()))
-        .setEmployee(new Employee(employeeRoomDto.getEmployee().getId()));
+    return new PageImpl<>(employeeRoomProjectionList);
   }
 
 }

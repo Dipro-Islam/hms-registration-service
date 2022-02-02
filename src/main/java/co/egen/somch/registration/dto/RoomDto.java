@@ -4,18 +4,19 @@ import lombok.*;
 import lombok.experimental.Accessors;
 
 
-@Getter
-@Setter
+@Data
+@NoArgsConstructor
 @Accessors(chain = true)
 @EqualsAndHashCode(of = {"id"})
-@NoArgsConstructor
-@AllArgsConstructor
 public class RoomDto {
-    
     private String id;
     private String name;
     private String description;
     private Integer capacity;
     private String size;
     private String floorName;
+
+    public RoomDto(String id) {
+        this.id = id;
+    }
 }

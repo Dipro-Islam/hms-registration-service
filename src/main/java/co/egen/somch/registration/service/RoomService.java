@@ -2,11 +2,15 @@ package co.egen.somch.registration.service;
 
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
 import co.egen.somch.registration.dto.RoomDto;
+import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.QRoom;
 import co.egen.somch.registration.entity.Room;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.repository.RoomRepository;
+import co.egen.somch.registration.service.transform.DepartmentTransformService;
+import co.egen.somch.registration.service.transform.RoomTransformService;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
@@ -35,9 +39,9 @@ public class RoomService {
     private final DepartmentRepository departmentRepository;
 
     public RoomDto saveRoom(RoomDto roomDto) {
-        Room room = new ModelMapper().map(roomDto, Room.class);
-        Room roomDb = roomRepository.save(room);
-        return  new ModelMapper().map(roomDb, RoomDto.class);
+        Room room = RoomTransformService.mapRoom(new Room(),roomDto);
+        Room savedRoom = roomRepository.save(room);
+        return RoomTransformService.mapRoomDto(savedRoom, new RoomDto());
     }
 
     public RoomDto updateRoom(String id, RoomDto roomDto) {
@@ -56,7 +60,7 @@ public class RoomService {
             room.setFloorName(roomDto.getFloorName());
             ref.updatedRoom = roomRepository.save(room);
         });
-        return  new ModelMapper().map(ref.updatedRoom, RoomDto.class);
+        return RoomTransformService.mapRoomDto(ref.updatedRoom,new RoomDto());
     }
 
     public void disableRoom(String id) {
@@ -71,18 +75,20 @@ public class RoomService {
     }
 
     public RoomDto getRoomById(String id) throws Exception{
-         Room room = roomRepository.findById(id).orElseThrow(()->new Exception("Room not found"));
-        return  new ModelMapper().map(room, RoomDto.class);
+         Room room = roomRepository.findById(id).orElseThrow(
+             ()-> new NotFoundException(String.format("Room not found with id [%s]", id)));
+        return RoomTransformService.mapRoomDto(room,new RoomDto());
     }
 
-    public Page<RoomDto> getAllRoomPage(String searchTerm, Integer page, Integer size) {
+    public Page<RoomDto> getAllRoomPage(RoomSearchDto roomSearchDto) {
         final QRoom room = QRoom.room;
         BooleanBuilder whereCondition = new BooleanBuilder();
-        if (!StringUtils.isEmpty(searchTerm)) {
-            whereCondition.or(room.id.containsIgnoreCase(searchTerm));
-            whereCondition.or(room.name.containsIgnoreCase(searchTerm));
+        if (!StringUtils.isEmpty(roomSearchDto.getSearchTerm())) {
+            whereCondition.or(room.id.containsIgnoreCase(roomSearchDto.getSearchTerm()));
+            whereCondition.or(room.name.containsIgnoreCase(roomSearchDto.getSearchTerm()));
+            whereCondition.or(room.floorName.containsIgnoreCase(roomSearchDto.getSearchTerm()));
         }
-        Pageable pageable = PageRequest.of(page, size);
+        Pageable pageable = PageRequest.of(roomSearchDto.getPage(), roomSearchDto.getSize());
         final JPAQuery<Room> query = new JPAQuery<>(entityManager);
         query.from(room)
                 .orderBy(room.name.asc())
@@ -93,16 +99,17 @@ public class RoomService {
                 .offset(pageable.getOffset());
         List<Room> roomList = query.fetch();
         List<RoomDto> roomDtoList = roomList.stream()
-            .map(rm -> new ModelMapper().map(rm, RoomDto.class))
+            .map(rm -> RoomTransformService.mapRoomDto(rm,new RoomDto()))
             .collect(Collectors.toList());
         return new PageImpl<>(roomDtoList, pageable, query.fetchCount()) ;
     }
 
-    public List<RoomDto> getAllRoomList() {
-        return roomRepository.findAll().stream()
+    public Page<RoomDto> getAllRoomList() {
+        List<RoomDto> roomDtoList = roomRepository.findAll().stream()
             .filter(o-> o.getEnabled().equals(true))
-            .map(room -> new ModelMapper().map(room, RoomDto.class))
+            .map(room -> RoomTransformService.mapRoomDto(room,new RoomDto()))
             .collect(Collectors.toList());
+        return new PageImpl<>(roomDtoList);
     }
 
 /*    public List<RoomDto> getAllRoomByDepartmentId(String departmentId) {

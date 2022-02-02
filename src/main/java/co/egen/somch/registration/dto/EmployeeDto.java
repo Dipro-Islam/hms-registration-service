@@ -1,9 +1,8 @@
 package co.egen.somch.registration.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
+import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.Column;
@@ -12,9 +11,10 @@ import javax.validation.constraints.NotEmpty;
 import java.math.BigInteger;
 import java.time.LocalDate;
 
-@Getter
-@Setter
-@ToString
+@Data
+@NoArgsConstructor
+@Accessors(chain = true)
+@EqualsAndHashCode(of = {"id"})
 public class EmployeeDto {
 
     private String id;
@@ -134,4 +134,8 @@ public class EmployeeDto {
 
     private BigInteger profileImageFileId;
     private BigInteger signatureFileId;
+
+    public EmployeeDto(String id) {
+        this.id = id;
+    }
 }
