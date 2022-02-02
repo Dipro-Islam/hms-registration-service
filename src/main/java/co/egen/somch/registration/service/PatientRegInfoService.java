@@ -10,6 +10,7 @@ import co.egen.somch.registration.entity.Patient;
 import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.IdGenerator;
+import co.egen.somch.registration.service.common.ReportService;
 import co.egen.somch.registration.service.predicate.PatientRegInfoPredicateService;
 import co.egen.somch.registration.service.transform.PatientRegInfoTransformService;
 import com.querydsl.core.types.Predicate;
@@ -26,6 +27,7 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -33,10 +35,10 @@ import java.util.stream.Collectors;
 @Slf4j
 @RequiredArgsConstructor
 public class PatientRegInfoService {
-    
+
     private final EntityManager entityManager;
     private final PatientRegInfoRepository patientRegInfoRepository;
-    
+
     public String saveRegistration(RegistrationDto registrationDto) {
         PatientRegInfo patientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(
             new PatientRegInfo(), registrationDto);
@@ -45,7 +47,7 @@ public class PatientRegInfoService {
         patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
         return patientRegInfo.getPatientRegId();
     }
-    
+
     /*public byte[] getPatientRegInfoProfileImage(String registrationId) {
         PatientRegInfo patientRegInfo = patientRegInfoRepository.findById(registrationId)
             .orElseThrow(()-> new NotFoundException(
@@ -53,14 +55,14 @@ public class PatientRegInfoService {
         return resourceBucketService.getFile(patientRegInfo.getProfileImageFileId(),
                                              ResourceCategoryConstant.PatientProfilePicture);
     }*/
-    
+
     public PatientRegInfo updateRegistration(String id, RegistrationDto registrationDto) {
         PatientRegInfo patientRegInfo = validateRegistrationById(id);
         registrationDto.setId(patientRegInfo.getId());
         patientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, registrationDto);
         return patientRegInfoRepository.save(patientRegInfo);
     }
-    
+
     public void disablePatientRegInfo(String id) {
         Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findById(id);
         if (!registrationOptional.isPresent()) {
@@ -71,7 +73,7 @@ public class PatientRegInfoService {
             patientRegInfoRepository.save(registration);
         });
     }
-    
+
     public RegistrationDto getPatientRegInfo(String id) {
         var patientRegInfo = validateRegistrationById(id);
         var registrationBasicDto = new RegistrationBasicDto();
@@ -83,20 +85,20 @@ public class PatientRegInfoService {
         BeanUtils.copyProperties(patientRegInfo, registrationOtherDto);
         registrationOtherDto.setNationality(patientRegInfo.getNationalityName());
         registrationOtherDto.setReligion(patientRegInfo.getReligionName());
-        
+
         var registrationCoDto = new RegistrationCoDto();
         BeanUtils.copyProperties(patientRegInfo, registrationCoDto);
-        
+
         var registrationContactDto = new RegistrationContactDto();
         BeanUtils.copyProperties(patientRegInfo, registrationContactDto);
-        
+
         var registrationEmergencyContactDto = new RegistrationEmergencyContactDto();
         BeanUtils.copyProperties(patientRegInfo, registrationEmergencyContactDto);
         registrationEmergencyContactDto.setContactName(patientRegInfo.getEmergencyContractName());
         registrationEmergencyContactDto.setAddress(patientRegInfo.getEmergencyContractAddress());
         registrationEmergencyContactDto.setRelationship(patientRegInfo.getEmergencyContractRelationship());
         registrationEmergencyContactDto.setPhoneNumber(patientRegInfo.getEmergencyContractPhoneNumber());
-        
+
         return RegistrationDto.builder()
             .id(id)
             .registrationBasicDto(registrationBasicDto)
@@ -107,13 +109,13 @@ public class PatientRegInfoService {
             .enabled(patientRegInfo.getEnabled())
             .build();
     }
-    
+
     public List<PatientRegInfo> getPatientRegistrationList(int page, int size) {
         Pageable paging = PageRequest.of(page - 1, size, Sort.by("regDate"));
         Page<PatientRegInfo> registrationPage = patientRegInfoRepository.findAll(paging);
         return registrationPage.getContent();
     }
-    
+
     public List<RegistrationDto> searchPatientRegistrationByPhone(String phone) {
         /*return patientRegInfoRepository.findByPhoneNumber(phone)
                 .stream()
@@ -121,7 +123,7 @@ public class PatientRegInfoService {
                 .collect(Collectors.toList());*/
         return null;
     }
-    
+
     public List<RegistrationDto> searchPatientRegistrationByMobilOnly(String mobile) {
         /*return patientRegInfoRepository.findByPhoneNumberIgnoreCaseContaining(mobile)
                 .stream()
@@ -129,50 +131,25 @@ public class PatientRegInfoService {
                 .collect(Collectors.toList());*/
         return null;
     }
-    
-  
+
+
     public byte[] generateRegistrationSlip(String id) throws JRException, IOException {
-        String reportFilePath = ResourceUtils
-            .getFile("classpath:opd/RegistrationPrintSlip.jrxml").getAbsolutePath();
-        String logoPath = ResourceUtils.getFile("classpath:opd/logo_somch.png")
-            .getAbsolutePath();
+        String reportFilePath = "appointment_slip_bn";
         PatientRegInfo patientRegInfo = validateRegistrationById(id);
         Map<String, Object> params = new HashMap<>();
-        BufferedImage logo = ImageIO.read(new File(logoPath));
-        params.put("logo", logo);
         params.put("registrationNo", patientRegInfo.getPatientRegId());
-        params.put("departmentName", "");
         params.put("patientName", patientRegInfo.getPatientName().toUpperCase());
         params.put("gender", ObjectUtils.defaultIfNull(patientRegInfo.getGenderName()));
-        params.put("age", "" + ObjectUtils.defaultIfNull(patientRegInfo.getAge()));
-        params.put("phone", ObjectUtils.defaultIfNull(patientRegInfo.getPhoneNumber()));
-        /*if (Objects.nonNull(patientRegInfo.getPresentDistrictId())) {
-            lookupDetailRepository.findById(patientRegInfo.getPresentDistrictId())
-                    .ifPresent(ld -> {
-                        params.put("district", ld.getName());
-                    });
-        }
-        if (Objects.nonNull(patientRegInfo.getPresentUpazilaId())) {
-            lookupDetailRepository.findById(patientRegInfo.getPresentUpazilaId())
-                    .ifPresent(ld -> {
-                        params.put("upazila", ld.getName());
-                    });
-        }*/
-        params.put("thana", ObjectUtils.defaultIfNull(patientRegInfo.getPresentAddressThana()));
-        params.put("address", ObjectUtils.defaultIfNull(patientRegInfo.getPresentAddress()));
-        getUserByRegistration(patientRegInfo).ifPresent(patient -> {
-            params.put("preparedBy", patient.getName());
-        });
-        //TODO userRepository findByUid using updatedby or createdby then name (DONE)
-        JasperReport jasperReport = JasperCompileManager.compileReport(reportFilePath);
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
-        return JasperExportManager.exportReportToPdf(jasperPrint);
+        params.put("dob", "" + ObjectUtils.defaultIfNull(patientRegInfo.getDob()));
+        params.put("phoneNo", ObjectUtils.defaultIfNull(patientRegInfo.getPhoneNumber()));
+        params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
+        return ReportService.generateByte(reportFilePath, params);
     }
-    
+
     /*public String patientProfileImageSave(MultipartFile file) {
         return resourceBucketService.fileUpload(file, ResourceCategoryConstant.PatientProfilePicture);
     }*/
-    
+
     public Optional<Patient> getUserByRegistration(PatientRegInfo patientRegInfo) {
         /*if (Objects.nonNull(patientRegInfo.getLastModifiedBy())) {
             return userRepository.findByKeycloakUserId(patientRegInfo.getLastModifiedBy());
@@ -180,7 +157,7 @@ public class PatientRegInfoService {
         return userRepository.findByKeycloakUserId(patientRegInfo.getCreatedBy());*/
         return null;
     }
-    
+
     public PatientRegInfo saveEmergencyPatientRegInfo(EmergencyDTO emergencyDTO) {
         PatientRegInfo patientRegInfo;
         if (emergencyDTO.getId() == null || emergencyDTO.getId().equals("")) {
@@ -206,19 +183,19 @@ public class PatientRegInfoService {
         patientRegInfoRepository.save(patientRegInfo);
         return patientRegInfo;
     }
-    
+
     // todo Pagination
     public List<EmergencyDTO> getAllEmergencyList() {
         List<PatientRegInfo> patientRegInfoList = patientRegInfoRepository.findAll();
         return patientRegInfoList.stream().map(PatientRegInfoTransformService::emergencyDTO).collect(Collectors.toList());
     }
-    
-    
+
+
     public PatientRegInfo validateRegistrationById(String id) {
         return patientRegInfoRepository.findById(id)
             .orElseThrow(() -> new NotFoundException(String.format("Patient registration not found with id [%s]", id)));
     }
-    
+
     public Page<RegistrationDto> searchPatientRegistration(PatientRegistrationSearchDto searchDto) {
 
         Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
@@ -234,5 +211,5 @@ public class PatientRegInfoService {
 
         return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
     }
-    
+
 }
