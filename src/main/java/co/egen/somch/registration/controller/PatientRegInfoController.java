@@ -46,7 +46,7 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
     @PostMapping("/emergency-registration")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> saveEmergencyPatientRegInfo(@RequestBody EmergencyDTO emergencyDTO) {
@@ -114,7 +114,7 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getRegistration(@PathVariable("id") String id) {
@@ -129,8 +129,8 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
-  
+
+
 
     /*@PostMapping("/profile-image")
     @PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
@@ -172,7 +172,7 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
     //todo parameter may more than one
     @PostMapping("/search-emergency-list")
     public ResponseEntity<?> searchingToEmergencyList() {
@@ -192,7 +192,7 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
     @GetMapping("/search/phone/{phone}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> searchRegistrationByPhone(@PathVariable("phone") String phone) {
@@ -205,7 +205,7 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
     @GetMapping("/download-slip/{id}")
     public ResponseEntity<?> getRegistrationSlip(@PathVariable String id) {
         try {
@@ -213,9 +213,7 @@ public class PatientRegInfoController {
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_PDF);
             headers.setContentDispositionFormData("filename", id);
-            return ResponseEntity.status(HttpStatus.OK)
-                .headers(headers)
-                .body(exportedReport);
+            return ResponseEntity.status(HttpStatus.OK).headers(headers).body(exportedReport);
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound();
