@@ -39,6 +39,7 @@ public class PatientRegInfoPredicateService {
 			String searchTerm = searchDto.getSearchTerm();
 			orBuilder.or(qPatientRegInfo.registrationDate.stringValue().containsIgnoreCase(searchTerm));
 			orBuilder.or(qPatientRegInfo.patientRegId.containsIgnoreCase(searchTerm));
+			orBuilder.or(qPatientRegInfo.patientName.containsIgnoreCase(searchTerm));
 			orBuilder.or(qPatientRegInfo.phoneNumber.containsIgnoreCase(searchTerm));
 			orBuilder.or(qPatientRegInfo.bloodGroupName.containsIgnoreCase(searchTerm));
 			orBuilder.or(qPatientRegInfo.nationalId.containsIgnoreCase(searchTerm));
