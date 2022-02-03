@@ -9,3 +9,4 @@ http://localhost:9014/api/v1/registration/swagger-ui/index.html
 2 clone gateway-service, registry-service, registration-service and opd-service. then checkout to dev branch.
     then run: mvn spring-boot:run -P local
 3 clone somch-portal , then checkout to dev branch, then run: npm start
+
