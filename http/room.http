@@ -61,3 +61,10 @@ Authorization: Bearer {{access_token}}
   "size": null
 }
 ####
+
+###
+GET http://localhost:9014/api/v1/registration/room/department/2f2c057b-4760-4d5f-8852-59b22725a2fe
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+####
+

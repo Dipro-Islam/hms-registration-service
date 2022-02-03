@@ -4,19 +4,19 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
 import co.egen.somch.registration.dto.RoomDto;
-import co.egen.somch.registration.entity.Department;
+import co.egen.somch.registration.entity.DepartmentRoom;
+import co.egen.somch.registration.entity.QDepartmentRoom;
 import co.egen.somch.registration.entity.QRoom;
 import co.egen.somch.registration.entity.Room;
-import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.repository.RoomRepository;
-import co.egen.somch.registration.service.transform.DepartmentTransformService;
+import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.transform.RoomTransformService;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.modelmapper.ModelMapper;
+import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -37,7 +37,7 @@ public class RoomService {
 
     private final EntityManager entityManager;
     private final RoomRepository roomRepository;
-    private final DepartmentRepository departmentRepository;
+    private final EntityValidationService entityValidationService;
 
     public RoomDto saveRoom(RoomDto roomDto) {
         Room room = RoomTransformService.mapRoom(new Room(),roomDto);
@@ -48,7 +48,7 @@ public class RoomService {
     public RoomDto updateRoom(String id, RoomDto roomDto) {
         Optional<Room> roomOptional = roomRepository.findById(id);
         if (roomOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Room not found with id [%s]", id));
+            throw new NotFoundException(String.format("Room not found with the id [%s]", id));
         }
         var ref = new Object() {
             Room updatedRoom;
@@ -75,7 +75,7 @@ public class RoomService {
         });
     }
 
-    public RoomDto getRoomById(String id) throws Exception{
+    public RoomDto getRoomById(String id){
          Room room = roomRepository.findById(id).orElseThrow(
              ()-> new NotFoundException(String.format("Room not found with id [%s]", id)));
         return RoomTransformService.mapRoomDto(room,new RoomDto());
@@ -113,16 +113,26 @@ public class RoomService {
         return new PageImpl<>(roomDtoList);
     }
 
-/*    public List<RoomDto> getAllRoomByDepartmentId(String departmentId) {
-         return roomRepository.findAllByDepartmentAndStatus(department, 1).stream()
-                .map(room -> new ModelMapper().map(room, RoomDto.class))
-                .collect(Collectors.toList());
-    }*/
-/*
-    private Department validateDepartment(String departmentId) {
-        return departmentRepository.findById(departmentId)
-                .orElseThrow(() -> new NotFoundException(String
-                        .format("Department not found with id [%s]", departmentId)));
-    }*/
+    public List<RoomDto> getAllRoomByDepartmentId(String departmentId) {
+        entityValidationService.validateDepartment(departmentId);
+        final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
+        final QRoom r = QRoom.room;
+        final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+
+        return query.from(dr)
+            .leftJoin(dr.room, r)
+            .where(
+                dr.enabled.eq(true)
+                    .and(dr.departmentId.eq(departmentId))
+            )
+            .fetch()
+            .stream()
+            .map(drm -> {
+                var roomDto = new RoomDto();
+                BeanUtils.copyProperties(drm.getRoom(), roomDto);
+                return roomDto;
+            }).collect(Collectors.toList());
+    }
+
 
 }

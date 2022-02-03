@@ -14,6 +14,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 import java.util.Objects;
 
 @RestController
@@ -102,13 +103,16 @@ public class RoomController {
         }
     }
     
-/*    @GetMapping("/department/{departmentId}")
-    public ResponseEntity<?> getRoomListByDepartmentId(@PathVariable String departmentId) {
+    @GetMapping("/department/{departmentId}")
+    public ResponseEntity<ApiResponse<List<RoomDto>>> getRoomListByDepartmentId(@PathVariable String departmentId) {
         try {
             return responseFactory.getResponse(roomService.getAllRoomByDepartmentId(departmentId));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in getting active room list {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            log.error("Error in getting room info by departmentId {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
         }
-    }*/
+    }
 }
