@@ -6,13 +6,13 @@ public enum PateintTypeEnum {
 	VIP("VIP"),
 	STUDENT("student");
 	
-	private final String value;
+	private final String key;
 	
-	PateintTypeEnum(String value){
-		this.value=value;
+	PateintTypeEnum(String key){
+		this.key=key;
 	}
 	
-	public String getValue() {
-		return value;
+	public String getKey() {
+		return key;
 	}
 }

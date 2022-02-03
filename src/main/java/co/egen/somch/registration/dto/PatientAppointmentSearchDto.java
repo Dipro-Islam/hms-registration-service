@@ -14,7 +14,7 @@ public class PatientAppointmentSearchDto {
     private Long departmentId;
     private String departmentName;
     private String mobile;
-    private Integer status = AppointmentStatusEnum.PENDING.getValue();
+    private String status = AppointmentStatusEnum.PENDING.getKey();
     private String searchTerm;
     private int page = 0;
     private int size = 10;

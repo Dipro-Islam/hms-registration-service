@@ -25,14 +25,14 @@ public enum LookupEnum {
 	CHIEF_COMPLAINT("chief complaint"),
 	ADVICE("advice");
 
-	private final String name;
+	private final String key;
 	
-	LookupEnum(String name){
-		this.name=name;
+	LookupEnum(String key){
+		this.key=key;
 	}
 	
-	public String getValue() {
-		return name;
+	public String getKey() {
+		return key;
 	}
 	
 }

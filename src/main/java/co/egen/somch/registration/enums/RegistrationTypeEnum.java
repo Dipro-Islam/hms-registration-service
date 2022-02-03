@@ -11,13 +11,13 @@ public enum RegistrationTypeEnum {
 	LABOR("laborRoom"),
 	DEATH("death");
 	
-	private final String value;
+	private final String key;
 	
-	RegistrationTypeEnum(String value){
-		this.value=value;
+	RegistrationTypeEnum(String key){
+		this.key=key;
 	}
 	
-	public String getValue() {
-		return value;
+	public String getKey() {
+		return key;
 	}
 }

@@ -1,116 +1,56 @@
 package co.egen.somch.registration.service;
 
 
-import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.utill.ObjectUtils;
+import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
 import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.entity.LookupDetail;
-import co.egen.somch.registration.proxy.authorization_service.AuthorizationServiceProxy;
 import co.egen.somch.registration.repository.LookupDetailRepository;
+import co.egen.somch.registration.service.common.EntityValidationService;
+import co.egen.somch.registration.service.predicate.LookupDetailPredicateService;
+import co.egen.somch.registration.service.transform.LookupDetailTransformService;
+import com.querydsl.core.types.Predicate;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
-import java.util.*;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
+@AllArgsConstructor
 public class LookupDetailService {
     
     private final EntityManager entityManager;
     private final LookupDetailRepository lookupDetailRepository;
     private final LookupEnumService lookupEnumService;
-    private final AuthorizationServiceProxy authorizationServiceProxy;
+    private final EntityValidationService entityValidationService;
     
-    @Autowired
-    public LookupDetailService(EntityManager entityManager,
-                               LookupDetailRepository lookupDetailRepository,
-                               LookupEnumService lookupEnumService,
-                               AuthorizationServiceProxy authorizationServiceProxy) {
-        this.entityManager = entityManager;
-        this.lookupDetailRepository = lookupDetailRepository;
-        this.lookupEnumService = lookupEnumService;
-        this.authorizationServiceProxy = authorizationServiceProxy;
+    public LookupDetailDto save(LookupDetailDto lookupDetailDto) {
+        LookupDetail lookupDetail = LookupDetailTransformService.mapLookupDetail(new LookupDetail(), lookupDetailDto);
+        LookupDetail savedLookupDetail = lookupDetailRepository.save(lookupDetail);
+        return LookupDetailTransformService.mapLookupDetailDto(savedLookupDetail, new LookupDetailDto());
     }
     
-    public void saveLookupDetail(LookupDetailDto lookupDetailDto) {
-        LookupDetail lookupDetail = new ModelMapper().map(lookupDetailDto, LookupDetail.class);
-        /*Long lookupId = lookupDetailDto.getLookupId();
-        lookupDetail.setLookup(lookupRepository.findById(lookupId)
-                                   .orElseThrow(() -> new NotFoundException(
-                                   String.format("Lookup not found with id [%s]", lookupId))));
-        lookupDetail.setLookupDetailUid(UUID.randomUUID().toString());
-        lookupDetail.setStatus(lookupDetailDto.getStatus());*/
+    public LookupDetailDto update(String id, LookupDetailDto lookupDetailDto) {
+        LookupDetail lookupDetail = entityValidationService.validateLookupDetail(id);
+        lookupDetail.setName(lookupDetailDto.getName());
+        lookupDetail.setEnabled(lookupDetailDto.getEnabled());
+        return LookupDetailTransformService.mapLookupDetailDto(
+            lookupDetailRepository.save(lookupDetail),new LookupDetailDto());
+    }
+    
+    public void disable(String id) {
+        LookupDetail lookupDetail = entityValidationService.validateLookupDetail(id);
+        lookupDetail.setEnabled(false);
         lookupDetailRepository.save(lookupDetail);
     }
     
-    public void updateLookupDetail(String id, LookupDetailDto lookupDetailDto) {
-        Optional<LookupDetail> lookupDetailOptional = lookupDetailRepository.findById(id);
-        if (lookupDetailOptional.isEmpty()) {
-            throw new NotFoundException(String.format("LookupDetail not found with id [%s]", id));
-        }
-        lookupDetailOptional.ifPresent(lookupUpdate -> {
-            lookupUpdate.setName(Objects.nonNull(lookupDetailDto.getName()) ? lookupDetailDto.getName() : null);
-            lookupUpdate.setStatus(ObjectUtils.requireNonNullElse(lookupDetailDto.getStatus(), 1));
-            lookupDetailRepository.save(lookupUpdate);
-        });
-    }
-    
-    public void deleteLookupDetail(String id) {
-        Optional<LookupDetail> lookupOptional = lookupDetailRepository.findById(id);
-        if (lookupOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Lookup List not found with id %s", id));
-        }
-        lookupDetailRepository.deleteById(id);
-    }
-    
     public LookupDetailDto getLookupDetailById(String id) {
-        Optional<LookupDetail> lookupListOptional = lookupDetailRepository.findById(id);
-        if (lookupListOptional.isEmpty()) {
-            throw new NotFoundException(String.format("LookupDetail not found with id [%s]", id));
-        }
-        return lookupListOptional
-            .map(lookupList -> new ModelMapper().map(lookupList, LookupDetailDto.class))
-            .orElse(new LookupDetailDto());
-    }
-
-    public List<LookupDetail> getLookupDetail() {
-        return lookupDetailRepository.findAll();
-    }
-    
-    public List<LookupDetailDto> getAllActiveLookupDetail() {
-       /* return lookupDetailRepository.findAllByStatus(1).stream()
-            .map(lookupList -> new ModelMapper().map(lookupList, LookupDetailDto.class))
-            .collect(Collectors.toList());*/
-        return null;
-    }
-
-    /*public Page<LookupDetail> getActiveLookupDetail(String searchTerm, int page, int size) {
-        final QLookupDetail lookupDetail = QLookupDetail.lookupDetail;
-        BooleanBuilder whereCondition = new BooleanBuilder();
-        final JPAQuery<LookupDetail> query = new JPAQuery<>(entityManager);
-        if (!StringUtils.isEmpty(searchTerm)) {
-            whereCondition.or(lookupDetail.lookupDetail.lookupListName.containsIgnoreCase(searchTerm));
-            whereCondition.or(lookupDetail.lookupDetail.lookupListUid.containsIgnoreCase(searchTerm));
-            whereCondition.or(lookupDetail.lookup.lookupUid.containsIgnoreCase(searchTerm));
-            whereCondition.or(lookupDetail.lookup.lookupName.containsIgnoreCase(searchTerm));
-        }
-        Pageable pageable = PageRequest.of(page, size);
-        query.from(lookupDetail)
-                .orderBy(lookupDetail.lookup.lookupName.asc(),lookupDetail.lookupDetail.lookupListName.asc())
-                .where(whereCondition)
-                .limit(pageable.getPageSize())
-                .offset(pageable.getOffset());
-        return new PageImpl<>(query.fetch(), pageable, query.fetchCount());
-    }*/
-    
-
-    
-    public List<LookupDetail> getLookupDetailByParentId(Long parentId) {
-        //return lookupDetailRepository.findAllByLookupListParentIdAndStatus(parentId, 1);
-        return null;
+        return LookupDetailTransformService.mapLookupDetailDto(
+            entityValidationService.validateLookupDetail(id),new LookupDetailDto());
     }
     
     /*public Map<String, Object> getLookupDetailByUidList(List<String> uidList) {
@@ -118,71 +58,6 @@ public class LookupDetailService {
         if (uidList.contains(ApiConstants.GENDER)) {
             lookupMap.put("genderList", getLookupDetailByUid(ApiConstants.GENDER));
         }
-        
-        if (uidList.contains(ApiConstants.BLOOD_GROUP)) {
-            lookupMap.put("bloodGroupList", getLookupDetailByUid(ApiConstants.BLOOD_GROUP));
-        }
-        
-        if (uidList.contains(ApiConstants.MARITAL_STATUS)) {
-            lookupMap.put("maritalStatusList", getLookupDetailByUid(ApiConstants.MARITAL_STATUS));
-        }
-        
-        if (uidList.contains(ApiConstants.REG_TYPE)) {
-            lookupMap.put("regTypeList", getLookupDetailByUid(ApiConstants.REG_TYPE));
-        }
-        
-        if (uidList.contains(ApiConstants.DISTRICT)) {
-            lookupMap.put("districtList", getLookupDetailByUid(ApiConstants.DISTRICT));
-        }
-        
-        if (uidList.contains(ApiConstants.NATIONALITY)) {
-            lookupMap.put("nationalityList", getLookupDetailByUid(ApiConstants.NATIONALITY));
-        }
-        
-        if (uidList.contains(ApiConstants.RELIGION)) {
-            lookupMap.put("religionList", getLookupDetailByUid(ApiConstants.RELIGION));
-        }
-        
-        if (uidList.contains(ApiConstants.OCCUPATION)) {
-            lookupMap.put("occupationList", getLookupDetailByUid(ApiConstants.OCCUPATION));
-        }
-        
-        if (uidList.contains(ApiConstants.RELATIONSHIP)) {
-            lookupMap.put("relationshipList", getLookupDetailByUid(ApiConstants.RELATIONSHIP));
-        }
-        
-        if (uidList.contains(ApiConstants.DIVISION)) {
-            lookupMap.put("divisionList", getLookupDetailByUid(ApiConstants.DIVISION));
-        }
-        
-        if (uidList.contains(ApiConstants.FLOOR)) {
-            lookupMap.put("floorList", getLookupDetailByUid(ApiConstants.FLOOR));
-        }
-        
-        if (uidList.contains(ApiConstants.SALUTATION)) {
-            lookupMap.put("salutationList", getLookupDetailByUid(ApiConstants.SALUTATION));
-        }
-        
-        if (uidList.contains(ApiConstants.JOB_TYPE)) {
-            lookupMap.put("jobTypeList", getLookupDetailByUid(ApiConstants.JOB_TYPE));
-        }
-        
-        if (uidList.contains(ApiConstants.JOB_TITLE)) {
-            lookupMap.put("jobTitleList", getLookupDetailByUid(ApiConstants.JOB_TITLE));
-        }
-        
-        if (uidList.contains(ApiConstants.EMPLOYEE_TYPE)) {
-            lookupMap.put("employeeTypeList", getLookupDetailByUid(ApiConstants.EMPLOYEE_TYPE));
-        }
-        
-        if (uidList.contains(ApiConstants.HR_TYPE)) {
-            lookupMap.put("hrTypeList", getLookupDetailByUid(ApiConstants.HR_TYPE));
-        }
-        
-        if (uidList.contains(ApiConstants.CHIEF_COMPLAINT)) {
-            lookupMap.put("chiefComplaintList", getLookupDetailByUid(ApiConstants.CHIEF_COMPLAINT));
-        }
-        
         if (uidList.contains(ApiConstants.ADVICE)) {
             lookupMap.put("adviceList", getLookupDetailByUid(ApiConstants.ADVICE));
         }
@@ -190,15 +65,21 @@ public class LookupDetailService {
     }*/
     
     
-    public Object getLookupDetailPage(String searchTerm, Integer page, Integer size) {
-        return null;
+    public Page<LookupDetailDto> searchLookupDetail(LookupDetailSearchDto lookupDetailSearchDto) {
+        Predicate predicate = LookupDetailPredicateService.lookupDetailSearch(lookupDetailSearchDto);
+        Pageable pageable = PageRequest.of(lookupDetailSearchDto.getPage(), lookupDetailSearchDto.getSize(),
+                                           Sort.by("name").ascending());
+        var resultPageList = lookupDetailRepository.findAll(predicate, pageable);
+        var resultList = resultPageList.getContent().stream()
+            .map(l -> LookupDetailTransformService.mapLookupDetailDto(l, new LookupDetailDto()) )
+            .collect(Collectors.toList());
+        return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
     }
     
-    public Object getLookupDetailList() {
-        return null;
-    }
-    
-    public Object getLookupListByParentId(Long parentId) {
-        return null;
+    public Page<LookupDetailDto> getAllLookupDetailPage() {
+        List<LookupDetailDto> lookupDetailDtoList = lookupDetailRepository.findByEnabledTrue().stream()
+            .map(d -> LookupDetailTransformService.mapLookupDetailDto(d, new LookupDetailDto()))
+            .collect(Collectors.toList());
+        return new PageImpl<>(lookupDetailDtoList);
     }
 }

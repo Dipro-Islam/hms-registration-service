@@ -1,0 +1,18 @@
+
+### through gateway
+GET http://localhost:9009/registration-service/api/v1/registration/lookup-enum
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm" : "mental"
+}
+
+### through gateway
+POST http://localhost:9009/registration-service/api/v1/registration/lookup-detail/
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm" : "mental"
+}

@@ -81,10 +81,8 @@ public class DepartmentService {
     }
     
     public Page<DepartmentDto> getAllDepartmentPage() {
-        System.out.println("ssssss");
         List<DepartmentDto> departmentDtoList = departmentRepository.findByEnabledTrue().stream()
             .map(d -> DepartmentTransformService.mapDepartmentDto(d, new DepartmentDto()))
-            .peek(System.out::println)
             .collect(Collectors.toList());
         return new PageImpl<>(departmentDtoList);
     }

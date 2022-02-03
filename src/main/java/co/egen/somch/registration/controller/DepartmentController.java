@@ -4,33 +4,26 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
-import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
 import co.egen.somch.registration.dto.DepartmentDto;
-import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.service.DepartmentService;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
 import javax.validation.Valid;
-import java.util.List;
 import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/department", produces = {"application/json"})
 @Slf4j
+@AllArgsConstructor
 public class DepartmentController {
+    
     private final ApiResponseEntityFactory responseFactory;
     private final DepartmentService departmentService;
-    
-    @Autowired
-    public DepartmentController(ApiResponseEntityFactory responseFactory,
-                                DepartmentService departmentService) {
-        this.responseFactory = responseFactory;
-        this.departmentService = departmentService;
-    }
     
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
@@ -100,13 +93,9 @@ public class DepartmentController {
     public ResponseEntity<ApiResponse<Page<DepartmentDto>>> searchDepartment(
         @RequestBody DepartmentSearchDto departmentSearchDto) {
         try {
-            System.out.println("333");
-            System.out.println(departmentSearchDto.getSearchTerm());
             if(Objects.nonNull(departmentSearchDto.getPage())) {
-                System.out.println("1111");
                 return responseFactory.getResponse(departmentService.searchDepartment(departmentSearchDto));
             } else {
-                System.out.println("222");
                 return responseFactory.getResponse(departmentService.getAllDepartmentPage());
             }
         } catch (Exception e) {

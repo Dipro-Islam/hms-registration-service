@@ -10,9 +10,10 @@ import javax.validation.constraints.NotEmpty;
 public class LookupEnumDto {
 
 	private String id;
+	
 	@NotEmpty
 	private String lookupName;
+	
 	private String lookupDescription;
-	private Integer status;
-
+	
 }

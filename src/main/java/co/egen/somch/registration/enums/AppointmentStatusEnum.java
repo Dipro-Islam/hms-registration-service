@@ -2,28 +2,27 @@ package co.egen.somch.registration.enums;
 
 public enum AppointmentStatusEnum {
 
-    PENDING(1),
-    PATIENT_ROOM_IN(2),
-    PATIENT_ROOM_OUT(3),
-	ABSENT(4),
-	CANCEL(9),
-	REFERRED(6),
-	COMPLETED(7);
-
-    private final int value;
-
-    AppointmentStatusEnum(final int newValue) {
-        value = newValue;
-    }
-
-    public int getValue() {
-        return value;
+    PENDING("PENDING"),
+    PATIENT_ROOM_IN("PATIENT_ROOM_IN"),
+    PATIENT_ROOM_OUT("PATIENT_ROOM_OUT"),
+	ABSENT("ABSENT"),
+	CANCEL("CANCEL"),
+	REFERRED("REFERRED"),
+	COMPLETED("COMPLETED");
+	
+	private final String key;
+	AppointmentStatusEnum(String key){
+		this.key=key;
+	}
+	
+    public String getKey() {
+        return key;
     }
     
-    public static AppointmentStatusEnum parse(int id) {
+    public static AppointmentStatusEnum parse(String id) {
     	AppointmentStatusEnum status = null;
         for (AppointmentStatusEnum item : AppointmentStatusEnum.values()) {
-            if (item.getValue()==id) {
+            if (item.getKey() == id) {
             	status = item;
                 break;
             }

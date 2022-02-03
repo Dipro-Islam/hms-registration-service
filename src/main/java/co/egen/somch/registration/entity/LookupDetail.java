@@ -1,17 +1,16 @@
 package co.egen.somch.registration.entity;
 
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
+import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
 
 @Entity
 @Table(name = "reg_lookup_detail")
-@Getter
-@Setter
-@ToString
+@Data
+@NoArgsConstructor
+@Accessors(chain = true)
 public class LookupDetail extends Auditable {
 
     @Id
@@ -31,5 +30,10 @@ public class LookupDetail extends Auditable {
     @Column(name = "serial_no")
     private Integer serialNo;
 
-    private Integer status;
+    private String lookupDetailEnumKey;
+    
+    private String lookupDetailEnumValue;
+    
+    private String statusEnumKey;
+    
 }

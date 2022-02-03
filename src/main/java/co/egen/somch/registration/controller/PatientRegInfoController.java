@@ -7,6 +7,7 @@ import co.egen.somch.registration.dto.RegistrationDto;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.service.PatientRegInfoService;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
@@ -17,24 +18,18 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.UUID;
 
 @RestController
 @RequestMapping(path = "/patient-reg-info", produces = {"application/json"})
 @Slf4j
+@AllArgsConstructor
 public class PatientRegInfoController {
 
     private final PatientRegInfoService patientRegInfoService;
     private final ApiResponseEntityFactory responseFactory;
-
-    @Autowired
-    public PatientRegInfoController(
-            PatientRegInfoService patientRegInfoService,
-            ApiResponseEntityFactory responseFactory) {
-        this.patientRegInfoService = patientRegInfoService;
-        this.responseFactory = responseFactory;
-    }
-
-    @PostMapping("")
+    
+    @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> save(@Valid @RequestBody RegistrationDto registrationDto) {
         try {
@@ -46,6 +41,18 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
+    
+        /*@PostMapping("/profile-image")
+    @PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
+    public ResponseEntity<?> save(
+        @RequestPart(value = "file") MultipartFile file) {
+        try {
+            return responseFactory.getResponse(patientRegInfoService.patientProfileImageSave(file));
+        } catch (Exception e) {
+            log.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error", e);
+        }
+    }*/
 
     @PostMapping("/emergency-registration")
     @PreAuthorize("hasAnyRole('system-admin')")
@@ -68,7 +75,7 @@ public class PatientRegInfoController {
             patientRegInfoService.updateRegistration(id, registrationDto);
             return responseFactory.updateResponse("updated successfully", id);
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
@@ -76,30 +83,7 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-
-    /*@PutMapping("/ticket-counter/{uid}")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> ticketCounter(
-            @PathVariable String id,
-            @Valid @RequestBody RegistrationDto registrationDto) {
-        try {
-            patientRegInfoService.updateRegistration(id, registrationDto);
-            byte[] exportedReport = patientRegInfoService.generateRegistrationSlip(id);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", id);
-            return ResponseEntity.status(HttpStatus.OK)
-                    .headers(headers)
-                    .body(exportedReport);
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-    }*/
-
+    
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
@@ -107,7 +91,7 @@ public class PatientRegInfoController {
             patientRegInfoService.disablePatientRegInfo(id);
             return responseFactory.deleteResponse();
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in Lookup {}", e.getMessage());
@@ -122,28 +106,14 @@ public class PatientRegInfoController {
             RegistrationDto registrationDto = patientRegInfoService.getPatientRegInfo(id);
             return responseFactory.getResponse(registrationDto);
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound();
         } catch (Exception e) {
             log.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
-
-
-
-    /*@PostMapping("/profile-image")
-    @PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
-    public ResponseEntity<?> save(
-        @RequestPart(value = "file") MultipartFile file) {
-        try {
-            return responseFactory.getResponse(patientRegInfoService.patientProfileImageSave(file));
-        } catch (Exception e) {
-            log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-    }*/
-
+    
    /* @GetMapping(value ="/profile-image",produces = "application/octet-stream")
     public ResponseEntity<?> patientProfileImageGet(@RequestParam String registrationId) {
         try {
@@ -162,6 +132,38 @@ public class PatientRegInfoController {
         }
     }*/
 
+    @PostMapping("/search")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<?> searchRegistration(@RequestBody PatientRegistrationSearchDto searchDto) {
+        try {
+            var resultList = patientRegInfoService.searchPatientRegistration(searchDto);
+            return responseFactory.getResponse(resultList);
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+    
+    @GetMapping("/download-slip/{id}")
+    public ResponseEntity<?> getRegistrationSlip(@PathVariable String id) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+            return ResponseEntity.status(HttpStatus.OK).headers(headers)
+                .body( patientRegInfoService.generateRegistrationSlip(id));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound();
+        } catch (Exception e) {
+            log.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+    
+    
     @GetMapping("/emergency-list")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getAllEmergencyList() {
@@ -172,54 +174,10 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-
+    
     //todo parameter may more than one
     @PostMapping("/search-emergency-list")
     public ResponseEntity<?> searchingToEmergencyList() {
         return null;
-    }
-
-    @PostMapping("/search")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> searchRegistration(@RequestBody PatientRegistrationSearchDto searchDto) {
-        try {
-            var resultList = patientRegInfoService
-                    .searchPatientRegistration(searchDto);
-            return responseFactory.getResponse(resultList);
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
-    @GetMapping("/search/phone/{phone}")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> searchRegistrationByPhone(@PathVariable("phone") String phone) {
-        try {
-            log.info("phone: {} ", phone);
-            return responseFactory.getResponse(patientRegInfoService.searchPatientRegistrationByPhone(phone));
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
-    @GetMapping("/download-slip/{id}")
-    public ResponseEntity<?> getRegistrationSlip(@PathVariable String id) {
-        try {
-            byte[] exportedReport = patientRegInfoService.generateRegistrationSlip(id);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_PDF);
-            headers.setContentDispositionFormData("filename", id);
-            return ResponseEntity.status(HttpStatus.OK).headers(headers).body(exportedReport);
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound();
-        } catch (Exception e) {
-            log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
     }
 }

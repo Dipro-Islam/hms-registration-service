@@ -11,13 +11,11 @@ import java.util.Collection;
 import java.util.List;
 
 @Repository
-public interface DepartmentRepository extends JpaRepository<Department, String>
-        , QuerydslPredicateExecutor<Department> {
+public interface DepartmentRepository extends JpaRepository<Department, String>,
+	QuerydslPredicateExecutor<Department> {
 	
 	List<Department> findByEnabledTrue();
 
-    /*List<Department> findAllByStatus(Integer status);
-
-    Page<Department> findAllByStatus(Integer status, Pageable pageable);*/
+    //Page<Department> findAllByStatus(Integer status, Pageable pageable);
    
 }
