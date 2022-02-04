@@ -31,8 +31,6 @@ public class LookupDetailDto {
     
     private String lookupDetailEnumKey;
     
-    private String lookupDetailEnumValue;
-    
     private String statusEnumKey;
     
     private Boolean enabled;

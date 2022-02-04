@@ -2,33 +2,31 @@ package co.egen.somch.registration.enums;
 
 public enum DoctorRoomStatusEnum {
 	
-	PAUSE(0),
-	RESUME(1);
-
-    private final int value;
-
-    DoctorRoomStatusEnum(final int newValue) {
-        value = newValue;
-    }
-
-    public int getValue() {
-        return value;
+	PAUSE("PAUSE"),
+	RESUME("RESUME");
+    
+    private final String key;
+	
+    DoctorRoomStatusEnum(String key){
+        this.key=key;
     }
     
-    public static DoctorRoomStatusEnum parse(int id) {
-    	DoctorRoomStatusEnum status = null;
+    public String getKey() {
+        return key;
+    }
+    
+    public static DoctorRoomStatusEnum getEnum(String key) {
         for (DoctorRoomStatusEnum item : DoctorRoomStatusEnum.values()) {
-            if (item.getValue()==id) {
-            	status = item;
-                break;
+            if (item.getKey().equals(key)) {
+            	return item;
             }
         }
-        return status;
+        return null;
     }
 	
-    public static boolean isValid(int id) {
+    public static boolean isValidKey(String key) {
         for (DoctorRoomStatusEnum item : DoctorRoomStatusEnum.values()) {
-            if (item.getValue()==id) {
+            if (item.getKey().equals(key)) {
 	            return true;
             }
         }

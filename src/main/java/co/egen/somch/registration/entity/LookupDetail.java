@@ -32,8 +32,6 @@ public class LookupDetail extends Auditable {
 
     private String lookupDetailEnumKey;
     
-    private String lookupDetailEnumValue;
-    
     private String statusEnumKey;
     
 }

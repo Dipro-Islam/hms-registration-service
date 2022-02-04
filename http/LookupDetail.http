@@ -1,18 +1,19 @@
-
 ### through gateway
-GET http://localhost:9009/registration-service/api/v1/registration/lookup-enum
+POST http://localhost:9009/registration-service/api/v1/registration/lookup-detail
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "searchTerm" : "mental"
+  "name": "male",
+  "lookupDetailEnumKey": "GENDER"
 }
 
 ### through gateway
-POST http://localhost:9009/registration-service/api/v1/registration/lookup-detail/
+POST http://localhost:9009/registration-service/api/v1/registration/lookup-detail/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "searchTerm" : "mental"
+  "searchTerm": "",
+  "lookupEnumKeyList": ["GENDER2","REG_TYPE"]
 }

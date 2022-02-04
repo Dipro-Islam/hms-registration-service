@@ -93,10 +93,10 @@ public class DepartmentController {
     public ResponseEntity<ApiResponse<Page<DepartmentDto>>> searchDepartment(
         @RequestBody DepartmentSearchDto departmentSearchDto) {
         try {
-            if(Objects.nonNull(departmentSearchDto.getPage())) {
+            if(departmentSearchDto.getPage() >= 0 && departmentSearchDto.getSize() >= 1) {
                 return responseFactory.getResponse(departmentService.searchDepartment(departmentSearchDto));
             } else {
-                return responseFactory.getResponse(departmentService.getAllDepartmentPage());
+                return responseFactory.getResponse(departmentService.getAllDepartmentPage(departmentSearchDto));
             }
         } catch (Exception e) {
             e.printStackTrace();

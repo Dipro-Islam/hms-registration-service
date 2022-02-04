@@ -11,6 +11,7 @@ public enum AppointmentStatusEnum {
 	COMPLETED("COMPLETED");
 	
 	private final String key;
+	
 	AppointmentStatusEnum(String key){
 		this.key=key;
 	}
@@ -19,14 +20,12 @@ public enum AppointmentStatusEnum {
         return key;
     }
     
-    public static AppointmentStatusEnum parse(String id) {
-    	AppointmentStatusEnum status = null;
+    public static AppointmentStatusEnum getEnum(String key) {
         for (AppointmentStatusEnum item : AppointmentStatusEnum.values()) {
-            if (item.getKey() == id) {
-            	status = item;
-                break;
+            if (item.getKey().equals(key)) {
+            	return item;
             }
         }
-        return status;
+        return null;
     }
 }

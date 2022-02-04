@@ -2,8 +2,10 @@ package co.egen.somch.registration.service;
 
 
 import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
+import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
 import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.entity.LookupDetail;
+import co.egen.somch.registration.enums.LookupEnum;
 import co.egen.somch.registration.repository.LookupDetailRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.LookupDetailPredicateService;
@@ -15,6 +17,7 @@ import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -29,6 +32,9 @@ public class LookupDetailService {
     private final EntityValidationService entityValidationService;
     
     public LookupDetailDto save(LookupDetailDto lookupDetailDto) {
+        if(!LookupEnum.isValidKey(lookupDetailDto.getLookupDetailEnumKey())) {
+            throw new RuntimeException("Not valid LookupEnum key");
+        }
         LookupDetail lookupDetail = LookupDetailTransformService.mapLookupDetail(new LookupDetail(), lookupDetailDto);
         LookupDetail savedLookupDetail = lookupDetailRepository.save(lookupDetail);
         return LookupDetailTransformService.mapLookupDetailDto(savedLookupDetail, new LookupDetailDto());
@@ -53,18 +59,6 @@ public class LookupDetailService {
             entityValidationService.validateLookupDetail(id),new LookupDetailDto());
     }
     
-    /*public Map<String, Object> getLookupDetailByUidList(List<String> uidList) {
-        Map<String, Object> lookupMap = new HashMap<>();
-        if (uidList.contains(ApiConstants.GENDER)) {
-            lookupMap.put("genderList", getLookupDetailByUid(ApiConstants.GENDER));
-        }
-        if (uidList.contains(ApiConstants.ADVICE)) {
-            lookupMap.put("adviceList", getLookupDetailByUid(ApiConstants.ADVICE));
-        }
-        return lookupMap;
-    }*/
-    
-    
     public Page<LookupDetailDto> searchLookupDetail(LookupDetailSearchDto lookupDetailSearchDto) {
         Predicate predicate = LookupDetailPredicateService.lookupDetailSearch(lookupDetailSearchDto);
         Pageable pageable = PageRequest.of(lookupDetailSearchDto.getPage(), lookupDetailSearchDto.getSize(),
@@ -76,10 +70,16 @@ public class LookupDetailService {
         return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
     }
     
-    public Page<LookupDetailDto> getAllLookupDetailPage() {
-        List<LookupDetailDto> lookupDetailDtoList = lookupDetailRepository.findByEnabledTrue().stream()
-            .map(d -> LookupDetailTransformService.mapLookupDetailDto(d, new LookupDetailDto()))
+    public List<LookupDetailByLookupEnumResponse> getAllLookupDetailPage(LookupDetailSearchDto lookupDetailSearchDto) {
+        
+        List<LookupDetail> lookupDetailList =lookupDetailRepository.findByLookupDetailEnumKeyIn(
+            lookupDetailSearchDto.getLookupEnumKeyList());
+        
+        return lookupDetailSearchDto.getLookupEnumKeyList()
+            .stream()
+            .map(key -> LookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(key, lookupDetailList))
             .collect(Collectors.toList());
-        return new PageImpl<>(lookupDetailDtoList);
+     
     }
+    
 }

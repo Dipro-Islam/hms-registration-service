@@ -1,7 +1,13 @@
 package co.egen.somch.registration.service.transform;
 
+import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
 import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.entity.LookupDetail;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.DoubleStream;
 
 public class LookupDetailTransformService {
 	
@@ -12,6 +18,7 @@ public class LookupDetailTransformService {
 			.setDescription(lookupDetail.getDescription())
 			.setParentId(lookupDetail.getParentId())
 			.setSerialNo(lookupDetail.getSerialNo())
+			.setLookupDetailEnumKey(lookupDetail.getLookupDetailEnumKey())
 			.setEnabled(lookupDetail.getEnabled());
 	}
 	
@@ -22,6 +29,21 @@ public class LookupDetailTransformService {
 			.setName(lookupDetailDto.getName())
 			.setDescription(lookupDetailDto.getDescription())
 			.setParentId(lookupDetailDto.getParentId())
-			.setSerialNo(lookupDetailDto.getSerialNo());
+			.setSerialNo(lookupDetailDto.getSerialNo())
+			.setLookupDetailEnumKey(lookupDetailDto.getLookupDetailEnumKey());
+	}
+	
+	
+	public static LookupDetailByLookupEnumResponse mapToLookupDetailByLookupEnumResponse(String key, List<LookupDetail> lookupDetailList) {
+		
+		LookupDetailByLookupEnumResponse lookupDetailByLookupEnumResponse = new LookupDetailByLookupEnumResponse();
+		
+		lookupDetailByLookupEnumResponse.setKey(key);
+		
+		lookupDetailByLookupEnumResponse.setList(
+			lookupDetailList.stream().filter(l -> l.getLookupDetailEnumKey().equals(key))
+				.collect(Collectors.toList()));
+		
+		return lookupDetailByLookupEnumResponse;
 	}
 }

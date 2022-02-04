@@ -80,7 +80,7 @@ public class DepartmentService {
         return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
     }
     
-    public Page<DepartmentDto> getAllDepartmentPage() {
+    public Page<DepartmentDto> getAllDepartmentPage(DepartmentSearchDto departmentSearchDto) {
         List<DepartmentDto> departmentDtoList = departmentRepository.findByEnabledTrue().stream()
             .map(d -> DepartmentTransformService.mapDepartmentDto(d, new DepartmentDto()))
             .collect(Collectors.toList());

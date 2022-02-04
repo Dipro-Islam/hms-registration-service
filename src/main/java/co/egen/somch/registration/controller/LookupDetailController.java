@@ -3,22 +3,19 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
 import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
-import co.egen.somch.registration.dto.DepartmentDto;
+import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
 import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.service.LookupDetailService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
-import java.util.Objects;
+import java.util.List;
 
 @RestController
 @RequestMapping(path = "/lookup-detail", produces = {"application/json"})
@@ -47,7 +44,7 @@ public class LookupDetailController {
     }
     
     @PutMapping("/{id}")
-        @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<LookupDetailDto>> update(
         @PathVariable("id") String id,
         @Valid @RequestBody LookupDetailDto lookupDetailDto) {
@@ -64,7 +61,7 @@ public class LookupDetailController {
     }
     
     @DeleteMapping("/{id}")
-        @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
         try {
             lookupDetailService.disable(id);
@@ -92,24 +89,17 @@ public class LookupDetailController {
         }
     }
     
-    
     @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<LookupDetailDto>>> searchLookupDetail(
+    public ResponseEntity<ApiResponse<List<LookupDetailByLookupEnumResponse>>> searchLookupDetail(
         @RequestBody LookupDetailSearchDto lookupDetailSearchDto) {
         try {
-            if(Objects.nonNull(lookupDetailSearchDto.getPage())) {
-                return responseFactory.getResponse(lookupDetailService.searchLookupDetail(lookupDetailSearchDto));
-            } else {
-                return responseFactory.getResponse(lookupDetailService.getAllLookupDetailPage());
-            }
+            return responseFactory.getResponse(lookupDetailService.getAllLookupDetailPage(lookupDetailSearchDto));
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in searchDepartment {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
-    
-    
     
 }

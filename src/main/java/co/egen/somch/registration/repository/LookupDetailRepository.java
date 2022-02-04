@@ -12,4 +12,6 @@ public interface LookupDetailRepository extends JpaRepository<LookupDetail, Stri
 	QuerydslPredicateExecutor<LookupDetail> {
 	
 	List<LookupDetail> findByEnabledTrue();
+	
+	List<LookupDetail> findByLookupDetailEnumKeyIn(List<String> lookupDetailEnumKey);
 }
