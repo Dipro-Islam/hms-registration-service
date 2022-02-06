@@ -3,13 +3,12 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
-import co.egen.somch.registration.dto.RegistrationDto;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
+import co.egen.somch.registration.dto.RegistrationDto;
 import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.service.PatientRegInfoService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -28,7 +27,7 @@ public class PatientRegInfoController {
 
     private final PatientRegInfoService patientRegInfoService;
     private final ApiResponseEntityFactory responseFactory;
-    
+
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> save(@Valid @RequestBody RegistrationDto registrationDto) {
@@ -41,7 +40,7 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
         /*@PostMapping("/profile-image")
     @PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
     public ResponseEntity<?> save(
@@ -83,7 +82,7 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> delete(@PathVariable("id") String id) {
@@ -113,7 +112,7 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
    /* @GetMapping(value ="/profile-image",produces = "application/octet-stream")
     public ResponseEntity<?> patientProfileImageGet(@RequestParam String registrationId) {
         try {
@@ -144,7 +143,7 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
     @GetMapping("/download-slip/{id}")
     public ResponseEntity<?> getRegistrationSlip(@PathVariable String id) {
         try {
@@ -153,7 +152,7 @@ public class PatientRegInfoController {
             headers.setContentType(MediaType.APPLICATION_PDF);
             headers.setContentDispositionFormData("filename", fileName);
             return ResponseEntity.status(HttpStatus.OK).headers(headers)
-                .body( patientRegInfoService.generateRegistrationSlip(id));
+                    .body(patientRegInfoService.generateRegistrationSlip(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound();
@@ -162,8 +161,25 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
-    
+
+    @GetMapping("/download-id-card/{id}")
+    public ResponseEntity<?> getPatientIdCard(@PathVariable String id) {
+        try {
+            String fileName = UUID.randomUUID().toString().concat(".pdf");
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("filename", fileName);
+            return ResponseEntity.status(HttpStatus.OK).headers(headers).body(patientRegInfoService.generatePatientIdCard(id));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound();
+        } catch (Exception e) {
+            log.error("Error in patient id card {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+
     @GetMapping("/emergency-list")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<?> getAllEmergencyList() {
@@ -174,7 +190,7 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
     //todo parameter may more than one
     @PostMapping("/search-emergency-list")
     public ResponseEntity<?> searchingToEmergencyList() {
