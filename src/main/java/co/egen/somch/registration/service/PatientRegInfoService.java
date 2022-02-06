@@ -3,6 +3,7 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.ObjectUtils;
+import co.egen.somch.registration.constant.ResourceStatusConstants;
 import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.dto.*;
@@ -29,7 +30,10 @@ import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -141,6 +145,7 @@ public class PatientRegInfoService {
         patientRegInfo.setBloodGroupName(emergencyDTO.getBloodGroupName());
         patientRegInfo.setNationalId(emergencyDTO.getNationalId());
         patientRegInfo.setMaritalStatusName(emergencyDTO.getMaritalStatusName());
+        patientRegInfo.setRegistrationType(ResourceStatusConstants.EMERGENCY);
         patientRegInfo.setPhoneNumber(emergencyDTO.getPhoneNumber());
         patientRegInfo.setPresentAddressDistrict(emergencyDTO.getPresentAddressDistrict());
         patientRegInfo.setPresentAddress(emergencyDTO.getPresentAddress());
@@ -154,6 +159,10 @@ public class PatientRegInfoService {
     public List<EmergencyDTO> getAllEmergencyList() {
         List<PatientRegInfo> patientRegInfoList = patientRegInfoRepository.findAll();
         return patientRegInfoList.stream().map(PatientRegInfoTransformService::emergencyDTO).collect(Collectors.toList());
+    }
+
+    public PatientRegInfo findByEmergencyId(String id){
+        return patientRegInfoRepository.findById(id).get();
     }
 
     public Page<RegistrationDto> searchPatientRegistration(PatientRegistrationSearchDto searchDto) {
