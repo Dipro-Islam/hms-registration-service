@@ -3,10 +3,10 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.ObjectUtils;
+import co.egen.somch.registration.constant.ResourceStatusConstants;
 import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
-import co.egen.somch.registration.dto.*;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
-import co.egen.somch.registration.entity.Patient;
+import co.egen.somch.registration.dto.*;
 import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
@@ -17,21 +17,22 @@ import co.egen.somch.registration.service.transform.PatientRegInfoTransformServi
 import com.querydsl.core.types.Predicate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.sf.jasperreports.engine.*;
-import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ResourceUtils;
+
 import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -144,6 +145,7 @@ public class PatientRegInfoService {
         patientRegInfo.setBloodGroupName(emergencyDTO.getBloodGroupName());
         patientRegInfo.setNationalId(emergencyDTO.getNationalId());
         patientRegInfo.setMaritalStatusName(emergencyDTO.getMaritalStatusName());
+        patientRegInfo.setRegistrationType(ResourceStatusConstants.EMERGENCY);
         patientRegInfo.setPhoneNumber(emergencyDTO.getPhoneNumber());
         patientRegInfo.setPresentAddressDistrict(emergencyDTO.getPresentAddressDistrict());
         patientRegInfo.setPresentAddress(emergencyDTO.getPresentAddress());
@@ -157,6 +159,10 @@ public class PatientRegInfoService {
     public List<EmergencyDTO> getAllEmergencyList() {
         List<PatientRegInfo> patientRegInfoList = patientRegInfoRepository.findAll();
         return patientRegInfoList.stream().map(PatientRegInfoTransformService::emergencyDTO).collect(Collectors.toList());
+    }
+
+    public PatientRegInfo findByEmergencyId(String id){
+        return patientRegInfoRepository.findById(id).get();
     }
 
     public Page<RegistrationDto> searchPatientRegistration(PatientRegistrationSearchDto searchDto) {

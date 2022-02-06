@@ -180,4 +180,14 @@ public class PatientRegInfoController {
     public ResponseEntity<?> searchingToEmergencyList() {
         return null;
     }
+
+    @GetMapping("/emergency-by-id/{regId}")
+    public ResponseEntity <?> findByEmergencyId(@PathVariable String regId){
+        try {
+            return responseFactory.getResponse(patientRegInfoService.findByEmergencyId(regId));
+        } catch (Exception e) {
+            log.error("Error in patient registration {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
 }

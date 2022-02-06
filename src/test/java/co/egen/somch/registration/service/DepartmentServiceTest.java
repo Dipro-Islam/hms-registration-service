@@ -47,10 +47,10 @@ public class DepartmentServiceTest {
 	
 	@Test
 	public void getAllDepartmentListTest(){
-		assertThat(departmentService.getAllDepartmentPage().getContent().get(0).getId(),
+		assertThat(departmentService.getAllDepartmentPage(null).getContent().get(0).getId(),
 		           is(equalTo("159ad85c-300e-4096-8b0f-546976190655")));
 	}
-	
+
 	@Test
 	public void findByIdTest(){
 		when(departmentRepository.findById(Mockito.any())).thenReturn(Optional.of(department));
