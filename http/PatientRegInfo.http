@@ -18,3 +18,8 @@ Content-Type: application/json
 GET http://localhost:9014/api/v1/registration/patient-reg-info/download-slip/b5912731-ce08-457f-be2a-fc289dfa6425
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+### getPatientIdCard
+GET http://localhost:9014/api/v1/registration/patient-reg-info/download-id-card/b5912731-ce08-457f-be2a-fc289dfa6425
+Content-Type: application/json
+Authorization: Bearer {{access_token}}

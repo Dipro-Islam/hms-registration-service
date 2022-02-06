@@ -17,13 +17,14 @@ import co.egen.somch.registration.service.transform.PatientRegInfoTransformServi
 import com.querydsl.core.types.Predicate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ResourceUtils;
 
 import javax.imageio.ImageIO;
-import javax.persistence.EntityManager;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -40,14 +41,13 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class PatientRegInfoService {
 
-    private final EntityManager entityManager;
     private final PatientRegInfoRepository patientRegInfoRepository;
     private final EntityValidationService entityValidationService;
     private final ReportService reportService;
 
     public String saveRegistration(RegistrationDto registrationDto) {
         PatientRegInfo patientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(
-            new PatientRegInfo(), registrationDto);
+                new PatientRegInfo(), registrationDto);
         patientRegInfo.setEnabled(true);
         patientRegInfo.setPatientRegId(IdGenerator.patientRegIdGenerator());
         patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
@@ -106,14 +106,14 @@ public class PatientRegInfoService {
         registrationEmergencyContactDto.setPhoneNumber(patientRegInfo.getEmergencyContractPhoneNumber());
 
         return RegistrationDto.builder()
-            .id(id)
-            .registrationBasicDto(registrationBasicDto)
-            .registrationOtherDto(registrationOtherDto)
-            .registrationCoDto(registrationCoDto)
-            .registrationContactDto(registrationContactDto)
-            .registrationEmergencyContactDto(registrationEmergencyContactDto)
-            .enabled(patientRegInfo.getEnabled())
-            .build();
+                .id(id)
+                .registrationBasicDto(registrationBasicDto)
+                .registrationOtherDto(registrationOtherDto)
+                .registrationCoDto(registrationCoDto)
+                .registrationContactDto(registrationContactDto)
+                .registrationEmergencyContactDto(registrationEmergencyContactDto)
+                .enabled(patientRegInfo.getEnabled())
+                .build();
     }
 
     public List<PatientRegInfo> getPatientRegistrationList(int page, int size) {
@@ -121,13 +121,13 @@ public class PatientRegInfoService {
         Page<PatientRegInfo> registrationPage = patientRegInfoRepository.findAll(paging);
         return registrationPage.getContent();
     }
-    
+
 
 
     /*public String patientProfileImageSave(MultipartFile file) {
         return resourceBucketService.fileUpload(file, ResourceCategoryConstant.PatientProfilePicture);
     }*/
-    
+
     public PatientRegInfo saveEmergencyPatientRegInfo(EmergencyDTO emergencyDTO) {
         PatientRegInfo patientRegInfo;
         if (emergencyDTO.getId() == null || emergencyDTO.getId().equals("")) {
@@ -180,10 +180,10 @@ public class PatientRegInfoService {
 
         return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
     }
-    
+
     public byte[] generateRegistrationSlip(String id) throws IOException {
         String jasperBuildFileLocation = "/reports/jrxml/appointment_slip_bn.jrxml";
-        
+
         PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
         Map<String, Object> params = new HashMap<>();
         params.put("registrationNo", patientRegInfo.getPatientRegId());
@@ -195,11 +195,30 @@ public class PatientRegInfoService {
         String logoPath = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
         BufferedImage logo = ImageIO.read(new File(logoPath));
         params.put("logo", logo);
-        return reportService.generateByte(jasperBuildFileLocation, params);
+        return reportService.generateByte(jasperBuildFileLocation, params, new JREmptyDataSource());
     }
-    
 
-    
-    
+    public byte[] generatePatientIdCard(String patientRegId) {
+        String reportFilePath = "/reports/jrxml/patient_id_card.jrxml";
+        Map<String, Object> params = new HashMap<>();
+        try {
+            PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
+            String somchLogo = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
+            String eGenerationLogo = ResourceUtils.getFile("classpath:reports/images/eGeneration.png").getAbsolutePath();
+            String marsLogo = ResourceUtils.getFile("classpath:reports/images/mars.png").getAbsolutePath();
+            String frontImage = ResourceUtils.getFile("classpath:reports/images/health-card-front.png").getAbsolutePath();
+            String backImage = ResourceUtils.getFile("classpath:reports/images/health-card-back.png").getAbsolutePath();
+            params.put("somchLogo", ImageIO.read(new File(somchLogo)));
+            params.put("eGenerationLogo", ImageIO.read(new File(eGenerationLogo)));
+            params.put("marsLogo", ImageIO.read(new File(marsLogo)));
+            params.put("frontImage", ImageIO.read(new File(frontImage)));
+            params.put("backImage", ImageIO.read(new File(backImage)));
+            params.put("issueDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy hh:mm a"));
+            return reportService.generateByte(reportFilePath, params, new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
+        } catch (Exception e) {
+            log.error("Error in printing patient id card {}", e.getMessage());
+        }
+        return new byte[0];
+    }
 
 }

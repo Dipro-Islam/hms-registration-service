@@ -4,9 +4,10 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name": "male",
-  "lookupDetailEnumKey": "GENDER"
+  "name": "Full-time",
+  "lookupDetailEnumKey": "JOB_TYPE"
 }
+
 
 ### through gateway
 POST http://localhost:9009/registration-service/api/v1/registration/lookup-detail/search
@@ -15,5 +16,5 @@ Authorization: Bearer {{access_token}}
 
 {
   "searchTerm": "",
-  "lookupEnumKeyList": ["GENDER2","REG_TYPE"]
+  "lookupEnumKeyList": ["GENDER","JOB_TYPE"]
 }
