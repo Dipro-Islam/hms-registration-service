@@ -1,5 +1,6 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.enums.file_service.FileTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
@@ -8,7 +9,6 @@ import co.egen.somch.registration.dto.*;
 import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.enums.RegistrationTypeEnum;
 import co.egen.somch.registration.proxy.file_service.FileService;
-import co.egen.somch.registration.proxy.file_service.FileTypeEnum;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.common.IdGenerator;
@@ -75,7 +75,7 @@ public class PatientRegInfoService {
 
     public void disablePatientRegInfo(String id) {
         Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findById(id);
-        if (!registrationOptional.isPresent()) {
+        if (registrationOptional.isEmpty()) {
             throw new NotFoundException(String.format("PatientRegInfo not found with id [%s]", id));
         }
         registrationOptional.ifPresent(registration -> {

@@ -1,6 +1,6 @@
 package co.egen.somch.registration.proxy.file_service;
 
-import co.egen.somch.common.dto.FileInfoDto;
+import co.egen.somch.common.dto.file_service.FileInfoDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;

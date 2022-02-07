@@ -1,4 +1,4 @@
-###
+### Save department
 POST http://localhost:9014/api/v1/registration/department
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -7,7 +7,7 @@ Authorization: Bearer {{access_token}}
   "name" : "mental"
 }
 
-### through gateway
+### Get department
 POST http://localhost:9009/registration-service/api/v1/registration/department/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
