@@ -1,11 +1,13 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.registration.dto.LookupEnumDto;
+import co.egen.somch.registration.enums.LookupEnum;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.*;
 import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @CacheConfig(cacheNames = "lookupCache")
@@ -19,7 +21,10 @@ public class LookupEnumService {
     }
     
     public List<LookupEnumDto> getAllLookupEnum() {
-        return null;
+        return LookupEnum.getAllEnumListInString().stream()
+            .map(le -> { return new LookupEnumDto().setLookupName(le);})
+            .collect(Collectors.toList());
+        
     }
 
 }

@@ -8,14 +8,14 @@ public enum StatusEnum {
 	DISABLED("DISABLED"),
 	DELETED("DELETED");
 
-	private final String key;
+	private final String value;
 	
-	StatusEnum(String key){
-		this.key=key;
+	StatusEnum(String value){
+		this.value=value;
 	}
 	
-	public String getKey() {
-		return key;
+	public String getValue() {
+		return value;
 	}
 	
 }
