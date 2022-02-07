@@ -72,7 +72,7 @@ public class DepartmentService {
     public Page<DepartmentDto> searchDepartment(DepartmentSearchDto departmentSearchDto) {
         Predicate predicate = DepartmentPredicateService.departmentSearch(departmentSearchDto);
         Pageable pageable = PageRequest.of(departmentSearchDto.getPage(), departmentSearchDto.getSize(),
-                                           Sort.by("name").ascending());
+                                           Sort.by("createdBy").descending());
         var resultPageList = departmentRepository.findAll(predicate, pageable);
         var resultList = resultPageList.getContent().stream()
                 .map(d -> DepartmentTransformService.mapDepartmentDto(d, new DepartmentDto()) )
