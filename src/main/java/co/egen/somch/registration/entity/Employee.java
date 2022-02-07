@@ -1,5 +1,6 @@
 package co.egen.somch.registration.entity;
 
+import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -9,6 +10,7 @@ import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotBlank;
 import java.math.BigInteger;
 import java.time.LocalDate;
 import java.util.List;
@@ -91,9 +93,20 @@ public class Employee extends Auditable {
     
     @Column(name = "job_type")
     private String jobType;
-    
-    @Column(name = "employee_type")
+
+
+
+/*    @Column(length = 30, nullable = false)
+    @Enumerated(EnumType.STRING)
+    private EmployeeTypeEnum employeeType;
+    */
+    @NotBlank
+    @Column(name = "employee_type", nullable = false)
     private String employeeType;
+    private String employeeTypeEnumValue;
+
+
+
 
     @Column(name = "blood_group")
     private String bloodGroup;

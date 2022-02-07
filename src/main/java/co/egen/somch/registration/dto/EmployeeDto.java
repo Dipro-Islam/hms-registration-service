@@ -47,9 +47,10 @@ public class EmployeeDto {
 
     private Long jobTitleId;
     private String jobTitle;
-
     private String jobType;
     private String employeeType;
+    private String employeeTypeEnumValue;
+
     private String bloodGroup;
     private String bloodGroupId;
     private String religion;

@@ -18,6 +18,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 import java.util.Objects;
 
 @RestController
@@ -104,26 +105,18 @@ public class EmployeeController {
         }
     }
 
-
-/*    @PostMapping("/search")
-    //@PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getEmployee(
-        @RequestParam String departmentId,
-        @RequestParam String jobTitle,
-        @RequestParam String jobType,
-        @RequestParam String employeeType,
-        @RequestParam(defaultValue = "0") Integer page,
-        @RequestParam(defaultValue = "10") Integer size) {
+    @GetMapping("/doctors/room/{roomId}")
+    public ResponseEntity<ApiResponse<List<EmployeeDto>>> getAllDoctorsByRoomId(@PathVariable String roomId) {
         try {
-            return responseFactory.getResponse(employeeService.getAllActiveEmployee(
-                departmentId, jobTitle, jobType, employeeType, page, size));
+            return responseFactory.getResponse(employeeService.getAllDoctorsByRoomId(roomId));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            log.error("Error in getting room info by departmentId {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
         }
-    }*/
-
+    }
 
     /*@PostMapping("/setup/employee-profile-image")
     @PreAuthorize("hasRole('ROLE_VIEW_EMPLOYEE')")
