@@ -1,4 +1,4 @@
-package co.egen.somch.registration.dto;
+package co.egen.somch.registration.proxy.file_service;
 
 import lombok.*;
 
@@ -7,7 +7,7 @@ import lombok.*;
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
-public class ResourceBucketRequestDto {
+public class FileRequestDto {
 
 	private String categoryName;
 }

@@ -9,24 +9,25 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
 @Component
-public class ResourceBucketServiceFallbackFactory implements FallbackFactory<ResourceBucketServiceProxy> {
+public class FileServiceFallbackFactory implements FallbackFactory<FileServiceProxy> {
 	
 	@Autowired
 	private ApiResponseEntityFactory responseFactory;
 	
 	@Override
-	public ResourceBucketServiceProxy create(Throwable cause) {
-		return new ResourceBucketServiceProxy() {
+	public FileServiceProxy create(Throwable cause) {
+		return new FileServiceProxy() {
 			
 			public ResponseEntity<?> employeeProfileImageSave(MultipartFile file, String resourceBucketRequestDtoStr) {
 				cause.printStackTrace();
 				//throw new RuntimeException("error");
-				return responseFactory.errorResponse("Resource-service fallback ERROR");
+				return responseFactory.errorResponse("Employee profile image save error");
 			}
 			
 			public byte[] employeeProfileImageGet(FileInfoDto fileInfoDto) {
 				cause.printStackTrace();
-				return null;
+				throw new RuntimeException("Employee profile image get error");
+				//return null;
 			}
 		};
 	}

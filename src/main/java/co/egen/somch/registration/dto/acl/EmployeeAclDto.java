@@ -1,4 +1,4 @@
-package co.egen.somch.registration.dto;
+package co.egen.somch.registration.dto.acl;
 
 import java.util.List;
 

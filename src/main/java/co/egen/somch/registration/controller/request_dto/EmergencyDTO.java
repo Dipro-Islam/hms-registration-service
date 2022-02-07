@@ -12,7 +12,9 @@ public class EmergencyDTO {
     private String patientRegId;
     private String patientName;
     private String dob;
-    private Integer age;
+    private Integer ageInDay;
+    private Integer ageInMonth;
+    private Integer ageInYear;
     private String genderName;
     private String bloodGroupName;
     private String nationalId;

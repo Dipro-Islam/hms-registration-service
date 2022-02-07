@@ -1,11 +1,12 @@
 package co.egen.somch.registration.enums;
 
+import co.egen.somch.common.exception.InvalidEnumKeyException;
+import co.egen.somch.common.exception.InvalidEnumValueException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class LookupEnumTest {
 	
@@ -29,12 +30,32 @@ public class LookupEnumTest {
 	}
 	
 	@Test
-	public void valueTest3() {
-		assertNull(LookupEnum.getEnumByValue("abcd"));
+	public void valueTest4() {
+		assertEquals("GENDER", LookupEnum.getEnumByKey("GENDER").toString());
+	}
+	
+	@Test
+	public void valueTest5() {
+		InvalidEnumKeyException iece = assertThrows(InvalidEnumKeyException.class, () -> {
+			LookupEnum.getEnumByKey("abcd");
+		});
+		
+		assertEquals("Invalid Enum key exception", iece.getMessage());
+	}
+	
+	@Test
+	public void valueTest6() {
+		
+		InvalidEnumValueException iece = assertThrows(InvalidEnumValueException.class, () -> {
+			LookupEnum.getEnumByValue("abcd");
+		});
+		
+		assertEquals("Invalid Enum value exception", iece.getMessage());
+		
+		// assertNull(LookupEnum.getEnumByValue("abcd"));
 	}
 	
 	@AfterEach
-	void after() {
-	}
+	void after() {}
 	
 }

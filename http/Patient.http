@@ -1,0 +1,10 @@
+### save patient
+POST http://localhost:9009/registration-service/api/v1/registration/patient
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "email":"shaiful.islam@egeneration.co",
+  "mobile":"01798111111",
+  "password":"123456"
+}

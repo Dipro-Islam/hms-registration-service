@@ -2,9 +2,8 @@ package co.egen.somch.registration.proxy.authorization_service;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.dto.EmployeeAclDto;
-import co.egen.somch.registration.dto.EmployeeAttributeDto;
-import co.egen.somch.registration.entity.Department;
+import co.egen.somch.registration.dto.acl.EmployeeAclDto;
+import co.egen.somch.registration.dto.acl.EmployeeAttributeDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.openfeign.FallbackFactory;
 import org.springframework.http.ResponseEntity;

@@ -1,23 +1,24 @@
-package co.egen.somch.registration.dto;
+package co.egen.somch.registration.proxy.file_service;
 
 import lombok.*;
-
-import java.math.BigInteger;
 
 @Getter
 @Setter
 @ToString
 @NoArgsConstructor
 @AllArgsConstructor
-public class ResourceBucketDto {
+public class FileDto {
 	
 	private String id;
+	
 	private String fileRootLocation;
 	private String fileRelativeLocation;
 	private String fileNameWithoutExt;
 	private String fileExt;
+	
 	private String fileStatus;
-	private ResourceBucketCategoryDto resourceBucketCategory;
+	
+	private FileCategoryDto resourceBucketCategory;
 	private String resourceBucketCategoryName;
 	
 	

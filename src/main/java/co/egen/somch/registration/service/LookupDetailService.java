@@ -1,6 +1,5 @@
 package co.egen.somch.registration.service;
 
-
 import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
 import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
 import co.egen.somch.registration.dto.LookupDetailDto;

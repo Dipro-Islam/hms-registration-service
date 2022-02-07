@@ -7,7 +7,7 @@ import lombok.ToString;
 @Getter
 @Setter
 @ToString
-public class RegistrationEmergencyContactDto {
+public class PatientRegInfoEmergencyContactDto {
 
     private String contactName;
     private String phoneNumber;

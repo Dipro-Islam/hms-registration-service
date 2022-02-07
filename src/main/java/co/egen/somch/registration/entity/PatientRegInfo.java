@@ -1,18 +1,14 @@
 package co.egen.somch.registration.entity;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 import lombok.ToString;
 import org.hibernate.annotations.GenericGenerator;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.time.LocalDate;
 
 @Entity
-@Getter
-@Setter
+@Data
 @Table(name = "reg_patient_reg_info")
 @ToString
 public class PatientRegInfo extends Auditable {
@@ -24,18 +20,24 @@ public class PatientRegInfo extends Auditable {
     
     @Column(name = "patientRegId")
     private String patientRegId;
-
-    @Column(name = "registration_date")
-    private LocalDate registrationDate;
     
     @Column(name = "patient_name")
     private String patientName;
+    
+    @Column(name = "registration_date")
+    private LocalDate registrationDate;
 
     @Column(name = "dob")
     private LocalDate dob;
     
-    @Column(name = "age")
-    private Integer age;
+    @Column(name = "age_in_day")
+    private Integer ageInDay;
+    
+    @Column(name = "age_in_month")
+    private Integer ageInMonth;
+    
+    @Column(name = "age_in_year")
+    private Integer ageInYear;
     
     @Column(name = "gender_id")
     private String genderId;
@@ -58,11 +60,17 @@ public class PatientRegInfo extends Auditable {
     @Column(name = "marital_status_name")
     private String maritalStatusName;
     
-    @Column(name = "registration_type")
-    private String registrationType;
+    @Column(name = "patient_Type_Enum_Key")
+    private String patientTypeEnumKey;
     
-    @Column(name = "phone_number")
-    private String phoneNumber;
+    @Column(name = "patient_Type_Enum_Value")
+    private String patientTypeEnumValue;
+    
+    @Column(name = "registration_type_enum_key")
+    private String registrationTypeEnumKey;
+    
+    @Column(name = "registration_type_enum_value")
+    private String registrationTypeEnumValue;
     
     @Column(name = "nationality_id")
     private String nationalityId;
@@ -88,6 +96,8 @@ public class PatientRegInfo extends Auditable {
     @Column(name = "co_relationship")
     private String coRelationship;
     
+    @Column(name = "phone_number")
+    private String phoneNumber;
     
     @Column(name = "email")
     private String email;

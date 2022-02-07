@@ -7,7 +7,7 @@ import lombok.ToString;
 @Getter
 @Setter
 @ToString
-public class RegistrationOtherDto {
+public class PatientRegInfoOtherDto {
 
     private String nationality;
     private String religion;

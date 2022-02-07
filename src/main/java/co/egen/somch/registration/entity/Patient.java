@@ -1,6 +1,7 @@
 package co.egen.somch.registration.entity;
 
 import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -14,7 +15,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "reg_patient")
-@Getter
+@Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
@@ -25,13 +26,14 @@ public class Patient extends Auditable {
 	private String id;
 	
 	@Email
+	@Column(name = "email")
 	private String email;
 
 	@Column(name = "mobile")
 	private String mobile;
 	
-	@Column(name = "name")
-	private String name;
+	@Column(name = "password")
+	private String password;
 	
 	@OneToMany(mappedBy = "patient",fetch = FetchType.LAZY)
 	private List<PatientRegInfo> patientRegInfoList;

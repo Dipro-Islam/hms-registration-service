@@ -7,7 +7,7 @@ import lombok.ToString;
 @Getter
 @Setter
 @ToString
-public class RegistrationCoDto {
+public class PatientRegInfoCoDto {
 
     private String coName;
     private String coRelationship;

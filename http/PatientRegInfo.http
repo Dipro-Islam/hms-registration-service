@@ -1,4 +1,32 @@
 
+### save patient
+POST http://localhost:9009/registration-service/api/v1/registration/patient-reg-info
+Content-Type: application/json
+
+{
+  "patientRegInfoBasicDto": {
+    "patientName": "abcd",
+    "dob": "2012-01-15",
+    "ageInDay": 28,
+    "ageInMonth": 9,
+    "ageInYear": 19,
+    "genderId": "",
+    "genderName": "",
+
+  },
+  "patientRegInfoOtherDto": {
+    "shaiful.islam@egeneration.co"
+  },
+  "patientRegInfoCoDto": {
+    "shaiful.islam@egeneration.co"
+  },
+  "patientRegInfoContactDto": {
+    "shaiful.islam@egeneration.co"
+  },
+  "patientRegInfoEmergencyContactDto": {
+    "shaiful.islam@egeneration.co"
+  },
+}
 
 ### Search registration
 POST http://localhost:9014/api/v1/registration/patient-reg-info/search

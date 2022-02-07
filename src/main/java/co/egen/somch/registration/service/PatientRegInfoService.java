@@ -2,12 +2,13 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.common.utill.ObjectUtils;
-import co.egen.somch.registration.constant.ResourceStatusConstants;
 import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.dto.*;
 import co.egen.somch.registration.entity.PatientRegInfo;
+import co.egen.somch.registration.enums.RegistrationTypeEnum;
+import co.egen.somch.registration.proxy.file_service.FileService;
+import co.egen.somch.registration.proxy.file_service.FileTypeEnum;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.common.IdGenerator;
@@ -19,10 +20,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ResourceUtils;
+import org.springframework.web.multipart.MultipartFile;
+
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -40,16 +43,21 @@ public class PatientRegInfoService {
     private final PatientRegInfoRepository patientRegInfoRepository;
     private final EntityValidationService entityValidationService;
     private final ReportService reportService;
+    private final FileService fileService;
 
-    public String saveRegistration(RegistrationDto registrationDto) {
+    public String saveRegistration(PatientRegInfoDto patientRegInfoDto) {
         PatientRegInfo patientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(
-                new PatientRegInfo(), registrationDto);
+            new PatientRegInfo(), patientRegInfoDto);
         patientRegInfo.setEnabled(true);
         patientRegInfo.setPatientRegId(IdGenerator.patientRegIdGenerator());
         patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
         return patientRegInfo.getPatientRegId();
     }
-
+    
+    public ResponseEntity<?> saveProfileImage(MultipartFile file) {
+        return fileService.fileUpload(file, FileTypeEnum.PatientProfilePicture.toString());
+    }
+    
     /*public byte[] getPatientRegInfoProfileImage(String registrationId) {
         PatientRegInfo patientRegInfo = patientRegInfoRepository.findById(registrationId)
             .orElseThrow(()-> new NotFoundException(
@@ -58,11 +66,11 @@ public class PatientRegInfoService {
                                              ResourceCategoryConstant.PatientProfilePicture);
     }*/
 
-    public PatientRegInfo updateRegistration(String id, RegistrationDto registrationDto) {
+    public PatientRegInfoDto updateRegistration(String id, PatientRegInfoDto patientRegInfoDto) {
         PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
-        registrationDto.setId(patientRegInfo.getId());
-        patientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, registrationDto);
-        return patientRegInfoRepository.save(patientRegInfo);
+        PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
+        PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
+        return PatientRegInfoTransformService.mapPatientRegInfoDto(updatedPatientRegInfo, new PatientRegInfoDto());
     }
 
     public void disablePatientRegInfo(String id) {
@@ -76,40 +84,9 @@ public class PatientRegInfoService {
         });
     }
 
-    public RegistrationDto getPatientRegInfo(String id) {
+    public PatientRegInfoDto getPatientRegInfo(String id) {
         var patientRegInfo = entityValidationService.validatePatientRegInfo(id);
-        var registrationBasicDto = new RegistrationBasicDto();
-        BeanUtils.copyProperties(patientRegInfo, registrationBasicDto);
-        registrationBasicDto.setBloodGroup(patientRegInfo.getBloodGroupName());
-        registrationBasicDto.setMaritalStatus(patientRegInfo.getMaritalStatusName());
-        registrationBasicDto.setDob(DateUtility.getStringFromDate(patientRegInfo.getDob(), "yyyy-MM-dd"));
-        var registrationOtherDto = new RegistrationOtherDto();
-        BeanUtils.copyProperties(patientRegInfo, registrationOtherDto);
-        registrationOtherDto.setNationality(patientRegInfo.getNationalityName());
-        registrationOtherDto.setReligion(patientRegInfo.getReligionName());
-
-        var registrationCoDto = new RegistrationCoDto();
-        BeanUtils.copyProperties(patientRegInfo, registrationCoDto);
-
-        var registrationContactDto = new RegistrationContactDto();
-        BeanUtils.copyProperties(patientRegInfo, registrationContactDto);
-
-        var registrationEmergencyContactDto = new RegistrationEmergencyContactDto();
-        BeanUtils.copyProperties(patientRegInfo, registrationEmergencyContactDto);
-        registrationEmergencyContactDto.setContactName(patientRegInfo.getEmergencyContractName());
-        registrationEmergencyContactDto.setAddress(patientRegInfo.getEmergencyContractAddress());
-        registrationEmergencyContactDto.setRelationship(patientRegInfo.getEmergencyContractRelationship());
-        registrationEmergencyContactDto.setPhoneNumber(patientRegInfo.getEmergencyContractPhoneNumber());
-
-        return RegistrationDto.builder()
-                .id(id)
-                .registrationBasicDto(registrationBasicDto)
-                .registrationOtherDto(registrationOtherDto)
-                .registrationCoDto(registrationCoDto)
-                .registrationContactDto(registrationContactDto)
-                .registrationEmergencyContactDto(registrationEmergencyContactDto)
-                .enabled(patientRegInfo.getEnabled())
-                .build();
+        return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
     }
 
     public List<PatientRegInfo> getPatientRegistrationList(int page, int size) {
@@ -119,10 +96,6 @@ public class PatientRegInfoService {
     }
 
 
-
-    /*public String patientProfileImageSave(MultipartFile file) {
-        return resourceBucketService.fileUpload(file, ResourceCategoryConstant.PatientProfilePicture);
-    }*/
 
     public PatientRegInfo saveEmergencyPatientRegInfo(EmergencyDTO emergencyDTO) {
         PatientRegInfo patientRegInfo;
@@ -136,12 +109,15 @@ public class PatientRegInfoService {
         }
         patientRegInfo.setPatientName(emergencyDTO.getPatientName());
         patientRegInfo.setDob(LocalDate.now());
-        patientRegInfo.setAge(emergencyDTO.getAge());
+        patientRegInfo.setAgeInDay(emergencyDTO.getAgeInDay());
+        patientRegInfo.setAgeInMonth(emergencyDTO.getAgeInMonth());
+        patientRegInfo.setAgeInYear(emergencyDTO.getAgeInYear());
         patientRegInfo.setGenderName(emergencyDTO.getGenderName());
         patientRegInfo.setBloodGroupName(emergencyDTO.getBloodGroupName());
         patientRegInfo.setNationalId(emergencyDTO.getNationalId());
         patientRegInfo.setMaritalStatusName(emergencyDTO.getMaritalStatusName());
-        patientRegInfo.setRegistrationType(ResourceStatusConstants.EMERGENCY);
+        patientRegInfo.setRegistrationTypeEnumKey(RegistrationTypeEnum.EMERGENCY.toString());
+        patientRegInfo.setRegistrationTypeEnumValue(RegistrationTypeEnum.EMERGENCY.getValue());
         patientRegInfo.setPhoneNumber(emergencyDTO.getPhoneNumber());
         patientRegInfo.setPresentAddressDistrict(emergencyDTO.getPresentAddressDistrict());
         patientRegInfo.setPresentAddress(emergencyDTO.getPresentAddress());
@@ -161,7 +137,7 @@ public class PatientRegInfoService {
         return patientRegInfoRepository.findById(id).get();
     }
 
-    public Page<RegistrationDto> searchPatientRegistration(PatientRegistrationSearchDto searchDto) {
+    public Page<PatientRegInfoDto> searchPatientRegInfo(PatientRegistrationSearchDto searchDto) {
 
         Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
 
@@ -184,9 +160,9 @@ public class PatientRegInfoService {
         Map<String, Object> params = new HashMap<>();
         params.put("registrationNo", patientRegInfo.getPatientRegId());
         params.put("patientName", patientRegInfo.getPatientName().toUpperCase());
-        params.put("gender", ObjectUtils.defaultIfNull(patientRegInfo.getGenderName()));
-        params.put("dob", "" + ObjectUtils.defaultIfNull(patientRegInfo.getDob()));
-        params.put("phoneNo", ObjectUtils.defaultIfNull(patientRegInfo.getPhoneNumber()));
+        params.put("gender", patientRegInfo.getGenderName());
+        params.put("dob", "" + patientRegInfo.getDob());
+        params.put("phoneNo", patientRegInfo.getPhoneNumber());
         params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
         String logoPath = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
         BufferedImage logo = ImageIO.read(new File(logoPath));
@@ -216,5 +192,6 @@ public class PatientRegInfoService {
         }
         return new byte[0];
     }
-
+    
+ 
 }

@@ -1,13 +1,17 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.dto.PatientDto;
 import co.egen.somch.registration.service.PatientService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
+import javax.validation.Valid;
 
 @RestController
 @RequestMapping(path = "/patient", produces = {"application/json"})
@@ -25,26 +29,17 @@ public class PatientController {
         this.responseFactory = responseFactory;
     }
     
-    @GetMapping()
-    public ResponseEntity<?> getAll() {
+    @PostMapping()
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<PatientDto>> save(@Valid @RequestBody PatientDto patientDto) {
         try {
-            return responseFactory.getResponse(patientService.findAll());
-        } catch (Exception e) {
-            log.error("Error in active user list {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-    
-    @DeleteMapping("/{id}")
-    public ResponseEntity<?> delete(@PathVariable String id) {
-        try {
-            patientService.removePatient(id);
-            return responseFactory.deleteResponse();
+            return responseFactory.saveResponse("patient save success", patientService.savePatient(patientDto));
         } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
+            log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in deleting user {}", e.getMessage());
+            e.printStackTrace();
+            log.error("Error in department {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
