@@ -15,7 +15,8 @@ Authorization: Bearer {{access_token}}
   "dob": "1990-03-09",
   "joinDate": "2000-03-09",
   "phoneHome": "019187770087",
-  "nationality": "Bangladeshi"
+  "nationality": "Bangladeshi",
+  "employeeTypeEnumKey": "DOCTOR"
 }
 
 ######
@@ -34,7 +35,8 @@ Authorization: Bearer {{access_token}}
   "dob": "1991-03-09",
   "joinDate": "2001-03-09",
   "phoneHome": "019187770087",
-  "nationality": "Bangladeshi"
+  "nationality": "Bangladeshi",
+  "employeeTypeEnumKey": "DOCTOR"
 }
 
 #####
@@ -71,4 +73,10 @@ Authorization: Bearer {{access_token}}
   "page": null,
   "size": null
 }
+####
+
+###
+GET http://localhost:9014/api/v1/registration/employee/DOCTOR/room/de8e5db6-ed7a-4479-b0c4-f9d10671c74b
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 ####

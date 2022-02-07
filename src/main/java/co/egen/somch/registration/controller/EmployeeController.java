@@ -4,20 +4,17 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
-import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
 import co.egen.somch.registration.dto.EmployeeDto;
-import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 import java.util.Objects;
 
 @RestController
@@ -104,26 +101,18 @@ public class EmployeeController {
         }
     }
 
-
-/*    @PostMapping("/search")
-    //@PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getEmployee(
-        @RequestParam String departmentId,
-        @RequestParam String jobTitle,
-        @RequestParam String jobType,
-        @RequestParam String employeeType,
-        @RequestParam(defaultValue = "0") Integer page,
-        @RequestParam(defaultValue = "10") Integer size) {
+    @GetMapping("/{employeeType}/room/{roomId}")
+    public ResponseEntity<ApiResponse<List<EmployeeDto>>> getAllEmployeeByRoomId(@PathVariable String employeeType, @PathVariable String roomId) {
         try {
-            return responseFactory.getResponse(employeeService.getAllActiveEmployee(
-                departmentId, jobTitle, jobType, employeeType, page, size));
+            return responseFactory.getResponse(employeeService.getAllEmployeeByRoomId(employeeType,roomId));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
+            log.error("Error in getting room info by departmentId {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
         }
-    }*/
-
+    }
 
     /*@PostMapping("/setup/employee-profile-image")
     @PreAuthorize("hasRole('ROLE_VIEW_EMPLOYEE')")
