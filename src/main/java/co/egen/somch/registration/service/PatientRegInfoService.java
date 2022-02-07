@@ -11,9 +11,9 @@ import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.common.IdGenerator;
-import co.egen.somch.registration.service.common.ReportService;
 import co.egen.somch.registration.service.predicate.PatientRegInfoPredicateService;
 import co.egen.somch.registration.service.transform.PatientRegInfoTransformService;
+import co.egen.somch.common.service.ReportService;
 import com.querydsl.core.types.Predicate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,7 +23,6 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ResourceUtils;
-
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
