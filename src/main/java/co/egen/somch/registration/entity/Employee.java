@@ -94,19 +94,12 @@ public class Employee extends Auditable {
     @Column(name = "job_type")
     private String jobType;
 
-
-
-/*    @Column(length = 30, nullable = false)
-    @Enumerated(EnumType.STRING)
-    private EmployeeTypeEnum employeeType;
-    */
     @NotBlank
-    @Column(name = "employee_type", nullable = false)
-    private String employeeType;
+    @Column(name = "employee_type_enum_key", length = 35, nullable = false)
+    @Enumerated(EnumType.STRING)
+    private EmployeeTypeEnum employeeTypeEnumKey;
+    @Column(name = "employee_type_enum_value", length = 50, nullable = false)
     private String employeeTypeEnumValue;
-
-
-
 
     @Column(name = "blood_group")
     private String bloodGroup;

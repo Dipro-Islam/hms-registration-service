@@ -1,13 +1,14 @@
 package co.egen.somch.registration.dto;
 
+import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.*;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import javax.persistence.Column;
 import javax.validation.constraints.Email;
-import javax.validation.constraints.NotEmpty;
 import java.math.BigInteger;
 import java.time.LocalDate;
 
@@ -48,7 +49,8 @@ public class EmployeeDto {
     private Long jobTitleId;
     private String jobTitle;
     private String jobType;
-    private String employeeType;
+
+    private EmployeeTypeEnum employeeTypeEnumKey;
     private String employeeTypeEnumValue;
 
     private String bloodGroup;

@@ -4,15 +4,11 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
-import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
 import co.egen.somch.registration.dto.EmployeeDto;
-import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -105,10 +101,10 @@ public class EmployeeController {
         }
     }
 
-    @GetMapping("/doctors/room/{roomId}")
-    public ResponseEntity<ApiResponse<List<EmployeeDto>>> getAllDoctorsByRoomId(@PathVariable String roomId) {
+    @GetMapping("/{employeeType}/room/{roomId}")
+    public ResponseEntity<ApiResponse<List<EmployeeDto>>> getAllEmployeeByRoomId(@PathVariable String employeeType, @PathVariable String roomId) {
         try {
-            return responseFactory.getResponse(employeeService.getAllDoctorsByRoomId(roomId));
+            return responseFactory.getResponse(employeeService.getAllEmployeeByRoomId(employeeType,roomId));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());

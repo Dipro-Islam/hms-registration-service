@@ -4,8 +4,10 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.ObjectUtils;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.dto.EmployeeDto;
-import co.egen.somch.registration.dto.RoomDto;
-import co.egen.somch.registration.entity.*;
+import co.egen.somch.registration.entity.Employee;
+import co.egen.somch.registration.entity.EmployeeRoom;
+import co.egen.somch.registration.entity.QEmployee;
+import co.egen.somch.registration.entity.QEmployeeRoom;
 import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import co.egen.somch.registration.repository.EmployeeRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
@@ -43,10 +45,7 @@ public class EmployeeService {
             throw new RuntimeException("upload a profile image first");
         }*/
         Employee employee = new ModelMapper().map(employeeDto, Employee.class);
-
-
-       /* employee.setEmployeeType(EmployeeTypeEnum.valueOf(status))
-        employee.setEmployeeTypeEnumValue()*/
+        employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
         Employee employeeDb =  employeeRepository.save(employee);
         //todo use transform service
         return new ModelMapper().map(employeeDb, EmployeeDto.class);
@@ -119,7 +118,7 @@ public class EmployeeService {
         return new PageImpl<>(employeeDtoList);
     }
 
-    public List<EmployeeDto> getAllDoctorsByRoomId(String roomId) {
+    public List<EmployeeDto> getAllEmployeeByRoomId(String employeeType, String roomId) {
         entityValidationService.validateRoom(roomId);
         final QEmployeeRoom er = QEmployeeRoom.employeeRoom;
         final QEmployee emp = QEmployee.employee;
@@ -130,7 +129,7 @@ public class EmployeeService {
             .where(
                 er.enabled.eq(true)
                     .and(er.roomId.eq(roomId))
-                    .and(er.employee.employeeType.eq(EmployeeTypeEnum.DOCTOR.toString()))
+                    .and(er.employee.employeeTypeEnumKey.eq(EmployeeTypeEnum.valueOf(employeeType)))
             )
             .fetch()
             .stream()
@@ -161,7 +160,7 @@ public class EmployeeService {
         employee.setJobTitleId(ObjectUtils.defaultIfNull(employeeDto.getJobTitleId()));
         employee.setJobTitle(ObjectUtils.defaultIfNull(employeeDto.getJobTitle()));
         employee.setJobType(ObjectUtils.defaultIfNull(employeeDto.getJobType()));
-        employee.setEmployeeType(ObjectUtils.defaultIfNull(employeeDto.getEmployeeType()));
+        employee.setEmployeeTypeEnumKey(ObjectUtils.defaultIfNull(employeeDto.getEmployeeTypeEnumKey()));
         employee.setBloodGroup(ObjectUtils.defaultIfNull(employeeDto.getBloodGroup()));
         employee.setBloodGroupId(ObjectUtils.defaultIfNull(employeeDto.getBloodGroupId()));
         employee.setReligion(ObjectUtils.defaultIfNull(employeeDto.getReligion()));

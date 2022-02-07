@@ -19,24 +19,4 @@ public enum EmployeeTypeEnum {
 		return value;
 	}
 
-
-
-/*	public static EmployeeTypeEnum getEnum(String key) {
-		for (EmployeeTypeEnum item : EmployeeTypeEnum.values()) {
-			if (item.getKey().equals(key)) {
-				return item;
-			}
-		}
-		return null;
-	}
-
-	public static boolean isValidKey(String key) {
-		for (EmployeeTypeEnum item : EmployeeTypeEnum.values()) {
-			if (item.getKey().equals(key)) {
-				return true;
-			}
-		}
-		return false;
-	}*/
-
 }
