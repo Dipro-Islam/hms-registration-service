@@ -76,7 +76,7 @@ Authorization: Bearer {{access_token}}
 ####
 
 ###
-GET http://localhost:9014/api/v1/registration/employee/DOCTOR/room/de8e5db6-ed7a-4479-b0c4-f9d10671c74b
+GET http://localhost:9014/api/v1/registration/employee/employeeType/DOCTOR/room/de8e5db6-ed7a-4479-b0c4-f9d10671c74b
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 ####

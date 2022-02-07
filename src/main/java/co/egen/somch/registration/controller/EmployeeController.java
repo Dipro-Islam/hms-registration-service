@@ -101,7 +101,7 @@ public class EmployeeController {
         }
     }
 
-    @GetMapping("/{employeeType}/room/{roomId}")
+    @GetMapping("/employeeType/{employeeType}/room/{roomId}")
     public ResponseEntity<ApiResponse<List<EmployeeDto>>> getAllEmployeeByRoomId(@PathVariable String employeeType, @PathVariable String roomId) {
         try {
             return responseFactory.getResponse(employeeService.getAllEmployeeByRoomId(employeeType,roomId));
