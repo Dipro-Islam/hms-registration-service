@@ -49,8 +49,9 @@ public class LookupDetailController {
         @PathVariable("id") String id,
         @Valid @RequestBody LookupDetailDto lookupDetailDto) {
         try {
+            System.out.println("updated...");
             lookupDetailService.update(id, lookupDetailDto);
-            return responseFactory.deleteResponse();
+            return responseFactory.updateResponse("Lookup detail updated successfully");
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());

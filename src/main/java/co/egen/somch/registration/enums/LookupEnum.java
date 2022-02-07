@@ -1,62 +1,88 @@
 package co.egen.somch.registration.enums;
 
+import co.egen.somch.common.exception.InvalidEnumKeyException;
+import co.egen.somch.common.exception.InvalidEnumValueException;
+
+import java.util.Arrays;
+import java.util.List;
+
 public enum LookupEnum {
 	
-	GENDER("GENDER","gender"),
-	BLOOD_GROUP("BLOOD_GROUP","blood group"),
-	MARITAL("MARITAL","marital status"),
-	REG_TYPE("REG_TYPE","registration type"),
-	PATIENT_TYPE("PATIENT_TYPE","patient type"),
-	EMPLOYEE_TYPE("EMPLOYEE_TYPE","employee type"),
-	HR_TYPE("HR_TYPE","HR type"),
-	NATIONALITY("NATIONALITY","nationality"),
-	RELIGION("RELIGION","religion"),
-	OCCUPATION("OCCUPATION","occupation"),
-	RELATIONSHIP("","relationship"),
-	DIVISION("DIVISION","division"),
-	DISTRICT("DISTRICT","district"),
-	UPAZILA("UPAZILA","upazila"),
-	THANA("THANA","thana"),
-	FLOOR("FLOOR","floor"),
-	SALUTATION("SALUTATION","salutation"),
-	JOB_TYPE("JOB_TYPE","job type"),
-	JOB_TITLE("JOB_TITLE","job title"),
-
-	CHIEF_COMPLAINT("CHIEF_COMPLAINT","chief complaint"),
-	ADVICE("ADVICE","advice");
-
-	private final String key;
+	GENDER("gender"),
+	BLOOD_GROUP("blood group"),
+	MARITAL("marital status"),
+	REG_TYPE("registration type"),
+	PATIENT_TYPE("patient type"),
+	EMPLOYEE_TYPE("employee type"),
+	HR_TYPE("HR type"),
+	NATIONALITY("nationality"),
+	RELIGION("religion"),
+	OCCUPATION("occupation"),
+	RELATIONSHIP("relationship"),
+	DIVISION("division"),
+	DISTRICT("district"),
+	UPAZILA("upazila"),
+	THANA("thana"),
+	FLOOR("floor"),
+	SALUTATION("salutation"),
+	JOB_TYPE("job type"),
+	JOB_TITLE("job title"),
+	
+	CHIEF_COMPLAINT("chief complaint"),
+	ADVICE("advice");
+	
 	private final String value;
 	
-	LookupEnum(String key, String value){
-		this.key=key;
+	LookupEnum(String value){
 		this.value=value;
-	}
-	
-	public String getKey() {
-		return key;
 	}
 	
 	public String getValue() {
 		return value;
 	}
 	
-	public static LookupEnum getEnum(String key) {
+	public static LookupEnum getEnumByKey(String key) {
 		for (LookupEnum item : LookupEnum.values()) {
-			if (item.getKey().equals(key)) {
+			if (item.toString().equals(key)) {
 				return item;
 			}
 		}
-		return null;
+		throw new InvalidEnumKeyException();
+	}
+	
+	public static LookupEnum getEnumByValue(String value) {
+		for (LookupEnum item : LookupEnum.values()) {
+			if (item.getValue().equals(value)) {
+				return item;
+			}
+		}
+		throw new InvalidEnumValueException();
+	}
+	
+	public static List<LookupEnum> getAllEnumList() {
+		return Arrays.asList(LookupEnum.values());
+	}
+	
+	public static List<String> getAllEnumListInString() {
+		return Arrays.asList(LookupEnum.values().toString());
 	}
 	
 	public static boolean isValidKey(String key) {
 		for (LookupEnum item : LookupEnum.values()) {
-			if (item.getKey().equals(key)) {
+			if (item.toString().equals(key)) {
 				return true;
 			}
 		}
-		return false;
+		throw new InvalidEnumKeyException();
+	}
+	
+	public static boolean isValidValue(String value) {
+		for (LookupEnum item : LookupEnum.values()) {
+			if (item.getValue().equals(value)) {
+				return true;
+			}
+		}
+		throw new InvalidEnumValueException();
 	}
 	
 }

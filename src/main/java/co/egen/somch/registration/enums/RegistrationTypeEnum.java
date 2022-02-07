@@ -2,7 +2,7 @@ package co.egen.somch.registration.enums;
 
 public enum RegistrationTypeEnum {
 	
-	WALKIN("walkin"),
+	WALKIN("walk-in"),
 	KIOSK("kiosk"),
 	ONLINE("online"),
 	MOBILE("mobile"),
@@ -11,13 +11,13 @@ public enum RegistrationTypeEnum {
 	LABOR("laborRoom"),
 	DEATH("death");
 	
-	private final String key;
+	private final String value;
 	
-	RegistrationTypeEnum(String key){
-		this.key=key;
+	RegistrationTypeEnum(String value){
+		this.value=value;
 	}
 	
-	public String getKey() {
-		return key;
+	public String getValue() {
+		return value;
 	}
 }

@@ -1,4 +1,31 @@
-### through gateway
+### save lookup detail
+POST http://localhost:9009/registration-service/api/v1/registration/lookup-detail
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "Contractual",
+  "lookupDetailEnumKey": "JOB_TYPE"
+}
+
+### update lookup detail
+PUT http://localhost:9009/registration-service/api/v1/registration/lookup-detail/0ae114f6-1dfa-4722-b554-8d86c2efed51
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "id": "0ae114f6-1dfa-4722-b554-8d86c2efed51",
+  "name": "Full-time 3",
+  "lookupDetailEnumKey": "JOB_TYPE"
+}
+
+### delete lookup detail
+DELETE http://localhost:9009/registration-service/api/v1/registration/lookup-detail/0ae114f6-1dfa-4722-b554-8d86c2efed51
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
+### Get lookup detail by id
 POST http://localhost:9009/registration-service/api/v1/registration/lookup-detail
 Content-Type: application/json
 Authorization: Bearer {{access_token}}

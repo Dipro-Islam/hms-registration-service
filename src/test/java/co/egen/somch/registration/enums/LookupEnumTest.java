@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class LookupEnumTest {
 	
@@ -14,19 +15,22 @@ public class LookupEnumTest {
 	
 	@Test
 	public void keyTest() {
-		assertEquals("GENDER", LookupEnum.getEnum("GENDER").getKey());
+		assertEquals("GENDER", LookupEnum.GENDER.toString());
 	}
 	
 	@Test
 	public void valueTest() {
-		assertEquals("gender", LookupEnum.getEnum("GENDER").getValue());
+		assertEquals("gender", LookupEnum.GENDER.getValue());
 	}
 	
 	@Test
-	public void test1() {
-		String key = "GENDER";
-		LookupEnum le =LookupEnum.getEnum(key);
-		assertEquals(key, le.getKey());
+	public void valueTest2() {
+		assertEquals("GENDER", LookupEnum.getEnumByValue("gender").toString());
+	}
+	
+	@Test
+	public void valueTest3() {
+		assertNull(LookupEnum.getEnumByValue("abcd"));
 	}
 	
 	@AfterEach

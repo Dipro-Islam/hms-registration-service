@@ -32,18 +32,21 @@ public class LookupDetailService {
     private final EntityValidationService entityValidationService;
     
     public LookupDetailDto save(LookupDetailDto lookupDetailDto) {
-        if(!LookupEnum.isValidKey(lookupDetailDto.getLookupDetailEnumKey())) {
-            throw new RuntimeException("Not valid LookupEnum key");
-        }
+        LookupEnum.isValidKey(lookupDetailDto.getLookupDetailEnumKey());
+        lookupDetailDto.setLookupDetailEnumValue(
+            LookupEnum.getEnumByKey(lookupDetailDto.getLookupDetailEnumKey()).getValue());
         LookupDetail lookupDetail = LookupDetailTransformService.mapLookupDetail(new LookupDetail(), lookupDetailDto);
         LookupDetail savedLookupDetail = lookupDetailRepository.save(lookupDetail);
         return LookupDetailTransformService.mapLookupDetailDto(savedLookupDetail, new LookupDetailDto());
     }
     
     public LookupDetailDto update(String id, LookupDetailDto lookupDetailDto) {
+        LookupEnum.isValidKey(lookupDetailDto.getLookupDetailEnumKey());
         LookupDetail lookupDetail = entityValidationService.validateLookupDetail(id);
+        lookupDetail.setLookupDetailEnumValue(
+            LookupEnum.getEnumByKey(lookupDetailDto.getLookupDetailEnumKey()).getValue());
+        
         lookupDetail.setName(lookupDetailDto.getName());
-        lookupDetail.setEnabled(lookupDetailDto.getEnabled());
         return LookupDetailTransformService.mapLookupDetailDto(
             lookupDetailRepository.save(lookupDetail),new LookupDetailDto());
     }
@@ -79,7 +82,7 @@ public class LookupDetailService {
             .stream()
             .map(key -> LookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(key, lookupDetailList))
             .collect(Collectors.toList());
-     
+        
     }
     
 }

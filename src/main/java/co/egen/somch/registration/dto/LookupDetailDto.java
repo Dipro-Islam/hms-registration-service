@@ -30,8 +30,10 @@ public class LookupDetailDto {
     private Integer serialNo;
     
     private String lookupDetailEnumKey;
+    private String lookupDetailEnumValue;
     
     private String statusEnumKey;
+    private String statusEnumValue;
     
     private Boolean enabled;
 }
