@@ -28,9 +28,10 @@ Content-Type: application/json
   },
 }
 
-### Search registration
+### Search registration page
 POST http://localhost:9014/api/v1/registration/patient-reg-info/search
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "startDate":"2022-01-28",
@@ -39,8 +40,20 @@ Content-Type: application/json
   "phone":"01733456789",
   "bloodGroup":"",
   "nid":"",
-  "searchTerm":""
+  "searchTerm":"",
+  "page": 0
 }
+
+
+### Search registration list
+POST http://localhost:9014/api/v1/registration/patient-reg-info/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+
+}
+
 
 ### getRegistrationSlip
 GET http://localhost:9014/api/v1/registration/patient-reg-info/download-slip/b5912731-ce08-457f-be2a-fc289dfa6425
