@@ -23,6 +23,11 @@ public class FileServiceFallbackFactory implements FallbackFactory<FileServicePr
 				return responseFactory.errorResponse("Employee profile image save error");
 			}
 			
+			@Override
+			public byte[] employeeProfileImageGet(String id, String fileTypeEnumKey) {
+				return new byte[0];
+			}
+			
 			public byte[] employeeProfileImageGet(FileInfoDto fileInfoDto) {
 				cause.printStackTrace();
 				throw new RuntimeException("Employee profile image get error");
