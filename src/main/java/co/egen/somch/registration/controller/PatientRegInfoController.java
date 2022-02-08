@@ -46,7 +46,6 @@ public class PatientRegInfoController {
         }
     }
     
-    
     @PostMapping("/profile-image")
     @PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
     public ResponseEntity<?> saveProfileImage(@RequestPart(value = "file") MultipartFile file) {
@@ -93,7 +92,7 @@ public class PatientRegInfoController {
     
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<PatientRegistrationSearchDto>> delete(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<PatientRegInfoDto>> delete(@PathVariable("id") String id) {
         try {
             patientRegInfoService.disablePatientRegInfo(id);
             return responseFactory.deleteResponse();
@@ -108,7 +107,7 @@ public class PatientRegInfoController {
     
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> getRegistration(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<PatientRegInfoDto>> getRegistration(@PathVariable("id") String id) {
         try {
             PatientRegInfoDto patientRegInfoDto = patientRegInfoService.getPatientRegInfo(id);
             return responseFactory.getResponse(patientRegInfoDto);
@@ -121,13 +120,13 @@ public class PatientRegInfoController {
         }
     }
 
-   /* @GetMapping(value ="/profile-image",produces = "application/octet-stream")
-    public ResponseEntity<?> patientProfileImageGet(@RequestParam String registrationId) {
+    @GetMapping(value ="/profile-image",produces = "application/octet-stream")
+    public ResponseEntity<?> getPatientProfileImage(@RequestParam String id) {
         try {
             final HttpHeaders headers = new HttpHeaders();
             headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=profile.jpg");
             headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.CONTENT_DISPOSITION);
-            byte[] file = this.patientRegInfoService.getPatientProfileImage(registrationId);
+            byte[] file = this.patientRegInfoService.getPatientProfileImage(id);
             return ResponseEntity.ok()
                 .headers(headers)
                 .contentLength(file.length)
@@ -135,13 +134,14 @@ public class PatientRegInfoController {
                 .body(file);
         } catch (Exception e){
             e.printStackTrace();
-            return responseFactory.errorResponse(, e);
+            return responseFactory.errorResponse();
         }
-    }*/
+    }
 
     @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistration(@RequestBody PatientRegistrationSearchDto searchDto) {
+    public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistration(
+        @RequestBody PatientRegistrationSearchDto searchDto) {
         try {
             if(Objects.nonNull(searchDto.getPage())) {
                 return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfo(searchDto));

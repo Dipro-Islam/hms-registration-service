@@ -3,7 +3,6 @@ package co.egen.somch.registration.service.common;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.*;
-import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -16,7 +15,7 @@ import java.util.Objects;
 public class EntityValidationService {
 
     private final RoomRepository roomRepository;
-    private final PatientRepository patientRepository;
+    private final PatientAccountRepository patientAccountRepository;
     private final DepartmentRepository departmentRepository;
     private final PatientRegInfoRepository patientRegInfoRepository;
     private final LookupDetailRepository lookupDetailRepository;
@@ -59,9 +58,9 @@ public class EntityValidationService {
                 String.format("Department Room not found with id [%s]", id)));
     }
 
-    public Patient validatePatient(String id) {
+    public PatientAccount validatePatient(String id) {
         Objects.requireNonNull(id);
-        return patientRepository.findById(id)
+        return patientAccountRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException(String
                         .format("Room not found with id: [%s]", id)));
     }
@@ -70,7 +69,7 @@ public class EntityValidationService {
         Objects.requireNonNull(id);
         return patientRegInfoRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException(String
-                        .format("Patient Registration not found with id: [%s]", id)));
+                        .format("PatientAccount Registration not found with id: [%s]", id)));
     }
 
     public LookupDetail validateLookupDetail(String id) {

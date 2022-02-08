@@ -1,22 +1,22 @@
 package co.egen.somch.registration.service.transform;
 
-import co.egen.somch.registration.dto.PatientDto;
-import co.egen.somch.registration.entity.Patient;
+import co.egen.somch.registration.dto.PatientAccountDto;
+import co.egen.somch.registration.entity.PatientAccount;
 
 public class PatientTransformService {
 	
-	public static PatientDto mapPatientDto(Patient patient, PatientDto patientDto){
-		return patientDto
-			.setId(patient.getId())
-			.setEmail(patient.getEmail())
-			.setMobile(patient.getMobile());
+	public static PatientAccountDto mapPatientDto(PatientAccount patientAccount, PatientAccountDto patientAccountDto){
+		return patientAccountDto
+			.setId(patientAccount.getId())
+			.setEmail(patientAccount.getEmail())
+			.setMobile(patientAccount.getMobile());
 	}
 	
-	public static Patient mapPatient(Patient patient, PatientDto patientDto){
-		return patient
-			.setId(patientDto.getId())
-			.setEmail(patientDto.getEmail())
-			.setMobile(patientDto.getMobile())
-			.setPassword(patientDto.getPassword());
+	public static PatientAccount mapPatient(PatientAccount patientAccount, PatientAccountDto patientAccountDto){
+		return patientAccount
+			.setId(patientAccountDto.getId())
+			.setEmail(patientAccountDto.getEmail())
+			.setMobile(patientAccountDto.getMobile())
+			.setPassword(patientAccountDto.getPassword());
 	}
 }

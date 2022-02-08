@@ -66,7 +66,7 @@ public class DepartmentRoomController {
             return responseFactory.badRequest(e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
-            log.error("Error in Patient Room {}", e.getMessage());
+            log.error("Error in PatientAccount Room {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }

@@ -58,13 +58,12 @@ public class PatientRegInfoService {
         return fileService.fileUpload(file, FileTypeEnum.PatientProfilePicture.toString());
     }
     
-    /*public byte[] getPatientRegInfoProfileImage(String registrationId) {
+    public byte[] getPatientProfileImage(String registrationId) {
         PatientRegInfo patientRegInfo = patientRegInfoRepository.findById(registrationId)
             .orElseThrow(()-> new NotFoundException(
                 String.format("PatientRegInfo not found with id [%s]", registrationId)));
-        return resourceBucketService.getFile(patientRegInfo.getProfileImageFileId(),
-                                             ResourceCategoryConstant.PatientProfilePicture);
-    }*/
+        return fileService.getFile("patientRegInfo.get()","fileTypeEnumKey");
+    }
 
     public PatientRegInfoDto updateRegistration(String id, PatientRegInfoDto patientRegInfoDto) {
         PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);

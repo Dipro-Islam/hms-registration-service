@@ -9,7 +9,7 @@ import co.egen.somch.registration.entity.Room;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.repository.DoctorRoomLogRepository;
 import co.egen.somch.registration.repository.RoomRepository;
-import co.egen.somch.registration.repository.PatientRepository;
+import co.egen.somch.registration.repository.PatientAccountRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,7 +20,7 @@ public class DoctorRoomLogService {
 	
 	private final CurrentEmployeeProvider currentEmployeeProvider;
 	private final DoctorRoomLogRepository doctorRoomLogRepository;
-	private final PatientRepository patientRepository;
+	private final PatientAccountRepository patientAccountRepository;
 	private final DepartmentRepository departmentRepository;
 	private final RoomRepository roomRepository;
 	
@@ -28,11 +28,11 @@ public class DoctorRoomLogService {
 	public DoctorRoomLogService(
 		CurrentEmployeeProvider currentEmployeeProvider,
 		DepartmentRepository departmentRepository,
-		PatientRepository patientRepository,
+		PatientAccountRepository patientAccountRepository,
 		RoomRepository roomRepository,
 		DoctorRoomLogRepository doctorRoomLogRepository) {
 		this.currentEmployeeProvider = currentEmployeeProvider;
-		this.patientRepository = patientRepository;
+		this.patientAccountRepository = patientAccountRepository;
 		this.roomRepository = roomRepository;
 		this.doctorRoomLogRepository = doctorRoomLogRepository;
 		this.departmentRepository = departmentRepository;
@@ -58,7 +58,7 @@ public class DoctorRoomLogService {
 	
 	public DoctorRoomLog findByRoomId(String roomId) {
 		/*CurrentUser currentEmployeeDto = currentEmployeeProvider.getCurrentUser();
-		Patient user = userRepository.findByKeycloakUserId(currentEmployeeDto.getUserId())
+		PatientAccount user = userRepository.findByKeycloakUserId(currentEmployeeDto.getUserId())
 			.orElseThrow(()->new RuntimeException("Sever error no user session"));
 		return doctorRoomLogRepository.findByUserIdAndRoomId(user.getId(), roomId)
 			.orElseThrow(()->new RuntimeException("Room Id not found"));*/

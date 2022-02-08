@@ -11,7 +11,7 @@ import javax.validation.constraints.Email;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class PatientDto {
+public class PatientAccountDto {
 	
 	private String id;
 	

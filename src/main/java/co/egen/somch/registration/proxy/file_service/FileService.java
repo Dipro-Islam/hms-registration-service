@@ -19,4 +19,8 @@ public class FileService {
 	public ResponseEntity<?> fileUpload(MultipartFile file, String fileTypeEnumKey) {
 		return fileServiceProxy.employeeProfileImageSave(file, fileTypeEnumKey);
 	}
+	
+	public byte[] getFile(String id, String fileTypeEnumKey) {
+		return fileServiceProxy.employeeProfileImageGet(id, fileTypeEnumKey);
+	}
 }

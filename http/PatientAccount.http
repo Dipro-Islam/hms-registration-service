@@ -1,5 +1,5 @@
-### save patient
-POST http://localhost:9009/registration-service/api/v1/registration/patient
+### save patientAccount
+POST http://localhost:9009/registration-service/api/v1/registration/patientAccount
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
