@@ -10,6 +10,7 @@ import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.service.PatientRegInfoService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
+import java.util.Objects;
 import java.util.UUID;
 
 @RestController
@@ -136,19 +138,23 @@ public class PatientRegInfoController {
             return responseFactory.errorResponse(, e);
         }
     }*/
-    
+
     @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> searchRegistration(@RequestBody PatientRegistrationSearchDto searchDto) {
+    public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistration(@RequestBody PatientRegistrationSearchDto searchDto) {
         try {
-            return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfo(searchDto));
+            if(Objects.nonNull(searchDto.getPage())) {
+                return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfo(searchDto));
+            } else {
+                return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoList());
+            }
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in patient registration {}", e.getMessage());
             return responseFactory.errorResponse();
         }
     }
-    
+
     @GetMapping("/download-slip/{id}")
     public ResponseEntity<?> getRegistrationSlip(@PathVariable String id) {
         try {

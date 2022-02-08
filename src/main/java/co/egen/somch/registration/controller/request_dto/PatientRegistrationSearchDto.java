@@ -14,6 +14,6 @@ public class PatientRegistrationSearchDto {
     private String bloodGroup;
     private String nid;
     private String searchTerm;
-    private int page = 0;
-    private int size = 10;
+    private Integer page;
+    private Integer size = 10;
 }

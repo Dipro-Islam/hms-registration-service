@@ -138,20 +138,27 @@ public class PatientRegInfoService {
     }
 
     public Page<PatientRegInfoDto> searchPatientRegInfo(PatientRegistrationSearchDto searchDto) {
-
         Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
-
         Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
-                Sort.by("registrationDate").ascending());
+            Sort.by("registrationDate").ascending());
 
         Page<PatientRegInfo> resultPageList = patientRegInfoRepository.findAll(predicate, pageable);
-
         var resultList = resultPageList.getContent().stream()
-                .map(itm -> getPatientRegInfo(itm.getId()))
-                .collect(Collectors.toList());
+            .map(patientRegInfo -> PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
+            .collect(Collectors.toList());
 
         return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
     }
+
+    public Page<PatientRegInfoDto> getAllPatientRegInfoList() {
+        List<PatientRegInfoDto> resultList = patientRegInfoRepository.findAll()
+            .stream()
+            .map(patientRegInfo -> PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
+            .collect(Collectors.toList());
+        return new PageImpl<>(resultList);
+    }
+
+
 
     public byte[] generateRegistrationSlip(String id) throws IOException {
         String jasperBuildFileLocation = "/reports/jrxml/appointment_slip_bn.jrxml";
@@ -192,6 +199,5 @@ public class PatientRegInfoService {
         }
         return new byte[0];
     }
-    
- 
+
 }
