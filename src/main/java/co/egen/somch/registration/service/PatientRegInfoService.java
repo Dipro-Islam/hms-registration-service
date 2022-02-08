@@ -153,6 +153,7 @@ public class PatientRegInfoService {
     public Page<PatientRegInfoDto> getAllPatientRegInfoList() {
         List<PatientRegInfoDto> resultList = patientRegInfoRepository.findAll()
             .stream()
+            .filter(o-> Objects.requireNonNullElse(o.getEnabled(), true))
             .map(patientRegInfo -> PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
             .collect(Collectors.toList());
         return new PageImpl<>(resultList);
