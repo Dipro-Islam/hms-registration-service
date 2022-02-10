@@ -40,14 +40,14 @@ public class EmployeeService {
 
 
     public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
-        /*if(Objects.isNull(employeeDto.getProfileImageFileId())){
-            throw new RuntimeException("upload a profile image first");
-        }*/
-        Employee employee = new ModelMapper().map(employeeDto, Employee.class);
+        var employee = new Employee();
+        BeanUtils.copyProperties(employeeDto, employee);
         employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
         Employee employeeDb =  employeeRepository.save(employee);
-        //todo use transform service
-        return new ModelMapper().map(employeeDb, EmployeeDto.class);
+
+        var employeeDtoReturn = new EmployeeDto();
+        BeanUtils.copyProperties(employeeDb, employeeDtoReturn);
+        return employeeDtoReturn;
     }
 
     public EmployeeDto updateEmployee(String id, EmployeeDto employeeDto) {
@@ -59,11 +59,12 @@ public class EmployeeService {
             Employee updatedEmployee;
         };
         employeeOptional.ifPresent(employee -> {
-            employee = getEmployee(employeeDto);
+            BeanUtils.copyProperties(employeeDto, employee);
+            employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
             ref.updatedEmployee = employeeRepository.save(employee);
         });
-        //todo use transform service
-        return new ModelMapper().map(ref.updatedEmployee, EmployeeDto.class);
+        BeanUtils.copyProperties(ref.updatedEmployee,employeeDto);
+        return employeeDto;
     }
 
     public void disableEmployee(String id) {
@@ -80,8 +81,10 @@ public class EmployeeService {
     public EmployeeDto getEmployeeById(String id){
         Employee employee = employeeRepository.findById(id).orElseThrow(
             ()->new NotFoundException(String.format("Employee not found with id [%s]", id)));
-        //todo use transform service
-        return new ModelMapper().map(employee, EmployeeDto.class);
+
+        var employeeDto = new EmployeeDto();
+        BeanUtils.copyProperties(employee, employeeDto);
+        return employeeDto;
     }
 
     public Page<EmployeeDto> getAllEmployeePage(EmployeeSearchDto employeeSearchDto) {
@@ -101,19 +104,25 @@ public class EmployeeService {
             .limit(pageable.getPageSize())
             .offset(pageable.getOffset());
         List<Employee> employeeList = query.fetch();
-        //todo use transform service
+
         List<EmployeeDto> employeeDtoList = employeeList.stream()
-            .map(employee -> new ModelMapper().map(employee, EmployeeDto.class))
-            .collect(Collectors.toList());
-        return new PageImpl<>(employeeDtoList, pageable, query.fetchCount()) ;
+            .map(employee -> {
+                var employeeDto = new EmployeeDto();
+                BeanUtils.copyProperties(employee, employeeDto);
+                return employeeDto;
+            }).collect(Collectors.toList());
+        return new PageImpl<>(employeeDtoList, pageable, query.stream().count()) ;
     }
 
     public Page<EmployeeDto> getAllEmployeeList() {
         //todo use transform service
         List<EmployeeDto> employeeDtoList = employeeRepository.findAll().stream()
             .filter(o-> Objects.requireNonNullElse(o.getEnabled(), true))
-            .map(employee -> new ModelMapper().map(employee, EmployeeDto.class))
-            .collect(Collectors.toList());
+            .map(employee -> {
+                var employeeDto = new EmployeeDto();
+                BeanUtils.copyProperties(employee, employeeDto);
+                return employeeDto;
+            }).collect(Collectors.toList());
         return new PageImpl<>(employeeDtoList);
     }
 
@@ -139,10 +148,9 @@ public class EmployeeService {
             }).collect(Collectors.toList());
     }
 
+    /*
     public Employee getEmployee(EmployeeDto employeeDto){
         Employee employee = new ModelMapper().map(employeeDto, Employee.class);
-        employee.setEmail(employeeDto.getEmail());
-        employee.setDesignation(employeeDto.getDesignation());
         employee.setSalutation(employeeDto.getSalutation());
         employee.setFullName(employeeDto.getFullName());
         employee.setFirstName(employeeDto.getFirstName());
@@ -152,8 +160,8 @@ public class EmployeeService {
         employee.setSpouseName(employeeDto.getSpouseName());
         employee.setGenderName(employeeDto.getGenderName());
         employee.setGenderId(employeeDto.getGenderId());
-        employee.setMaritalTxt(employeeDto.getMaritalTxt());
-        employee.setMaritalId(employeeDto.getMaritalId());
+        employee.setMaritalStatus(employeeDto.getMaritalStatus());
+        employee.setMaritalStatusId(employeeDto.getMaritalStatusId());
         employee.setDob(employeeDto.getDob());
         employee.setJoinDate(employeeDto.getJoinDate());
         employee.setJobTitleId(employeeDto.getJobTitleId());
@@ -165,14 +173,14 @@ public class EmployeeService {
         employee.setReligion(employeeDto.getReligion());
         employee.setReligionId(employeeDto.getReligionId());
         employee.setPhoneHome(employeeDto.getPhoneHome());
-        employee.setPhoneMobile(employeeDto.getPhoneMobile());
+        employee.setContactNumber(employeeDto.getContactNumber());
         employee.setPhoneOffice(employeeDto.getPhoneOffice());
         employee.setNationality(employeeDto.getNationality());
         employee.setPresentAddress1(employeeDto.getPresentAddress1());
         employee.setPresentAddress2(employeeDto.getPresentAddress2());
         employee.setPresentAddress3(employeeDto.getPresentAddress3());
         employee.setPresentAddressPost(employeeDto.getPresentAddressPost());
-        employee.setPresentAddressDist(employeeDto.getPresentAddressDist());
+        employee.setPresentAddressDistrict(employeeDto.getPresentAddressDistrict());
         employee.setPresentAddressCountry(employeeDto.getPresentAddressCountry());
         employee.setPresentCareOfAddress(employeeDto.getPresentCareOfAddress());
         employee.setPermanentAddress1(employeeDto.getPresentAddress1());
@@ -193,8 +201,7 @@ public class EmployeeService {
         employee.setProfileImageFileId(employeeDto.getProfileImageFileId());
         employee.setSignatureFileId(employeeDto.getSignatureFileId());
         return employee;
-    }
-
+    }*/
 
 /*    public EmployeeDto getEmployeeDto(Employee employee){
         EmployeeDto employeeDto = new ModelMapper().map(employee, EmployeeDto.class);

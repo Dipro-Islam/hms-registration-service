@@ -37,6 +37,7 @@ public class EmployeeController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             log.error("Error in employee save {}", e.getMessage());
+            e.printStackTrace();
             return responseFactory.errorResponse("Error");
         }
     }

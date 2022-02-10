@@ -11,7 +11,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotBlank;
-import java.math.BigInteger;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -35,13 +34,10 @@ public class Employee extends Auditable {
     
     @Column(name = "username")
     private String username;
-    
-    @Column(name = "email")
-    private String email;
-    
-    @Column(name = "designation")
-    private String designation;
-    
+
+    private String employeeId;
+
+    //basic
     @Column(name = "salutation")
     private String salutation;
 
@@ -53,6 +49,16 @@ public class Employee extends Auditable {
 
     @Column(name = "last_name")
     private String lastName;
+
+
+    @Column(name = "job_title_id")
+    private Long jobTitleId;
+
+    @Column(name = "job_title")
+    private String jobTitle;
+
+    @Column(name = "job_type")
+    private String jobType;
 
     @Column(name = "father_name")
     private String fatherName;
@@ -69,11 +75,11 @@ public class Employee extends Auditable {
     @Column(name = "gender_id")
     private String genderId;
 
-    @Column(name = "marital_txt")
-    private String maritalTxt;
+    @Column(name = "marital_status")
+    private String maritalStatus;
 
-    @Column(name = "marital_id")
-    private String maritalId;
+    @Column(name = "marital_status_id")
+    private String maritalStatusId;
 
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     @JsonFormat(pattern = "yyyy-MM-dd")
@@ -85,21 +91,19 @@ public class Employee extends Auditable {
     @Column(name = "join_date")
     private LocalDate joinDate;
 
-    @Column(name = "jobtitle_pk_no")
-    private Long jobTitleId;
+    @Column(name = "place_of_birth")
+    private String placeOfBirth;
 
-    @Column(name = "job_title")
-    private String jobTitle;
-    
-    @Column(name = "job_type")
-    private String jobType;
+    @Column(name = "contact_number")
+    private String contactNumber ;
 
-    @NotBlank
-    @Column(name = "employee_type_enum_key", length = 35, nullable = false)
-    @Enumerated(EnumType.STRING)
-    private EmployeeTypeEnum employeeTypeEnumKey;
-    @Column(name = "employee_type_enum_value", length = 50, nullable = false)
-    private String employeeTypeEnumValue;
+
+    //other
+    @Column(name = "religion")
+    private String religion;
+
+    @Column(name = "religion_id")
+    private String religionId;
 
     @Column(name = "blood_group")
     private String bloodGroup;
@@ -107,62 +111,97 @@ public class Employee extends Auditable {
     @Column(name = "blood_group_id")
     private String bloodGroupId;
 
-    @Column(name = "religion")
-    private String religion;
+    @Column(name = "nationality")
+    private String nationality;
 
-    @Column(name = "religion_id")
-    private String religionId;
+    //@NotBlank
+    @Column(name = "employee_type_enum_key", length = 35, nullable = false)
+    @Enumerated(EnumType.STRING)
+    private EmployeeTypeEnum employeeTypeEnumKey;
+    @Column(name = "employee_type_enum_value", length = 50, nullable = false)
+    private String employeeTypeEnumValue;
+
+    @Column(name = "email_personal")
+    private String emailPersonal;
+
+    @Column(name = "email_official")
+    private String emailOfficial;
+
+    @Column(name = "card_no")
+    private String cardNo;
+
+    @Column(name = "opd_consultation_fee")
+    private Double opdConsultationFee;
+
+    @Column(name = "ipd_consultation_fee")
+    private Double ipdConsultationFee;
+
+    @Column(name = "degree1")
+    private String degree1;
+
+    @Column(name = "degree2")
+    private String degree2;
+
+    @Column(name = "degree3")
+    private String degree3;
+
+    @Column(name = "degree4")
+    private String degree4;
+
+    @Column(name = "tin_no")
+    private String tinNo;
+
+    private String drivingLicenceNo;
+
+    @Column(name = "passport_no")
+    private String passportNo;
+
+    @Column(name = "reporting_to")
+    private String reportingTo;
 
     @Column(name = "phone_home")
     private String phoneHome;
 
-    @Column(name = "phone_mobile")
-    private String phoneMobile;
-
     @Column(name = "phone_office")
     private String phoneOffice;
 
-    @Column(name = "nationality")
-    private String nationality;
-
-    @Column(name = "pe_addr1")
+    //address
     private String presentAddress1;
-
-    @Column(name = "pe_addr2")
     private String presentAddress2;
-
-    @Column(name = "pe_addr3")
     private String presentAddress3;
-
-    @Column(name = "pe_addr_post")
     private String presentAddressPost;
-
-    @Column(name = "pe_addr_dist")
-    private String presentAddressDist;
-
-    @Column(name = "pe_addr_country")
+    private String presentAddressDistrict;
     private String presentAddressCountry;
-
-    @Column(name = "pre_care_of_addr")
     private String presentCareOfAddress;
 
-    @Column(name = "pr_addr1")
     private String permanentAddress1;
-
-    @Column(name = "pr_addr2")
     private String permanentAddress2;
-
-    @Column(name = "pr_addr3")
     private String permanentAddress3;
-
-    @Column(name = "pr_addr_dist")
-    private String permanentAddressDistrict;
-
-    @Column(name = "pr_addr_post")
     private String permanentAddressPost;
-
-    @Column(name = "pr_addr_country")
+    private String permanentAddressDistrict;
     private String permanentAddressCountry;
+
+    @Column(name = "profile_image_file_id")
+    private String profileImageFileId;
+
+    @Column(name = "signature_file_id")
+    private String signatureFileId;
+
+    @OneToMany(mappedBy = "employee",fetch = FetchType.LAZY)
+    private List<EmployeeDepartment> employeeDepartmentList;
+
+    @OneToMany(mappedBy = "employee",fetch = FetchType.LAZY)
+    private List<EmployeeRoom> employeeRoomList;
+
+    public Employee(String id) {
+        this.id = id;
+    }
+
+
+
+  /*
+    @Column(name = "designation")
+    private String designation;
 
     @Column(name = "prefered_addr")
     private String preferredAddress;
@@ -190,9 +229,6 @@ public class Employee extends Auditable {
 
     @Column(name = "opd_confeecoll_pol")
     private Integer opdConfeecollPol;
-
-    @Column(name = "opd_consultation_fee")
-    private Integer opdConsultationFee;
 
     @Column(name = "avg_duration_min")
     private Integer avgDurationMin;
@@ -233,9 +269,6 @@ public class Employee extends Auditable {
     @Column(name = "room_no")
     private Long roomNo;
 
-    @Column(name = "ipd_consultation_fee")
-    private Double ipdConsultationFee;
-
     @Column(name = "emr_consultation_fee")
     private Double emrConsultationFee;
 
@@ -266,38 +299,8 @@ public class Employee extends Auditable {
     @Column(name = "qualification")
     private Double qualification;
 
-    @Column(name = "degree1")
-    private String degree1;
-
-    @Column(name = "degree2")
-    private String degree2;
-
-    @Column(name = "degree3")
-    private String degree3;
-
-    @Column(name = "degree4")
-    private String degree4;
-
     @Column(name = "remarks")
     private String remarks;
-
-    @Column(name = "email_personal")
-    private String emailPersonal;
-
-    @Column(name = "email_official")
-    private String emailOfficial;
-
-    @Column(name = "passport_no")
-    private String passportNo;
-
-    @Column(name = "reporting_to")
-    private Double reportingTo;
-
-    @Column(name = "drivinglc_no")
-    private String drivingLicenceNo;
-
-    @Column(name = "tin_no")
-    private String tinNo;
 
     @Column(name = "ss_no")
     private String ssNo;
@@ -308,11 +311,6 @@ public class Employee extends Auditable {
     @Column(name = "pe_care_of_addr")
     private String peCareOfAddress;
 
-    @Column(name = "place_of_birth")
-    private String placeOfBirth;
-
-    @Column(name = "card_no")
-    private String cardNo;
 
     @Column(name = "referral_not_teken")
     private String referralNotTaken;
@@ -332,22 +330,7 @@ public class Employee extends Auditable {
     @Column(name = "doc_lic_no")
     private String docLicenceNo;
 
-    @Column(name = "profile_image_file_id")
-    private BigInteger profileImageFileId;
-    
-    @Column(name = "signature_file_id")
-    private BigInteger signatureFileId;
-    
-    @OneToMany(mappedBy = "employee",fetch = FetchType.LAZY)
-    private List<EmployeeDepartment> employeeDepartmentList;
-    
-    /*@OneToMany(mappedBy = "employee",fetch = FetchType.LAZY)
-    private List<DoctorRoomLog> doctorRoomLogList;*/
-    
-    @OneToMany(mappedBy = "employee",fetch = FetchType.LAZY)
-    private List<EmployeeRoom> employeeRoomList;
+    */
 
-    public Employee(String id) {
-        this.id = id;
-    }
+
 }
