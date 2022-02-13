@@ -22,8 +22,8 @@ public class EmployeeRoomProjection {
 
 	private String employeeId;
 	private String username;
-	private String email;
-	private String designation;
+	private String emailPersonal;
+	private String contactNumber;
 	private String fullName;
 	private String firstName;
 	private String lastName;
@@ -39,15 +39,15 @@ public class EmployeeRoomProjection {
 
 	@QueryProjection
 	public EmployeeRoomProjection(String id, String employeeId, String username,
-																String email, String designation, String fullName,
+																String emailPersonal, String contactNumber, String fullName,
 																String firstName, String lastName, String fatherName,
 																String motherName, String roomId, String name, String description,
 																Integer capacity, String size, String floorName) {
 		this.id = id;
 		this.employeeId = employeeId;
 		this.username = username;
-		this.email = email;
-		this.designation = designation;
+		this.emailPersonal = emailPersonal;
+		this.contactNumber = contactNumber;
 		this.fullName = fullName;
 		this.firstName = firstName;
 		this.lastName = lastName;
