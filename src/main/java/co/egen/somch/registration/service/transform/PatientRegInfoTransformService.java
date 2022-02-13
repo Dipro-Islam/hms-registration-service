@@ -88,7 +88,8 @@ public class PatientRegInfoTransformService {
 			.setPatientRegInfoOtherDto(patientRegInfoOtherDto)
 			.setPatientRegInfoCoDto(patientRegInfoCoDto)
 			.setPatientRegInfoContactDto(patientRegInfoContactDto)
-			.setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto);
+			.setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto)
+      .setEnabled(patientRegInfo.getEnabled());
 	}
 	
 	
