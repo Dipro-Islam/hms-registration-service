@@ -59,7 +59,6 @@ public class EmployeeDto {
     @NotBlank
     private String contactNumber ;
 
-
     //other
     private String religion;
     private String religionId;
@@ -67,6 +66,7 @@ public class EmployeeDto {
     private String bloodGroupId;
     private String nationality;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
     private EmployeeTypeEnum employeeTypeEnumKey;
     private String employeeTypeEnumValue;

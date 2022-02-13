@@ -15,7 +15,6 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.modelmapper.ModelMapper;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -42,7 +41,7 @@ public class EmployeeService {
     public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
         var employee = new Employee();
         BeanUtils.copyProperties(employeeDto, employee);
-        //employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
+        employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
         Employee employeeDb =  employeeRepository.save(employee);
 
         var employeeDtoReturn = new EmployeeDto();
@@ -60,7 +59,7 @@ public class EmployeeService {
         };
         employeeOptional.ifPresent(employee -> {
             BeanUtils.copyProperties(employeeDto, employee);
-            //employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
+            employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
             ref.updatedEmployee = employeeRepository.save(employee);
         });
         BeanUtils.copyProperties(ref.updatedEmployee,employeeDto);
@@ -115,7 +114,6 @@ public class EmployeeService {
     }
 
     public Page<EmployeeDto> getAllEmployeeList() {
-        //todo use transform service
         List<EmployeeDto> employeeDtoList = employeeRepository.findAll().stream()
             .filter(o-> Objects.requireNonNullElse(o.getEnabled(), true))
             .map(employee -> {
@@ -148,60 +146,6 @@ public class EmployeeService {
             }).collect(Collectors.toList());
     }
 
-    /*
-    public Employee getEmployee(EmployeeDto employeeDto){
-        Employee employee = new ModelMapper().map(employeeDto, Employee.class);
-        employee.setSalutation(employeeDto.getSalutation());
-        employee.setFullName(employeeDto.getFullName());
-        employee.setFirstName(employeeDto.getFirstName());
-        employee.setLastName(employeeDto.getLastName());
-        employee.setFatherName(employeeDto.getFatherName());
-        employee.setMotherName(employeeDto.getMotherName());
-        employee.setSpouseName(employeeDto.getSpouseName());
-        employee.setGenderName(employeeDto.getGenderName());
-        employee.setGenderId(employeeDto.getGenderId());
-        employee.setMaritalStatus(employeeDto.getMaritalStatus());
-        employee.setMaritalStatusId(employeeDto.getMaritalStatusId());
-        employee.setDob(employeeDto.getDob());
-        employee.setJoinDate(employeeDto.getJoinDate());
-        employee.setJobTitleId(employeeDto.getJobTitleId());
-        employee.setJobTitle(employeeDto.getJobTitle());
-        employee.setJobType(employeeDto.getJobType());
-        employee.setEmployeeTypeEnumKey(employeeDto.getEmployeeTypeEnumKey());
-        employee.setBloodGroup(employeeDto.getBloodGroup());
-        employee.setBloodGroupId(employeeDto.getBloodGroupId());
-        employee.setReligion(employeeDto.getReligion());
-        employee.setReligionId(employeeDto.getReligionId());
-        employee.setPhoneHome(employeeDto.getPhoneHome());
-        employee.setContactNumber(employeeDto.getContactNumber());
-        employee.setPhoneOffice(employeeDto.getPhoneOffice());
-        employee.setNationality(employeeDto.getNationality());
-        employee.setPresentAddress1(employeeDto.getPresentAddress1());
-        employee.setPresentAddress2(employeeDto.getPresentAddress2());
-        employee.setPresentAddress3(employeeDto.getPresentAddress3());
-        employee.setPresentAddressPost(employeeDto.getPresentAddressPost());
-        employee.setPresentAddressDistrict(employeeDto.getPresentAddressDistrict());
-        employee.setPresentAddressCountry(employeeDto.getPresentAddressCountry());
-        employee.setPresentCareOfAddress(employeeDto.getPresentCareOfAddress());
-        employee.setPermanentAddress1(employeeDto.getPresentAddress1());
-        employee.setPermanentAddress2(employeeDto.getPresentAddress2());
-        employee.setPermanentAddress3(employeeDto.getPresentAddress3());
-        employee.setPermanentAddressPost(employeeDto.getPresentAddressPost());
-        employee.setPermanentAddressDistrict(employeeDto.getPermanentAddressDistrict());
-        employee.setPermanentAddressCountry(employeeDto.getPresentAddressCountry());
-
-        employee.setIpdConsultationFee(employeeDto.getIpdConsultationFee());
-        employee.setDegree1(employeeDto.getDegree1());
-        employee.setDegree2(employeeDto.getDegree2());
-        employee.setDegree3(employeeDto.getDegree3());
-        employee.setDegree4(employeeDto.getDegree4());
-        employee.setEmailPersonal(employeeDto.getEmailPersonal());
-        employee.setEmailOfficial(employeeDto.getEmailOfficial());
-        employee.setPlaceOfBirth(employeeDto.getPlaceOfBirth());
-        employee.setProfileImageFileId(employeeDto.getProfileImageFileId());
-        employee.setSignatureFileId(employeeDto.getSignatureFileId());
-        return employee;
-    }*/
 
 /*    public EmployeeDto getEmployeeDto(Employee employee){
         EmployeeDto employeeDto = new ModelMapper().map(employee, EmployeeDto.class);
