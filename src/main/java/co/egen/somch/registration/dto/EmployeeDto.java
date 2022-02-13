@@ -8,6 +8,8 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.springframework.format.annotation.DateTimeFormat;
 
+import javax.persistence.EnumType;
+import javax.persistence.Enumerated;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import java.time.LocalDate;
@@ -65,6 +67,7 @@ public class EmployeeDto {
     private String bloodGroupId;
     private String nationality;
 
+    @Enumerated(EnumType.STRING)
     private EmployeeTypeEnum employeeTypeEnumKey;
     private String employeeTypeEnumValue;
 

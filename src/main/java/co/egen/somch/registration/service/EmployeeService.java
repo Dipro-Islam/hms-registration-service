@@ -42,7 +42,7 @@ public class EmployeeService {
     public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
         var employee = new Employee();
         BeanUtils.copyProperties(employeeDto, employee);
-        employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
+        //employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
         Employee employeeDb =  employeeRepository.save(employee);
 
         var employeeDtoReturn = new EmployeeDto();
@@ -60,7 +60,7 @@ public class EmployeeService {
         };
         employeeOptional.ifPresent(employee -> {
             BeanUtils.copyProperties(employeeDto, employee);
-            employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
+            //employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
             ref.updatedEmployee = employeeRepository.save(employee);
         });
         BeanUtils.copyProperties(ref.updatedEmployee,employeeDto);

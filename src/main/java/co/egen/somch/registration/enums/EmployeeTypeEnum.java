@@ -3,7 +3,13 @@ package co.egen.somch.registration.enums;
 
 public enum EmployeeTypeEnum {
 
-	ADMIN("Admin"),
+	ADMIN,
+	RECEPTIONIST,
+	DOCTOR,
+	NURSE,
+	BILLING_OFFICER;
+
+/*	ADMIN("Admin"),
 	RECEPTIONIST("Receptionist"),
 	DOCTOR("Doctor"),
 	NURSE("Nurse"),
@@ -17,6 +23,6 @@ public enum EmployeeTypeEnum {
 
 	public String getValue() {
 		return value;
-	}
+	}*/
 
 }
