@@ -45,13 +45,14 @@ public class PatientRegInfoService {
     private final ReportService reportService;
     private final FileService fileService;
 
-    public String saveRegistration(PatientRegInfoDto patientRegInfoDto) {
+    public PatientRegInfoDto saveRegistration(PatientRegInfoDto patientRegInfoDto) {
         PatientRegInfo patientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(
             new PatientRegInfo(), patientRegInfoDto);
         patientRegInfo.setEnabled(true);
         patientRegInfo.setPatientRegId(IdGenerator.patientRegIdGenerator());
         patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
-        return patientRegInfo.getPatientRegId();
+
+        return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
     }
     
     public ResponseEntity<?> saveProfileImage(MultipartFile file) {

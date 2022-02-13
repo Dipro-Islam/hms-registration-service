@@ -37,12 +37,14 @@ public class PatientRegInfoController {
     public ResponseEntity<ApiResponse<PatientRegInfoDto>> save(
         @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
         try {
-            String uid = patientRegInfoService.saveRegistration(patientRegInfoDto);
-            log.error("Success in save patient registration {}", uid);
-            return responseFactory.saveResponse("patient registration successful");
+            return responseFactory.saveResponse("patient registration successful",
+              patientRegInfoService.saveRegistration(patientRegInfoDto));
+        }catch (NotFoundException e) {
+          log.error("{}", e.getMessage());
+          return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in save patient registration {}", e.getMessage());
-            return responseFactory.errorResponse();
+          log.error("Error in save patient registration {}", e.getMessage());
+          return responseFactory.errorResponse("Error");
         }
     }
     

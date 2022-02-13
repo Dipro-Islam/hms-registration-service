@@ -8,7 +8,6 @@ import javax.validation.constraints.NotNull;
 
 @Data
 @NoArgsConstructor
-@ToString
 @Accessors(chain = true)
 public class PatientRegInfoDto {
 

@@ -1,7 +1,8 @@
 
 ### save patientRegInfo
-POST http://localhost:9009/registration-service/api/v1/registration/patientAccount-reg-info
+POST http://localhost:9009/registration-service/api/v1/registration/patient-reg-info
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "patientRegInfoBasicDto": {
@@ -10,21 +11,49 @@ Content-Type: application/json
     "ageInDay": 28,
     "ageInMonth": 9,
     "ageInYear": 19,
-    "genderId": "",
-    "genderName": "",
+    "genderId": "1",
+    "genderName": "Male"
   },
   "patientRegInfoOtherDto": {
-    "shaiful.islam@egeneration.co"
+    "nationality": "Bangladeshi",
+    "religion":"",
+    "occupation": "",
+    "identityMark":""
   },
   "patientRegInfoCoDto": {
-    "shaiful.islam@egeneration.co"
+    "coName": "fhfhf",
+    "coRelationship": "Friend"
   },
   "patientRegInfoContactDto": {
-    "shaiful.islam@egeneration.co"
+    "phoneNumber": "324242",
+    "email":"abc@gm.com",
+    "presentDivisionId": "",
+    "presentDistrictId":"",
+    "presentUpazilaId": "",
+    "presentThanaId":"",
+    "presentAddr": "",
+    "permanentDivisionId":"",
+    "permanentDistrictId": "",
+    "permanentUpazilaId":"",
+    "permanentThanaId": "",
+    "passportNumber":"",
+    "presentAddressDivision": "",
+    "presentAddressDistrict":"",
+    "presentAddressUpazila": "",
+    "presentAddressThana":"",
+    "presentAddress": "",
+    "permanentAddressDivision":"",
+    "permanentAddressDistrict": "",
+    "permanentAddressUpazila":"",
+    "permanentAddressThana": "",
+    "permanentAddress":""
   },
   "patientRegInfoEmergencyContactDto": {
-    "shaiful.islam@egeneration.co"
-  },
+    "contactName": "1231231231",
+    "phoneNumber":"01918777",
+    "relationship": "sfsf",
+    "address":"fsfs"
+  }
 }
 
 ### Search patientRegInfo
