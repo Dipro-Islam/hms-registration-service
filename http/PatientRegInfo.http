@@ -6,11 +6,11 @@ Authorization: Bearer {{access_token}}
 
 {
   "patientRegInfoBasicDto": {
-    "patientName": "abcd",
-    "dob": "2012-01-15",
+    "patientName": "Ferdous Wahid",
+    "dob": "1990-03-09",
     "ageInDay": 28,
     "ageInMonth": 9,
-    "ageInYear": 19,
+    "ageInYear": 30,
     "genderId": "1",
     "genderName": "Male"
   },
@@ -56,7 +56,17 @@ Authorization: Bearer {{access_token}}
   }
 }
 
-### Search patientRegInfo
+### Search patientRegInfo by patientRegId
+POST http://localhost:9014/api/v1/registration/patient-reg-info/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "patientRegId":"R01220200001",
+  "page": 0
+}
+
+### Search patientRegInfo for pagination
 POST http://localhost:9014/api/v1/registration/patient-reg-info/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -64,23 +74,23 @@ Authorization: Bearer {{access_token}}
 {
   "startDate":"2022-01-28",
   "endDate":"2022-01-28",
-  "registrationNo":"",
+  "patientRegId":"",
   "phone":"01733456789",
   "bloodGroup":"",
   "nid":"",
   "searchTerm":"",
-  "page": 0
+  "page": 0,
+  "size": 10
 }
 
 
-### Search patientRegInfo
+### Search patientRegInfo for all list
 POST http://localhost:9014/api/v1/registration/patient-reg-info/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "page": 1,
-  "size": 100
+
 }
 
 

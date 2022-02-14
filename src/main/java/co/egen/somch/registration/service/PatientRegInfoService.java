@@ -160,7 +160,6 @@ public class PatientRegInfoService {
     }
 
 
-
     public byte[] generateRegistrationSlip(String id) throws IOException {
         String jasperBuildFileLocation = "/reports/jrxml/appointment_slip_bn.jrxml";
 
