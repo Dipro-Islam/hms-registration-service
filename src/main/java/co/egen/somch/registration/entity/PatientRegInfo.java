@@ -1,7 +1,6 @@
 package co.egen.somch.registration.entity;
 
 import lombok.Data;
-import lombok.ToString;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
@@ -9,8 +8,9 @@ import java.time.LocalDate;
 
 @Entity
 @Data
-@Table(name = "reg_patient_reg_info")
-@ToString
+@Table(name = "reg_patient_reg_info", uniqueConstraints={
+  @UniqueConstraint( name = "uk_reg_patient_reg_info_patient_reg_id",  columnNames ="patient_reg_id")
+})
 public class PatientRegInfo extends Auditable {
     
     @Id
@@ -18,7 +18,7 @@ public class PatientRegInfo extends Auditable {
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
     
-    @Column(name = "patientRegId")
+    @Column(name = "patient_reg_id")
     private String patientRegId;
     
     @Column(name = "patient_name")
