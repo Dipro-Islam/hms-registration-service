@@ -15,9 +15,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Table(name = "reg_employee", uniqueConstraints={
-    @UniqueConstraint( name = "uk_reg_employee_username",  columnNames ="username")
-})
+@Table(name = "reg_employee")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -29,15 +27,14 @@ public class Employee extends Auditable {
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
     
-    @Column(name = "keycloakEmployeeId")
-    private String keycloakEmployeeId;
-    
-    @Column(name = "username")
-    private String username;
-
     private String employeeId;
 
-    //basic
+    @Column(name = "email")
+    private String email;
+    
+    @Column(name = "designation")
+    private String designation;
+    
     @Column(name = "salutation")
     private String salutation;
 

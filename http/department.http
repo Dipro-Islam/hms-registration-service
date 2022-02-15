@@ -15,3 +15,14 @@ Authorization: Bearer {{access_token}}
 {
   "searchTerm" : "mental"
 }
+
+
+### search department
+POST http://localhost:9009/registration-service/api/v1/registration/department/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page" : 0,
+  "size" : 100000
+}

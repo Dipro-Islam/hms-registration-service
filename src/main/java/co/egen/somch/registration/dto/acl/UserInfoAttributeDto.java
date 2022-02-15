@@ -10,7 +10,7 @@ import java.util.Set;
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
-public class EmployeeAttributeDto {
+public class UserInfoAttributeDto {
 	
 	private String keycloakUserId;
 	private String emailAddress;

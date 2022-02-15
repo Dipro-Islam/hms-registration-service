@@ -82,7 +82,7 @@ public class EmployeeRoomService {
         .leftJoin(er.employee, e)
         .leftJoin(er.room, r)
         .where(er.enabled.eq(true).and(er.id.eq(id)))
-        .select(new QEmployeeRoomProjection(er.id, e.id, e.username, e.emailPersonal, e.contactNumber,
+        .select(new QEmployeeRoomProjection(er.id, e.id, e.emailPersonal, e.contactNumber,
             e.fullName, e.firstName, e.lastName, e.fatherName, e.motherName, r.id,
             r.name, r.description, r.capacity, r.size, r.floorName))
         .fetchFirst();
@@ -115,7 +115,7 @@ public class EmployeeRoomService {
         .offset(pageable.getOffset());
 
     List<EmployeeRoomProjection> employeeRoomProjectionList = query
-        .select(new QEmployeeRoomProjection(er.id, e.id, e.username, e.emailPersonal, e.contactNumber,
+        .select(new QEmployeeRoomProjection(er.id, e.id, e.emailPersonal, e.contactNumber,
             e.fullName, e.firstName, e.lastName, e.fatherName, e.motherName, r.id,
             r.name, r.description, r.capacity, r.size, r.floorName))
         .fetch();
@@ -133,7 +133,7 @@ public class EmployeeRoomService {
         .leftJoin(er.room, r)
         .where(er.enabled.eq(true))
         .orderBy(er.createdBy.desc())
-        .select(new QEmployeeRoomProjection(er.id, e.id, e.username, e.emailPersonal, e.contactNumber,
+        .select(new QEmployeeRoomProjection(er.id, e.id, e.emailPersonal, e.contactNumber,
             e.fullName, e.firstName, e.lastName, e.fatherName, e.motherName, r.id,
             r.name, r.description, r.capacity, r.size, r.floorName))
         .fetch();

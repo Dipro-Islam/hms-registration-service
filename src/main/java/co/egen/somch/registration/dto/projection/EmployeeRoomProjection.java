@@ -19,9 +19,9 @@ import java.util.Set;
 @NoArgsConstructor
 public class EmployeeRoomProjection {
 	private String id;
-
+	
 	private String employeeId;
-	private String username;
+	
 	private String emailPersonal;
 	private String contactNumber;
 	private String fullName;
@@ -29,23 +29,22 @@ public class EmployeeRoomProjection {
 	private String lastName;
 	private String fatherName;
 	private String motherName;
-
+	
 	private String roomId;
 	private String name;
 	private String description;
 	private Integer capacity;
 	private String size;
 	private String floorName;
-
+	
 	@QueryProjection
-	public EmployeeRoomProjection(String id, String employeeId, String username,
-																String emailPersonal, String contactNumber, String fullName,
-																String firstName, String lastName, String fatherName,
-																String motherName, String roomId, String name, String description,
-																Integer capacity, String size, String floorName) {
+	public EmployeeRoomProjection(
+		String id, String employeeId, String emailPersonal, String contactNumber, String fullName,
+		String firstName, String lastName, String fatherName,
+		String motherName, String roomId, String name, String description,
+		Integer capacity, String size, String floorName) {
 		this.id = id;
 		this.employeeId = employeeId;
-		this.username = username;
 		this.emailPersonal = emailPersonal;
 		this.contactNumber = contactNumber;
 		this.fullName = fullName;

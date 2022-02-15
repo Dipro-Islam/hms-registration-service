@@ -2,7 +2,6 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.dto.PatientAccountDto;
-import co.egen.somch.registration.dto.UserDto;
 import co.egen.somch.registration.entity.PatientAccount;
 import co.egen.somch.registration.repository.PatientAccountRepository;
 import co.egen.somch.registration.service.transform.PatientTransformService;
@@ -44,9 +43,9 @@ public class PatientAccountService {
         return PatientTransformService.mapPatientDto(savedPatientAccount, new PatientAccountDto());
     }
     
-    public Page<UserDto> findAll(){
+    public Page<PatientAccountDto> findAll(){
     	return patientAccountRepository.findAll(PageRequest.of(0, 10))
-    						   .map(obj->new ModelMapper().map(obj, UserDto.class));
+    						   .map(obj->new ModelMapper().map(obj, PatientAccountDto.class));
     }
     
     public void removePatient(String id) {

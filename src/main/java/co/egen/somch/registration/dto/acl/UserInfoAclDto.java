@@ -2,7 +2,7 @@ package co.egen.somch.registration.dto.acl;
 
 import java.util.List;
 
-public class EmployeeAclDto {
+public class UserInfoAclDto {
 	
 	private String userId;
 	private String name;
@@ -10,6 +10,5 @@ public class EmployeeAclDto {
 	private String username;
 	private Integer status;
 	private List<String> roles;
-	
 	
 }

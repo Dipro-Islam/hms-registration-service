@@ -1,7 +1,7 @@
 package co.egen.somch.registration.proxy.authorization_service;
 
 import co.egen.somch.common.model.ApiResponse;
-import co.egen.somch.registration.dto.acl.EmployeeAttributeDto;
+import co.egen.somch.registration.dto.acl.UserInfoAttributeDto;
 import co.egen.somch.registration.entity.Employee;
 import co.egen.somch.registration.repository.EmployeeRoomRepository;
 import lombok.extern.slf4j.Slf4j;
@@ -28,26 +28,14 @@ public class AuthorizationServiceProxyImpl {
 	}
 	
 	@SuppressWarnings({"rawtypes", "unchecked"})
-	private void updateEmployeeAttribute(Employee employee) {
+	private void updateEmployeeAttribute(UserInfoAttributeDto userInfoAttributeDto) {
 		Set<String> roomstr = Set.of("101", "102");
-		EmployeeAttributeDto employeeAttributeDto = new EmployeeAttributeDto();
-		employeeAttributeDto.setEmailAddress("");
-		employeeAttributeDto.setKeycloakUserId(employee.getKeycloakEmployeeId());
-		employeeAttributeDto.setRoomIdList(roomstr);
-		ResponseEntity<ApiResponse<EmployeeAttributeDto>> res = authorizationServiceProxy.updateEmployeeAttribute(employeeAttributeDto);
+		userInfoAttributeDto.setEmailAddress("");
+		userInfoAttributeDto.setKeycloakUserId(userInfoAttributeDto.getKeycloakUserId());
+		userInfoAttributeDto.setRoomIdList(roomstr);
+		ResponseEntity<ApiResponse<UserInfoAttributeDto>> res =
+			authorizationServiceProxy.updateEmployeeAttribute(userInfoAttributeDto);
 		System.out.println(res.getBody().getData().getEmailAddress());
 	}
 	
-	@SuppressWarnings({"rawtypes", "unchecked"})
-	public void updateEmployeeRoomAttribute(Employee employee) {
-        Set<String> roomstr = Set.of("101", "102");
-		EmployeeAttributeDto employeeAttributeDto = new EmployeeAttributeDto();
-        employeeAttributeDto.setEmailAddress("");
-        employeeAttributeDto.setKeycloakUserId(employee.getKeycloakEmployeeId());
-        employeeAttributeDto.setRoomIdList(roomstr);
-		ResponseEntity<ApiResponse<EmployeeAttributeDto>> res = authorizationServiceProxy.updateEmployeeAttribute(employeeAttributeDto);
-		System.out.println(res.getBody().getData().getEmailAddress());
-    }
-	
-
 }
