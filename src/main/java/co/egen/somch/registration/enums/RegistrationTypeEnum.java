@@ -2,7 +2,7 @@ package co.egen.somch.registration.enums;
 
 public enum RegistrationTypeEnum {
 	
-	WALKIN("walk-in"),
+	WALK_IN("walk-in"),
 	KIOSK("kiosk"),
 	ONLINE("online"),
 	MOBILE("mobile"),

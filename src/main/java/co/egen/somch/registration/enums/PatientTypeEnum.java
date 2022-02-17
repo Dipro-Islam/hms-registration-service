@@ -4,8 +4,9 @@ public enum PatientTypeEnum {
 	
 	GENERAL("general"),
 	VIP("V.I.P."),
-	STUDENT("student");
-	
+	STUDENT("student"),
+	FREEDOM_FIGHTER("freedom fighter");
+
 	private final String value;
 	
 	PatientTypeEnum(String value){
