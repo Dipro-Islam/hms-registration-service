@@ -12,7 +12,9 @@ Authorization: Bearer {{access_token}}
     "ageInMonth": 9,
     "ageInYear": 30,
     "genderId": "1",
-    "genderName": "Male"
+    "genderName": "Male",
+    "patientTypeEnumKey": "STUDENT",
+    "registrationTypeEnumKey": "WALK_IN"
   },
   "patientRegInfoOtherDto": {
     "nationality": "Bangladeshi",
@@ -93,6 +95,14 @@ Authorization: Bearer {{access_token}}
 
 }
 
+### Search patientRegInfo by for page
+POST http://localhost:9014/api/v1/registration/patient-reg-info/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0
+}
 
 ### getRegistrationSlip
 GET http://localhost:9014/api/v1/registration/patientAccount-reg-info/download-slip/b5912731-ce08-457f-be2a-fc289dfa6425

@@ -1,7 +1,11 @@
 package co.egen.somch.registration.entity;
 
+import co.egen.somch.registration.enums.PatientTypeEnum;
+import co.egen.somch.registration.enums.RegistrationTypeEnum;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
 import org.hibernate.annotations.GenericGenerator;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.time.LocalDate;
@@ -25,6 +29,8 @@ public class PatientRegInfo extends Auditable {
     private String patientName;
     
     @Column(name = "registration_date")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate registrationDate;
 
     @Column(name = "dob")
@@ -61,13 +67,15 @@ public class PatientRegInfo extends Auditable {
     private String maritalStatusName;
     
     @Column(name = "patient_Type_Enum_Key")
-    private String patientTypeEnumKey;
+    @Enumerated(EnumType.STRING)
+    private PatientTypeEnum patientTypeEnumKey;
     
     @Column(name = "patient_Type_Enum_Value")
     private String patientTypeEnumValue;
     
     @Column(name = "registration_type_enum_key")
-    private String registrationTypeEnumKey;
+    @Enumerated(EnumType.STRING)
+    private RegistrationTypeEnum registrationTypeEnumKey;
     
     @Column(name = "registration_type_enum_value")
     private String registrationTypeEnumValue;

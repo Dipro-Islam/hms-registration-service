@@ -50,6 +50,7 @@ public class PatientRegInfoService {
             new PatientRegInfo(), patientRegInfoDto);
         patientRegInfo.setEnabled(true);
         patientRegInfo.setPatientRegId(IdGenerator.patientRegIdGenerator());
+        patientRegInfo.setRegistrationDate(LocalDate.now());
         patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
 
         return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
@@ -116,7 +117,7 @@ public class PatientRegInfoService {
         patientRegInfo.setBloodGroupName(emergencyDTO.getBloodGroupName());
         patientRegInfo.setNationalId(emergencyDTO.getNationalId());
         patientRegInfo.setMaritalStatusName(emergencyDTO.getMaritalStatusName());
-        patientRegInfo.setRegistrationTypeEnumKey(RegistrationTypeEnum.EMERGENCY.toString());
+        patientRegInfo.setRegistrationTypeEnumKey(RegistrationTypeEnum.EMERGENCY);
         patientRegInfo.setRegistrationTypeEnumValue(RegistrationTypeEnum.EMERGENCY.getValue());
         patientRegInfo.setPhoneNumber(emergencyDTO.getPhoneNumber());
         patientRegInfo.setPresentAddressDistrict(emergencyDTO.getPresentAddressDistrict());
