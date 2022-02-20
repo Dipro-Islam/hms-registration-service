@@ -6,10 +6,10 @@ Authorization: Bearer {{access_token}}
 
 {
   "employee": {
-    "id": "0a65e4f9-59ec-446a-ae0a-eb9c59869b46"
+    "id": "8b5dd56a-216d-4b14-8bb3-516b4deb482a"
   },
   "room": {
-    "id": "de8e5db6-ed7a-4479-b0c4-f9d10671c74b"
+    "id": "8b7bd1db-f1fc-4c43-8846-106280972c14"
   }
 }
 

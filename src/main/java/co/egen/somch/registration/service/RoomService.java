@@ -4,10 +4,8 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
 import co.egen.somch.registration.dto.RoomDto;
-import co.egen.somch.registration.entity.DepartmentRoom;
-import co.egen.somch.registration.entity.QDepartmentRoom;
-import co.egen.somch.registration.entity.QRoom;
-import co.egen.somch.registration.entity.Room;
+import co.egen.somch.registration.entity.*;
+import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import co.egen.somch.registration.repository.RoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.transform.RoomTransformService;
@@ -135,4 +133,25 @@ public class RoomService {
     }
 
 
+  public List<RoomDto> getRoomListByEmployeeIdAndType(String employeeId, String employeeType) {
+    entityValidationService.validateEmployee(employeeId);
+    final QEmployeeRoom er = QEmployeeRoom.employeeRoom;
+    final QRoom r = QRoom.room;
+    final JPAQuery<EmployeeRoom> query = new JPAQuery<>(entityManager);
+
+    return query.from(er)
+      .leftJoin(er.room, r)
+      .where(
+        er.enabled.eq(true)
+          .and(er.employeeId.eq(employeeId))
+          .and(er.employee.employeeTypeEnumKey.eq(EmployeeTypeEnum.valueOf(employeeType)))
+      )
+      .fetch()
+      .stream()
+      .map(erm -> {
+        var roomDto = new RoomDto();
+        BeanUtils.copyProperties(erm.getRoom(), roomDto);
+        return roomDto;
+      }).collect(Collectors.toList());
+  }
 }

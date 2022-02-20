@@ -1,9 +1,7 @@
 package co.egen.somch.registration.entity;
 
 import lombok.Data;
-import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
@@ -18,25 +16,25 @@ import java.util.List;
 @Accessors(chain = true)
 public class Department extends Auditable {
 
-    @Id
-    @GeneratedValue(generator="uuid")
-    @GenericGenerator(name = "uuid", strategy = "uuid2")
-    private String id;
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
 
-    @Column(name = "department_parent_id")
-    private String departmentParentId;
+  @Column(name = "department_parent_id")
+  private String departmentParentId;
 
-    @Column(name = "name")
-    @NotBlank
-    private String name;
-    
-    @OneToMany(mappedBy = "department",fetch = FetchType.LAZY)
-    private List<EmployeeDepartment> employeeDepartmentList;
+  @NotBlank
+  @Column(name = "name")
+  private String name;
 
-    @OneToMany(mappedBy = "department",fetch = FetchType.LAZY)
-    private List<DepartmentRoom> departmentRoomList;
+  @OneToMany(mappedBy = "department", fetch = FetchType.LAZY)
+  private List<EmployeeDepartment> employeeDepartmentList;
 
-    public Department(String id) {
-        this.id = id;
-    }
+  @OneToMany(mappedBy = "department", fetch = FetchType.LAZY)
+  private List<DepartmentRoom> departmentRoomList;
+
+  public Department(String id) {
+    this.id = id;
+  }
 }
