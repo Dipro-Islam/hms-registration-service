@@ -4,7 +4,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name" : "mental"
+  "name" : "pediatric"
 }
 
 ### Get department
@@ -15,7 +15,6 @@ Authorization: Bearer {{access_token}}
 {
   "searchTerm" : "mental"
 }
-
 
 ### search department
 POST http://localhost:9009/registration-service/api/v1/registration/department/search

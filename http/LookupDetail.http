@@ -36,12 +36,13 @@ Authorization: Bearer {{access_token}}
 }
 
 
+### without gateway
+#POST http://localhost:9014/api/v1/registration/lookup-detail/search
 ### through gateway
 POST http://localhost:9009/registration-service/api/v1/registration/lookup-detail/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "searchTerm": "",
   "lookupEnumKeyList": ["GENDER","JOB_TYPE"]
 }

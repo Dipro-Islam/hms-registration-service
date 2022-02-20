@@ -1,0 +1,5 @@
+
+### through gateway
+GET http://localhost:9009/registration-service/api/v1/registration/lookup-enum
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
