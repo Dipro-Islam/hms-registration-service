@@ -1,12 +1,17 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.controller.request_dto.EmployeeDepartmentSearchDto;
 import co.egen.somch.registration.dto.EmployeeDepartmentDto;
+import co.egen.somch.registration.dto.projection.EmployeeDepartmentProjection;
 import co.egen.somch.registration.proxy.authorization_service.AuthorizationServiceProxyImpl;
 import co.egen.somch.registration.service.EmployeeDepartmentService;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -17,110 +22,108 @@ import java.util.Objects;
 @RestController
 @RequestMapping(path = "/employee-department", produces = {"application/json"})
 @Slf4j
+@RequiredArgsConstructor
 public class EmployeeDepartmentController {
     
-    private final EmployeeDepartmentService employeeDepartmentService;
-    private final AuthorizationServiceProxyImpl authorizationServiceProxyImpl;
-    private final ApiResponseEntityFactory responseFactory;
-    
-    @Autowired
-    public EmployeeDepartmentController(
-        EmployeeDepartmentService employeeDepartmentService,
-        AuthorizationServiceProxyImpl authorizationServiceProxyImpl,
-        ApiResponseEntityFactory responseFactory) {
-        this.employeeDepartmentService = employeeDepartmentService;
-        this.authorizationServiceProxyImpl = authorizationServiceProxyImpl;
-        this.responseFactory = responseFactory;
-    }
-    
+  private final EmployeeDepartmentService employeeDepartmentService;
+  private final ApiResponseEntityFactory responseFactory;
+  private final AuthorizationServiceProxyImpl authorizationServiceProxyImpl;
+
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> save(@Valid @RequestBody EmployeeDepartmentDto employeeDepartmentDto) {
+    public ResponseEntity<ApiResponse<EmployeeDepartmentDto>> save(@Valid @RequestBody EmployeeDepartmentDto employeeDepartmentDto) {
         try {
+          log.info("Saving employee department info with employee id [{}] and department id [{}]",
+            employeeDepartmentDto.getEmployee().getId(), employeeDepartmentDto.getDepartment().getId());
             return responseFactory.saveResponse(
-                "room save success",
-                employeeDepartmentService.saveEmployeeDepartment(employeeDepartmentDto));
+                "employee department save success",
+                employeeDepartmentService.save(employeeDepartmentDto));
         } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
+          log.warn("{}", e.getMessage());
+          return responseFactory.notFound(e.getMessage());
+        } catch (IllegalArgumentException e) {
+          log.warn("{}", e.getMessage());
+          return responseFactory.badRequest(e.getMessage());
+        } catch (DataIntegrityViolationException e) {
+          log.error("Unique key ConstraintViolationException error {}", e.getMessage());
+          return responseFactory.errorResponse("Save failed. Duplicate value found");
         } catch (Exception e) {
-            log.error("Error in grant department {}", e.getMessage());
+            log.error("Error in Employee department {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
     
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> update(
+    public ResponseEntity<ApiResponse<EmployeeDepartmentDto>> update(
         @PathVariable("id") String id,
         @Valid @RequestBody EmployeeDepartmentDto employeeDepartmentDto) {
         try {
-            employeeDepartmentService.updateEmployeeDepartment(id, employeeDepartmentDto);
-            return responseFactory.updateResponse("Successfully Updated");
+          log.info("update employee department info with employee id [{}] and department id [{}]",
+            employeeDepartmentDto.getEmployee().getId(), employeeDepartmentDto.getDepartment().getId());
+
+            return responseFactory.updateResponse("Successfully Updated",
+              employeeDepartmentService.update(id, employeeDepartmentDto));
         } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
+          log.warn("{}", e.getMessage());
+          return responseFactory.notFound(e.getMessage());
+        } catch (IllegalArgumentException e) {
+          log.warn("{}", e.getMessage());
+          return responseFactory.badRequest(e.getMessage());
+        } catch (DataIntegrityViolationException e) {
+          log.error("Unique key ConstraintViolationException error {}", e.getMessage());
+          return responseFactory.errorResponse("Update failed. Duplicate value found");
         } catch (Exception e) {
-            log.error("Error in grant service unit update {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
+          e.printStackTrace();
+          log.error("Error in Employee Department {}", e.getMessage());
+          return responseFactory.errorResponse("Error");
         }
     }
     
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<?> delete(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
         try {
-            employeeDepartmentService.updateEmployeeDepartment(id);
+            employeeDepartmentService.disableEmployeeDepartment(id);
             return responseFactory.deleteResponse("Successfully Deleted");
         } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
+          log.warn("{}", e.getMessage());
+          return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in grant department delete {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
+          log.error("Error in employee department delete {}", e.getMessage());
+          return responseFactory.errorResponse("Error");
         }
     }
     
     @GetMapping("/{id}")
-    public ResponseEntity<?> getById(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<EmployeeDepartmentProjection>> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(employeeDepartmentService.getEmployeeDepartmentById(id));
         } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
+          log.warn("{}", e.getMessage());
+          return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-            log.error("Error in grant department by id {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
+          e.printStackTrace();
+          log.error("Error in getting employee department info by id {}", e.getMessage());
+          return responseFactory.errorResponse("Error");
         }
     }
-    
-    @GetMapping()
-    public ResponseEntity<?> getAll(@RequestParam(required = false) String searchTerm,
-                                    @RequestParam(required = false) Integer page,
-                                    @RequestParam(required = false) Integer size) {
-        try {
-            if (Objects.nonNull(page)) {
-                return responseFactory.getResponse(
-                    employeeDepartmentService.getAllEmployeeDepartment(searchTerm, page, size));
-            } else {
-                return responseFactory.getResponse(employeeDepartmentService.getAllEmployeeDepartment());
-            }
-            
-        } catch (Exception e) {
-            log.error("Error in getting active department list {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+
+
+  @PostMapping("/search")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> getAllEmployeeRoom(@RequestBody EmployeeDepartmentSearchDto employeeDepartmentSearchDto) {
+    try {
+      if(Objects.nonNull(employeeDepartmentSearchDto.getPage())) {
+        return responseFactory.getResponse(employeeDepartmentService.getAllEmployeeDepartmentPage(employeeDepartmentSearchDto));
+      } else {
+        return responseFactory.getResponse(employeeDepartmentService.getAllEmployeeDepartmentList());
+      }
+    } catch (Exception e) {
+      log.error("Error in EmployeeDepartment search  {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
-    
-    /*@GetMapping("/department/user/{userId}")
-    public ResponseEntity<?> getUserGrantedServiceUnitList(@PathVariable Long userId) {
-        try {
-            List<GrantServiceUnitDto> grantServiceUnitDtoList = employeeDepartmentService
-                .getAllServiceUnitByUserId(userId);
-            return responseFactory.getResponse(grantServiceUnitDtoList);
-        } catch (Exception e) {
-            log.error("Error in getting user grant service unit list {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-    }*/
+  }
+
+
 }

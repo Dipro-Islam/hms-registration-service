@@ -1,0 +1,63 @@
+
+###
+POST http://localhost:9014/api/v1/registration/employee-department
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "employee": {
+    "id": "8b5dd56a-216d-4b14-8bb3-516b4deb482a"
+  },
+  "department": {
+    "id": "87386e65-d897-48de-8aef-4fb376a05e66"
+  }
+}
+
+######
+PUT http://localhost:9014/api/v1/registration/employee-department/76919c39-127a-4edd-894e-6dbccc154318
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "id": "76919c39-127a-4edd-894e-6dbccc154318",
+  "employee": {
+    "id": "8b5dd56a-216d-4b14-8bb3-516b4deb482a"
+  },
+  "department": {
+    "id": "310b4618-2f3b-4b94-87c5-c31ec5f1ab28"
+  }
+}
+
+#####
+DELETE http://localhost:9014/api/v1/registration/employee-department/76919c39-127a-4edd-894e-6dbccc154318
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+####
+
+###
+GET http://localhost:9014/api/v1/registration/employee-department/0e3cb3fd-dc00-40a0-86d8-e770894dac5c
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+####
+
+###
+POST http://localhost:9014/api/v1/registration/employee-department/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "",
+  "page": 0,
+  "size": 10
+}
+####
+
+### get page of all list
+POST http://localhost:9014/api/v1/registration/employee-department/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+
+}
+####
