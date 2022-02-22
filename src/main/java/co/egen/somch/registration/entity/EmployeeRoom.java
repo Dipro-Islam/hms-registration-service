@@ -8,7 +8,9 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "reg_employee_room")
+@Table(name = "reg_employee_room", uniqueConstraints = {
+  @UniqueConstraint(name = "uk_reg_employee_room_employee_id_room_id", columnNames = {"employee_id", "room_id"})
+})
 @Getter
 @Setter
 @Accessors(chain = true)
