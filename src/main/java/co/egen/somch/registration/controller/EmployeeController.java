@@ -103,6 +103,7 @@ public class EmployeeController {
     }
 
     @GetMapping("/employeeType/{employeeType}/room/{roomId}")
+    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<EmployeeDto>>> getAllEmployeeByRoomId(@PathVariable String employeeType, @PathVariable String roomId) {
         try {
             return responseFactory.getResponse(employeeService.getAllEmployeeByRoomId(employeeType,roomId));

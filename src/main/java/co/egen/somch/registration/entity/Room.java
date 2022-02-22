@@ -9,7 +9,9 @@ import javax.persistence.*;
 import java.util.List;
 
 @Entity
-@Table(name = "reg_room")
+@Table(name = "reg_room", uniqueConstraints={
+  @UniqueConstraint( name = "uk_reg_room_name",  columnNames ="name")
+})
 @Getter
 @Setter
 @NoArgsConstructor
