@@ -6,6 +6,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
 import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
 import co.egen.somch.registration.dto.LookupDetailDto;
+import co.egen.somch.registration.entity.LookupDetail;
 import co.egen.somch.registration.service.LookupDetailService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -92,7 +93,7 @@ public class LookupDetailController {
     
     @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<LookupDetailByLookupEnumResponse>>> searchLookupDetail(
+    public ResponseEntity<ApiResponse<List<LookupDetailByLookupEnumResponse<LookupDetailDto>>>> searchLookupDetail(
         @RequestBody LookupDetailSearchDto lookupDetailSearchDto) {
         try {
             return responseFactory.getResponse(lookupDetailService.getAllLookupDetailPage(lookupDetailSearchDto));

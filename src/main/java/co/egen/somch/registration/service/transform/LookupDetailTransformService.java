@@ -34,14 +34,18 @@ public class LookupDetailTransformService {
 	}
 	
 	
-	public static LookupDetailByLookupEnumResponse mapToLookupDetailByLookupEnumResponse(String key, List<LookupDetail> lookupDetailList) {
+	public static LookupDetailByLookupEnumResponse<LookupDetailDto> mapToLookupDetailByLookupEnumResponse(
+		String key, List<LookupDetail> lookupDetailList) {
 		
-		LookupDetailByLookupEnumResponse lookupDetailByLookupEnumResponse = new LookupDetailByLookupEnumResponse();
+		LookupDetailByLookupEnumResponse<LookupDetailDto> lookupDetailByLookupEnumResponse
+			= new LookupDetailByLookupEnumResponse<LookupDetailDto>();
 		
 		lookupDetailByLookupEnumResponse.setKey(key);
 		
 		lookupDetailByLookupEnumResponse.setList(
-			lookupDetailList.stream().filter(l -> l.getLookupDetailEnumKey().equals(key))
+			lookupDetailList.stream()
+				.filter(l -> l.getLookupDetailEnumKey().equals(key))
+				.map(l -> mapLookupDetailDto(l, new LookupDetailDto()))
 				.collect(Collectors.toList()));
 		
 		return lookupDetailByLookupEnumResponse;

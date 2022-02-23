@@ -72,7 +72,7 @@ public class LookupDetailService {
         return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
     }
     
-    public List<LookupDetailByLookupEnumResponse> getAllLookupDetailPage(LookupDetailSearchDto lookupDetailSearchDto) {
+    public List<LookupDetailByLookupEnumResponse<LookupDetailDto>> getAllLookupDetailPage(LookupDetailSearchDto lookupDetailSearchDto) {
         
         List<LookupDetail> lookupDetailList =lookupDetailRepository.findByLookupDetailEnumKeyIn(
             lookupDetailSearchDto.getLookupEnumKeyList());
