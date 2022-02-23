@@ -3,6 +3,7 @@ package co.egen.somch.registration.service;
 import co.egen.somch.registration.dto.DepartmentDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.repository.DepartmentRepository;
+import co.egen.somch.registration.service.common.EntityValidationService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -31,12 +32,16 @@ public class DepartmentServiceMockTest {
 	
 	@Mock
 	private DepartmentRepository departmentRepository;
+
+  @Autowired
+  private EntityValidationService entityValidationService;
+
 	
 	@BeforeEach
 	void setUp() {
 		MockitoAnnotations.openMocks(this);
 		//departmentRepository = mock(DepartmentRepository.class);
-		departmentService = new DepartmentService( departmentRepository);
+		departmentService =  new DepartmentService(entityManager, departmentRepository, entityValidationService);
 	}
 	
 	@Test

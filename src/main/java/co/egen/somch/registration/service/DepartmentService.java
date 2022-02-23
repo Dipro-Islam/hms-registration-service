@@ -3,30 +3,38 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
 import co.egen.somch.registration.dto.DepartmentDto;
-import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.entity.Department;
+import co.egen.somch.registration.entity.EmployeeDepartment;
+import co.egen.somch.registration.entity.QDepartment;
+import co.egen.somch.registration.entity.QEmployeeDepartment;
+import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import co.egen.somch.registration.repository.DepartmentRepository;
+import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.DepartmentPredicateService;
 import co.egen.somch.registration.service.transform.DepartmentTransformService;
-import co.egen.somch.registration.service.transform.RoomTransformService;
 import com.querydsl.core.types.Predicate;
-import lombok.AllArgsConstructor;
+import com.querydsl.jpa.impl.JPAQuery;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+
+import javax.persistence.EntityManager;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
 @Slf4j
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class DepartmentService {
-    
-    private final DepartmentRepository departmentRepository;
 
-    public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
+  private final EntityManager entityManager;
+  private final DepartmentRepository departmentRepository;
+  private final EntityValidationService entityValidationService;
+
+  public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
         Department department = DepartmentTransformService.mapDepartment(new Department(),departmentDto);
         Department savedDepartment = departmentRepository.save(department);
         return DepartmentTransformService.mapDepartmentDto(savedDepartment, new DepartmentDto());
@@ -87,4 +95,25 @@ public class DepartmentService {
         return new PageImpl<>(departmentDtoList);
     }
 
+  public List<DepartmentDto> getDepartmentListByEmployeeIdAndType(String employeeId, String employeeType) {
+    entityValidationService.validateEmployeeByIdAndType(employeeId,employeeType);
+    final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
+    final QDepartment d = QDepartment.department;
+    final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
+
+    return query.from(ed)
+      .leftJoin(ed.department, d)
+      .where(
+        ed.enabled.eq(true)
+          .and(ed.employeeId.eq(employeeId))
+          .and(ed.employee.employeeTypeEnumKey.eq(EmployeeTypeEnum.valueOf(employeeType)))
+      )
+      .fetch()
+      .stream()
+      .map(edp -> {
+        var departmentDto = new DepartmentDto();
+        BeanUtils.copyProperties(edp.getDepartment(), departmentDto);
+        return departmentDto;
+      }).collect(Collectors.toList());
+    }
 }
