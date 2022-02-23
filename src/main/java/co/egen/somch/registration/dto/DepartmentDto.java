@@ -17,17 +17,7 @@ public class DepartmentDto {
     
     private String id;
     private String departmentParentId;
-    
     @NotEmpty
     private String name;
-    
     private Boolean enabled;
-    
-    private List<EmployeeDepartment> employeeDepartmentList;
-    
-    @Override
-    public String toString() {
-        return "DepartmentDto{" + "id='" + id + '\'' + ", departmentParentId='" + departmentParentId + '\''
-            + ", name='" + name + '\'' + ", enabled=" + enabled + '}';
-    }
 }

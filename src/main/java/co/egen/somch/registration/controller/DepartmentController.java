@@ -1,12 +1,12 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
 import co.egen.somch.registration.dto.DepartmentDto;
 import co.egen.somch.registration.service.DepartmentService;
 import io.swagger.v3.oas.annotations.Operation;
-import co.egen.somch.common.model.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
@@ -17,6 +17,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 import java.util.Objects;
 
 @RestController
@@ -118,5 +119,22 @@ public class DepartmentController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
+  @GetMapping("/employee/{employeeId}/employeeType/{employeeType}")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<List<DepartmentDto>>> getDepartmentListByEmployeeIdAndType(
+    @PathVariable String employeeId, @PathVariable String employeeType) {
+    try {
+      return responseFactory.getResponse(
+        departmentService.getDepartmentListByEmployeeIdAndType(employeeId,employeeType)
+      );
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      log.error("Error in getting department info by employeeId and employeeType {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
 }

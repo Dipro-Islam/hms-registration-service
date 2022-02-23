@@ -2,6 +2,7 @@ package co.egen.somch.registration.service.common;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.entity.*;
+import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import co.egen.somch.registration.repository.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -43,6 +44,13 @@ public class EntityValidationService {
         return employeeRepository.findById(id)
             .orElseThrow(() -> new NotFoundException(
                 String.format("Employee not found with id [%s]", id)));
+    }
+
+    public Employee validateEmployeeByIdAndType(String id, String employeeType) {
+        Objects.requireNonNull(id);
+        return employeeRepository.findByIdAndEmployeeTypeEnumKey(id, EmployeeTypeEnum.valueOf(employeeType))
+            .orElseThrow(() -> new NotFoundException(
+                String.format("Employee not found with id [%s] and type [%s]", id, employeeType)));
     }
 
     public EmployeeRoom validateEmployeeRoom(String id) {
