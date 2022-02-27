@@ -24,8 +24,11 @@ public class PatientRegInfoTransformService {
     emergencyDTO.setPhoneNumber(patientRegInfo.getPhoneNumber());
     emergencyDTO.setPresentAddressDistrict(patientRegInfo.getPresentAddressDistrict());
     emergencyDTO.setPresentAddress(patientRegInfo.getPresentAddress());
-    emergencyDTO.setPermanentDistrict(patientRegInfo.getPermanentDistrictId());
+    emergencyDTO.setPermanentDistrict(patientRegInfo.getPresentAddressDistrict());
     emergencyDTO.setPermanentAddress(patientRegInfo.getPermanentAddress());
+    emergencyDTO.setDivision(patientRegInfo.getPermanentAddressDivision());
+    emergencyDTO.setUpazila(patientRegInfo.getPermanentAddressUpazila());
+    emergencyDTO.setThana(patientRegInfo.getPermanentAddressThana());
     return emergencyDTO;
   }
 
