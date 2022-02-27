@@ -22,6 +22,9 @@ public class EmergencyDTO {
     private String phoneNumber;
     private String presentAddressDistrict;
     private String presentAddress;
-    private Long permanentDistrict;
+    private String permanentDistrict; // Long
     private String permanentAddress;
+    private String division;          // Long
+    private String upazila;           // Long
+    private String thana;             // Long
 }
