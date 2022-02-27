@@ -3,6 +3,7 @@ package co.egen.somch.registration.enums;
 import co.egen.somch.common.exception.InvalidEnumKeyException;
 import co.egen.somch.common.exception.InvalidEnumValueException;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -64,7 +65,12 @@ public enum LookupEnum {
 	}
 	
 	public static List<String> getAllEnumListInString() {
-		return Arrays.asList(LookupEnum.values().toString());
+		List<String> list = new ArrayList<String>();
+		for (LookupEnum item : LookupEnum.values()) {
+			list.add(item.toString());
+			
+		}
+		return list;
 	}
 	
 	public static boolean isValidKey(String key) {

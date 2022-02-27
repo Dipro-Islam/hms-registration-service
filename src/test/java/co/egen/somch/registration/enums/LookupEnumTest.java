@@ -2,9 +2,12 @@ package co.egen.somch.registration.enums;
 
 import co.egen.somch.common.exception.InvalidEnumKeyException;
 import co.egen.somch.common.exception.InvalidEnumValueException;
+import co.egen.somch.registration.dto.LookupEnumDto;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -12,6 +15,18 @@ public class LookupEnumTest {
 	
 	@BeforeEach
 	void setUp() {
+	}
+	
+	@Test
+	public void keyTest2() {
+		LookupEnum.getAllEnumListInString().stream()
+			.map(le -> { return new LookupEnumDto().setLookupName(le);})
+			.collect(Collectors.toList());
+		
+		LookupEnum.getAllEnumListInString().stream()
+			.forEach(e -> System.out.println(e));
+		
+		assertEquals("GENDER", LookupEnum.GENDER.toString());
 	}
 	
 	@Test

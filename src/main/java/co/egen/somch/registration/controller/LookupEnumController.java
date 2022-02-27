@@ -1,6 +1,8 @@
 package co.egen.somch.registration.controller;
 
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.dto.LookupEnumDto;
 import co.egen.somch.registration.service.LookupEnumService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,6 +10,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 @RequestMapping(path = "/lookup-enum", produces = {"application/json"})
@@ -25,18 +29,8 @@ public class LookupEnumController {
         this.responseFactory = responseFactory;
     }
     
-    @GetMapping("/{id}")
-    public ResponseEntity<?> getById() {
-        try {
-            return responseFactory.getResponse(lookupEnumService.getAllLookupEnum());
-        } catch (Exception e) {
-            log.error("Error in lookup enum {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-    
     @GetMapping()
-    public ResponseEntity<?> getAll() {
+    public ResponseEntity<ApiResponse<List<LookupEnumDto>>> getAll() {
         try {
             return responseFactory.getResponse(lookupEnumService.getAllLookupEnum());
         } catch (Exception e) {
