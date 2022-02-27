@@ -2,14 +2,16 @@ package co.egen.somch.registration.entity;
 
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
 
 @Entity
-@Table(name = "reg_department_room")
+@Table(name = "reg_department_room",
+  uniqueConstraints = {
+  @UniqueConstraint(name = "uk_reg_department_room_department_id_room_id", columnNames = {"department_id", "room_id"})
+})
 @Getter
 @Setter
 @Accessors(chain = true)

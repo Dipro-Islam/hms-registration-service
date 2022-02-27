@@ -6,6 +6,7 @@ import co.egen.somch.registration.dto.DepartmentRoomDto;
 import co.egen.somch.registration.dto.projection.DepartmentRoomProjection;
 import co.egen.somch.registration.dto.projection.QDepartmentRoomProjection;
 import co.egen.somch.registration.entity.*;
+import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import co.egen.somch.registration.repository.DepartmentRoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.transform.DepartmentRoomTransformService;
@@ -37,8 +38,8 @@ public class DepartmentRoomService {
     entityValidationService.validateDepartment(departmentRoomDto.getDepartment().getId());
     entityValidationService.validateRoom(departmentRoomDto.getRoom().getId());
 
-    DepartmentRoom departmentRoom = DepartmentRoomTransformService.mapDepartmentRoom(new DepartmentRoom(),departmentRoomDto);
-    DepartmentRoom savedDepartmentRoom =departmentRoomRepository.save(departmentRoom);
+    DepartmentRoom departmentRoom = DepartmentRoomTransformService.mapDepartmentRoom(new DepartmentRoom(), departmentRoomDto);
+    DepartmentRoom savedDepartmentRoom = departmentRoomRepository.save(departmentRoom);
     return DepartmentRoomTransformService.mapDepartmentRoomDto(savedDepartmentRoom, new DepartmentRoomDto());
   }
 
@@ -79,12 +80,12 @@ public class DepartmentRoomService {
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
 
     return query.from(dr)
-        .leftJoin(dr.department, d)
-        .leftJoin(dr.room, r)
-        .where(dr.enabled.eq(true).and(dr.id.eq(id)))
-        .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
-            r.name, r.description, r.capacity, r.size, r.floorName))
-        .fetchFirst();
+      .leftJoin(dr.department, d)
+      .leftJoin(dr.room, r)
+      .where(dr.enabled.eq(true).and(dr.id.eq(id)))
+      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
+        r.name, r.description, r.capacity, r.size, r.floorName))
+      .fetchFirst();
   }
 
   public Page<DepartmentRoomProjection> getAllDepartmentRoomPage(DepartmentRoomSearchDto departmentRoomSearchDto) {
@@ -100,21 +101,20 @@ public class DepartmentRoomService {
       whereCondition.or(dr.roomId.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
       whereCondition.or(dr.room.name.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
       whereCondition.or(dr.room.floorName.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
-
     }
     Pageable pageable = PageRequest.of(departmentRoomSearchDto.getPage(), departmentRoomSearchDto.getSize());
     query.from(dr)
-        .leftJoin(dr.department, d)
-        .leftJoin(dr.room, r)
-        .where(whereCondition.and(dr.enabled.eq(true)))
-        .orderBy(dr.createdBy.desc())
-        .limit(pageable.getPageSize())
-        .offset(pageable.getOffset());
+      .leftJoin(dr.department, d)
+      .leftJoin(dr.room, r)
+      .where(whereCondition.and(dr.enabled.eq(true)))
+      .orderBy(dr.createdBy.desc())
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset());
 
     List<DepartmentRoomProjection> departmentRoomProjectionList = query
-        .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
-            r.name, r.description, r.capacity, r.size, r.floorName))
-        .fetch();
+      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
+        r.name, r.description, r.capacity, r.size, r.floorName))
+      .fetch();
     return new PageImpl<>(departmentRoomProjectionList, pageable, query.fetchCount());
   }
 
@@ -125,14 +125,39 @@ public class DepartmentRoomService {
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
 
     List<DepartmentRoomProjection> departmentRoomProjectionList = query.from(dr)
-        .leftJoin(dr.department, d)
-        .leftJoin(dr.room, r)
-        .where(dr.enabled.eq(true))
-        .orderBy(dr.createdBy.desc())
-        .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
-            r.name, r.description, r.capacity, r.size, r.floorName))
-        .fetch();
+      .leftJoin(dr.department, d)
+      .leftJoin(dr.room, r)
+      .where(dr.enabled.eq(true))
+      .orderBy(dr.createdBy.desc())
+      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
+        r.name, r.description, r.capacity, r.size, r.floorName))
+      .fetch();
     return new PageImpl<>(departmentRoomProjectionList);
   }
 
+  public List<DepartmentRoomProjection> getDepartmentRoomListByEmployeeIdAndType(String employeeId, String employeeType) {
+    entityValidationService.validateEmployeeByIdAndType(employeeId, employeeType);
+
+    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
+    final QEmployeeRoom er = QEmployeeRoom.employeeRoom;
+    final QRoom r = QRoom.room;
+    final QDepartment d = QDepartment.department;
+    final QEmployee e = QEmployee.employee;
+    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+
+    return query.from(dr)
+      .innerJoin(dr.room, r)
+      .innerJoin(dr.department, d)
+      .leftJoin(er).on(dr.roomId.eq(er.roomId))
+      .leftJoin(er.employee, e)
+      .where(
+        dr.enabled.eq(true)
+          .and(er.enabled.eq(true))
+          .and(er.employeeId.eq(employeeId))
+          .and(e.employeeTypeEnumKey.eq(EmployeeTypeEnum.valueOf(employeeType)))
+      )
+      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
+        r.name, r.description, r.capacity, r.size, r.floorName))
+      .fetch();
+  }
 }

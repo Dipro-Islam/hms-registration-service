@@ -39,4 +39,18 @@ public class DepartmentRoomProjection {
 		this.size = size;
 		this.floorName = floorName;
 	}
+
+  @QueryProjection
+	public DepartmentRoomProjection(String departmentId, String departmentName,
+																	String roomId, String roomName, String description,
+																	Integer capacity, String size, String floorName) {
+		this.departmentId = departmentId;
+		this.departmentName = departmentName;
+		this.roomId = roomId;
+		this.roomName = roomName;
+		this.description = description;
+		this.capacity = capacity;
+		this.size = size;
+		this.floorName = floorName;
+	}
 }

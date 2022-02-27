@@ -5,6 +5,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.DepartmentRoomSearchDto;
 import co.egen.somch.registration.dto.DepartmentRoomDto;
+import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.dto.projection.DepartmentRoomProjection;
 import co.egen.somch.registration.service.DepartmentRoomService;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +16,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 import java.util.Objects;
 
 @RestController
@@ -117,6 +119,26 @@ public class DepartmentRoomController {
             return responseFactory.errorResponse("Error");
         }
     }
+
+  @GetMapping("/employee/{employeeId}/employeeType/{employeeType}")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<List<DepartmentRoomProjection>>> getRoomListByEmployeeIdAndType(
+    @PathVariable String employeeId, @PathVariable String employeeType) {
+    try {
+      return responseFactory.getResponse(
+        departmentRoomService.getDepartmentRoomListByEmployeeIdAndType(employeeId,employeeType)
+      );
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      log.error("Error in getting room info by departmentId {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+
+
 }
 
 
