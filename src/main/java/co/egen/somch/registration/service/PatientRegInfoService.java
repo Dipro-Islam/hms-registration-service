@@ -122,8 +122,11 @@ public class PatientRegInfoService {
         patientRegInfo.setPhoneNumber(emergencyDTO.getPhoneNumber());
         patientRegInfo.setPresentAddressDistrict(emergencyDTO.getPresentAddressDistrict());
         patientRegInfo.setPresentAddress(emergencyDTO.getPresentAddress());
-        patientRegInfo.setPermanentDistrictId(emergencyDTO.getPermanentDistrict());
+        patientRegInfo.setPermanentAddressDistrict(emergencyDTO.getPermanentDistrict());
         patientRegInfo.setPermanentAddress(emergencyDTO.getPermanentAddress());
+        patientRegInfo.setPresentAddressUpazila(emergencyDTO.getUpazila());
+        patientRegInfo.setPermanentAddressDivision(emergencyDTO.getDivision());
+        // Thana long id is needed
         patientRegInfoRepository.save(patientRegInfo);
         return patientRegInfo;
     }

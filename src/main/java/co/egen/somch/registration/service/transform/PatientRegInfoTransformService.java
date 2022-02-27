@@ -24,8 +24,11 @@ public class PatientRegInfoTransformService {
     emergencyDTO.setPhoneNumber(patientRegInfo.getPhoneNumber());
     emergencyDTO.setPresentAddressDistrict(patientRegInfo.getPresentAddressDistrict());
     emergencyDTO.setPresentAddress(patientRegInfo.getPresentAddress());
-    emergencyDTO.setPermanentDistrict(patientRegInfo.getPermanentDistrictId());
+    emergencyDTO.setPermanentDistrict(patientRegInfo.getPresentAddressDistrict());
     emergencyDTO.setPermanentAddress(patientRegInfo.getPermanentAddress());
+    emergencyDTO.setDivision(patientRegInfo.getPermanentAddressDivision());
+    emergencyDTO.setUpazila(patientRegInfo.getPermanentAddressUpazila());
+    emergencyDTO.setThana(patientRegInfo.getPermanentAddressThana());
     return emergencyDTO;
   }
 
@@ -35,7 +38,7 @@ public class PatientRegInfoTransformService {
     PatientRegInfoBasicDto patientRegInfoBasicDto = new PatientRegInfoBasicDto();
     patientRegInfoBasicDto.setPatientRegId(patientRegInfo.getPatientRegId());
     patientRegInfoBasicDto.setPatientName(patientRegInfo.getPatientName());
-    patientRegInfoBasicDto.setDob(DateUtility.getStringFromDate(patientRegInfo.getDob(), "yyyy-MM-dd"));
+//    patientRegInfoBasicDto.setDob(DateUtility.getStringFromDate(patientRegInfo.getDob(), "yyyy-MM-dd"));
     patientRegInfoBasicDto.setAgeInDay(patientRegInfo.getAgeInDay());
     patientRegInfoBasicDto.setAgeInMonth(patientRegInfo.getAgeInMonth());
     patientRegInfoBasicDto.setAgeInYear(patientRegInfo.getAgeInYear());
@@ -43,8 +46,8 @@ public class PatientRegInfoTransformService {
     patientRegInfoBasicDto.setGenderName(patientRegInfo.getGenderName());
     patientRegInfoBasicDto.setBloodGroupId(patientRegInfo.getBloodGroupId());
     patientRegInfoBasicDto.setBloodGroupName(patientRegInfo.getBloodGroupName());
-    patientRegInfoBasicDto.setPatientTypeEnumKey(patientRegInfo.getPatientTypeEnumKey());
-    patientRegInfoBasicDto.setPatientTypeEnumValue(patientRegInfo.getPatientTypeEnumKey().getValue());
+//    patientRegInfoBasicDto.setPatientTypeEnumKey(patientRegInfo.getPatientTypeEnumKey());
+//    patientRegInfoBasicDto.setPatientTypeEnumValue(patientRegInfo.getPatientTypeEnumKey().getValue());
     patientRegInfoBasicDto.setRegistrationTypeEnumKey(patientRegInfo.getRegistrationTypeEnumKey());
     patientRegInfoBasicDto.setRegistrationTypeEnumValue(patientRegInfo.getRegistrationTypeEnumKey().getValue());
     patientRegInfoBasicDto.setRegistrationDate(patientRegInfo.getRegistrationDate());

@@ -4,8 +4,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name": "Contractual",
-  "lookupDetailEnumKey": "JOB_TYPE"
+  "name": "O+",
+  "lookupDetailEnumKey": "BLOOD_GROUP"
 }
 
 ### update lookup detail
