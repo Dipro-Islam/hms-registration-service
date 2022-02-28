@@ -10,15 +10,11 @@ import javax.validation.constraints.NotEmpty;
 @AllArgsConstructor
 @Accessors(chain = true)
 public class LookupEnumDto {
-
-	private String id;
 	
 	@NotEmpty
 	private String lookupKey;
 	
 	@NotEmpty
 	private String lookupName;
-	
-	private String lookupDescription;
 	
 }
