@@ -21,8 +21,11 @@ public class LookupEnumService {
     }
     
     public List<LookupEnumDto> getAllLookupEnum() {
-        return LookupEnum.getAllEnumListInString().stream()
-            .map(le -> { return new LookupEnumDto().setLookupName(le);})
+        return LookupEnum.getEnumListWithKeyAndValue().stream()
+            .map(le -> { return new LookupEnumDto()
+                .setLookupKey(le.getValue0())
+                .setLookupName(le.getValue1());
+            })
             .collect(Collectors.toList());
         
     }

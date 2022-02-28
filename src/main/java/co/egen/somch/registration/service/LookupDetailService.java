@@ -1,23 +1,32 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
 import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
 import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
+import co.egen.somch.registration.dto.DepartmentDto;
 import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.entity.LookupDetail;
 import co.egen.somch.registration.enums.LookupEnum;
 import co.egen.somch.registration.repository.LookupDetailRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.LookupDetailPredicateService;
+import co.egen.somch.registration.service.transform.DepartmentTransformService;
 import co.egen.somch.registration.service.transform.LookupDetailTransformService;
 import com.querydsl.core.types.Predicate;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.*;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 import javax.persistence.EntityManager;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -61,6 +70,19 @@ public class LookupDetailService {
             entityValidationService.validateLookupDetail(id),new LookupDetailDto());
     }
     
+
+    public List<LookupDetailByLookupEnumResponse<LookupDetailDto>> getAllLookupDetailPageByEnumKeyList(LookupDetailSearchDto lookupDetailSearchDto) {
+        
+        List<LookupDetail> lookupDetailList =lookupDetailRepository.findByLookupDetailEnumKeyIn(
+            lookupDetailSearchDto.getLookupEnumKeyList());
+        
+        return lookupDetailSearchDto.getLookupEnumKeyList()
+            .stream()
+            .map(key -> LookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(key, lookupDetailList))
+            .collect(Collectors.toList());
+        
+    }
+    
     public Page<LookupDetailDto> searchLookupDetail(LookupDetailSearchDto lookupDetailSearchDto) {
         Predicate predicate = LookupDetailPredicateService.lookupDetailSearch(lookupDetailSearchDto);
         Pageable pageable = PageRequest.of(lookupDetailSearchDto.getPage(), lookupDetailSearchDto.getSize(),
@@ -72,16 +94,12 @@ public class LookupDetailService {
         return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
     }
     
-    public List<LookupDetailByLookupEnumResponse<LookupDetailDto>> getAllLookupDetailPage(LookupDetailSearchDto lookupDetailSearchDto) {
-        
-        List<LookupDetail> lookupDetailList =lookupDetailRepository.findByLookupDetailEnumKeyIn(
-            lookupDetailSearchDto.getLookupEnumKeyList());
-        
-        return lookupDetailSearchDto.getLookupEnumKeyList()
-            .stream()
-            .map(key -> LookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(key, lookupDetailList))
+    public Page<LookupDetailDto> getAllLookupDetail(LookupDetailSearchDto lookupDetailSearchDto) {
+        List<LookupDetailDto> lookupDetailDtoList = lookupDetailRepository.findByEnabledTrue().stream()
+            .map(l -> LookupDetailTransformService.mapLookupDetailDto(l, new LookupDetailDto()))
             .collect(Collectors.toList());
-        
+        return new PageImpl<>(lookupDetailDtoList);
     }
+    
     
 }

@@ -2,6 +2,8 @@ package co.egen.somch.registration.enums;
 
 import co.egen.somch.common.exception.InvalidEnumKeyException;
 import co.egen.somch.common.exception.InvalidEnumValueException;
+import org.javatuples.Pair;
+import org.javatuples.Quartet;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -25,6 +27,7 @@ public enum LookupEnum {
 	UPAZILA("upazila"),
 	THANA("thana"),
 	FLOOR("floor"),
+	BUILDING("Building"),
 	SALUTATION("salutation"),
 	JOB_TYPE("job type"),
 	JOB_TITLE("job title"),
@@ -68,7 +71,6 @@ public enum LookupEnum {
 		List<String> list = new ArrayList<String>();
 		for (LookupEnum item : LookupEnum.values()) {
 			list.add(item.toString());
-			
 		}
 		return list;
 	}
@@ -89,6 +91,14 @@ public enum LookupEnum {
 			}
 		}
 		throw new InvalidEnumValueException();
+	}
+	
+	public static List<Pair<String, String>> getEnumListWithKeyAndValue() {
+		List<Pair<String, String>> list = new ArrayList<Pair<String, String>>();
+		for (LookupEnum item : LookupEnum.values()) {
+			list.add(new Pair<>(item.toString(),item.getValue()));
+		}
+		return list;
 	}
 	
 }

@@ -5,6 +5,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
 import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
+import co.egen.somch.registration.dto.DepartmentDto;
 import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.entity.LookupDetail;
 import co.egen.somch.registration.service.LookupDetailService;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/lookup-detail", produces = {"application/json"})
@@ -91,17 +93,38 @@ public class LookupDetailController {
         }
     }
     
-    @PostMapping("/search")
+    @PostMapping("/byEnumKeyList")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<LookupDetailByLookupEnumResponse<LookupDetailDto>>>> searchLookupDetail(
+    public ResponseEntity<ApiResponse<List<LookupDetailByLookupEnumResponse<LookupDetailDto>>>> searchLookupDetailByEnumKeyList(
         @RequestBody LookupDetailSearchDto lookupDetailSearchDto) {
         try {
-            return responseFactory.getResponse(lookupDetailService.getAllLookupDetailPage(lookupDetailSearchDto));
+            return responseFactory.getResponse(lookupDetailService.getAllLookupDetailPageByEnumKeyList(lookupDetailSearchDto));
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in searchDepartment {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
+    
+    
+    @PostMapping("/search")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Page<LookupDetailDto>>> searchLookupDetailPage(
+        @RequestBody LookupDetailSearchDto lookupDetailSearchDto) {
+        try {
+            if(Objects.nonNull(lookupDetailSearchDto.getPage())
+                && lookupDetailSearchDto.getPage() >= 0
+                && lookupDetailSearchDto.getSize() >= 1) {
+                return responseFactory.getResponse(lookupDetailService.searchLookupDetail(lookupDetailSearchDto));
+            } else {
+                return responseFactory.getResponse(lookupDetailService.getAllLookupDetail(lookupDetailSearchDto));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in searchDepartment {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+    
     
 }
