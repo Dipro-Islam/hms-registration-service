@@ -38,7 +38,7 @@ public class PatientRegInfoTransformService {
     PatientRegInfoBasicDto patientRegInfoBasicDto = new PatientRegInfoBasicDto();
     patientRegInfoBasicDto.setPatientRegId(patientRegInfo.getPatientRegId());
     patientRegInfoBasicDto.setPatientName(patientRegInfo.getPatientName());
-//    patientRegInfoBasicDto.setDob(DateUtility.getStringFromDate(patientRegInfo.getDob(), "yyyy-MM-dd"));
+    patientRegInfoBasicDto.setDob(patientRegInfo.getDob().equals("null")?null:DateUtility.getStringFromDate(patientRegInfo.getDob(), "yyyy-MM-dd"));
     patientRegInfoBasicDto.setAgeInDay(patientRegInfo.getAgeInDay());
     patientRegInfoBasicDto.setAgeInMonth(patientRegInfo.getAgeInMonth());
     patientRegInfoBasicDto.setAgeInYear(patientRegInfo.getAgeInYear());
@@ -46,6 +46,9 @@ public class PatientRegInfoTransformService {
     patientRegInfoBasicDto.setGenderName(patientRegInfo.getGenderName());
     patientRegInfoBasicDto.setBloodGroupId(patientRegInfo.getBloodGroupId());
     patientRegInfoBasicDto.setBloodGroupName(patientRegInfo.getBloodGroupName());
+    patientRegInfoBasicDto.setMaritalStatusId(patientRegInfo.getMaritalStatusId());
+    patientRegInfoBasicDto.setMaritalStatusName(patientRegInfo.getMaritalStatusName());
+    patientRegInfoBasicDto.setNationalId(patientRegInfo.getNationalId());
 //    patientRegInfoBasicDto.setPatientTypeEnumKey(patientRegInfo.getPatientTypeEnumKey());
 //    patientRegInfoBasicDto.setPatientTypeEnumValue(patientRegInfo.getPatientTypeEnumKey().getValue());
     patientRegInfoBasicDto.setRegistrationTypeEnumKey(patientRegInfo.getRegistrationTypeEnumKey());
@@ -91,13 +94,13 @@ public class PatientRegInfoTransformService {
     patientRegInfoEmergencyContactDto.setAddress(patientRegInfo.getEmergencyContractAddress());
 
     return patientRegInfoDto
-      .setId(patientRegInfo.getId())
-      .setPatientRegInfoBasicDto(patientRegInfoBasicDto)
-      .setPatientRegInfoOtherDto(patientRegInfoOtherDto)
-      .setPatientRegInfoCoDto(patientRegInfoCoDto)
-      .setPatientRegInfoContactDto(patientRegInfoContactDto)
-      .setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto)
-      .setEnabled(patientRegInfo.getEnabled());
+            .setId(patientRegInfo.getId())
+            .setPatientRegInfoBasicDto(patientRegInfoBasicDto)
+            .setPatientRegInfoOtherDto(patientRegInfoOtherDto)
+            .setPatientRegInfoCoDto(patientRegInfoCoDto)
+            .setPatientRegInfoContactDto(patientRegInfoContactDto)
+            .setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto)
+            .setEnabled(patientRegInfo.getEnabled());
   }
 
 
