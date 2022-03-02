@@ -38,7 +38,9 @@ public class PatientRegInfoTransformService {
     PatientRegInfoBasicDto patientRegInfoBasicDto = new PatientRegInfoBasicDto();
     patientRegInfoBasicDto.setPatientRegId(patientRegInfo.getPatientRegId());
     patientRegInfoBasicDto.setPatientName(patientRegInfo.getPatientName());
-    patientRegInfoBasicDto.setDob(patientRegInfo.getDob().equals("null")?null:DateUtility.getStringFromDate(patientRegInfo.getDob(), "yyyy-MM-dd"));
+    patientRegInfoBasicDto.setDob(patientRegInfo.getDob() == null ? null:
+      DateUtility.getStringFromDate(patientRegInfo.getDob(), "yyyy-MM-dd"));
+
     patientRegInfoBasicDto.setAgeInDay(patientRegInfo.getAgeInDay());
     patientRegInfoBasicDto.setAgeInMonth(patientRegInfo.getAgeInMonth());
     patientRegInfoBasicDto.setAgeInYear(patientRegInfo.getAgeInYear());
@@ -46,14 +48,20 @@ public class PatientRegInfoTransformService {
     patientRegInfoBasicDto.setGenderName(patientRegInfo.getGenderName());
     patientRegInfoBasicDto.setBloodGroupId(patientRegInfo.getBloodGroupId());
     patientRegInfoBasicDto.setBloodGroupName(patientRegInfo.getBloodGroupName());
+
     patientRegInfoBasicDto.setMaritalStatusId(patientRegInfo.getMaritalStatusId());
     patientRegInfoBasicDto.setMaritalStatusName(patientRegInfo.getMaritalStatusName());
     patientRegInfoBasicDto.setNationalId(patientRegInfo.getNationalId());
-//    patientRegInfoBasicDto.setPatientTypeEnumKey(patientRegInfo.getPatientTypeEnumKey());
-//    patientRegInfoBasicDto.setPatientTypeEnumValue(patientRegInfo.getPatientTypeEnumKey().getValue());
-    patientRegInfoBasicDto.setRegistrationTypeEnumKey(patientRegInfo.getRegistrationTypeEnumKey());
-    patientRegInfoBasicDto.setRegistrationTypeEnumValue(patientRegInfo.getRegistrationTypeEnumKey().getValue());
+
     patientRegInfoBasicDto.setRegistrationDate(patientRegInfo.getRegistrationDate());
+    patientRegInfoBasicDto.setProfileImageFileId(patientRegInfo.getProfileImageFileId());
+
+    patientRegInfoBasicDto.setRegistrationTypeEnumKey(patientRegInfo.getRegistrationTypeEnumKey());
+    patientRegInfoBasicDto.setRegistrationTypeEnumValue(patientRegInfo.getRegistrationTypeEnumKey()!= null ? patientRegInfo.getRegistrationTypeEnumKey().getValue(): null);
+    patientRegInfoBasicDto.setPatientTypeEnumKey(patientRegInfo.getPatientTypeEnumKey());
+    patientRegInfoBasicDto.setPatientTypeEnumValue(patientRegInfo.getPatientTypeEnumKey() != null ? patientRegInfo.getPatientTypeEnumKey().getValue() : null);
+    patientRegInfoBasicDto.setPatientRelationTypeEnumKey(patientRegInfo.getPatientRelationTypeEnumKey());
+    patientRegInfoBasicDto.setPatientRelationTypeEnumValue(patientRegInfo.getPatientRelationTypeEnumKey() != null ? patientRegInfo.getPatientRelationTypeEnumKey().getValue(): null);
 
     PatientRegInfoOtherDto patientRegInfoOtherDto = new PatientRegInfoOtherDto();
     patientRegInfoOtherDto.setNationality(patientRegInfo.getNationalityId());
@@ -123,16 +131,16 @@ public class PatientRegInfoTransformService {
       patientRegInfo.setBloodGroupName(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupName());
 
       patientRegInfo.setNationalId(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId());
-
       patientRegInfo.setMaritalStatusId(patientRegInfoDto.getPatientRegInfoBasicDto().getMaritalStatusId());
       patientRegInfo.setMaritalStatusName(patientRegInfoDto.getPatientRegInfoBasicDto().getMaritalStatusName());
+      patientRegInfo.setRegistrationDate(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationDate());
 
       patientRegInfo.setPatientTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey());
       patientRegInfo.setPatientTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey().getValue());
-
       patientRegInfo.setRegistrationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumKey());
       patientRegInfo.setRegistrationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumKey().getValue());
-      patientRegInfo.setRegistrationDate(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationDate());
+      patientRegInfo.setPatientRelationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey());
+      patientRegInfo.setPatientRelationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey().getValue());
 
       if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoOtherDto())) {
         patientRegInfo.setNationalityName(patientRegInfoDto.getPatientRegInfoOtherDto().getNationality());
