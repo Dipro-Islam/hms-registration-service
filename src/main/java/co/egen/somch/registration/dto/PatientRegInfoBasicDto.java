@@ -1,5 +1,6 @@
 package co.egen.somch.registration.dto;
 
+import co.egen.somch.registration.enums.PatientRelationTypeEnum;
 import co.egen.somch.registration.enums.PatientTypeEnum;
 import co.egen.somch.registration.enums.RegistrationTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -8,11 +9,9 @@ import lombok.Setter;
 import lombok.ToString;
 import org.springframework.format.annotation.DateTimeFormat;
 
-import javax.persistence.Column;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import javax.validation.constraints.*;
-import java.math.BigInteger;
 import java.time.LocalDate;
 
 @Getter
@@ -65,6 +64,13 @@ public class PatientRegInfoBasicDto {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate registrationDate;
 
-  private BigInteger profileImageFileId;
+  private String profileImageFileId;
+
+  @NotNull
+  @Enumerated(EnumType.STRING)
+  private PatientRelationTypeEnum patientRelationTypeEnumKey;
+
+  @NotBlank(message = "Relation name must not be blank")
+  private String patientRelationTypeEnumValue;
 
 }

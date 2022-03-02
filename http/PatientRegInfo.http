@@ -14,7 +14,9 @@ Authorization: Bearer {{access_token}}
     "genderId": "1",
     "genderName": "Male",
     "patientTypeEnumKey": "STUDENT",
-    "registrationTypeEnumKey": "WALK_IN"
+    "registrationTypeEnumKey": "WALK_IN",
+    "patientRelationTypeId": "SELF",
+    "patientRelationTypeName": "self"
   },
   "patientRegInfoOtherDto": {
     "nationality": "Bangladeshi",
