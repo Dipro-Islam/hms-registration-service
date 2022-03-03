@@ -1,11 +1,19 @@
 package co.egen.somch.registration.enums;
 
+import org.javatuples.Pair;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public enum PatientTypeEnum {
 	
 	GENERAL("general"),
 	VIP("V.I.P."),
-	STUDENT("student"),
-	FREEDOM_FIGHTER("freedom fighter");
+	FREEDOM_FIGHTER("freedom fighter"),
+  GOVT_SERVICE_HOLDER("govt service holder"),
+  MEDICAL_STUDENT("medical student"),
+  STUDENT("student"),
+  HOSPITAL_STAFF("hospital staff");
 
 	private final String value;
 	
@@ -16,4 +24,15 @@ public enum PatientTypeEnum {
 	public String getValue() {
 		return value;
 	}
+
+
+  public static List<Pair<String, String>> getEnumListWithKeyAndValue() {
+    List<Pair<String, String>> list = new ArrayList<Pair<String, String>>();
+    for (PatientTypeEnum item : PatientTypeEnum.values()) {
+      list.add(new Pair<>(item.toString(),item.getValue()));
+    }
+    return list;
+  }
+
+
 }
