@@ -5,6 +5,8 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
+import co.egen.somch.registration.dto.EnumDto;
+import co.egen.somch.registration.dto.LookupEnumDto;
 import co.egen.somch.registration.dto.PatientRegInfoDto;
 import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.service.PatientRegInfoService;
@@ -20,6 +22,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -212,4 +215,35 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse();
     }
   }
+
+  @GetMapping("/registrationTypeList")
+  public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumList() {
+    try {
+      return responseFactory.getResponse(patientRegInfoService.getRegistrationTypeEnumList());
+    } catch (Exception e) {
+      log.error("Error in registrationTypeList enum {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @GetMapping("/patientRelationTypeList")
+  public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientRelationTypeEnumList() {
+    try {
+      return responseFactory.getResponse(patientRegInfoService.getPatientRelationTypeEnumList());
+    } catch (Exception e) {
+      log.error("Error in patientRelationTypeList enum {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @GetMapping("/patientTypeList")
+  public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientTypeEnumList() {
+    try {
+      return responseFactory.getResponse(patientRegInfoService.getPatientTypeEnumList());
+    } catch (Exception e) {
+      log.error("Error in PatientTypeEnumList enum {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
 }

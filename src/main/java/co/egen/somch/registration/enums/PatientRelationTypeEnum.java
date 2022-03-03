@@ -1,5 +1,10 @@
 package co.egen.somch.registration.enums;
 
+import org.javatuples.Pair;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public enum PatientRelationTypeEnum {
 
 	SELF("Self"),
@@ -35,4 +40,14 @@ public enum PatientRelationTypeEnum {
 	public String getValue() {
 		return value;
 	}
+
+
+  public static List<Pair<String, String>> getEnumListWithKeyAndValue() {
+    List<Pair<String, String>> list = new ArrayList<Pair<String, String>>();
+    for (PatientRelationTypeEnum item : PatientRelationTypeEnum.values()) {
+      list.add(new Pair<>(item.toString(),item.getValue()));
+    }
+    return list;
+  }
+
 }

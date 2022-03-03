@@ -115,3 +115,21 @@ Authorization: Bearer {{access_token}}
 GET http://localhost:9014/api/v1/registration/patientAccount-reg-info/download-id-card/b5912731-ce08-457f-be2a-fc289dfa6425
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+### getRegistrationTypeEnumList
+GET http://localhost:9014/api/v1/registration/patient-reg-info/registrationTypeList
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
+### patientRelationTypeList
+GET http://localhost:9014/api/v1/registration/patient-reg-info/patientRelationTypeList
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+### patientTypeList
+GET http://localhost:9014/api/v1/registration/patient-reg-info/patientTypeList
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
