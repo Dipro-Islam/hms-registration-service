@@ -1,0 +1,25 @@
+
+###
+POST http://localhost:9014/api/v1/registration/department-employee-room/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "departmentId": "",
+  "employeeId": "",
+  "employeeType": "",
+  "roomId": "",
+  "page": 0,
+  "size": 10
+}
+####
+
+### get page of all list
+POST http://localhost:9014/api/v1/registration/department-employee-room/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+
+}
+####
