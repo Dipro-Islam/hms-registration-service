@@ -37,6 +37,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 @Slf4j
@@ -156,12 +157,14 @@ public class PatientRegInfoService {
     return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
   }
 
-  public Page<PatientRegInfoDto> getAllPatientRegInfoList() {
-    List<PatientRegInfoDto> resultList = patientRegInfoRepository.findAll()
-      .stream()
+  public Page<PatientRegInfoDto> getAllPatientRegInfoList(PatientRegistrationSearchDto searchDto) {
+    Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
+    List<PatientRegInfoDto> resultList = StreamSupport.stream(
+      patientRegInfoRepository.findAll(predicate).spliterator(), false)
       .filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
       .map(patientRegInfo -> PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
       .collect(Collectors.toList());
+
     return new PageImpl<>(resultList);
   }
 

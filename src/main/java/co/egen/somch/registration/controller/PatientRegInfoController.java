@@ -151,7 +151,7 @@ public class PatientRegInfoController {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfo(searchDto));
       } else {
-        return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoList());
+        return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoList(searchDto));
       }
     } catch (Exception e) {
       e.printStackTrace();
