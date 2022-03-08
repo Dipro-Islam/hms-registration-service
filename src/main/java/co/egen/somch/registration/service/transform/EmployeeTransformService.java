@@ -13,9 +13,12 @@ public class EmployeeTransformService {
       .setFullName(employee.getFullName())
       .setFirstName(employee.getFirstName())
       .setLastName(employee.getLastName())
+
       .setJobTitleId(employee.getJobTitleId())
-      .setJobTitle(employee.getJobTitle())
-      .setJobType(employee.getJobType())
+      .setJobTitleName(employee.getJobTitleName())
+      .setJobTypeId(employee.getJobTypeId())
+      .setJobTypeName(employee.getJobTypeName())
+
       .setFatherName(employee.getFatherName())
       .setMotherName(employee.getMotherName())
       .setSpouseName(employee.getSpouseName())
@@ -74,9 +77,12 @@ public class EmployeeTransformService {
       .setFullName(employeeDto.getFullName())
       .setFirstName(employeeDto.getFirstName())
       .setLastName(employeeDto.getLastName())
+
       .setJobTitleId(employeeDto.getJobTitleId())
-      .setJobTitle(employeeDto.getJobTitle())
-      .setJobType(employeeDto.getJobType())
+      .setJobTitleName(employeeDto.getJobTitleName())
+      .setJobTypeId(employeeDto.getJobTypeId())
+      .setJobTypeName(employeeDto.getJobTypeName())
+
       .setFatherName(employeeDto.getFatherName())
       .setMotherName(employeeDto.getMotherName())
       .setSpouseName(employeeDto.getSpouseName())

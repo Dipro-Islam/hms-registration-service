@@ -47,15 +47,17 @@ public class Employee extends Auditable {
     @Column(name = "last_name")
     private String lastName;
 
-
     @Column(name = "job_title_id")
-    private Long jobTitleId;
+    private String jobTitleId;
 
-    @Column(name = "job_title")
-    private String jobTitle;
+    @Column(name = "job_title_name")
+    private String jobTitleName;
 
-    @Column(name = "job_type")
-    private String jobType;
+    @Column(name = "job_type_id")
+    private String jobTypeId;
+
+    @Column(name = "job_type_name")
+    private String jobTypeName;
 
     @Column(name = "father_name")
     private String fatherName;
