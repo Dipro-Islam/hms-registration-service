@@ -120,8 +120,9 @@ public class PatientRegInfoService {
     patientRegInfo.setBloodGroupName(emergencyDTO.getBloodGroupName());
     patientRegInfo.setNationalId(emergencyDTO.getNationalId());
     patientRegInfo.setMaritalStatusName(emergencyDTO.getMaritalStatusName());
-    patientRegInfo.setRegistrationTypeEnumKey(RegistrationTypeEnum.EMERGENCY);
-    patientRegInfo.setRegistrationTypeEnumValue(RegistrationTypeEnum.EMERGENCY.getValue());
+    // commenting out for avoiding compile time error,
+//    patientRegInfo.setRegistrationTypeEnumKey(RegistrationTypeEnum.EMERGENCY);
+//    patientRegInfo.setRegistrationTypeEnumValue(RegistrationTypeEnum.EMERGENCY.getValue());
     patientRegInfo.setPhoneNumber(emergencyDTO.getPhoneNumber());
     patientRegInfo.setPresentAddressDistrict(emergencyDTO.getPresentAddressDistrict());
     patientRegInfo.setPresentAddress(emergencyDTO.getPresentAddress());
