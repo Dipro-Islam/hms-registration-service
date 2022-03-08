@@ -20,93 +20,95 @@ import java.time.LocalDate;
 @EqualsAndHashCode(of = {"id"})
 public class EmployeeDto {
 
-    private String id;
-    private String keycloakEmployeeId;
-    @NotBlank
-    private String username;
-    @NotBlank
-    private String employeeId;
+  private String id;
+  private String keycloakEmployeeId;
+  @NotBlank
+  private String username;
+  @NotBlank
+  private String employeeId;
 
-    //basic
-    private String salutation;
-    @NotBlank
-    private String fullName;
-    private String firstName;
-    private String lastName;
+  //basic
+  private String salutation;
+  @NotBlank
+  private String fullName;
+  private String firstName;
+  private String lastName;
 
-    private Long jobTitleId;
-    private String jobTitle;
-    private String jobType;
-    @NotBlank
-    private String fatherName;
-    @NotBlank
-    private String motherName;
-    private String spouseName;
-    private String genderName;
-    private String genderId;
-    private String maritalStatus;
-    private String maritalStatusId;
+  private String jobTitleId;
+  private String jobTitleName;
+  private String jobTypeId;
+  private String jobTypeName;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    private LocalDate dob;
+  @NotBlank
+  private String fatherName;
+  @NotBlank
+  private String motherName;
+  private String spouseName;
+  private String genderName;
+  private String genderId;
+  private String maritalStatus;
+  private String maritalStatusId;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    private LocalDate joinDate;
-    private String placeOfBirth;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate dob;
 
-    @NotBlank
-    private String contactNumber ;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate joinDate;
+  private String placeOfBirth;
 
-    //other
-    private String religion;
-    private String religionId;
-    private String bloodGroup;
-    private String bloodGroupId;
-    private String nationality;
+  @NotBlank
+  private String contactNumber;
 
-    @NotNull
-    @Enumerated(EnumType.STRING)
-    private EmployeeTypeEnum employeeTypeEnumKey;
-    private String employeeTypeEnumValue;
+  //other
+  private String religion;
+  private String religionId;
+  private String bloodGroup;
+  private String bloodGroupId;
+  private String nationality;
 
-    private String emailPersonal;
-    private String emailOfficial;
-    private String cardNo;
-    private Double opdConsultationFee;
-    private Double ipdConsultationFee;
-    private String degree1;
-    private String degree2;
-    private String degree3;
-    private String degree4;
-    private String tinNo;
-    private String drivingLicenceNo;
-    private String passportNo;
-    private String reportingTo;
-    private String phoneHome;
-    private String phoneOffice;
+  @NotNull
+  @Enumerated(EnumType.STRING)
+  private EmployeeTypeEnum employeeTypeEnumKey;
+  private String employeeTypeEnumValue;
 
-    //address
-    private String presentAddress1;
-    private String presentAddress2;
-    private String presentAddress3;
-    private String presentAddressPost;
-    private String presentAddressDistrict;
-    private String presentAddressCountry;
-    private String presentCareOfAddress;
+  private String emailPersonal;
+  private String emailOfficial;
+  private String cardNo;
+  private Double opdConsultationFee;
+  private Double ipdConsultationFee;
+  private String degree1;
+  private String degree2;
+  private String degree3;
+  private String degree4;
+  private String tinNo;
+  private String drivingLicenceNo;
+  private String passportNo;
+  private String reportingTo;
+  private String phoneHome;
+  private String phoneOffice;
 
-    private String permanentAddress1;
-    private String permanentAddress2;
-    private String permanentAddress3;
-    private String permanentAddressPost;
-    private String permanentAddressDistrict;
-    private String permanentAddressCountry;
+  //address
+  private String presentAddress1;
+  private String presentAddress2;
+  private String presentAddress3;
+  private String presentAddressPost;
+  private String presentAddressDistrict;
+  private String presentAddressCountry;
+  private String presentCareOfAddress;
 
-    private String profileImageFileId;
-    private String signatureFileId;
+  private String permanentAddress1;
+  private String permanentAddress2;
+  private String permanentAddress3;
+  private String permanentAddressPost;
+  private String permanentAddressDistrict;
+  private String permanentAddressCountry;
 
-    public EmployeeDto(String id) {
-        this.id = id;
-    }
+  private String profileImageFileId;
+  private String signatureFileId;
+
+  public EmployeeDto(String id) {
+    this.id = id;
+  }
 }
