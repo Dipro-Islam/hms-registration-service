@@ -94,9 +94,17 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-
+  "patientRegId":"R01220300004"
 }
 
+### Search patientRegInfo for all list
+POST http://localhost:9014/api/v1/registration/patient-reg-info/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+
+}
 ### Search patientRegInfo by for page
 POST http://localhost:9014/api/v1/registration/patient-reg-info/search
 Content-Type: application/json
