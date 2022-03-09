@@ -3,6 +3,7 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.dto.EmployeeDto;
+import co.egen.somch.registration.dto.EnumDto;
 import co.egen.somch.registration.entity.Employee;
 import co.egen.somch.registration.entity.EmployeeRoom;
 import co.egen.somch.registration.entity.QEmployee;
@@ -10,11 +11,11 @@ import co.egen.somch.registration.entity.QEmployeeRoom;
 import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import co.egen.somch.registration.repository.EmployeeRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
-import com.querydsl.core.BooleanBuilder;
+import co.egen.somch.registration.service.predicate.EmployeePredicateService;
+import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -33,118 +34,122 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class EmployeeService {
 
-    private final EmployeeRepository employeeRepository;
-    private final EntityManager entityManager;
-    private final EntityValidationService entityValidationService;
+  private final EmployeeRepository employeeRepository;
+  private final EntityManager entityManager;
+  private final EntityValidationService entityValidationService;
 
 
-    public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
-        var employee = new Employee();
-        BeanUtils.copyProperties(employeeDto, employee);
-        employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
-        Employee employeeDb =  employeeRepository.save(employee);
+  public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
+    var employee = new Employee();
+    BeanUtils.copyProperties(employeeDto, employee);
+    employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
+    Employee employeeDb = employeeRepository.save(employee);
 
-        var employeeDtoReturn = new EmployeeDto();
-        BeanUtils.copyProperties(employeeDb, employeeDtoReturn);
-        return employeeDtoReturn;
+    var employeeDtoReturn = new EmployeeDto();
+    BeanUtils.copyProperties(employeeDb, employeeDtoReturn);
+    return employeeDtoReturn;
+  }
+
+  public EmployeeDto updateEmployee(String id, EmployeeDto employeeDto) {
+    Optional<Employee> employeeOptional = employeeRepository.findById(id);
+    if (employeeOptional.isEmpty()) {
+      throw new NotFoundException(String.format("Employee not found with id [%s]", id));
     }
+    var ref = new Object() {
+      Employee updatedEmployee;
+    };
+    employeeOptional.ifPresent(employee -> {
+      BeanUtils.copyProperties(employeeDto, employee);
+      employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
+      ref.updatedEmployee = employeeRepository.save(employee);
+    });
+    BeanUtils.copyProperties(ref.updatedEmployee, employeeDto);
+    return employeeDto;
+  }
 
-    public EmployeeDto updateEmployee(String id, EmployeeDto employeeDto) {
-        Optional<Employee> employeeOptional = employeeRepository.findById(id);
-        if(employeeOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Employee not found with id [%s]", id));
-        }
-        var ref = new Object() {
-            Employee updatedEmployee;
-        };
-        employeeOptional.ifPresent(employee -> {
-            BeanUtils.copyProperties(employeeDto, employee);
-            employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
-            ref.updatedEmployee = employeeRepository.save(employee);
-        });
-        BeanUtils.copyProperties(ref.updatedEmployee,employeeDto);
-        return employeeDto;
+  public void disableEmployee(String id) {
+    Optional<Employee> employeeOptional = employeeRepository.findById(id);
+    if (employeeOptional.isEmpty()) {
+      throw new NotFoundException(String.format("Employee not found with id [%s]", id));
     }
+    employeeOptional.ifPresent(employee -> {
+      employee.setEnabled(false);
+      employeeRepository.save(employee);
+    });
+  }
 
-    public void disableEmployee(String id) {
-        Optional<Employee> employeeOptional = employeeRepository.findById(id);
-        if(employeeOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Employee not found with id [%s]", id));
-        }
-        employeeOptional.ifPresent(employee -> {
-            employee.setEnabled(false);
-            employeeRepository.save(employee);
-        });
-    }
+  public EmployeeDto getEmployeeById(String id) {
+    Employee employee = employeeRepository.findById(id).orElseThrow(
+      () -> new NotFoundException(String.format("Employee not found with id [%s]", id)));
 
-    public EmployeeDto getEmployeeById(String id){
-        Employee employee = employeeRepository.findById(id).orElseThrow(
-            ()->new NotFoundException(String.format("Employee not found with id [%s]", id)));
+    var employeeDto = new EmployeeDto();
+    BeanUtils.copyProperties(employee, employeeDto);
+    return employeeDto;
+  }
 
+  public Page<EmployeeDto> getAllEmployeePage(EmployeeSearchDto employeeSearchDto) {
+    Predicate predicate = EmployeePredicateService.getEmployeeSearchPredicate(employeeSearchDto);
+    Pageable pageable = PageRequest.of(employeeSearchDto.getPage(), employeeSearchDto.getSize());
+    final QEmployee qEmployee = QEmployee.employee;
+    final JPAQuery<Employee> query = new JPAQuery<>(entityManager);
+    query.from(qEmployee)
+      .orderBy(qEmployee.createdDate.desc())
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset());
+    List<Employee> employeeList = query.fetch();
+
+    List<EmployeeDto> employeeDtoList = employeeList.stream()
+      .map(employee -> {
         var employeeDto = new EmployeeDto();
         BeanUtils.copyProperties(employee, employeeDto);
         return employeeDto;
-    }
+      }).collect(Collectors.toList());
+    return new PageImpl<>(employeeDtoList, pageable, query.stream().count());
+  }
 
-    public Page<EmployeeDto> getAllEmployeePage(EmployeeSearchDto employeeSearchDto) {
-        final QEmployee qEmployee = QEmployee.employee;
-        BooleanBuilder whereCondition = new BooleanBuilder();
-        if (!StringUtils.isEmpty(employeeSearchDto.getSearchTerm())) {
-            whereCondition.or(qEmployee.id.eq(employeeSearchDto.getSearchTerm()));
-            whereCondition.or(qEmployee.fullName.eq(employeeSearchDto.getSearchTerm()));
-            whereCondition.or(qEmployee.firstName.eq(employeeSearchDto.getSearchTerm()));
-            whereCondition.or(qEmployee.lastName.eq(employeeSearchDto.getSearchTerm()));
-        }
-        Pageable pageable = PageRequest.of(employeeSearchDto.getPage(), employeeSearchDto.getSize());
-        final JPAQuery<Employee> query = new JPAQuery<>(entityManager);
-        query.from(qEmployee)
-            .orderBy(qEmployee.id.desc())
-            .where(whereCondition.and(qEmployee.enabled.eq(true)))
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset());
-        List<Employee> employeeList = query.fetch();
+  public Page<EmployeeDto> getAllEmployeeList() {
+    List<EmployeeDto> employeeDtoList = employeeRepository.findAll().stream()
+      .filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
+      .map(employee -> {
+        var employeeDto = new EmployeeDto();
+        BeanUtils.copyProperties(employee, employeeDto);
+        return employeeDto;
+      }).collect(Collectors.toList());
+    return new PageImpl<>(employeeDtoList);
+  }
 
-        List<EmployeeDto> employeeDtoList = employeeList.stream()
-            .map(employee -> {
-                var employeeDto = new EmployeeDto();
-                BeanUtils.copyProperties(employee, employeeDto);
-                return employeeDto;
-            }).collect(Collectors.toList());
-        return new PageImpl<>(employeeDtoList, pageable, query.stream().count()) ;
-    }
+  public List<EmployeeDto> getAllEmployeeByRoomId(String employeeType, String roomId) {
+    entityValidationService.validateRoom(roomId);
+    final QEmployeeRoom er = QEmployeeRoom.employeeRoom;
+    final QEmployee emp = QEmployee.employee;
+    final JPAQuery<EmployeeRoom> query = new JPAQuery<>(entityManager);
 
-    public Page<EmployeeDto> getAllEmployeeList() {
-        List<EmployeeDto> employeeDtoList = employeeRepository.findAll().stream()
-            .filter(o-> Objects.requireNonNullElse(o.getEnabled(), true))
-            .map(employee -> {
-                var employeeDto = new EmployeeDto();
-                BeanUtils.copyProperties(employee, employeeDto);
-                return employeeDto;
-            }).collect(Collectors.toList());
-        return new PageImpl<>(employeeDtoList);
-    }
+    return query.from(er)
+      .leftJoin(er.employee, emp)
+      .where(
+        er.enabled.eq(true)
+          .and(er.roomId.eq(roomId))
+          .and(er.employee.employeeTypeEnumKey.eq(EmployeeTypeEnum.valueOf(employeeType)))
+      )
+      .fetch()
+      .stream()
+      .map(employeeRoom -> {
+        var employeeDto = new EmployeeDto();
+        BeanUtils.copyProperties(employeeRoom.getEmployee(), employeeDto);
+        return employeeDto;
+      }).collect(Collectors.toList());
+  }
 
-    public List<EmployeeDto> getAllEmployeeByRoomId(String employeeType, String roomId) {
-        entityValidationService.validateRoom(roomId);
-        final QEmployeeRoom er = QEmployeeRoom.employeeRoom;
-        final QEmployee emp = QEmployee.employee;
-        final JPAQuery<EmployeeRoom> query = new JPAQuery<>(entityManager);
 
-        return query.from(er)
-            .leftJoin(er.employee, emp)
-            .where(
-                er.enabled.eq(true)
-                    .and(er.roomId.eq(roomId))
-                    .and(er.employee.employeeTypeEnumKey.eq(EmployeeTypeEnum.valueOf(employeeType)))
-            )
-            .fetch()
-            .stream()
-            .map(employeeRoom -> {
-                var employeeDto = new EmployeeDto();
-                BeanUtils.copyProperties(employeeRoom.getEmployee(), employeeDto);
-                return employeeDto;
-            }).collect(Collectors.toList());
-    }
+  public List<EnumDto> getEmployeeTypeEnumList() {
+    return EmployeeTypeEnum.getEnumListWithKeyAndValue().stream()
+      .map(le -> new EnumDto()
+        .setEnumKey(le.getValue0())
+        .setEnumValue(le.getValue1())
+      )
+      .collect(Collectors.toList());
+  }
 
 
 /*    public EmployeeDto getEmployeeDto(Employee employee){

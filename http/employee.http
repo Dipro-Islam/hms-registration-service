@@ -147,6 +147,7 @@ Authorization: Bearer {{access_token}}
 
 {
   "searchTerm": "",
+  "employeeTypeEnumKey": "DOCTOR",
   "page": 0,
   "size": 10
 }
@@ -158,9 +159,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "searchTerm": "",
-  "page": null,
-  "size": null
+
 }
 ####
 
@@ -169,3 +168,9 @@ GET http://localhost:9014/api/v1/registration/employee/employeeType/DOCTOR/room/
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 ####
+
+
+### patientTypeList
+GET http://localhost:9014/api/v1/registration/employee/employeeTypeList
+Content-Type: application/json
+Authorization: Bearer {{access_token}}

@@ -3,7 +3,6 @@ package co.egen.somch.registration.enums;
 import co.egen.somch.common.exception.InvalidEnumKeyException;
 import co.egen.somch.common.exception.InvalidEnumValueException;
 import org.javatuples.Pair;
-import org.javatuples.Quartet;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -16,7 +15,7 @@ public enum LookupEnum {
 	MARITAL("marital status"),
 	REG_TYPE("registration type"),
 	PATIENT_TYPE("patient type"),
-	EMPLOYEE_TYPE("employee type"),
+	//EMPLOYEE_TYPE("employee type"),
 	HR_TYPE("HR type"),
 	NATIONALITY("nationality"),
 	RELIGION("religion"),
