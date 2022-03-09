@@ -1,6 +1,11 @@
 package co.egen.somch.registration.enums;
 
 
+import org.javatuples.Pair;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public enum EmployeeTypeEnum {
 
 	ADMIN("Admin"),
@@ -19,4 +24,11 @@ public enum EmployeeTypeEnum {
 		return value;
 	}
 
+  public static List<Pair<String, String>> getEnumListWithKeyAndValue() {
+    List<Pair<String, String>> list = new ArrayList<>();
+    for (EmployeeTypeEnum item : EmployeeTypeEnum.values()) {
+      list.add(new Pair<>(item.toString(),item.getValue()));
+    }
+    return list;
+  }
 }

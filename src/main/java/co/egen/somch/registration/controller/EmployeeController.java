@@ -5,6 +5,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.dto.EmployeeDto;
+import co.egen.somch.registration.dto.EnumDto;
 import co.egen.somch.registration.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -115,6 +116,17 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
+
+  @GetMapping("/employeeTypeList")
+  public ResponseEntity<ApiResponse<List<EnumDto>>> getEmployeeTypeEnumList() {
+    try {
+      return responseFactory.getResponse(employeeService.getEmployeeTypeEnumList());
+    } catch (Exception e) {
+      log.error("Error in EmployeeTypeEnumList enum {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
 
     /*@PostMapping("/setup/employee-profile-image")
     @PreAuthorize("hasRole('ROLE_VIEW_EMPLOYEE')")
