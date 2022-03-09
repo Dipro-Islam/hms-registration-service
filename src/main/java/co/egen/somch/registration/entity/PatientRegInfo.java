@@ -72,21 +72,21 @@ public class PatientRegInfo extends Auditable {
     private PatientTypeEnum patientTypeEnumKey;
 
     @Column(name = "patient_Type_Enum_Value", nullable = false)
-    private PatientTypeEnum patientTypeEnumValue;
+    private String patientTypeEnumValue;
 
     @Column(name = "registration_type_enum_key", nullable = false)
     @Enumerated(EnumType.STRING)
     private RegistrationTypeEnum registrationTypeEnumKey;
 
     @Column(name = "registration_type_enum_value", nullable = false)
-    private RegistrationTypeEnum registrationTypeEnumValue;
+    private String registrationTypeEnumValue;
 
     @Column(name = "patient_relation_type_enum_key", nullable = false)
     @Enumerated(EnumType.STRING)
     private PatientRelationTypeEnum patientRelationTypeEnumKey;
 
     @Column(name = "patient_relation_type_enum_value", nullable = false)
-    private PatientRelationTypeEnum patientRelationTypeEnumValue;
+    private String patientRelationTypeEnumValue;
 
     @Column(name = "nationality_id")
     private String nationalityId;

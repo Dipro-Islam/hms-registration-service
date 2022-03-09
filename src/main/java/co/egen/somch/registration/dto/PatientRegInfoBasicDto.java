@@ -53,12 +53,12 @@ public class PatientRegInfoBasicDto {
   @NotNull
   @Enumerated(EnumType.STRING)
   private PatientTypeEnum patientTypeEnumKey;
-  private PatientTypeEnum patientTypeEnumValue;
+  private String patientTypeEnumValue;
 
   @NotNull
   @Enumerated(EnumType.STRING)
   private RegistrationTypeEnum registrationTypeEnumKey;
-  private RegistrationTypeEnum registrationTypeEnumValue;
+  private String registrationTypeEnumValue;
 
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
   @JsonFormat(pattern = "yyyy-MM-dd")
@@ -69,8 +69,6 @@ public class PatientRegInfoBasicDto {
   @NotNull
   @Enumerated(EnumType.STRING)
   private PatientRelationTypeEnum patientRelationTypeEnumKey;
-
-  @NotBlank(message = "Relation name must not be blank")
-  private PatientRelationTypeEnum patientRelationTypeEnumValue;
+  private String patientRelationTypeEnumValue;
 
 }
