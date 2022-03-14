@@ -191,7 +191,12 @@ public class Employee extends Auditable {
 
     @OneToMany(mappedBy = "employee",fetch = FetchType.LAZY)
     private List<EmployeeRoom> employeeRoomList;
-
+    
+    @Column( name = "menuWithApiDtoJson" )
+    @Lob
+    private String menuWithApiDtoJson;
+    
+    
     public Employee(String id) {
         this.id = id;
     }

@@ -27,7 +27,11 @@ public class Department extends Auditable {
   @NotBlank
   @Column(name = "name")
   private String name;
-
+  
+  private Boolean opd;
+  
+  private Boolean ipd;
+  
   @OneToMany(mappedBy = "department", fetch = FetchType.LAZY)
   private List<EmployeeDepartment> employeeDepartmentList;
 

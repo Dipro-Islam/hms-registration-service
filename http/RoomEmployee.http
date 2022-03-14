@@ -1,16 +1,12 @@
 
 ###
-POST http://localhost:9014/api/v1/registration/department-employee-room/search
+POST http://localhost:9014/api/v1/registration/room-employee/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "departmentId": "",
-  "employeeId": "",
-  "employeeType": "",
-  "roomId": "",
   "page": 0,
-  "size": 10
+  "size": 100
 }
 ####
 

@@ -3,9 +3,9 @@ package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.controller.request_dto.DepartmentEmployeeRoomSearchDto;
-import co.egen.somch.registration.dto.projection.DepartmentEmployeeRoomProjection;
-import co.egen.somch.registration.service.DepartmentEmployeeRoomProjectionService;
+import co.egen.somch.registration.controller.request_dto.RoomEmployeeSearchDto;
+import co.egen.somch.registration.dto.projection.RoomEmployeeProjection;
+import co.egen.somch.registration.service.RoomEmployeeProjectionService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -17,23 +17,24 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Objects;
-
 @RestController
-@RequestMapping(path = "/department-employee-room", produces = {"application/json"})
+@RequestMapping(path = "/department-room-employee", produces = {"application/json"})
 @Slf4j
 @AllArgsConstructor
-@Tag(name ="DepartmentEmployeeRoomProjectionController", description="DepartmentEmployeeRoomProjectionController description")
-public class DepartmentEmployeeRoomProjectionController {
+@Tag(name ="RoomEmployeeProjectionController", description="RoomEmployeeProjectionController description")
+public class RoomEmployeeProjectionController {
 
   private final ApiResponseEntityFactory responseFactory;
-  private final DepartmentEmployeeRoomProjectionService derProjectionService;
+  private final RoomEmployeeProjectionService derProjectionService;
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<DepartmentEmployeeRoomProjection>>> getDepartmentEmployeeRoomSearch(
-    @RequestBody DepartmentEmployeeRoomSearchDto derSearchDto) {
-    try {
+  public ResponseEntity<ApiResponse<Page<RoomEmployeeProjection>>> getDepartmentRoomEmployeeSearch(
+    @RequestBody RoomEmployeeSearchDto derSearchDto) {
+    
+    return responseFactory.getResponse(derProjectionService.getDepartmentEmployeeRoomSearchPage(derSearchDto));
+  
+    /*try {
       if(Objects.nonNull(derSearchDto.getPage())) {
         return responseFactory.getResponse(derProjectionService.getDepartmentEmployeeRoomSearchPage(derSearchDto));
       } else {
@@ -42,7 +43,7 @@ public class DepartmentEmployeeRoomProjectionController {
     } catch (Exception e) {
       log.error("Error in getting active room list {}", e.getMessage());
       return responseFactory.errorResponse("Error");
-    }
+    }*/
   }
 
 
