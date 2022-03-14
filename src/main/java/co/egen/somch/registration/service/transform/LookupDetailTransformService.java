@@ -5,6 +5,7 @@ import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.entity.LookupDetail;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.DoubleStream;
@@ -46,6 +47,7 @@ public class LookupDetailTransformService {
 			lookupDetailList.stream()
 				.filter(l -> l.getLookupDetailEnumKey().equals(key))
 				.map(l -> mapLookupDetailDto(l, new LookupDetailDto()))
+        //.sorted(Comparator.comparing(LookupDetailDto::getSerialNo))
 				.collect(Collectors.toList()));
 		
 		return lookupDetailByLookupEnumResponse;

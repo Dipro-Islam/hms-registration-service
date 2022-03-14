@@ -6,7 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public enum RegistrationTypeEnum {
-	
+  //todo: if update this please update the value in Frontend enum as well
+
 	WALK_IN("walk-in"),
 	KIOSK("kiosk"),
 	ONLINE("online"),
