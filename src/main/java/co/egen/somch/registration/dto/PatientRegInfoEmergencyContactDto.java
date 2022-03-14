@@ -13,6 +13,6 @@ public class PatientRegInfoEmergencyContactDto {
     private String contactName;
     private String phoneNumber;
     private PatientRelationTypeEnum emergencyContractRelationshipEnumKey;
-    private PatientRelationTypeEnum emergencyContractRelationshipEnumValue;
+    private String emergencyContractRelationshipEnumValue;
     private String address;
 }

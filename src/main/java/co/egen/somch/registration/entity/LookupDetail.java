@@ -25,7 +25,7 @@ public class LookupDetail extends Auditable {
     private String description;
     
     @Column(name = "parent_id")
-    private Long parentId;
+    private String parentId;
 
     @Column(name = "serial_no")
     private Integer serialNo;

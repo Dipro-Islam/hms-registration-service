@@ -101,7 +101,7 @@ public class PatientRegInfoTransformService {
     patientRegInfoEmergencyContactDto.setContactName(patientRegInfo.getEmergencyContractName());
     patientRegInfoEmergencyContactDto.setPhoneNumber(patientRegInfo.getEmergencyContractPhoneNumber());
     patientRegInfoEmergencyContactDto.setEmergencyContractRelationshipEnumKey(patientRegInfo.getEmergencyContractRelationshipEnumKey());
-    patientRegInfoEmergencyContactDto.setEmergencyContractRelationshipEnumValue(patientRegInfo.getEmergencyContractRelationshipEnumValue());
+    patientRegInfoEmergencyContactDto.setEmergencyContractRelationshipEnumValue(patientRegInfo.getEmergencyContractRelationshipEnumKey()!= null ? patientRegInfo.getEmergencyContractRelationshipEnumKey().getValue(): null);
     patientRegInfoEmergencyContactDto.setAddress(patientRegInfo.getEmergencyContractAddress());
 
     return patientRegInfoDto
@@ -187,9 +187,8 @@ public class PatientRegInfoTransformService {
       if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoEmergencyContactDto())) {
         patientRegInfo.setEmergencyContractName(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getContactName());
         patientRegInfo.setEmergencyContractPhoneNumber(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getPhoneNumber());
-        //patientRegInfo.setEmergencyContractRelationship(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getRelationship());
         patientRegInfo.setEmergencyContractRelationshipEnumKey(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getEmergencyContractRelationshipEnumKey());
-        patientRegInfo.setEmergencyContractRelationshipEnumValue(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getEmergencyContractRelationshipEnumValue());
+        patientRegInfo.setEmergencyContractRelationshipEnumValue(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getEmergencyContractRelationshipEnumKey().getValue());
         patientRegInfo.setEmergencyContractAddress(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getAddress());
       }
 

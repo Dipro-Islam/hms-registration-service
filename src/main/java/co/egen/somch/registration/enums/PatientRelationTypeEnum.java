@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public enum PatientRelationTypeEnum {
+  //todo: if update this please update the value in Frontend enum as well
 
 	SELF("Self"),
 	FATHER("Father"),
@@ -29,6 +30,7 @@ public enum PatientRelationTypeEnum {
   MOTHER_IN_LAW("Mother in law"),
   BROTHER_IN_LAW("Brother in law"),
   FRIEND("Friend"),
+  NEIGHBOUR("Neighbour"),
   OTHER("Other");
 
 	private final String value;
