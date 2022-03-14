@@ -9,7 +9,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public enum LookupEnum {
-	
+	//todo: if update this please update the value in Frontend enum as well
+
 	GENDER("gender"),
 	BLOOD_GROUP("blood group"),
 	MARITAL("marital status"),

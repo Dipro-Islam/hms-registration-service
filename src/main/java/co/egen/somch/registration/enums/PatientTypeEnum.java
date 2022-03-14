@@ -6,7 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public enum PatientTypeEnum {
-	
+  //todo: if update this please update the value in Frontend enum as well
+
 	GENERAL("general"),
 	VIP("V.I.P."),
 	FREEDOM_FIGHTER("freedom fighter"),

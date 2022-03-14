@@ -180,7 +180,7 @@ public class PatientRegInfo extends Auditable {
     private PatientRelationTypeEnum emergencyContractRelationshipEnumKey;
 
     @Column(name = "emergency_contract_relationship_enum_value")
-    private PatientRelationTypeEnum emergencyContractRelationshipEnumValue;
+    private String emergencyContractRelationshipEnumValue;
 
     @Column(name = "emergency_contract_address")
     private String emergencyContractAddress;
