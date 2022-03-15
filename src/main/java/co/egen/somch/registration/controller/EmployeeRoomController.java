@@ -57,8 +57,8 @@ public class EmployeeRoomController {
         @PathVariable String id,
         @Valid @RequestBody EmployeeRoomDto employeeRoomDto) {
         try {
-            log.info("update user room info with user id [{}] and room id [{}]",
-                employeeRoomDto.getEmployee().getId(), employeeRoomDto.getRoom().getId());
+//            log.info("update user room info with user id [{}] and room id [{}]",
+//                employeeRoomDto.getEmployee().getId(), employeeRoomDto.getRoom().getId());
             EmployeeRoomDto savedEmployeeRoomDto = employeeRoomService.update(id, employeeRoomDto);
 
             //todo: update room attribute in keyclock
