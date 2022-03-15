@@ -50,8 +50,8 @@ public class EmployeeRoomService {
     var ref = new Object() {
       EmployeeRoom updatedEmployeeRoom;
     };
-    Employee employee = entityValidationService.validateEmployee(employeeRoomDto.getEmployee().getId());
-    Room room = entityValidationService.validateRoom(employeeRoomDto.getRoom().getId());
+    Employee employee = entityValidationService.validateEmployee(employeeRoomDto.getEmployeeId());
+    Room room = entityValidationService.validateRoom(employeeRoomDto.getRoomId());
     employeeRoomOptional.ifPresent(employeeRoom -> {
       employeeRoom.setEmployee(employee);
       employeeRoom.setRoom(room);
