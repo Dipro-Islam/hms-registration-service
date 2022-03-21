@@ -24,12 +24,24 @@ public class Department extends Auditable {
   @Column(name = "department_parent_id")
   private String departmentParentId;
 
+  @Column(name = "report_header")
+  private String reportHeader;
+
+  @Column(name = "department_head")
+  private String departmentHead;
+
   @NotBlank
   @Column(name = "name")
   private String name;
   
-  private Boolean opd;
-  
+  private Boolean clinical;
+  private Boolean dental;
+  private Boolean medical;
+  private Boolean pathology;
+  private Boolean radiology;
+  private Boolean defaultInd;
+  private Boolean eye;
+  private Boolean dispensary;
   private Boolean ipd;
   
   @OneToMany(mappedBy = "department", fetch = FetchType.LAZY)

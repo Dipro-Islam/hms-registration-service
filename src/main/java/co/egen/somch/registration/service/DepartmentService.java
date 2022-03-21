@@ -48,11 +48,22 @@ public class DepartmentService {
         var ref = new Object() {
             Department updatedDepartment;
         };
-        departmentOptional.ifPresent(deptUpdate -> {
-            deptUpdate.setDepartmentParentId(Optional.ofNullable(departmentDto.getDepartmentParentId()).orElse(null));
-            deptUpdate.setName(departmentDto.getName());
-            deptUpdate.setEnabled(departmentDto.getEnabled());
-            ref.updatedDepartment = departmentRepository.save(deptUpdate);
+        departmentOptional.ifPresent(department -> {
+            department.setDepartmentParentId(Optional.ofNullable(departmentDto.getDepartmentParentId()).orElse(null));
+            department.setName(departmentDto.getName());
+            department.setReportHeader(departmentDto.getReportHeader());
+            department.setDepartmentHead(departmentDto.getDepartmentHead());
+            department.setClinical(departmentDto.getClinical());
+            department.setDental(departmentDto.getDental());
+            department.setMedical(departmentDto.getMedical());
+            department.setPathology(departmentDto.getPathology());
+            department.setRadiology(departmentDto.getRadiology());
+            department.setDefaultInd(departmentDto.getDefaultInd());
+            department.setEye(departmentDto.getEye());
+            department.setDispensary(departmentDto.getDispensary());
+            department.setIpd(departmentDto.getIpd());
+            department.setEnabled(true);
+            ref.updatedDepartment = departmentRepository.save(department);
         });
         return DepartmentTransformService.mapDepartmentDto(ref.updatedDepartment,new DepartmentDto());
     }
