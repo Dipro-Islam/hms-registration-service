@@ -4,20 +4,42 @@ import co.egen.somch.registration.dto.DepartmentDto;
 import co.egen.somch.registration.entity.Department;
 
 public class DepartmentTransformService {
-	
-	
-	public static DepartmentDto mapDepartmentDto(Department department,DepartmentDto departmentDto){
-		return departmentDto
-			.setId(department.getId())
-			.setName(department.getName())
-			.setDepartmentParentId(department.getDepartmentParentId())
-			.setEnabled(department.getEnabled());
-	}
-	
-	public static Department mapDepartment(Department department,DepartmentDto departmentDto){
-		return department
-			.setId(departmentDto.getId())
-			.setName(departmentDto.getName())
-			.setDepartmentParentId(departmentDto.getDepartmentParentId());
-	}
+
+
+    public static DepartmentDto mapDepartmentDto(Department department, DepartmentDto departmentDto) {
+        return departmentDto
+                .setId(department.getId())
+                .setName(department.getName())
+                .setDepartmentHead(department.getDepartmentHead())
+                .setReportHeader(department.getReportHeader())
+                .setDepartmentParentId(department.getDepartmentParentId())
+                .setClinical(department.getClinical())
+                .setDental(department.getDental())
+                .setMedical(department.getMedical())
+                .setPathology(department.getPathology())
+                .setRadiology(department.getRadiology())
+                .setDefaultInd(department.getDefaultInd())
+                .setEye(department.getEye())
+                .setDispensary(department.getDispensary())
+                .setIpd(department.getIpd())
+                .setEnabled(department.getEnabled());
+    }
+
+    public static Department mapDepartment(Department department, DepartmentDto departmentDto) {
+        return department
+                .setId(departmentDto.getId())
+                .setName(departmentDto.getName())
+                .setClinical(departmentDto.getClinical() == null ? false : true)
+                .setDental(departmentDto.getDental() == null ? false : true)
+                .setMedical(departmentDto.getMedical() == null ? false : true)
+                .setPathology(departmentDto.getPathology() == null ? false : true)
+                .setRadiology(departmentDto.getRadiology() == null ? false : true)
+                .setDefaultInd(departmentDto.getDefaultInd() == null ? false : true)
+                .setEye(departmentDto.getEye() == null ? false : true)
+                .setDispensary(departmentDto.getDispensary() == null ? false : true)
+                .setIpd(departmentDto.getIpd() == null ? false : true)
+                .setDepartmentHead(departmentDto.getDepartmentHead())
+                .setReportHeader(departmentDto.getReportHeader())
+                .setDepartmentParentId(departmentDto.getDepartmentParentId());
+    }
 }
