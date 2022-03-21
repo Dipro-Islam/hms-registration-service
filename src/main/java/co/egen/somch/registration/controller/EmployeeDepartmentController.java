@@ -24,62 +24,59 @@ import java.util.Objects;
 @Slf4j
 @RequiredArgsConstructor
 public class EmployeeDepartmentController {
-    
-  private final EmployeeDepartmentService employeeDepartmentService;
-  private final ApiResponseEntityFactory responseFactory;
-  private final AuthorizationServiceProxyImpl authorizationServiceProxyImpl;
+
+    private final EmployeeDepartmentService employeeDepartmentService;
+    private final ApiResponseEntityFactory responseFactory;
+    private final AuthorizationServiceProxyImpl authorizationServiceProxyImpl;
 
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<EmployeeDepartmentDto>> save(@Valid @RequestBody EmployeeDepartmentDto employeeDepartmentDto) {
         try {
-          log.info("Saving employee department info with employee id [{}] and department id [{}]",
-            employeeDepartmentDto.getEmployee().getId(), employeeDepartmentDto.getDepartment().getId());
+//          log.info("Saving employee department info with employee id [{}] and department id [{}]",
+//            employeeDepartmentDto.getEmployee().getId(), employeeDepartmentDto.getDepartment().getId());
             return responseFactory.saveResponse(
-                "employee department save success",
-                employeeDepartmentService.save(employeeDepartmentDto));
+                    "employee department save success",
+                    employeeDepartmentService.save(employeeDepartmentDto));
         } catch (NotFoundException e) {
-          log.warn("{}", e.getMessage());
-          return responseFactory.notFound(e.getMessage());
+            log.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (IllegalArgumentException e) {
-          log.warn("{}", e.getMessage());
-          return responseFactory.badRequest(e.getMessage());
+            log.warn("{}", e.getMessage());
+            return responseFactory.badRequest(e.getMessage());
         } catch (DataIntegrityViolationException e) {
-          log.error("Unique key ConstraintViolationException error {}", e.getMessage());
-          return responseFactory.errorResponse("Save failed. Duplicate value found");
+            log.error("Unique key ConstraintViolationException error {}", e.getMessage());
+            return responseFactory.errorResponse("Save failed. Duplicate value found");
         } catch (Exception e) {
             log.error("Error in Employee department {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<EmployeeDepartmentDto>> update(
-        @PathVariable("id") String id,
-        @Valid @RequestBody EmployeeDepartmentDto employeeDepartmentDto) {
+            @PathVariable("id") String id,
+            @Valid @RequestBody EmployeeDepartmentDto employeeDepartmentDto) {
         try {
-          log.info("update employee department info with employee id [{}] and department id [{}]",
-            employeeDepartmentDto.getEmployee().getId(), employeeDepartmentDto.getDepartment().getId());
-
             return responseFactory.updateResponse("Successfully Updated",
-              employeeDepartmentService.update(id, employeeDepartmentDto));
+                    employeeDepartmentService.update(id, employeeDepartmentDto));
         } catch (NotFoundException e) {
-          log.warn("{}", e.getMessage());
-          return responseFactory.notFound(e.getMessage());
+            log.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (IllegalArgumentException e) {
-          log.warn("{}", e.getMessage());
-          return responseFactory.badRequest(e.getMessage());
+            log.warn("{}", e.getMessage());
+            return responseFactory.badRequest(e.getMessage());
         } catch (DataIntegrityViolationException e) {
-          log.error("Unique key ConstraintViolationException error {}", e.getMessage());
-          return responseFactory.errorResponse("Update failed. Duplicate value found");
+            log.error("Unique key ConstraintViolationException error {}", e.getMessage());
+            return responseFactory.errorResponse("Update failed. Duplicate value found");
         } catch (Exception e) {
-          e.printStackTrace();
-          log.error("Error in Employee Department {}", e.getMessage());
-          return responseFactory.errorResponse("Error");
+            e.printStackTrace();
+            log.error("Error in Employee Department {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
         }
     }
-    
+
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
@@ -87,43 +84,43 @@ public class EmployeeDepartmentController {
             employeeDepartmentService.disableEmployeeDepartment(id);
             return responseFactory.deleteResponse("Successfully Deleted");
         } catch (NotFoundException e) {
-          log.warn("{}", e.getMessage());
-          return responseFactory.notFound(e.getMessage());
+            log.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-          log.error("Error in employee department delete {}", e.getMessage());
-          return responseFactory.errorResponse("Error");
+            log.error("Error in employee department delete {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
         }
     }
-    
+
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<EmployeeDepartmentProjection>> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(employeeDepartmentService.getEmployeeDepartmentById(id));
         } catch (NotFoundException e) {
-          log.warn("{}", e.getMessage());
-          return responseFactory.notFound(e.getMessage());
+            log.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
-          e.printStackTrace();
-          log.error("Error in getting employee department info by id {}", e.getMessage());
-          return responseFactory.errorResponse("Error");
+            e.printStackTrace();
+            log.error("Error in getting employee department info by id {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
         }
     }
 
 
-  @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> getAllEmployeeRoom(@RequestBody EmployeeDepartmentSearchDto employeeDepartmentSearchDto) {
-    try {
-      if(Objects.nonNull(employeeDepartmentSearchDto.getPage())) {
-        return responseFactory.getResponse(employeeDepartmentService.getAllEmployeeDepartmentPage(employeeDepartmentSearchDto));
-      } else {
-        return responseFactory.getResponse(employeeDepartmentService.getAllEmployeeDepartmentList());
-      }
-    } catch (Exception e) {
-      log.error("Error in EmployeeDepartment search  {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
+    @PostMapping("/search")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> getAllEmployeeRoom(@RequestBody EmployeeDepartmentSearchDto employeeDepartmentSearchDto) {
+        try {
+            if (Objects.nonNull(employeeDepartmentSearchDto.getPage())) {
+                return responseFactory.getResponse(employeeDepartmentService.getAllEmployeeDepartmentPage(employeeDepartmentSearchDto));
+            } else {
+                return responseFactory.getResponse(employeeDepartmentService.getAllEmployeeDepartmentList());
+            }
+        } catch (Exception e) {
+            log.error("Error in EmployeeDepartment search  {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
     }
-  }
 
 
 }
