@@ -31,6 +31,7 @@ public enum LookupEnum {
 	SALUTATION("salutation"),
 	JOB_TYPE("job type"),
 	JOB_TITLE("job title"),
+  PATIENT_OCCUPATION("patient occupation"),
 	
 	CHIEF_COMPLAINT("chief complaint"),
 	ADVICE("advice");

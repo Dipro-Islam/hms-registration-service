@@ -50,8 +50,7 @@ public class PatientRegInfoService {
   private final FileService fileService;
 
   public PatientRegInfoDto saveRegistration(PatientRegInfoDto patientRegInfoDto) {
-    PatientRegInfo patientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(
-      new PatientRegInfo(), patientRegInfoDto);
+    PatientRegInfo patientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(new PatientRegInfo(), patientRegInfoDto);
     patientRegInfo.setEnabled(true);
     patientRegInfo.setPatientRegId(IdGenerator.patientRegIdGenerator());
     patientRegInfo.setRegistrationDate(LocalDate.now());
