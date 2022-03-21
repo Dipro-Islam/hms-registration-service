@@ -14,181 +14,207 @@ import java.time.LocalDate;
 @Entity
 @Data
 @Table(name = "reg_patient_reg_info", uniqueConstraints = {
-        @UniqueConstraint(name = "uk_reg_patient_reg_info_patient_reg_id", columnNames = "patient_reg_id")
+  @UniqueConstraint(name = "uk_reg_patient_reg_info_patient_reg_id", columnNames = "patient_reg_id")
 })
 public class PatientRegInfo extends Auditable {
 
-    @Id
-    @GeneratedValue(generator = "uuid")
-    @GenericGenerator(name = "uuid", strategy = "uuid2")
-    private String id;
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
 
-    @Column(name = "patient_reg_id", nullable = false)
-    private String patientRegId;
+  @Column(name = "patient_reg_id", nullable = false)
+  private String patientRegId;
 
-    @Column(name = "patient_name")
-    private String patientName;
+  @Column(name = "patient_name")
+  private String patientName;
 
-    @Column(name = "registration_date")
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    private LocalDate registrationDate;
+  @Column(name = "registration_date")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  private LocalDate registrationDate;
 
-    @Column(name = "dob")
-    private LocalDate dob;
+  @Column(name = "dob")
+  private LocalDate dob;
 
-    @Column(name = "age_in_day")
-    private Integer ageInDay;
+  @Column(name = "age_in_day")
+  private Integer ageInDay;
 
-    @Column(name = "age_in_month")
-    private Integer ageInMonth;
+  @Column(name = "age_in_month")
+  private Integer ageInMonth;
 
-    @Column(name = "age_in_year")
-    private Integer ageInYear;
+  @Column(name = "age_in_year")
+  private Integer ageInYear;
 
-    @Column(name = "gender_id")
-    private String genderId; //lookup detail
+  @Column(name = "gender_id")
+  private String genderId; //lookup detail
 
-    @Column(name = "gender_name")
-    private String genderName;//lookup detail
+  @Column(name = "gender_name")
+  private String genderName;//lookup detail
 
-    @Column(name = "blood_group_id")
-    private String bloodGroupId;//lookup detail
+  @Column(name = "blood_group_id")
+  private String bloodGroupId;//lookup detail
 
-    @Column(name = "blood_group_name")
-    private String bloodGroupName;//lookup detail
+  @Column(name = "blood_group_name")
+  private String bloodGroupName;//lookup detail
 
-    @Column(name = "national_id")
-    private String nationalId;
+  @Column(name = "marital_status_id")
+  private String maritalStatusId;//lookup detail
 
-    @Column(name = "marital_status_id")
-    private String maritalStatusId;//lookup detail
+  @Column(name = "marital_status_name")
+  private String maritalStatusName;//lookup detail
 
-    @Column(name = "marital_status_name")
-    private String maritalStatusName;//lookup detail
+  @Column(name = "govt_id_type", length = 120)
+  private String govtIdType; //todo need to change to enum
 
-    @Column(name = "patient_Type_Enum_Key", nullable = false)
-    @Enumerated(EnumType.STRING)
-    private PatientTypeEnum patientTypeEnumKey;
+  @Column(name = "patient_Type_Enum_Key", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private PatientTypeEnum patientTypeEnumKey;
 
-    @Column(name = "patient_Type_Enum_Value", nullable = false)
-    private String patientTypeEnumValue;
+  @Column(name = "patient_Type_Enum_Value", nullable = false)
+  private String patientTypeEnumValue;
 
-    @Column(name = "registration_type_enum_key", nullable = false)
-    @Enumerated(EnumType.STRING)
-    private RegistrationTypeEnum registrationTypeEnumKey;
+  @Column(name = "registration_type_enum_key", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private RegistrationTypeEnum registrationTypeEnumKey;
 
-    @Column(name = "registration_type_enum_value", nullable = false)
-    private String registrationTypeEnumValue;
+  @Column(name = "registration_type_enum_value", nullable = false)
+  private String registrationTypeEnumValue;
 
-    @Column(name = "patient_relation_type_enum_key", nullable = false)
-    @Enumerated(EnumType.STRING)
-    private PatientRelationTypeEnum patientRelationTypeEnumKey;
+  @Column(name = "patient_relation_type_enum_key", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private PatientRelationTypeEnum patientRelationTypeEnumKey;
 
-    @Column(name = "patient_relation_type_enum_value", nullable = false)
-    private String patientRelationTypeEnumValue;
+  @Column(name = "patient_relation_type_enum_value", nullable = false)
+  private String patientRelationTypeEnumValue;
 
-    @Column(name = "nationality_id")
-    private String nationalityId;
+  @Column(name = "nationality_id")
+  private String nationalityId;
 
-    @Column(name = "nationality_name")
-    private String nationalityName;
+  @Column(name = "nationality_name")
+  private String nationalityName;
 
-    @Column(name = "religion_id")
-    private String religionId;
+  @Column(name = "religion_id")
+  private String religionId;
 
-    @Column(name = "religion_name")
-    private String religionName;
+  @Column(name = "religion_name")
+  private String religionName;
 
-    @Column(name = "occupation")
-    private String occupation;
+  @Column(name = "occupation_id")
+  private String occupationId;
 
-    @Column(name = "identity_mark")
-    private String identityMark;
+  @Column(name = "occupation_name")
+  private String occupationName;
 
-    @Column(name = "co_name")
-    private String coName;
+  @Column(name = "identity_mark")
+  private String identityMark;
 
-    @Column(name = "co_relationship")
-    private String coRelationship;
+  @Column(name = "co_name")
+  private String coName;
 
-    @Column(name = "phone_number")
-    private String phoneNumber;
+  @Column(name = "co_relationship_enum_key")
+  @Enumerated(EnumType.STRING)
+  private PatientRelationTypeEnum coRelationshipEnumKey;
 
-    @Column(name = "email")
-    private String email;
+  @Column(name = "co_relationship_enum_value")
+  private String coRelationshipEnumValue;
 
-    @Column(name = "passport_no")
-    private String passportNumber;
+  @Column(name = "co_phone_number")
+  private String coPhoneNumber;
 
-    @Column(name = "present_division")
-    private String presentAddressDivision;
+  @Column(name = "phone_number")
+  private String phoneNumber;
 
-    @Column(name = "present_district")
-    private String presentAddressDistrict;
+  @Column(name = "email")
+  private String email;
 
-    @Column(name = "present_upazila")
-    private String presentAddressUpazila;
+  @Column(name = "passport_no")
+  private String passportNumber;
 
-    @Column(name = "present_thana")
-    private String presentAddressThana;
+  @Column(name = "national_id")
+  private String nationalId;
 
-    @Column(name = "present_addr")
-    private String presentAddress;
+  @Column(name = "birth_certificate_no")
+  private String birthCertificateNumber;
 
-    @Column(name = "present_division_lookup_list_pk_no")
-    private Long presentDivisionId;
+  @Column(name = "present_division")
+  private String presentAddressDivision;
 
-    @Column(name = "present_district_lookup_list_pk_no")
-    private Long presentDistrictId;
+  @Column(name = "present_district")
+  private String presentAddressDistrict;
 
-    @Column(name = "present_upazila_lookup_list_pk_no")
-    private Long presentUpazilaId;
+  @Column(name = "present_upazila")
+  private String presentAddressUpazila;
 
-    @Column(name = "permanent_division_lookup_list_pk_no")
-    private Long permanentDivisionId;
+  @Column(name = "present_thana")
+  private String presentAddressThana;
 
-    @Column(name = "permanent_district_lookup_list_pk_no")
-    private Long permanentDistrictId;
+  @Column(name = "present_address")
+  private String presentAddress;
 
-    @Column(name = "permanent_upazila_lookup_list_pk_no")
-    private Long permanentUpazilaId;
+  @Column(name = "present_division_id")
+  private String presentDivisionId;
 
-    @Column(name = "permanent_division")
-    private String permanentAddressDivision;
+  @Column(name = "present_district_id")
+  private String presentDistrictId;
 
-    @Column(name = "permanent_district")
-    private String permanentAddressDistrict;
+  @Column(name = "present_upazila_id")
+  private String presentUpazilaId;
 
-    @Column(name = "permanent_upazila")
-    private String permanentAddressUpazila;
+  @Column(name = "present_thana_id")
+  private String presentThanaId;
 
-    @Column(name = "permanent_thana")
-    private String permanentAddressThana;
 
-    @Column(name = "permanent_addr")
-    private String permanentAddress;
+  @Column(name = "permanent_division_id")
+  private String permanentDivisionId;
 
-    @Column(name = "emergency_contract_name")
-    private String emergencyContractName;
+  @Column(name = "permanent_district_id")
+  private String permanentDistrictId;
 
-    @Column(name = "emergency_contract_phone")
-    private String emergencyContractPhoneNumber;
+  @Column(name = "permanent_upazila_id")
+  private String permanentUpazilaId;
 
-    @Column(name = "emergency_contract_relationship_enum_key")
-    @Enumerated(EnumType.STRING)
-    private PatientRelationTypeEnum emergencyContractRelationshipEnumKey;
+  @Column(name = "permanent_thana_id")
+  private String permanentThanaId;
 
-    @Column(name = "emergency_contract_relationship_enum_value")
-    private String emergencyContractRelationshipEnumValue;
+  @Column(name = "permanent_division")
+  private String permanentAddressDivision;
 
-    @Column(name = "emergency_contract_address")
-    private String emergencyContractAddress;
+  @Column(name = "permanent_district")
+  private String permanentAddressDistrict;
 
-    @Column(name = "profile_image_file_id")
-    private String profileImageFileId;
+  @Column(name = "permanent_upazila")
+  private String permanentAddressUpazila;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "patient_id")
-    private PatientAccount patientAccount;
+  @Column(name = "permanent_thana")
+  private String permanentAddressThana;
+
+  @Column(name = "permanent_address")
+  private String permanentAddress;
+
+  @Column(name = "emergency_contract_name")
+  private String emergencyContractName;
+
+  @Column(name = "emergency_contract_phone")
+  private String emergencyContractPhoneNumber;
+
+  @Column(name = "emergency_contract_relationship_enum_key")
+  @Enumerated(EnumType.STRING)
+  private PatientRelationTypeEnum emergencyContractRelationshipEnumKey;
+
+  @Column(name = "emergency_contract_relationship_enum_value")
+  private String emergencyContractRelationshipEnumValue;
+
+  @Column(name = "emergency_contract_address")
+  private String emergencyContractAddress;
+
+  @Column(name = "profile_image_file_id")
+  private String profileImageFileId;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "patient_account_id", foreignKey = @ForeignKey(name = "fk_reg_patient_reg_info_patient_account_id"))
+  private PatientAccount patientAccount;
+
+  @Column(name = "patient_account_id", insertable = false, updatable = false)
+  private String patientAccountId;
 }

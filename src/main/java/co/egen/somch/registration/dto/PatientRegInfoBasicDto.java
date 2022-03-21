@@ -30,9 +30,9 @@ public class PatientRegInfoBasicDto {
     message = "date of birth must be in format yyyy-MM-dd")
   private String dob;
 
-  @NotNull(message = "age must not be null")
-  @Min(value = 0, message = "can not be less then zero")
-  @Max(value = 150, message = "can not be greater then 150")
+  //@NotNull(message = "age must not be null")
+  //@Min(value = 0, message = "can not be less then zero")
+  //@Max(value = 150, message = "can not be greater then 150")
   private Integer ageInDay;
   private Integer ageInMonth;
   private Integer ageInYear;
@@ -49,6 +49,8 @@ public class PatientRegInfoBasicDto {
 
   private String maritalStatusId;
   private String maritalStatusName;
+
+  private String govtIdType;
 
   @NotNull
   @Enumerated(EnumType.STRING)
