@@ -5,6 +5,7 @@ import co.egen.somch.registration.enums.LookupEnum;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.*;
 import org.springframework.stereotype.Service;
+
 import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -13,21 +14,21 @@ import java.util.stream.Collectors;
 @CacheConfig(cacheNames = "lookupCache")
 public class LookupEnumService {
 
-    private final EntityManager entityManager;
+  private final EntityManager entityManager;
 
-    @Autowired
-    public LookupEnumService(EntityManager entityManager) {
-        this.entityManager = entityManager;
-    }
-    
-    public List<LookupEnumDto> getAllLookupEnum() {
-        return LookupEnum.getEnumListWithKeyAndValue().stream()
-            .map(le -> { return new LookupEnumDto()
-                .setLookupKey(le.getValue0())
-                .setLookupName(le.getValue1());
-            })
-            .collect(Collectors.toList());
-        
-    }
+  @Autowired
+  public LookupEnumService(EntityManager entityManager) {
+    this.entityManager = entityManager;
+  }
+
+  public List<LookupEnumDto> getAllLookupEnum() {
+    return LookupEnum.getEnumListWithKeyAndValueAndParentKey().stream()
+      .map(le -> new LookupEnumDto()
+        .setLookupKey(le.getValue0())
+        .setLookupName(le.getValue1())
+        .setParentKey(le.getValue2())
+      )
+      .collect(Collectors.toList());
+  }
 
 }

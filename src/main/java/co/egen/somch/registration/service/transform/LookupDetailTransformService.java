@@ -3,6 +3,7 @@ package co.egen.somch.registration.service.transform;
 import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
 import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.entity.LookupDetail;
+import co.egen.somch.registration.enums.LookupEnum;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -19,7 +20,7 @@ public class LookupDetailTransformService {
 			.setDescription(lookupDetail.getDescription())
 			.setParentId(lookupDetail.getParentId())
 			.setSerialNo(lookupDetail.getSerialNo())
-			.setLookupDetailEnumKey(lookupDetail.getLookupDetailEnumKey())
+			.setLookupEnumKey(lookupDetail.getLookupEnumKey())
 			.setEnabled(lookupDetail.getEnabled());
 	}
 	
@@ -31,12 +32,12 @@ public class LookupDetailTransformService {
 			.setDescription(lookupDetailDto.getDescription())
 			.setParentId(lookupDetailDto.getParentId())
 			.setSerialNo(lookupDetailDto.getSerialNo())
-			.setLookupDetailEnumKey(lookupDetailDto.getLookupDetailEnumKey());
+			.setLookupEnumKey(lookupDetailDto.getLookupEnumKey());
 	}
 	
 	
 	public static LookupDetailByLookupEnumResponse<LookupDetailDto> mapToLookupDetailByLookupEnumResponse(
-		String key, List<LookupDetail> lookupDetailList) {
+    LookupEnum key, List<LookupDetail> lookupDetailList) {
 		
 		LookupDetailByLookupEnumResponse<LookupDetailDto> lookupDetailByLookupEnumResponse
 			= new LookupDetailByLookupEnumResponse<LookupDetailDto>();
@@ -45,7 +46,7 @@ public class LookupDetailTransformService {
 		
 		lookupDetailByLookupEnumResponse.setList(
 			lookupDetailList.stream()
-				.filter(l -> l.getLookupDetailEnumKey().equals(key))
+				.filter(l -> l.getLookupEnumKey().equals(key))
 				.map(l -> mapLookupDetailDto(l, new LookupDetailDto()))
         //.sorted(Comparator.comparing(LookupDetailDto::getSerialNo))
 				.collect(Collectors.toList()));

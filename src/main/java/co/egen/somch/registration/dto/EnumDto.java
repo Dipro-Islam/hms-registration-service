@@ -16,5 +16,6 @@ public class EnumDto {
 	@NotEmpty
 	private String enumKey;
 	private String enumValue;
-	
+	private String parentKey;
+
 }

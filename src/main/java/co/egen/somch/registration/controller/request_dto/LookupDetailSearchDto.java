@@ -1,5 +1,6 @@
 package co.egen.somch.registration.controller.request_dto;
 
+import co.egen.somch.registration.enums.LookupEnum;
 import lombok.Data;
 
 import java.util.List;
@@ -9,7 +10,7 @@ public class LookupDetailSearchDto {
 	
 	private String searchTerm;
 	
-	private List<String> lookupEnumKeyList;
+	private List<LookupEnum> lookupEnumKeyList;
 	private Integer page;
 	private Integer size = 10;
 }

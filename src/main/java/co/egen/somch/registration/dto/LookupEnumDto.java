@@ -16,5 +16,7 @@ public class LookupEnumDto {
 	
 	@NotEmpty
 	private String lookupName;
+
+  private String parentKey;
 	
 }
