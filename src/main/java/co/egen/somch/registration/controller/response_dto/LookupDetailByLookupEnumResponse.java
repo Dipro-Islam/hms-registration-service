@@ -1,5 +1,6 @@
 package co.egen.somch.registration.controller.response_dto;
 
+import co.egen.somch.registration.enums.LookupEnum;
 import lombok.Data;
 
 import java.util.List;
@@ -8,7 +9,7 @@ import java.util.List;
 public class LookupDetailByLookupEnumResponse<T> {
 	
 	// GENDER
-	private String key;
+	private LookupEnum key;
 	
 	// [{id:1, name:"male"},{id:2, name:"female"}]
 	private List<T> list;

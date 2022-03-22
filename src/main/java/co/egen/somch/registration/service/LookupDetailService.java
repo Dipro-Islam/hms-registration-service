@@ -40,20 +40,14 @@ public class LookupDetailService {
     private final EntityValidationService entityValidationService;
     
     public LookupDetailDto save(LookupDetailDto lookupDetailDto) {
-        LookupEnum.isValidKey(lookupDetailDto.getLookupDetailEnumKey());
-        lookupDetailDto.setLookupDetailEnumValue(
-            LookupEnum.getEnumByKey(lookupDetailDto.getLookupDetailEnumKey()).getValue());
         LookupDetail lookupDetail = LookupDetailTransformService.mapLookupDetail(new LookupDetail(), lookupDetailDto);
         LookupDetail savedLookupDetail = lookupDetailRepository.save(lookupDetail);
         return LookupDetailTransformService.mapLookupDetailDto(savedLookupDetail, new LookupDetailDto());
     }
     
     public LookupDetailDto update(String id, LookupDetailDto lookupDetailDto) {
-        LookupEnum.isValidKey(lookupDetailDto.getLookupDetailEnumKey());
+
         LookupDetail lookupDetail = entityValidationService.validateLookupDetail(id);
-        lookupDetail.setLookupDetailEnumValue(
-            LookupEnum.getEnumByKey(lookupDetailDto.getLookupDetailEnumKey()).getValue());
-        
         lookupDetail.setName(lookupDetailDto.getName());
         return LookupDetailTransformService.mapLookupDetailDto(
             lookupDetailRepository.save(lookupDetail),new LookupDetailDto());
@@ -73,7 +67,7 @@ public class LookupDetailService {
 
     public List<LookupDetailByLookupEnumResponse<LookupDetailDto>> getAllLookupDetailPageByEnumKeyList(LookupDetailSearchDto lookupDetailSearchDto) {
         
-        List<LookupDetail> lookupDetailList =lookupDetailRepository.findByLookupDetailEnumKeyIn(
+        List<LookupDetail> lookupDetailList =lookupDetailRepository.findByLookupEnumKeyIn(
             lookupDetailSearchDto.getLookupEnumKeyList());
         
         return lookupDetailSearchDto.getLookupEnumKeyList()

@@ -1,5 +1,7 @@
 package co.egen.somch.registration.entity;
 
+import co.egen.somch.registration.enums.LookupEnum;
+import co.egen.somch.registration.enums.StatusEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
@@ -13,33 +15,39 @@ import javax.persistence.*;
 @Accessors(chain = true)
 public class LookupDetail extends Auditable {
 
-    @Id
-    @GeneratedValue(generator="uuid")
-    @GenericGenerator(name = "uuid", strategy = "uuid2")
-    private String id;
-    
-    @Column(name = "name")
-    private String name;
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
 
-    @Column(name = "description")
-    private String description;
-    
-    @Column(name = "parent_id")
-    private String parentId;
+  @Column(name = "name")
+  private String name;
 
-    @Column(name = "serial_no")
-    private Integer serialNo;
-    
-    @Column(name = "lookup_detail_enum_key")
-    private String lookupDetailEnumKey;
-    
-    @Column(name = "lookup_detail_enum_value")
-    private String lookupDetailEnumValue;
-    
-    @Column(name = "lookup_detail_status_key")
-    private String statusEnumKey;
-    
-    @Column(name = "lookup_detail_status_value")
-    private String statusEnumValue;
-    
+  @Column(name = "description")
+  private String description;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "parent_id", foreignKey = @ForeignKey(name = "fk_reg_lookup_detail_parent_id"))
+  private LookupDetail parentLookupDetail;
+
+  @Column(name = "parent_id", insertable = false, updatable = false)
+  private String parentId;
+
+  @Column(name = "serial_no")
+  private Integer serialNo;
+
+  @Column(name = "lookup_enum_key")
+  @Enumerated(EnumType.STRING)
+  private LookupEnum lookupEnumKey;
+
+  @Column(name = "lookup_enum_value")
+  private String lookupEnumValue;
+
+  @Column(name = "lookup_status_key")
+  @Enumerated(EnumType.STRING)
+  private StatusEnum statusEnumKey;
+
+  @Column(name = "lookup_status_value")
+  private String statusEnumValue;
+
 }
