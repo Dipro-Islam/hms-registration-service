@@ -114,8 +114,7 @@ public class PatientRegInfoController {
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> getRegistration(@PathVariable("id") String id) {
     try {
-      PatientRegInfoDto patientRegInfoDto = patientRegInfoService.getPatientRegInfo(id);
-      return responseFactory.getResponse(patientRegInfoDto);
+      return responseFactory.getResponse(patientRegInfoService.getPatientRegInfo(id));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();

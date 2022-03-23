@@ -55,7 +55,6 @@ public class PatientRegInfoService {
     patientRegInfo.setPatientRegId(IdGenerator.patientRegIdGenerator());
     patientRegInfo.setRegistrationDate(LocalDate.now());
     patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
-
     return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
   }
 
@@ -72,7 +71,11 @@ public class PatientRegInfoService {
 
   public PatientRegInfoDto updateRegistration(String id, PatientRegInfoDto patientRegInfoDto) {
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
+
     PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
+    newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
+    newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
+
     PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
     return PatientRegInfoTransformService.mapPatientRegInfoDto(updatedPatientRegInfo, new PatientRegInfoDto());
   }
