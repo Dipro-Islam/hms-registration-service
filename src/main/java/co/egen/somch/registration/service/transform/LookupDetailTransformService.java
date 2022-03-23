@@ -19,20 +19,24 @@ public class LookupDetailTransformService {
 			.setName(lookupDetail.getName())
 			.setDescription(lookupDetail.getDescription())
 			.setParentId(lookupDetail.getParentId())
+			.setParentName(lookupDetail.getParentLookupDetail() == null?"":lookupDetail.getParentLookupDetail().getName())
+			.setParentKey(lookupDetail.getParentLookupDetail() == null?"":lookupDetail.getParentLookupDetail().getLookupEnumKey().getValue().toUpperCase())
 			.setSerialNo(lookupDetail.getSerialNo())
 			.setLookupEnumKey(lookupDetail.getLookupEnumKey())
+			.setLookupEnumValue(lookupDetail.getLookupEnumValue())
 			.setEnabled(lookupDetail.getEnabled());
 	}
 	
 	
-	public static LookupDetail mapLookupDetail(LookupDetail lookupDetail, LookupDetailDto lookupDetailDto) {
+	public static LookupDetail mapLookupDetail(LookupDetail lookupDetail, LookupDetailDto lookupDetailDto,LookupDetail ld) {
 		return lookupDetail
 			.setId(lookupDetailDto.getId())
 			.setName(lookupDetailDto.getName())
 			.setDescription(lookupDetailDto.getDescription())
-			.setParentId(lookupDetailDto.getParentId())
+			.setParentLookupDetail(ld)
 			.setSerialNo(lookupDetailDto.getSerialNo())
-			.setLookupEnumKey(lookupDetailDto.getLookupEnumKey());
+			.setLookupEnumKey(lookupDetailDto.getLookupEnumKey())
+		    .setLookupEnumValue(lookupDetailDto.getLookupEnumKey().getValue());
 	}
 	
 	

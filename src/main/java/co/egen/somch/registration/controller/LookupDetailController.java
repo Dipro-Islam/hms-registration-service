@@ -31,7 +31,7 @@ public class LookupDetailController {
     
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<LookupDetailDto>> save(@Valid @RequestBody LookupDetailDto lookupDetailDto) {
+    public ResponseEntity<ApiResponse<LookupDetailDto>> save(@RequestBody LookupDetailDto lookupDetailDto) {
         try {
             return responseFactory.saveResponse(
                 "Lookup detail save success",
@@ -49,10 +49,8 @@ public class LookupDetailController {
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<LookupDetailDto>> update(
-        @PathVariable("id") String id,
-        @Valid @RequestBody LookupDetailDto lookupDetailDto) {
+        @PathVariable("id") String id, @RequestBody LookupDetailDto lookupDetailDto) {
         try {
-            System.out.println("updated...");
             lookupDetailService.update(id, lookupDetailDto);
             return responseFactory.updateResponse("Lookup detail updated successfully");
         } catch (NotFoundException e) {
