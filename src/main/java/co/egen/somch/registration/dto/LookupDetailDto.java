@@ -26,6 +26,8 @@ public class LookupDetailDto {
 
   private LookupDetailDto parentLookupDetail;
   private String parentId;
+  private String parentName;
+  private  String parentKey;
 
   private Integer serialNo;
 
