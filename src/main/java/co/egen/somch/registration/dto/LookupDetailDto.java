@@ -26,8 +26,6 @@ public class LookupDetailDto {
 
   private LookupDetailDto parentLookupDetail;
   private String parentId;
-  private String parentName;
-  private  String parentKey;
 
   private Integer serialNo;
 
@@ -43,4 +41,8 @@ public class LookupDetailDto {
   private String statusEnumValue;
 
   private Boolean enabled;
+
+  public LookupDetailDto(String id) {
+    this.id = id;
+  }
 }

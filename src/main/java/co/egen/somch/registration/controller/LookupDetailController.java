@@ -110,9 +110,7 @@ public class LookupDetailController {
     public ResponseEntity<ApiResponse<Page<LookupDetailDto>>> searchLookupDetailPage(
         @RequestBody LookupDetailSearchDto lookupDetailSearchDto) {
         try {
-            if(Objects.nonNull(lookupDetailSearchDto.getPage())
-                && lookupDetailSearchDto.getPage() >= 0
-                && lookupDetailSearchDto.getSize() >= 1) {
+            if(Objects.nonNull(lookupDetailSearchDto.getPage())) {
                 return responseFactory.getResponse(lookupDetailService.searchLookupDetail(lookupDetailSearchDto));
             } else {
                 return responseFactory.getResponse(lookupDetailService.getAllLookupDetail(lookupDetailSearchDto));

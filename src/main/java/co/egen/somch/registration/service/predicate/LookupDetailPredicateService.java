@@ -25,6 +25,7 @@ public class LookupDetailPredicateService {
         builder.or(qLookupDetail.lookupEnumKey.eq(LookupEnum.valueOf(searchTerm)));
       }
     }
+    builder.and(qLookupDetail.enabled.eq(true));
 		return builder;
 	}
 }
