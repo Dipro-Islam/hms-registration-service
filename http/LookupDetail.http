@@ -31,8 +31,12 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name": "Full-time",
-  "lookupDetailEnumKey": "JOB_TYPE"
+  "name": "Gopalpur",
+  "lookupEnumKey": "DIVISION",
+  "lookupEnumValue": "division",
+  "parentLookupDetail": {
+    "id": "aa6c2640-0be5-49b5-992e-94b784cb379b"
+  }
 }
 
 
