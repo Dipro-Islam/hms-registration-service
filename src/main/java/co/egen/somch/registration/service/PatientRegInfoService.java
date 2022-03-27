@@ -3,14 +3,12 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.enums.file_service.FileTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.utill.DateUtility;
+import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.dto.*;
-import co.egen.somch.registration.entity.PatientRegInfo;
-import co.egen.somch.registration.enums.LookupEnum;
-import co.egen.somch.registration.enums.PatientRelationTypeEnum;
-import co.egen.somch.registration.enums.PatientTypeEnum;
-import co.egen.somch.registration.enums.RegistrationTypeEnum;
+import co.egen.somch.registration.entity.*;
+import co.egen.somch.registration.enums.*;
 import co.egen.somch.registration.proxy.file_service.FileService;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
@@ -19,6 +17,7 @@ import co.egen.somch.registration.service.predicate.PatientRegInfoPredicateServi
 import co.egen.somch.registration.service.transform.PatientRegInfoTransformService;
 import co.egen.somch.common.service.ReportService;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -30,11 +29,13 @@ import org.springframework.util.ResourceUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
+import javax.persistence.EntityManager;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
@@ -44,19 +45,54 @@ import java.util.stream.StreamSupport;
 @RequiredArgsConstructor
 public class PatientRegInfoService {
 
+  private final EntityManager entityManager;
   private final PatientRegInfoRepository patientRegInfoRepository;
   private final EntityValidationService entityValidationService;
   private final ReportService reportService;
   private final FileService fileService;
 
   public PatientRegInfoDto saveRegistration(PatientRegInfoDto patientRegInfoDto) {
-    PatientRegInfo patientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(new PatientRegInfo(), patientRegInfoDto);
-    patientRegInfo.setEnabled(true);
-    patientRegInfo.setPatientRegId(IdGenerator.patientRegIdGenerator());
-    patientRegInfo.setRegistrationDate(LocalDate.now());
-    patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
-    return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+    synchronized (this) {
+      PatientRegInfo patientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(new PatientRegInfo(), patientRegInfoDto);
+      patientRegInfo.setEnabled(true);
+      patientRegInfo.setPatientRegId(this.patientRegIdGenerator());
+      patientRegInfo.setRegistrationDate(LocalDate.now());
+      patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
+      return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+    }
   }
+
+  public String patientRegIdGenerator() {
+    synchronized (this) {
+      LocalDate localDate = LocalDate.now();
+      String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
+      String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
+      String hospitalValue = "R" + "01" + year + month;
+      PatientRegInfo patientRegInfoDb = this.getFirstPatientRegInfoByPatientRegId(hospitalValue);
+      String patientRegIdAuto = "";
+      if (null != patientRegInfoDb) {
+        patientRegIdAuto = hospitalValue + StringUtil.joinerStringLastPartIncrement(patientRegInfoDb.getPatientRegId(), 6, 1);
+      } else {
+        patientRegIdAuto = hospitalValue + StringUtil.intToZeroAddedString(1, 6);
+      }
+      return patientRegIdAuto;
+    }
+  }
+
+  public PatientRegInfo getFirstPatientRegInfoByPatientRegId(String patientRegId) {
+    synchronized (this) {
+      final QPatientRegInfo patientRegInfo = QPatientRegInfo.patientRegInfo;
+      final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+
+      return query.from(patientRegInfo)
+        .where(
+          patientRegInfo.patientRegId.like("%" + patientRegId + "%")
+        )
+        .orderBy(patientRegInfo.patientRegId.desc())
+        .fetchFirst();
+    }
+  }
+
 
   public ResponseEntity<?> saveProfileImage(MultipartFile file) {
     return fileService.fileUpload(file, FileTypeEnum.PatientProfilePicture.toString());
