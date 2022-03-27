@@ -138,58 +138,6 @@ public class PatientRegInfoService {
     return registrationPage.getContent();
   }
 
-
-  public PatientRegInfo saveEmergencyPatientRegInfo(EmergencyDTO emergencyDTO) {
-    PatientRegInfo patientRegInfo;
-    if (emergencyDTO.getId() == null || emergencyDTO.getId().equals("")) {
-      /*new record insert for new patient*/
-      patientRegInfo = new PatientRegInfo();
-      patientRegInfo.setPatientRegId(IdGenerator.patientRegIdGenerator());
-    } else {
-      /*update patient record*/
-      patientRegInfo = patientRegInfoRepository.findById(emergencyDTO.getId()).get();
-    }
-    patientRegInfo.setPatientName(emergencyDTO.getPatientName());
-    patientRegInfo.setDob(LocalDate.now());
-    patientRegInfo.setAgeInDay(emergencyDTO.getAgeInDay());
-    patientRegInfo.setAgeInMonth(emergencyDTO.getAgeInMonth());
-    patientRegInfo.setAgeInYear(emergencyDTO.getAgeInYear());
-    patientRegInfo.setGenderName(emergencyDTO.getGenderName());
-    patientRegInfo.setBloodGroupName(emergencyDTO.getBloodGroupName());
-    patientRegInfo.setNationalId(emergencyDTO.getNationalId());
-    patientRegInfo.setMaritalStatusName(emergencyDTO.getMaritalStatusName());
-    // commenting out for avoiding compile time error,
-    patientRegInfo.setRegistrationTypeEnumKey(RegistrationTypeEnum.EMERGENCY);
-    patientRegInfo.setRegistrationTypeEnumValue(RegistrationTypeEnum.EMERGENCY.getValue());
-
-    patientRegInfo.setPatientRelationTypeEnumKey(PatientRelationTypeEnum.SELF);
-    patientRegInfo.setPatientRelationTypeEnumValue(PatientRelationTypeEnum.SELF.getValue());
-
-    patientRegInfo.setPatientTypeEnumKey(PatientTypeEnum.GENERAL);
-    patientRegInfo.setPatientTypeEnumValue(PatientTypeEnum.GENERAL.getValue());
-
-    patientRegInfo.setPhoneNumber(emergencyDTO.getPhoneNumber());
-    patientRegInfo.setPresentAddressDistrict(emergencyDTO.getPresentAddressDistrict());
-    patientRegInfo.setPresentAddress(emergencyDTO.getPresentAddress());
-    patientRegInfo.setPermanentAddressDistrict(emergencyDTO.getPermanentDistrict());
-    patientRegInfo.setPermanentAddress(emergencyDTO.getPermanentAddress());
-    patientRegInfo.setPresentAddressUpazila(emergencyDTO.getUpazila());
-    patientRegInfo.setPermanentAddressDivision(emergencyDTO.getDivision());
-    // Thana long id is needed
-    patientRegInfoRepository.save(patientRegInfo);
-    return patientRegInfo;
-  }
-
-  // todo Pagination
-  public List<EmergencyDTO> getAllEmergencyList() {
-    List<PatientRegInfo> patientRegInfoList = patientRegInfoRepository.findAll();
-    return patientRegInfoList.stream().map(PatientRegInfoTransformService::emergencyDTO).collect(Collectors.toList());
-  }
-
-  public PatientRegInfo findByEmergencyId(String id) {
-    return patientRegInfoRepository.findById(id).get();
-  }
-
   public Page<PatientRegInfoDto> searchPatientRegInfo(PatientRegistrationSearchDto searchDto) {
     Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
     Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
