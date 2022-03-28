@@ -207,7 +207,7 @@ public class PatientRegInfoService {
     Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
     List<PatientRegInfoDto> resultList = StreamSupport.stream(
       patientRegInfoRepository.findAll(predicate).spliterator(), false)
-      .filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
+      //.filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
       .map(patientRegInfo -> PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
       .collect(Collectors.toList());
 
