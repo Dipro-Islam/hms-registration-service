@@ -30,7 +30,7 @@ public class PatientRegInfoPredicateService {
 		if(!StringUtils.isEmpty(searchDto.getNid())) {
 			builder.and(qPatientRegInfo.nationalId.containsIgnoreCase(searchDto.getNid()));
 		}
-    if(!searchDto.getPatientRegIdList().isEmpty()) {
+    if(null != searchDto.getPatientRegIdList() && !searchDto.getPatientRegIdList().isEmpty()) {
 			builder.and(qPatientRegInfo.patientRegId.in(searchDto.getPatientRegIdList()));
 		}
 
