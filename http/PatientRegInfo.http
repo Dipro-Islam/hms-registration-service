@@ -94,7 +94,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "patientRegId":"R01220300004"
+  "patientRegId":"R012203000004"
 }
 
 ### Search patientRegInfo for all list
@@ -140,4 +140,16 @@ GET http://localhost:9014/api/v1/registration/patient-reg-info/patientTypeList
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
+### Search patientRegInfo for all list
+POST http://localhost:9014/api/v1/registration/patient-reg-info/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
+{
+  "patientRegIdList":[
+    "R012203000003",
+    "R012203000002",
+    "R012203000001",
+    "R012203000004"
+  ]
+}
