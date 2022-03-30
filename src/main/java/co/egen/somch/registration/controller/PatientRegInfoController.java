@@ -62,19 +62,6 @@ public class PatientRegInfoController {
     }
   }
 
-  @PostMapping("/emergency-registration")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<?> saveEmergencyPatientRegInfo(@RequestBody EmergencyDTO emergencyDTO) {
-    try {
-      PatientRegInfo patientRegInfo = patientRegInfoService.saveEmergencyPatientRegInfo(emergencyDTO);
-      return responseFactory.saveResponse("Emergency patient registration successfully", patientRegInfo);
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in saving emergency registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
-  }
-
   @PutMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> update(
@@ -190,27 +177,6 @@ public class PatientRegInfoController {
       return responseFactory.notFound();
     } catch (Exception e) {
       log.error("Error in patient id card {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
-  }
-
-  @GetMapping("/emergency-list")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<?> getAllEmergencyList() {
-    try {
-      return responseFactory.getResponse(patientRegInfoService.getAllEmergencyList());
-    } catch (Exception ex) {
-      log.error("Error in saving emergency registration {}", ex.getMessage());
-      return responseFactory.errorResponse();
-    }
-  }
-
-  @GetMapping("/emergency-by-id/{regId}")
-  public ResponseEntity<?> findByEmergencyId(@PathVariable String regId) {
-    try {
-      return responseFactory.getResponse(patientRegInfoService.findByEmergencyId(regId));
-    } catch (Exception e) {
-      log.error("Error in patient registration {}", e.getMessage());
       return responseFactory.errorResponse();
     }
   }
