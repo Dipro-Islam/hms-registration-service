@@ -35,6 +35,8 @@ public class PatientRegInfo extends Auditable {
   private LocalDate registrationDate;
 
   @Column(name = "dob")
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate dob;
 
   @Column(name = "age_in_day")
