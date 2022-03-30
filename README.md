@@ -10,3 +10,10 @@ http://localhost:9014/api/v1/registration/swagger-ui/index.html
     then run: mvn spring-boot:run -P local
 3 clone somch-portal , then checkout to dev branch, then run: npm start
 
+
+# deploy
+sudo docker-compose -f docker-compose.yml down
+git pull
+mvn clean install
+sudo docker build -t shaiful365/registration-service-0.0.1 .
+sudo docker-compose -f docker-compose.yml up -d

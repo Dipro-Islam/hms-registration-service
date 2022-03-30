@@ -7,4 +7,4 @@ services:
     ports :
       - '9014:9014'
 
-# docker-compose -f docker-compose.yml up -d
+# sudo docker-compose -f docker-compose.yml up -d
