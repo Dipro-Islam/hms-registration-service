@@ -10,6 +10,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Data
@@ -30,9 +31,9 @@ public class PatientRegInfo extends Auditable {
   private String patientName;
 
   @Column(name = "registration_date")
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate registrationDate;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  private LocalDateTime registrationDate;
 
   @Column(name = "dob")
   @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
@@ -212,6 +213,9 @@ public class PatientRegInfo extends Auditable {
 
   @Column(name = "profile_image_file_id")
   private String profileImageFileId;
+
+  @Column(name = "privileged_patient_approved")
+  private Boolean privilegedPatientApproved;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "patient_account_id", foreignKey = @ForeignKey(name = "fk_reg_patient_reg_info_patient_account_id"))
