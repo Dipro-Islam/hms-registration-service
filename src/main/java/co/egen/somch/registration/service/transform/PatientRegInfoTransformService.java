@@ -10,30 +10,8 @@ import java.util.Objects;
 
 public class PatientRegInfoTransformService {
 
-  public static EmergencyDTO emergencyDTO(PatientRegInfo patientRegInfo) {
-    EmergencyDTO emergencyDTO = new EmergencyDTO();
-    emergencyDTO.setId(patientRegInfo.getId());
-    emergencyDTO.setPatientRegId(patientRegInfo.getPatientRegId());
-    emergencyDTO.setPatientName(patientRegInfo.getPatientName());
-    emergencyDTO.setDob(patientRegInfo.getDob().toString());
-    emergencyDTO.setAgeInYear(patientRegInfo.getAgeInYear());
-    emergencyDTO.setGenderName(patientRegInfo.getGenderName());
-    emergencyDTO.setBloodGroupName(patientRegInfo.getBloodGroupName());
-    emergencyDTO.setNationalId(patientRegInfo.getNationalId());
-    emergencyDTO.setMaritalStatusName(patientRegInfo.getMaritalStatusName());
-    emergencyDTO.setPhoneNumber(patientRegInfo.getPhoneNumber());
-    emergencyDTO.setPresentAddressDistrict(patientRegInfo.getPresentAddressDistrict());
-    emergencyDTO.setPresentAddress(patientRegInfo.getPresentAddress());
-    emergencyDTO.setPermanentDistrict(patientRegInfo.getPresentAddressDistrict());
-    emergencyDTO.setPermanentAddress(patientRegInfo.getPermanentAddress());
-    emergencyDTO.setDivision(patientRegInfo.getPermanentAddressDivision());
-    emergencyDTO.setUpazila(patientRegInfo.getPermanentAddressUpazila());
-    emergencyDTO.setThana(patientRegInfo.getPermanentAddressThana());
-    return emergencyDTO;
-  }
-
-
-  public static PatientRegInfoDto mapPatientRegInfoDto(PatientRegInfo patientRegInfo, PatientRegInfoDto patientRegInfoDto) {
+  public static PatientRegInfoDto mapPatientRegInfoDto(
+    PatientRegInfo patientRegInfo, PatientRegInfoDto patientRegInfoDto) {
 
     PatientRegInfoBasicDto patientRegInfoBasicDto = new PatientRegInfoBasicDto();
     patientRegInfoBasicDto.setPatientRegId(patientRegInfo.getPatientRegId());
@@ -59,6 +37,7 @@ public class PatientRegInfoTransformService {
     patientRegInfoBasicDto.setPatientTypeEnumValue(patientRegInfo.getPatientTypeEnumKey() != null ? patientRegInfo.getPatientTypeEnumKey().getValue() : null);
     patientRegInfoBasicDto.setPatientRelationTypeEnumKey(patientRegInfo.getPatientRelationTypeEnumKey());
     patientRegInfoBasicDto.setPatientRelationTypeEnumValue(patientRegInfo.getPatientRelationTypeEnumKey() != null ? patientRegInfo.getPatientRelationTypeEnumKey().getValue() : null);
+    patientRegInfoBasicDto.setPrivilegedPatientApproved(patientRegInfo.getPrivilegedPatientApproved());
 
     PatientRegInfoOtherDto patientRegInfoOtherDto = new PatientRegInfoOtherDto();
     patientRegInfoOtherDto.setNationalityId(patientRegInfo.getNationalityId());
@@ -144,6 +123,7 @@ public class PatientRegInfoTransformService {
       patientRegInfo.setRegistrationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumKey().getValue());
       patientRegInfo.setPatientRelationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey());
       patientRegInfo.setPatientRelationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey().getValue());
+      patientRegInfo.setPrivilegedPatientApproved(patientRegInfoDto.getPatientRegInfoBasicDto().getPrivilegedPatientApproved());
     }
     if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoOtherDto())) {
       patientRegInfo.setNationalityId(patientRegInfoDto.getPatientRegInfoOtherDto().getNationalityId());

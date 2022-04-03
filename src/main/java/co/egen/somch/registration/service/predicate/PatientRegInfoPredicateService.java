@@ -6,6 +6,8 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Objects;
 
 public class PatientRegInfoPredicateService {
@@ -14,9 +16,11 @@ public class PatientRegInfoPredicateService {
 	public static Predicate getPatientRegInfoSearchPredicate (PatientRegistrationSearchDto searchDto) {
 		BooleanBuilder builder = new BooleanBuilder();
 		
-		if(Objects.nonNull(searchDto.getStartDate()) &&
-			Objects.nonNull(searchDto.getEndDate())) {
-			builder.and(qPatientRegInfo.registrationDate.between(searchDto.getStartDate(), searchDto.getEndDate()));
+		if(Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
+
+      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getStartDate(), LocalTime.MIN);
+      LocalDateTime endOfDay = LocalDateTime.of(searchDto.getEndDate(), LocalTime.MAX);
+      builder.and(qPatientRegInfo.registrationDate.between(startOfDay, endOfDay));
 		}
 		if(!StringUtils.isEmpty(searchDto.getPatientRegId())) {
 			builder.and(qPatientRegInfo.patientRegId.containsIgnoreCase(searchDto.getPatientRegId()));
@@ -32,6 +36,9 @@ public class PatientRegInfoPredicateService {
 		}
     if(null != searchDto.getPatientRegIdList() && !searchDto.getPatientRegIdList().isEmpty()) {
 			builder.and(qPatientRegInfo.patientRegId.in(searchDto.getPatientRegIdList()));
+		}
+    if(null != searchDto.getPatientTypeEnumKeyList() && !searchDto.getPatientTypeEnumKeyList().isEmpty()) {
+			builder.and(qPatientRegInfo.patientTypeEnumKey.in(searchDto.getPatientTypeEnumKeyList()));
 		}
 
     //builder.and(qPatientRegInfo.enabled.eq(true));
