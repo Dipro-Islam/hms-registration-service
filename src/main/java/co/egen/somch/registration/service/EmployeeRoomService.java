@@ -4,8 +4,10 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.EmployeeRoomSearchDto;
 import co.egen.somch.registration.dto.EmployeeRoomDto;
 import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
+import co.egen.somch.registration.dto.projection.QDepartmentRoomProjection;
 import co.egen.somch.registration.dto.projection.QEmployeeRoomProjection;
 import co.egen.somch.registration.entity.*;
+import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import co.egen.somch.registration.repository.EmployeeRoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.transform.EmployeeRoomTransformService;
@@ -22,6 +24,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -83,7 +86,7 @@ public class EmployeeRoomService {
         .leftJoin(er.room, r)
         .where(er.enabled.eq(true).and(er.id.eq(id)))
         .select(new QEmployeeRoomProjection(er.id, e.id, e.emailPersonal, e.contactNumber,
-            e.fullName, e.firstName, e.lastName, e.fatherName, e.motherName, r.id,
+            e.fullName, e.firstName, e.lastName, e.fatherName, e.motherName,e.employeeTypeEnumKey, r.id,
             r.name, r.description, r.capacity, r.size, r.floorName))
         .fetchFirst();
   }
@@ -116,7 +119,7 @@ public class EmployeeRoomService {
 
     List<EmployeeRoomProjection> employeeRoomProjectionList = query
         .select(new QEmployeeRoomProjection(er.id, e.id, e.emailPersonal, e.contactNumber,
-            e.fullName, e.firstName, e.lastName, e.fatherName, e.motherName, r.id,
+            e.fullName, e.firstName, e.lastName, e.fatherName, e.motherName,e.employeeTypeEnumKey, r.id,
             r.name, r.description, r.capacity, r.size, r.floorName))
         .fetch();
     return new PageImpl<>(employeeRoomProjectionList, pageable, query.fetchCount());
@@ -134,10 +137,40 @@ public class EmployeeRoomService {
         .where(er.enabled.eq(true))
         .orderBy(er.createdBy.desc())
         .select(new QEmployeeRoomProjection(er.id, e.id, e.emailPersonal, e.contactNumber,
-            e.fullName, e.firstName, e.lastName, e.fatherName, e.motherName, r.id,
+            e.fullName, e.firstName, e.lastName, e.fatherName, e.motherName, e.employeeTypeEnumKey,r.id,
             r.name, r.description, r.capacity, r.size, r.floorName))
         .fetch();
     return new PageImpl<>(employeeRoomProjectionList);
   }
 
+  public List<EmployeeRoomProjection> getAllEmployeeRoomByDepartmentIdOrEmployeeType(String departmentId, String employeeType) {
+    entityValidationService.validateDepartment(departmentId);
+
+    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
+    final QEmployeeRoom er = QEmployeeRoom.employeeRoom;
+    final QRoom r = QRoom.room;
+    final QDepartment d = QDepartment.department;
+    final QEmployee e = QEmployee.employee;
+    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+
+    BooleanBuilder whereCondition = new BooleanBuilder();
+    if (Objects.nonNull(employeeType)) {
+      whereCondition.and(e.employeeTypeEnumKey.eq(EmployeeTypeEnum.valueOf(employeeType)));
+    }
+
+    return query.from(er)
+      .leftJoin(er.employee, e)
+      .leftJoin(er.room, r)
+      .leftJoin(dr).on(dr.roomId.eq(er.roomId))
+      .where(
+        er.enabled.eq(true)
+          .and(dr.enabled.eq(true))
+          .and(dr.departmentId.eq(departmentId))
+          .and(whereCondition)
+      )
+      .select(new QEmployeeRoomProjection(er.id, e.id, e.emailPersonal, e.contactNumber,
+        e.fullName, e.firstName, e.lastName, e.fatherName, e.motherName, e.employeeTypeEnumKey,r.id,
+        r.name, r.description, r.capacity, r.size, r.floorName))
+      .fetch();
+  }
 }

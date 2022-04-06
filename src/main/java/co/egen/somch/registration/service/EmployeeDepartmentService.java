@@ -47,8 +47,8 @@ public class EmployeeDepartmentService {
 
     public EmployeeDepartmentDto save(EmployeeDepartmentDto employeeDepartmentDto) {
         // Validation check
-        Employee employee = employeeRepository.findById(employeeDepartmentDto.getEmployeeId()).orElseThrow(() -> new NotFoundException("Employee id not found"));
-        Department department = departmentRepository.findById(employeeDepartmentDto.getDepartmentId()).orElseThrow(() -> new NotFoundException("Employee id not found"));
+        Employee employee = entityValidationService.validateEmployee(employeeDepartmentDto.getEmployeeId());
+        Department department = entityValidationService.validateDepartment(employeeDepartmentDto.getDepartmentId());
 
         EmployeeDepartment employeeDepartment = new EmployeeDepartment();
         employeeDepartment.setDepartment(department);
@@ -157,4 +157,23 @@ public class EmployeeDepartmentService {
         return new PageImpl<>(employeeDepartmentProjectionList);
     }
 
+  public List<EmployeeDepartmentProjection> getByEmployeeId(String employeeId) {
+    final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
+    final QDepartment d = QDepartment.department;
+    final QEmployee e = QEmployee.employee;
+
+    final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
+    return  query.from(ed)
+      .leftJoin(ed.employee, e)
+      .leftJoin(ed.department, d)
+      .where(
+        ed.enabled.eq(true)
+          .and(ed.employeeId.eq(employeeId))
+      )
+      .orderBy(ed.createdBy.desc())
+      .select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
+        e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
+        e.motherName, d.id, d.name))
+      .fetch();
+  }
 }
