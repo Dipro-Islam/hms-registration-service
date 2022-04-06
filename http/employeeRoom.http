@@ -63,3 +63,15 @@ Authorization: Bearer {{access_token}}
   "size": null
 }
 ####
+
+###
+GET http://localhost:9014/api/v1/registration/employee-room/department/9904c2cb-22b9-46f2-9b8f-f4a6812ec1ec
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+####
+
+###
+GET http://localhost:9014/api/v1/registration/employee-room/department/9904c2cb-22b9-46f2-9b8f-f4a6812ec1ec/employeeType/DOCTOR
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+####

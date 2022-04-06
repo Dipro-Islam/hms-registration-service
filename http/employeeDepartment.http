@@ -5,12 +5,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "employee": {
-    "id": "8b5dd56a-216d-4b14-8bb3-516b4deb482a"
-  },
-  "department": {
-    "id": "87386e65-d897-48de-8aef-4fb376a05e66"
-  }
+  "employeeId": "c9cbb788-962e-43b3-b2fd-ed3b9267cf21",
+  "departmentId": "4d9658c6-da6b-4c10-92cf-dcb01fa9568d"
 }
 
 ######
@@ -60,4 +56,11 @@ Authorization: Bearer {{access_token}}
 {
 
 }
+####
+
+### get list
+GET http://localhost:9014/api/v1/registration/employee-department/getByEmployeeId
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
 ####

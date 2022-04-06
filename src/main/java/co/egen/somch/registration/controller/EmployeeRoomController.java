@@ -5,6 +5,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeRoomSearchDto;
 import co.egen.somch.registration.dto.EmployeeRoomDto;
+import co.egen.somch.registration.dto.projection.DepartmentRoomProjection;
 import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
 import co.egen.somch.registration.service.EmployeeRoomService;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +16,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 import java.util.Objects;
 
 @RestController
@@ -125,6 +127,30 @@ public class EmployeeRoomController {
             return responseFactory.errorResponse("Error");
         }
     }
+
+
+  @GetMapping(value =
+    {"/department/{departmentId}",
+    "/department/{departmentId}/employeeType/{employeeType}"
+    })
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> getAllEmployeeRoomByDepartmentIdOrEmployeeType(
+    @PathVariable String departmentId,
+    @PathVariable(required = false) String employeeType) {
+    try {
+      return responseFactory.getResponse(
+        employeeRoomService.getAllEmployeeRoomByDepartmentIdOrEmployeeType(departmentId,employeeType)
+      );
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in getting employee room info by departmentId {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
 }
 
 
