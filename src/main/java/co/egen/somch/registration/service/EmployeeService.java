@@ -106,7 +106,7 @@ public class EmployeeService {
         BeanUtils.copyProperties(employee, employeeDto);
         return employeeDto;
       }).collect(Collectors.toList());
-    return new PageImpl<>(employeeDtoList, pageable, query.stream().count());
+    return new PageImpl<>(employeeDtoList, pageable, query.fetchCount());
   }
 
   public Page<EmployeeDto> getAllEmployeeList() {

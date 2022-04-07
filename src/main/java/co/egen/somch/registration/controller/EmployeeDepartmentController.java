@@ -111,7 +111,8 @@ public class EmployeeDepartmentController {
 
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> getAllEmployeeRoom(@RequestBody EmployeeDepartmentSearchDto employeeDepartmentSearchDto) {
+  public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> getAllEmployeeRoom(
+    @RequestBody EmployeeDepartmentSearchDto employeeDepartmentSearchDto) {
     try {
       if (Objects.nonNull(employeeDepartmentSearchDto.getPage())) {
         return responseFactory.getResponse(employeeDepartmentService.getAllEmployeeDepartmentPage(employeeDepartmentSearchDto));
@@ -126,7 +127,8 @@ public class EmployeeDepartmentController {
 
   @GetMapping("/getByEmployeeId")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> getAllEmployeeRoom(Principal principal) {
+  public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>>
+  getAllEmployeeDepartmentByEmployeeId(Principal principal) {
     try {
 
       //todo: need to rewrite the service. value is fixed noe. need employee id form security.

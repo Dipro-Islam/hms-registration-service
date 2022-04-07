@@ -70,7 +70,7 @@ public class PatientRegInfoService {
       String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
       String hospitalValue = "R" + "01" + year + month;
       PatientRegInfo patientRegInfoDb = this.getFirstPatientRegInfoByPatientRegId(hospitalValue);
-      String patientRegIdAuto = "";
+      String patientRegIdAuto;
       if (null != patientRegInfoDb) {
         patientRegIdAuto = hospitalValue + StringUtil.joinerStringLastPartIncrement(patientRegInfoDb.getPatientRegId(), 6, 1);
       } else {
