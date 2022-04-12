@@ -131,7 +131,7 @@ public class EmployeeDepartmentController {
   getAllEmployeeDepartmentByEmployeeId(Principal principal) {
     try {
 
-      //todo: need to rewrite the service. value is fixed noe. need employee id form security.
+      //todo: need to rewrite the service. value is fixed now. need employee id form security.
       System.out.println(principal.getName());
       String employeeId ="c9cbb788-962e-43b3-b2fd-ed3b9267cf21";
       return responseFactory.getResponse(employeeDepartmentService.getByEmployeeId(employeeId));

@@ -5,7 +5,6 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.DepartmentRoomSearchDto;
 import co.egen.somch.registration.dto.DepartmentRoomDto;
-import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.dto.projection.DepartmentRoomProjection;
 import co.egen.somch.registration.service.DepartmentRoomService;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +15,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.security.Principal;
 import java.util.List;
 import java.util.Objects;
 
@@ -133,6 +133,22 @@ public class DepartmentRoomController {
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
       log.error("Error in getting room info by departmentId {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @GetMapping("/getByEmployeeId")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<List<DepartmentRoomProjection>>>
+  getAllDepartmentRoomByEmployeeId(Principal principal) {
+    try {
+
+      //todo: need to rewrite the service. value is fixed now. need employee id form security.
+      System.out.println(principal.getName());
+      String employeeId ="c9cbb788-962e-43b3-b2fd-ed3b9267cf21";
+      return responseFactory.getResponse(departmentRoomService.getByEmployeeId(employeeId));
+    } catch (Exception e) {
+      log.error("Error in EmployeeDepartment search  {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
