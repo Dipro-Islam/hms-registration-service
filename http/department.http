@@ -8,6 +8,11 @@ Authorization: Bearer {{access_token}}
 }
 
 ### Get department
+GET http://116.68.206.155:9009/registration-service/api/v1/registration/test
+Content-Type: application/json
+
+
+### Get department
 POST http://localhost:9009/registration-service/api/v1/registration/department/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -18,6 +23,26 @@ Authorization: Bearer {{access_token}}
 
 ### search department
 POST http://localhost:9009/registration-service/api/v1/registration/department/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page" : 0,
+  "size" : 100000
+}
+
+### search department
+POST http://localhost:9014/api/v1/registration/department/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page" : 0,
+  "size" : 100000
+}
+
+### search department
+POST http://116.68.206.155:9014/api/v1/registration/department/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

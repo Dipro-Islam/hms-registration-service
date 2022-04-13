@@ -1,7 +1,10 @@
 package co.egen.somch.registration.dto;
 
+import co.egen.somch.registration.entity.DepartmentRoom;
 import lombok.*;
 import lombok.experimental.Accessors;
+
+import java.util.List;
 
 
 @Data
@@ -15,7 +18,9 @@ public class RoomDto {
     private Integer capacity;
     private String size;
     private String floorName;
-
+    
+    private List<DepartmentRoomDto> departmentRoomList;
+    
     public RoomDto(String id) {
         this.id = id;
     }

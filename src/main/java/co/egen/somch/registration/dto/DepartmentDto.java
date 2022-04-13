@@ -1,11 +1,13 @@
 package co.egen.somch.registration.dto;
 
+import co.egen.somch.registration.entity.DepartmentRoom;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import javax.validation.constraints.NotEmpty;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -31,4 +33,8 @@ public class DepartmentDto {
     @NotEmpty
     private String name;
     private Boolean enabled;
+    
+    
+    
+    private List<DepartmentRoomDto> departmentRoomList;
 }
