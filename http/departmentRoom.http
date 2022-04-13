@@ -69,3 +69,11 @@ GET http://localhost:9014/api/v1/registration/department-room/employee/8b5dd56a-
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 ####
+
+
+### get list
+GET http://localhost:9014/api/v1/registration/department-room/getByEmployeeId
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+####

@@ -56,20 +56,21 @@ public class PatientRegInfoService {
       PatientRegInfo patientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(new PatientRegInfo(), patientRegInfoDto);
       patientRegInfo.setEnabled(true);
       patientRegInfo.setPatientRegId(this.patientRegIdGenerator());
-      patientRegInfo.setRegistrationDate(LocalDate.now());
+      patientRegInfo.setRegistrationDate(LocalDateTime.now());
       patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
       return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
     }
   }
 
   public String patientRegIdGenerator() {
+    //todo: need to implement distributed lock
     synchronized (this) {
       LocalDate localDate = LocalDate.now();
       String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
       String month = localDate.format(DateTimeFormatter.ofPattern("MM"));
       String hospitalValue = "R" + "01" + year + month;
       PatientRegInfo patientRegInfoDb = this.getFirstPatientRegInfoByPatientRegId(hospitalValue);
-      String patientRegIdAuto = "";
+      String patientRegIdAuto;
       if (null != patientRegInfoDb) {
         patientRegIdAuto = hospitalValue + StringUtil.joinerStringLastPartIncrement(patientRegInfoDb.getPatientRegId(), 6, 1);
       } else {

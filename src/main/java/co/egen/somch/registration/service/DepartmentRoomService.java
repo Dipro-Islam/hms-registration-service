@@ -160,4 +160,29 @@ public class DepartmentRoomService {
         r.name, r.description, r.capacity, r.size, r.floorName))
       .fetch();
   }
+
+  public List<DepartmentRoomProjection> getByEmployeeId(String employeeId) {
+    entityValidationService.validateEmployee(employeeId);
+
+    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
+    final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
+    final QRoom r = QRoom.room;
+    final QDepartment d = QDepartment.department;
+    final QEmployee e = QEmployee.employee;
+    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+
+    return query.from(dr)
+      .innerJoin(dr.room, r)
+      .innerJoin(dr.department, d)
+      .leftJoin(ed).on(dr.departmentId.eq(ed.departmentId))
+      .where(
+        dr.enabled.eq(true)
+          .and(ed.enabled.eq(true))
+          .and(ed.employeeId.eq(employeeId))
+      )
+      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
+        r.name, r.description, r.capacity, r.size, r.floorName))
+      .fetch();
+
+  }
 }

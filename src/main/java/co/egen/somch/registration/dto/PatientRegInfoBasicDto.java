@@ -13,6 +13,7 @@ import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import javax.validation.constraints.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -62,9 +63,9 @@ public class PatientRegInfoBasicDto {
   private RegistrationTypeEnum registrationTypeEnumKey;
   private String registrationTypeEnumValue;
 
-  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-  @JsonFormat(pattern = "yyyy-MM-dd")
-  private LocalDate registrationDate;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+  @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+  protected LocalDateTime registrationDate;
 
   private String profileImageFileId;
 
@@ -73,4 +74,5 @@ public class PatientRegInfoBasicDto {
   private PatientRelationTypeEnum patientRelationTypeEnumKey;
   private String patientRelationTypeEnumValue;
 
+  private Boolean privilegedPatientApproved;
 }

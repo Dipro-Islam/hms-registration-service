@@ -45,6 +45,7 @@ public class EmployeeService {
     employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
     Employee employeeDb = employeeRepository.save(employee);
 
+    // todo: need to set the employee id to keyclock security
     var employeeDtoReturn = new EmployeeDto();
     BeanUtils.copyProperties(employeeDb, employeeDtoReturn);
     return employeeDtoReturn;
@@ -105,7 +106,7 @@ public class EmployeeService {
         BeanUtils.copyProperties(employee, employeeDto);
         return employeeDto;
       }).collect(Collectors.toList());
-    return new PageImpl<>(employeeDtoList, pageable, query.stream().count());
+    return new PageImpl<>(employeeDtoList, pageable, query.fetchCount());
   }
 
   public Page<EmployeeDto> getAllEmployeeList() {
