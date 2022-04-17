@@ -21,6 +21,9 @@ public class Department extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
+  @Column(name = "name")
+  private String name;
+
   @Column(name = "department_parent_id")
   private String departmentParentId;
 
@@ -30,10 +33,6 @@ public class Department extends Auditable {
   @Column(name = "department_head")
   private String departmentHead;
 
-  @NotBlank
-  @Column(name = "name")
-  private String name;
-  
   private Boolean clinical;
   private Boolean dental;
   private Boolean medical;
@@ -43,7 +42,7 @@ public class Department extends Auditable {
   private Boolean eye;
   private Boolean dispensary;
   private Boolean ipd;
-  
+
   @OneToMany(mappedBy = "department", fetch = FetchType.LAZY)
   private List<EmployeeDepartment> employeeDepartmentList;
 

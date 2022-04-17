@@ -24,99 +24,98 @@ import java.util.Objects;
 @RequestMapping(path = "/department", produces = {"application/json"})
 @Slf4j
 @AllArgsConstructor
-@Tag(name ="DepartmentController", description="DepartmentController description")
+@Tag(name = "DepartmentController", description = "DepartmentController description")
 public class DepartmentController {
-    
-    private final ApiResponseEntityFactory responseFactory;
-    private final DepartmentService departmentService;
-    
-    @Operation(summary  = "save department")
-    @ApiResponses(value = {
-        @io.swagger.v3.oas.annotations.responses.ApiResponse(
-            responseCode = "200", description = "Successfully retrieved list"),
-        @io.swagger.v3.oas.annotations.responses.ApiResponse(
-            responseCode = "401", description = "You are not authorized to view the resource")
+
+  private final ApiResponseEntityFactory responseFactory;
+  private final DepartmentService departmentService;
+
+  @Operation(summary = "save department")
+  @ApiResponses(value = {
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+      responseCode = "200", description = "Successfully retrieved list"),
+    @io.swagger.v3.oas.annotations.responses.ApiResponse(
+      responseCode = "401", description = "You are not authorized to view the resource")
+  }
+  )
+  @PostMapping()
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<DepartmentDto>> save(@Valid @RequestBody DepartmentDto departmentDto) {
+    try {
+      return responseFactory.saveResponse(
+        "department save success",
+        departmentService.saveDepartment(departmentDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in department {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
-    )
-    @PostMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<DepartmentDto>> save(@Valid @RequestBody DepartmentDto departmentDto) {
-        try {
-            return responseFactory.saveResponse(
-                "department save success",
-                departmentService.saveDepartment(departmentDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in department {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+  }
+
+  @PutMapping("/{id}")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<DepartmentDto>> update(
+    @PathVariable("id") String id,
+    @Valid @RequestBody DepartmentDto departmentDto) {
+    try {
+      return responseFactory.updateResponse("updated successfully",
+        departmentService.updateDepartment(id, departmentDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      log.error("Error in department {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
-    
-    @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<DepartmentDto>> update(
-        @PathVariable("id") String id,
-        @Valid @RequestBody DepartmentDto departmentDto) {
-        try {
-            return responseFactory.updateResponse("updated successfully",
-                                                  departmentService.updateDepartment(id, departmentDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in department {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+  }
+
+  @DeleteMapping("/{id}")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+    try {
+      departmentService.disableDepartment(id);
+      return responseFactory.deleteResponse();
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      log.error("Error in department {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
-    
-    @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
-        try {
-            departmentService.disableDepartment(id);
-            return responseFactory.deleteResponse();
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in department {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+  }
+
+  @GetMapping("/{id}")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<DepartmentDto>> getById(@PathVariable("id") String id) {
+    try {
+      return responseFactory.getResponse(departmentService.getDepartmentById(id));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      log.error("Error in department {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
-    
-    @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<DepartmentDto>> getById(@PathVariable("id") String id) {
-        try {
-            return responseFactory.getResponse(departmentService.getDepartmentById(id));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in department {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+  }
+
+  @PostMapping("/search")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Page<DepartmentDto>>> searchDepartment(
+    @RequestBody DepartmentSearchDto departmentSearchDto) {
+    try {
+      if (Objects.nonNull(departmentSearchDto.getPage())) {
+        return responseFactory.getResponse(departmentService.searchDepartment(departmentSearchDto));
+      } else {
+        return responseFactory.getResponse(departmentService.getAllDepartmentPage(departmentSearchDto));
+      }
+    } catch (Exception e) {
+      log.error("Error in searchDepartment {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
-    
-    @PostMapping("/search")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Page<DepartmentDto>>> searchDepartment(
-        @RequestBody DepartmentSearchDto departmentSearchDto) {
-        try {
-            if(Objects.nonNull(departmentSearchDto.getPage())) {
-                return responseFactory.getResponse(departmentService.searchDepartment(departmentSearchDto));
-            } else {
-              return responseFactory.getResponse(departmentService.getAllDepartmentPage(departmentSearchDto));
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in searchDepartment {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
+  }
 
   @GetMapping("/employee/{employeeId}/employeeType/{employeeType}")
   @PreAuthorize("hasAnyRole('system-admin')")
@@ -124,7 +123,7 @@ public class DepartmentController {
     @PathVariable String employeeId, @PathVariable String employeeType) {
     try {
       return responseFactory.getResponse(
-        departmentService.getDepartmentListByEmployeeIdAndType(employeeId,employeeType)
+        departmentService.getDepartmentListByEmployeeIdAndType(employeeId, employeeType)
       );
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
