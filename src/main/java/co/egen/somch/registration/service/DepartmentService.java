@@ -24,6 +24,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 @Slf4j
@@ -35,79 +36,84 @@ public class DepartmentService {
   private final EntityValidationService entityValidationService;
 
   public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
-        Department department = DepartmentTransformService.mapDepartment(new Department(),departmentDto);
-        Department savedDepartment = departmentRepository.save(department);
-        return DepartmentTransformService.mapDepartmentDto(savedDepartment, new DepartmentDto());
+    Department department = DepartmentTransformService.mapDepartment(new Department(), departmentDto);
+    Department savedDepartment = departmentRepository.save(department);
+    return DepartmentTransformService.mapDepartmentDto(savedDepartment, new DepartmentDto());
+  }
+
+  public DepartmentDto updateDepartment(String id, DepartmentDto departmentDto) {
+    Optional<Department> departmentOptional = departmentRepository.findById(id);
+    if (departmentOptional.isEmpty()) {
+      throw new NotFoundException(String.format("Department not found with id [%s]", id));
     }
-    
-    public DepartmentDto updateDepartment(String id, DepartmentDto departmentDto) {
-        Optional<Department> departmentOptional = departmentRepository.findById(id);
-        if(departmentOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Department not found with id [%s]", id));
-        }
-        var ref = new Object() {
-            Department updatedDepartment;
-        };
-        departmentOptional.ifPresent(department -> {
-            department.setDepartmentParentId(Optional.ofNullable(departmentDto.getDepartmentParentId()).orElse(null));
-            department.setName(departmentDto.getName());
-            department.setReportHeader(departmentDto.getReportHeader());
-            department.setDepartmentHead(departmentDto.getDepartmentHead());
-            department.setClinical(departmentDto.getClinical());
-            department.setDental(departmentDto.getDental());
-            department.setMedical(departmentDto.getMedical());
-            department.setPathology(departmentDto.getPathology());
-            department.setRadiology(departmentDto.getRadiology());
-            department.setDefaultInd(departmentDto.getDefaultInd());
-            department.setEye(departmentDto.getEye());
-            department.setDispensary(departmentDto.getDispensary());
-            department.setIpd(departmentDto.getIpd());
-            department.setEnabled(true);
-            ref.updatedDepartment = departmentRepository.save(department);
-        });
-        return DepartmentTransformService.mapDepartmentDto(ref.updatedDepartment,new DepartmentDto());
+    var ref = new Object() {
+      Department updatedDepartment;
+    };
+    departmentOptional.ifPresent(department -> {
+      department.setDepartmentParentId(Optional.ofNullable(departmentDto.getDepartmentParentId()).orElse(null));
+      department.setName(departmentDto.getName());
+      department.setReportHeader(departmentDto.getReportHeader());
+      department.setDepartmentHead(departmentDto.getDepartmentHead());
+      department.setClinical(departmentDto.getClinical());
+      department.setDental(departmentDto.getDental());
+      department.setMedical(departmentDto.getMedical());
+      department.setPathology(departmentDto.getPathology());
+      department.setRadiology(departmentDto.getRadiology());
+      department.setDefaultInd(departmentDto.getDefaultInd());
+      department.setEye(departmentDto.getEye());
+      department.setDispensary(departmentDto.getDispensary());
+      department.setIpd(departmentDto.getIpd());
+      department.setEnabled(true);
+      ref.updatedDepartment = departmentRepository.save(department);
+    });
+    return DepartmentTransformService.mapDepartmentDto(ref.updatedDepartment, new DepartmentDto());
+  }
+
+  public void disableDepartment(String id) {
+    Optional<Department> departmentOptional = departmentRepository.findById(id);
+    if (departmentOptional.isEmpty()) {
+      throw new NotFoundException(String.format("Department not found with id [%s]", id));
     }
-    
-    public void disableDepartment(String id) {
-        Optional<Department> departmentOptional = departmentRepository.findById(id);
-        if (departmentOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Department not found with id [%s]", id));
-        }
-        departmentOptional.ifPresent(department -> {
-            department.setEnabled(false);
-            departmentRepository.save(department);
-        });
+    departmentOptional.ifPresent(department -> {
+      department.setEnabled(false);
+      departmentRepository.save(department);
+    });
+  }
+
+  public DepartmentDto getDepartmentById(String id) {
+    Optional<Department> departmentOptional = departmentRepository.findById(id);
+    if (departmentOptional.isEmpty()) {
+      throw new NotFoundException(String.format("Department not found with id [%s]", id));
     }
-    
-    public DepartmentDto getDepartmentById(String id) {
-        Optional<Department> departmentOptional = departmentRepository.findById(id);
-        if(departmentOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Department not found with id [%s]", id));
-        }
-        return departmentOptional.map(d -> DepartmentTransformService.mapDepartmentDto(d, new DepartmentDto()))
-            .orElse(new DepartmentDto());
-    }
-    
-    public Page<DepartmentDto> searchDepartment(DepartmentSearchDto departmentSearchDto) {
-        Predicate predicate = DepartmentPredicateService.departmentSearch(departmentSearchDto);
-        Pageable pageable = PageRequest.of(departmentSearchDto.getPage(), departmentSearchDto.getSize(),
-                                           Sort.by("createdBy").descending());
-        var resultPageList = departmentRepository.findAll(predicate, pageable);
-        var resultList = resultPageList.getContent().stream()
-                .map(d -> DepartmentTransformService.mapDepartmentDto(d, new DepartmentDto()) )
-                .collect(Collectors.toList());
-        return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
-    }
-    
-    public Page<DepartmentDto> getAllDepartmentPage(DepartmentSearchDto departmentSearchDto) {
-        List<DepartmentDto> departmentDtoList = departmentRepository.findByEnabledTrue().stream()
-            .map(d -> DepartmentTransformService.mapDepartmentDto(d, new DepartmentDto()))
-            .collect(Collectors.toList());
-        return new PageImpl<>(departmentDtoList);
-    }
+    return departmentOptional.map(d -> DepartmentTransformService.mapDepartmentDto(d, new DepartmentDto()))
+      .orElse(new DepartmentDto());
+  }
+
+  public Page<DepartmentDto> searchDepartment(DepartmentSearchDto departmentSearchDto) {
+    Predicate predicate = DepartmentPredicateService.departmentSearch(departmentSearchDto);
+    Pageable pageable = PageRequest.of(departmentSearchDto.getPage(), departmentSearchDto.getSize(),
+      Sort.by("createdBy").descending());
+    var resultPageList = departmentRepository.findAll(predicate, pageable);
+    var resultList = resultPageList.getContent().stream()
+      .map(d -> DepartmentTransformService.mapDepartmentDto(d, new DepartmentDto()))
+      .collect(Collectors.toList());
+    return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
+  }
+
+  public Page<DepartmentDto> getAllDepartmentPage(DepartmentSearchDto departmentSearchDto) {
+    Predicate predicate = DepartmentPredicateService.departmentSearch(departmentSearchDto);
+
+    var resultList = StreamSupport.stream(
+        departmentRepository.findAll(predicate).spliterator(), false
+      )
+      .map(dept -> DepartmentTransformService.mapDepartmentDto(dept, new DepartmentDto()))
+      .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList);
+  }
 
   public List<DepartmentDto> getDepartmentListByEmployeeIdAndType(String employeeId, String employeeType) {
-    entityValidationService.validateEmployeeByIdAndType(employeeId,employeeType);
+    entityValidationService.validateEmployeeByIdAndType(employeeId, employeeType);
     final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
     final QDepartment d = QDepartment.department;
     final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
@@ -126,5 +132,5 @@ public class DepartmentService {
         BeanUtils.copyProperties(edp.getDepartment(), departmentDto);
         return departmentDto;
       }).collect(Collectors.toList());
-    }
+  }
 }

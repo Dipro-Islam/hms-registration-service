@@ -38,17 +38,15 @@ Authorization: Bearer {{access_token}}
 
 {
   "page" : 0,
-  "size" : 100000
+  "size" : 10
 }
 
-### search department
-POST http://116.68.206.155:9014/api/v1/registration/department/search
+### search department list
+POST http://localhost:9014/api/v1/registration/department/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "page" : 0,
-  "size" : 100000
 }
 
 ###
