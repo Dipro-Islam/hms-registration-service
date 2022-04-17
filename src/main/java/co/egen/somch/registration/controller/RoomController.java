@@ -4,6 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
+import co.egen.somch.registration.controller.request_dto.RoomWithDepartmentDto;
 import co.egen.somch.registration.dto.EmployeeDto;
 import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.service.RoomService;
@@ -29,10 +30,10 @@ public class RoomController {
     
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<RoomDto>> save(@Valid @RequestBody RoomDto roomDto) {
+    public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> save(@Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
         try {
             return responseFactory.saveResponse("room save success",
-                roomService.saveRoom(roomDto));
+                roomService.saveRoom(roomWithDepartmentDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -44,12 +45,12 @@ public class RoomController {
     
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<RoomDto>> updateRoom(
+    public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> updateRoom(
         @PathVariable("id") String id,
-        @Valid @RequestBody RoomDto roomDto) {
+        @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
         try {
             return responseFactory.updateResponse("Successfully Updated",
-                roomService.updateRoom(id, roomDto));
+                roomService.updateRoom(id, roomWithDepartmentDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
