@@ -72,6 +72,15 @@ public class DepartmentRoomService {
     });
   }
 
+  public void disableAllByRoomId(String roomId) {
+    entityValidationService.validateRoom(roomId);
+    var departmentRoomList = departmentRoomRepository.findAllByRoomId(roomId);
+    for (DepartmentRoom departmentRoom : departmentRoomList) {
+      departmentRoom.setEnabled(false);
+      departmentRoomRepository.save(departmentRoom);
+    }
+  }
+
   public DepartmentRoomProjection getDepartmentRoomById(String id) {
     entityValidationService.validateDepartmentRoom(id);
     final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;

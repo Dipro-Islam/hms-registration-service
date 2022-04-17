@@ -1,11 +1,13 @@
 package co.egen.somch.registration.dto;
 
+import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 @Data
+@Builder
 @NoArgsConstructor
 @Accessors(chain = true)
 @EqualsAndHashCode(of = {"id"})
