@@ -75,3 +75,24 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 ####
 
+###
+POST http://localhost:9014/api/v1/registration/room/searchWithDepartment
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "",
+  "page": 0,
+  "size": 5
+}
+####
+
+###
+POST http://localhost:9014/api/v1/registration/room/searchWithDepartment
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+
+}
+####
