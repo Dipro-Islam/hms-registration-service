@@ -5,7 +5,6 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
 import co.egen.somch.registration.controller.request_dto.RoomWithDepartmentDto;
-import co.egen.somch.registration.dto.EmployeeDto;
 import co.egen.somch.registration.dto.RoomDto;
 import co.egen.somch.registration.service.RoomService;
 import lombok.RequiredArgsConstructor;
@@ -97,7 +96,23 @@ public class RoomController {
             if(Objects.nonNull(roomSearchDto.getPage())) {
                 return responseFactory.getResponse(roomService.getAllRoomPage(roomSearchDto));
             } else {
-                return responseFactory.getResponse(roomService.getAllRoomList());
+                return responseFactory.getResponse(roomService.getAllRoomList(roomSearchDto));
+            }
+        } catch (Exception e) {
+            log.error("Error in getting active room list {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+
+    @PostMapping("/searchWithDepartment")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Page<RoomWithDepartmentDto>>> searchWithDepartment(@RequestBody RoomSearchDto roomSearchDto) {
+        try {
+            if(Objects.nonNull(roomSearchDto.getPage())) {
+                return responseFactory.getResponse(roomService.getAllRoomWithDepartmentPage(roomSearchDto));
+            } else {
+                return responseFactory.getResponse(roomService.getAllRoomWithDepartmentList(roomSearchDto));
             }
         } catch (Exception e) {
             log.error("Error in getting active room list {}", e.getMessage());

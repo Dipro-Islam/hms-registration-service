@@ -11,12 +11,13 @@ import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import co.egen.somch.registration.repository.RoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
+import co.egen.somch.registration.service.predicate.RoomPredicateService;
 import co.egen.somch.registration.service.transform.RoomTransformService;
-import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
+import org.hibernate.annotations.QueryHints;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -29,6 +30,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 
 @Service
@@ -105,22 +107,17 @@ public class RoomService {
   }
 
   public Page<RoomDto> getAllRoomPage(RoomSearchDto roomSearchDto) {
-    final QRoom room = QRoom.room;
-    BooleanBuilder whereCondition = new BooleanBuilder();
-    if (!StringUtils.isEmpty(roomSearchDto.getSearchTerm())) {
-      whereCondition.or(room.id.containsIgnoreCase(roomSearchDto.getSearchTerm()));
-      whereCondition.or(room.name.containsIgnoreCase(roomSearchDto.getSearchTerm()));
-      whereCondition.or(room.floorName.containsIgnoreCase(roomSearchDto.getSearchTerm()));
-    }
+    Predicate predicate = RoomPredicateService.roomPredicateSearch(roomSearchDto);
     Pageable pageable = PageRequest.of(roomSearchDto.getPage(), roomSearchDto.getSize());
+
+    final QRoom room = QRoom.room;
     final JPAQuery<Room> query = new JPAQuery<>(entityManager);
     query.from(room)
       .orderBy(room.name.asc())
-      .where(
-        whereCondition.and(room.enabled.eq(true))
-      )
+      .where(predicate)
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset());
+
     List<Room> roomList = query.fetch();
     List<RoomDto> roomDtoList = roomList.stream()
       .map(rm -> RoomTransformService.mapRoomDto(rm, new RoomDto()))
@@ -128,12 +125,98 @@ public class RoomService {
     return new PageImpl<>(roomDtoList, pageable, query.fetchCount());
   }
 
-  public Page<RoomDto> getAllRoomList() {
-    List<RoomDto> roomDtoList = roomRepository.findAll().stream()
-      .filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
+  public Page<RoomDto> getAllRoomList(RoomSearchDto roomSearchDto) {
+    Predicate predicate = RoomPredicateService.roomPredicateSearch(roomSearchDto);
+
+    var resultList = StreamSupport.stream(
+        roomRepository.findAll(predicate).spliterator(), false
+      )
       .map(room -> RoomTransformService.mapRoomDto(room, new RoomDto()))
       .collect(Collectors.toList());
-    return new PageImpl<>(roomDtoList);
+
+    return new PageImpl<>(resultList);
+  }
+
+  public Page<RoomWithDepartmentDto> getAllRoomWithDepartmentPage(RoomSearchDto roomSearchDto) {
+    Predicate predicate = RoomPredicateService.roomPredicateSearch(roomSearchDto);
+    Pageable pageable = PageRequest.of(roomSearchDto.getPage(), roomSearchDto.getSize());
+
+    final QRoom r = QRoom.room;
+    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
+    final QDepartment d = QDepartment.department;
+    final JPAQuery<Room> queryRoom = new JPAQuery<>(entityManager);
+    final JPAQuery<DepartmentRoom> queryDepartmentRoom = new JPAQuery<>(entityManager);
+
+    var roomList = queryRoom.from(r)
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .orderBy(r.createdDate.asc())
+      .fetch();
+    var roomIdList = roomList.stream()
+      .map(room -> room.getId())
+      .collect(Collectors.toList());
+    var departmentRoomList = queryDepartmentRoom.from(dr)
+      .leftJoin(dr.department, d).fetchJoin()
+      .where(dr.roomId.in(roomIdList)
+        .and(dr.enabled.eq(true)))
+      .fetch();
+    var roomWithDepartmentList = roomList.stream()
+      .map(room -> {
+        var tempList = departmentRoomList.stream()
+          .filter(departmentRoom -> Objects.equals(departmentRoom.getRoomId(), room.getId()))
+          .collect(Collectors.toList());
+        room.setDepartmentRoomList(tempList);
+        return room;
+      }).collect(Collectors.toList());
+
+    var resultList = roomWithDepartmentList.stream()
+      .map(room -> this.prepareRoomWithDepartmentDto(room))
+      .collect(Collectors.toList());
+    return new PageImpl<>(resultList, pageable, queryRoom.fetchCount());
+
+  }
+
+
+  public Page<RoomWithDepartmentDto> getAllRoomWithDepartmentList(RoomSearchDto roomSearchDto) {
+    Predicate predicate = RoomPredicateService.roomPredicateSearch(roomSearchDto);
+
+    final QRoom r = QRoom.room;
+    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
+    final QDepartment d = QDepartment.department;
+    final JPAQuery<Room> query = new JPAQuery<>(entityManager);
+
+    var roomList = query.from(r)
+      .distinct().setHint(QueryHints.PASS_DISTINCT_THROUGH, false)
+      .leftJoin(r.departmentRoomList, dr).fetchJoin()
+      .leftJoin(dr.department, d).fetchJoin()
+      .where(predicate)
+      .where(dr.enabled.eq(true)
+        .or(dr.enabled.isNull())
+      )
+      .orderBy(r.createdDate.asc())
+      .fetch();
+
+    var resultList = roomList.stream()
+      .map(room -> this.prepareRoomWithDepartmentDto(room))
+      .collect(Collectors.toList());
+    return new PageImpl<>(resultList);
+  }
+
+
+  private RoomWithDepartmentDto prepareRoomWithDepartmentDto(Room room) {
+    var roomWithDepartmentDto = new RoomWithDepartmentDto();
+    BeanUtils.copyProperties(room, roomWithDepartmentDto);
+
+    var departmentList = room.getDepartmentRoomList().stream()
+      .map(dr -> {
+        var departmentDto = new DepartmentDto();
+        BeanUtils.copyProperties(dr.getDepartment(), departmentDto);
+        return departmentDto;
+      }).collect(Collectors.toList());
+
+    roomWithDepartmentDto.setDepartmentList(departmentList);
+    return roomWithDepartmentDto;
   }
 
   public List<RoomDto> getAllRoomByDepartmentId(String departmentId) {
@@ -179,4 +262,6 @@ public class RoomService {
         return roomDto;
       }).collect(Collectors.toList());
   }
+
+
 }
