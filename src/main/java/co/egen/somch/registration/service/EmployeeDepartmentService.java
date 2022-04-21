@@ -14,6 +14,7 @@ import co.egen.somch.registration.repository.PatientAccountRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.transform.EmployeeDepartmentTransformService;
 import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.QueryResults;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -121,22 +122,22 @@ public class EmployeeDepartmentService {
             whereCondition.or(ed.department.name.containsIgnoreCase(employeeDepartmentSearchDto.getSearchTerm()));
         }
         Pageable pageable = PageRequest.of(employeeDepartmentSearchDto.getPage(), employeeDepartmentSearchDto.getSize());
-
         final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
-        query.from(ed)
-                .leftJoin(ed.employee, e)
-                .leftJoin(ed.department, d)
-                .where(whereCondition.and(ed.enabled.eq(true)))
-                .orderBy(ed.createdBy.desc())
-                .limit(pageable.getPageSize())
-                .offset(pageable.getOffset());
 
         List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
                 .select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
                         e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
                         e.motherName, d.id, d.name))
+                .from(ed)
+                .leftJoin(ed.employee, e)
+                .leftJoin(ed.department, d)
+                .where(whereCondition.and(ed.enabled.eq(true)))
+                .orderBy(ed.createdBy.desc())
+                .limit(pageable.getPageSize())
+                .offset(pageable.getOffset())
                 .fetch();
-        return new PageImpl<>(employeeDepartmentProjectionList, pageable, employeeDepartmentProjectionList.stream().count());
+        return new PageImpl<>(employeeDepartmentProjectionList, pageable, query.fetchCount());
+
     }
 
     public Page<EmployeeDepartmentProjection> getAllEmployeeDepartmentList() {
@@ -145,35 +146,36 @@ public class EmployeeDepartmentService {
         final QEmployee e = QEmployee.employee;
 
         final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
-        List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query.from(ed)
+        List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
+                .select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
+                        e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
+                        e.motherName, d.id, d.name))
+                .from(ed)
                 .leftJoin(ed.employee, e)
                 .leftJoin(ed.department, d)
                 .where(ed.enabled.eq(true))
+                .orderBy(ed.createdBy.desc())
+                .fetch();
+        return new PageImpl<>(employeeDepartmentProjectionList);
+    }
+
+    public List<EmployeeDepartmentProjection> getByEmployeeId(String employeeId) {
+        final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
+        final QDepartment d = QDepartment.department;
+        final QEmployee e = QEmployee.employee;
+
+        final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
+        return query.from(ed)
+                .leftJoin(ed.employee, e)
+                .leftJoin(ed.department, d)
+                .where(
+                        ed.enabled.eq(true)
+                                .and(ed.employeeId.eq(employeeId))
+                )
                 .orderBy(ed.createdBy.desc())
                 .select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
                         e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
                         e.motherName, d.id, d.name))
                 .fetch();
-        return new PageImpl<>(employeeDepartmentProjectionList);
     }
-
-  public List<EmployeeDepartmentProjection> getByEmployeeId(String employeeId) {
-    final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
-    final QDepartment d = QDepartment.department;
-    final QEmployee e = QEmployee.employee;
-
-    final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
-    return  query.from(ed)
-      .leftJoin(ed.employee, e)
-      .leftJoin(ed.department, d)
-      .where(
-        ed.enabled.eq(true)
-          .and(ed.employeeId.eq(employeeId))
-      )
-      .orderBy(ed.createdBy.desc())
-      .select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
-        e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
-        e.motherName, d.id, d.name))
-      .fetch();
-  }
 }
