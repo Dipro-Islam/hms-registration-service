@@ -13,7 +13,7 @@ public class EmployeeDepartmentTransformService {
 				//.setDepartment(new DepartmentDto(employeeDepartment.getDepartment().getId()))
 				.setDepartmentId(employeeDepartment.getDepartment().getId())
 				//.setEmployee(new EmployeeDto(employeeDepartment.getEmployee().getId()))
-				.setEmployeeId(employeeDepartment.getEmployee().getId());
+				.setEmployeePkId(employeeDepartment.getEmployee().getId());
 	}
 	
 	public static EmployeeDepartment mapEmployeeDepartment(EmployeeDepartment employeeDepartment, EmployeeDepartmentDto employeeDepartmentDto){
