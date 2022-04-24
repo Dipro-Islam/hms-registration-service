@@ -16,7 +16,7 @@ public class EmployeeDepartmentDto {
   private String id;
 //  @NotNull
   private EmployeeDto employee;
-  private String employeeId;
+  private String employeePkId;
 //  @NotNull
   private DepartmentDto department;
   private String departmentId;

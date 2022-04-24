@@ -48,7 +48,7 @@ public class EmployeeDepartmentService {
 
     public EmployeeDepartmentDto save(EmployeeDepartmentDto employeeDepartmentDto) {
         // Validation check
-        Employee employee = entityValidationService.validateEmployee(employeeDepartmentDto.getEmployeeId());
+        Employee employee = entityValidationService.validateEmployee(employeeDepartmentDto.getEmployeePkId());
         Department department = entityValidationService.validateDepartment(employeeDepartmentDto.getDepartmentId());
 
         EmployeeDepartment employeeDepartment = new EmployeeDepartment();
@@ -67,7 +67,7 @@ public class EmployeeDepartmentService {
         var ref = new Object() {
             EmployeeDepartment updatedEmployeeDepartment;
         };
-        Employee employee = entityValidationService.validateEmployee(employeeDepartmentDto.getEmployeeId());
+        Employee employee = entityValidationService.validateEmployee(employeeDepartmentDto.getEmployeePkId());
         Department department = entityValidationService.validateDepartment(employeeDepartmentDto.getDepartmentId());
         employeeDepartmentOptional.ifPresent(employeeDepartment -> {
             employeeDepartment.setEmployee(employee);
