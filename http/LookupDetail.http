@@ -26,7 +26,7 @@ Authorization: Bearer {{access_token}}
 
 
 ### Get lookup detail by id
-POST http://localhost:9009/registration-service/api/v1/registration/lookup-detail
+POST http://localhost:9009/api/v1/registration/lookup-detail
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
@@ -43,16 +43,16 @@ Authorization: Bearer {{access_token}}
 ### without gateway
 #POST http://localhost:9014/api/v1/registration/lookup-detail/search
 ### through gateway
-POST http://localhost:9009/registration-service/api/v1/registration/lookup-detail/byEnumKeyList
+POST http://localhost:9009/api/v1/registration/lookup-detail/byEnumKeyList
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "lookupEnumKeyList": ["GENDER","JOB_TYPE"]
+  "lookupEnumKeyList": ["BUILDING", "FLOOR"]
 }
 
 ### through gateway
-POST http://localhost:9009/registration-service/api/v1/registration/lookup-detail/search
+POST http://localhost:9009/api/v1/registration/lookup-detail/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
