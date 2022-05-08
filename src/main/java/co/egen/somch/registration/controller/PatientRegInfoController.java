@@ -31,17 +31,17 @@ import java.util.UUID;
 @Slf4j
 @AllArgsConstructor
 public class PatientRegInfoController {
-
+  
   private final PatientRegInfoService patientRegInfoService;
   private final ApiResponseEntityFactory responseFactory;
-
+  
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> save(
-    @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
+      @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
     try {
       return responseFactory.saveResponse("patient registration successful",
-        patientRegInfoService.saveRegistration(patientRegInfoDto));
+                                          patientRegInfoService.saveRegistration(patientRegInfoDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
@@ -50,28 +50,17 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse("Error");
     }
   }
-
-  @PostMapping("/profile-image")
-  @PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
-  public ResponseEntity<?> saveProfileImage(@RequestPart(value = "file") MultipartFile file) {
-    try {
-      return responseFactory.getResponse(patientRegInfoService.saveProfileImage(file));
-    } catch (Exception e) {
-      log.error("Error in patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
-  }
-
+  
   @PutMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> update(
-    @PathVariable String id,
-    @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
+      @PathVariable String id,
+      @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
     try {
       patientRegInfoService.updateRegistration(id, patientRegInfoDto);
       return responseFactory.updateResponse(
-        "updated successfully",
-        patientRegInfoService.updateRegistration(id, patientRegInfoDto));
+          "updated successfully",
+          patientRegInfoService.updateRegistration(id, patientRegInfoDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
@@ -81,7 +70,7 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse();
     }
   }
-
+  
   @DeleteMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> delete(@PathVariable("id") String id) {
@@ -96,7 +85,7 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse();
     }
   }
-
+  
   @GetMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> getRegistration(@PathVariable("id") String id) {
@@ -110,29 +99,11 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse();
     }
   }
-
-  @GetMapping(value = "/profile-image", produces = "application/octet-stream")
-  public ResponseEntity<?> getPatientProfileImage(@RequestParam String id) {
-    try {
-      final HttpHeaders headers = new HttpHeaders();
-      headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=profile.jpg");
-      headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.CONTENT_DISPOSITION);
-      byte[] file = this.patientRegInfoService.getPatientProfileImage(id);
-      return ResponseEntity.ok()
-        .headers(headers)
-        .contentLength(file.length)
-        .contentType(MediaType.APPLICATION_OCTET_STREAM)
-        .body(file);
-    } catch (Exception e) {
-      e.printStackTrace();
-      return responseFactory.errorResponse();
-    }
-  }
-
+  
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistration(
-    @RequestBody PatientRegistrationSearchDto searchDto) {
+      @RequestBody PatientRegistrationSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfo(searchDto));
@@ -145,7 +116,7 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse();
     }
   }
-
+  
   @GetMapping("/download-slip/{id}")
   public ResponseEntity<?> getRegistrationSlip(@PathVariable String id) {
     try {
@@ -154,7 +125,7 @@ public class PatientRegInfoController {
       headers.setContentType(MediaType.APPLICATION_PDF);
       headers.setContentDispositionFormData("filename", fileName);
       return ResponseEntity.status(HttpStatus.OK).headers(headers)
-        .body(patientRegInfoService.generateRegistrationSlip(id));
+          .body(patientRegInfoService.generateRegistrationSlip(id));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();
@@ -163,7 +134,7 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse();
     }
   }
-
+  
   @GetMapping("/download-id-card/{id}")
   public ResponseEntity<?> getPatientIdCard(@PathVariable String id) {
     try {
@@ -180,7 +151,7 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse();
     }
   }
-
+  
   @GetMapping("/registrationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumList() {
     try {
@@ -190,7 +161,7 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  
   @GetMapping("/patientRelationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientRelationTypeEnumList() {
     try {
@@ -200,7 +171,7 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  
   @GetMapping("/patientTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientTypeEnumList() {
     try {
@@ -210,5 +181,34 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  
+  @PostMapping("/profile-image")
+  //@PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
+  public ResponseEntity<?> savePatientProfileImage(@RequestPart(value = "file") MultipartFile file) {
+    try {
+      return responseFactory.getResponse(patientRegInfoService.savePatientProfileImage(file));
+    } catch (Exception e) {
+      log.error("Error in patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+  
+  @GetMapping(value = "/profile-image", produces = "application/octet-stream")
+  public ResponseEntity<?> getPatientProfileImage(@RequestParam String id) {
+    try {
+      final HttpHeaders headers = new HttpHeaders();
+      headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=profile.jpg");
+      headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.CONTENT_DISPOSITION);
+      byte[] file = this.patientRegInfoService.getPatientProfileImage(id);
+      return ResponseEntity.ok()
+          .headers(headers)
+          .contentLength(file.length)
+          .contentType(MediaType.APPLICATION_OCTET_STREAM)
+          .body(file);
+    } catch (Exception e) {
+      e.printStackTrace();
+      return responseFactory.errorResponse();
+    }
+  }
+  
 }

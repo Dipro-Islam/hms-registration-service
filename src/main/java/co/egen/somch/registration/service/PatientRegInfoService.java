@@ -1,21 +1,23 @@
 package co.egen.somch.registration.service;
 
-import co.egen.somch.common.enums.file_service.FileTypeEnum;
+import co.egen.somch.common.enums.file_service.FileCategoryEnum;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
-import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
-import co.egen.somch.registration.dto.*;
-import co.egen.somch.registration.entity.*;
-import co.egen.somch.registration.enums.*;
+import co.egen.somch.registration.dto.EnumDto;
+import co.egen.somch.registration.dto.PatientRegInfoDto;
+import co.egen.somch.registration.entity.PatientRegInfo;
+import co.egen.somch.registration.entity.QPatientRegInfo;
+import co.egen.somch.registration.enums.PatientRelationTypeEnum;
+import co.egen.somch.registration.enums.PatientTypeEnum;
+import co.egen.somch.registration.enums.RegistrationTypeEnum;
 import co.egen.somch.registration.proxy.file_service.FileService;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
-import co.egen.somch.registration.service.common.IdGenerator;
 import co.egen.somch.registration.service.predicate.PatientRegInfoPredicateService;
 import co.egen.somch.registration.service.transform.PatientRegInfoTransformService;
-import co.egen.somch.common.service.ReportService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
@@ -94,9 +96,8 @@ public class PatientRegInfoService {
     }
   }
 
-
-  public ResponseEntity<?> saveProfileImage(MultipartFile file) {
-    return fileService.fileUpload(file, FileTypeEnum.PatientProfilePicture.toString());
+  public ResponseEntity<?> savePatientProfileImage(MultipartFile file) {
+    return fileService.fileUpload(file, FileCategoryEnum.PatientProfilePicture.toString());
   }
 
   public byte[] getPatientProfileImage(String registrationId) {

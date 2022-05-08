@@ -13,13 +13,13 @@ import org.springframework.web.multipart.MultipartFile;
 	configuration = FileServiceProxyConfiguration.class)
 public interface FileServiceProxy {
 	
-	@PostMapping(value = "/v1/resource-bucket", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-	ResponseEntity<?>  employeeProfileImageSave(@RequestPart(value = "file") MultipartFile file,
-	                          @RequestPart(value = "resourceBucketRequestDto") String resourceBucketRequestDtoStr);
+	@PostMapping(value = "/api/v1/file/file-upload", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+	ResponseEntity<?>  fileUpload(@RequestPart(value = "file") MultipartFile file,
+	                          @RequestPart(value = "fileInfoRequestDtoStr") String fileInfoRequestDtoStr);
 
 	/*@PostMapping(value = "/v1/resource-bucket/get-file")
 	byte[]  employeeProfileImageGet(@RequestBody FileInfoDto fileInfoDto);*/
 	
-	@PostMapping(value = "/v1/resource-bucket/get-file")
-	byte[]  employeeProfileImageGet(@RequestParam String id, @RequestParam String fileTypeEnumKey);
+	@PostMapping(value = "/api/v1/file/file-download")
+	byte[]  fileDownload(@RequestParam String id, @RequestParam String fileTypeEnumKey);
 }

@@ -1,0 +1,10 @@
+### upload patient image
+POST http://localhost:9009/api/v1/registration/patient-reg-info/profile-image  HTTP/1.1
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+#Authorization: Bearer {{access_token}}
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="abc.jpg";
+
+< D:/file-store/1.jpg
+--WebAppBoundary

@@ -18,13 +18,13 @@ public class FileServiceFallbackFactory implements FallbackFactory<FileServicePr
 	public FileServiceProxy create(Throwable cause) {
 		return new FileServiceProxy() {
 			
-			public ResponseEntity<?> employeeProfileImageSave(MultipartFile file, String resourceBucketRequestDtoStr) {
+			public ResponseEntity<?> fileUpload(MultipartFile file, String resourceBucketRequestDtoStr) {
 				cause.printStackTrace();
 				return responseFactory.errorResponse("Employee profile image save error");
 			}
 			
 			@Override
-			public byte[] employeeProfileImageGet(String id, String fileTypeEnumKey) {
+			public byte[] fileDownload(String id, String fileTypeEnumKey) {
 				return new byte[0];
 			}
 			
