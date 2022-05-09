@@ -1,7 +1,9 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.dto.file_service.FileInfoDto;
 import co.egen.somch.common.enums.file_service.FileCategoryEnum;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
@@ -96,7 +98,7 @@ public class PatientRegInfoService {
     }
   }
 
-  public ResponseEntity<?> savePatientProfileImage(MultipartFile file) {
+  public ResponseEntity<ApiResponse<FileInfoDto>> savePatientProfileImage(MultipartFile file) {
     return fileService.fileUpload(file, FileCategoryEnum.PatientProfilePicture.toString());
   }
 

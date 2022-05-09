@@ -1,6 +1,7 @@
 package co.egen.somch.registration.proxy.file_service;
 
 import co.egen.somch.common.dto.file_service.FileInfoDto;
+import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.openfeign.FallbackFactory;
@@ -18,7 +19,7 @@ public class FileServiceFallbackFactory implements FallbackFactory<FileServicePr
 	public FileServiceProxy create(Throwable cause) {
 		return new FileServiceProxy() {
 			
-			public ResponseEntity<?> fileUpload(MultipartFile file, String resourceBucketRequestDtoStr) {
+			public ResponseEntity<ApiResponse<FileInfoDto>> fileUpload(MultipartFile file, String resourceBucketRequestDtoStr) {
 				cause.printStackTrace();
 				return responseFactory.errorResponse("Employee profile image save error");
 			}

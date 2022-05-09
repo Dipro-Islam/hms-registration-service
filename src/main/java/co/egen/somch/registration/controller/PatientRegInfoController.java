@@ -1,5 +1,6 @@
 package co.egen.somch.registration.controller;
 
+import co.egen.somch.common.dto.file_service.FileInfoDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -184,9 +185,9 @@ public class PatientRegInfoController {
   
   @PostMapping("/profile-image")
   //@PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
-  public ResponseEntity<?> savePatientProfileImage(@RequestPart(value = "file") MultipartFile file) {
+  public ResponseEntity<ApiResponse<FileInfoDto>> savePatientProfileImage(@RequestPart(value = "file") MultipartFile file) {
     try {
-      return responseFactory.getResponse(patientRegInfoService.savePatientProfileImage(file));
+      return patientRegInfoService.savePatientProfileImage(file);
     } catch (Exception e) {
       log.error("Error in patient registration {}", e.getMessage());
       return responseFactory.errorResponse();
