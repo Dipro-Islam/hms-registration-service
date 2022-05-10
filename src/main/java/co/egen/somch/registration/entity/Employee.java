@@ -22,187 +22,190 @@ import java.util.List;
 @Accessors(chain = true)
 public class Employee extends Auditable {
 
-    @Id
-    @GeneratedValue(generator="uuid")
-    @GenericGenerator(name = "uuid", strategy = "uuid2")
-    private String id;
-    
-    private String employeeId;
+  @Id
+  @GeneratedValue(generator = "uuid")
+  @GenericGenerator(name = "uuid", strategy = "uuid2")
+  private String id;
 
-    @Column(name = "username")
-    private String username;
+  private String employeeId;
 
-    @Column(name = "email")
-    private String email;
-    
-    @Column(name = "designation")
-    private String designation;
-    
-    @Column(name = "salutation")
-    private String salutation;
+  @Column(name = "username")
+  private String username;
 
-    @Column(name = "full_name")
-    private String fullName;
+  @Column(name = "keycloakUserId")
+  private String keycloakUserId;
 
-    @Column(name = "first_name")
-    private String firstName;
+  @Column(name = "email")
+  private String email;
 
-    @Column(name = "last_name")
-    private String lastName;
+  @Column(name = "designation")
+  private String designation;
 
-    @Column(name = "job_title_id")
-    private String jobTitleId;
+  @Column(name = "salutation")
+  private String salutation;
 
-    @Column(name = "job_title_name")
-    private String jobTitleName;
+  @Column(name = "full_name")
+  private String fullName;
 
-    @Column(name = "job_type_id")
-    private String jobTypeId;
+  @Column(name = "first_name")
+  private String firstName;
 
-    @Column(name = "job_type_name")
-    private String jobTypeName;
+  @Column(name = "last_name")
+  private String lastName;
 
-    @Column(name = "father_name")
-    private String fatherName;
+  @Column(name = "job_title_id")
+  private String jobTitleId;
 
-    @Column(name = "mother_name")
-    private String motherName;
+  @Column(name = "job_title_name")
+  private String jobTitleName;
 
-    @Column(name = "spouse_name")
-    private String spouseName;
+  @Column(name = "job_type_id")
+  private String jobTypeId;
 
-    @Column(name = "gender_name")
-    private String genderName;
-    
-    @Column(name = "gender_id")
-    private String genderId;
+  @Column(name = "job_type_name")
+  private String jobTypeName;
 
-    @Column(name = "marital_status")
-    private String maritalStatus;
+  @Column(name = "father_name")
+  private String fatherName;
 
-    @Column(name = "marital_status_id")
-    private String maritalStatusId;
+  @Column(name = "mother_name")
+  private String motherName;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    @Column(name = "dob")
-    private LocalDate dob;
+  @Column(name = "spouse_name")
+  private String spouseName;
 
-    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    @JsonFormat(pattern = "yyyy-MM-dd")
-    @Column(name = "join_date")
-    private LocalDate joinDate;
+  @Column(name = "gender_name")
+  private String genderName;
 
-    @Column(name = "place_of_birth")
-    private String placeOfBirth;
+  @Column(name = "gender_id")
+  private String genderId;
 
-    @Column(name = "contact_number")
-    private String contactNumber ;
+  @Column(name = "marital_status")
+  private String maritalStatus;
 
+  @Column(name = "marital_status_id")
+  private String maritalStatusId;
 
-    //other
-    @Column(name = "religion")
-    private String religion;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  @Column(name = "dob")
+  private LocalDate dob;
 
-    @Column(name = "religion_id")
-    private String religionId;
+  @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+  @JsonFormat(pattern = "yyyy-MM-dd")
+  @Column(name = "join_date")
+  private LocalDate joinDate;
 
-    @Column(name = "blood_group")
-    private String bloodGroup;
+  @Column(name = "place_of_birth")
+  private String placeOfBirth;
 
-    @Column(name = "blood_group_id")
-    private String bloodGroupId;
-
-    @Column(name = "nationality")
-    private String nationality;
+  @Column(name = "contact_number")
+  private String contactNumber;
 
 
-    @Column(name = "employee_type_enum_key", length = 40)
-    @Enumerated(EnumType.STRING)
-    private EmployeeTypeEnum employeeTypeEnumKey;
-    @Column(name = "employee_type_enum_value", length = 50)
-    private String employeeTypeEnumValue;
+  //other
+  @Column(name = "religion")
+  private String religion;
 
-    @Column(name = "email_personal")
-    private String emailPersonal;
+  @Column(name = "religion_id")
+  private String religionId;
 
-    @Column(name = "email_official")
-    private String emailOfficial;
+  @Column(name = "blood_group")
+  private String bloodGroup;
 
-    @Column(name = "card_no")
-    private String cardNo;
+  @Column(name = "blood_group_id")
+  private String bloodGroupId;
 
-    @Column(name = "opd_consultation_fee")
-    private Double opdConsultationFee;
+  @Column(name = "nationality")
+  private String nationality;
 
-    @Column(name = "ipd_consultation_fee")
-    private Double ipdConsultationFee;
 
-    @Column(name = "degree1")
-    private String degree1;
+  @Column(name = "employee_type_enum_key", length = 40)
+  @Enumerated(EnumType.STRING)
+  private EmployeeTypeEnum employeeTypeEnumKey;
+  @Column(name = "employee_type_enum_value", length = 50)
+  private String employeeTypeEnumValue;
 
-    @Column(name = "degree2")
-    private String degree2;
+  @Column(name = "email_personal")
+  private String emailPersonal;
 
-    @Column(name = "degree3")
-    private String degree3;
+  @Column(name = "email_official")
+  private String emailOfficial;
 
-    @Column(name = "degree4")
-    private String degree4;
+  @Column(name = "card_no")
+  private String cardNo;
 
-    @Column(name = "tin_no")
-    private String tinNo;
+  @Column(name = "opd_consultation_fee")
+  private Double opdConsultationFee;
 
-    private String drivingLicenceNo;
+  @Column(name = "ipd_consultation_fee")
+  private Double ipdConsultationFee;
 
-    @Column(name = "passport_no")
-    private String passportNo;
+  @Column(name = "degree1")
+  private String degree1;
 
-    @Column(name = "reporting_to")
-    private String reportingTo;
+  @Column(name = "degree2")
+  private String degree2;
 
-    @Column(name = "phone_home")
-    private String phoneHome;
+  @Column(name = "degree3")
+  private String degree3;
 
-    @Column(name = "phone_office")
-    private String phoneOffice;
+  @Column(name = "degree4")
+  private String degree4;
 
-    //address
-    private String presentAddress1;
-    private String presentAddress2;
-    private String presentAddress3;
-    private String presentAddressPost;
-    private String presentAddressDistrict;
-    private String presentAddressCountry;
-    private String presentCareOfAddress;
+  @Column(name = "tin_no")
+  private String tinNo;
 
-    private String permanentAddress1;
-    private String permanentAddress2;
-    private String permanentAddress3;
-    private String permanentAddressPost;
-    private String permanentAddressDistrict;
-    private String permanentAddressCountry;
+  private String drivingLicenceNo;
 
-    @Column(name = "profile_image_file_id")
-    private String profileImageFileId;
+  @Column(name = "passport_no")
+  private String passportNo;
 
-    @Column(name = "signature_file_id")
-    private String signatureFileId;
+  @Column(name = "reporting_to")
+  private String reportingTo;
 
-    @OneToMany(mappedBy = "employee",fetch = FetchType.LAZY)
-    private List<EmployeeDepartment> employeeDepartmentList;
+  @Column(name = "phone_home")
+  private String phoneHome;
 
-    @OneToMany(mappedBy = "employee",fetch = FetchType.LAZY)
-    private List<EmployeeRoom> employeeRoomList;
-    
-    @Column( name = "menuWithApiDtoJson" )
-    @Lob
-    private String menuWithApiDtoJson;
-    
-    
-    public Employee(String id) {
-        this.id = id;
-    }
+  @Column(name = "phone_office")
+  private String phoneOffice;
+
+  //address
+  private String presentAddress1;
+  private String presentAddress2;
+  private String presentAddress3;
+  private String presentAddressPost;
+  private String presentAddressDistrict;
+  private String presentAddressCountry;
+  private String presentCareOfAddress;
+
+  private String permanentAddress1;
+  private String permanentAddress2;
+  private String permanentAddress3;
+  private String permanentAddressPost;
+  private String permanentAddressDistrict;
+  private String permanentAddressCountry;
+
+  @Column(name = "profile_image_file_id")
+  private String profileImageFileId;
+
+  @Column(name = "signature_file_id")
+  private String signatureFileId;
+
+  @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
+  private List<EmployeeDepartment> employeeDepartmentList;
+
+  @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
+  private List<EmployeeRoom> employeeRoomList;
+
+  @Column(name = "menuWithApiDtoJson")
+  @Lob
+  private String menuWithApiDtoJson;
+
+
+  public Employee(String id) {
+    this.id = id;
+  }
 
 
 

@@ -74,17 +74,38 @@ public class RoomService {
     var updatedRoom = roomRepository.save(room);
     var roomDto = RoomTransformService.mapRoomDto(updatedRoom, new RoomDto());
 
-    //todo: need to rewrite when department new add and old one delete
-
-    departmentRoomService.disableAllByRoomId(updatedRoom.getId());
     var departmentList = roomWithDepartmentDto.getDepartmentList();
+    var departmentRoomList = departmentRoomService.findAllDisabledAndNondisabledByRoomId(id);
 
-    if (null != departmentList && !departmentList.isEmpty()) {
-      for (DepartmentDto departmentDto : departmentList) {
-        departmentRoomService.save(DepartmentRoomDto.builder()
-          .department(departmentDto).room(roomDto).build());
-      }
-    }
+    var saveList = departmentList.stream()
+      .filter(
+        dpt -> !departmentRoomList.stream().anyMatch(dr -> Objects.equals(dr.getDepartmentId(), dpt.getId()) && dr.getEnabled())
+      )
+      .collect(Collectors.toList());
+
+    saveList.forEach(
+      dpt -> {
+        var departmentRoom = departmentRoomList.stream()
+          .filter(dr -> Objects.equals(dr.getDepartmentId(), dpt.getId()))
+          .findFirst();
+        if (departmentRoom.isPresent()) {
+          departmentRoomService.enableDepartmentRoom(departmentRoom.get().getId());
+        } else {
+          departmentRoomService.save(DepartmentRoomDto.builder().department(dpt).room(roomDto).build());
+        }
+      });
+
+    var delList = departmentRoomList.stream()
+      .filter(
+        dr -> !departmentList.stream().anyMatch(dpt -> Objects.equals(dr.getDepartmentId(), dpt.getId())) && dr.getEnabled()
+      )
+      .collect(Collectors.toList());
+
+    delList.forEach(
+      dr -> {
+        departmentRoomService.disableDepartmentRoom(dr.getId());
+      });
+
     return roomWithDepartmentDto;
   }
 
