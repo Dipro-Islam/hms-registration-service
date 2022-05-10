@@ -187,7 +187,10 @@ public class PatientRegInfoController {
   //@PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
   public ResponseEntity<ApiResponse<FileInfoDto>> savePatientProfileImage(@RequestPart(value = "file") MultipartFile file) {
     try {
-      return patientRegInfoService.savePatientProfileImage(file);
+      ResponseEntity<ApiResponse<FileInfoDto>> t= patientRegInfoService.savePatientProfileImage(file);
+      t.getBody().getData().setFileRootPath(null);
+      t.getBody().getData().setFileRelativePath(null);
+      return t;
     } catch (Exception e) {
       log.error("Error in patient registration {}", e.getMessage());
       return responseFactory.errorResponse();
