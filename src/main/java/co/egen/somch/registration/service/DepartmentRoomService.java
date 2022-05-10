@@ -72,6 +72,17 @@ public class DepartmentRoomService {
     });
   }
 
+  public void enableDepartmentRoom(String id) {
+    Optional<DepartmentRoom> departmentRoomOptional = departmentRoomRepository.findById(id);
+    if (departmentRoomOptional.isEmpty()) {
+      throw new NotFoundException(String.format("DepartmentRoom not found with id [%s]", id));
+    }
+    departmentRoomOptional.ifPresent(departmentRoom -> {
+      departmentRoom.setEnabled(true);
+      departmentRoomRepository.save(departmentRoom);
+    });
+  }
+
   public void disableAllByRoomId(String roomId) {
     entityValidationService.validateRoom(roomId);
     var departmentRoomList = departmentRoomRepository.findAllByRoomId(roomId);
@@ -79,6 +90,10 @@ public class DepartmentRoomService {
       departmentRoom.setEnabled(false);
       departmentRoomRepository.save(departmentRoom);
     }
+  }
+
+  public List<DepartmentRoom> findAllDisabledAndNondisabledByRoomId(String roomId) {
+    return departmentRoomRepository.findAllByRoomId(roomId);
   }
 
   public DepartmentRoomProjection getDepartmentRoomById(String id) {

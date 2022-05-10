@@ -45,6 +45,8 @@ public class EmployeePredicateService {
     BooleanBuilder orBuilder = new BooleanBuilder();
     if (!StringUtils.isEmpty(searchDto.getSearchTerm())) {
       String searchTerm = searchDto.getSearchTerm();
+      orBuilder.or(qEmployee.fullName.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.contactNumber.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.email.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.jobTitleName.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.jobTypeName.containsIgnoreCase(searchTerm));
