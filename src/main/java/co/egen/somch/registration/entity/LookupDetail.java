@@ -7,6 +7,7 @@ import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
+import java.util.List;
 
 @Entity
 @Table(name = "reg_lookup_detail")
@@ -49,5 +50,11 @@ public class LookupDetail extends Auditable {
 
   @Column(name = "lookup_status_value")
   private String statusEnumValue;
+
+  @OneToMany(mappedBy = "lookupDetailOne", fetch = FetchType.LAZY)
+  private List<LookupDetailRelation> lookupDetailRelationListOne;
+
+  @OneToMany(mappedBy = "lookupDetailMany", fetch = FetchType.LAZY)
+  private List<LookupDetailRelation> lookupDetailRelationListMany;
 
 }
