@@ -24,7 +24,11 @@ public class Department extends Auditable {
   @Column(name = "name")
   private String name;
 
-  @Column(name = "department_parent_id")
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "department_parent_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reg_department_department_parent_id"))
+  private Department departmentParent;
+
+  @Column(name = "department_parent_id" , insertable = false, updatable = false)
   private String departmentParentId;
 
   @Column(name = "report_header")

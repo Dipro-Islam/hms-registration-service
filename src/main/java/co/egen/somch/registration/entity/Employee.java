@@ -171,20 +171,77 @@ public class Employee extends Auditable {
   private String phoneOffice;
 
   //address
-  private String presentAddress1;
-  private String presentAddress2;
-  private String presentAddress3;
-  private String presentAddressPost;
-  private String presentAddressDistrict;
-  private String presentAddressCountry;
+  @Column(name = "present_cof_address")
   private String presentCareOfAddress;
 
+  @Column(name = "present_address_1")
+  private String presentAddress1;
+  @Column(name = "present_address_2")
+  private String presentAddress2;
+  @Column(name = "present_address_3")
+  private String presentAddress3;
+
+  @Column(name = "present_post")
+  private String presentAddressPost;
+
+  @Column(name = "present_country_id")
+  private String presentCountryId;
+
+  @Column(name = "present_division_id")
+  private String presentDivisionId;
+
+  @Column(name = "present_district_id")
+  private String presentDistrictId;
+
+  @Column(name = "present_upazila_id")
+  private String presentUpazilaId;
+
+  @Column(name = "present_country")
+  private String presentAddressCountry;
+
+  @Column(name = "present_division")
+  private String presentAddressDivision;
+
+  @Column(name = "present_district")
+  private String presentAddressDistrict;
+
+  @Column(name = "present_upazila")
+  private String presentAddressUpazila;
+
+
+  @Column(name = "permanent_address_1")
   private String permanentAddress1;
+  @Column(name = "permanent_address_2")
   private String permanentAddress2;
+  @Column(name = "permanent_address_3")
   private String permanentAddress3;
+
+  @Column(name = "permanent_post")
   private String permanentAddressPost;
-  private String permanentAddressDistrict;
+
+  @Column(name = "permanent_country_id")
+  private String permanentCountryId;
+
+  @Column(name = "permanent_division_id")
+  private String permanentDivisionId;
+
+  @Column(name = "permanent_district_id")
+  private String permanentDistrictId;
+
+  @Column(name = "permanent_upazila_id")
+  private String permanentUpazilaId;
+
+  @Column(name = "permanent_country")
   private String permanentAddressCountry;
+
+  @Column(name = "permanent_division")
+  private String permanentAddressDivision;
+
+  @Column(name = "permanent_district")
+  private String permanentAddressDistrict;
+
+  @Column(name = "permanent_upazila")
+  private String permanentAddressUpazila;
 
   @Column(name = "profile_image_file_id")
   private String profileImageFileId;
