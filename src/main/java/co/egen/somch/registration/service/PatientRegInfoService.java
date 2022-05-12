@@ -55,7 +55,8 @@ public class PatientRegInfoService {
   private final ReportService reportService;
   private final FileService fileService;
 
-  public PatientRegInfoDto saveRegistration(PatientRegInfoDto patientRegInfoDto) {
+  public PatientRegInfoDto savePatientRegInfo(PatientRegInfoDto patientRegInfoDto) {
+    //todo distributed lock
     synchronized (this) {
       PatientRegInfo patientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(new PatientRegInfo(), patientRegInfoDto);
       patientRegInfo.setEnabled(true);

@@ -5,6 +5,7 @@ import lombok.experimental.Accessors;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -19,6 +20,7 @@ public class PatientRegInfoDto {
     private PatientRegInfoCoDto patientRegInfoCoDto;
     private PatientRegInfoContactDto patientRegInfoContactDto;
     private PatientRegInfoEmergencyContactDto patientRegInfoEmergencyContactDto;
+    private List<PatientRegDocDto> patientRegDocDtoList;
     private Boolean enabled;
     
 }

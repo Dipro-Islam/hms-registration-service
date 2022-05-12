@@ -42,7 +42,7 @@ public class PatientRegInfoController {
       @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
     try {
       return responseFactory.saveResponse("patient registration successful",
-                                          patientRegInfoService.saveRegistration(patientRegInfoDto));
+                                          patientRegInfoService.savePatientRegInfo(patientRegInfoDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());

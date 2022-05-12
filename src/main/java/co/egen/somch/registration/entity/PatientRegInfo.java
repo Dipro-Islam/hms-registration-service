@@ -11,6 +11,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import javax.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
 @Data
@@ -167,7 +168,6 @@ public class PatientRegInfo extends Auditable {
   @Column(name = "present_thana_id")
   private String presentThanaId;
 
-
   @Column(name = "permanent_division_id")
   private String permanentDivisionId;
 
@@ -223,4 +223,9 @@ public class PatientRegInfo extends Auditable {
 
   @Column(name = "patient_account_id", insertable = false, updatable = false)
   private String patientAccountId;
+  
+  @OneToMany(mappedBy = "patientRegInfo",fetch = FetchType.LAZY)
+  private List<PatientRegDoc> patientRegDocList;
+  
+  
 }
