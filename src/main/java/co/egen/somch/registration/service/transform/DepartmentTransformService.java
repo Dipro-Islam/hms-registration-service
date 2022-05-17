@@ -1,7 +1,10 @@
 package co.egen.somch.registration.service.transform;
 
 import co.egen.somch.registration.dto.DepartmentDto;
+import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.entity.Department;
+
+import java.util.Objects;
 
 public class DepartmentTransformService {
 
@@ -13,6 +16,10 @@ public class DepartmentTransformService {
                 .setDepartmentHead(department.getDepartmentHead())
                 .setReportHeader(department.getReportHeader())
                 .setDepartmentParentId(department.getDepartmentParentId())
+//                .setDepartmentParent(
+//                        Objects.nonNull(department.getDepartmentParent()) ?
+//                                DepartmentTransformService.mapDepartmentDto(department.getDepartmentParent(), new DepartmentDto()) : null
+//                )
                 .setClinical(department.getClinical())
                 .setDental(department.getDental())
                 .setMedical(department.getMedical())
@@ -49,6 +56,8 @@ public class DepartmentTransformService {
                 .setRequisitionTo(departmentDto.getRequisitionTo() == null ? false : true)
                 .setDepartmentHead(departmentDto.getDepartmentHead())
                 .setReportHeader(departmentDto.getReportHeader())
-                .setDepartmentParentId(departmentDto.getDepartmentParentId());
+                .setDepartmentParentId(departmentDto.getDepartmentParentId())
+                .setDepartmentParent(Objects.nonNull(departmentDto.getDepartmentParent()) ?
+                        DepartmentTransformService.mapDepartment(new Department(),departmentDto.getDepartmentParent()) : null);
     }
 }

@@ -19,6 +19,7 @@ public class DepartmentDto {
   @NotEmpty
   private String name;
   private String departmentParentId;
+  private DepartmentDto departmentParent;
   private String reportHeader;
   private String departmentHead;
 

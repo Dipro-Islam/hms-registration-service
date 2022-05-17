@@ -8,17 +8,17 @@ import org.apache.commons.lang3.StringUtils;
 
 public class DepartmentPredicateService {
 
-  private final static QDepartment qDepartment = QDepartment.department;
+  private final static QDepartment dept = QDepartment.department;
 
   public static Predicate departmentSearch(DepartmentSearchDto departmentSearchDto) {
     String searchTerm = departmentSearchDto.getSearchTerm();
 
     BooleanBuilder builder = new BooleanBuilder();
     if (StringUtils.isNotBlank(searchTerm)) {
-      builder.or(qDepartment.name.containsIgnoreCase(searchTerm));
-      builder.or(qDepartment.departmentParentId.containsIgnoreCase(searchTerm));
+      builder.or(dept.name.containsIgnoreCase(searchTerm));
+      builder.or(dept.departmentParent.name.containsIgnoreCase(searchTerm));
     }
-    builder.and(qDepartment.enabled.eq(true));
+    builder.and(dept.enabled.eq(true));
     return builder;
   }
 }
