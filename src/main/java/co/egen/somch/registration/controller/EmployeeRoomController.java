@@ -5,7 +5,6 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeRoomSearchDto;
 import co.egen.somch.registration.dto.EmployeeRoomDto;
-import co.egen.somch.registration.dto.projection.DepartmentRoomProjection;
 import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
 import co.egen.somch.registration.service.EmployeeRoomService;
 import lombok.RequiredArgsConstructor;
@@ -34,7 +33,7 @@ public class EmployeeRoomController {
     public ResponseEntity<ApiResponse<EmployeeRoomDto>> save(@Valid @RequestBody EmployeeRoomDto employeeRoomDto) {
         try {
             log.info("Saving user room info with user id [{}] and room id [{}]",
-                employeeRoomDto.getEmployee().getId(), employeeRoomDto.getRoom().getId());
+                employeeRoomDto.getEmployeeId(), employeeRoomDto.getRoomId());
             EmployeeRoomDto savedEmployeeRoomDto = employeeRoomService.save(employeeRoomDto);
 
             //todo: save room attribute in keyclock
@@ -60,7 +59,6 @@ public class EmployeeRoomController {
         @Valid @RequestBody EmployeeRoomDto employeeRoomDto) {
         try {
 //            log.info("update user room info with user id [{}] and room id [{}]",
-//                employeeRoomDto.getEmployee().getId(), employeeRoomDto.getRoom().getId());
             EmployeeRoomDto savedEmployeeRoomDto = employeeRoomService.update(id, employeeRoomDto);
 
             //todo: update room attribute in keyclock
