@@ -16,7 +16,7 @@ public class DepartmentPredicateService {
     BooleanBuilder builder = new BooleanBuilder();
     if (StringUtils.isNotBlank(searchTerm)) {
       builder.or(dept.name.containsIgnoreCase(searchTerm));
-      builder.or(dept.departmentParent.name.containsIgnoreCase(searchTerm));
+      builder.or(dept.departmentHead.containsIgnoreCase(searchTerm));
     }
     builder.and(dept.enabled.eq(true));
     return builder;

@@ -37,6 +37,7 @@ public class DepartmentService {
     private final EntityValidationService entityValidationService;
 
     public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
+        System.out.println(departmentDto);
         Department department = DepartmentTransformService.mapDepartment(new Department(), departmentDto);
         Department savedDepartment = departmentRepository.save(department);
         return DepartmentTransformService.mapDepartmentDto(savedDepartment, new DepartmentDto());
@@ -49,31 +50,27 @@ public class DepartmentService {
         }
 
         Department department = entityValidationService.validateDepartment(id);
-
-        if (Objects.nonNull(department)) {
-            department.setName(departmentDto.getName());
-            if (departmentDto.getDepartmentParentId() != null) {
-                department.setDepartmentParent(entityValidationService
-                        .validateDepartment(departmentDto.getDepartmentParentId()));
-            }
-            department.setReportHeader(departmentDto.getReportHeader());
-            department.setDepartmentHead(departmentDto.getDepartmentHead());
-            department.setClinical(departmentDto.getClinical());
-            department.setDental(departmentDto.getDental());
-            department.setMedical(departmentDto.getMedical());
-            department.setIpd(departmentDto.getIpd());
-            department.setPathology(departmentDto.getPathology());
-            department.setRadiology(departmentDto.getRadiology());
-            department.setDefaultInd(departmentDto.getDefaultInd());
-            department.setCashPoint(departmentDto.getCashPoint());
-            department.setEye(departmentDto.getEye());
-            department.setDispensary(departmentDto.getDispensary());
-            department.setCentralStore(departmentDto.getCentralStore());
-            department.setPrescriptionStore(departmentDto.getPrescriptionStore());
-            department.setRequisitionTo(departmentDto.getRequisitionTo());
-            department.setEnabled(true);
-            department = departmentRepository.save(department);
+        department.setName(departmentDto.getName());
+        if (departmentDto.getDepartmentParentId() != null) {
+            department.setDepartmentParent(entityValidationService
+                    .validateDepartment(departmentDto.getDepartmentParentId()));
         }
+        department.setReportHeader(departmentDto.getReportHeader());
+        department.setDepartmentHead(departmentDto.getDepartmentHead());
+        department.setClinical(departmentDto.getClinical());
+        department.setDental(departmentDto.getDental());
+        department.setMedical(departmentDto.getMedical());
+        department.setIpd(departmentDto.getIpd());
+        department.setPathology(departmentDto.getPathology());
+        department.setRadiology(departmentDto.getRadiology());
+        department.setDefaultInd(departmentDto.getDefaultInd());
+        department.setCashPoint(departmentDto.getCashPoint());
+        department.setEye(departmentDto.getEye());
+        department.setDispensary(departmentDto.getDispensary());
+        department.setCentralStore(departmentDto.getCentralStore());
+        department.setPrescriptionStore(departmentDto.getPrescriptionStore());
+        department.setRequisitionTo(departmentDto.getRequisitionTo());
+        department = departmentRepository.save(department);
 
         return DepartmentTransformService.mapDepartmentDto(department, new DepartmentDto());
     }
@@ -141,7 +138,8 @@ public class DepartmentService {
                     var itm = DepartmentTransformService.mapDepartmentDto(d, new DepartmentDto());
                     if (Objects.nonNull(itm.getDepartmentParentId())) {
                         itm.setDepartmentParent(DepartmentTransformService
-                                .mapDepartmentDto(d.getDepartmentParent(), new DepartmentDto()));
+                                .mapDepartmentDto(entityValidationService
+                                        .validateDepartment(itm.getDepartmentParentId()), new DepartmentDto()));
                     }
                     return itm;
                 }).sorted(Comparator.comparing(DepartmentDto::getName))
