@@ -4,6 +4,8 @@ import co.egen.somch.registration.entity.EmployeeRoom;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface EmployeeRoomRepository extends JpaRepository<EmployeeRoom, String>{
 
@@ -12,5 +14,7 @@ public interface EmployeeRoomRepository extends JpaRepository<EmployeeRoom, Stri
       + " FROM EmployeeRoom er Left JOIN er.room r Left JOIN er.employee e "
       + " where er.enabled = true ")
   List<EmployeeRoomProjection> getAllEmployeeRoomList();*/
+
+    Optional<EmployeeRoom> findByEmployeeIdAndRoomId(String employeeId, String roomId);
 
 }
