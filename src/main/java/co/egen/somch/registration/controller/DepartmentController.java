@@ -67,6 +67,7 @@ public class DepartmentController {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
     } catch (Exception e) {
+      e.printStackTrace();
       log.error("Error in department {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
@@ -113,6 +114,7 @@ public class DepartmentController {
       }
     } catch (Exception e) {
       log.error("Error in searchDepartment {}", e.getMessage());
+      e.printStackTrace();
       return responseFactory.errorResponse("Error");
     }
   }

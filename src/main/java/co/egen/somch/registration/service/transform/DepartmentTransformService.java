@@ -1,7 +1,10 @@
 package co.egen.somch.registration.service.transform;
 
 import co.egen.somch.registration.dto.DepartmentDto;
+import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.entity.Department;
+
+import java.util.Objects;
 
 public class DepartmentTransformService {
 
@@ -34,21 +37,21 @@ public class DepartmentTransformService {
         return department
                 .setId(departmentDto.getId())
                 .setName(departmentDto.getName())
-                .setClinical(departmentDto.getClinical() == null ? false : true)
-                .setDental(departmentDto.getDental() == null ? false : true)
-                .setMedical(departmentDto.getMedical() == null ? false : true)
-                .setIpd(departmentDto.getIpd() == null ? false : true)
-                .setPathology(departmentDto.getPathology() == null ? false : true)
-                .setRadiology(departmentDto.getRadiology() == null ? false : true)
-                .setDefaultInd(departmentDto.getDefaultInd() == null ? false : true)
-                .setCashPoint(departmentDto.getCashPoint() == null ? false : true)
-                .setEye(departmentDto.getEye() == null ? false : true)
-                .setDispensary(departmentDto.getDispensary() == null ? false : true)
-                .setCentralStore(departmentDto.getCentralStore() == null ? false : true)
-                .setPrescriptionStore(departmentDto.getPrescriptionStore() == null ? false : true)
-                .setRequisitionTo(departmentDto.getRequisitionTo() == null ? false : true)
+                .setClinical(departmentDto.getClinical())
+                .setDental(departmentDto.getDental())
+                .setMedical(departmentDto.getMedical())
+                .setIpd(departmentDto.getIpd())
+                .setPathology(departmentDto.getPathology())
+                .setRadiology(departmentDto.getRadiology())
+                .setDefaultInd(departmentDto.getDefaultInd())
+                .setCashPoint(departmentDto.getCashPoint())
+                .setEye(departmentDto.getEye())
+                .setDispensary(departmentDto.getDispensary())
+                .setCentralStore(departmentDto.getCentralStore())
+                .setPrescriptionStore(departmentDto.getPrescriptionStore())
+                .setRequisitionTo(departmentDto.getRequisitionTo())
                 .setDepartmentHead(departmentDto.getDepartmentHead())
                 .setReportHeader(departmentDto.getReportHeader())
-                .setDepartmentParentId(departmentDto.getDepartmentParentId());
+                .setDepartmentParent(Objects.nonNull(departmentDto.getDepartmentParentId()) ? new Department(departmentDto.getDepartmentParentId()) : null);
     }
 }
