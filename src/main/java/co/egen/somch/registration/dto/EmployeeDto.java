@@ -89,21 +89,37 @@ public class EmployeeDto {
   private String phoneHome;
   private String phoneOffice;
 
-  //address
+  //present address
   private String presentAddress1;
   private String presentAddress2;
   private String presentAddress3;
   private String presentAddressPost;
-  private String presentAddressDistrict;
   private String presentAddressCountry;
+  private String presentAddressDivision;
+  private String presentAddressDistrict;
+  private String presentAddressUpazila;
+  private String presentCountryId;
+  private String presentDivisionId;
+  private String presentDistrictId;
+  private String presentUpazilaId;
   private String presentCareOfAddress;
 
+
+  //permanent address
   private String permanentAddress1;
   private String permanentAddress2;
   private String permanentAddress3;
   private String permanentAddressPost;
-  private String permanentAddressDistrict;
+
   private String permanentAddressCountry;
+  private String permanentAddressDivision;
+  private String permanentAddressDistrict;
+  private String permanentAddressUpazila;
+  private String permanentCountryId;
+  private String permanentDivisionId;
+  private String permanentDistrictId;
+  private String permanentUpazilaId;
+
 
   private String profileImageFileId;
   private String signatureFileId;
