@@ -13,39 +13,39 @@ import lombok.experimental.Accessors;
 @EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
 public class EmployeeDepartmentProjection {
-	private String id;
+    private String id;
 
-  private String employeePkId;
-	private String employeeId;
-	private String emailPersonal;
-	private String contactNumber;
-	private String fullName;
-	private String firstName;
-	private String lastName;
-	private String fatherName;
-	private String motherName;
+    private String employeePkId;
+    private String employeeId;
+    private String emailPersonal;
+    private String contactNumber;
+    private String fullName;
+    private String firstName;
+    private String lastName;
+    private String fatherName;
+    private String motherName;
 
-  private String departmentId;
-  private String departmentName;
+    private String departmentId;
+    private String departmentName;
 
-	@QueryProjection
-  public EmployeeDepartmentProjection(String id, String employeePkId, String employeeId,
-                                      String emailPersonal, String contactNumber,
-                                      String fullName, String firstName, String lastName,
-                                      String fatherName, String motherName,
-                                      String departmentId, String departmentName) {
-    this.id = id;
-    this.employeePkId = employeePkId;
-    this.employeeId = employeeId;
-    this.emailPersonal = emailPersonal;
-    this.contactNumber = contactNumber;
-    this.fullName = fullName;
-    this.firstName = firstName;
-    this.lastName = lastName;
-    this.fatherName = fatherName;
-    this.motherName = motherName;
+    @QueryProjection
+    public EmployeeDepartmentProjection(String id, String employeePkId, String employeeId,
+                                        String emailPersonal, String contactNumber,
+                                        String fullName, String firstName, String lastName,
+                                        String fatherName, String motherName,
+                                        String departmentId, String departmentName) {
+        this.id = id;
+        this.employeePkId = employeePkId;
+        this.employeeId = employeeId;
+        this.emailPersonal = emailPersonal;
+        this.contactNumber = contactNumber;
+        this.fullName = fullName;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.fatherName = fatherName;
+        this.motherName = motherName;
 
-    this.departmentId = departmentId;
-    this.departmentName = departmentName;
-  }
+        this.departmentId = departmentId;
+        this.departmentName = departmentName;
+    }
 }

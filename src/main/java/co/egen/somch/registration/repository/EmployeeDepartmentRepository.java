@@ -4,7 +4,11 @@ import co.egen.somch.registration.entity.EmployeeDepartment;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface EmployeeDepartmentRepository extends JpaRepository<EmployeeDepartment, String> {
+
+    Optional<EmployeeDepartment> findByEmployeeIdAndDepartmentId(String employeeId, String departmentId);
 
 }
