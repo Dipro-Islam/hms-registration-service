@@ -10,10 +10,8 @@ public class EmployeeDepartmentTransformService {
 	public static EmployeeDepartmentDto mapEmployeeDepartmentDto(EmployeeDepartment employeeDepartment, EmployeeDepartmentDto employeeDepartmentDto){
 		return employeeDepartmentDto
 				.setId(employeeDepartment.getId())
-				//.setDepartment(new DepartmentDto(employeeDepartment.getDepartment().getId()))
-				.setDepartmentId(employeeDepartment.getDepartment().getId())
-				//.setEmployee(new EmployeeDto(employeeDepartment.getEmployee().getId()))
-				.setEmployeePkId(employeeDepartment.getEmployee().getId());
+				.setDepartmentId(employeeDepartment.getDepartmentId())
+				.setEmployeeId(employeeDepartment.getEmployeeId());
 	}
 	
 	public static EmployeeDepartment mapEmployeeDepartment(EmployeeDepartment employeeDepartment, EmployeeDepartmentDto employeeDepartmentDto){

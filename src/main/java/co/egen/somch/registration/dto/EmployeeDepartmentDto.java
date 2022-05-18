@@ -14,10 +14,8 @@ import javax.validation.constraints.NotNull;
 public class EmployeeDepartmentDto {
 
   private String id;
-//  @NotNull
   private EmployeeDto employee;
-  private String employeePkId;
-//  @NotNull
+  private String employeeId;
   private DepartmentDto department;
   private String departmentId;
 
