@@ -1,6 +1,5 @@
 package co.egen.somch.registration.controller.request_dto;
 
-import co.egen.somch.registration.enums.LookupEnum;
 import co.egen.somch.registration.enums.PatientTypeEnum;
 import lombok.Data;
 
@@ -19,6 +18,8 @@ public class PatientRegistrationSearchDto {
   private String searchTerm;
   private List<String> patientRegIdList;
   private List<PatientTypeEnum> patientTypeEnumKeyList;
+
+  private List<PatientTypeEnum> privilegePatientTypeList;
 
   private Integer page;
   private Integer size = 10;
