@@ -102,13 +102,15 @@ public class DepartmentService {
         final JPAQuery<Department> query = new JPAQuery<>(entityManager);
 
         Predicate predicate = DepartmentPredicateService.departmentSearch(departmentSearchDto);
-        Pageable pageable = PageRequest.of(departmentSearchDto.getPage(), departmentSearchDto.getSize());
+        Pageable pageable = PageRequest.of(departmentSearchDto.getPage(), departmentSearchDto.getSize(),
+          Sort.by("createdDate").descending());
 
         var departmentList = query.from(dept)
                 .leftJoin(dept.departmentParent, parentDept)
                 .where(predicate)
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset())
+                .orderBy(dept.createdDate.desc())
                 .fetch();
 
         var resultList = departmentList
@@ -121,7 +123,7 @@ public class DepartmentService {
                                         .validateDepartment(itm.getDepartmentParentId()), new DepartmentDto()));
                     }
                     return itm;
-                }).sorted(Comparator.comparing(DepartmentDto::getName))
+                })
                 .collect(Collectors.toList());
 
         return new PageImpl<>(resultList, pageable, query.fetchCount());
