@@ -190,10 +190,11 @@ public class RoomService {
         room.setDepartmentRoomList(tempList);
         return room;
       }).collect(Collectors.toList());
-
+    
     var resultList = roomWithDepartmentList.stream()
       .map(room -> this.prepareRoomWithDepartmentDto(room))
       .collect(Collectors.toList());
+
     return new PageImpl<>(resultList, pageable, queryRoom.fetchCount());
 
   }

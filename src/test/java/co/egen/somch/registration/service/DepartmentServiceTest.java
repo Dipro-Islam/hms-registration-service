@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -41,11 +42,13 @@ public class DepartmentServiceTest {
 	
 	@Mock
 	private DepartmentDto departmentDto;
+	@Mock
+	private ModelMapper modelMapper;
 	
 	@BeforeEach
 	void setUp() {
 		MockitoAnnotations.openMocks(this);
-		departmentService = new DepartmentService(entityManager, departmentRepository, entityValidationService);
+		departmentService = new DepartmentService(entityManager, departmentRepository, entityValidationService,modelMapper);
 		//department = mock(Department.class);
 	}
 	

@@ -5,6 +5,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
 import co.egen.somch.registration.dto.DepartmentDto;
+import co.egen.somch.registration.dto.EmployeeDepartmentDto;
 import co.egen.somch.registration.service.DepartmentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -27,6 +28,7 @@ import java.util.Objects;
 public class TestController {
     
     private final ApiResponseEntityFactory responseFactory;
+    private final DepartmentService departmentService;
     
     @GetMapping("/test")
     public ResponseEntity<ApiResponse<String>> test() {
@@ -39,6 +41,23 @@ public class TestController {
             log.error("Error in department {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
+    }
+    
+    @GetMapping("/test2")
+    public ResponseEntity<ApiResponse<List<EmployeeDepartmentDto>>> test2() {
+        
+        return responseFactory.getResponse(
+            departmentService.getEmployeeDepartmentTest()
+        );
+        
+    }
+    @GetMapping("/test3")
+    public ResponseEntity<ApiResponse<List<DepartmentDto>>> test3() {
+        
+        return responseFactory.getResponse(
+            departmentService.getDepartmentTest()
+        );
+        
     }
     
 }

@@ -1,6 +1,5 @@
 package co.egen.somch.registration.dto;
 
-import co.egen.somch.registration.entity.PatientRegInfo;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,7 +17,7 @@ public class PatientRegDocDto {
 	
 	private String fileId;
 	
-	private PatientRegInfo patientRegInfo;
+	private PatientRegInfoDto patientRegInfoDto;
 	
 	private String patientRegInfoId;
 	

@@ -1,5 +1,6 @@
 package co.egen.somch.registration.entity;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -13,6 +14,7 @@ import java.util.List;
 @Table(name = "reg_department")
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 @Accessors(chain = true)
 public class Department extends Auditable {
 

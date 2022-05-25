@@ -5,7 +5,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
-import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotEmpty;
 import java.util.List;
 
@@ -37,8 +36,9 @@ public class DepartmentDto {
   private Boolean prescriptionStore;
   private Boolean requisitionTo;
 
-
   private Boolean enabled;
 
   private List<DepartmentRoomDto> departmentRoomList;
+  
+  //private List<EmployeeDepartmentDto> employeeDepartmentList;
 }
