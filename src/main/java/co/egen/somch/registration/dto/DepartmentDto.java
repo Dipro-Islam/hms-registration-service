@@ -1,5 +1,6 @@
 package co.egen.somch.registration.dto;
 
+import com.fasterxml.jackson.annotation.JsonFilter;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -12,6 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
+@JsonFilter("DepartmentDto")
 public class DepartmentDto {
 
   private String id;
@@ -40,5 +42,5 @@ public class DepartmentDto {
 
   private List<DepartmentRoomDto> departmentRoomList;
   
-  //private List<EmployeeDepartmentDto> employeeDepartmentList;
+  private List<EmployeeDepartmentDto> employeeDepartmentList;
 }

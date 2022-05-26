@@ -181,57 +181,5 @@ public class DepartmentService {
             }).collect(Collectors.toList());
     }
     
-    
-    
-    public List<DepartmentDto> getDepartmentTest2() {
-        
-        ModelMapper modelMapper = new ModelMapper();
-        modelMapper.getConfiguration().setAmbiguityIgnored(true);
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.STRICT);
-        modelMapper.getConfiguration().setPropertyCondition(new Condition<Object, Object>() {
-            public boolean applies(MappingContext<Object, Object> context) {
-                return !(context.getSource() instanceof PersistentCollection);
-            }
-        });
-        modelMapper.getConfiguration().setPreferNestedProperties(false);
-        
-        try {
-            final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
-            final QDepartment d = QDepartment.department;
-            final JPAQuery<Department> query = new JPAQuery<>(entityManager);
-            
-            List<Department> departmentList= query.from(d)
-                .leftJoin(d.employeeDepartmentList, ed)
-                .fetch();
-            
-            return departmentList.stream().map(e-> modelMapper.map(e,DepartmentDto.class)).collect(Collectors.toList());
-        }catch (Exception e){
-            e.printStackTrace();
-            throw new RuntimeException("");
-        }
-    }
-    
-    public List<EmployeeDepartmentDto> getEmployeeDepartmentTest3() {
-        ModelMapper modelMapper = new ModelMapper();
-        modelMapper.getConfiguration().setAmbiguityIgnored(true);
-        modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.STRICT);
-        modelMapper.getConfiguration().setPropertyCondition(new Condition<Object, Object>() {
-            public boolean applies(MappingContext<Object, Object> context) {
-                return !(context.getSource() instanceof PersistentCollection);
-            }
-        });
-        modelMapper.getConfiguration().setPreferNestedProperties(false);
-        try {
-            final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
-            final QDepartment d = QDepartment.department;
-            final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
-            
-            List<EmployeeDepartment> employeeDepartmentList = query.from(ed).leftJoin(ed.department, d).fetch();
-            
-            return employeeDepartmentList.stream().map(e -> modelMapper.map(e, EmployeeDepartmentDto.class)).collect(Collectors.toList());
-        }catch (Exception e){
-            e.printStackTrace();
-            throw new RuntimeException("");
-        }
-    }
+   
 }

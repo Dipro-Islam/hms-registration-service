@@ -1,11 +1,11 @@
 
 ###
-GET http://localhost:9014/api/v1/registration/test2
+GET http://localhost:9014/api/v1/registration/test2/3
 Content-Type: application/json
 
 
 ###
-GET http://localhost:9014/api/v1/registration/test3
+GET http://localhost:9014/api/v1/registration/test3/1
 Content-Type: application/json
 
 

@@ -6,7 +6,9 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
 import co.egen.somch.registration.dto.DepartmentDto;
 import co.egen.somch.registration.dto.EmployeeDepartmentDto;
+import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.service.DepartmentService;
+import co.egen.somch.registration.service.TestService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -28,7 +30,7 @@ import java.util.Objects;
 public class TestController {
     
     private final ApiResponseEntityFactory responseFactory;
-    private final DepartmentService departmentService;
+    private final TestService testService;
     
     @GetMapping("/test")
     public ResponseEntity<ApiResponse<String>> test() {
@@ -43,21 +45,14 @@ public class TestController {
         }
     }
     
-    @GetMapping("/test2")
-    public ResponseEntity<ApiResponse<List<DepartmentDto>>> test2() {
-        
-        return responseFactory.getResponse(
-            departmentService.getDepartmentTest2()
-        );
-        
+    @GetMapping("/test2/{v}")
+    public ResponseEntity<ApiResponse<List<DepartmentDto>>> test2(@PathVariable Integer v) {
+        return responseFactory.getResponse(testService.getDepartmentTest2(v));
     }
     
-    @GetMapping("/test3")
-    public ResponseEntity<ApiResponse<List<EmployeeDepartmentDto>>> test3() {
-        
-        return responseFactory.getResponse(
-            departmentService.getEmployeeDepartmentTest3()
-        );
+    @GetMapping("/test3/{v}")
+    public ResponseEntity<ApiResponse<List<EmployeeDepartmentDto>>> test3(@PathVariable Integer v) {
+        return responseFactory.getResponse(testService.getEmployeeDepartmentTest3(v));
     }
     
 }
