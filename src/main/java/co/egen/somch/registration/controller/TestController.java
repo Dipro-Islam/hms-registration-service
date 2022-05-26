@@ -44,20 +44,20 @@ public class TestController {
     }
     
     @GetMapping("/test2")
-    public ResponseEntity<ApiResponse<List<EmployeeDepartmentDto>>> test2() {
+    public ResponseEntity<ApiResponse<List<DepartmentDto>>> test2() {
         
         return responseFactory.getResponse(
-            departmentService.getEmployeeDepartmentTest()
+            departmentService.getDepartmentTest2()
         );
         
     }
+    
     @GetMapping("/test3")
-    public ResponseEntity<ApiResponse<List<DepartmentDto>>> test3() {
+    public ResponseEntity<ApiResponse<List<EmployeeDepartmentDto>>> test3() {
         
         return responseFactory.getResponse(
-            departmentService.getDepartmentTest()
+            departmentService.getEmployeeDepartmentTest3()
         );
-        
     }
     
 }

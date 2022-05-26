@@ -90,7 +90,7 @@ public class LookupDetailService {
   public Page<LookupDetailDto> searchLookupDetail(LookupDetailSearchDto lookupDetailSearchDto) {
     Predicate predicate = LookupDetailPredicateService.lookupDetailSearch(lookupDetailSearchDto);
     Pageable pageable = PageRequest.of(lookupDetailSearchDto.getPage(), lookupDetailSearchDto.getSize(),
-      Sort.by("name").ascending());
+      Sort.by("createdDate").descending());
     var resultPageList = lookupDetailRepository.findAll(predicate, pageable);
     var resultList = resultPageList.getContent().stream()
       .map(l -> LookupDetailTransformService.mapLookupDetailDto(l, new LookupDetailDto()))

@@ -157,13 +157,13 @@ public class DepartmentService {
         
         return new PageImpl<>(resultList);
     }
-
+    
     public List<DepartmentDto> getDepartmentListByEmployeeIdAndType(String employeeId, String employeeType) {
         entityValidationService.validateEmployeeByIdAndType(employeeId, employeeType);
         final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
         final QDepartment d = QDepartment.department;
         final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
-    
+        
         //todo wrong query
         return query.from(ed)
             .leftJoin(ed.department, d)
@@ -183,8 +183,8 @@ public class DepartmentService {
     
     
     
-    public List<DepartmentDto> getDepartmentTest() {
-    
+    public List<DepartmentDto> getDepartmentTest2() {
+        
         ModelMapper modelMapper = new ModelMapper();
         modelMapper.getConfiguration().setAmbiguityIgnored(true);
         modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.STRICT);
@@ -194,7 +194,7 @@ public class DepartmentService {
             }
         });
         modelMapper.getConfiguration().setPreferNestedProperties(false);
-    
+        
         try {
             final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
             final QDepartment d = QDepartment.department;
@@ -211,7 +211,7 @@ public class DepartmentService {
         }
     }
     
-    public List<EmployeeDepartmentDto> getEmployeeDepartmentTest() {
+    public List<EmployeeDepartmentDto> getEmployeeDepartmentTest3() {
         ModelMapper modelMapper = new ModelMapper();
         modelMapper.getConfiguration().setAmbiguityIgnored(true);
         modelMapper.getConfiguration().setMatchingStrategy(MatchingStrategies.STRICT);
