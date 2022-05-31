@@ -46,6 +46,13 @@ public class EntityValidationService {
                 String.format("Employee not found with id [%s]", id)));
     }
 
+    public Employee validateEmployeeByEmail(String email) {
+        Objects.requireNonNull(email);
+        return employeeRepository.findByEmail(email)
+                .orElseThrow(() -> new NotFoundException(
+                        String.format("Employee not found with email [%s]", email)));
+    }
+
     public Employee validateEmployeeByIdAndType(String id, String employeeType) {
         Objects.requireNonNull(id);
         return employeeRepository.findByIdAndEmployeeTypeEnumKey(id, EmployeeTypeEnum.valueOf(employeeType))

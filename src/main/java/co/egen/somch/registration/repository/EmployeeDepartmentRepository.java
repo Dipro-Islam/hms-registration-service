@@ -9,6 +9,6 @@ import java.util.Optional;
 @Repository
 public interface EmployeeDepartmentRepository extends JpaRepository<EmployeeDepartment, String> {
 
-    Optional<EmployeeDepartment> findByEmployeeIdAndDepartmentId(String employeeId, String departmentId);
+    Optional<EmployeeDepartment> findAllByEmployeeIdAndEnabled(String employeeId, Boolean enabled);
 
 }

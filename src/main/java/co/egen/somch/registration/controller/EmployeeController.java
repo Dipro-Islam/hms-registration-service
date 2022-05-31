@@ -4,6 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
+import co.egen.somch.registration.controller.response_dto.DepartmentRoomResponse;
 import co.egen.somch.registration.dto.EmployeeDto;
 import co.egen.somch.registration.dto.EnumDto;
 import co.egen.somch.registration.service.EmployeeService;
@@ -126,6 +127,22 @@ public class EmployeeController {
       return responseFactory.errorResponse("Error");
     }
   }
+
+
+    @GetMapping("/department-room/employee/{employeeId}")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<List<DepartmentRoomResponse>>> getEmployeeDepartmentRoomList(@PathVariable String employeeId) {
+        try {
+            var employeeDepartmentRoomList = employeeService.getEmployeeDepartmentRoomList(employeeId);
+            return responseFactory.getResponse(employeeDepartmentRoomList);
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            log.error("Error in getting room info by departmentId {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
 
 
     /*@PostMapping("/setup/employee-profile-image")

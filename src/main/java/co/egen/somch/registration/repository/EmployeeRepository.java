@@ -10,6 +10,12 @@ import java.util.Optional;
 @Repository
 public interface EmployeeRepository extends JpaRepository<Employee, String> {
 
-  Optional<Employee> findByIdAndEmployeeTypeEnumKey(String id, EmployeeTypeEnum employeeTypeEnumKey);
-  Optional<Employee> findByUsername (String username);
+    Optional<Employee> findByIdAndEmployeeTypeEnumKey(String id, EmployeeTypeEnum employeeTypeEnumKey);
+
+    Optional<Employee> findByUsername(String username);
+
+    Optional<Employee> findByEmail(String email);
+
+    Optional<Employee> findByEmailAndForgetPasswordCode(String email, String forgetPasswordCode);
+
 }
