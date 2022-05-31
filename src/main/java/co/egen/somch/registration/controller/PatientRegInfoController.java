@@ -215,4 +215,36 @@ public class PatientRegInfoController {
     }
   }
   
+  @PostMapping("/registration-doc")
+  //@PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
+  public ResponseEntity<ApiResponse<FileInfoDto>> saveRegistrationDoc(@RequestPart(value = "file") MultipartFile file) {
+    try {
+      ResponseEntity<ApiResponse<FileInfoDto>> t= patientRegInfoService.saveRegistrationDoc(file);
+      t.getBody().getData().setFileRootPath(null);
+      t.getBody().getData().setFileRelativePath(null);
+      return t;
+    } catch (Exception e) {
+      log.error("Error in saveRegistrationDoc {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+  
+  @GetMapping(value = "/registration-doc", produces = "application/octet-stream")
+  public ResponseEntity<?> getRegistrationDoc(@RequestParam String id) {
+    try {
+      final HttpHeaders headers = new HttpHeaders();
+      headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=profile.jpg");
+      headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.CONTENT_DISPOSITION);
+      byte[] file = this.patientRegInfoService.getRegistrationDoc(id);
+      return ResponseEntity.ok()
+          .headers(headers)
+          .contentLength(file.length)
+          .contentType(MediaType.APPLICATION_OCTET_STREAM)
+          .body(file);
+    } catch (Exception e) {
+      e.printStackTrace();
+      return responseFactory.errorResponse();
+    }
+  }
+  
 }

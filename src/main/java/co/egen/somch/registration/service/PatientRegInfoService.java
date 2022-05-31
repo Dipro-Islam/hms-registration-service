@@ -110,6 +110,17 @@ public class PatientRegInfoService {
     return fileService.getFile("patientRegInfo.get()", "fileTypeEnumKey");
   }
 
+  public ResponseEntity<ApiResponse<FileInfoDto>> saveRegistrationDoc(MultipartFile file) {
+    return fileService.fileUpload(file, FileCategoryEnum.PatientProfilePicture.toString());
+  }
+
+  public byte[] getRegistrationDoc(String registrationId) {
+    PatientRegInfo patientRegInfo = patientRegInfoRepository.findById(registrationId)
+      .orElseThrow(() -> new NotFoundException(
+        String.format("PatientRegInfo not found with id [%s]", registrationId)));
+    return fileService.getFile("patientRegInfo.get()", "fileTypeEnumKey");
+  }
+
   public PatientRegInfoDto updateRegistration(String id, PatientRegInfoDto patientRegInfoDto) {
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
 
