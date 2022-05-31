@@ -2,6 +2,9 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
+import co.egen.somch.registration.controller.request_dto.ForgetPasswordResetRequest;
+import co.egen.somch.registration.controller.request_dto.PasswordResetRequest;
+import co.egen.somch.registration.controller.request_dto.VerifyForgetPasswordRequest;
 import co.egen.somch.registration.dto.EmployeeDto;
 import co.egen.somch.registration.dto.EnumDto;
 import co.egen.somch.registration.entity.Employee;
@@ -16,6 +19,7 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.RandomStringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -24,6 +28,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -158,6 +163,73 @@ public class EmployeeService {
                 )
                 .collect(Collectors.toList());
     }
+
+
+    public void forgetPassword(ForgetPasswordResetRequest forgetPasswordResetRequest) {
+
+        var employeeEmail = forgetPasswordResetRequest.getEmail();
+
+        var employee = entityValidationService
+                .validateEmployeeByEmail(employeeEmail);
+
+        var passwordCode = getRandomString(employeeEmail);
+
+        employee.setForgetPasswordCode(passwordCode);
+        employee.setForgetPasswordCodeGeneratedTime(LocalDateTime.now());
+
+        employeeRepository.save(employee);
+
+        //todo: need to remove
+        String url = String.format("http://localhost:4220/auth/reset-password?email=%s&code=%s", employeeEmail, passwordCode);
+        System.out.println(url);
+
+        //todo: send email
+    }
+
+    public void passwordReset(PasswordResetRequest passwordResetRequest) {
+
+        var employeeEmail = passwordResetRequest.getEmail();
+
+        if(!passwordResetRequest.getNewPassword().equals(passwordResetRequest.getNewPasswordConfirm())) {
+            throw new IllegalArgumentException(String
+                    .format("New password and Re-type password don't match for user [%s]", employeeEmail));
+        }
+
+        var employee = entityValidationService
+                .validateEmployeeByEmail(employeeEmail);
+
+        //todo: password reset in Keycloak
+
+        log.info("Password reset for user {}", employeeEmail);
+    }
+
+    public boolean codeVerify(VerifyForgetPasswordRequest request) {
+
+        var email = request.getEmail();
+        var code = request.getCode();
+
+        employeeRepository.findByEmailAndForgetPasswordCode(email, code)
+                .orElseThrow(()-> new NotFoundException(String
+                        .format("Employee not found with email [%s] and code [%s]", email, code)));
+
+        return Boolean.TRUE;
+    }
+
+    public String getRandomString(String email) {
+
+        var passwordCode = RandomStringUtils.random(6, Boolean.FALSE, Boolean.TRUE);
+
+        if(employeeRepository.findByEmailAndForgetPasswordCode(email, passwordCode)
+                .isPresent()) {
+            getRandomString(email);
+        }
+
+        return passwordCode;
+    }
+
+
+
+
 
 
 /*    public EmployeeDto getEmployeeDto(Employee employee){

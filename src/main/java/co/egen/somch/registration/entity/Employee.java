@@ -12,6 +12,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import javax.persistence.*;
 import javax.validation.constraints.NotBlank;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -248,6 +249,12 @@ public class Employee extends Auditable {
 
   @Column(name = "signature_file_id")
   private String signatureFileId;
+  
+  @Column(name = "forget_password_code")
+  private String forgetPasswordCode;
+  
+  @Column(name = "forget_password_code_generated_time")
+  private LocalDateTime forgetPasswordCodeGeneratedTime;
 
   @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
   private List<EmployeeDepartment> employeeDepartmentList;
