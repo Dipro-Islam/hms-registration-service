@@ -5,14 +5,15 @@ import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.controller.request_dto.ForgetPasswordResetRequest;
 import co.egen.somch.registration.controller.request_dto.PasswordResetRequest;
 import co.egen.somch.registration.controller.request_dto.VerifyForgetPasswordRequest;
+import co.egen.somch.registration.controller.response_dto.DepartmentRoomResponse;
+import co.egen.somch.registration.controller.response_dto.RoomResponse;
 import co.egen.somch.registration.dto.EmployeeDto;
 import co.egen.somch.registration.dto.EnumDto;
-import co.egen.somch.registration.entity.Employee;
-import co.egen.somch.registration.entity.EmployeeRoom;
-import co.egen.somch.registration.entity.QEmployee;
-import co.egen.somch.registration.entity.QEmployeeRoom;
+import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.enums.EmployeeTypeEnum;
+import co.egen.somch.registration.repository.EmployeeDepartmentRepository;
 import co.egen.somch.registration.repository.EmployeeRepository;
+import co.egen.somch.registration.repository.EmployeeRoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.EmployeePredicateService;
 import com.querydsl.core.types.Predicate;
@@ -40,8 +41,10 @@ import java.util.stream.Collectors;
 public class EmployeeService {
 
     private final EmployeeRepository employeeRepository;
+    private final EmployeeRoomRepository employeeRoomRepository;
     private final EntityManager entityManager;
     private final EntityValidationService entityValidationService;
+    private final EmployeeDepartmentRepository employeeDepartmentRepository;
 
 
     public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
@@ -190,7 +193,7 @@ public class EmployeeService {
 
         var employeeEmail = passwordResetRequest.getEmail();
 
-        if(!passwordResetRequest.getNewPassword().equals(passwordResetRequest.getNewPasswordConfirm())) {
+        if (!passwordResetRequest.getNewPassword().equals(passwordResetRequest.getNewPasswordConfirm())) {
             throw new IllegalArgumentException(String
                     .format("New password and Re-type password don't match for user [%s]", employeeEmail));
         }
@@ -209,7 +212,7 @@ public class EmployeeService {
         var code = request.getCode();
 
         employeeRepository.findByEmailAndForgetPasswordCode(email, code)
-                .orElseThrow(()-> new NotFoundException(String
+                .orElseThrow(() -> new NotFoundException(String
                         .format("Employee not found with email [%s] and code [%s]", email, code)));
 
         return Boolean.TRUE;
@@ -219,12 +222,67 @@ public class EmployeeService {
 
         var passwordCode = RandomStringUtils.random(6, Boolean.FALSE, Boolean.TRUE);
 
-        if(employeeRepository.findByEmailAndForgetPasswordCode(email, passwordCode)
+        if (employeeRepository.findByEmailAndForgetPasswordCode(email, passwordCode)
                 .isPresent()) {
             getRandomString(email);
         }
 
         return passwordCode;
+    }
+
+    public List<DepartmentRoomResponse> getEmployeeDepartmentRoomList(String employeeId) {
+
+        final QRoom room = QRoom.room;
+        final QEmployeeRoom employeeRoom = QEmployeeRoom.employeeRoom;
+
+        final QDepartment department = QDepartment.department;
+        final QDepartmentRoom departmentRoom = QDepartmentRoom.departmentRoom;
+
+        final JPAQuery<EmployeeRoom> employeeRoomQuery = new JPAQuery<>(entityManager);
+        final JPAQuery<DepartmentRoom> departmentRoomQuery = new JPAQuery<>(entityManager);
+
+        var employeeRoomList = employeeRoomQuery.from(employeeRoom)
+                .leftJoin(employeeRoom.room, room).fetchJoin()
+                .where(employeeRoom.employeeId.eq(employeeId)
+                        .and(employeeRoom.enabled.eq(Boolean.TRUE)))
+                .fetch();
+
+        System.out.println(employeeRoomList.size());
+
+        var roomIdList = employeeRoomList.stream()
+                .map(itm -> itm.getRoomId())
+                .peek(System.out::println)
+                .collect(Collectors.toList());
+
+        var departmentRoomList = departmentRoomQuery.from(departmentRoom)
+                .leftJoin(departmentRoom.department, department).fetchJoin()
+                .leftJoin(departmentRoom.room, room).fetchJoin()
+                .where(departmentRoom.roomId.in(roomIdList)
+                        .and(departmentRoom.enabled.eq(Boolean.TRUE)))
+                .fetch();
+
+        var departmentMap = departmentRoomList.stream()
+                .collect(Collectors
+                        .toMap(itm -> itm.getDepartmentId(), itm -> itm.getDepartment(), (itm1, itm2) -> itm1));
+
+        var departmentRoomGroupMap = departmentRoomList.stream()
+                .collect(Collectors.groupingBy(DepartmentRoom::getDepartmentId));
+
+        return departmentRoomGroupMap.entrySet()
+                .stream()
+                .map(itm -> DepartmentRoomResponse.builder()
+                        .departmentId(itm.getKey())
+                        .departmentName(departmentMap.get(itm.getKey()).getName())
+                        .rooms(itm.getValue().stream()
+                                .map(r -> RoomResponse.builder()
+                                        .roomId(r.getRoom().getId())
+                                        .roomName(r.getRoom().getName())
+                                        .description(r.getRoom().getDescription())
+                                        .capacity(r.getRoom().getCapacity())
+                                        .build())
+                                .collect(Collectors.toList()))
+                        .build())
+                .collect(Collectors.toList());
     }
 
 
