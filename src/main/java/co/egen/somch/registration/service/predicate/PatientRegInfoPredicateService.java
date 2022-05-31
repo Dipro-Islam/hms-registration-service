@@ -54,8 +54,9 @@ public class PatientRegInfoPredicateService {
             orBuilder.or(qPatientRegInfo.patientRegId.containsIgnoreCase(searchTerm));
             orBuilder.or(qPatientRegInfo.patientName.containsIgnoreCase(searchTerm));
             orBuilder.or(qPatientRegInfo.phoneNumber.containsIgnoreCase(searchTerm));
-            orBuilder.or(qPatientRegInfo.bloodGroupName.containsIgnoreCase(searchTerm));
+            orBuilder.or(qPatientRegInfo.bloodGroupName.likeIgnoreCase(searchTerm));
             orBuilder.or(qPatientRegInfo.nationalId.containsIgnoreCase(searchTerm));
+            orBuilder.or(qPatientRegInfo.genderName.likeIgnoreCase(searchTerm));
         }
         return builder.and(orBuilder);
     }
