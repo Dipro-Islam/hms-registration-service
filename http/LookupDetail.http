@@ -48,7 +48,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "lookupEnumKeyList": ["BUILDING", "FLOOR"]
+  "lookupEnumKeyList": ["BUILDING", "FLOOR", "REG_TYPE"]
 }
 
 ### through gateway

@@ -61,18 +61,12 @@ Authorization: Bearer {{access_token}}
   "size": null
 }
 ###
-POST http://116.68.206.155:9009/api/v1/registration/room/search
+
+GET http://localhost:9014/api/v1/registration/room/baee0471-8c8a-474d-b9be-26337c73969f
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
-
-{
-  "searchTerm": "",
-  "page": null,
-  "size": null
-}
 ####
 
-###
 GET http://localhost:9014/api/v1/registration/room/department/2f2c057b-4760-4d5f-8852-59b22725a2fe
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
