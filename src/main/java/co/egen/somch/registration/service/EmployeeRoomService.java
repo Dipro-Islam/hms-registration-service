@@ -177,6 +177,7 @@ public class EmployeeRoomService {
           .and(dr.departmentId.eq(departmentId))
           .and(whereCondition)
       )
+      .orderBy(r.name.asc())
       .select(new QEmployeeRoomProjection(er.id, e.id, e.emailPersonal, e.contactNumber,
         e.fullName, e.firstName, e.lastName, e.fatherName, e.motherName, e.employeeTypeEnumKey,r.id,
         r.name, r.description, r.capacity, r.size, r.floorName))
