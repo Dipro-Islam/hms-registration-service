@@ -13,7 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-@JsonFilter("DepartmentDto")
+//@JsonFilter("DepartmentDto")
 public class DepartmentDto {
 
   private String id;

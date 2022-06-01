@@ -42,7 +42,7 @@ Authorization: Bearer {{access_token}}
 }
 
 ### search department list
-POST http://localhost:9014/api/v1/registration/department/search
+POST http://localhost:9009/api/v1/registration/department/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
