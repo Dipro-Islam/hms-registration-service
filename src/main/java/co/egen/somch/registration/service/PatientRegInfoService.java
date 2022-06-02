@@ -10,7 +10,10 @@ import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.dto.EnumDto;
 import co.egen.somch.registration.dto.PatientRegInfoDto;
+import co.egen.somch.registration.dto.projection.QDepartmentRoomProjection;
+import co.egen.somch.registration.entity.DepartmentRoom;
 import co.egen.somch.registration.entity.PatientRegInfo;
+import co.egen.somch.registration.entity.QDepartment;
 import co.egen.somch.registration.entity.QPatientRegInfo;
 import co.egen.somch.registration.enums.PatientRelationTypeEnum;
 import co.egen.somch.registration.enums.PatientTypeEnum;
@@ -24,8 +27,10 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.bytebuddy.implementation.bytecode.Throw;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -143,10 +148,32 @@ public class PatientRegInfoService {
     });
   }
 
-  public PatientRegInfoDto getPatientRegInfo(String id) {
+  public PatientRegInfoDto getPatientRegInfoById(String id) {
     var patientRegInfo = entityValidationService.validatePatientRegInfo(id);
     return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
   }
+
+  public PatientRegInfoDto getOnePatientRegInfo(PatientRegistrationSearchDto searchDto) {
+    if (StringUtils.isEmpty(searchDto.getPatientRegId()) && StringUtils.isEmpty(searchDto.getId())) {
+      throw new RuntimeException("PatientAccount Registration not found.");
+    }
+    Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicateByIdOrPatientRegId(searchDto);
+
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+
+    var patientRegInfo = query.from(qPatientRegInfo)
+      .where(predicate)
+      .fetchFirst();
+
+    if (patientRegInfo == null) {
+      throw new RuntimeException("PatientAccount Registration not found.");
+    }
+
+    return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+  }
+
+
 
   public List<PatientRegInfo> getPatientRegistrationList(int page, int size) {
     Pageable paging = PageRequest.of(page - 1, size, Sort.by("regDate"));
@@ -246,5 +273,6 @@ public class PatientRegInfoService {
       )
       .collect(Collectors.toList());
   }
+
 
 }

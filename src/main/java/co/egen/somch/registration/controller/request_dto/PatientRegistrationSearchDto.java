@@ -9,6 +9,7 @@ import java.util.List;
 @Data
 public class PatientRegistrationSearchDto {
 
+  private String id;
   private LocalDate startDate;
   private LocalDate endDate;
   private String patientRegId;
