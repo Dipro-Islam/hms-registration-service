@@ -114,6 +114,22 @@ Authorization: Bearer {{access_token}}
   "page": 0
 }
 
+
+### patient single
+GET http://localhost:9009/api/v1/registration/patient-reg-info/22ecb812-fd88-4ce1-833f-b2116e338e70
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
+### patient single
+POST http://localhost:9009/api/v1/registration/patient-reg-info/22ecb812-fd88-4ce1-833f-b2116e338e70
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "patientRegId": "R012203000006"
+}
+
 ### getRegistrationSlip
 GET http://localhost:9014/api/v1/registration/patientAccount-reg-info/download-slip/b5912731-ce08-457f-be2a-fc289dfa6425
 Content-Type: application/json

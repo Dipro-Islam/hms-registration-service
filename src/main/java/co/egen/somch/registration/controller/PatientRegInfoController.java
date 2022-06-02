@@ -89,9 +89,23 @@ public class PatientRegInfoController {
   
   @GetMapping("/{id}")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<PatientRegInfoDto>> getRegistration(@PathVariable("id") String id) {
+  public ResponseEntity<ApiResponse<PatientRegInfoDto>> getRegistrationById(@PathVariable("id") String id) {
     try {
-      return responseFactory.getResponse(patientRegInfoService.getPatientRegInfo(id));
+      return responseFactory.getResponse(patientRegInfoService.getPatientRegInfoById(id));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      log.error("Error in patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+
+  @PostMapping("/{id}")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<PatientRegInfoDto>> getOnePatientRegInfo(@RequestBody PatientRegistrationSearchDto searchDto) {
+    try {
+      return responseFactory.getResponse(patientRegInfoService.getOnePatientRegInfo(searchDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();

@@ -61,4 +61,17 @@ public class PatientRegInfoPredicateService {
         return builder.and(orBuilder);
     }
 
+
+    public static Predicate getPatientRegInfoSearchPredicateByIdOrPatientRegId(PatientRegistrationSearchDto searchDto) {
+        BooleanBuilder builder = new BooleanBuilder();
+
+        if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
+            builder.and(qPatientRegInfo.patientRegId.eq(searchDto.getPatientRegId()));
+        }
+        if (!StringUtils.isEmpty(searchDto.getId())) {
+            builder.and(qPatientRegInfo.id.eq(searchDto.getId()));
+        }
+        return builder;
+    }
+
 }
