@@ -51,7 +51,7 @@ Authorization: Bearer {{access_token}}
 ####
 
 ###
-POST http://localhost:9014/api/v1/registration/room/search
+POST http://localhost:9009/api/v1/registration/room/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

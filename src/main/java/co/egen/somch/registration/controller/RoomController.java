@@ -32,7 +32,7 @@ public class RoomController {
     public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> save(@Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
         try {
             return responseFactory.saveResponse("room save success",
-                roomService.saveRoom(roomWithDepartmentDto));
+                                                roomService.saveRoom(roomWithDepartmentDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -49,7 +49,7 @@ public class RoomController {
         @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
         try {
             return responseFactory.updateResponse("Successfully Updated",
-                roomService.updateRoom(id, roomWithDepartmentDto));
+                                                  roomService.updateRoom(id, roomWithDepartmentDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -88,7 +88,7 @@ public class RoomController {
             return responseFactory.errorResponse("Error");
         }
     }
-
+    
     @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<RoomDto>>> getAllRoom(@RequestBody RoomSearchDto roomSearchDto) {
@@ -103,8 +103,7 @@ public class RoomController {
             return responseFactory.errorResponse("Error");
         }
     }
-
-
+    
     @PostMapping("/searchWithDepartment")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<RoomWithDepartmentDto>>> searchWithDepartment(@RequestBody RoomSearchDto roomSearchDto) {
@@ -133,22 +132,20 @@ public class RoomController {
             return responseFactory.errorResponse("Error");
         }
     }
-
-
-  @GetMapping("/employee/{employeeId}/employeeType/{employeeType}")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<List<RoomDto>>> getRoomListByEmployeeIdAndType(
-    @PathVariable String employeeId, @PathVariable String employeeType) {
-    try {
-      return responseFactory.getResponse(roomService.getRoomListByEmployeeIdAndType(employeeId,employeeType));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in getting room info by departmentId {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
+    
+    @GetMapping("/employee/{employeeId}/employeeType/{employeeType}")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<List<RoomDto>>> getRoomListByEmployeeIdAndType(
+        @PathVariable String employeeId, @PathVariable String employeeType) {
+        try {
+            return responseFactory.getResponse(roomService.getRoomListByEmployeeIdAndType(employeeId,employeeType));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            log.error("Error in getting room info by departmentId {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
     }
-  }
-
-
+    
 }

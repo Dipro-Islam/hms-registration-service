@@ -103,6 +103,7 @@ public class DepartmentService {
             .orElse(new DepartmentDto());
     }
     
+    //todo do left join with department departmentParent
     public Page<DepartmentDto> searchDepartment(DepartmentSearchDto departmentSearchDto) {
         
         final QDepartment dept = QDepartment.department;
@@ -137,6 +138,7 @@ public class DepartmentService {
         return new PageImpl<>(resultList, pageable, query.fetchCount());
     }
     
+    //todo do left join with department departmentParent
     public Page<DepartmentDto> getAllDepartmentPage(DepartmentSearchDto departmentSearchDto) {
         Predicate predicate = DepartmentPredicateService.departmentSearch(departmentSearchDto);
         
