@@ -34,6 +34,4 @@ public class QueueDisplayRoom {
 	@Column(name = "fk_LookupDetail_id", insertable = false, updatable = false)
 	private String lookupDetailId;
 	
-	
-	
 }
