@@ -122,12 +122,12 @@ Authorization: Bearer {{access_token}}
 
 
 ### patient single
-POST http://localhost:9009/api/v1/registration/patient-reg-info/22ecb812-fd88-4ce1-833f-b2116e338e70
+POST http://localhost:9009/api/v1/registration/patient-reg-info/findOne
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "patientRegId": "R012203000006"
+  "patientRegId": "R012205000021"
 }
 
 ### getRegistrationSlip
