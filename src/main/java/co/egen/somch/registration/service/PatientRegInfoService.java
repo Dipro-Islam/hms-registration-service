@@ -116,7 +116,7 @@ public class PatientRegInfoService {
   }
 
   public ResponseEntity<ApiResponse<FileInfoDto>> saveRegistrationDoc(MultipartFile file) {
-    return fileService.fileUpload(file, FileCategoryEnum.PatientProfilePicture.toString());
+    return fileService.fileUpload(file, FileCategoryEnum.PatientRegistrationRelatedFile.toString());
   }
 
   public byte[] getRegistrationDoc(String registrationId) {
