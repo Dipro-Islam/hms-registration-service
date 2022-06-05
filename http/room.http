@@ -1,10 +1,11 @@
 
 ###
-POST http://localhost:9014/api/v1/registration/room
+POST http://localhost:9009/api/v1/registration/room
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
+  "id": "T-1",
   "name": "room-1020",
   "description": "",
   "capacity": 40,

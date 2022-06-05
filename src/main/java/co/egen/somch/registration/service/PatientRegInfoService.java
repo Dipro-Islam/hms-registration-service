@@ -9,19 +9,19 @@ import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.dto.EnumDto;
+import co.egen.somch.registration.dto.PatientRegDocDto;
 import co.egen.somch.registration.dto.PatientRegInfoDto;
 import co.egen.somch.registration.dto.projection.QDepartmentRoomProjection;
-import co.egen.somch.registration.entity.DepartmentRoom;
-import co.egen.somch.registration.entity.PatientRegInfo;
-import co.egen.somch.registration.entity.QDepartment;
-import co.egen.somch.registration.entity.QPatientRegInfo;
+import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.enums.PatientRelationTypeEnum;
 import co.egen.somch.registration.enums.PatientTypeEnum;
 import co.egen.somch.registration.enums.RegistrationTypeEnum;
 import co.egen.somch.registration.proxy.file_service.FileService;
+import co.egen.somch.registration.repository.PatientRegDocRepository;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.PatientRegInfoPredicateService;
+import co.egen.somch.registration.service.transform.PatientRegDocTransformService;
 import co.egen.somch.registration.service.transform.PatientRegInfoTransformService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -56,6 +56,7 @@ public class PatientRegInfoService {
 
   private final EntityManager entityManager;
   private final PatientRegInfoRepository patientRegInfoRepository;
+  private final PatientRegDocRepository patientRegDocRepository;
   private final EntityValidationService entityValidationService;
   private final ReportService reportService;
   private final FileService fileService;
@@ -68,9 +69,53 @@ public class PatientRegInfoService {
       patientRegInfo.setPatientRegId(this.patientRegIdGenerator());
       patientRegInfo.setRegistrationDate(LocalDateTime.now());
       patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
-      return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+      
+      List<PatientRegDocDto> patientRegDocDtoList=new ArrayList<>();
+      if(patientRegInfoDto.getPatientRegDocDtoList().size()>0){
+        for(PatientRegDocDto patientRegDocDto:patientRegInfoDto.getPatientRegDocDtoList()){
+          PatientRegDoc patientRegDoc= PatientRegDocTransformService.mapPatientRegDoc(new PatientRegDoc(), patientRegDocDto);
+          patientRegDoc.setPatientRegInfo(patientRegInfo);
+          PatientRegDoc savedPatientRegDoc = patientRegDocRepository.save(patientRegDoc);
+          PatientRegDocDto patientRegDocDto1= PatientRegDocTransformService.mapPatientRegDocDto(savedPatientRegDoc, new PatientRegDocDto());
+          patientRegDocDtoList.add(patientRegDocDto1);
+        }
+      }
+      var t=PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+      t.setPatientRegDocDtoList(patientRegDocDtoList);
+      return t;
     }
   }
+  
+  public PatientRegInfoDto updateRegistration(String id, PatientRegInfoDto patientRegInfoDto) {
+    PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
+    PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
+    newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
+    newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
+    PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
+  
+    List<PatientRegDocDto> patientRegDocDtoList=new ArrayList<>();
+    if(patientRegInfoDto.getPatientRegDocDtoList().size()>0){
+      for(PatientRegDocDto patientRegDocDto:patientRegInfoDto.getPatientRegDocDtoList()){
+        PatientRegDoc patientRegDoc= PatientRegDocTransformService.mapPatientRegDoc(new PatientRegDoc(), patientRegDocDto);
+        patientRegDoc.setPatientRegInfo(updatedPatientRegInfo);
+        PatientRegDoc updatedPatientRegDoc= patientRegDocRepository.save(patientRegDoc);
+        /*Optional<PatientRegDoc> v= patientRegDocRepository.findById(patientRegDoc.getId());
+        if(v.isPresent()){
+        
+        }*/
+        // if patientRegDoc on db then update other wise save
+      
+        PatientRegDocDto patientRegDocDto1= PatientRegDocTransformService
+            .mapPatientRegDocDto(updatedPatientRegDoc, new PatientRegDocDto());
+        patientRegDocDtoList.add(patientRegDocDto1);
+      }
+    }
+  
+    var t=PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+    t.setPatientRegDocDtoList(patientRegDocDtoList);
+    return t;
+  }
+  
 
   public String patientRegIdGenerator() {
     //todo: need to implement distributed lock
@@ -126,16 +171,7 @@ public class PatientRegInfoService {
     return fileService.getFile("patientRegInfo.get()", "fileTypeEnumKey");
   }
 
-  public PatientRegInfoDto updateRegistration(String id, PatientRegInfoDto patientRegInfoDto) {
-    PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
 
-    PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
-    newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
-    newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
-
-    PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
-    return PatientRegInfoTransformService.mapPatientRegInfoDto(updatedPatientRegInfo, new PatientRegInfoDto());
-  }
 
   public void disablePatientRegInfo(String id) {
     Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findById(id);
