@@ -169,3 +169,10 @@ Authorization: Bearer {{access_token}}
     "R012203000004"
   ]
 }
+
+### getPatientIdCard
+GET http://localhost:9014/api/v1/registration/patient-reg-info/download-id-card-ledger/3241783d-5058-4819-9739-306879c62a48
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
