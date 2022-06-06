@@ -153,41 +153,7 @@ public class PatientRegInfoController {
     }
   }
   
-  @GetMapping("/download-slip/{id}")
-  public ResponseEntity<?> getRegistrationSlip(@PathVariable String id) {
-    try {
-      String fileName = UUID.randomUUID().toString().concat(".pdf");
-      HttpHeaders headers = new HttpHeaders();
-      headers.setContentType(MediaType.APPLICATION_PDF);
-      headers.setContentDispositionFormData("filename", fileName);
-      return ResponseEntity.status(HttpStatus.OK).headers(headers)
-          .body(patientRegInfoService.generateRegistrationSlip(id));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound();
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
-  }
-  
-  @GetMapping("/download-id-card/{id}")
-  public ResponseEntity<?> getPatientIdCard(@PathVariable String id) {
-    try {
-      String fileName = UUID.randomUUID().toString().concat(".pdf");
-      HttpHeaders headers = new HttpHeaders();
-      headers.setContentType(MediaType.APPLICATION_PDF);
-      headers.setContentDispositionFormData("filename", fileName);
-      return ResponseEntity.status(HttpStatus.OK).headers(headers).body(patientRegInfoService.generatePatientIdCard(id));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound();
-    } catch (Exception e) {
-      log.error("Error in patient id card {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
-  }
+
   
   @GetMapping("/registrationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumList() {
@@ -282,9 +248,44 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse();
     }
   }
-
-
-  @GetMapping("/download-id-card-ledger/{id}")
+  
+  @GetMapping("/download-id-card-pos/{id}")
+  public ResponseEntity<?> getRegistrationSlip(@PathVariable String id) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+          .body(patientRegInfoService.generateRegistrationSlip(id));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+  
+  @GetMapping("/download-id-card/{id}")
+  public ResponseEntity<?> getPatientIdCard(@PathVariable String id) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers).body(patientRegInfoService.generatePatientIdCard(id));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      log.error("Error in patient id card {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+  
+  @GetMapping("/download-id-card-laser/{id}")
   public ResponseEntity<?> getPatientIdCardLedger(@PathVariable String id) {
     try {
       String fileName = UUID.randomUUID().toString().concat(".pdf");
