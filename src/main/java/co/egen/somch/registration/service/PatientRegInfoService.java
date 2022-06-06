@@ -171,8 +171,6 @@ public class PatientRegInfoService {
     return fileService.getFile("patientRegInfo.get()", "fileTypeEnumKey");
   }
 
-
-
   public void disablePatientRegInfo(String id) {
     Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findById(id);
     if (registrationOptional.isEmpty()) {
@@ -185,8 +183,30 @@ public class PatientRegInfoService {
   }
 
   public PatientRegInfoDto getPatientRegInfoById(String id) {
-    var patientRegInfo = entityValidationService.validatePatientRegInfo(id);
-    return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+    //var patientRegInfo = entityValidationService.validatePatientRegInfo(id);
+  
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+  
+    var patientRegInfo = query
+        .from(qPatientRegInfo)
+        .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
+        .where(qPatientRegInfo.id.eq(id))
+        .fetchFirst();
+    if(Objects.isNull(patientRegInfo)){
+      throw new RuntimeException("PatientRegInfo not found by id");
+    }
+    PatientRegInfoDto patientRegInfoDto = PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+    
+    if(patientRegInfo.getPatientRegDocList().size()>0){
+      List<PatientRegDocDto> patientRegDocDtoList = patientRegInfo.getPatientRegDocList().stream()
+          .map(e-> PatientRegDocTransformService.mapPatientRegDocDto(e, new PatientRegDocDto()))
+          .collect(Collectors.toList());
+  
+      patientRegInfoDto.setPatientRegDocDtoList(patientRegDocDtoList);
+    }
+    return patientRegInfoDto;
   }
 
   public PatientRegInfoDto getOnePatientRegInfo(PatientRegistrationSearchDto searchDto) {

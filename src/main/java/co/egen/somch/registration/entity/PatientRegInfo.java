@@ -150,9 +150,6 @@ public class PatientRegInfo extends Auditable {
   @Column(name = "present_upazila")
   private String presentAddressUpazila;
 
-  @Column(name = "present_thana")
-  private String presentAddressThana;
-
   @Column(name = "present_address")
   private String presentAddress;
 
@@ -165,9 +162,6 @@ public class PatientRegInfo extends Auditable {
   @Column(name = "present_upazila_id")
   private String presentUpazilaId;
 
-  @Column(name = "present_thana_id")
-  private String presentThanaId;
-
   @Column(name = "permanent_division_id")
   private String permanentDivisionId;
 
@@ -176,9 +170,6 @@ public class PatientRegInfo extends Auditable {
 
   @Column(name = "permanent_upazila_id")
   private String permanentUpazilaId;
-
-  @Column(name = "permanent_thana_id")
-  private String permanentThanaId;
 
   @Column(name = "permanent_division")
   private String permanentAddressDivision;
@@ -189,8 +180,6 @@ public class PatientRegInfo extends Auditable {
   @Column(name = "permanent_upazila")
   private String permanentAddressUpazila;
 
-  @Column(name = "permanent_thana")
-  private String permanentAddressThana;
 
   @Column(name = "permanent_address")
   private String permanentAddress;
