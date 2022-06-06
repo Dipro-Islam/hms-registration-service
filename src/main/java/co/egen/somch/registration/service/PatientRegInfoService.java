@@ -12,8 +12,10 @@ import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.dto.EnumDto;
 import co.egen.somch.registration.dto.PatientRegDocDto;
 import co.egen.somch.registration.dto.PatientRegInfoDto;
-import co.egen.somch.registration.dto.projection.QDepartmentRoomProjection;
-import co.egen.somch.registration.entity.*;
+import co.egen.somch.registration.entity.PatientRegDoc;
+import co.egen.somch.registration.entity.PatientRegInfo;
+import co.egen.somch.registration.entity.QPatientRegDoc;
+import co.egen.somch.registration.entity.QPatientRegInfo;
 import co.egen.somch.registration.enums.PatientRelationTypeEnum;
 import co.egen.somch.registration.enums.PatientTypeEnum;
 import co.egen.somch.registration.enums.RegistrationTypeEnum;
@@ -26,24 +28,20 @@ import co.egen.somch.registration.service.transform.PatientRegDocTransformServic
 import co.egen.somch.registration.service.transform.PatientRegInfoTransformService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
-import com.querydsl.jpa.impl.JPAQueryFactory;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.bytebuddy.implementation.bytecode.Throw;
-import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.util.ResourceUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
-import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -265,9 +263,11 @@ public class PatientRegInfoService {
   }
   
   
-  public byte[] generateRegistrationSlip(String id) throws IOException {
-    String jasperBuildFileLocation = "/reports/jrxml/appointment_slip_bn.jrxml";
-    
+  public byte[] generateRegistrationSlip(String id) throws IOException, JRException {
+
+    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/appointment_slip_bn.jrxml");
+    InputStream bannerLogoFile = this.getClass().getResourceAsStream("/reports/images/somch_logo.png");
+
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
     Map<String, Object> params = new HashMap<>();
     params.put("registrationNo", patientRegInfo.getPatientRegId());
@@ -276,29 +276,40 @@ public class PatientRegInfoService {
     params.put("dob", "" + patientRegInfo.getDob());
     params.put("phoneNo", patientRegInfo.getPhoneNumber());
     params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
-    String logoPath = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
-    BufferedImage logo = ImageIO.read(new File(logoPath));
-    params.put("logo", logo);
-    return reportService.generateByte(jasperBuildFileLocation, params, new JREmptyDataSource());
+
+    params.put("logo", ImageIO.read(bannerLogoFile));
+
+    JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+    JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
+
+
+    return JasperExportManager.exportReportToPdf(jasperPrint);
   }
   
   public byte[] generatePatientIdCard(String patientRegId) {
-    String reportFilePath = "/reports/jrxml/patient_id_card.jrxml";
+
+    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/patient_id_card.jrxml");
+    InputStream somchLogo = this.getClass().getResourceAsStream("/reports/images/somch_logo.png");
+    InputStream eGenerationLogo = this.getClass().getResourceAsStream("/reports/images/eGeneration.png");
+    InputStream marsLogo = this.getClass().getResourceAsStream("/reports/images/mars.png");
+    InputStream frontImage = this.getClass().getResourceAsStream("/reports/images/health-card-front.png");
+    InputStream backImage = this.getClass().getResourceAsStream("/reports/images/health-card-back.png");
+
+
     Map<String, Object> params = new HashMap<>();
     try {
       PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
-      String somchLogo = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
-      String eGenerationLogo = ResourceUtils.getFile("classpath:reports/images/eGeneration.png").getAbsolutePath();
-      String marsLogo = ResourceUtils.getFile("classpath:reports/images/mars.png").getAbsolutePath();
-      String frontImage = ResourceUtils.getFile("classpath:reports/images/health-card-front.png").getAbsolutePath();
-      String backImage = ResourceUtils.getFile("classpath:reports/images/health-card-back.png").getAbsolutePath();
-      params.put("somchLogo", ImageIO.read(new File(somchLogo)));
-      params.put("eGenerationLogo", ImageIO.read(new File(eGenerationLogo)));
-      params.put("marsLogo", ImageIO.read(new File(marsLogo)));
-      params.put("frontImage", ImageIO.read(new File(frontImage)));
-      params.put("backImage", ImageIO.read(new File(backImage)));
+      params.put("somchLogo", ImageIO.read(somchLogo));
+      params.put("eGenerationLogo", ImageIO.read(eGenerationLogo));
+      params.put("marsLogo", ImageIO.read(marsLogo));
+      params.put("frontImage", ImageIO.read(frontImage));
+      params.put("backImage", ImageIO.read(backImage));
       params.put("issueDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy hh:mm a"));
-      return reportService.generateByte(reportFilePath, params, new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
+
+      JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+      JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
+
+      return JasperExportManager.exportReportToPdf(jasperPrint);
     } catch (Exception e) {
       log.error("Error in printing patient id card {}", e.getMessage());
     }
@@ -307,22 +318,31 @@ public class PatientRegInfoService {
   
   
   public byte[] generatePatientIdCardLedger(String patientRegId) {
-    String reportFilePath = "/reports/jrxml/patient_id_card_ledger_bn.jrxml";
+
+
+    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/patient_id_card_ledger_bn.jrxml");
+    InputStream somchLogo = this.getClass().getResourceAsStream("/reports/images/somch_logo.png");
+    InputStream eGenerationLogo = this.getClass().getResourceAsStream("/reports/images/eGeneration.png");
+    InputStream marsLogo = this.getClass().getResourceAsStream("/reports/images/mars.png");
+    InputStream frontImage = this.getClass().getResourceAsStream("/reports/images/health-card-front.png");
+    InputStream backImage = this.getClass().getResourceAsStream("/reports/images/health-card-back.png");
+
     Map<String, Object> params = new HashMap<>();
     try {
       PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
-      String somchLogo = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
-      String eGenerationLogo = ResourceUtils.getFile("classpath:reports/images/eGeneration.png").getAbsolutePath();
-      String marsLogo = ResourceUtils.getFile("classpath:reports/images/mars.png").getAbsolutePath();
-      String frontImage = ResourceUtils.getFile("classpath:reports/images/health-card-front.png").getAbsolutePath();
-      String backImage = ResourceUtils.getFile("classpath:reports/images/health-card-back.png").getAbsolutePath();
-      params.put("somchLogo", ImageIO.read(new File(somchLogo)));
-      params.put("eGenerationLogo", ImageIO.read(new File(eGenerationLogo)));
-      params.put("marsLogo", ImageIO.read(new File(marsLogo)));
-      params.put("frontImage", ImageIO.read(new File(frontImage)));
-      params.put("backImage", ImageIO.read(new File(backImage)));
+
+      params.put("somchLogo", ImageIO.read(somchLogo));
+      params.put("eGenerationLogo", ImageIO.read(eGenerationLogo));
+      params.put("marsLogo", ImageIO.read(marsLogo));
+      params.put("frontImage", ImageIO.read(frontImage));
+      params.put("backImage", ImageIO.read(backImage));
       params.put("issueDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy hh:mm a"));
-      return reportService.generateByte(reportFilePath, params, new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
+
+
+      JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+      JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
+
+      return JasperExportManager.exportReportToPdf(jasperPrint);
     } catch (Exception e) {
       log.error("Error in printing patient id card {}", e.getMessage());
     }
