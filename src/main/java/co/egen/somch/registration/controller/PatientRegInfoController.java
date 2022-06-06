@@ -166,6 +166,7 @@ public class PatientRegInfoController {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();
     } catch (Exception e) {
+      e.printStackTrace();
       log.error("Error in patient registration {}", e.getMessage());
       return responseFactory.errorResponse();
     }
@@ -296,6 +297,7 @@ public class PatientRegInfoController {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();
     } catch (Exception e) {
+      e.printStackTrace();
       log.error("Error in PatientRegInfoController::getPatientIdCardLedger {}", e.getMessage());
       return responseFactory.errorResponse();
     }
