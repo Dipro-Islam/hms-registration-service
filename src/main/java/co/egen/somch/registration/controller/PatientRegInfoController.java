@@ -260,5 +260,24 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse();
     }
   }
+
+
+  @GetMapping("/download-id-card-ledger/{id}")
+  public ResponseEntity<?> getPatientIdCardLedger(@PathVariable String id) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+              .body(patientRegInfoService.generatePatientIdCardLedger(id));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      log.error("Error in PatientRegInfoController::getPatientIdCardLedger {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
   
 }

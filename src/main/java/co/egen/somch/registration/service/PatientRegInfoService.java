@@ -283,6 +283,30 @@ public class PatientRegInfoService {
     return new byte[0];
   }
 
+
+  public byte[] generatePatientIdCardLedger(String patientRegId) {
+    String reportFilePath = "/reports/jrxml/patient_id_card_ledger_bn.jrxml";
+    Map<String, Object> params = new HashMap<>();
+    try {
+      PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
+      String somchLogo = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
+      String eGenerationLogo = ResourceUtils.getFile("classpath:reports/images/eGeneration.png").getAbsolutePath();
+      String marsLogo = ResourceUtils.getFile("classpath:reports/images/mars.png").getAbsolutePath();
+      String frontImage = ResourceUtils.getFile("classpath:reports/images/health-card-front.png").getAbsolutePath();
+      String backImage = ResourceUtils.getFile("classpath:reports/images/health-card-back.png").getAbsolutePath();
+      params.put("somchLogo", ImageIO.read(new File(somchLogo)));
+      params.put("eGenerationLogo", ImageIO.read(new File(eGenerationLogo)));
+      params.put("marsLogo", ImageIO.read(new File(marsLogo)));
+      params.put("frontImage", ImageIO.read(new File(frontImage)));
+      params.put("backImage", ImageIO.read(new File(backImage)));
+      params.put("issueDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy hh:mm a"));
+      return reportService.generateByte(reportFilePath, params, new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
+    } catch (Exception e) {
+      log.error("Error in printing patient id card {}", e.getMessage());
+    }
+    return new byte[0];
+  }
+
   public List<EnumDto> getRegistrationTypeEnumList() {
     return RegistrationTypeEnum.getEnumListWithKeyAndValue().stream()
       .map(le -> new EnumDto()
