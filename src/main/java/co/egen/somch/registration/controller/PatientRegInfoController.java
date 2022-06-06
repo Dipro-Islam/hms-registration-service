@@ -251,6 +251,7 @@ public class PatientRegInfoController {
   
   @GetMapping("/download-id-card-pos/{id}")
   public ResponseEntity<?> getRegistrationSlip(@PathVariable String id) {
+    System.out.println("download-id-card-pos"+id);
     try {
       String fileName = UUID.randomUUID().toString().concat(".pdf");
       HttpHeaders headers = new HttpHeaders();
@@ -270,6 +271,7 @@ public class PatientRegInfoController {
   
   @GetMapping("/download-id-card/{id}")
   public ResponseEntity<?> getPatientIdCard(@PathVariable String id) {
+    System.out.println("download-id-card"+id);
     try {
       String fileName = UUID.randomUUID().toString().concat(".pdf");
       HttpHeaders headers = new HttpHeaders();
@@ -287,6 +289,7 @@ public class PatientRegInfoController {
   
   @GetMapping("/download-id-card-laser/{id}")
   public ResponseEntity<?> getPatientIdCardLedger(@PathVariable String id) {
+    System.out.println("download-id-card-laser"+id);
     try {
       String fileName = UUID.randomUUID().toString().concat(".pdf");
       HttpHeaders headers = new HttpHeaders();
