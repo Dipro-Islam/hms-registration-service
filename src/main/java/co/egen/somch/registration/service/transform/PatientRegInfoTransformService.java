@@ -38,6 +38,7 @@ public class PatientRegInfoTransformService {
     patientRegInfoBasicDto.setPatientRelationTypeEnumKey(patientRegInfo.getPatientRelationTypeEnumKey());
     patientRegInfoBasicDto.setPatientRelationTypeEnumValue(patientRegInfo.getPatientRelationTypeEnumKey() != null ? patientRegInfo.getPatientRelationTypeEnumKey().getValue() : null);
     patientRegInfoBasicDto.setPrivilegedPatientApproved(patientRegInfo.getPrivilegedPatientApproved());
+    patientRegInfoBasicDto.setRejectReason(patientRegInfo.getRejectReason());
 
     PatientRegInfoOtherDto patientRegInfoOtherDto = new PatientRegInfoOtherDto();
     patientRegInfoOtherDto.setNationalityId(patientRegInfo.getNationalityId());
@@ -120,6 +121,7 @@ public class PatientRegInfoTransformService {
       patientRegInfo.setPatientRelationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey());
       patientRegInfo.setPatientRelationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey().getValue());
       patientRegInfo.setPrivilegedPatientApproved(patientRegInfoDto.getPatientRegInfoBasicDto().getPrivilegedPatientApproved());
+      patientRegInfo.setRejectReason(patientRegInfoDto.getPatientRegInfoBasicDto().getRejectReason());
     }
     if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoOtherDto())) {
       patientRegInfo.setNationalityId(patientRegInfoDto.getPatientRegInfoOtherDto().getNationalityId());

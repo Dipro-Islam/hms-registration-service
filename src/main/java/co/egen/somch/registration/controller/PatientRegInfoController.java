@@ -6,6 +6,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
+import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.dto.EnumDto;
 import co.egen.somch.registration.dto.LookupEnumDto;
 import co.egen.somch.registration.dto.PatientRegInfoDto;
@@ -62,6 +63,26 @@ public class PatientRegInfoController {
       return responseFactory.updateResponse(
           "updated successfully",
           patientRegInfoService.updateRegistration(id, patientRegInfoDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in update patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+  
+  @PutMapping("/privilege-status/{patientRegId}")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<PrivilegeStatusRequest>> privilegeStatus(
+      @PathVariable String patientRegId,
+      @Valid @RequestBody PrivilegeStatusRequest privilegeStatusRequest) {
+    try {
+
+      return responseFactory.updateResponse(
+          "updated successfully",
+          patientRegInfoService.privilegeStatus(patientRegId, privilegeStatusRequest));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
