@@ -12,10 +12,10 @@ http://localhost:9014/api/v1/registration/swagger-ui/index.html
 
 
 # deploy
-cd /home/somch/somch_dev/registration-service
-sudo docker-compose -f docker-compose.yml down
-sudo docker image rm  shaiful365/registration-service-0.0.1
-git pull
-mvn clean install
-sudo docker build -t shaiful365/registration-service-0.0.1 .
+cd /home/somch/somch_dev/registration-service ; \
+sudo docker-compose -f docker-compose.yml down ; \
+sudo docker image rm  shaiful365/registration-service-0.0.1 ; \
+git pull ; \
+mvn clean install ; \
+sudo docker build -t shaiful365/registration-service-0.0.1 . ; \
 sudo docker-compose -f docker-compose.yml up -d
