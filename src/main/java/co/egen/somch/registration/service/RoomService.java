@@ -248,7 +248,7 @@ public class RoomService {
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
 
     return query.from(dr)
-      .leftJoin(dr.room, r)
+      .leftJoin(dr.room, r).fetchJoin()
       .where(
         dr.enabled.eq(true)
           .and(dr.departmentId.eq(departmentId))
@@ -256,8 +256,8 @@ public class RoomService {
       .fetch()
       .stream()
       .map(drm -> {
-        var roomDto = new RoomDto();
-        BeanUtils.copyProperties(drm.getRoom(), roomDto);
+        RoomDto roomDto = RoomTransformService.mapRoomDto(drm.getRoom(), new RoomDto());
+
         return roomDto;
       }).collect(Collectors.toList());
   }

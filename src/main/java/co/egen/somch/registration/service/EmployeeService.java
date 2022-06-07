@@ -35,6 +35,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.registration.service.predicate.EmployeePredicateService.getEmployeeSearchPredicate;
+
 @Service
 @Slf4j
 @RequiredArgsConstructor
@@ -104,7 +106,7 @@ public class EmployeeService {
     }
 
     public Page<EmployeeDto> getAllEmployeePage(EmployeeSearchDto employeeSearchDto) {
-        Predicate predicate = EmployeePredicateService.getEmployeeSearchPredicate(employeeSearchDto);
+        Predicate predicate = getEmployeeSearchPredicate(employeeSearchDto);
         Pageable pageable = PageRequest.of(employeeSearchDto.getPage(), employeeSearchDto.getSize());
         final QEmployee qEmployee = QEmployee.employee;
         final JPAQuery<Employee> query = new JPAQuery<>(entityManager);
@@ -124,8 +126,15 @@ public class EmployeeService {
         return new PageImpl<>(employeeDtoList, pageable, query.fetchCount());
     }
 
-    public Page<EmployeeDto> getAllEmployeeList() {
-        List<EmployeeDto> employeeDtoList = employeeRepository.findAll().stream()
+    public Page<EmployeeDto> getAllEmployeeList(EmployeeSearchDto searchDto) {
+        Predicate predicate = getEmployeeSearchPredicate(searchDto);
+        final QEmployee qEmployee = QEmployee.employee;
+        final JPAQuery<Employee> query = new JPAQuery<>(entityManager);
+        List<Employee> employeeList = query.from(qEmployee)
+            .where(predicate)
+            .orderBy(qEmployee.createdDate.desc())
+            .fetch();
+        List<EmployeeDto> employeeDtoList = employeeList.stream()
                 .filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
                 .map(employee -> {
                     var employeeDto = new EmployeeDto();
