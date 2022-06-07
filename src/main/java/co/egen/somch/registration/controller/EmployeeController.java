@@ -96,7 +96,7 @@ public class EmployeeController {
             if(Objects.nonNull(employeeSearchDto.getPage())) {
                 return responseFactory.getResponse(employeeService.getAllEmployeePage(employeeSearchDto));
             } else {
-                return responseFactory.getResponse(employeeService.getAllEmployeeList());
+                return responseFactory.getResponse(employeeService.getAllEmployeeList(employeeSearchDto));
             }
         } catch (Exception e) {
             log.error("Error in getting active Employee list {}", e.getMessage());
