@@ -25,28 +25,8 @@
 		<band height="270"/>
 	</background>
 	<title>
-		<band height="91" splitType="Stretch">
+		<band splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<image>
-				<reportElement positionType="Float" x="0" y="3" width="60" height="60" uuid="bc1a5ee7-54dc-4ab4-bcb2-5e7e670e55d7">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<imageExpression><![CDATA[$P{somchLogo}]]></imageExpression>
-			</image>
-			<staticText>
-				<reportElement x="60" y="15" width="475" height="30" uuid="d0d15dda-37db-4cbe-b46a-a0d408c01cf7"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SansSerif" size="20" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Sylhet MAG Osmani Medical College Hospital]]></text>
-			</staticText>
-			<line>
-				<reportElement x="0" y="90" width="535" height="1" uuid="6681cf6e-387f-4e74-b3c0-143a6fbd0969"/>
-				<graphicElement>
-					<pen lineWidth="0.25"/>
-				</graphicElement>
-			</line>
 		</band>
 	</title>
 	<detail>
@@ -172,7 +152,7 @@
 					<textElement textAlignment="Right" verticalAlignment="Top">
 						<font fontName="Kalpurush" size="12" isBold="true"/>
 					</textElement>
-					<text><![CDATA[জম্ম তারিখ :]]></text>
+					<text><![CDATA[জন্ম তারিখ :]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
 					<reportElement x="100" y="272" width="100" height="20" uuid="6ae9f5ff-0c56-4d8d-9277-2aca25c0e856"/>
@@ -214,7 +194,7 @@
 					<textElement textAlignment="Center">
 						<font fontName="Kalpurush" size="12"/>
 					</textElement>
-					<text><![CDATA[মেডিকেল রোড ,সিলেট]]></text>
+					<text><![CDATA[মেডিকেল রোড, সিলেট]]></text>
 				</staticText>
 				<staticText>
 					<reportElement x="274" y="136" width="70" height="20" uuid="629400d4-e132-4724-9c9f-2b4bc8dc6f5e">
