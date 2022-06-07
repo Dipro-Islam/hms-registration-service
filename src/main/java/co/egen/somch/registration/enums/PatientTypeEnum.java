@@ -16,7 +16,7 @@ public enum PatientTypeEnum {
 	STUDENT("Student"),
 	NURSE("Nurse"),
 	WARD_BOY("Ward Boy"),
-	HOSPITAL_STAFF("hospital staff"),
+	HOSPITAL_STAFF("Hospital staff"),
 	DOCTOR("Doctor");
 	
 	private final String value;
