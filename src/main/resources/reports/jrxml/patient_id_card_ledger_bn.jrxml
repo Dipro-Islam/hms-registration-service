@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="patient_card_ledger_bn" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="40" rightMargin="20" topMargin="40" bottomMargin="20" whenResourceMissingType="Error" uuid="b64cf1dc-2ae7-4f86-baaf-308b3b46e644">
+	<property name="ireport.zoom" value="2.5937424601000614"/>
+	<property name="ireport.x" value="61"/>
+	<property name="ireport.y" value="0"/>
+	<property name="ireport.jasperserver.reportUnit" value="/BMET/tis/Orientation_Course_Certificate"/>
+	<property name="ireport.jasperserver.url" value="http://192.168.0.15:8181/jasperserver/services/repository"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<parameter name="somchLogo" class="java.lang.Object"/>
+	<parameter name="eGenerationLogo" class="java.lang.Object"/>
+	<parameter name="marsLogo" class="java.lang.Object"/>
+	<parameter name="frontImage" class="java.lang.Object"/>
+	<parameter name="backImage" class="java.lang.Object"/>
+	<parameter name="issueDate" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="patientName" class="java.lang.String"/>
+	<field name="patientRegId" class="java.lang.String"/>
+	<field name="bloodGroupName" class="java.lang.String"/>
+	<field name="genderName" class="java.lang.String"/>
+	<field name="dob" class="java.time.LocalDate"/>
+	<background>
+		<band height="270"/>
+	</background>
+	<title>
+		<band splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</title>
+	<detail>
+		<band height="500">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<frame>
+				<reportElement positionType="Float" x="10" y="24" width="515" height="346" uuid="0cea4ee6-802c-46b4-b8f4-dc7984bdd2aa">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<componentElement>
+					<reportElement positionType="Float" x="46" y="150" width="109" height="30" uuid="5f635a6e-eb7d-42e7-8dae-59e3e750a5a8">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" moduleWidth="1.0" textPosition="none" quietZone="1.0" verticalQuietZone="1.0">
+						<jr:codeExpression><![CDATA[$F{patientRegId}]]></jr:codeExpression>
+					</jr:Code128>
+				</componentElement>
+				<image hAlign="Center" vAlign="Middle">
+					<reportElement x="392" y="283" width="40" height="15" uuid="021f683f-86b9-4cbe-9345-e36a0d82880e">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<imageExpression><![CDATA[$P{marsLogo}]]></imageExpression>
+				</image>
+				<image hAlign="Center" vAlign="Middle">
+					<reportElement x="342" y="283" width="45" height="15" uuid="ba18b6b4-3ca6-4deb-abd1-7a12c811b10d">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<imageExpression><![CDATA[$P{eGenerationLogo}]]></imageExpression>
+				</image>
+				<staticText>
+					<reportElement x="290" y="283" width="45" height="15" uuid="26d7ad59-0313-4320-bf12-63c2bc8d2b5c">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle">
+						<font size="6" isBold="false"/>
+					</textElement>
+					<text><![CDATA[Powered By: ]]></text>
+				</staticText>
+				<image>
+					<reportElement positionType="Float" x="69" y="5" width="60" height="60" uuid="98cdc6cf-d61c-4433-b2ea-5dbfba077aff">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<imageExpression><![CDATA[$P{somchLogo}]]></imageExpression>
+				</image>
+				<staticText>
+					<reportElement x="3" y="70" width="190" height="49" uuid="24413334-1d63-4d01-8a08-c3763731c89a">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Kalpurush" size="14"/>
+					</textElement>
+					<text><![CDATA[সিলেট এম এ জি ওসমানী মেডিকেল কলেজ হাসপাতাল]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="3" y="119" width="190" height="30" backcolor="#46B2B8" uuid="0b34a143-9685-4c9a-90e3-65780bc305b1"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Kalpurush" size="14" isBold="true"/>
+					</textElement>
+					<text><![CDATA[রোগীর আইডি কার্ড]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="28" y="182" width="150" height="20" uuid="8c967b3c-44fb-47de-92fe-aa80bfdebad1">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Top">
+						<font fontName="Kalpurush" size="12"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="52" y="203" width="100" height="20" uuid="2c2c7e21-64db-448a-a7bf-db79dfa6149d">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Kalpurush" size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[রোগীর নাম :]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="5" y="225" width="186" height="20" uuid="d8ecf357-25a7-4208-9abe-13ba4b6913bf">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font size="14"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{patientName}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="-1" y="251" width="100" height="20" uuid="59223848-ad36-4d86-9786-baed2303247c">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Top">
+						<font fontName="Kalpurush" size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[রোগীর আইডি :]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="100" y="252" width="100" height="20" uuid="c785b8fb-ad63-442b-a296-6898b60f8383"/>
+					<textElement verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="-2" y="272" width="100" height="20" uuid="747e91ba-347d-4581-9356-1214b298d268"/>
+					<textElement textAlignment="Right" verticalAlignment="Top">
+						<font fontName="Kalpurush" size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[রক্তের গ্রুপ :]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="-2" y="292" width="100" height="20" uuid="44457a03-01f3-40f9-aa22-dd00966ca3df"/>
+					<textElement textAlignment="Right" verticalAlignment="Top">
+						<font fontName="Kalpurush" size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[লিঙ্গ :]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="-2" y="313" width="100" height="20" uuid="c1d2d5b8-9c81-4fe1-9b77-3474d183cfd3"/>
+					<textElement textAlignment="Right" verticalAlignment="Top">
+						<font fontName="Kalpurush" size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[জন্ম তারিখ :]]></text>
+				</staticText>
+				<textField isBlankWhenNull="true">
+					<reportElement x="100" y="272" width="100" height="20" uuid="6ae9f5ff-0c56-4d8d-9277-2aca25c0e856"/>
+					<textElement verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{bloodGroupName}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="100" y="292" width="100" height="20" uuid="d1c1b5b0-f81a-4513-8711-f46915337bfb">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{genderName}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="99" y="313" width="100" height="20" uuid="a264bfab-e205-479b-b3a0-4c3de067fe85"/>
+					<textElement verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{dob}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="270" y="50" width="180" height="50" uuid="16161161-fbf2-4986-856e-287f100b75f0"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="Kalpurush" size="12"/>
+					</textElement>
+					<text><![CDATA[এই কার্ড টি পাওয়া গেলে অনুগ্রহ করে SOMCH অ্যাডমিন অফিসে জমা দিন]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="303" y="101" width="100" height="15" uuid="ec723138-ef9c-48f0-8502-dbe983265da0">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font fontName="Kalpurush" size="12"/>
+					</textElement>
+					<text><![CDATA[ঠিকানা :]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="270" y="116" width="160" height="20" uuid="6f2c1d86-a461-411e-b5b5-d19a849f482a">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font fontName="Kalpurush" size="12"/>
+					</textElement>
+					<text><![CDATA[মেডিকেল রোড, সিলেট]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="274" y="136" width="70" height="20" uuid="629400d4-e132-4724-9c9f-2b4bc8dc6f5e">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font fontName="Kalpurush" size="12"/>
+					</textElement>
+					<text><![CDATA[যোগাযোগ : ]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="270" y="172" width="160" height="20" uuid="d0bbf18b-d331-4895-9831-f9fe7b4f3598">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font fontName="Kalpurush" size="12"/>
+					</textElement>
+					<text><![CDATA[ইস্যুর তারিখ:]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="343" y="136" width="90" height="20" uuid="3b446d59-8708-4c37-9ad8-71edf332ab53">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle"/>
+					<text><![CDATA[01821-713667]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="270" y="192" width="158" height="30" uuid="eff6941f-57a0-4248-ae7b-c68267f4f0d0"/>
+					<textElement textAlignment="Center"/>
+					<textFieldExpression><![CDATA[$P{issueDate}]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="44">
+			<line>
+				<reportElement x="1" y="31" width="531" height="1" uuid="7cb60d31-2e4a-4dae-b82c-d54fbb18525a"/>
+			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="0" y="31" width="239" height="13" isRemoveLineWhenBlank="true" uuid="09d69e2a-5cb4-4fe3-9ae5-2508e943383f"/>
+				<textElement verticalAlignment="Top">
+					<font fontName="SansSerif" size="10" isItalic="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" Printing Date & Time : "+new SimpleDateFormat("dd/MM/yyyy hh:mm a").format(new Date())]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Master" isBlankWhenNull="true">
+				<reportElement positionType="FixRelativeToBottom" x="239" y="31" width="82" height="13" uuid="c07147d7-faa2-495a-86c7-8459bad3338d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Top">
+					<font fontName="SansSerif" size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page No. "+$V{MASTER_CURRENT_PAGE}+" of "+$V{MASTER_TOTAL_PAGES}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement positionType="FixRelativeToBottom" x="389" y="31" width="144" height="13" uuid="2ff0d0ac-b0b6-4f0a-8a1e-559038349e4f"/>
+				<textElement>
+					<font fontName="SansSerif" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Powered by eGeneration]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+</jasperReport>

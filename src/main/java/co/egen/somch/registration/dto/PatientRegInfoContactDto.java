@@ -17,22 +17,18 @@ public class PatientRegInfoContactDto {
   private String presentDivisionId;
   private String presentDistrictId;
   private String presentUpazilaId;
-  private String presentThanaId;
 
   private String presentAddressDivision;
   private String presentAddressDistrict;
   private String presentAddressUpazila;
-  private String presentAddressThana;
   private String presentAddress;
 
   private String permanentDivisionId;
   private String permanentDistrictId;
   private String permanentUpazilaId;
-  private String permanentThanaId;
 
   private String permanentAddressDivision;
   private String permanentAddressDistrict;
   private String permanentAddressUpazila;
-  private String permanentAddressThana;
   private String permanentAddress;
 }

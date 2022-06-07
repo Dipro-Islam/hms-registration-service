@@ -6,6 +6,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
+import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.dto.EnumDto;
 import co.egen.somch.registration.dto.LookupEnumDto;
 import co.egen.somch.registration.dto.PatientRegInfoDto;
@@ -62,6 +63,26 @@ public class PatientRegInfoController {
       return responseFactory.updateResponse(
           "updated successfully",
           patientRegInfoService.updateRegistration(id, patientRegInfoDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in update patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+  
+  @PutMapping("/privilege-status/{patientRegId}")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<PrivilegeStatusRequest>> privilegeStatus(
+      @PathVariable String patientRegId,
+      @Valid @RequestBody PrivilegeStatusRequest privilegeStatusRequest) {
+    try {
+
+      return responseFactory.updateResponse(
+          "updated successfully",
+          patientRegInfoService.privilegeStatus(patientRegId, privilegeStatusRequest));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
@@ -132,40 +153,7 @@ public class PatientRegInfoController {
     }
   }
   
-  @GetMapping("/download-slip/{id}")
-  public ResponseEntity<?> getRegistrationSlip(@PathVariable String id) {
-    try {
-      String fileName = UUID.randomUUID().toString().concat(".pdf");
-      HttpHeaders headers = new HttpHeaders();
-      headers.setContentType(MediaType.APPLICATION_PDF);
-      headers.setContentDispositionFormData("filename", fileName);
-      return ResponseEntity.status(HttpStatus.OK).headers(headers)
-          .body(patientRegInfoService.generateRegistrationSlip(id));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound();
-    } catch (Exception e) {
-      log.error("Error in patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
-  }
-  
-  @GetMapping("/download-id-card/{id}")
-  public ResponseEntity<?> getPatientIdCard(@PathVariable String id) {
-    try {
-      String fileName = UUID.randomUUID().toString().concat(".pdf");
-      HttpHeaders headers = new HttpHeaders();
-      headers.setContentType(MediaType.APPLICATION_PDF);
-      headers.setContentDispositionFormData("filename", fileName);
-      return ResponseEntity.status(HttpStatus.OK).headers(headers).body(patientRegInfoService.generatePatientIdCard(id));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound();
-    } catch (Exception e) {
-      log.error("Error in patient id card {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
-  }
+
   
   @GetMapping("/registrationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumList() {
@@ -257,6 +245,64 @@ public class PatientRegInfoController {
           .body(file);
     } catch (Exception e) {
       e.printStackTrace();
+      return responseFactory.errorResponse();
+    }
+  }
+  
+  @GetMapping("/download-id-card-pos/{id}")
+  public ResponseEntity<?> getRegistrationSlip(@PathVariable String id) {
+    System.out.println("download-id-card-pos"+id);
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+          .body(patientRegInfoService.generateRegistrationSlip(id));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+  
+  @GetMapping("/download-id-card/{id}")
+  public ResponseEntity<?> getPatientIdCard(@PathVariable String id) {
+    System.out.println("download-id-card"+id);
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers).body(patientRegInfoService.generatePatientIdCard(id));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      log.error("Error in patient id card {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+  
+  @GetMapping("/download-id-card-laser/{id}")
+  public ResponseEntity<?> getPatientIdCardLedger(@PathVariable String id) {
+    System.out.println("download-id-card-laser"+id);
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+              .body(patientRegInfoService.generatePatientIdCardLedger(id));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound();
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in PatientRegInfoController::getPatientIdCardLedger {}", e.getMessage());
       return responseFactory.errorResponse();
     }
   }

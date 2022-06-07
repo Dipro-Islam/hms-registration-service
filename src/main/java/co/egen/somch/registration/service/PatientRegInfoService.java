@@ -8,40 +8,40 @@ import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
+import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.dto.EnumDto;
+import co.egen.somch.registration.dto.PatientRegDocDto;
 import co.egen.somch.registration.dto.PatientRegInfoDto;
-import co.egen.somch.registration.dto.projection.QDepartmentRoomProjection;
-import co.egen.somch.registration.entity.DepartmentRoom;
+import co.egen.somch.registration.entity.PatientRegDoc;
 import co.egen.somch.registration.entity.PatientRegInfo;
-import co.egen.somch.registration.entity.QDepartment;
+import co.egen.somch.registration.entity.QPatientRegDoc;
 import co.egen.somch.registration.entity.QPatientRegInfo;
 import co.egen.somch.registration.enums.PatientRelationTypeEnum;
 import co.egen.somch.registration.enums.PatientTypeEnum;
 import co.egen.somch.registration.enums.RegistrationTypeEnum;
 import co.egen.somch.registration.proxy.file_service.FileService;
+import co.egen.somch.registration.repository.PatientRegDocRepository;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.PatientRegInfoPredicateService;
+import co.egen.somch.registration.service.transform.PatientRegDocTransformService;
 import co.egen.somch.registration.service.transform.PatientRegInfoTransformService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import net.bytebuddy.implementation.bytecode.Throw;
-import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.springframework.util.ResourceUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
-import java.awt.image.BufferedImage;
-import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -53,13 +53,14 @@ import java.util.stream.StreamSupport;
 @Slf4j
 @RequiredArgsConstructor
 public class PatientRegInfoService {
-
+  
   private final EntityManager entityManager;
   private final PatientRegInfoRepository patientRegInfoRepository;
+  private final PatientRegDocRepository patientRegDocRepository;
   private final EntityValidationService entityValidationService;
   private final ReportService reportService;
   private final FileService fileService;
-
+  
   public PatientRegInfoDto savePatientRegInfo(PatientRegInfoDto patientRegInfoDto) {
     //todo distributed lock
     synchronized (this) {
@@ -68,10 +69,74 @@ public class PatientRegInfoService {
       patientRegInfo.setPatientRegId(this.patientRegIdGenerator());
       patientRegInfo.setRegistrationDate(LocalDateTime.now());
       patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
-      return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+      
+      List<PatientRegDocDto> patientRegDocDtoList=new ArrayList<>();
+      if(patientRegInfoDto.getPatientRegDocDtoList().size()>0){
+        for(PatientRegDocDto patientRegDocDto:patientRegInfoDto.getPatientRegDocDtoList()){
+          PatientRegDoc patientRegDoc= PatientRegDocTransformService.mapPatientRegDoc(new PatientRegDoc(), patientRegDocDto);
+          patientRegDoc.setPatientRegInfo(patientRegInfo);
+          PatientRegDoc savedPatientRegDoc = patientRegDocRepository.save(patientRegDoc);
+          PatientRegDocDto patientRegDocDto1= PatientRegDocTransformService.mapPatientRegDocDto(savedPatientRegDoc, new PatientRegDocDto());
+          patientRegDocDtoList.add(patientRegDocDto1);
+        }
+      }
+      var t=PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+      t.setPatientRegDocDtoList(patientRegDocDtoList);
+      return t;
     }
   }
-
+  
+  public PatientRegInfoDto updateRegistration(String id, PatientRegInfoDto patientRegInfoDto) {
+    PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
+    PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
+    newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
+    newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
+    PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
+    
+    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
+    final JPAQuery<PatientRegDoc> query = new JPAQuery<>(entityManager);
+    
+    var patientRegDocIdListFromDb= query.from(qPatientRegDoc)
+        .where(qPatientRegDoc.patientRegInfoId.eq(patientRegInfo.getId()))
+        .fetch()
+        .stream()
+        .map(e-> e.getId())
+        .collect(Collectors.toList());
+    
+    var patientRegDocIdListFromDto= patientRegInfoDto.getPatientRegDocDtoList()
+        .stream().map(e-> e.getId()).collect(Collectors.toList());
+    
+    for(String patientRegDocIdFromDb : patientRegDocIdListFromDb){
+      if(!patientRegDocIdListFromDto.contains(patientRegDocIdFromDb)){
+        patientRegInfoRepository.deleteById(patientRegDocIdFromDb);
+        //todo also delete from file service
+      }
+    }
+    
+    List<PatientRegDocDto> patientRegDocDtoList=new ArrayList<>();
+    if(patientRegInfoDto.getPatientRegDocDtoList().size()>0){
+      for(PatientRegDocDto patientRegDocDto:patientRegInfoDto.getPatientRegDocDtoList()){
+        PatientRegDoc patientRegDoc= PatientRegDocTransformService.mapPatientRegDoc(new PatientRegDoc(), patientRegDocDto);
+        patientRegDoc.setPatientRegInfo(updatedPatientRegInfo);
+        //PatientRegDoc updatedPatientRegDoc;
+        if(patientRegDoc.getId().contains("Temp-")){
+          patientRegDoc.setId(null);
+          PatientRegDoc updatedPatientRegDoc= patientRegDocRepository.save(patientRegDoc);
+          PatientRegDocDto patientRegDocDto1= PatientRegDocTransformService
+              .mapPatientRegDocDto(updatedPatientRegDoc, new PatientRegDocDto());
+          patientRegDocDtoList.add(patientRegDocDto1);
+        }
+        else{
+          patientRegDocDtoList.add(patientRegDocDto);
+        }
+      }
+    }
+    
+    var t3=PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+    t3.setPatientRegDocDtoList(patientRegDocDtoList);
+    return t3;
+  }
+  
   public String patientRegIdGenerator() {
     //todo: need to implement distributed lock
     synchronized (this) {
@@ -89,54 +154,43 @@ public class PatientRegInfoService {
       return patientRegIdAuto;
     }
   }
-
+  
   public PatientRegInfo getFirstPatientRegInfoByPatientRegId(String patientRegId) {
     synchronized (this) {
       final QPatientRegInfo patientRegInfo = QPatientRegInfo.patientRegInfo;
       final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
-
+      
       return query.from(patientRegInfo)
-        .where(
-          patientRegInfo.patientRegId.like("%" + patientRegId + "%")
-        )
-        .orderBy(patientRegInfo.patientRegId.desc())
-        .fetchFirst();
+          .where(
+              patientRegInfo.patientRegId.like("%" + patientRegId + "%")
+          )
+          .orderBy(patientRegInfo.patientRegId.desc())
+          .fetchFirst();
     }
   }
-
+  
   public ResponseEntity<ApiResponse<FileInfoDto>> savePatientProfileImage(MultipartFile file) {
     return fileService.fileUpload(file, FileCategoryEnum.PatientProfilePicture.toString());
   }
-
+  
   public byte[] getPatientProfileImage(String registrationId) {
     PatientRegInfo patientRegInfo = patientRegInfoRepository.findById(registrationId)
-      .orElseThrow(() -> new NotFoundException(
-        String.format("PatientRegInfo not found with id [%s]", registrationId)));
+        .orElseThrow(() -> new NotFoundException(
+            String.format("PatientRegInfo not found with id [%s]", registrationId)));
     return fileService.getFile("patientRegInfo.get()", "fileTypeEnumKey");
   }
-
+  
   public ResponseEntity<ApiResponse<FileInfoDto>> saveRegistrationDoc(MultipartFile file) {
     return fileService.fileUpload(file, FileCategoryEnum.PatientRegistrationRelatedFile.toString());
   }
-
+  
   public byte[] getRegistrationDoc(String registrationId) {
     PatientRegInfo patientRegInfo = patientRegInfoRepository.findById(registrationId)
-      .orElseThrow(() -> new NotFoundException(
-        String.format("PatientRegInfo not found with id [%s]", registrationId)));
+        .orElseThrow(() -> new NotFoundException(
+            String.format("PatientRegInfo not found with id [%s]", registrationId)));
     return fileService.getFile("patientRegInfo.get()", "fileTypeEnumKey");
   }
-
-  public PatientRegInfoDto updateRegistration(String id, PatientRegInfoDto patientRegInfoDto) {
-    PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
-
-    PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
-    newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
-    newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
-
-    PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
-    return PatientRegInfoTransformService.mapPatientRegInfoDto(updatedPatientRegInfo, new PatientRegInfoDto());
-  }
-
+  
   public void disablePatientRegInfo(String id) {
     Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findById(id);
     if (registrationOptional.isEmpty()) {
@@ -147,68 +201,92 @@ public class PatientRegInfoService {
       patientRegInfoRepository.save(registration);
     });
   }
-
+  
   public PatientRegInfoDto getPatientRegInfoById(String id) {
-    var patientRegInfo = entityValidationService.validatePatientRegInfo(id);
-    return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+    //var patientRegInfo = entityValidationService.validatePatientRegInfo(id);
+    
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+    
+    var patientRegInfo = query
+        .from(qPatientRegInfo)
+        .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
+        .where(qPatientRegInfo.id.eq(id))
+        .fetchFirst();
+    if(Objects.isNull(patientRegInfo)){
+      throw new RuntimeException("PatientRegInfo not found by id");
+    }
+    PatientRegInfoDto patientRegInfoDto = PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+    
+    if(patientRegInfo.getPatientRegDocList().size()>0){
+      List<PatientRegDocDto> patientRegDocDtoList = patientRegInfo.getPatientRegDocList().stream()
+          .map(e-> PatientRegDocTransformService.mapPatientRegDocDto(e, new PatientRegDocDto()))
+          .collect(Collectors.toList());
+      
+      patientRegInfoDto.setPatientRegDocDtoList(patientRegDocDtoList);
+    }
+    return patientRegInfoDto;
   }
-
+  
   public PatientRegInfoDto getOnePatientRegInfo(PatientRegistrationSearchDto searchDto) {
     if (StringUtils.isEmpty(searchDto.getPatientRegId()) && StringUtils.isEmpty(searchDto.getId())) {
       throw new RuntimeException("PatientAccount Registration not found.");
     }
     Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicateByIdOrPatientRegId(searchDto);
-
+    
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
-
+    
     var patientRegInfo = query.from(qPatientRegInfo)
-      .where(predicate)
-      .fetchFirst();
-
+        .where(predicate)
+        .fetchFirst();
+    
     if (patientRegInfo == null) {
       throw new RuntimeException("PatientAccount Registration not found.");
     }
-
+    
     return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
   }
-
-
-
+  
+  
+  
   public List<PatientRegInfo> getPatientRegistrationList(int page, int size) {
     Pageable paging = PageRequest.of(page - 1, size, Sort.by("regDate"));
     Page<PatientRegInfo> registrationPage = patientRegInfoRepository.findAll(paging);
     return registrationPage.getContent();
   }
-
+  
   public Page<PatientRegInfoDto> searchPatientRegInfo(PatientRegistrationSearchDto searchDto) {
     Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
     Pageable pageable = PageRequest.of(
-      searchDto.getPage(), searchDto.getSize(),
-      Sort.by("registrationDate").descending());
-
+        searchDto.getPage(), searchDto.getSize(),
+        Sort.by("registrationDate").descending());
+    
     Page<PatientRegInfo> resultPageList = patientRegInfoRepository.findAll(predicate, pageable);
     var resultList = resultPageList.getContent().stream()
-      .map(patientRegInfo -> PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
-      .collect(Collectors.toList());
-
+        .map(patientRegInfo -> PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
+        .collect(Collectors.toList());
+    
     return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
   }
-
+  
   public Page<PatientRegInfoDto> getAllPatientRegInfoList(PatientRegistrationSearchDto searchDto) {
     Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
     List<PatientRegInfoDto> resultList = StreamSupport.stream(
-      patientRegInfoRepository.findAll(predicate).spliterator(), false)
-      //.filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
-      .map(patientRegInfo -> PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
-      .collect(Collectors.toList());
-
+            patientRegInfoRepository.findAll(predicate).spliterator(), false)
+        //.filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
+        .map(patientRegInfo -> PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
+        .collect(Collectors.toList());
+    
     return new PageImpl<>(resultList);
   }
+  
+  
+  public byte[] generateRegistrationSlip(String id) throws IOException, JRException {
 
-
-  public byte[] generateRegistrationSlip(String id) throws IOException {
-    String jasperBuildFileLocation = "/reports/jrxml/appointment_slip_bn.jrxml";
+    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/appointment_slip_bn.jrxml");
+    InputStream bannerLogoFile = this.getClass().getResourceAsStream("/reports/images/somch_logo.png");
 
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
     Map<String, Object> params = new HashMap<>();
@@ -218,61 +296,123 @@ public class PatientRegInfoService {
     params.put("dob", "" + patientRegInfo.getDob());
     params.put("phoneNo", patientRegInfo.getPhoneNumber());
     params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
-    String logoPath = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
-    BufferedImage logo = ImageIO.read(new File(logoPath));
-    params.put("logo", logo);
-    return reportService.generateByte(jasperBuildFileLocation, params, new JREmptyDataSource());
-  }
 
+    params.put("logo", ImageIO.read(bannerLogoFile));
+
+    JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+    JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
+
+
+    return JasperExportManager.exportReportToPdf(jasperPrint);
+  }
+  
   public byte[] generatePatientIdCard(String patientRegId) {
-    String reportFilePath = "/reports/jrxml/patient_id_card.jrxml";
+
+    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/patient_id_card.jrxml");
+    InputStream somchLogo = this.getClass().getResourceAsStream("/reports/images/somch_logo.png");
+    InputStream eGenerationLogo = this.getClass().getResourceAsStream("/reports/images/eGeneration.png");
+    InputStream marsLogo = this.getClass().getResourceAsStream("/reports/images/mars.png");
+    InputStream frontImage = this.getClass().getResourceAsStream("/reports/images/health-card-front.png");
+    InputStream backImage = this.getClass().getResourceAsStream("/reports/images/health-card-back.png");
+
+
     Map<String, Object> params = new HashMap<>();
     try {
       PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
-      String somchLogo = ResourceUtils.getFile("classpath:reports/images/somch_logo.png").getAbsolutePath();
-      String eGenerationLogo = ResourceUtils.getFile("classpath:reports/images/eGeneration.png").getAbsolutePath();
-      String marsLogo = ResourceUtils.getFile("classpath:reports/images/mars.png").getAbsolutePath();
-      String frontImage = ResourceUtils.getFile("classpath:reports/images/health-card-front.png").getAbsolutePath();
-      String backImage = ResourceUtils.getFile("classpath:reports/images/health-card-back.png").getAbsolutePath();
-      params.put("somchLogo", ImageIO.read(new File(somchLogo)));
-      params.put("eGenerationLogo", ImageIO.read(new File(eGenerationLogo)));
-      params.put("marsLogo", ImageIO.read(new File(marsLogo)));
-      params.put("frontImage", ImageIO.read(new File(frontImage)));
-      params.put("backImage", ImageIO.read(new File(backImage)));
+      params.put("somchLogo", ImageIO.read(somchLogo));
+      params.put("eGenerationLogo", ImageIO.read(eGenerationLogo));
+      params.put("marsLogo", ImageIO.read(marsLogo));
+      params.put("frontImage", ImageIO.read(frontImage));
+      params.put("backImage", ImageIO.read(backImage));
       params.put("issueDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy hh:mm a"));
-      return reportService.generateByte(reportFilePath, params, new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
+
+      JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+      JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
+
+      return JasperExportManager.exportReportToPdf(jasperPrint);
     } catch (Exception e) {
       log.error("Error in printing patient id card {}", e.getMessage());
     }
     return new byte[0];
   }
+  
+  
+  public byte[] generatePatientIdCardLedger(String patientRegId) {
 
+
+    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/patient_id_card_ledger_bn.jrxml");
+    InputStream somchLogo = this.getClass().getResourceAsStream("/reports/images/somch_logo.png");
+    InputStream eGenerationLogo = this.getClass().getResourceAsStream("/reports/images/eGeneration.png");
+    InputStream marsLogo = this.getClass().getResourceAsStream("/reports/images/mars.png");
+    InputStream frontImage = this.getClass().getResourceAsStream("/reports/images/health-card-front.png");
+    InputStream backImage = this.getClass().getResourceAsStream("/reports/images/health-card-back.png");
+
+    Map<String, Object> params = new HashMap<>();
+    try {
+      PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
+
+      params.put("somchLogo", ImageIO.read(somchLogo));
+      params.put("eGenerationLogo", ImageIO.read(eGenerationLogo));
+      params.put("marsLogo", ImageIO.read(marsLogo));
+      params.put("frontImage", ImageIO.read(frontImage));
+      params.put("backImage", ImageIO.read(backImage));
+      params.put("issueDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy hh:mm a"));
+
+
+      JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
+      JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
+
+      return JasperExportManager.exportReportToPdf(jasperPrint);
+    } catch (Exception e) {
+      log.error("Error in printing patient id card {}", e.getMessage());
+    }
+    return new byte[0];
+  }
+  
   public List<EnumDto> getRegistrationTypeEnumList() {
     return RegistrationTypeEnum.getEnumListWithKeyAndValue().stream()
-      .map(le -> new EnumDto()
-        .setEnumKey(le.getValue0())
-        .setEnumValue(le.getValue1())
-      )
-      .collect(Collectors.toList());
+        .map(le -> new EnumDto()
+            .setEnumKey(le.getValue0())
+            .setEnumValue(le.getValue1())
+        )
+        .collect(Collectors.toList());
   }
-
+  
   public List<EnumDto> getPatientRelationTypeEnumList() {
     return PatientRelationTypeEnum.getEnumListWithKeyAndValue().stream()
-      .map(le -> new EnumDto()
-        .setEnumKey(le.getValue0())
-        .setEnumValue(le.getValue1())
-      )
-      .collect(Collectors.toList());
+        .map(le -> new EnumDto()
+            .setEnumKey(le.getValue0())
+            .setEnumValue(le.getValue1())
+        )
+        .collect(Collectors.toList());
   }
-
+  
   public List<EnumDto> getPatientTypeEnumList() {
     return PatientTypeEnum.getEnumListWithKeyAndValue().stream()
-      .map(le -> new EnumDto()
-        .setEnumKey(le.getValue0())
-        .setEnumValue(le.getValue1())
-      )
-      .collect(Collectors.toList());
+        .map(le -> new EnumDto()
+            .setEnumKey(le.getValue0())
+            .setEnumValue(le.getValue1())
+        )
+        .collect(Collectors.toList());
   }
-
-
+  
+  
+  public PrivilegeStatusRequest privilegeStatus(String patientRegId, PrivilegeStatusRequest privilegeStatusRequest) {
+    
+    
+    PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
+    patientRegInfo.setRejectReason(privilegeStatusRequest.getReason());
+    patientRegInfo.setPrivilegedPatientApproved(privilegeStatusRequest.getStatus());
+    
+    patientRegInfoRepository.save(patientRegInfo);
+    /*final QPatientRegInfo patientRegInfo = QPatientRegInfo.patientRegInfo;
+    JPAQueryFactory jpaQueryFactory = new JPAQueryFactory(entityManager);
+    jpaQueryFactory.update(patientRegInfo)
+        .where(patientRegInfo.patientRegId.eq(patientId))
+        .set(patientRegInfo.privilegedPatientApproved, privilegeStatusRequest.getStatus())
+        .set(patientRegInfo.rejectReason, privilegeStatusRequest.getReason())
+        .execute();*/
+    
+    return privilegeStatusRequest;
+  }
 }

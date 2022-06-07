@@ -57,6 +57,10 @@ public class PatientRegInfoPredicateService {
             orBuilder.or(qPatientRegInfo.bloodGroupName.likeIgnoreCase(searchTerm));
             orBuilder.or(qPatientRegInfo.nationalId.containsIgnoreCase(searchTerm));
             orBuilder.or(qPatientRegInfo.genderName.likeIgnoreCase(searchTerm));
+            orBuilder.or(qPatientRegInfo.registrationTypeEnumKey.stringValue().containsIgnoreCase(searchTerm));
+            orBuilder.or(qPatientRegInfo.registrationTypeEnumValue.containsIgnoreCase(searchTerm));
+            orBuilder.or(qPatientRegInfo.patientTypeEnumKey.stringValue().containsIgnoreCase(searchTerm));
+            orBuilder.or(qPatientRegInfo.patientTypeEnumValue.containsIgnoreCase(searchTerm));
         }
         return builder.and(orBuilder);
     }
