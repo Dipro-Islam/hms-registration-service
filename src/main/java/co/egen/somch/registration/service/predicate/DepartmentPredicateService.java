@@ -20,7 +20,7 @@ public class DepartmentPredicateService {
             builder.or(dept.name.containsIgnoreCase(searchTerm));
             builder.or(dept.departmentHead.containsIgnoreCase(searchTerm));
         }
-        if (! CollectionUtils.isEmpty(departmentSearchDto.getDepartmentIdList()) ) {
+        if (!CollectionUtils.isEmpty(departmentSearchDto.getDepartmentIdList()) ) {
             builder.and(dept.id.in(departmentSearchDto.getDepartmentIdList()));
         }
         builder.and(dept.enabled.eq(true));
