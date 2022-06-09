@@ -102,26 +102,19 @@
 					<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="52" y="203" width="100" height="20" uuid="2c2c7e21-64db-448a-a7bf-db79dfa6149d">
+					<reportElement stretchType="RelativeToTallestObject" x="-1" y="210" width="80" height="20" uuid="2c2c7e21-64db-448a-a7bf-db79dfa6149d">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
-					<textElement textAlignment="Center" verticalAlignment="Middle">
+					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font fontName="Kalpurush" size="12" isBold="true"/>
 					</textElement>
 					<text><![CDATA[রোগীর নাম :]]></text>
 				</staticText>
-				<textField>
-					<reportElement x="5" y="225" width="186" height="20" uuid="d8ecf357-25a7-4208-9abe-13ba4b6913bf">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Center">
-						<font size="14"/>
-					</textElement>
-					<textFieldExpression><![CDATA[$F{patientName}]]></textFieldExpression>
-				</textField>
 				<staticText>
-					<reportElement x="-1" y="251" width="100" height="20" uuid="59223848-ad36-4d86-9786-baed2303247c">
+					<reportElement x="-1" y="235" width="80" height="20" uuid="59223848-ad36-4d86-9786-baed2303247c">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Right" verticalAlignment="Top">
 						<font fontName="Kalpurush" size="12" isBold="true"/>
@@ -129,45 +122,45 @@
 					<text><![CDATA[রোগীর আইডি :]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="100" y="252" width="100" height="20" uuid="c785b8fb-ad63-442b-a296-6898b60f8383"/>
+					<reportElement x="80" y="236" width="120" height="20" uuid="c785b8fb-ad63-442b-a296-6898b60f8383"/>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="-2" y="272" width="100" height="20" uuid="747e91ba-347d-4581-9356-1214b298d268"/>
+					<reportElement x="-2" y="256" width="80" height="20" uuid="747e91ba-347d-4581-9356-1214b298d268"/>
 					<textElement textAlignment="Right" verticalAlignment="Top">
 						<font fontName="Kalpurush" size="12" isBold="true"/>
 					</textElement>
 					<text><![CDATA[রক্তের গ্রুপ :]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="-2" y="292" width="100" height="20" uuid="44457a03-01f3-40f9-aa22-dd00966ca3df"/>
+					<reportElement x="-2" y="276" width="80" height="20" uuid="44457a03-01f3-40f9-aa22-dd00966ca3df"/>
 					<textElement textAlignment="Right" verticalAlignment="Top">
 						<font fontName="Kalpurush" size="12" isBold="true"/>
 					</textElement>
 					<text><![CDATA[লিঙ্গ :]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="-2" y="313" width="100" height="20" uuid="c1d2d5b8-9c81-4fe1-9b77-3474d183cfd3"/>
+					<reportElement x="-2" y="297" width="80" height="20" uuid="c1d2d5b8-9c81-4fe1-9b77-3474d183cfd3"/>
 					<textElement textAlignment="Right" verticalAlignment="Top">
 						<font fontName="Kalpurush" size="12" isBold="true"/>
 					</textElement>
 					<text><![CDATA[জন্ম তারিখ :]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="100" y="272" width="100" height="20" uuid="6ae9f5ff-0c56-4d8d-9277-2aca25c0e856"/>
+					<reportElement x="79" y="256" width="122" height="20" uuid="6ae9f5ff-0c56-4d8d-9277-2aca25c0e856"/>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$F{bloodGroupName}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="100" y="292" width="100" height="20" uuid="d1c1b5b0-f81a-4513-8711-f46915337bfb">
+					<reportElement x="80" y="276" width="120" height="20" uuid="d1c1b5b0-f81a-4513-8711-f46915337bfb">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$F{genderName}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="99" y="313" width="100" height="20" uuid="a264bfab-e205-479b-b3a0-4c3de067fe85"/>
+					<reportElement x="79" y="297" width="120" height="20" uuid="a264bfab-e205-479b-b3a0-4c3de067fe85"/>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$F{dob}]]></textFieldExpression>
 				</textField>
@@ -225,6 +218,16 @@
 					<reportElement x="270" y="192" width="158" height="30" uuid="eff6941f-57a0-4248-ae7b-c68267f4f0d0"/>
 					<textElement textAlignment="Center"/>
 					<textFieldExpression><![CDATA[$P{issueDate}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="79" y="203" width="140" height="35" uuid="60044e11-a63d-4519-9354-306a80427881">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b34dbee4-5488-47e2-8c58-1955bb8d5925"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement verticalAlignment="Middle">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{patientName}]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>
