@@ -289,7 +289,6 @@ public class PatientRegInfoController {
   
   @GetMapping("/download-id-card-laser/{id}")
   public ResponseEntity<?> getPatientIdCardLedger(@PathVariable String id) {
-    System.out.println("download-id-card-laser"+id);
     try {
       String fileName = UUID.randomUUID().toString().concat(".pdf");
       HttpHeaders headers = new HttpHeaders();
