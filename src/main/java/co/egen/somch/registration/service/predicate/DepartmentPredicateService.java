@@ -5,6 +5,7 @@ import co.egen.somch.registration.entity.QDepartment;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.util.CollectionUtils;
 
 public class DepartmentPredicateService {
 
@@ -19,7 +20,7 @@ public class DepartmentPredicateService {
             builder.or(dept.name.containsIgnoreCase(searchTerm));
             builder.or(dept.departmentHead.containsIgnoreCase(searchTerm));
         }
-        if (!departmentSearchDto.getDepartmentIdList().isEmpty()) {
+        if (! CollectionUtils.isEmpty(departmentSearchDto.getDepartmentIdList()) ) {
             builder.and(dept.id.in(departmentSearchDto.getDepartmentIdList()));
         }
         builder.and(dept.enabled.eq(true));
