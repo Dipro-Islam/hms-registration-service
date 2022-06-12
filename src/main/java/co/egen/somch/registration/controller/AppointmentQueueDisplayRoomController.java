@@ -4,6 +4,7 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.controller.request_dto.AppointmentQueueDisplayRoomRequestDto;
 import co.egen.somch.registration.dto.AppointmentQueueDisplayRoomDto;
 import co.egen.somch.registration.service.AppointmentQueueDisplayRoomService;
 import lombok.RequiredArgsConstructor;
@@ -25,11 +26,11 @@ public class AppointmentQueueDisplayRoomController {
 
   @PostMapping()
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<List<AppointmentQueueDisplayRoomDto>>> save(@Valid @RequestBody AppointmentQueueDisplayRoomDto appointmentQueueDisplayRoomDto) {
+  public ResponseEntity<ApiResponse<Boolean>> save(@Valid @RequestBody AppointmentQueueDisplayRoomRequestDto appointmentQueueDisplayRoomRequestDto) {
     try {
       return responseFactory.saveResponse(
           "department save success",
-          appointmentQueueDisplayRoomService.saveAppointmentQueueDisplayRoom(appointmentQueueDisplayRoomDto));
+          appointmentQueueDisplayRoomService.saveAppointmentQueueDisplayRoom(appointmentQueueDisplayRoomRequestDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
