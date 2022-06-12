@@ -46,6 +46,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -58,8 +59,8 @@ public class PatientRegInfoService {
   private final PatientRegInfoRepository patientRegInfoRepository;
   private final PatientRegDocRepository patientRegDocRepository;
   private final EntityValidationService entityValidationService;
-  private final ReportService reportService;
   private final FileService fileService;
+  private Function<String,InputStream> functionInputStream = this.getClass()::getResourceAsStream;
   
   public PatientRegInfoDto savePatientRegInfo(PatientRegInfoDto patientRegInfoDto) {
     //todo distributed lock
@@ -285,8 +286,8 @@ public class PatientRegInfoService {
   
   public byte[] generateRegistrationSlip(String id) throws IOException, JRException {
 
-    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/appointment_slip_bn.jrxml");
-    InputStream bannerLogoFile = this.getClass().getResourceAsStream("/reports/images/somch_logo.png");
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/appointment_slip_bn.jrxml");
+    InputStream bannerLogoFile = functionInputStream.apply("/reports/images/somch_logo.png");
 
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
     Map<String, Object> params = new HashMap<>();
@@ -308,12 +309,12 @@ public class PatientRegInfoService {
   
   public byte[] generatePatientIdCard(String patientRegId) {
 
-    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/patient_id_card.jrxml");
-    InputStream somchLogo = this.getClass().getResourceAsStream("/reports/images/somch_logo.png");
-    InputStream eGenerationLogo = this.getClass().getResourceAsStream("/reports/images/eGeneration.png");
-    InputStream marsLogo = this.getClass().getResourceAsStream("/reports/images/mars.png");
-    InputStream frontImage = this.getClass().getResourceAsStream("/reports/images/health-card-front.png");
-    InputStream backImage = this.getClass().getResourceAsStream("/reports/images/health-card-back.png");
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card.jrxml");
+    InputStream somchLogo = functionInputStream.apply("/reports/images/somch_logo.png");
+    InputStream eGenerationLogo = functionInputStream.apply("/reports/images/eGeneration.png");
+    InputStream marsLogo = functionInputStream.apply("/reports/images/mars.png");
+    InputStream frontImage = functionInputStream.apply("/reports/images/health-card-front.png");
+    InputStream backImage = functionInputStream.apply("/reports/images/health-card-back.png");
 
 
     Map<String, Object> params = new HashMap<>();
@@ -340,12 +341,12 @@ public class PatientRegInfoService {
   public byte[] generatePatientIdCardLedger(String patientRegId) {
 
 
-    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/patient_id_card_ledger_bn.jrxml");
-    InputStream somchLogo = this.getClass().getResourceAsStream("/reports/images/somch_logo.png");
-    InputStream eGenerationLogo = this.getClass().getResourceAsStream("/reports/images/eGeneration.png");
-    InputStream marsLogo = this.getClass().getResourceAsStream("/reports/images/mars.png");
-    InputStream frontImage = this.getClass().getResourceAsStream("/reports/images/health-card-front.png");
-    InputStream backImage = this.getClass().getResourceAsStream("/reports/images/health-card-back.png");
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card_ledger_bn.jrxml");
+    InputStream somchLogo = functionInputStream.apply("/reports/images/somch_logo.png");
+    InputStream eGenerationLogo = functionInputStream.apply("/reports/images/eGeneration.png");
+    InputStream marsLogo = functionInputStream.apply("/reports/images/mars.png");
+    InputStream frontImage = functionInputStream.apply("/reports/images/health-card-front.png");
+    InputStream backImage = functionInputStream.apply("/reports/images/health-card-back.png");
 
     Map<String, Object> params = new HashMap<>();
     try {
@@ -358,9 +359,9 @@ public class PatientRegInfoService {
       params.put("backImage", ImageIO.read(backImage));
       params.put("issueDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy hh:mm a"));
 
-
-      JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
-      JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
+      JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
+              .compileReport(reportFile), params,
+              new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
 
       return JasperExportManager.exportReportToPdf(jasperPrint);
     } catch (Exception e) {
