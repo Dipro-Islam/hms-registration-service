@@ -35,6 +35,12 @@ public class PatientRegInfoPredicateService {
         if (!StringUtils.isEmpty(searchDto.getNid())) {
             builder.and(qPatientRegInfo.nationalId.containsIgnoreCase(searchDto.getNid()));
         }
+        if (!StringUtils.isEmpty(searchDto.getDob())) {
+            builder.and(qPatientRegInfo.dob.stringValue().containsIgnoreCase(searchDto.getDob()));
+        }
+        if (Objects.nonNull(searchDto.getPatientTypeEnumKey())) {
+            builder.and(qPatientRegInfo.patientTypeEnumKey.stringValue().containsIgnoreCase(searchDto.getPatientTypeEnumKey().name()));
+        }
         if (null != searchDto.getPatientRegIdList() && !searchDto.getPatientRegIdList().isEmpty()) {
             builder.and(qPatientRegInfo.patientRegId.in(searchDto.getPatientRegIdList()));
         }
