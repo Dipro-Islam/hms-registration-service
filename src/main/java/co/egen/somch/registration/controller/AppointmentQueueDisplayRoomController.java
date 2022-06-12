@@ -10,10 +10,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @RestController
@@ -21,23 +20,39 @@ import java.util.List;
 @Slf4j
 @RequiredArgsConstructor
 public class AppointmentQueueDisplayRoomController {
-    private final ApiResponseEntityFactory responseFactory;
-    private final AppointmentQueueDisplayRoomService appointmentQueueDisplayRoomService;
+  private final ApiResponseEntityFactory responseFactory;
+  private final AppointmentQueueDisplayRoomService appointmentQueueDisplayRoomService;
 
-    @GetMapping("/getQueueDisplayWithDepartment")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<AppointmentQueueDisplayRoomDto>>> getQueueDisplayWithDepartment(){
-        try {
-            return responseFactory.getResponse(appointmentQueueDisplayRoomService.getDisplayRoomWithDepartment());
-        }catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+  @PostMapping()
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<List<AppointmentQueueDisplayRoomDto>>> save(@Valid @RequestBody AppointmentQueueDisplayRoomDto appointmentQueueDisplayRoomDto) {
+    try {
+      return responseFactory.saveResponse(
+          "department save success",
+          appointmentQueueDisplayRoomService.saveAppointmentQueueDisplayRoom(appointmentQueueDisplayRoomDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in department {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
     }
+  }
 
+  @GetMapping("/getQueueDisplayWithDepartment")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<List<AppointmentQueueDisplayRoomDto>>> getQueueDisplayWithDepartment() {
+    try {
+      return responseFactory.getResponse(appointmentQueueDisplayRoomService.getDisplayRoomWithDepartment());
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      log.error("", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
 
 
 }

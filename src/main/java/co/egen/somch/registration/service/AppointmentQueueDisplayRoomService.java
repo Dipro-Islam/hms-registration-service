@@ -1,11 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.registration.dto.AppointmentQueueDisplayRoomDto;
-import co.egen.somch.registration.entity.Department;
-import co.egen.somch.registration.entity.QDepartmentRoom;
-import co.egen.somch.registration.entity.QLookupDetail;
-import co.egen.somch.registration.entity.QQueueDisplayRoom;
-import co.egen.somch.registration.entity.QRoom;
+import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.AppointmentQueueDisplayRoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -15,6 +11,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -26,6 +23,10 @@ public class AppointmentQueueDisplayRoomService {
     private final EntityValidationService entityValidationService;
     private final ModelMapper modelMapper;
 
+    public List<AppointmentQueueDisplayRoomDto> saveAppointmentQueueDisplayRoom(AppointmentQueueDisplayRoomDto appointmentQueueDisplayRoomDto) {
+        List<AppointmentQueueDisplayRoom> appointmentQueueDisplayRoomList = new ArrayList<>();
+        appointmentQueueDisplayRoomRepository.
+    }
 
     public List<AppointmentQueueDisplayRoomDto> getDisplayRoomWithDepartment(){
         final QLookupDetail qLookupDetail = QLookupDetail.lookupDetail;
@@ -47,6 +48,7 @@ public class AppointmentQueueDisplayRoomService {
 
         return null;
     }
+
 
 
 }
