@@ -4,7 +4,7 @@ import co.egen.somch.registration.dto.AppointmentQueueDisplayRoomDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.QDepartmentRoom;
 import co.egen.somch.registration.entity.QLookupDetail;
-import co.egen.somch.registration.entity.QQueueDisplayRoom;
+import co.egen.somch.registration.entity.QAppointmentQueueDisplayRoom;
 import co.egen.somch.registration.entity.QRoom;
 import co.egen.somch.registration.repository.AppointmentQueueDisplayRoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
@@ -29,7 +29,7 @@ public class AppointmentQueueDisplayRoomService {
 
     public List<AppointmentQueueDisplayRoomDto> getDisplayRoomWithDepartment(){
         final QLookupDetail qLookupDetail = QLookupDetail.lookupDetail;
-        final QQueueDisplayRoom qQueueDisplayRoom = QQueueDisplayRoom.queueDisplayRoom;
+        final QAppointmentQueueDisplayRoom qAppointmentQueueDisplayRoom = QAppointmentQueueDisplayRoom.appointmentQueueDisplayRoom;
         final QRoom qRoom = QRoom.room;
         final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
         final JPAQuery<Department> query = new JPAQuery<>(entityManager);
@@ -40,8 +40,8 @@ public class AppointmentQueueDisplayRoomService {
         //ld1, tv1, r3, room103, d1 , dept1
 
         //todo make a projection by QQueueDisplayRoom
-        var departmentList = query.from(qQueueDisplayRoom)
-                .leftJoin(qQueueDisplayRoom.room, qRoom)
+        var departmentList = query.from(qAppointmentQueueDisplayRoom)
+                .leftJoin(qAppointmentQueueDisplayRoom.room, qRoom)
 
                 .fetch();
 
