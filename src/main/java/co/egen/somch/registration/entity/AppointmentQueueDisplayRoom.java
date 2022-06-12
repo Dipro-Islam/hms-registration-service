@@ -8,12 +8,12 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "reg_queue_display_room")
+@Table(name = "reg_appointment_queue_display_room")
 @Getter
 @Setter
 @NoArgsConstructor
 @Accessors(chain = true)
-public class QueueDisplayRoom {
+public class AppointmentQueueDisplayRoom {
 	
 	@Id
 	@GeneratedValue(generator = "uuid")

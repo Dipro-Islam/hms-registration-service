@@ -9,7 +9,7 @@ import lombok.experimental.Accessors;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class QueueDisplayRoomDto {
+public class AppointmentQueueDisplayRoomDto {
     private String id;
     private RoomDto room;
     private String roomId;

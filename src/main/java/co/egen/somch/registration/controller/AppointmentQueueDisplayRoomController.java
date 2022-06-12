@@ -4,8 +4,8 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.dto.QueueDisplayRoomDto;
-import co.egen.somch.registration.service.QueueDisplayRoomService;
+import co.egen.somch.registration.dto.AppointmentQueueDisplayRoomDto;
+import co.egen.somch.registration.service.AppointmentQueueDisplayRoomService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -20,15 +20,15 @@ import java.util.List;
 @RequestMapping(path = "/queue-display-room", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
-public class QueueDisplayRoomController {
+public class AppointmentQueueDisplayRoomController {
     private final ApiResponseEntityFactory responseFactory;
-    private final QueueDisplayRoomService queueDisplayRoomService;
+    private final AppointmentQueueDisplayRoomService appointmentQueueDisplayRoomService;
 
     @GetMapping("/getQueueDisplayWithDepartment")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<QueueDisplayRoomDto>>> getQueueDisplayWithDepartment(){
+    public ResponseEntity<ApiResponse<List<AppointmentQueueDisplayRoomDto>>> getQueueDisplayWithDepartment(){
         try {
-            return responseFactory.getResponse(queueDisplayRoomService.getDisplayRoomWithDepartment());
+            return responseFactory.getResponse(appointmentQueueDisplayRoomService.getDisplayRoomWithDepartment());
         }catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
