@@ -7,6 +7,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
+import co.egen.somch.registration.controller.request_dto.PatientRegInfoReportDto;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.dto.EnumDto;
@@ -46,7 +47,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -61,7 +64,7 @@ public class PatientRegInfoService {
   private final EntityValidationService entityValidationService;
   private final FileService fileService;
   private Function<String,InputStream> functionInputStream = this.getClass()::getResourceAsStream;
-  
+
   public PatientRegInfoDto savePatientRegInfo(PatientRegInfoDto patientRegInfoDto) {
     //todo distributed lock
     synchronized (this) {
@@ -327,8 +330,8 @@ public class PatientRegInfoService {
       params.put("backImage", ImageIO.read(backImage));
       params.put("issueDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy hh:mm a"));
 
-      JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
-      JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
+      JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
+              new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
 
       return JasperExportManager.exportReportToPdf(jasperPrint);
     } catch (Exception e) {
@@ -359,9 +362,17 @@ public class PatientRegInfoService {
       params.put("backImage", ImageIO.read(backImage));
       params.put("issueDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy hh:mm a"));
 
+      var patientRegInfoReportDto = PatientRegInfoReportDto.builder()
+              .patientRegId(patientRegInfo.getPatientRegId())
+              .patientName(patientRegInfo.getPatientName())
+              .bloodGroupName(patientRegInfo.getBloodGroupName())
+              .genderName(patientRegInfo.getGenderName())
+              .dob(patientRegInfo.getDob()!=null ? DateUtility.getStringFromDate(patientRegInfo.getDob(), "dd/MM/yyyy"): "")
+              .build();
+
       JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
               .compileReport(reportFile), params,
-              new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
+              new JRBeanCollectionDataSource(Collections.singleton(patientRegInfoReportDto)));
 
       return JasperExportManager.exportReportToPdf(jasperPrint);
     } catch (Exception e) {

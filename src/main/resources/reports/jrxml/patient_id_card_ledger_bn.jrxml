@@ -20,7 +20,7 @@
 	<field name="patientRegId" class="java.lang.String"/>
 	<field name="bloodGroupName" class="java.lang.String"/>
 	<field name="genderName" class="java.lang.String"/>
-	<field name="dob" class="java.time.LocalDate"/>
+	<field name="dob" class="java.lang.String"/>
 	<background>
 		<band height="270"/>
 	</background>
