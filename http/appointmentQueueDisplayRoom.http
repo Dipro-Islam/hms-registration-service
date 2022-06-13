@@ -14,7 +14,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "lookupDetailId": "339c5431-1ebc-45b8-8a4b-c2c71f0d53b9"
+  "lookupEnumKey": "APPOINTMENT_QUEUE_DISPLAY"
 }
 
 
