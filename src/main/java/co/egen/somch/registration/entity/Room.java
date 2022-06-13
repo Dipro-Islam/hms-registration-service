@@ -57,6 +57,9 @@ public class Room extends Auditable {
   @OneToMany(mappedBy = "room", fetch = FetchType.LAZY)
   private List<DepartmentRoom> departmentRoomList;
 
+  @OneToMany(mappedBy = "room", fetch = FetchType.LAZY)
+  private List<AppointmentQueueDisplayRoom> appointmentQueueDisplayRoomList;
+
   public Room(String id) {
     this.id = id;
   }

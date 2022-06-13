@@ -1,52 +1,63 @@
 package co.egen.somch.registration.service;
 
-import co.egen.somch.registration.dto.AppointmentQueueDisplayRoomDto;
-import co.egen.somch.registration.entity.Department;
-import co.egen.somch.registration.entity.QDepartmentRoom;
-import co.egen.somch.registration.entity.QLookupDetail;
-import co.egen.somch.registration.entity.QAppointmentQueueDisplayRoom;
-import co.egen.somch.registration.entity.QRoom;
+import co.egen.somch.registration.controller.request_dto.AppointmentQueueDisplayRoomRequestDto;
+import co.egen.somch.registration.controller.request_dto.AppointmentQueueDisplayRoomRequestSearchDto;
+import co.egen.somch.registration.dto.projection.AppointmentQueueDisplayRoomProjection;
+import co.egen.somch.registration.dto.projection.QAppointmentQueueDisplayRoomProjection;
+import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.AppointmentQueueDisplayRoomRepository;
-import co.egen.somch.registration.service.common.EntityValidationService;
+import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
+import static co.egen.somch.registration.service.predicate.AppointmentQueueDisplayRoomPredicateService.appointmentQueueDisplayRoomPredicateSearch;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class AppointmentQueueDisplayRoomService {
-    private final EntityManager entityManager;
-    private final AppointmentQueueDisplayRoomRepository appointmentQueueDisplayRoomRepository;
-    private final EntityValidationService entityValidationService;
-    private final ModelMapper modelMapper;
+  private final EntityManager entityManager;
+  private final AppointmentQueueDisplayRoomRepository appointmentQueueDisplayRoomRepository;
 
+  public Boolean saveAppointmentQueueDisplayRoom(AppointmentQueueDisplayRoomRequestDto appointmentQueueDisplayRoomRequestDto) {
 
-    public List<AppointmentQueueDisplayRoomDto> getDisplayRoomWithDepartment(){
-        final QLookupDetail qLookupDetail = QLookupDetail.lookupDetail;
-        final QAppointmentQueueDisplayRoom qAppointmentQueueDisplayRoom = QAppointmentQueueDisplayRoom.appointmentQueueDisplayRoom;
-        final QRoom qRoom = QRoom.room;
-        final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
-        final JPAQuery<Department> query = new JPAQuery<>(entityManager);
+    List<AppointmentQueueDisplayRoom> appointmentQueueDisplayRoomList = appointmentQueueDisplayRoomRequestDto.getRoomIdList().stream()
+        .map(id -> new AppointmentQueueDisplayRoom()
+            .setRoom(new Room(id))
+            .setLookupDetail(new LookupDetail(appointmentQueueDisplayRoomRequestDto.getLookupDetailId())))
+        .collect(Collectors.toList());
 
+    List<AppointmentQueueDisplayRoom> saveAppointmentQueueDisplayRoomList = appointmentQueueDisplayRoomRepository.saveAll(appointmentQueueDisplayRoomList);
+    return Objects.nonNull(saveAppointmentQueueDisplayRoomList) && !saveAppointmentQueueDisplayRoomList.isEmpty();
+  }
 
-        //ld1, tv1, r1, room101, d1 , dept1
-        //ld1, tv1, r2, room102, d1 , dept1
-        //ld1, tv1, r3, room103, d1 , dept1
+  public List<AppointmentQueueDisplayRoomProjection> getDisplayRoomWithDepartment(AppointmentQueueDisplayRoomRequestSearchDto searchDto) {
+    Predicate predicate = appointmentQueueDisplayRoomPredicateSearch(searchDto);
+    final QLookupDetail ld = QLookupDetail.lookupDetail;
+    final QAppointmentQueueDisplayRoom aqdr = QAppointmentQueueDisplayRoom.appointmentQueueDisplayRoom;
+    final QRoom r = new QRoom("room");
+    final QDepartment d = new QDepartment("aRoom");
+    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
+    final JPAQuery<AppointmentQueueDisplayRoomProjection> query = new JPAQuery<>(entityManager);
 
-        //todo make a projection by QQueueDisplayRoom
-        var departmentList = query.from(qAppointmentQueueDisplayRoom)
-                .leftJoin(qAppointmentQueueDisplayRoom.room, qRoom)
+    query.from(ld)
+        .leftJoin(ld.appointmentQueueDisplayRoomList, aqdr)
+        .leftJoin(aqdr.room, r)
+        .leftJoin(r.departmentRoomList, dr)
+        .leftJoin(dr.department, d)
+        .where(predicate)
+        .where(r.enabled.eq(true))
+        .where(d.enabled.eq(true));
 
-                .fetch();
-
-        return null;
-    }
-
-
+    return query
+        .select(new QAppointmentQueueDisplayRoomProjection(aqdr.id, d.id, d.name, r.id, r.name, ld.id, ld.name, ld.lookupEnumKey, ld.lookupEnumValue))
+        .fetch();
+  }
 }

@@ -57,4 +57,10 @@ public class LookupDetail extends Auditable {
   @OneToMany(mappedBy = "lookupDetailMany", fetch = FetchType.LAZY)
   private List<LookupDetailRelation> lookupDetailRelationListMany;
 
+  @OneToMany(mappedBy = "lookupDetail", fetch = FetchType.LAZY)
+  private List<AppointmentQueueDisplayRoom> appointmentQueueDisplayRoomList;
+
+  public LookupDetail(String id) {
+    this.id = id;
+  }
 }

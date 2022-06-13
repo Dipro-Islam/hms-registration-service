@@ -7,6 +7,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
+import co.egen.somch.registration.controller.request_dto.PatientRegInfoReportDto;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.dto.EnumDto;
@@ -46,7 +47,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -61,7 +64,7 @@ public class PatientRegInfoService {
   private final EntityValidationService entityValidationService;
   private final FileService fileService;
   private Function<String,InputStream> functionInputStream = this.getClass()::getResourceAsStream;
-  
+
   public PatientRegInfoDto savePatientRegInfo(PatientRegInfoDto patientRegInfoDto) {
     //todo distributed lock
     synchronized (this) {
@@ -94,8 +97,25 @@ public class PatientRegInfoService {
     newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
     PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
     
-    //getAllPatientRegDocDtoList();
-    deletePatientRegDocThoseAreNotInDtoList(patientRegInfoDto.getId(), patientRegInfoDto.getPatientRegDocDtoList());
+    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
+    final JPAQuery<PatientRegDoc> query = new JPAQuery<>(entityManager);
+    
+    var patientRegDocIdListFromDb= query.from(qPatientRegDoc)
+        .where(qPatientRegDoc.patientRegInfoId.eq(patientRegInfo.getId()))
+        .fetch()
+        .stream()
+        .map(e-> e.getId())
+        .collect(Collectors.toList());
+    
+    var patientRegDocIdListFromDto= patientRegInfoDto.getPatientRegDocDtoList()
+        .stream().map(e-> e.getId()).collect(Collectors.toList());
+    
+    for(String patientRegDocIdFromDb : patientRegDocIdListFromDb){
+      if(!patientRegDocIdListFromDto.contains(patientRegDocIdFromDb)){
+        patientRegInfoRepository.deleteById(patientRegDocIdFromDb);
+        //todo also delete from file service
+      }
+    }
     
     List<PatientRegDocDto> patientRegDocDtoList=new ArrayList<>();
     if(patientRegInfoDto.getPatientRegDocDtoList().size()>0){
@@ -120,33 +140,6 @@ public class PatientRegInfoService {
     t3.setPatientRegDocDtoList(patientRegDocDtoList);
     return t3;
   }
-  
-  private void deletePatientRegDocThoseAreNotInDtoList(String patientRegInfoId, List<PatientRegDocDto> patientRegDocDtoList) {
-    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
-    final JPAQuery<PatientRegDoc> query = new JPAQuery<>(entityManager);
-    
-    List<PatientRegDoc> patientRegDocList = query
-        .from(qPatientRegDoc)
-        .where(qPatientRegDoc.id.eq(patientRegInfoId))
-        .fetch();
-    
-    //if doc id list from db is not in dto list , then delete id form db
-    for(PatientRegDoc patientRegDoc: patientRegDocList){
-      if(!isInList(patientRegDoc.getId(), patientRegDocDtoList)){
-        this.patientRegDocRepository.deleteById(patientRegDoc.getId());
-      }
-    }
-  }
-  
-  public Boolean isInList(String patientRegDocId , List<PatientRegDocDto> patientRegDocDtoList) {
-    for(PatientRegDocDto patientRegDocDto : patientRegDocDtoList){
-      if(patientRegDocId.equals(patientRegDocDto.getId())){
-        return true;
-      }
-    }
-    return false;
-  }
-  
   
   public String patientRegIdGenerator() {
     //todo: need to implement distributed lock
@@ -295,10 +288,10 @@ public class PatientRegInfoService {
   
   
   public byte[] generateRegistrationSlip(String id) throws IOException, JRException {
-    
+
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/appointment_slip_bn.jrxml");
     InputStream bannerLogoFile = functionInputStream.apply("/reports/images/somch_logo.png");
-    
+
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
     Map<String, Object> params = new HashMap<>();
     params.put("registrationNo", patientRegInfo.getPatientRegId());
@@ -307,26 +300,26 @@ public class PatientRegInfoService {
     params.put("dob", "" + patientRegInfo.getDob());
     params.put("phoneNo", patientRegInfo.getPhoneNumber());
     params.put("preparedAt", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy, hh:mm a"));
-    
+
     params.put("logo", ImageIO.read(bannerLogoFile));
-    
+
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
     JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JREmptyDataSource());
-    
-    
+
+
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
   
   public byte[] generatePatientIdCard(String patientRegId) {
-    
+
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card.jrxml");
     InputStream somchLogo = functionInputStream.apply("/reports/images/somch_logo.png");
     InputStream eGenerationLogo = functionInputStream.apply("/reports/images/eGeneration.png");
     InputStream marsLogo = functionInputStream.apply("/reports/images/mars.png");
     InputStream frontImage = functionInputStream.apply("/reports/images/health-card-front.png");
     InputStream backImage = functionInputStream.apply("/reports/images/health-card-back.png");
-    
-    
+
+
     Map<String, Object> params = new HashMap<>();
     try {
       PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
@@ -336,10 +329,10 @@ public class PatientRegInfoService {
       params.put("frontImage", ImageIO.read(frontImage));
       params.put("backImage", ImageIO.read(backImage));
       params.put("issueDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy hh:mm a"));
-      
-      JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
-      JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, params, new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
-      
+
+      JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
+              new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
+
       return JasperExportManager.exportReportToPdf(jasperPrint);
     } catch (Exception e) {
       log.error("Error in printing patient id card {}", e.getMessage());
@@ -349,29 +342,38 @@ public class PatientRegInfoService {
   
   
   public byte[] generatePatientIdCardLedger(String patientRegId) {
-    
+
+
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card_ledger_bn.jrxml");
     InputStream somchLogo = functionInputStream.apply("/reports/images/somch_logo.png");
     InputStream eGenerationLogo = functionInputStream.apply("/reports/images/eGeneration.png");
     InputStream marsLogo = functionInputStream.apply("/reports/images/mars.png");
     InputStream frontImage = functionInputStream.apply("/reports/images/health-card-front.png");
     InputStream backImage = functionInputStream.apply("/reports/images/health-card-back.png");
-    
+
     Map<String, Object> params = new HashMap<>();
     try {
       PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
-      
+
       params.put("somchLogo", ImageIO.read(somchLogo));
       params.put("eGenerationLogo", ImageIO.read(eGenerationLogo));
       params.put("marsLogo", ImageIO.read(marsLogo));
       params.put("frontImage", ImageIO.read(frontImage));
       params.put("backImage", ImageIO.read(backImage));
       params.put("issueDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy hh:mm a"));
-      
+
+      var patientRegInfoReportDto = PatientRegInfoReportDto.builder()
+              .patientRegId(patientRegInfo.getPatientRegId())
+              .patientName(patientRegInfo.getPatientName())
+              .bloodGroupName(patientRegInfo.getBloodGroupName())
+              .genderName(patientRegInfo.getGenderName())
+              .dob(patientRegInfo.getDob()!=null ? DateUtility.getStringFromDate(patientRegInfo.getDob(), "dd/MM/yyyy"): "")
+              .build();
+
       JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
-                                                                 .compileReport(reportFile), params,
-                                                             new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
-      
+              .compileReport(reportFile), params,
+              new JRBeanCollectionDataSource(Collections.singleton(patientRegInfoReportDto)));
+
       return JasperExportManager.exportReportToPdf(jasperPrint);
     } catch (Exception e) {
       log.error("Error in printing patient id card {}", e.getMessage());
@@ -406,7 +408,10 @@ public class PatientRegInfoService {
         .collect(Collectors.toList());
   }
   
+  
   public PrivilegeStatusRequest privilegeStatus(String patientRegId, PrivilegeStatusRequest privilegeStatusRequest) {
+    
+    
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
     patientRegInfo.setRejectReason(privilegeStatusRequest.getReason());
     patientRegInfo.setPrivilegedPatientApproved(privilegeStatusRequest.getStatus());
