@@ -59,7 +59,7 @@ public class PatientRegInfoController {
       @PathVariable String id,
       @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
     try {
-      patientRegInfoService.updateRegistration(id, patientRegInfoDto);
+      //patientRegInfoService.updateRegistration(id, patientRegInfoDto);
       return responseFactory.updateResponse(
           "updated successfully",
           patientRegInfoService.updateRegistration(id, patientRegInfoDto));
