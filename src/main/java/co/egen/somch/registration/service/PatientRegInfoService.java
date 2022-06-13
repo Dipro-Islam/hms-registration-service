@@ -96,27 +96,9 @@ public class PatientRegInfoService {
     newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
     newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
     PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
-    
-    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
-    final JPAQuery<PatientRegDoc> query = new JPAQuery<>(entityManager);
-    
-    var patientRegDocIdListFromDb= query.from(qPatientRegDoc)
-        .where(qPatientRegDoc.patientRegInfoId.eq(patientRegInfo.getId()))
-        .fetch()
-        .stream()
-        .map(e-> e.getId())
-        .collect(Collectors.toList());
-    
-    var patientRegDocIdListFromDto= patientRegInfoDto.getPatientRegDocDtoList()
-        .stream().map(e-> e.getId()).collect(Collectors.toList());
-    
-    for(String patientRegDocIdFromDb : patientRegDocIdListFromDb){
-      if(!patientRegDocIdListFromDto.contains(patientRegDocIdFromDb)){
-        patientRegInfoRepository.deleteById(patientRegDocIdFromDb);
-        //todo also delete from file service
-      }
-    }
-    
+  
+    this.deletePatientRegDocThoseAreNotInDtoList(patientRegInfoDto.getId(), patientRegInfoDto.getPatientRegDocDtoList());
+  
     List<PatientRegDocDto> patientRegDocDtoList=new ArrayList<>();
     if(patientRegInfoDto.getPatientRegDocDtoList().size()>0){
       for(PatientRegDocDto patientRegDocDto:patientRegInfoDto.getPatientRegDocDtoList()){
@@ -140,6 +122,34 @@ public class PatientRegInfoService {
     t3.setPatientRegDocDtoList(patientRegDocDtoList);
     return t3;
   }
+  
+  
+  private void deletePatientRegDocThoseAreNotInDtoList(String patientRegInfoId, List<PatientRegDocDto> patientRegDocDtoList) {
+    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
+    final JPAQuery<PatientRegDoc> query = new JPAQuery<>(entityManager);
+    
+    List<PatientRegDoc> patientRegDocList = query
+        .from(qPatientRegDoc)
+        .where(qPatientRegDoc.patientRegInfoId.eq(patientRegInfoId))
+        .fetch();
+    
+    //if doc id list from db is not in dto list , then delete id form db
+    for(PatientRegDoc patientRegDoc: patientRegDocList){
+      if(!isInList(patientRegDoc.getId(), patientRegDocDtoList)){
+        this.patientRegDocRepository.deleteById(patientRegDoc.getId());
+      }
+    }
+  }
+  
+  public Boolean isInList(String patientRegDocId , List<PatientRegDocDto> patientRegDocDtoList) {
+    for(PatientRegDocDto patientRegDocDto : patientRegDocDtoList){
+      if(patientRegDocId.equals(patientRegDocDto.getId())){
+        return true;
+      }
+    }
+    return false;
+  }
+  
   
   public String patientRegIdGenerator() {
     //todo: need to implement distributed lock
