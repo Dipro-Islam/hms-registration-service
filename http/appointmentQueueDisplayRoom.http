@@ -1,4 +1,4 @@
-### Get AppointmentQueueDisplayRoom
+### Post AppointmentQueueDisplayRoom
 POST http://localhost:9009/registration-service/api/v1/registration/queue-display-room
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -7,3 +7,14 @@ Authorization: Bearer {{access_token}}
   "lookupDetailId": "339c5431-1ebc-45b8-8a4b-c2c71f0d53b9",
   "roomIdList":["5dcf2f94-55fb-4d9e-ba49-204bdc08ddbf","960e4996-1139-4575-a4e0-e02b82e6dc77"]
 }
+
+### Post AppointmentQueueDisplayRoom
+POST http://localhost:9009/registration-service/api/v1/registration/queue-display-room/getQueueDisplayWithDepartment
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "lookupDetailId": "339c5431-1ebc-45b8-8a4b-c2c71f0d53b9"
+}
+
+

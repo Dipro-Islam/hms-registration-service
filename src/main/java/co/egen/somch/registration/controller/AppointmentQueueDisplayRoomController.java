@@ -5,7 +5,8 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.AppointmentQueueDisplayRoomRequestDto;
-import co.egen.somch.registration.dto.AppointmentQueueDisplayRoomDto;
+import co.egen.somch.registration.controller.request_dto.AppointmentQueueDisplayRoomRequestSearchDto;
+import co.egen.somch.registration.dto.projection.AppointmentQueueDisplayRoomProjection;
 import co.egen.somch.registration.service.AppointmentQueueDisplayRoomService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -41,11 +42,11 @@ public class AppointmentQueueDisplayRoomController {
     }
   }
 
-  @GetMapping("/getQueueDisplayWithDepartment")
+  @PostMapping("/getQueueDisplayWithDepartment")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<List<AppointmentQueueDisplayRoomDto>>> getQueueDisplayWithDepartment() {
+  public ResponseEntity<ApiResponse<List<AppointmentQueueDisplayRoomProjection>>> getQueueDisplayWithDepartment(@RequestBody AppointmentQueueDisplayRoomRequestSearchDto searchDto) {
     try {
-      return responseFactory.getResponse(appointmentQueueDisplayRoomService.getDisplayRoomWithDepartment());
+      return responseFactory.getResponse(appointmentQueueDisplayRoomService.getDisplayRoomWithDepartment(searchDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
