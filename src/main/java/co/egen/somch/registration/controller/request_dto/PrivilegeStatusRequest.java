@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class PrivilegeStatusRequest {
 	
-	private Boolean status;
-	private String reason;
+	private String status;
+	private String rejectReason;
+	private String approveReason;
 }

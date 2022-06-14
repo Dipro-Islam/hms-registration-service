@@ -206,6 +206,9 @@ public class PatientRegInfo extends Auditable {
   @Column(name = "reject_reason")
   private String rejectReason;
   
+  @Column(name = "approve_reason")
+  private String approveReason;
+  
   @Column(name = "privileged_patient_approved")
   private Boolean privilegedPatientApproved;
 

@@ -75,5 +75,7 @@ public class PatientRegInfoBasicDto {
   private String patientRelationTypeEnumValue;
 
   private String rejectReason;
+  private String approveReason;
+  
   private Boolean privilegedPatientApproved;
 }
