@@ -20,10 +20,12 @@ import co.egen.somch.registration.entity.QPatientRegInfo;
 import co.egen.somch.registration.enums.PatientRelationTypeEnum;
 import co.egen.somch.registration.enums.PatientTypeEnum;
 import co.egen.somch.registration.enums.RegistrationTypeEnum;
+import co.egen.somch.registration.enums.ReportResourceEnum;
 import co.egen.somch.registration.proxy.file_service.FileService;
 import co.egen.somch.registration.repository.PatientRegDocRepository;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
+import co.egen.somch.registration.service.common.ReportResourceService;
 import co.egen.somch.registration.service.predicate.PatientRegInfoPredicateService;
 import co.egen.somch.registration.service.transform.PatientRegDocTransformService;
 import co.egen.somch.registration.service.transform.PatientRegInfoTransformService;
@@ -63,6 +65,7 @@ public class PatientRegInfoService {
   private final PatientRegDocRepository patientRegDocRepository;
   private final EntityValidationService entityValidationService;
   private final FileService fileService;
+  private final ReportResourceService reportResourceService;
   private Function<String,InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
   public PatientRegInfoDto savePatientRegInfo(PatientRegInfoDto patientRegInfoDto) {
@@ -321,24 +324,18 @@ public class PatientRegInfoService {
   }
   
   public byte[] generatePatientIdCard(String patientRegId) {
-
-    InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card.jrxml");
-    InputStream somchLogo = functionInputStream.apply("/reports/images/somch_logo.png");
-    InputStream eGenerationLogo = functionInputStream.apply("/reports/images/eGeneration.png");
-    InputStream marsLogo = functionInputStream.apply("/reports/images/mars.png");
-    InputStream frontImage = functionInputStream.apply("/reports/images/health-card-front.png");
-    InputStream backImage = functionInputStream.apply("/reports/images/health-card-back.png");
-
-
-    Map<String, Object> params = new HashMap<>();
     try {
+      InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card.jrxml");
+
       PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
-      params.put("somchLogo", ImageIO.read(somchLogo));
-      params.put("eGenerationLogo", ImageIO.read(eGenerationLogo));
-      params.put("marsLogo", ImageIO.read(marsLogo));
-      params.put("frontImage", ImageIO.read(frontImage));
-      params.put("backImage", ImageIO.read(backImage));
-      params.put("issueDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy hh:mm a"));
+
+      var params = new HashMap<String, Object>();
+      params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+      params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+      params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+      params.put("frontImage", reportResourceService.getResource(ReportResourceEnum.FRONT_IMAGE));
+      params.put("backImage", reportResourceService.getResource(ReportResourceEnum.BACK_IMAGE));
+      params.put("issueDate", reportResourceService.getIssueDate());
 
       JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
               new JRBeanCollectionDataSource(Collections.singleton(patientRegInfo)));
@@ -352,25 +349,20 @@ public class PatientRegInfoService {
   
   
   public byte[] generatePatientIdCardLedger(String patientRegId) {
-
-
-    InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card_ledger_bn.jrxml");
-    InputStream somchLogo = functionInputStream.apply("/reports/images/somch_logo.png");
-    InputStream eGenerationLogo = functionInputStream.apply("/reports/images/eGeneration.png");
-    InputStream marsLogo = functionInputStream.apply("/reports/images/mars.png");
-    InputStream frontImage = functionInputStream.apply("/reports/images/health-card-front.png");
-    InputStream backImage = functionInputStream.apply("/reports/images/health-card-back.png");
-
-    Map<String, Object> params = new HashMap<>();
     try {
+      InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card_ledger_bn.jrxml");
+
       PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
 
-      params.put("somchLogo", ImageIO.read(somchLogo));
-      params.put("eGenerationLogo", ImageIO.read(eGenerationLogo));
-      params.put("marsLogo", ImageIO.read(marsLogo));
-      params.put("frontImage", ImageIO.read(frontImage));
-      params.put("backImage", ImageIO.read(backImage));
-      params.put("issueDate", DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd-MM-yyyy hh:mm a"));
+      var params = new HashMap<String, Object>();
+      params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+      params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+      params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+      params.put("frontImage", reportResourceService.getResource(ReportResourceEnum.FRONT_IMAGE));
+      params.put("backImage", reportResourceService.getResource(ReportResourceEnum.BACK_IMAGE));
+      params.put("bccLogo", reportResourceService.getResource(ReportResourceEnum.BCC_LOGO));
+      params.put("sustLogo", reportResourceService.getResource(ReportResourceEnum.SUST_LOGO));
+      params.put("issueDate", reportResourceService.getIssueDate());
 
       var patientRegInfoReportDto = PatientRegInfoReportDto.builder()
               .patientRegId(patientRegInfo.getPatientRegId())
