@@ -4,7 +4,8 @@ import co.egen.somch.registration.controller.request_dto.AppointmentQueueDisplay
 import co.egen.somch.registration.entity.QLookupDetail;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
-import org.apache.commons.lang3.StringUtils;
+
+import java.util.Objects;
 
 public class AppointmentQueueDisplayRoomPredicateService {
   private final static QLookupDetail ld = QLookupDetail.lookupDetail;
@@ -12,8 +13,8 @@ public class AppointmentQueueDisplayRoomPredicateService {
   public static Predicate appointmentQueueDisplayRoomPredicateSearch(AppointmentQueueDisplayRoomRequestSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
-    if (!StringUtils.isEmpty(searchDto.getLookupDetailId())) {
-      builder.and(ld.id.eq(searchDto.getLookupDetailId()));
+    if (Objects.nonNull(searchDto.getLookupEnumKey())) {
+      builder.and(ld.lookupEnumKey.eq(searchDto.getLookupEnumKey()));
     }
 
     builder.and(ld.enabled.eq(true));
