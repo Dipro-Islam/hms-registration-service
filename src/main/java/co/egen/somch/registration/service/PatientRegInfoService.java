@@ -275,7 +275,7 @@ public class PatientRegInfoService {
     Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
     Pageable pageable = PageRequest.of(
         searchDto.getPage(), searchDto.getSize(),
-        Sort.by("registrationDate").descending());
+        Sort.by("patientRegId").ascending());
     
     Page<PatientRegInfo> resultPageList = patientRegInfoRepository.findAll(predicate, pageable);
     var resultList = resultPageList.getContent().stream()
