@@ -255,7 +255,7 @@
 					<textElement textAlignment="Left">
 						<font fontName="Kalpurush"/>
 					</textElement>
-					<text><![CDATA[সৌজণ্যে :]]></text>
+					<text><![CDATA[সৌজন্যে :]]></text>
 				</staticText>
 				<image hAlign="Center" vAlign="Middle">
 					<reportElement x="44" y="341" width="30" height="15" uuid="6d3a455e-47f2-48b8-88f3-2f35d5be8343">
