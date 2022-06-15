@@ -4,7 +4,6 @@ import co.egen.somch.common.dto.file_service.FileInfoDto;
 import co.egen.somch.common.enums.file_service.FileCategoryEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
-import co.egen.somch.common.service.ReportService;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.registration.controller.request_dto.PatientRegInfoReportDto;
@@ -49,9 +48,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.function.BiFunction;
 import java.util.function.Function;
-import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -249,7 +246,7 @@ public class PatientRegInfoService {
   
   public PatientRegInfoDto getOnePatientRegInfo(PatientRegistrationSearchDto searchDto) {
     if (StringUtils.isEmpty(searchDto.getPatientRegId()) && StringUtils.isEmpty(searchDto.getId())) {
-      throw new RuntimeException("PatientAccount Registration not found.");
+      throw new NotFoundException("PatientAccount Registration not found.");
     }
     Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicateByIdOrPatientRegId(searchDto);
     
@@ -261,7 +258,7 @@ public class PatientRegInfoService {
         .fetchFirst();
     
     if (patientRegInfo == null) {
-      throw new RuntimeException("PatientAccount Registration not found.");
+      throw new NotFoundException("PatientAccount Registration not found.");
     }
     
     return PatientRegInfoTransformService.mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
