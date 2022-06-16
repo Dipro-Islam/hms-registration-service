@@ -16,6 +16,9 @@ public class AppointmentQueueDisplayRoomPredicateService {
     if (Objects.nonNull(searchDto.getLookupEnumKey())) {
       builder.and(ld.lookupEnumKey.eq(searchDto.getLookupEnumKey()));
     }
+    if (Objects.nonNull(searchDto.getLookupDetailId())) {
+      builder.and(ld.id.eq(searchDto.getLookupDetailId()));
+    }
 
     builder.and(ld.enabled.eq(true));
     return builder;

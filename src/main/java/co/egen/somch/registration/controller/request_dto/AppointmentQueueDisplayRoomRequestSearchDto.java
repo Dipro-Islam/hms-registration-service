@@ -15,6 +15,9 @@ import java.util.List;
 @AllArgsConstructor
 @Accessors(chain = true)
 public class AppointmentQueueDisplayRoomRequestSearchDto {
+  
   @Enumerated(EnumType.STRING)
   private LookupEnum lookupEnumKey;
+  
+  private String lookupDetailId;
 }

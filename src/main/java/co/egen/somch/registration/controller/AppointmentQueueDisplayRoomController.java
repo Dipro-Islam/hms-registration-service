@@ -44,7 +44,8 @@ public class AppointmentQueueDisplayRoomController {
 
   @PostMapping("/getQueueDisplayWithDepartment")
   @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<List<AppointmentQueueDisplayRoomProjection>>> getQueueDisplayWithDepartment(@RequestBody AppointmentQueueDisplayRoomRequestSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<List<AppointmentQueueDisplayRoomProjection>>> getQueueDisplayWithDepartment(
+      @RequestBody AppointmentQueueDisplayRoomRequestSearchDto searchDto) {
     try {
       return responseFactory.getResponse(appointmentQueueDisplayRoomService.getDisplayRoomWithDepartment(searchDto));
     } catch (NotFoundException e) {

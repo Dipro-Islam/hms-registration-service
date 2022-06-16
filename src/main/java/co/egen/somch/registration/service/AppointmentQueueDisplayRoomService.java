@@ -25,28 +25,28 @@ import static co.egen.somch.registration.service.predicate.AppointmentQueueDispl
 public class AppointmentQueueDisplayRoomService {
   private final EntityManager entityManager;
   private final AppointmentQueueDisplayRoomRepository appointmentQueueDisplayRoomRepository;
-
+  
   public Boolean saveAppointmentQueueDisplayRoom(AppointmentQueueDisplayRoomRequestDto appointmentQueueDisplayRoomRequestDto) {
-
+    
     List<AppointmentQueueDisplayRoom> appointmentQueueDisplayRoomList = appointmentQueueDisplayRoomRequestDto.getRoomIdList().stream()
         .map(id -> new AppointmentQueueDisplayRoom()
             .setRoom(new Room(id))
             .setLookupDetail(new LookupDetail(appointmentQueueDisplayRoomRequestDto.getLookupDetailId())))
         .collect(Collectors.toList());
-
+    
     List<AppointmentQueueDisplayRoom> saveAppointmentQueueDisplayRoomList = appointmentQueueDisplayRoomRepository.saveAll(appointmentQueueDisplayRoomList);
     return Objects.nonNull(saveAppointmentQueueDisplayRoomList) && !saveAppointmentQueueDisplayRoomList.isEmpty();
   }
-
+  
   public List<AppointmentQueueDisplayRoomProjection> getDisplayRoomWithDepartment(AppointmentQueueDisplayRoomRequestSearchDto searchDto) {
     Predicate predicate = appointmentQueueDisplayRoomPredicateSearch(searchDto);
     final QLookupDetail ld = QLookupDetail.lookupDetail;
     final QAppointmentQueueDisplayRoom aqdr = QAppointmentQueueDisplayRoom.appointmentQueueDisplayRoom;
-    final QRoom r = new QRoom("room");
-    final QDepartment d = new QDepartment("aRoom");
+    final QRoom r = QRoom.room;
+    final QDepartment d = QDepartment.department;
     final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
     final JPAQuery<AppointmentQueueDisplayRoomProjection> query = new JPAQuery<>(entityManager);
-
+    
     query.from(ld)
         .leftJoin(ld.appointmentQueueDisplayRoomList, aqdr)
         .leftJoin(aqdr.room, r)
@@ -55,9 +55,11 @@ public class AppointmentQueueDisplayRoomService {
         .where(predicate)
         .where(r.enabled.eq(true))
         .where(d.enabled.eq(true));
-
+    
     return query
-        .select(new QAppointmentQueueDisplayRoomProjection(aqdr.id, d.id, d.name, r.id, r.name, ld.id, ld.name, ld.lookupEnumKey, ld.lookupEnumValue))
+        .select(new QAppointmentQueueDisplayRoomProjection(
+            aqdr.id, d.id, d.name, r.id, r.name, ld.id, ld.name,
+            ld.lookupEnumKey, ld.lookupEnumValue))
         .fetch();
   }
 }
