@@ -43,7 +43,6 @@ public class AppointmentQueueDisplayRoomController {
   }
 
   @PostMapping("/getQueueDisplayWithDepartment")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<List<AppointmentQueueDisplayRoomProjection>>> getQueueDisplayWithDepartment(
       @RequestBody AppointmentQueueDisplayRoomRequestSearchDto searchDto) {
     try {

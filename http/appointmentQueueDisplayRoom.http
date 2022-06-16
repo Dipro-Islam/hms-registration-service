@@ -11,10 +11,10 @@ Authorization: Bearer {{access_token}}
 ### Post AppointmentQueueDisplayRoom
 POST http://localhost:9009/registration-service/api/v1/registration/queue-display-room/getQueueDisplayWithDepartment
 Content-Type: application/json
-Authorization: Bearer {{access_token}}
 
 {
-  "lookupEnumKey": "APPOINTMENT_QUEUE_DISPLAY"
+  "lookupEnumKey": "APPOINTMENT_QUEUE_DISPLAY",
+  "lookupDetailId": "4d0c02b5-fda2-4a07-b07d-a6b5337afc8e"
 }
 
 
