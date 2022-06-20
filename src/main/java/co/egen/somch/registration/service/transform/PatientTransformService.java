@@ -10,7 +10,8 @@ public class PatientTransformService {
 				.setId(patientAccount.getId())
 				.setEmail(patientAccount.getEmail())
 				.setRegistrationTypeEnumKey(patientAccount.getRegistrationTypeEnumKey())
-				.setMobile(patientAccount.getMobile());
+				.setMobile(patientAccount.getMobile())
+				.setPassword("*****");
 	}
 	
 	public static PatientAccount mapPatient(PatientAccount patientAccount, PatientAccountDto patientAccountDto){

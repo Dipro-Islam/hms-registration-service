@@ -4,6 +4,7 @@ import co.egen.somch.registration.enums.PatientRelationTypeEnum;
 import co.egen.somch.registration.enums.PatientTypeEnum;
 import co.egen.somch.registration.enums.RegistrationTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.GenericGenerator;
@@ -20,6 +21,7 @@ import java.util.List;
   @UniqueConstraint(name = "uk_reg_patient_reg_info_patient_reg_id", columnNames = "patient_reg_id")
 })
 @NoArgsConstructor
+@AllArgsConstructor
 public class PatientRegInfo extends Auditable {
 
   @Id

@@ -25,6 +25,7 @@ import javax.persistence.EntityManager;
 import java.util.Objects;
 import java.util.Optional;
 
+import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDto;
 import static co.egen.somch.registration.service.transform.PatientTransformService.mapPatientDto;
 
 @Service
@@ -39,52 +40,38 @@ public class PatientAccountService {
 
   @Transactional
   public PatientAccountDto savePatient(PatientAccountDto patientAccountDto) {
-    PatientAccount patientAccount = PatientTransformService.mapPatient(new PatientAccount(), patientAccountDto);
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final JPAQuery<PatientAccount> queryAcc = new JPAQuery<>(entityManager);
+    PatientAccount savedPatientAccount = queryAcc.from(qPatientAccount)
+        .where(qPatientAccount.email.eq(patientAccountDto.getEmail())
+            .or(qPatientAccount.mobile.eq(patientAccountDto.getMobile())))
+        .fetchFirst();
 
-    String encodedPassword = passwordEncoder.encode(patientAccountDto.getPassword());
-    patientAccount.setPassword(encodedPassword);
+    if (Objects.isNull(savedPatientAccount)) {
+      PatientAccount patientAccount = PatientTransformService.mapPatient(new PatientAccount(), patientAccountDto);
 
-    PatientAccount savedPatientAccount = patientAccountRepository.save(patientAccount);
+      String encodedPassword = passwordEncoder.encode(patientAccountDto.getPassword());
+      patientAccount.setPassword(encodedPassword);
+
+      savedPatientAccount = patientAccountRepository.save(patientAccount);
+    }
 
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
-    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
-    PatientRegInfo patientRegInfo = query.from(qPatientRegInfo)
+    final JPAQuery<PatientRegInfo> regQuery = new JPAQuery<>(entityManager);
+    PatientRegInfo patientRegInfo = regQuery.from(qPatientRegInfo)
         .where(qPatientRegInfo.phoneNumber.eq(patientAccountDto.getMobile())
             .or(qPatientRegInfo.email.eq(patientAccountDto.getEmail())))
         .fetchFirst();
 
+    PatientRegInfoDto savedPatientRegInfoDto = new PatientRegInfoDto();
     if (Objects.nonNull(patientRegInfo)) {
-      patientRegInfoService.updateRegistration(patientRegInfo.getId(), savedPatientAccount.getId());
+      PatientRegInfoDto patientRegInfoDto = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+      patientRegInfoDto.setPatientAccountId(savedPatientAccount.getId());
+      savedPatientRegInfoDto = patientRegInfoService.updateRegistration(patientRegInfoDto);
     } else {
-      if(Objects.nonNull(patientAccountDto.getPatientName()) &&
-          Objects.nonNull(patientAccountDto.getDob()) &&
-          Objects.nonNull(patientAccountDto.getGenderId()) &&
-          Objects.nonNull(patientAccountDto.getGenderName()) &&
-          Objects.nonNull(patientAccountDto.getPatientTypeEnumKey()) &&
-          Objects.nonNull(patientAccountDto.getPatientRelationTypeEnumKey()) &&
-          Objects.nonNull(patientAccountDto.getRegistrationTypeEnumKey()) &&
-          Objects.nonNull(patientAccountDto.getMobile()) &&
-          Objects.nonNull(patientAccountDto.getEmail())) {
-        PatientRegInfoBasicDto patientRegInfoBasicDto = new PatientRegInfoBasicDto();
-        patientRegInfoBasicDto.setPatientName(patientAccountDto.getPatientName());
-        patientRegInfoBasicDto.setDob(patientAccountDto.getDob());
-        patientRegInfoBasicDto.setGenderId(patientAccountDto.getGenderId());
-        patientRegInfoBasicDto.setGenderName(patientAccountDto.getGenderName());
-        patientRegInfoBasicDto.setPatientTypeEnumKey(patientAccountDto.getPatientTypeEnumKey());
-        patientRegInfoBasicDto.setPatientRelationTypeEnumKey(patientAccountDto.getPatientRelationTypeEnumKey());
-        patientRegInfoBasicDto.setRegistrationTypeEnumKey(patientAccountDto.getRegistrationTypeEnumKey());
-
-        PatientRegInfoContactDto patientRegInfoContactDto = new PatientRegInfoContactDto();
-        patientRegInfoContactDto.setPhoneNumber(patientAccountDto.getMobile());
-        patientRegInfoContactDto.setEmail(patientAccountDto.getEmail());
-
-        patientRegInfoService.savePatientRegInfo(PatientRegInfoDto.builder()
-            .patientRegInfoBasicDto(patientRegInfoBasicDto)
-            .patientRegInfoContactDto(patientRegInfoContactDto)
-            .build());
-      }
+      savedPatientRegInfoDto = createPatientRegInfoDto(patientAccountDto, savedPatientAccount, savedPatientRegInfoDto);
     }
-    return mapPatientDto(savedPatientAccount, new PatientAccountDto());
+    return preparePatientAccountDto(savedPatientAccount, savedPatientRegInfoDto);
   }
 
   public Page<PatientAccountDto> findAll() {
@@ -111,6 +98,53 @@ public class PatientAccountService {
   public PatientAccount validateUser(String userId) {
     return patientAccountRepository.findById(userId)
         .orElseThrow(() -> new NotFoundException(String.format("Lookup Map pk1 not found with id [%s]", userId)));
+  }
+
+  private PatientAccountDto preparePatientAccountDto(PatientAccount savedPatientAccount, PatientRegInfoDto savedPatientRegInfoDto) {
+    PatientAccountDto responsePatientAccountDto = mapPatientDto(savedPatientAccount, new PatientAccountDto());
+    responsePatientAccountDto.setPatientName(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
+    responsePatientAccountDto.setDob(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getDob());
+    responsePatientAccountDto.setGenderId(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getGenderId());
+    responsePatientAccountDto.setGenderName(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
+    responsePatientAccountDto.setPatientTypeEnumKey(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey());
+    responsePatientAccountDto.setPatientRelationTypeEnumKey(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey());
+    return responsePatientAccountDto;
+  }
+
+  private PatientRegInfoDto createPatientRegInfoDto(PatientAccountDto patientAccountDto, PatientAccount savedPatientAccount, PatientRegInfoDto savedPatientRegInfoDto) {
+    if (Objects.nonNull(patientAccountDto.getPatientName()) &&
+        Objects.nonNull(patientAccountDto.getDob()) &&
+        Objects.nonNull(patientAccountDto.getGenderId()) &&
+        Objects.nonNull(patientAccountDto.getGenderName()) &&
+        Objects.nonNull(patientAccountDto.getPatientTypeEnumKey()) &&
+        Objects.nonNull(patientAccountDto.getPatientRelationTypeEnumKey()) &&
+        Objects.nonNull(patientAccountDto.getRegistrationTypeEnumKey()) &&
+        Objects.nonNull(patientAccountDto.getMobile()) &&
+        Objects.nonNull(patientAccountDto.getEmail())) {
+      PatientRegInfoBasicDto patientRegInfoBasicDto = new PatientRegInfoBasicDto();
+      patientRegInfoBasicDto.setPatientName(patientAccountDto.getPatientName());
+      patientRegInfoBasicDto.setDob(patientAccountDto.getDob());
+      patientRegInfoBasicDto.setGenderId(patientAccountDto.getGenderId());
+      patientRegInfoBasicDto.setGenderName(patientAccountDto.getGenderName());
+      patientRegInfoBasicDto.setPatientTypeEnumKey(patientAccountDto.getPatientTypeEnumKey());
+      patientRegInfoBasicDto.setPatientTypeEnumValue(patientAccountDto.getPatientTypeEnumKey().getValue());
+      patientRegInfoBasicDto.setPatientRelationTypeEnumKey(patientAccountDto.getPatientRelationTypeEnumKey());
+      patientRegInfoBasicDto.setPatientRelationTypeEnumValue(patientAccountDto.getPatientRelationTypeEnumKey().getValue());
+      patientRegInfoBasicDto.setRegistrationTypeEnumKey(patientAccountDto.getRegistrationTypeEnumKey());
+      patientRegInfoBasicDto.setRegistrationTypeEnumValue(patientAccountDto.getRegistrationTypeEnumKey().getValue());
+
+      PatientRegInfoContactDto patientRegInfoContactDto = new PatientRegInfoContactDto();
+      patientRegInfoContactDto.setPhoneNumber(patientAccountDto.getMobile());
+      patientRegInfoContactDto.setEmail(patientAccountDto.getEmail());
+
+      PatientRegInfoDto patientRegInfoDto = patientRegInfoService.savePatientRegInfo(PatientRegInfoDto.builder()
+          .patientRegInfoBasicDto(patientRegInfoBasicDto)
+          .patientRegInfoContactDto(patientRegInfoContactDto)
+          .patientAccountId(savedPatientAccount.getId())
+          .build());
+      savedPatientRegInfoDto = patientRegInfoService.updateRegistration(patientRegInfoDto);
+    }
+    return savedPatientRegInfoDto;
   }
 
   private PatientAccountDto getPatientAccountByEmailAndPassword(String email, String password) {
