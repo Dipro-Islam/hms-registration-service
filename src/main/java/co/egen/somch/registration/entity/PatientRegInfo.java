@@ -5,6 +5,7 @@ import co.egen.somch.registration.enums.PatientTypeEnum;
 import co.egen.somch.registration.enums.RegistrationTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -18,6 +19,7 @@ import java.util.List;
 @Table(name = "reg_patient_reg_info", uniqueConstraints = {
   @UniqueConstraint(name = "uk_reg_patient_reg_info_patient_reg_id", columnNames = "patient_reg_id")
 })
+@NoArgsConstructor
 public class PatientRegInfo extends Auditable {
 
   @Id
@@ -221,6 +223,8 @@ public class PatientRegInfo extends Auditable {
   
   @OneToMany(mappedBy = "patientRegInfo",fetch = FetchType.LAZY)
   private List<PatientRegDoc> patientRegDocList;
-  
-  
+
+  public PatientRegInfo(String id) {
+    this.id = id;
+  }
 }

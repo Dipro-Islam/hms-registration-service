@@ -10,6 +10,7 @@ import java.util.List;
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
+@Builder
 public class PatientRegInfoDto {
 
     private String id;

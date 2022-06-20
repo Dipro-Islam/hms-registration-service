@@ -39,4 +39,8 @@ public class PatientAccount extends Auditable {
 
 	@OneToMany(mappedBy = "patientAccount",fetch = FetchType.LAZY)
 	private List<PatientRegInfo> patientRegInfoList;
+
+	public PatientAccount(String id) {
+		this.id = id;
+	}
 }
