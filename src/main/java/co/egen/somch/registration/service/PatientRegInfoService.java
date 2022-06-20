@@ -12,10 +12,7 @@ import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.dto.EnumDto;
 import co.egen.somch.registration.dto.PatientRegDocDto;
 import co.egen.somch.registration.dto.PatientRegInfoDto;
-import co.egen.somch.registration.entity.PatientRegDoc;
-import co.egen.somch.registration.entity.PatientRegInfo;
-import co.egen.somch.registration.entity.QPatientRegDoc;
-import co.egen.somch.registration.entity.QPatientRegInfo;
+import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.enums.PatientRelationTypeEnum;
 import co.egen.somch.registration.enums.PatientTypeEnum;
 import co.egen.somch.registration.enums.RegistrationTypeEnum;
@@ -437,8 +434,9 @@ public class PatientRegInfoService {
     return privilegeStatusRequest;
   }
 
-  public PatientRegInfoDto updateRegistration(PatientRegInfoDto patientRegInfoDto) {
+  public PatientRegInfoDto updateRegistration(PatientRegInfoDto patientRegInfoDto, PatientAccount patientAccount) {
     PatientRegInfo patientRegInfo = mapPatientRegInfo(new PatientRegInfo(),patientRegInfoDto);
+    patientRegInfo.setPatientAccount(patientAccount);
     patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
     return mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
   }
