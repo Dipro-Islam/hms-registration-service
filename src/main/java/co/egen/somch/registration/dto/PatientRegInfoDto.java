@@ -9,7 +9,9 @@ import java.util.List;
 
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 @Accessors(chain = true)
+@Builder
 public class PatientRegInfoDto {
 
     private String id;
@@ -22,5 +24,6 @@ public class PatientRegInfoDto {
     private PatientRegInfoEmergencyContactDto patientRegInfoEmergencyContactDto;
     private List<PatientRegDocDto> patientRegDocDtoList;
     private Boolean enabled;
+    private String patientAccountId;
     
 }

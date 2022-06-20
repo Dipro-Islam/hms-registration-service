@@ -7,16 +7,19 @@ public class PatientTransformService {
 	
 	public static PatientAccountDto mapPatientDto(PatientAccount patientAccount, PatientAccountDto patientAccountDto){
 		return patientAccountDto
-			.setId(patientAccount.getId())
-			.setEmail(patientAccount.getEmail())
-			.setMobile(patientAccount.getMobile());
+				.setId(patientAccount.getId())
+				.setEmail(patientAccount.getEmail())
+				.setRegistrationTypeEnumKey(patientAccount.getRegistrationTypeEnumKey())
+				.setMobile(patientAccount.getMobile())
+				.setPassword("*****");
 	}
 	
 	public static PatientAccount mapPatient(PatientAccount patientAccount, PatientAccountDto patientAccountDto){
 		return patientAccount
-			.setId(patientAccountDto.getId())
-			.setEmail(patientAccountDto.getEmail())
-			.setMobile(patientAccountDto.getMobile())
-			.setPassword(patientAccountDto.getPassword());
+				.setId(patientAccountDto.getId())
+				.setEmail(patientAccountDto.getEmail())
+				.setMobile(patientAccountDto.getMobile())
+				.setRegistrationTypeEnumKey(patientAccountDto.getRegistrationTypeEnumKey())
+				.setPassword(patientAccountDto.getPassword());
 	}
 }
