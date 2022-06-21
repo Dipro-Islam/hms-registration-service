@@ -18,12 +18,22 @@ Authorization: Bearer {{access_token}}
   "patientRelationTypeEnumKey":"SELF"
 }
 
-### is exist patientAccount
-POST http://localhost:9009/registration-service/api/v1/registration/patient-account/isExist
+### login
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account/login
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
   "email":"shaiful.islam@egeneration.co",
   "password":"123456"
+}
+
+
+### search
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account/is-exist
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "mobile":"01798111111"
 }

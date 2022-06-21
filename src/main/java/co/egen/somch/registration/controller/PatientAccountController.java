@@ -40,12 +40,12 @@ public class PatientAccountController {
         }
     }
 
-    @PostMapping("/isExist")
+    @PostMapping("/login")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Boolean>> isPatientAccount(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+    public ResponseEntity<ApiResponse<Boolean>> login(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
-            return responseFactory.saveResponse("patient account exists", patientAccountService
-                .isExistPatientAccount(patientAccountDto.getEmail(), patientAccountDto.getPassword()));
+            return responseFactory.saveResponse("login successful", patientAccountService
+                .login(patientAccountDto.getEmail(), patientAccountDto.getPassword()));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -55,5 +55,20 @@ public class PatientAccountController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
+    @PostMapping("/is-exist")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Boolean>> isPatientAccount(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+        try {
+            return responseFactory.saveResponse("patient account exists", patientAccountService
+                .isPatientAccount(patientAccountDto.getMobile()));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in department {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
 }

@@ -90,9 +90,18 @@ public class PatientAccountService {
     });
   }
 
-  public Boolean isExistPatientAccount(String email, String password) {
+  public Boolean login(String email, String password) {
     PatientAccountDto patientAccountDto = getPatientAccountByEmailAndPassword(email, password);
     return Objects.nonNull(patientAccountDto);
+  }
+
+  public Boolean isPatientAccount(String mobile) {
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
+    PatientAccount patientAccount = query.from(qPatientAccount)
+        .where(qPatientAccount.mobile.eq(mobile))
+        .fetchFirst();
+    return Objects.nonNull(patientAccount);
   }
 
   public PatientAccount validateUser(String userId) {
