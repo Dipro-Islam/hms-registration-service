@@ -81,3 +81,34 @@ Authorization: Bearer {{access_token}}
   "mobile":"01798111111",
   "otp":"7373"
 }
+
+### update password
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account/update-password
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "email":"shaiful.islam@egeneration.co",
+  "mobile":"01798111111",
+  "password":"234567",
+  "registrationTypeEnumKey":"WALK_IN",
+  "osType":"ios"
+}
+
+### login with mobile after update password
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account/login
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "mobile":"01798111111",
+  "password":"234567",
+  "osType":"ios"
+}
+
+### get patient account
+GET http://localhost:9009/registration-service/api/v1/registration/patient-account/8a5a97c5-a9a4-4b00-84c3-2a481d23cb0d
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+

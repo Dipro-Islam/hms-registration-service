@@ -9,10 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 
@@ -36,6 +33,21 @@ public class PatientAccountController {
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in patient account save {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<PatientAccountDto>> getById(@PathVariable("id") String id) {
+        try {
+            return responseFactory.saveResponse("get patient account", patientAccountService.getPatientAccountById(id));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in retrieve patient account {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
@@ -100,6 +112,22 @@ public class PatientAccountController {
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in verify OTP {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @PostMapping("/update-password")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+        try {
+            return responseFactory.saveResponse("update password successful", patientAccountService
+                .updatePassword(patientAccountDto));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in update password {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }

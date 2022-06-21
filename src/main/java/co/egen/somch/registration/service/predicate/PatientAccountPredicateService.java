@@ -12,6 +12,9 @@ public class PatientAccountPredicateService {
   public static Predicate patientAccountPredicateSearch(PatientAccountDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
+    if (!StringUtils.isEmpty(searchDto.getId())) {
+      builder.and(account.id.eq(searchDto.getId()));
+    }
     if (!StringUtils.isEmpty(searchDto.getMobile())) {
       builder.and(account.mobile.eq(searchDto.getMobile()));
     }
