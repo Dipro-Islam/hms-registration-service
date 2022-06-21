@@ -1,12 +1,18 @@
 package co.egen.somch.registration.controller.request_dto;
 
 import co.egen.somch.registration.enums.PatientTypeEnum;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.util.List;
 
 @Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class PatientRegistrationSearchDto {
 
   private String id;
@@ -14,6 +20,7 @@ public class PatientRegistrationSearchDto {
   private LocalDate endDate;
   private String patientRegId;
   private String phone;
+  private String email;
   private String bloodGroup;
   private String nid;
   private String dob;

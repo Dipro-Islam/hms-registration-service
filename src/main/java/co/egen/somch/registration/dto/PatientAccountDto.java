@@ -28,6 +28,7 @@ public class PatientAccountDto {
 	private RegistrationTypeEnum registrationTypeEnumKey;
 
 	private String patientName;
+	private String otp;
 	private String dob;
 	private String genderId;
 	private String genderName;

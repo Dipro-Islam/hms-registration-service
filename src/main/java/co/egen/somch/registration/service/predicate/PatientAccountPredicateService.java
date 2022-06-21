@@ -1,0 +1,29 @@
+package co.egen.somch.registration.service.predicate;
+
+import co.egen.somch.registration.dto.PatientAccountDto;
+import co.egen.somch.registration.entity.QPatientAccount;
+import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
+import org.apache.commons.lang3.StringUtils;
+
+public class PatientAccountPredicateService {
+  private final static QPatientAccount account = QPatientAccount.patientAccount;
+
+  public static Predicate patientAccountPredicateSearch(PatientAccountDto searchDto) {
+    BooleanBuilder builder = new BooleanBuilder();
+
+    if (!StringUtils.isEmpty(searchDto.getMobile())) {
+      builder.and(account.mobile.eq(searchDto.getMobile()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getEmail())) {
+      builder.and(account.email.eq(searchDto.getEmail()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOtp())) {
+      builder.and(account.otp.eq(searchDto.getOtp()));
+    }
+
+    builder.and(account.enabled.eq(true));
+    return builder;
+  }
+
+}

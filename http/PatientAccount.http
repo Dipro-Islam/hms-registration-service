@@ -18,7 +18,7 @@ Authorization: Bearer {{access_token}}
   "patientRelationTypeEnumKey":"SELF"
 }
 
-### login
+### login with email
 POST http://localhost:9009/registration-service/api/v1/registration/patient-account/login
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
@@ -28,6 +28,15 @@ Authorization: Bearer {{access_token}}
   "password":"123456"
 }
 
+### login with mobile
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account/login
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "mobile":"01798111111",
+  "password":"123456"
+}
 
 ### search
 POST http://localhost:9009/registration-service/api/v1/registration/patient-account/is-exist
@@ -36,4 +45,23 @@ Authorization: Bearer {{access_token}}
 
 {
   "mobile":"01798111111"
+}
+
+### generate otp
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account/send-otp
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "mobile":"01798111111"
+}
+
+### verify otp
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account/verify-otp
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "mobile":"01798111111",
+  "otp":"7373"
 }
