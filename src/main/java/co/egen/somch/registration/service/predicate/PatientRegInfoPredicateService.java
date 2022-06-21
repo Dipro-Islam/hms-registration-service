@@ -26,6 +26,9 @@ public class PatientRegInfoPredicateService {
         if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
             builder.and(qPatientRegInfo.patientRegId.containsIgnoreCase(searchDto.getPatientRegId()));
         }
+        if (!StringUtils.isEmpty(searchDto.getPatientAccountId())) {
+            builder.and(qPatientRegInfo.patientAccountId.eq(searchDto.getPatientAccountId()));
+        }
         if (!StringUtils.isEmpty(searchDto.getPhone())) {
             builder.and(qPatientRegInfo.phoneNumber.containsIgnoreCase(searchDto.getPhone()));
         }

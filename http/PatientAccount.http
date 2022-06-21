@@ -105,3 +105,10 @@ Authorization: Bearer {{access_token}}
   "password":"234567",
   "osType":"ios"
 }
+
+### get patient account
+GET http://localhost:9009/registration-service/api/v1/registration/patient-account/8a5a97c5-a9a4-4b00-84c3-2a481d23cb0d
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+

@@ -99,11 +99,11 @@ public class PatientAccountService {
   }
 
   public Boolean isPatientAccount(PatientAccountDto patientAccountDto) {
-    return Objects.nonNull(getPatientAccountByMobile(patientAccountDto));
+    return Objects.nonNull(getPatientAccountBySearchParam(patientAccountDto));
   }
 
   public Boolean generateOTP(PatientAccountDto patientAccountDto) {
-    PatientAccount patientAccount = getPatientAccountByMobile(patientAccountDto);
+    PatientAccount patientAccount = getPatientAccountBySearchParam(patientAccountDto);
     if (Objects.nonNull(patientAccount)) {
       String otp = generateOTP();
       LocalDateTime otpExpire = LocalDateTime.now().plusMinutes(5);
@@ -135,11 +135,16 @@ public class PatientAccountService {
   }
 
   public PatientAccountDto updatePassword(PatientAccountDto patientAccountDto) {
-    PatientAccount patientAccount = getPatientAccountByMobile(patientAccountDto);
+    PatientAccount patientAccount = getPatientAccountBySearchParam(patientAccountDto);
     String encodedPassword = passwordEncoder.encode(patientAccountDto.getPassword());
     patientAccount.setPassword(encodedPassword);
     PatientAccount savedPatientAccount = patientAccountRepository.save(patientAccount);
     return mapPatientDto(savedPatientAccount, new PatientAccountDto());
+  }
+
+  public PatientAccountDto getPatientAccountById(String id) {
+    PatientAccount patientAccount = getPatientAccountBySearchParam(PatientAccountDto.builder().id(id).build());
+    return mapPatientDto(patientAccount, new PatientAccountDto());
   }
 
   private PatientAccountDto preparePatientAccountDto(PatientAccount savedPatientAccount, PatientRegInfoDto savedPatientRegInfoDto) {
@@ -208,7 +213,7 @@ public class PatientAccountService {
     }
   }
 
-  private PatientAccount getPatientAccountByMobile(PatientAccountDto patientAccountDto) {
+  private PatientAccount getPatientAccountBySearchParam(PatientAccountDto patientAccountDto) {
     Predicate predicate = patientAccountPredicateSearch(patientAccountDto);
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
     final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
