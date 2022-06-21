@@ -94,9 +94,8 @@ public class PatientAccountService {
 //    });
 //  }
 
-  public Boolean login(PatientAccountDto patientAccountDto) {
-    PatientAccountDto responsePatientAccountDto = getPatientAccountByEmailOrMobileAndPassword(patientAccountDto);
-    return Objects.nonNull(responsePatientAccountDto);
+  public PatientAccountDto login(PatientAccountDto patientAccountDto) {
+    return getPatientAccountByEmailOrMobileAndPassword(patientAccountDto);
   }
 
   public Boolean isPatientAccount(PatientAccountDto patientAccountDto) {
