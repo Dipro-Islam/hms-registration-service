@@ -11,6 +11,7 @@ public class PatientTransformService {
 				.setEmail(patientAccount.getEmail())
 				.setRegistrationTypeEnumKey(patientAccount.getRegistrationTypeEnumKey())
 				.setMobile(patientAccount.getMobile())
+				.setOsType(patientAccount.getOsType())
 				.setPassword("*****");
 	}
 	
@@ -20,6 +21,7 @@ public class PatientTransformService {
 				.setEmail(patientAccountDto.getEmail())
 				.setMobile(patientAccountDto.getMobile())
 				.setRegistrationTypeEnumKey(patientAccountDto.getRegistrationTypeEnumKey())
+				.setOsType(patientAccountDto.getOsType())
 				.setPassword(patientAccountDto.getPassword());
 	}
 }

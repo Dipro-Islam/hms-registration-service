@@ -25,5 +25,6 @@ public class PatientRegInfoDto {
     private List<PatientRegDocDto> patientRegDocDtoList;
     private Boolean enabled;
     private String patientAccountId;
+    private Boolean isCompleted;
     
 }

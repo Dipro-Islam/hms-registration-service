@@ -32,6 +32,7 @@ public class PatientAccountDto {
 	private String dob;
 	private String genderId;
 	private String genderName;
+	private String osType;
 	@Enumerated(EnumType.STRING)
 	private PatientTypeEnum patientTypeEnumKey;
 	@Enumerated(EnumType.STRING)

@@ -42,7 +42,7 @@ public class PatientAccountController {
 
     @PostMapping("/login")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Boolean>> login(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+    public ResponseEntity<ApiResponse<PatientAccountDto>> login(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             return responseFactory.saveResponse("login successful", patientAccountService
                 .login(patientAccountDto));
