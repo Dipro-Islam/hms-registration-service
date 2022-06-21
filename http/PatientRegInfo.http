@@ -57,7 +57,8 @@ Authorization: Bearer {{access_token}}
     "phoneNumber":"01918777",
     "relationship": "sfsf",
     "address":"fsfs"
-  }
+  },
+  "isCompleted": true
 }
 
 ### Search patientRegInfo by patientRegId

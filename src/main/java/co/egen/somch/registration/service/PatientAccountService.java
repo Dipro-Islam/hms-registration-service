@@ -176,6 +176,7 @@ public class PatientAccountService {
           .patientRegInfoBasicDto(patientRegInfoBasicDto)
           .patientRegInfoContactDto(patientRegInfoContactDto)
           .patientAccountId(savedPatientAccount.getId())
+          .isCompleted(false)
           .build());
       savedPatientRegInfoDto = patientRegInfoService.updateRegistration(patientRegInfoDto, savedPatientAccount);
     }

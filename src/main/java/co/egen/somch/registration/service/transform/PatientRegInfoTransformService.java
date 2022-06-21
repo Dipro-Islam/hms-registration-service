@@ -11,13 +11,13 @@ import java.util.Objects;
 public class PatientRegInfoTransformService {
 
   public static PatientRegInfoDto mapPatientRegInfoDto(
-    PatientRegInfo patientRegInfo, PatientRegInfoDto patientRegInfoDto) {
+      PatientRegInfo patientRegInfo, PatientRegInfoDto patientRegInfoDto) {
 
     PatientRegInfoBasicDto patientRegInfoBasicDto = new PatientRegInfoBasicDto();
     patientRegInfoBasicDto.setPatientRegId(patientRegInfo.getPatientRegId());
     patientRegInfoBasicDto.setPatientName(patientRegInfo.getPatientName());
     patientRegInfoBasicDto.setDob(patientRegInfo.getDob() == null ? null :
-      DateUtility.getStringFromDate(patientRegInfo.getDob(), "yyyy-MM-dd"));
+        DateUtility.getStringFromDate(patientRegInfo.getDob(), "yyyy-MM-dd"));
     patientRegInfoBasicDto.setAgeInDay(patientRegInfo.getAgeInDay());
     patientRegInfoBasicDto.setAgeInMonth(patientRegInfo.getAgeInMonth());
     patientRegInfoBasicDto.setAgeInYear(patientRegInfo.getAgeInYear());
@@ -86,19 +86,21 @@ public class PatientRegInfoTransformService {
     patientRegInfoEmergencyContactDto.setAddress(patientRegInfo.getEmergencyContractAddress());
 
     return patientRegInfoDto
-      .setId(patientRegInfo.getId())
-      .setPatientRegInfoBasicDto(patientRegInfoBasicDto)
-      .setPatientRegInfoOtherDto(patientRegInfoOtherDto)
-      .setPatientRegInfoCoDto(patientRegInfoCoDto)
-      .setPatientRegInfoContactDto(patientRegInfoContactDto)
-      .setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto)
-      .setEnabled(patientRegInfo.getEnabled());
+        .setId(patientRegInfo.getId())
+        .setPatientRegInfoBasicDto(patientRegInfoBasicDto)
+        .setPatientRegInfoOtherDto(patientRegInfoOtherDto)
+        .setPatientRegInfoCoDto(patientRegInfoCoDto)
+        .setPatientRegInfoContactDto(patientRegInfoContactDto)
+        .setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto)
+        .setEnabled(patientRegInfo.getEnabled())
+        .setIsCompleted(patientRegInfo.getIsCompleted());
   }
 
 
   public static PatientRegInfo mapPatientRegInfo(PatientRegInfo patientRegInfo, PatientRegInfoDto patientRegInfoDto) {
 
     patientRegInfo.setId(patientRegInfoDto.getId());
+    patientRegInfo.setIsCompleted(patientRegInfoDto.getIsCompleted());
     if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto())) {
       patientRegInfo.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
       patientRegInfo.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
@@ -140,7 +142,7 @@ public class PatientRegInfoTransformService {
       patientRegInfo.setCoName(patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
       patientRegInfo.setCoRelationshipEnumKey(patientRegInfoDto.getPatientRegInfoCoDto().getCoRelationshipEnumKey());
       patientRegInfo.setCoRelationshipEnumValue(patientRegInfoDto.getPatientRegInfoCoDto().getCoRelationshipEnumKey() != null ?
-        patientRegInfoDto.getPatientRegInfoCoDto().getCoRelationshipEnumKey().getValue() : null);
+          patientRegInfoDto.getPatientRegInfoCoDto().getCoRelationshipEnumKey().getValue() : null);
       patientRegInfo.setCoPhoneNumber(patientRegInfoDto.getPatientRegInfoCoDto().getCoPhoneNumber());
     }
 
@@ -173,7 +175,7 @@ public class PatientRegInfoTransformService {
       patientRegInfo.setEmergencyContractPhoneNumber(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getPhoneNumber());
       patientRegInfo.setEmergencyContractRelationshipEnumKey(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getEmergencyContractRelationshipEnumKey());
       patientRegInfo.setEmergencyContractRelationshipEnumValue(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getEmergencyContractRelationshipEnumKey() != null ?
-        patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getEmergencyContractRelationshipEnumKey().getValue() : null);
+          patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getEmergencyContractRelationshipEnumKey().getValue() : null);
       patientRegInfo.setEmergencyContractAddress(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getAddress());
     }
 
