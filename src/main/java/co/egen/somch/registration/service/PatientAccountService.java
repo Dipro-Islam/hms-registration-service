@@ -134,6 +134,14 @@ public class PatientAccountService {
     return false;
   }
 
+  public PatientAccountDto updatePassword(PatientAccountDto patientAccountDto) {
+    PatientAccount patientAccount = getPatientAccountByMobile(patientAccountDto);
+    String encodedPassword = passwordEncoder.encode(patientAccountDto.getPassword());
+    patientAccount.setPassword(encodedPassword);
+    PatientAccount savedPatientAccount = patientAccountRepository.save(patientAccount);
+    return mapPatientDto(savedPatientAccount, new PatientAccountDto());
+  }
+
   private PatientAccountDto preparePatientAccountDto(PatientAccount savedPatientAccount, PatientRegInfoDto savedPatientRegInfoDto) {
     PatientAccountDto responsePatientAccountDto = mapPatientDto(savedPatientAccount, new PatientAccountDto());
     if(Objects.nonNull(savedPatientRegInfoDto) && Objects.nonNull(savedPatientRegInfoDto.getPatientRegInfoBasicDto())) {

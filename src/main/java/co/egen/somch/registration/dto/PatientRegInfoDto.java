@@ -1,6 +1,9 @@
 package co.egen.somch.registration.dto;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 
 import javax.validation.Valid;
@@ -25,6 +28,7 @@ public class PatientRegInfoDto {
     private List<PatientRegDocDto> patientRegDocDtoList;
     private Boolean enabled;
     private String patientAccountId;
+    private PatientAccountDto patientAccountDto;
     private Boolean isCompleted;
-    
+
 }

@@ -103,4 +103,20 @@ public class PatientAccountController {
             return responseFactory.errorResponse("Error");
         }
     }
+
+    @PostMapping("/update-password")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+        try {
+            return responseFactory.saveResponse("update password successful", patientAccountService
+                .updatePassword(patientAccountDto));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in update password {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
 }
