@@ -1,14 +1,17 @@
 package co.egen.somch.registration.entity;
 
 import co.egen.somch.registration.enums.RegistrationTypeEnum;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
 import javax.validation.constraints.Email;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
@@ -32,6 +35,17 @@ public class PatientAccount extends Auditable {
 	
 	@Column(name = "password")
 	private String password;
+
+	@Column(name = "otp")
+	private String otp;
+
+	@Column(name = "otp_expire_time")
+	@DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+	private LocalDateTime otpExpireTime;
+
+	@Column(name = "otp_verified")
+	private Boolean otpVerified;
 
 	@Column(name = "registration_type_enum_key", nullable = false)
 	@Enumerated(EnumType.STRING)

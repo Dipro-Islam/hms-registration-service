@@ -85,4 +85,15 @@ public class PatientRegInfoPredicateService {
         return builder;
     }
 
+    public static Predicate getPatientRegInfoSearchPredicateByPhoneAndEmail(PatientRegistrationSearchDto searchDto) {
+        BooleanBuilder builder = new BooleanBuilder();
+
+        if (!StringUtils.isEmpty(searchDto.getPhone())) {
+            builder.and(qPatientRegInfo.phoneNumber.eq(searchDto.getPhone()));
+        }
+        if (!StringUtils.isEmpty(searchDto.getEmail())) {
+            builder.and(qPatientRegInfo.email.eq(searchDto.getEmail()));
+        }
+        return builder;
+    }
 }

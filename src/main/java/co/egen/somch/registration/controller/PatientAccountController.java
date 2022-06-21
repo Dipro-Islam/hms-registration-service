@@ -35,25 +35,72 @@ public class PatientAccountController {
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
-            log.error("Error in department {}", e.getMessage());
+            log.error("Error in patient account save {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
 
-    @PostMapping("/isExist")
+    @PostMapping("/login")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<Boolean>> isPatientAccount(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+    public ResponseEntity<ApiResponse<Boolean>> login(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
-            return responseFactory.saveResponse("patient account exists", patientAccountService
-                .isExistPatientAccount(patientAccountDto.getEmail(), patientAccountDto.getPassword()));
+            return responseFactory.saveResponse("login successful", patientAccountService
+                .login(patientAccountDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
             e.printStackTrace();
-            log.error("Error in department {}", e.getMessage());
+            log.error("Error in login {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
+    @PostMapping("/is-exist")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Boolean>> isPatientAccount(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+        try {
+            return responseFactory.saveResponse("patient account exists", patientAccountService
+                .isPatientAccount(patientAccountDto));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in patient account exists {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @PostMapping("/send-otp")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Boolean>> sendOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+        try {
+            return responseFactory.saveResponse("send OTP successfully", patientAccountService
+                .generateOTP(patientAccountDto));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in send OTP {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @PostMapping("/verify-otp")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<Boolean>> verifyOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+        try {
+            return responseFactory.saveResponse("verify OTP successfully", patientAccountService
+                .verifyOTP(patientAccountDto));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in verify OTP {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
 }
