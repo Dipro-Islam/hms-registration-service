@@ -39,6 +39,9 @@ public class PatientAccount extends Auditable {
 	@Column(name = "otp")
 	private String otp;
 
+	@Column(name = "os_type")
+	private String osType;
+
 	@Column(name = "otp_expire_time")
 	@DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
 	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")

@@ -1,4 +1,17 @@
 ### save patientAccount
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "email":"shaiful.islam@egeneration.co",
+  "mobile":"01798111111",
+  "password":"123456",
+  "registrationTypeEnumKey":"WALK_IN",
+  "osType":"ios"
+}
+
+### save patientAccount with reg info
 ### yyyy-MM-dd
 POST http://localhost:9009/registration-service/api/v1/registration/patient-account
 Content-Type: application/json
@@ -9,6 +22,7 @@ Authorization: Bearer {{access_token}}
   "mobile":"01798111111",
   "password":"123456",
   "registrationTypeEnumKey":"WALK_IN",
+  "osType":"ios",
 
   "patientName":"shaiful islam test",
   "dob":"1990-01-01",
@@ -25,7 +39,8 @@ Authorization: Bearer {{access_token}}
 
 {
   "email":"shaiful.islam@egeneration.co",
-  "password":"123456"
+  "password":"123456",
+  "osType":"ios"
 }
 
 ### login with mobile
@@ -35,7 +50,8 @@ Authorization: Bearer {{access_token}}
 
 {
   "mobile":"01798111111",
-  "password":"123456"
+  "password":"123456",
+  "osType":"ios"
 }
 
 ### search

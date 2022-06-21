@@ -10,7 +10,6 @@ import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.entity.QPatientAccount;
 import co.egen.somch.registration.entity.QPatientRegInfo;
 import co.egen.somch.registration.repository.PatientAccountRepository;
-import co.egen.somch.registration.service.transform.PatientTransformService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +26,7 @@ import java.util.Random;
 import static co.egen.somch.registration.service.predicate.PatientAccountPredicateService.patientAccountPredicateSearch;
 import static co.egen.somch.registration.service.predicate.PatientRegInfoPredicateService.getPatientRegInfoSearchPredicateByPhoneAndEmail;
 import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDto;
+import static co.egen.somch.registration.service.transform.PatientTransformService.mapPatient;
 import static co.egen.somch.registration.service.transform.PatientTransformService.mapPatientDto;
 
 @Service
@@ -49,7 +49,7 @@ public class PatientAccountService {
         .fetchFirst();
 
     if (Objects.isNull(savedPatientAccount)) {
-      PatientAccount patientAccount = PatientTransformService.mapPatient(new PatientAccount(), patientAccountDto);
+      PatientAccount patientAccount = mapPatient(new PatientAccount(), patientAccountDto);
 
       String encodedPassword = passwordEncoder.encode(patientAccountDto.getPassword());
       patientAccount.setPassword(encodedPassword);
@@ -137,12 +137,14 @@ public class PatientAccountService {
 
   private PatientAccountDto preparePatientAccountDto(PatientAccount savedPatientAccount, PatientRegInfoDto savedPatientRegInfoDto) {
     PatientAccountDto responsePatientAccountDto = mapPatientDto(savedPatientAccount, new PatientAccountDto());
-    responsePatientAccountDto.setPatientName(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
-    responsePatientAccountDto.setDob(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getDob());
-    responsePatientAccountDto.setGenderId(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getGenderId());
-    responsePatientAccountDto.setGenderName(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
-    responsePatientAccountDto.setPatientTypeEnumKey(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey());
-    responsePatientAccountDto.setPatientRelationTypeEnumKey(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey());
+    if(Objects.nonNull(savedPatientRegInfoDto) && Objects.nonNull(savedPatientRegInfoDto.getPatientRegInfoBasicDto())) {
+      responsePatientAccountDto.setPatientName(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
+      responsePatientAccountDto.setDob(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getDob());
+      responsePatientAccountDto.setGenderId(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getGenderId());
+      responsePatientAccountDto.setGenderName(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
+      responsePatientAccountDto.setPatientTypeEnumKey(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getPatientTypeEnumKey());
+      responsePatientAccountDto.setPatientRelationTypeEnumKey(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey());
+    }
     return responsePatientAccountDto;
   }
 
@@ -191,6 +193,8 @@ public class PatientAccountService {
         .where(predicate)
         .fetchFirst();
     if (passwordEncoder.matches(patientAccountDto.getPassword(), patientAccount.getPassword())) {
+      patientAccount.setOsType(patientAccountDto.getOsType());
+      patientAccountRepository.save(patientAccount);
       return mapPatientDto(patientAccount, new PatientAccountDto());
     } else {
       return null;
