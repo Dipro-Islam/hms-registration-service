@@ -1,8 +1,7 @@
 package co.egen.somch.registration.service.transform;
 
+import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.utill.DateUtility;
-import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
-import co.egen.somch.registration.dto.*;
 import co.egen.somch.registration.entity.PatientRegInfo;
 
 import java.time.LocalDate;

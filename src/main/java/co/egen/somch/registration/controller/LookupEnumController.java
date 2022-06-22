@@ -1,8 +1,8 @@
 package co.egen.somch.registration.controller;
 
+import co.egen.somch.common.dto.registration_service.LookupEnumDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.dto.LookupEnumDto;
 import co.egen.somch.registration.service.LookupEnumService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;

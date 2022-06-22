@@ -1,9 +1,7 @@
 package co.egen.somch.registration.service.transform;
 
-import co.egen.somch.registration.dto.EmployeeRoomDto;
-import co.egen.somch.registration.entity.Employee;
+import co.egen.somch.common.dto.registration_service.EmployeeRoomDto;
 import co.egen.somch.registration.entity.EmployeeRoom;
-import co.egen.somch.registration.entity.Room;
 
 public class EmployeeRoomTransformService {
 

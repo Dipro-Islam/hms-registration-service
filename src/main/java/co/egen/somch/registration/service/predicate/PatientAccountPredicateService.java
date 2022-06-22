@@ -1,6 +1,6 @@
 package co.egen.somch.registration.service.predicate;
 
-import co.egen.somch.registration.dto.PatientAccountDto;
+import co.egen.somch.common.dto.registration_service.PatientAccountDto;
 import co.egen.somch.registration.entity.QPatientAccount;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;

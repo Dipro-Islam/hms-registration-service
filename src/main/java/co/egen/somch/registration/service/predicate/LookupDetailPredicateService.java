@@ -1,8 +1,8 @@
 package co.egen.somch.registration.service.predicate;
 
+import co.egen.somch.common.enums.registration_service.LookupEnum;
 import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
 import co.egen.somch.registration.entity.QLookupDetail;
-import co.egen.somch.registration.enums.LookupEnum;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;

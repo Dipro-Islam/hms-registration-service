@@ -1,40 +1,23 @@
 package co.egen.somch.registration.service;
 
-import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
-import co.egen.somch.registration.dto.DepartmentDto;
-import co.egen.somch.registration.dto.EmployeeDepartmentDto;
+import co.egen.somch.common.dto.registration_service.DepartmentDto;
+import co.egen.somch.common.dto.registration_service.EmployeeDepartmentDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.EmployeeDepartment;
 import co.egen.somch.registration.entity.QDepartment;
 import co.egen.somch.registration.entity.QEmployeeDepartment;
-import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
-import co.egen.somch.registration.service.predicate.DepartmentPredicateService;
-import co.egen.somch.registration.service.transform.DepartmentTransformService;
 import co.egen.somch.registration.service.transform.TestTransformService;
-import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.hibernate.collection.spi.PersistentCollection;
-import org.modelmapper.Condition;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.convention.MatchingStrategies;
-import org.modelmapper.spi.MappingContext;
-import org.springframework.beans.BeanUtils;
-import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
-import java.util.Comparator;
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.stream.Collectors;
-import java.util.stream.StreamSupport;
 
 @Service
 @Slf4j

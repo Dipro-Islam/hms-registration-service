@@ -1,7 +1,6 @@
 package co.egen.somch.registration.service.transform;
 
-import co.egen.somch.registration.dto.DepartmentDto;
-import co.egen.somch.registration.dto.LookupDetailDto;
+import co.egen.somch.common.dto.registration_service.DepartmentDto;
 import co.egen.somch.registration.entity.Department;
 
 import java.util.Objects;

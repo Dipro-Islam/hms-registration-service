@@ -1,6 +1,6 @@
 package co.egen.somch.registration.dto.projection;
 
-import co.egen.somch.registration.enums.LookupEnum;
+import co.egen.somch.common.enums.registration_service.LookupEnum;
 import com.querydsl.core.annotations.QueryProjection;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;

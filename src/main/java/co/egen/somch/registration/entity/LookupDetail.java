@@ -1,7 +1,7 @@
 package co.egen.somch.registration.entity;
 
-import co.egen.somch.registration.enums.LookupEnum;
-import co.egen.somch.registration.enums.StatusEnum;
+import co.egen.somch.common.enums.registration_service.LookupEnum;
+import co.egen.somch.common.enums.registration_service.StatusEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;

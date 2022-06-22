@@ -1,9 +1,9 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.CurrentEmployeeDto;
+import co.egen.somch.common.dto.registration_service.DoctorRoomLogDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
-import co.egen.somch.registration.dto.DoctorRoomLogDto;
 import co.egen.somch.registration.entity.DoctorRoomLog;
 import co.egen.somch.registration.entity.Room;
 import co.egen.somch.registration.repository.DepartmentRepository;

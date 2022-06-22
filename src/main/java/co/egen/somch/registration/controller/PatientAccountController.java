@@ -1,9 +1,9 @@
 package co.egen.somch.registration.controller;
 
+import co.egen.somch.common.dto.registration_service.PatientAccountDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.dto.PatientAccountDto;
 import co.egen.somch.registration.service.PatientAccountService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

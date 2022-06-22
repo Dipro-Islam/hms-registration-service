@@ -1,6 +1,6 @@
 package co.egen.somch.registration.controller;
 
-import co.egen.somch.registration.dto.DepartmentDto;
+import co.egen.somch.common.dto.registration_service.DepartmentDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.service.DepartmentService;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -16,15 +16,11 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.io.IOException;
-import java.util.Arrays;
-import java.util.List;
 
-import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.verify;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;

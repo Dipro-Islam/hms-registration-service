@@ -1,8 +1,6 @@
 package co.egen.somch.registration.dto.projection;
 
-import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import com.querydsl.core.annotations.QueryProjection;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;

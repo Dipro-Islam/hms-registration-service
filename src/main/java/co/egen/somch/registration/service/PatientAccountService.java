@@ -1,10 +1,10 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.dto.registration_service.PatientAccountDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoBasicDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoContactDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
-import co.egen.somch.registration.dto.PatientAccountDto;
-import co.egen.somch.registration.dto.PatientRegInfoBasicDto;
-import co.egen.somch.registration.dto.PatientRegInfoContactDto;
-import co.egen.somch.registration.dto.PatientRegInfoDto;
 import co.egen.somch.registration.entity.PatientAccount;
 import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.entity.QPatientAccount;

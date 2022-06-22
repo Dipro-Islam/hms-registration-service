@@ -1,8 +1,8 @@
 package co.egen.somch.registration.controller.response_dto;
 
-import co.egen.somch.registration.dto.DepartmentDto;
-import co.egen.somch.registration.dto.LookupDetailDto;
-import co.egen.somch.registration.dto.RoomDto;
+import co.egen.somch.common.dto.registration_service.DepartmentDto;
+import co.egen.somch.common.dto.registration_service.LookupDetailDto;
+import co.egen.somch.common.dto.registration_service.RoomDto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

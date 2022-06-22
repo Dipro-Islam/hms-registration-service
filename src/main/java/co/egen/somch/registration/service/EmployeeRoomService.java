@@ -1,11 +1,11 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.dto.registration_service.EmployeeRoomDto;
+import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.registration.controller.request_dto.EmployeeRoomSearchDto;
-import co.egen.somch.registration.dto.EmployeeRoomDto;
 import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
 import co.egen.somch.registration.dto.projection.QEmployeeRoomProjection;
 import co.egen.somch.registration.entity.*;
-import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import co.egen.somch.registration.repository.EmployeeRoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.transform.EmployeeRoomTransformService;

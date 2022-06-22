@@ -1,6 +1,6 @@
 package co.egen.somch.registration.service;
 
-import co.egen.somch.registration.dto.DepartmentDto;
+import co.egen.somch.common.dto.registration_service.DepartmentDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;

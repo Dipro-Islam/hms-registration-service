@@ -1,6 +1,6 @@
 package co.egen.somch.registration.service.transform;
 
-import co.egen.somch.registration.dto.PatientAccountDto;
+import co.egen.somch.common.dto.registration_service.PatientAccountDto;
 import co.egen.somch.registration.entity.PatientAccount;
 
 public class PatientTransformService {
