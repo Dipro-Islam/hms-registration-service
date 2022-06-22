@@ -1,6 +1,6 @@
 package co.egen.somch.registration.controller.request_dto;
 
-import co.egen.somch.registration.enums.PatientTypeEnum;
+import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;

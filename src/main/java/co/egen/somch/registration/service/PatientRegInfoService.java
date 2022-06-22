@@ -1,7 +1,13 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.file_service.FileInfoDto;
+import co.egen.somch.common.dto.registration_service.EnumDto;
+import co.egen.somch.common.dto.registration_service.PatientRegDocDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.file_service.FileCategoryEnum;
+import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
+import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
+import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.utill.DateUtility;
@@ -9,13 +15,7 @@ import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.registration.controller.request_dto.PatientRegInfoReportDto;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
-import co.egen.somch.registration.dto.EnumDto;
-import co.egen.somch.registration.dto.PatientRegDocDto;
-import co.egen.somch.registration.dto.PatientRegInfoDto;
 import co.egen.somch.registration.entity.*;
-import co.egen.somch.registration.enums.PatientRelationTypeEnum;
-import co.egen.somch.registration.enums.PatientTypeEnum;
-import co.egen.somch.registration.enums.RegistrationTypeEnum;
 import co.egen.somch.registration.enums.ReportResourceEnum;
 import co.egen.somch.registration.proxy.file_service.FileService;
 import co.egen.somch.registration.repository.PatientRegDocRepository;

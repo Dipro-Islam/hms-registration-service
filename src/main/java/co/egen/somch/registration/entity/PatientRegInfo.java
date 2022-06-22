@@ -1,8 +1,8 @@
 package co.egen.somch.registration.entity;
 
-import co.egen.somch.registration.enums.PatientRelationTypeEnum;
-import co.egen.somch.registration.enums.PatientTypeEnum;
-import co.egen.somch.registration.enums.RegistrationTypeEnum;
+import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
+import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
+import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Data;

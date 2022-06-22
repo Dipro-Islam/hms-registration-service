@@ -1,7 +1,7 @@
 package co.egen.somch.registration.service.transform;
 
 import co.egen.somch.registration.controller.request_dto.RoomWithDepartmentDto;
-import co.egen.somch.registration.dto.RoomDto;
+import co.egen.somch.common.dto.registration_service.RoomDto;
 import co.egen.somch.registration.entity.Room;
 
 public class RoomTransformService {

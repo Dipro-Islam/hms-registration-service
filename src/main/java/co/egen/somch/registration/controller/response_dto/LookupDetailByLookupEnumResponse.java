@@ -1,6 +1,6 @@
 package co.egen.somch.registration.controller.response_dto;
 
-import co.egen.somch.registration.enums.LookupEnum;
+import co.egen.somch.common.enums.registration_service.LookupEnum;
 import lombok.Data;
 
 import java.util.List;

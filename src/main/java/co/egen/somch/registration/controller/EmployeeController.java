@@ -1,12 +1,12 @@
 package co.egen.somch.registration.controller;
 
+import co.egen.somch.common.dto.registration_service.EmployeeDto;
+import co.egen.somch.common.dto.registration_service.EnumDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.controller.response_dto.DepartmentRoomResponse;
-import co.egen.somch.registration.dto.EmployeeDto;
-import co.egen.somch.registration.dto.EnumDto;
 import co.egen.somch.registration.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

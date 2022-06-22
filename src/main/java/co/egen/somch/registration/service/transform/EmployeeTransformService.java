@@ -1,6 +1,6 @@
 package co.egen.somch.registration.service.transform;
 
-import co.egen.somch.registration.dto.EmployeeDto;
+import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.registration.entity.Employee;
 
 public class EmployeeTransformService {

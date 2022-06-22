@@ -1,5 +1,8 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.dto.registration_service.EmployeeDto;
+import co.egen.somch.common.dto.registration_service.EnumDto;
+import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.controller.request_dto.ForgetPasswordResetRequest;
@@ -7,15 +10,11 @@ import co.egen.somch.registration.controller.request_dto.PasswordResetRequest;
 import co.egen.somch.registration.controller.request_dto.VerifyForgetPasswordRequest;
 import co.egen.somch.registration.controller.response_dto.DepartmentRoomResponse;
 import co.egen.somch.registration.controller.response_dto.RoomResponse;
-import co.egen.somch.registration.dto.EmployeeDto;
-import co.egen.somch.registration.dto.EnumDto;
 import co.egen.somch.registration.entity.*;
-import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import co.egen.somch.registration.repository.EmployeeDepartmentRepository;
 import co.egen.somch.registration.repository.EmployeeRepository;
 import co.egen.somch.registration.repository.EmployeeRoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
-import co.egen.somch.registration.service.predicate.EmployeePredicateService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;

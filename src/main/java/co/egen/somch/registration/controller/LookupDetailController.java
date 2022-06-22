@@ -1,13 +1,11 @@
 package co.egen.somch.registration.controller;
 
+import co.egen.somch.common.dto.registration_service.LookupDetailDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
 import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
-import co.egen.somch.registration.dto.DepartmentDto;
-import co.egen.somch.registration.dto.LookupDetailDto;
-import co.egen.somch.registration.entity.LookupDetail;
 import co.egen.somch.registration.service.LookupDetailService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,7 +14,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
 import java.util.List;
 import java.util.Objects;
 

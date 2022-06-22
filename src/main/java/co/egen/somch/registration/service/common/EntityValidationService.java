@@ -1,8 +1,8 @@
 package co.egen.somch.registration.service.common;
 
+import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.entity.*;
-import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import co.egen.somch.registration.repository.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

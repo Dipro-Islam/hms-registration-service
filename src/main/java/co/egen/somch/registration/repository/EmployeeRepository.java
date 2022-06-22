@@ -1,7 +1,7 @@
 package co.egen.somch.registration.repository;
 
+import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.registration.entity.Employee;
-import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

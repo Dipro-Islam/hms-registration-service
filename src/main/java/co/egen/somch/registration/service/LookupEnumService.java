@@ -1,7 +1,7 @@
 package co.egen.somch.registration.service;
 
-import co.egen.somch.registration.dto.LookupEnumDto;
-import co.egen.somch.registration.enums.LookupEnum;
+import co.egen.somch.common.dto.registration_service.LookupEnumDto;
+import co.egen.somch.common.enums.registration_service.LookupEnum;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.*;
 import org.springframework.stereotype.Service;

@@ -1,8 +1,8 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.dto.registration_service.LookupDetailDto;
 import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
 import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
-import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.LookupDetailRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;

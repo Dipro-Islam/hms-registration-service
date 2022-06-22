@@ -4,7 +4,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeDepartmentSearchDto;
-import co.egen.somch.registration.dto.EmployeeDepartmentDto;
+import co.egen.somch.common.dto.registration_service.EmployeeDepartmentDto;
 import co.egen.somch.registration.dto.projection.EmployeeDepartmentProjection;
 import co.egen.somch.registration.proxy.authorization_service.AuthorizationServiceProxyImpl;
 import co.egen.somch.registration.service.EmployeeDepartmentService;

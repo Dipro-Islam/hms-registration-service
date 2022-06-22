@@ -3,8 +3,6 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.dto.PatientRegDocDto;
-import co.egen.somch.registration.dto.PatientRegInfoDto;
 import co.egen.somch.registration.service.PatientRegDocService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

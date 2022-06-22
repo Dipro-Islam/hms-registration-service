@@ -1,10 +1,10 @@
 package co.egen.somch.registration.controller;
 
+import co.egen.somch.common.dto.registration_service.EmployeeRoomDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeRoomSearchDto;
-import co.egen.somch.registration.dto.EmployeeRoomDto;
 import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
 import co.egen.somch.registration.service.EmployeeRoomService;
 import lombok.RequiredArgsConstructor;
