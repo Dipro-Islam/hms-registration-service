@@ -37,6 +37,7 @@ import static co.egen.somch.registration.service.transform.PatientTransformServi
 @RequiredArgsConstructor
 public class PatientAccountService {
 
+  public static final String MOBILE_CODE = "+88";
   private final PatientAccountRepository patientAccountRepository;
   private final PatientRegInfoService patientRegInfoService;
   private final EntityManager entityManager;
@@ -101,14 +102,17 @@ public class PatientAccountService {
 //  }
 
   public PatientAccountDto login(PatientAccountDto patientAccountDto) {
+    addedCodeInMobileNumber(patientAccountDto);
     return getPatientAccountByEmailOrMobileAndPassword(patientAccountDto);
   }
 
   public Boolean isPatientAccount(PatientAccountDto patientAccountDto) {
+    addedCodeInMobileNumber(patientAccountDto);
     return Objects.nonNull(getPatientAccountBySearchParam(patientAccountDto));
   }
 
   public Boolean generateOTP(PatientAccountDto patientAccountDto) {
+    addedCodeInMobileNumber(patientAccountDto);
     PatientAccount patientAccount = getPatientAccountBySearchParam(patientAccountDto);
     if (Objects.nonNull(patientAccount)) {
       String otp = generateOTP();
@@ -124,6 +128,7 @@ public class PatientAccountService {
   }
 
   public Boolean verifyOTP(PatientAccountDto patientAccountDto) {
+    addedCodeInMobileNumber(patientAccountDto);
     Predicate predicate = patientAccountPredicateSearch(patientAccountDto);
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
     final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
@@ -240,9 +245,16 @@ public class PatientAccountService {
   }
 
   private void validateMobileNumber(PatientAccountDto patientAccountDto) {
+    addedCodeInMobileNumber(patientAccountDto);
     Matcher matcher = pattern.matcher(patientAccountDto.getMobile());
     if (!matcher.matches()) {
       throw new NotFoundException("Invalid mobile number");
+    }
+  }
+
+  private void addedCodeInMobileNumber(PatientAccountDto patientAccountDto) {
+    if (!patientAccountDto.getMobile().startsWith(MOBILE_CODE)) {
+      patientAccountDto.setMobile(MOBILE_CODE + patientAccountDto.getMobile());
     }
   }
 }
