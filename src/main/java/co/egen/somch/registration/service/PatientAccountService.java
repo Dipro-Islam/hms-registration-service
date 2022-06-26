@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.registration_service.PatientAccountDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoBasicDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoContactDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.PatientAccount;
 import co.egen.somch.registration.entity.PatientRegInfo;
@@ -22,6 +23,8 @@ import javax.persistence.EntityManager;
 import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.Random;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static co.egen.somch.registration.service.predicate.PatientAccountPredicateService.patientAccountPredicateSearch;
 import static co.egen.somch.registration.service.predicate.PatientRegInfoPredicateService.getPatientRegInfoSearchPredicateByPhoneAndEmail;
@@ -38,9 +41,12 @@ public class PatientAccountService {
   private final PatientRegInfoService patientRegInfoService;
   private final EntityManager entityManager;
   private final PasswordEncoder passwordEncoder;
+  private final Pattern pattern = Pattern.compile("^(?:\\+88)?(01[3-9]\\d{8})");
 
   @Transactional
   public PatientAccountDto savePatient(PatientAccountDto patientAccountDto) {
+    validateMobileNumber(patientAccountDto);
+
     Predicate predicate = patientAccountPredicateSearch(patientAccountDto);
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
     final JPAQuery<PatientAccount> queryAcc = new JPAQuery<>(entityManager);
@@ -135,6 +141,7 @@ public class PatientAccountService {
   }
 
   public PatientAccountDto updatePassword(PatientAccountDto patientAccountDto) {
+    validateMobileNumber(patientAccountDto);
     PatientAccount patientAccount = getPatientAccountBySearchParam(patientAccountDto);
     String encodedPassword = passwordEncoder.encode(patientAccountDto.getPassword());
     patientAccount.setPassword(encodedPassword);
@@ -149,7 +156,7 @@ public class PatientAccountService {
 
   private PatientAccountDto preparePatientAccountDto(PatientAccount savedPatientAccount, PatientRegInfoDto savedPatientRegInfoDto) {
     PatientAccountDto responsePatientAccountDto = mapPatientDto(savedPatientAccount, new PatientAccountDto());
-    if(Objects.nonNull(savedPatientRegInfoDto) && Objects.nonNull(savedPatientRegInfoDto.getPatientRegInfoBasicDto())) {
+    if (Objects.nonNull(savedPatientRegInfoDto) && Objects.nonNull(savedPatientRegInfoDto.getPatientRegInfoBasicDto())) {
       responsePatientAccountDto.setPatientName(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
       responsePatientAccountDto.setDob(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getDob());
       responsePatientAccountDto.setGenderId(savedPatientRegInfoDto.getPatientRegInfoBasicDto().getGenderId());
@@ -230,5 +237,12 @@ public class PatientAccountService {
   private void sendOTP(String mobile, String otp, int minutes) {
     // todo sms send for otp
     log.info("send sms for otp");
+  }
+
+  private void validateMobileNumber(PatientAccountDto patientAccountDto) {
+    Matcher matcher = pattern.matcher(patientAccountDto.getMobile());
+    if (!matcher.matches()) {
+      throw new NotFoundException("Invalid mobile number");
+    }
   }
 }
