@@ -19,10 +19,10 @@ import java.util.Objects;
 @RequiredArgsConstructor
 @Slf4j
 public class PatientAccountController {
-    
+
     private final PatientAccountService patientAccountService;
     private final ApiResponseEntityFactory responseFactory;
-    
+
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<PatientAccountDto>> save(@Valid @RequestBody PatientAccountDto patientAccountDto) {
@@ -42,7 +42,7 @@ public class PatientAccountController {
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<PatientAccountDto>> getById(@PathVariable("id") String id) {
         try {
-            return responseFactory.saveResponse("get patient account", patientAccountService.getPatientAccountById(id));
+            return responseFactory.getResponse(patientAccountService.getPatientAccountById(id));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -58,7 +58,7 @@ public class PatientAccountController {
     public ResponseEntity<ApiResponse<PatientAccountDto>> login(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             if(Objects.nonNull(patientAccountService.login(patientAccountDto))) {
-                return responseFactory.saveResponse("login successful", patientAccountService.login(patientAccountDto));
+                return responseFactory.getResponse(patientAccountService.login(patientAccountDto));
             } else {
                 return responseFactory.notFound("login unsuccessful");
             }
@@ -77,7 +77,7 @@ public class PatientAccountController {
     public ResponseEntity<ApiResponse<Boolean>> isPatientAccount(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             if(patientAccountService.isPatientAccount(patientAccountDto)) {
-                return responseFactory.saveResponse("patient account exists", true);
+                return responseFactory.getResponse(true);
             } else {
                 return responseFactory.notFound("patient account does not exist");
             }
@@ -96,7 +96,7 @@ public class PatientAccountController {
     public ResponseEntity<ApiResponse<Boolean>> sendOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             if(patientAccountService.generateOTP(patientAccountDto)) {
-                return responseFactory.saveResponse("send OTP successfully", true);
+                return responseFactory.getResponse(true);
             } else {
                 return responseFactory.notFound("send OTP unsuccessfully");
             }
@@ -115,7 +115,7 @@ public class PatientAccountController {
     public ResponseEntity<ApiResponse<Boolean>> verifyOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             if(patientAccountService.verifyOTP(patientAccountDto)) {
-                return responseFactory.saveResponse("verify OTP successfully", true);
+                return responseFactory.getResponse( true);
             } else {
                 return responseFactory.notFound("verify OTP unsuccessfully");
             }
@@ -133,7 +133,7 @@ public class PatientAccountController {
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
-            return responseFactory.saveResponse("update password successful", patientAccountService
+            return responseFactory.updateResponse("update password successful", patientAccountService
                 .updatePassword(patientAccountDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
