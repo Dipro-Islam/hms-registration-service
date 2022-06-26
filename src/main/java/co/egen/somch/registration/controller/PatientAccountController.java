@@ -54,7 +54,7 @@ public class PatientAccountController {
     }
 
     @PostMapping("/login")
-    @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<PatientAccountDto>> login(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             if(Objects.nonNull(patientAccountService.login(patientAccountDto))) {
@@ -73,7 +73,7 @@ public class PatientAccountController {
     }
 
     @PostMapping("/is-exist")
-    @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<Boolean>> isPatientAccount(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             if(patientAccountService.isPatientAccount(patientAccountDto)) {
@@ -92,7 +92,7 @@ public class PatientAccountController {
     }
 
     @PostMapping("/send-otp")
-    @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<Boolean>> sendOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             if(patientAccountService.generateOTP(patientAccountDto)) {
@@ -111,7 +111,7 @@ public class PatientAccountController {
     }
 
     @PostMapping("/verify-otp")
-    @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<Boolean>> verifyOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             if(patientAccountService.verifyOTP(patientAccountDto)) {
