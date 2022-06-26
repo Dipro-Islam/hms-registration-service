@@ -4,11 +4,10 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
 import co.egen.somch.registration.controller.request_dto.RoomWithDepartmentDto;
-import co.egen.somch.registration.dto.DepartmentDto;
-import co.egen.somch.registration.dto.DepartmentRoomDto;
-import co.egen.somch.registration.dto.RoomDto;
+import co.egen.somch.common.dto.registration_service.*;
+
 import co.egen.somch.registration.entity.*;
-import co.egen.somch.registration.enums.EmployeeTypeEnum;
+import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.registration.repository.RoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.RoomPredicateService;
@@ -257,7 +256,6 @@ public class RoomService {
       .stream()
       .map(drm -> {
         RoomDto roomDto = RoomTransformService.mapRoomDto(drm.getRoom(), new RoomDto());
-
         return roomDto;
       }).collect(Collectors.toList());
   }

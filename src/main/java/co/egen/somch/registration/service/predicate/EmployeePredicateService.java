@@ -1,8 +1,8 @@
 package co.egen.somch.registration.service.predicate;
 
+import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.entity.QEmployee;
-import co.egen.somch.registration.enums.EmployeeTypeEnum;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;

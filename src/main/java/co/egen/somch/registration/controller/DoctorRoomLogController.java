@@ -1,7 +1,7 @@
 package co.egen.somch.registration.controller;
 
+import co.egen.somch.common.dto.registration_service.DoctorRoomLogDto;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.dto.DoctorRoomLogDto;
 import co.egen.somch.registration.service.DoctorRoomLogService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;

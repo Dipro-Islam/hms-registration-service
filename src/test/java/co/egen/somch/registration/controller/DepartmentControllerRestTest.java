@@ -1,8 +1,8 @@
 package co.egen.somch.registration.controller;
 
+import co.egen.somch.common.dto.registration_service.DepartmentDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.registration.dto.AuthResponse;
-import co.egen.somch.registration.dto.DepartmentDto;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -15,8 +15,7 @@ Authorization: Bearer {{access_token}}
     "genderName": "Male",
     "patientTypeEnumKey": "STUDENT",
     "registrationTypeEnumKey": "WALK_IN",
-    "patientRelationTypeId": "SELF",
-    "patientRelationTypeName": "self"
+    "patientRelationTypeEnumKey": "SELF"
   },
   "patientRegInfoOtherDto": {
     "nationality": "Bangladeshi",
@@ -57,7 +56,8 @@ Authorization: Bearer {{access_token}}
     "phoneNumber":"01918777",
     "relationship": "sfsf",
     "address":"fsfs"
-  }
+  },
+  "isCompleted": true
 }
 
 ### Search patientRegInfo by patientRegId
@@ -103,7 +103,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-
+"patientAccountId": "8a5a97c5-a9a4-4b00-84c3-2a481d23cb0d"
 }
 ### Search patientRegInfo by for page
 POST http://localhost:9014/api/v1/registration/patient-reg-info/search
@@ -111,12 +111,13 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
+  "patientAccountId": "8a5a97c5-a9a4-4b00-84c3-2a481d23cb0d",
   "page": 0
 }
 
 
 ### patient single
-GET http://localhost:9009/api/v1/registration/patient-reg-info/22ecb812-fd88-4ce1-833f-b2116e338e70
+GET http://localhost:9009/api/v1/registration/patient-reg-info/e68008d1-9030-4f1e-9a77-fbc38cee1dc6
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 

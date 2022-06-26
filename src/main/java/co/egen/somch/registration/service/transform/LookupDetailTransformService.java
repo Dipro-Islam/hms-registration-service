@@ -1,16 +1,12 @@
 package co.egen.somch.registration.service.transform;
 
+import co.egen.somch.common.dto.registration_service.LookupDetailDto;
+import co.egen.somch.common.enums.registration_service.LookupEnum;
 import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
-import co.egen.somch.registration.dto.LookupDetailDto;
 import co.egen.somch.registration.entity.LookupDetail;
-import co.egen.somch.registration.enums.LookupEnum;
-
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
-import java.util.stream.DoubleStream;
 
 public class LookupDetailTransformService {
 	

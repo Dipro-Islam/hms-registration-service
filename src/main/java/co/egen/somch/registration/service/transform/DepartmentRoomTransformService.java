@@ -1,6 +1,6 @@
 package co.egen.somch.registration.service.transform;
 
-import co.egen.somch.registration.dto.DepartmentRoomDto;
+import co.egen.somch.common.dto.registration_service.DepartmentRoomDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.DepartmentRoom;
 import co.egen.somch.registration.entity.Room;

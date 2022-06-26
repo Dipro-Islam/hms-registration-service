@@ -1,8 +1,8 @@
 package co.egen.somch.registration.entity;
 
-import co.egen.somch.registration.enums.PatientRelationTypeEnum;
-import co.egen.somch.registration.enums.PatientTypeEnum;
-import co.egen.somch.registration.enums.RegistrationTypeEnum;
+import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
+import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
+import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -215,6 +215,9 @@ public class PatientRegInfo extends Auditable {
   
   @Column(name = "privileged_patient_approved")
   private Boolean privilegedPatientApproved;
+
+  @Column(name = "is_completed")
+  private Boolean isCompleted;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "patient_account_id", foreignKey = @ForeignKey(name = "fk_reg_patient_reg_info_patient_account_id"))

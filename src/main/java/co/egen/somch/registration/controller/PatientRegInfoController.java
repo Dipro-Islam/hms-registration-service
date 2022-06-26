@@ -1,16 +1,13 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.file_service.FileInfoDto;
+import co.egen.somch.common.dto.registration_service.EnumDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.controller.request_dto.EmergencyDTO;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
-import co.egen.somch.registration.dto.EnumDto;
-import co.egen.somch.registration.dto.LookupEnumDto;
-import co.egen.somch.registration.dto.PatientRegInfoDto;
-import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.service.PatientRegInfoService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

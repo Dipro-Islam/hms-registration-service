@@ -1,7 +1,7 @@
 package co.egen.somch.registration.service.transform;
 
-import co.egen.somch.registration.dto.DepartmentDto;
-import co.egen.somch.registration.dto.EmployeeDepartmentDto;
+import co.egen.somch.common.dto.registration_service.DepartmentDto;
+import co.egen.somch.common.dto.registration_service.EmployeeDepartmentDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.EmployeeDepartment;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -13,9 +13,7 @@ import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.BeanUtils;
 
-import javax.transaction.Transactional;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class TestTransformService {

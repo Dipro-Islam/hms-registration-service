@@ -1,27 +1,20 @@
 package co.egen.somch.registration.controller;
 
+import co.egen.somch.common.dto.registration_service.DepartmentDto;
+import co.egen.somch.common.dto.registration_service.EmployeeDepartmentDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
-import co.egen.somch.registration.dto.DepartmentDto;
-import co.egen.somch.registration.dto.EmployeeDepartmentDto;
-import co.egen.somch.registration.entity.Department;
-import co.egen.somch.registration.service.DepartmentService;
 import co.egen.somch.registration.service.TestService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import javax.validation.Valid;
 import java.util.List;
-import java.util.Objects;
 
 @RestController
 @RequestMapping

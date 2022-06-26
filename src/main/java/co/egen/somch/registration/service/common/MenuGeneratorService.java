@@ -1,7 +1,7 @@
 package co.egen.somch.registration.service.common;
 
-import co.egen.somch.registration.dto.ApiDto;
-import co.egen.somch.registration.dto.MenuWithApiDto;
+import co.egen.somch.common.dto.registration_service.ApiDto;
+import co.egen.somch.common.dto.registration_service.MenuWithApiDto;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;

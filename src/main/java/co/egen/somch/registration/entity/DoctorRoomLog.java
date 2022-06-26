@@ -1,6 +1,6 @@
 package co.egen.somch.registration.entity;
 
-import co.egen.somch.registration.enums.DoctorRoomStatusEnum;
+import co.egen.somch.common.enums.registration_service.DoctorRoomStatusEnum;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.GenericGenerator;

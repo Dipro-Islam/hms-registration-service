@@ -1,8 +1,9 @@
 package co.egen.somch.registration.enums;
 
+import co.egen.somch.common.dto.registration_service.LookupEnumDto;
+import co.egen.somch.common.enums.registration_service.LookupEnum;
 import co.egen.somch.common.exception.InvalidEnumKeyException;
 import co.egen.somch.common.exception.InvalidEnumValueException;
-import co.egen.somch.registration.dto.LookupEnumDto;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

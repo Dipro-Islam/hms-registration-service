@@ -1,7 +1,13 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.file_service.FileInfoDto;
+import co.egen.somch.common.dto.registration_service.EnumDto;
+import co.egen.somch.common.dto.registration_service.PatientRegDocDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.file_service.FileCategoryEnum;
+import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
+import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
+import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.utill.DateUtility;
@@ -9,13 +15,7 @@ import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.registration.controller.request_dto.PatientRegInfoReportDto;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
-import co.egen.somch.registration.dto.EnumDto;
-import co.egen.somch.registration.dto.PatientRegDocDto;
-import co.egen.somch.registration.dto.PatientRegInfoDto;
 import co.egen.somch.registration.entity.*;
-import co.egen.somch.registration.enums.PatientRelationTypeEnum;
-import co.egen.somch.registration.enums.PatientTypeEnum;
-import co.egen.somch.registration.enums.RegistrationTypeEnum;
 import co.egen.somch.registration.enums.ReportResourceEnum;
 import co.egen.somch.registration.proxy.file_service.FileService;
 import co.egen.somch.registration.repository.PatientRegDocRepository;
@@ -26,6 +26,7 @@ import co.egen.somch.registration.service.predicate.PatientRegInfoPredicateServi
 import co.egen.somch.registration.service.transform.PatientRegDocTransformService;
 import co.egen.somch.registration.service.transform.PatientRegInfoTransformService;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -33,6 +34,7 @@ import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.*;
+import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
@@ -48,7 +50,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import java.util.stream.StreamSupport;
 
 import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfo;
 import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDto;
@@ -223,11 +224,13 @@ public class PatientRegInfoService {
 
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
 
     var patientRegInfo = query
         .from(qPatientRegInfo)
         .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
+        .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
         .where(qPatientRegInfo.id.eq(id))
         .fetchFirst();
     if (Objects.isNull(patientRegInfo)) {
@@ -252,9 +255,11 @@ public class PatientRegInfoService {
     Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicateByIdOrPatientRegId(searchDto);
 
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
 
     var patientRegInfo = query.from(qPatientRegInfo)
+        .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
         .where(predicate)
         .fetchFirst();
 
@@ -278,19 +283,38 @@ public class PatientRegInfoService {
         searchDto.getPage(), searchDto.getSize(),
         Sort.by("registrationDate").descending());
 
-    Page<PatientRegInfo> resultPageList = patientRegInfoRepository.findAll(predicate, pageable);
-    var resultList = resultPageList.getContent().stream()
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientRegInfo.class));
+    var resultPageList = querydsl.applySorting(pageable.getSort(), query)
+        .from(qPatientRegInfo)
+        .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
+        .where(predicate)
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset())
+        .fetch();
+
+    var resultList = resultPageList.stream()
         .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
         .collect(Collectors.toList());
 
-    return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
+    return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
   public Page<PatientRegInfoDto> getAllPatientRegInfoList(PatientRegistrationSearchDto searchDto) {
     Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
-    List<PatientRegInfoDto> resultList = StreamSupport.stream(
-            patientRegInfoRepository.findAll(predicate).spliterator(), false)
-        //.filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
+
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+    var resultPageList = query
+        .from(qPatientRegInfo)
+        .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
+        .where(predicate)
+        .fetch();
+
+    List<PatientRegInfoDto> resultList = resultPageList.stream()
         .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
         .collect(Collectors.toList());
 

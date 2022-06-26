@@ -1,6 +1,6 @@
 package co.egen.somch.registration.entity;
 
-import co.egen.somch.registration.enums.EmployeeTypeEnum;
+import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

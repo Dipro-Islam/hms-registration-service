@@ -1,7 +1,7 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.dto.registration_service.EmployeeDepartmentDto;
 import co.egen.somch.registration.controller.request_dto.EmployeeDepartmentSearchDto;
-import co.egen.somch.registration.dto.EmployeeDepartmentDto;
 import co.egen.somch.registration.dto.projection.EmployeeDepartmentProjection;
 import co.egen.somch.registration.dto.projection.QEmployeeDepartmentProjection;
 import co.egen.somch.registration.entity.*;
