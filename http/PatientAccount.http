@@ -46,7 +46,6 @@ Authorization: Bearer {{access_token}}
 ### login with mobile
 POST http://localhost:9009/registration-service/api/v1/registration/patient-account/login
 Content-Type: application/json
-Authorization: Bearer {{access_token}}
 
 {
   "mobile":"01798111111",
@@ -57,7 +56,6 @@ Authorization: Bearer {{access_token}}
 ### search
 POST http://localhost:9009/registration-service/api/v1/registration/patient-account/is-exist
 Content-Type: application/json
-Authorization: Bearer {{access_token}}
 
 {
   "mobile":"01798111111"
@@ -66,7 +64,6 @@ Authorization: Bearer {{access_token}}
 ### generate otp
 POST http://localhost:9009/registration-service/api/v1/registration/patient-account/send-otp
 Content-Type: application/json
-Authorization: Bearer {{access_token}}
 
 {
   "mobile":"01798111111"
@@ -75,7 +72,6 @@ Authorization: Bearer {{access_token}}
 ### verify otp
 POST http://localhost:9009/registration-service/api/v1/registration/patient-account/verify-otp
 Content-Type: application/json
-Authorization: Bearer {{access_token}}
 
 {
   "mobile":"01798111111",

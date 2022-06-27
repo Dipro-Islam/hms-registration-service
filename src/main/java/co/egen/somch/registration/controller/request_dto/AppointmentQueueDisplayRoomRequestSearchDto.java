@@ -20,4 +20,6 @@ public class AppointmentQueueDisplayRoomRequestSearchDto {
   private LookupEnum lookupEnumKey;
   
   private String lookupDetailId;
+  
+  private Integer serial;
 }
