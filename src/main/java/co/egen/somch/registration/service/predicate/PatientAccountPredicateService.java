@@ -23,13 +23,20 @@ public class PatientAccountPredicateService {
     if (!StringUtils.isEmpty(searchDto.getEmail())) {
       builder.and(account.email.eq(searchDto.getEmail()));
     }
-    if (!StringUtils.isEmpty(searchDto.getOtp())) {
-      builder.and(account.otp.eq(searchDto.getOtp()));
+
+    builder.and(account.status.eq(true));
+    builder.and(account.enabled.eq(true));
+    return builder;
+  }
+
+  public static Predicate incompletePatientAccountPredicateSearch(PatientAccountDto searchDto) {
+    BooleanBuilder builder = new BooleanBuilder();
+
+    if (!StringUtils.isEmpty(searchDto.getMobile())) {
+      builder.and(account.mobile.eq(searchDto.getMobile()));
     }
-    if (Objects.nonNull(searchDto.getStatus()) && searchDto.getStatus()) {
-      builder.and(account.status.eq(true));
-    } else {
-      builder.and(account.status.eq(false));
+    if (!StringUtils.isEmpty(searchDto.getEmail())) {
+      builder.and(account.email.eq(searchDto.getEmail()));
     }
 
     builder.and(account.enabled.eq(true));
@@ -41,6 +48,20 @@ public class PatientAccountPredicateService {
 
     if (!StringUtils.isEmpty(searchDto.getMobile())) {
       builder.and(account.mobile.eq(searchDto.getMobile()));
+    }
+
+    builder.and(account.enabled.eq(true));
+    return builder;
+  }
+
+  public static Predicate patientAccountWithMobileAndOTPPredicateSearch(PatientAccountDto searchDto) {
+    BooleanBuilder builder = new BooleanBuilder();
+
+    if (!StringUtils.isEmpty(searchDto.getMobile())) {
+      builder.and(account.mobile.eq(searchDto.getMobile()));
+    }
+    if (!StringUtils.isEmpty(searchDto.getOtp())) {
+      builder.and(account.otp.eq(searchDto.getOtp()));
     }
 
     builder.and(account.enabled.eq(true));

@@ -1,3 +1,40 @@
+### is exist
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account/is-exist
+Content-Type: application/json
+
+{
+  "mobile":"01798111111"
+}
+
+### generate otp for incomplete account
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account/send-otp
+Content-Type: application/json
+
+{
+  "mobile":"01798111111",
+  "registrationTypeEnumKey":"WALK_IN",
+  "status": false
+}
+
+### generate otp for complete account
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account/send-otp
+Content-Type: application/json
+
+{
+  "mobile":"01798111111",
+  "registrationTypeEnumKey":"WALK_IN",
+  "status": true
+}
+
+### verify otp
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account/verify-otp
+Content-Type: application/json
+
+{
+  "mobile":"01798111111",
+  "otp":"744532"
+}
+
 ### save patientAccount
 POST http://localhost:9009/registration-service/api/v1/registration/patient-account
 Content-Type: application/json
@@ -55,52 +92,6 @@ Content-Type: application/json
   "status": true
 }
 
-### search
-POST http://localhost:9009/registration-service/api/v1/registration/patient-account/is-exist
-Content-Type: application/json
-
-{
-  "mobile":"01798111111",
-  "status": false
-}
-
-### search
-POST http://localhost:9009/registration-service/api/v1/registration/patient-account/is-exist
-Content-Type: application/json
-
-{
-  "mobile":"01798111111",
-  "status": true
-}
-
-### generate otp for incomplete account
-POST http://localhost:9009/registration-service/api/v1/registration/patient-account/send-otp
-Content-Type: application/json
-
-{
-  "mobile":"01798111111",
-  "registrationTypeEnumKey":"WALK_IN"
-}
-
-### generate otp for complete account
-POST http://localhost:9009/registration-service/api/v1/registration/patient-account/send-otp
-Content-Type: application/json
-
-{
-  "mobile":"01798111111",
-  "registrationTypeEnumKey":"WALK_IN"
-}
-
-### verify otp
-POST http://localhost:9009/registration-service/api/v1/registration/patient-account/verify-otp
-Content-Type: application/json
-
-{
-  "mobile":"01798111111",
-  "otp":"701672",
-  "status": true
-}
-
 ### update password
 POST http://localhost:9009/registration-service/api/v1/registration/patient-account/update-password
 Content-Type: application/json
@@ -112,7 +103,6 @@ Authorization: Bearer {{access_token}}
   "password":"123456",
   "newPassword":"234567",
   "registrationTypeEnumKey":"WALK_IN",
-  "osType":"IOS",
   "status": true
 }
 
@@ -124,15 +114,16 @@ Authorization: Bearer {{access_token}}
 {
   "mobile":"01798111111",
   "password":"234567",
+  "osType":"IOS",
   "status": true
 }
 
-### get patient account
-GET http://localhost:9009/registration-service/api/v1/registration/patient-account/af6f6a69-c208-4146-b0fa-4319119519de
+### get complete patient account
+GET http://localhost:9009/registration-service/api/v1/registration/patient-account/e31b9cf0-7183-4a1f-ad5d-1cca115d4b32
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
-### get patient account
+### get complete patient account
 GET http://localhost:9009/registration-service/api/v1/registration/patient-account/8
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
