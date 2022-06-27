@@ -42,6 +42,9 @@ public class PatientAccount extends Auditable {
 	@Column(name = "otp")
 	private String otp;
 
+	@Column(name = "otp_no")
+	private int otpNo;
+
 	@Column(name = "os_type")
 	private OSTypeEnum osType;
 
