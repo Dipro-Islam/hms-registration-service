@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.registration_service.PatientAccountDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoBasicDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoContactDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.PatientAccount;
@@ -27,6 +28,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static co.egen.somch.registration.service.predicate.PatientAccountPredicateService.patientAccountPredicateSearch;
+import static co.egen.somch.registration.service.predicate.PatientAccountPredicateService.patientAccountWithMobilePredicateSearch;
 import static co.egen.somch.registration.service.predicate.PatientRegInfoPredicateService.getPatientRegInfoSearchPredicateByPhoneAndEmail;
 import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDto;
 import static co.egen.somch.registration.service.transform.PatientTransformService.mapPatient;
@@ -48,18 +50,23 @@ public class PatientAccountService {
   public PatientAccountDto savePatient(PatientAccountDto patientAccountDto) {
     validateMobileNumber(patientAccountDto);
 
-    Predicate predicate = patientAccountPredicateSearch(patientAccountDto);
+    Predicate predicate = patientAccountWithMobilePredicateSearch(patientAccountDto);
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
     final JPAQuery<PatientAccount> queryAcc = new JPAQuery<>(entityManager);
     PatientAccount savedPatientAccount = queryAcc.from(qPatientAccount)
         .where(predicate)
         .fetchFirst();
 
-    if (Objects.isNull(savedPatientAccount)) {
+    if (!Objects.isNull(savedPatientAccount)) {
       PatientAccount patientAccount = mapPatient(new PatientAccount(), patientAccountDto);
-
+      patientAccount.setId(savedPatientAccount.getId());
+      patientAccount.setStatus(true);
+      patientAccount.setOsType(patientAccountDto.getOsType());
       String encodedPassword = passwordEncoder.encode(patientAccountDto.getPassword());
       patientAccount.setPassword(encodedPassword);
+      patientAccount.setOtp(savedPatientAccount.getOtp());
+      patientAccount.setOtpVerified(savedPatientAccount.getOtpVerified());
+      patientAccount.setOtpExpireTime(savedPatientAccount.getOtpExpireTime());
 
       savedPatientAccount = patientAccountRepository.save(patientAccount);
     }
@@ -111,24 +118,21 @@ public class PatientAccountService {
     return Objects.nonNull(getPatientAccountBySearchParam(patientAccountDto));
   }
 
-  public Boolean generateOTP(PatientAccountDto patientAccountDto) {
-    addedCodeInMobileNumber(patientAccountDto);
+  public Boolean sendOTP(PatientAccountDto patientAccountDto) {
+    validateMobileNumber(patientAccountDto);
     PatientAccount patientAccount = getPatientAccountBySearchParam(patientAccountDto);
     if (Objects.nonNull(patientAccount)) {
-      String otp = generateOTP();
-      LocalDateTime otpExpire = LocalDateTime.now().plusMinutes(5);
-      patientAccount.setOtp(otp);
-      patientAccount.setOtpExpireTime(otpExpire);
-      patientAccount.setOtpVerified(false);
-      patientAccountRepository.save(patientAccount);
-      sendOTP(patientAccountDto.getMobile(), otp, otpExpire.getMinute());
-      return true;
+      sendOTPInAccount(patientAccountDto.getMobile(), patientAccountDto.getRegistrationTypeEnumKey(), patientAccount);
+    } else {
+      sendOTPInAccount(patientAccountDto.getMobile(), patientAccountDto.getRegistrationTypeEnumKey(), PatientAccount.builder()
+          .status(patientAccountDto.getStatus())
+          .build());
     }
-    return false;
+    return true;
   }
 
   public Boolean verifyOTP(PatientAccountDto patientAccountDto) {
-    addedCodeInMobileNumber(patientAccountDto);
+    validateMobileNumber(patientAccountDto);
     Predicate predicate = patientAccountPredicateSearch(patientAccountDto);
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
     final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
@@ -239,10 +243,10 @@ public class PatientAccountService {
 
   private String generateOTP() {
     Random random = new Random();
-    return String.format("%04d", random.nextInt(10000));
+    return String.format("%06d", random.nextInt(1000000));
   }
 
-  private void sendOTP(String mobile, String otp, int minutes) {
+  private void sendOTPInMobile(String mobile, String otp, int minutes) {
     // todo sms send for otp
     log.info("send sms for otp");
   }
@@ -256,8 +260,20 @@ public class PatientAccountService {
   }
 
   private void addedCodeInMobileNumber(PatientAccountDto patientAccountDto) {
-    if (!patientAccountDto.getMobile().startsWith(MOBILE_CODE)) {
+    if (Objects.nonNull(patientAccountDto.getMobile()) && !patientAccountDto.getMobile().startsWith(MOBILE_CODE)) {
       patientAccountDto.setMobile(MOBILE_CODE + patientAccountDto.getMobile());
     }
+  }
+
+  private void sendOTPInAccount(String mobile, RegistrationTypeEnum registrationTypeEnumKey, PatientAccount patientAccount) {
+    String otp = generateOTP();
+    LocalDateTime otpExpire = LocalDateTime.now().plusMinutes(5);
+    patientAccount.setMobile(mobile);
+    patientAccount.setOtp(otp);
+    patientAccount.setOtpExpireTime(otpExpire);
+    patientAccount.setOtpVerified(false);
+    patientAccount.setRegistrationTypeEnumKey(registrationTypeEnumKey);
+    patientAccountRepository.save(patientAccount);
+    sendOTPInMobile(mobile, otp, otpExpire.getMinute());
   }
 }

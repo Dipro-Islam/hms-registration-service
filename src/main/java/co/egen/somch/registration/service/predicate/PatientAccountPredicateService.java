@@ -6,6 +6,8 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
+import java.util.Objects;
+
 public class PatientAccountPredicateService {
   private final static QPatientAccount account = QPatientAccount.patientAccount;
 
@@ -23,6 +25,22 @@ public class PatientAccountPredicateService {
     }
     if (!StringUtils.isEmpty(searchDto.getOtp())) {
       builder.and(account.otp.eq(searchDto.getOtp()));
+    }
+    if (Objects.nonNull(searchDto.getStatus()) && searchDto.getStatus()) {
+      builder.and(account.status.eq(true));
+    } else {
+      builder.and(account.status.eq(false));
+    }
+
+    builder.and(account.enabled.eq(true));
+    return builder;
+  }
+
+  public static Predicate patientAccountWithMobilePredicateSearch(PatientAccountDto searchDto) {
+    BooleanBuilder builder = new BooleanBuilder();
+
+    if (!StringUtils.isEmpty(searchDto.getMobile())) {
+      builder.and(account.mobile.eq(searchDto.getMobile()));
     }
 
     builder.and(account.enabled.eq(true));

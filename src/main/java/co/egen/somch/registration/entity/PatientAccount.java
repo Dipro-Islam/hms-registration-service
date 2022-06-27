@@ -1,8 +1,10 @@
 package co.egen.somch.registration.entity;
 
+import co.egen.somch.common.enums.registration_service.OSTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -20,6 +22,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
+@Builder
 public class PatientAccount extends Auditable {
 	@Id
 	@GeneratedValue(generator="uuid")
@@ -40,7 +43,7 @@ public class PatientAccount extends Auditable {
 	private String otp;
 
 	@Column(name = "os_type")
-	private String osType;
+	private OSTypeEnum osType;
 
 	@Column(name = "otp_expire_time")
 	@DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
@@ -49,6 +52,9 @@ public class PatientAccount extends Auditable {
 
 	@Column(name = "otp_verified")
 	private Boolean otpVerified;
+
+	@Column(name = "status" , nullable = false)
+	private Boolean status = false;
 
 	@Column(name = "registration_type_enum_key", nullable = false)
 	@Enumerated(EnumType.STRING)
