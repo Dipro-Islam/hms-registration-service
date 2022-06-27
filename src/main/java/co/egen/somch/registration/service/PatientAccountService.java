@@ -38,7 +38,6 @@ import static co.egen.somch.registration.service.transform.PatientTransformServi
 @RequiredArgsConstructor
 public class PatientAccountService {
 
-  public static final String MOBILE_CODE = "+88";
   private final PatientAccountRepository patientAccountRepository;
   private final PatientRegInfoService patientRegInfoService;
   private final EntityManager entityManager;
@@ -59,7 +58,7 @@ public class PatientAccountService {
     if (!Objects.isNull(savedPatientAccount)) {
       PatientAccount patientAccount = mapPatient(new PatientAccount(), patientAccountDto);
       patientAccount.setId(savedPatientAccount.getId());
-      patientAccount.setStatus(true);
+      patientAccount.setIsExist(true);
       String encodedPassword = passwordEncoder.encode(patientAccountDto.getPassword());
       patientAccount.setPassword(encodedPassword);
 
@@ -88,13 +87,12 @@ public class PatientAccountService {
   }
 
   public PatientAccountDto login(PatientAccountDto patientAccountDto) {
-    addedCodeInMobileNumber(patientAccountDto);
     return getPatientAccountByEmailOrMobileAndPassword(patientAccountDto);
   }
 
   public Boolean isPatientAccount(PatientAccountDto patientAccountDto) {
-    addedCodeInMobileNumber(patientAccountDto);
-    return Objects.nonNull(getIncompletePatientAccountBySearchParam(patientAccountDto));
+    PatientAccount patientAccount = getIncompletePatientAccountBySearchParam(patientAccountDto);
+    return Objects.nonNull(patientAccount) && patientAccount.getIsExist();
   }
 
   public Boolean sendOTP(PatientAccountDto patientAccountDto) {
@@ -104,7 +102,7 @@ public class PatientAccountService {
       sendOTPInAccount(patientAccountDto.getMobile(), patientAccountDto.getRegistrationTypeEnumKey(), patientAccount);
     } else {
       sendOTPInAccount(patientAccountDto.getMobile(), patientAccountDto.getRegistrationTypeEnumKey(), PatientAccount.builder()
-          .status(patientAccountDto.getStatus())
+          .isExist(patientAccountDto.getIsExist())
           .build());
     }
     return true;
@@ -249,16 +247,9 @@ public class PatientAccountService {
   }
 
   private void validateMobileNumber(PatientAccountDto patientAccountDto) {
-    addedCodeInMobileNumber(patientAccountDto);
     Matcher matcher = pattern.matcher(patientAccountDto.getMobile());
     if (!matcher.matches()) {
       throw new NotFoundException("Invalid mobile number");
-    }
-  }
-
-  private void addedCodeInMobileNumber(PatientAccountDto patientAccountDto) {
-    if (Objects.nonNull(patientAccountDto.getMobile()) && !patientAccountDto.getMobile().startsWith(MOBILE_CODE)) {
-      patientAccountDto.setMobile(MOBILE_CODE + patientAccountDto.getMobile());
     }
   }
 
