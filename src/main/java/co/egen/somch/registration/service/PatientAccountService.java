@@ -120,7 +120,7 @@ public class PatientAccountService {
 
   public Boolean sendOTP(PatientAccountDto patientAccountDto) {
     validateMobileNumber(patientAccountDto);
-    PatientAccount patientAccount = getPatientAccountBySearchParam(patientAccountDto);
+    PatientAccount patientAccount = getPatientAccountByMobile(patientAccountDto);
     if (Objects.nonNull(patientAccount)) {
       sendOTPInAccount(patientAccountDto.getMobile(), patientAccountDto.getRegistrationTypeEnumKey(), patientAccount);
     } else {
@@ -230,6 +230,15 @@ public class PatientAccountService {
     } else {
       return null;
     }
+  }
+
+  private PatientAccount getPatientAccountByMobile(PatientAccountDto patientAccountDto) {
+    Predicate predicate = patientAccountWithMobilePredicateSearch(patientAccountDto);
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
+    return query.from(qPatientAccount)
+        .where(predicate)
+        .fetchFirst();
   }
 
   private PatientAccount getPatientAccountBySearchParam(PatientAccountDto patientAccountDto) {
