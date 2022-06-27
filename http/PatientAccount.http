@@ -13,7 +13,7 @@ Content-Type: application/json
 {
   "mobile":"01798111111",
   "registrationTypeEnumKey":"WALK_IN",
-  "status": false
+  "isExist": false
 }
 
 ### generate otp for complete account
@@ -23,7 +23,7 @@ Content-Type: application/json
 {
   "mobile":"01798111111",
   "registrationTypeEnumKey":"WALK_IN",
-  "status": true
+  "isExist": true
 }
 
 ### verify otp
@@ -32,7 +32,7 @@ Content-Type: application/json
 
 {
   "mobile":"01798111111",
-  "otp":"744532"
+  "otp":"115915"
 }
 
 ### save patientAccount
@@ -42,7 +42,7 @@ Authorization: Bearer {{access_token}}
 
 {
   "email":"shaiful.islam@egeneration.co",
-  "mobile":"+8801798111111",
+  "mobile":"01798111111",
   "password":"123456",
   "registrationTypeEnumKey":"WALK_IN",
   "osType":"IOS"

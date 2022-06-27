@@ -24,7 +24,7 @@ public class PatientAccountPredicateService {
       builder.and(account.email.eq(searchDto.getEmail()));
     }
 
-    builder.and(account.status.eq(true));
+    builder.and(account.isExist.eq(true));
     builder.and(account.enabled.eq(true));
     return builder;
   }
@@ -38,7 +38,7 @@ public class PatientAccountPredicateService {
     if (!StringUtils.isEmpty(searchDto.getEmail())) {
       builder.and(account.email.eq(searchDto.getEmail()));
     }
-
+    builder.and(account.isExist.eq(false));
     builder.and(account.enabled.eq(true));
     return builder;
   }
