@@ -148,10 +148,13 @@ public class PatientAccountService {
   public PatientAccountDto updatePassword(PatientAccountDto patientAccountDto) {
     validateMobileNumber(patientAccountDto);
     PatientAccount patientAccount = getPatientAccountBySearchParam(patientAccountDto);
-    String encodedPassword = passwordEncoder.encode(patientAccountDto.getPassword());
-    patientAccount.setPassword(encodedPassword);
-    PatientAccount savedPatientAccount = patientAccountRepository.save(patientAccount);
-    return mapPatientDto(savedPatientAccount, new PatientAccountDto());
+    if (passwordEncoder.matches(patientAccountDto.getPassword(), patientAccount.getPassword())) {
+      String encodedPassword = passwordEncoder.encode(patientAccountDto.getNewPassword());
+      patientAccount.setPassword(encodedPassword);
+      PatientAccount savedPatientAccount = patientAccountRepository.save(patientAccount);
+      return mapPatientDto(savedPatientAccount, new PatientAccountDto());
+    }
+    return PatientAccountDto.builder().build();
   }
 
   public PatientAccountDto getPatientAccountById(String id) {

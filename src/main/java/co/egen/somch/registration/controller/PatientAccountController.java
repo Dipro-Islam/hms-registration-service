@@ -24,7 +24,7 @@ public class PatientAccountController {
     private final ApiResponseEntityFactory responseFactory;
 
     @PostMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<PatientAccountDto>> save(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             return responseFactory.saveResponse("patient account save success", patientAccountService.savePatient(patientAccountDto));
