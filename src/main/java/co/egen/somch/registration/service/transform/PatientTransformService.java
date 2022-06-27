@@ -17,7 +17,6 @@ public class PatientTransformService {
 	
 	public static PatientAccount mapPatient(PatientAccount patientAccount, PatientAccountDto patientAccountDto){
 		return patientAccount
-				.setId(patientAccountDto.getId())
 				.setEmail(patientAccountDto.getEmail())
 				.setMobile(patientAccountDto.getMobile())
 				.setRegistrationTypeEnumKey(patientAccountDto.getRegistrationTypeEnumKey())

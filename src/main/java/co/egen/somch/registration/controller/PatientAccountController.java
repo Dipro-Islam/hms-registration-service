@@ -73,7 +73,7 @@ public class PatientAccountController {
     }
 
     @PostMapping("/is-exist")
-    @PreAuthorize("permitAll")
+    @PreAuthorize("permitAll") // why it is permit all
     public ResponseEntity<ApiResponse<Boolean>> isPatientAccount(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             if(patientAccountService.isPatientAccount(patientAccountDto)) {
@@ -95,8 +95,8 @@ public class PatientAccountController {
     @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<Boolean>> sendOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
-            if(patientAccountService.generateOTP(patientAccountDto)) {
-                return responseFactory.getResponse(true);
+            if(patientAccountService.sendOTP(patientAccountDto)) {
+                return responseFactory.getResponse(true, "send OTP successfully");
             } else {
                 return responseFactory.notFound("send OTP unsuccessfully");
             }
@@ -115,7 +115,7 @@ public class PatientAccountController {
     public ResponseEntity<ApiResponse<Boolean>> verifyOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             if(patientAccountService.verifyOTP(patientAccountDto)) {
-                return responseFactory.getResponse( true);
+                return responseFactory.getResponse( true, "verify OTP successfully");
             } else {
                 return responseFactory.notFound("verify OTP unsuccessfully");
             }
