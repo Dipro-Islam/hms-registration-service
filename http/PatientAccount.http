@@ -32,7 +32,7 @@ Content-Type: application/json
 
 {
   "mobile":"01798111111",
-  "otp":"115915"
+  "otp":"544128"
 }
 
 ### save patientAccount
@@ -55,7 +55,6 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "email":"shaiful.islam@egeneration.co",
   "mobile":"01798111111",
   "password":"123456",
   "registrationTypeEnumKey":"WALK_IN",
@@ -63,7 +62,6 @@ Authorization: Bearer {{access_token}}
 
   "patientName":"shaiful islam test",
   "dob":"1990-01-01",
-  "genderId":"aea2af7c-1463-47c6-8889-649f7bd866a2",
   "genderName":"Male",
   "patientTypeEnumKey":"GENERAL",
   "patientRelationTypeEnumKey":"SELF"
