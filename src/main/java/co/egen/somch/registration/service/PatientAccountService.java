@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.registration_service.PatientAccountDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoBasicDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoContactDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
@@ -29,6 +30,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.common.utill.DateUtility.getStringFromDate;
 import static co.egen.somch.registration.service.predicate.PatientAccountPredicateService.*;
 import static co.egen.somch.registration.service.predicate.PatientRegInfoPredicateService.getPatientRegInfoSearchPredicateByPhoneAndEmail;
 import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDto;
@@ -40,6 +42,7 @@ import static co.egen.somch.registration.service.transform.PatientTransformServi
 @RequiredArgsConstructor
 public class PatientAccountService {
 
+  private static final String YYYY_MM_DD = "yyyy-MM-dd";
   private final PatientAccountRepository patientAccountRepository;
   private final PatientRegInfoService patientRegInfoService;
   private final EntityManager entityManager;
@@ -281,7 +284,15 @@ public class PatientAccountService {
         .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
         .where(qPatientRegInfo.patientAccountId.eq(responsePatientAccountDto.getId()))
         .fetch();
-    List<String> patientRegInfoIds = patientRegInfoList.stream().map(patientRegInfo -> patientRegInfo.getId()).collect(Collectors.toList());
+    List<String> patientRegInfoIds = patientRegInfoList.stream()
+        .map(patientRegInfo -> patientRegInfo.getPatientRegId()).collect(Collectors.toList());
+    PatientRegInfo selfPatientRegInfo = patientRegInfoList.stream()
+        .filter(patientRegInfo -> PatientRelationTypeEnum.SELF.equals(patientRegInfo.getPatientRelationTypeEnumKey())).findFirst().get();
+    if (Objects.nonNull(selfPatientRegInfo)) {
+      responsePatientAccountDto.setPatientName(selfPatientRegInfo.getPatientName());
+      responsePatientAccountDto.setDob(getStringFromDate(selfPatientRegInfo.getDob(), YYYY_MM_DD));
+      responsePatientAccountDto.setGenderName(selfPatientRegInfo.getGenderName());
+    }
     responsePatientAccountDto.setPatientRegInfoId(patientRegInfoIds);
   }
 }
