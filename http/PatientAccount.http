@@ -90,6 +90,17 @@ Content-Type: application/json
   "status": true
 }
 
+### login with mobile
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account/login
+Content-Type: application/json
+
+{
+  "mobile":"0179811111177",
+  "password":"123456",
+  "osType":"IOS",
+  "status": true
+}
+
 ### update password
 POST http://localhost:9009/registration-service/api/v1/registration/patient-account/update-password
 Content-Type: application/json

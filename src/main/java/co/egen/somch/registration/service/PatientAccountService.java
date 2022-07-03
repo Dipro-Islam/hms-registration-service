@@ -93,7 +93,9 @@ public class PatientAccountService {
 
   public PatientAccountDto login(PatientAccountDto patientAccountDto) {
     PatientAccountDto responsePatientAccountDto = getPatientAccountByEmailOrMobileAndPassword(patientAccountDto);
-    addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
+    if (Objects.nonNull(responsePatientAccountDto)) {
+      addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
+    }
     return responsePatientAccountDto;
   }
 
@@ -136,7 +138,7 @@ public class PatientAccountService {
   public PatientAccountDto updatePassword(PatientAccountDto patientAccountDto) {
     validateMobileNumber(patientAccountDto);
     PatientAccount patientAccount = getCompletePatientAccountBySearchParam(patientAccountDto);
-    if (passwordEncoder.matches(patientAccountDto.getPassword(), patientAccount.getPassword())) {
+    if (Objects.nonNull(patientAccount) && passwordEncoder.matches(patientAccountDto.getPassword(), patientAccount.getPassword())) {
       String encodedPassword = passwordEncoder.encode(patientAccountDto.getNewPassword());
       patientAccount.setPassword(encodedPassword);
       PatientAccount savedPatientAccount = patientAccountRepository.save(patientAccount);
@@ -144,14 +146,17 @@ public class PatientAccountService {
       addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
       return responsePatientAccountDto;
     }
-    return PatientAccountDto.builder().build();
+    throw new NotFoundException("data not found");
   }
 
   public PatientAccountDto getPatientAccountById(String id) {
     PatientAccount patientAccount = getCompletePatientAccountBySearchParam(PatientAccountDto.builder().id(id).build());
-    PatientAccountDto responsePatientAccountDto = mapPatientDto(patientAccount, new PatientAccountDto());
-    addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
-    return responsePatientAccountDto;
+    if (Objects.nonNull(patientAccount)) {
+      PatientAccountDto responsePatientAccountDto = mapPatientDto(patientAccount, new PatientAccountDto());
+      addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
+      return responsePatientAccountDto;
+    }
+    throw new NotFoundException("data not found");
   }
 
   private PatientAccountDto preparePatientAccountDto(PatientAccount savedPatientAccount, PatientRegInfoDto savedPatientRegInfoDto) {
@@ -210,7 +215,7 @@ public class PatientAccountService {
     PatientAccount patientAccount = query.from(qPatientAccount)
         .where(predicate)
         .fetchFirst();
-    if (passwordEncoder.matches(patientAccountDto.getPassword(), patientAccount.getPassword())) {
+    if (Objects.nonNull(patientAccount) && passwordEncoder.matches(patientAccountDto.getPassword(), patientAccount.getPassword())) {
       patientAccount.setOsType(patientAccountDto.getOsType());
       patientAccountRepository.save(patientAccount);
       return mapPatientDto(patientAccount, new PatientAccountDto());
