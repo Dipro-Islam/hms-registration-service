@@ -93,7 +93,9 @@ public class PatientAccountService {
 
   public PatientAccountDto login(PatientAccountDto patientAccountDto) {
     PatientAccountDto responsePatientAccountDto = getPatientAccountByEmailOrMobileAndPassword(patientAccountDto);
-    addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
+    if(Objects.nonNull(responsePatientAccountDto)) {
+      addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
+    }
     return responsePatientAccountDto;
   }
 
@@ -210,7 +212,7 @@ public class PatientAccountService {
     PatientAccount patientAccount = query.from(qPatientAccount)
         .where(predicate)
         .fetchFirst();
-    if (passwordEncoder.matches(patientAccountDto.getPassword(), patientAccount.getPassword())) {
+    if (Objects.nonNull(patientAccount) && passwordEncoder.matches(patientAccountDto.getPassword(), patientAccount.getPassword())) {
       patientAccount.setOsType(patientAccountDto.getOsType());
       patientAccountRepository.save(patientAccount);
       return mapPatientDto(patientAccount, new PatientAccountDto());
