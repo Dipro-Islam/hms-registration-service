@@ -285,11 +285,13 @@ public class PatientRegInfoService {
 
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientRegInfo.class));
     var resultPageList = querydsl.applySorting(pageable.getSort(), query)
         .from(qPatientRegInfo)
         .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
+        .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
         .where(predicate)
         .limit(pageable.getPageSize())
         .offset(pageable.getOffset())
@@ -307,10 +309,12 @@ public class PatientRegInfoService {
 
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
     var resultPageList = query
         .from(qPatientRegInfo)
         .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
+        .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
         .where(predicate)
         .fetch();
 
