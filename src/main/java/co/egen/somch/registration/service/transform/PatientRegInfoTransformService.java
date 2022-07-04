@@ -99,7 +99,7 @@ public class PatientRegInfoTransformService {
         .setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto)
         .setEnabled(patientRegInfo.getEnabled())
         .setPatientAccountDto(patientAccountDto)
-        .setPatientAccountId(Objects.nonNull(patientRegInfo.getPatientAccount()) == true ? patientRegInfo.getPatientAccount().getId() : null)
+        .setPatientAccountId(patientRegInfo.getPatientAccountId())
         .setIsCompleted(patientRegInfo.getIsCompleted());
   }
 
@@ -108,7 +108,7 @@ public class PatientRegInfoTransformService {
 
     patientRegInfo.setId(patientRegInfoDto.getId());
     patientRegInfo.setIsCompleted(patientRegInfoDto.getIsCompleted());
-    patientRegInfo.setPatientRegId(patientRegInfoDto.getPatientAccountId());
+    patientRegInfo.setPatientAccountId(patientRegInfoDto.getPatientAccountId());
     if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto())) {
       patientRegInfo.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
       patientRegInfo.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
