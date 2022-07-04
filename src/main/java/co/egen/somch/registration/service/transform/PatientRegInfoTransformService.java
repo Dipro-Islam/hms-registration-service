@@ -108,6 +108,7 @@ public class PatientRegInfoTransformService {
 
     patientRegInfo.setId(patientRegInfoDto.getId());
     patientRegInfo.setIsCompleted(patientRegInfoDto.getIsCompleted());
+    patientRegInfo.setPatientRegId(patientRegInfoDto.getPatientAccountId());
     if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto())) {
       patientRegInfo.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
       patientRegInfo.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
