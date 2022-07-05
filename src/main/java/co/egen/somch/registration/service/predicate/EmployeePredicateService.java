@@ -6,8 +6,10 @@ import co.egen.somch.registration.entity.QEmployee;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.util.CollectionUtils;
 
 import java.util.Arrays;
+import java.util.Optional;
 
 public class EmployeePredicateService {
 
@@ -29,6 +31,8 @@ public class EmployeePredicateService {
     if (!StringUtils.isEmpty(searchDto.getEmployeeId())) {
       builder.and(qEmployee.employeeId.containsIgnoreCase(searchDto.getEmployeeId()));
     }
+    Optional.ofNullable(searchDto.getEmployeeIdList())
+            .ifPresent(itm-> builder.and(qEmployee.id.in(itm)));
     if (!StringUtils.isEmpty(searchDto.getName())) {
       builder.and(
         qEmployee.fullName.containsIgnoreCase(searchDto.getName())

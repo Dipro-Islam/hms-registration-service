@@ -148,6 +148,7 @@ Authorization: Bearer {{access_token}}
 {
   "searchTerm": "",
   "employeeTypeEnumKey": "DOCTOR",
+  "employeeIdList": ["30fd64e5-2287-4b83-88b8-33062dbdef6e","3e99e756-876a-44f7-948f-71a22c43dbb4","7030a644-bca1-4b41-8444-8a7a2585b650"," d88373cf-383f-46cc-8d08-5471b7f8a062"],
   "page": 0,
   "size": 10
 }
