@@ -2,11 +2,13 @@ package co.egen.somch.registration.service.transform;
 
 import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.utill.DateUtility;
+import co.egen.somch.registration.entity.PatientAccount;
 import co.egen.somch.registration.entity.PatientRegInfo;
 
 import java.time.LocalDate;
 import java.util.Objects;
 
+import static co.egen.somch.registration.service.transform.PatientTransformService.mapPatient;
 import static co.egen.somch.registration.service.transform.PatientTransformService.mapPatientDto;
 
 public class PatientRegInfoTransformService {
@@ -99,7 +101,7 @@ public class PatientRegInfoTransformService {
         .setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto)
         .setEnabled(patientRegInfo.getEnabled())
         .setPatientAccountDto(patientAccountDto)
-        .setPatientAccountId(patientRegInfo.getPatientAccountId())
+        .setPatientAccountId(patientAccountDto.getId())
         .setIsCompleted(patientRegInfo.getIsCompleted());
   }
 
@@ -108,7 +110,7 @@ public class PatientRegInfoTransformService {
 
     patientRegInfo.setId(patientRegInfoDto.getId());
     patientRegInfo.setIsCompleted(patientRegInfoDto.getIsCompleted());
-    patientRegInfo.setPatientAccountId(patientRegInfoDto.getPatientAccountId());
+    patientRegInfo.setPatientAccount(new PatientAccount(patientRegInfoDto.getPatientAccountId()));
     if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto())) {
       patientRegInfo.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
       patientRegInfo.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
