@@ -4,7 +4,6 @@ import co.egen.somch.common.dto.registration_service.BranchDto;
 import co.egen.somch.registration.controller.request_dto.BranchSearchDto;
 import co.egen.somch.registration.entity.Branch;
 import co.egen.somch.registration.entity.QBranch;
-import co.egen.somch.registration.repository.BranchEmployeeRepository;
 import co.egen.somch.registration.repository.BranchRepository;
 import co.egen.somch.registration.service.enums.BranchSortKey;
 import com.querydsl.core.types.Predicate;
@@ -31,7 +30,6 @@ import static co.egen.somch.registration.service.transform.BranchTransformServic
 public class BranchService {
   private final EntityManager entityManager;
   private final BranchRepository branchRepository;
-  private final BranchEmployeeRepository branchEmployeeRepository;
 
   public BranchDto saveBranch(BranchDto branchDto) {
     Branch branch = branchRepository.save(mapBranch(new Branch(), branchDto));

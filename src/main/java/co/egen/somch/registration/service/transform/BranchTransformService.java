@@ -18,30 +18,4 @@ public class BranchTransformService {
     return branch
         .setName(branchDto.getName());
   }
-
-//  public static RoomDto mapRoomDtoFromRoomWithDepartmentDto(Room room, RoomDto roomDto) {
-//    return roomDto
-//        .setId(room.getId())
-//        .setName(room.getName())
-//        .setDescription(room.getDescription())
-//        .setCapacity(room.getCapacity())
-//        .setSize(room.getSize())
-//        .setFloorId(room.getFloorId())
-//        .setFloorName(room.getFloorName())
-//        .setBuildingId(room.getBuildingId())
-//        .setBuildingName(room.getBuildingName());
-//  }
-//
-//  public static Room mapRoomFromRoomWithDepartmentDto(Room room, RoomWithDepartmentDto roomWithDepartmentDto) {
-//    return room
-//        .setId(roomWithDepartmentDto.getId())
-//        .setName(roomWithDepartmentDto.getName())
-//        .setDescription(roomWithDepartmentDto.getDescription())
-//        .setCapacity(roomWithDepartmentDto.getCapacity())
-//        .setSize(roomWithDepartmentDto.getSize())
-//        .setFloorId(roomWithDepartmentDto.getFloorId())
-//        .setFloorName(roomWithDepartmentDto.getFloorName())
-//        .setBuildingId(roomWithDepartmentDto.getBuildingId())
-//        .setBuildingName(roomWithDepartmentDto.getBuildingName());
-//  }
 }

@@ -4,7 +4,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name" : "Branch-1"
+  "name" : "Branch-3"
 }
 
 ### Get department
@@ -13,7 +13,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name" : "Branch-1"
+  "name" : "Branch-3"
 }
 
 ### search department

@@ -262,7 +262,7 @@ public class Employee extends Auditable {
   private List<EmployeeRoom> employeeRoomList;
   
   @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
-  private List<BranchEmployee> branchEmployeeList;
+  private List<EmployeeBranch> employeeBranchList;
   
   public Employee(String id) {
     this.id = id;

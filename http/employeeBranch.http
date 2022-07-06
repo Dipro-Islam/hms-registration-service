@@ -1,0 +1,27 @@
+### Save branch
+POST http://localhost:9014/api/v1/registration/employeeBranch
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "employeeId": "28fe526a-39df-4054-a857-b35aac0a19a1",
+  "branchId": "44382b58-32d8-4243-9433-40a2c187760b"
+}
+
+### Get department
+POST http://localhost:9009/registration-service/api/v1/registration/employeeBranch/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "employeeId": "28fe526a-39df-4054-a857-b35aac0a19a1"
+}
+
+### search department
+POST http://localhost:9009/registration-service/api/v1/registration/employeeBranch/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0
+}
