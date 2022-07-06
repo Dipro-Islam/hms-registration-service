@@ -37,6 +37,7 @@ import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -68,6 +69,7 @@ public class PatientRegInfoService {
   private final ReportResourceService reportResourceService;
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
+  @Transactional
   public PatientRegInfoDto savePatientRegInfo(PatientRegInfoDto patientRegInfoDto) {
     //todo distributed lock
     synchronized (this) {
@@ -94,6 +96,7 @@ public class PatientRegInfoService {
     }
   }
 
+  @Transactional
   public PatientRegInfoDto updateRegistration(String id, PatientRegInfoDto patientRegInfoDto) {
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
     PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
@@ -126,7 +129,7 @@ public class PatientRegInfoService {
     return t3;
   }
 
-
+  @Transactional
   private void deletePatientRegDocThoseAreNotInDtoList(String patientRegInfoId, List<PatientRegDocDto> patientRegDocDtoList) {
     final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
     final JPAQuery<PatientRegDoc> query = new JPAQuery<>(entityManager);
@@ -208,6 +211,7 @@ public class PatientRegInfoService {
     return fileService.getFile("patientRegInfo.get()", "fileTypeEnumKey");
   }
 
+  @Transactional
   public void disablePatientRegInfo(String id) {
     Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findById(id);
     if (registrationOptional.isEmpty()) {
@@ -437,7 +441,7 @@ public class PatientRegInfoService {
         .collect(Collectors.toList());
   }
 
-
+  @Transactional
   public PrivilegeStatusRequest privilegeStatus(String patientRegId, PrivilegeStatusRequest privilegeStatusRequest) {
 
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
@@ -462,6 +466,7 @@ public class PatientRegInfoService {
     return privilegeStatusRequest;
   }
 
+  @Transactional
   public PatientRegInfoDto updateRegistration(PatientRegInfoDto patientRegInfoDto, PatientAccount patientAccount) {
     PatientRegInfo patientRegInfo = mapPatientRegInfo(new PatientRegInfo(),patientRegInfoDto);
     patientRegInfo.setPatientAccount(patientAccount);
