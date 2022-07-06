@@ -13,7 +13,7 @@ import javax.persistence.*;
 @Getter
 @Setter
 @Accessors(chain = true)
-public class EmployeeBranch extends Auditable {
+public class BranchEmployee extends Auditable {
 	
 	@Id
 	@GeneratedValue(generator="uuid")

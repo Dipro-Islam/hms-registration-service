@@ -10,7 +10,6 @@ import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import javax.persistence.*;
-import javax.validation.constraints.NotBlank;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -263,7 +262,7 @@ public class Employee extends Auditable {
   private List<EmployeeRoom> employeeRoomList;
   
   @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
-  private List<EmployeeBranch> employeeBranchList;
+  private List<BranchEmployee> branchEmployeeList;
   
   public Employee(String id) {
     this.id = id;

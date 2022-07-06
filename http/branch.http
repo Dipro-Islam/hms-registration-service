@@ -1,0 +1,26 @@
+### Save branch
+POST http://localhost:9014/api/v1/registration/branch
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name" : "Branch-1"
+}
+
+### Get department
+POST http://localhost:9009/registration-service/api/v1/registration/branch/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name" : "Branch-1"
+}
+
+### search department
+POST http://localhost:9009/registration-service/api/v1/registration/branch/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page" : 0
+}
