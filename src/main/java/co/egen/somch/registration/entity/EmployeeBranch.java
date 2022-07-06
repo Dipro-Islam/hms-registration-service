@@ -1,6 +1,8 @@
 package co.egen.somch.registration.entity;
 
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
@@ -13,6 +15,8 @@ import javax.persistence.*;
 @Getter
 @Setter
 @Accessors(chain = true)
+@NoArgsConstructor
+@AllArgsConstructor
 public class EmployeeBranch extends Auditable {
 	
 	@Id
@@ -33,5 +37,8 @@ public class EmployeeBranch extends Auditable {
 	
 	@Column(name = "branch_id", insertable = false, updatable = false)
 	private String branchId;
-	
+
+	public EmployeeBranch(String id) {
+		this.id = id;
+	}
 }
