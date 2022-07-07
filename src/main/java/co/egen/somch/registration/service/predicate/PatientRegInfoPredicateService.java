@@ -41,8 +41,8 @@ public class PatientRegInfoPredicateService {
         if (!StringUtils.isEmpty(searchDto.getDob())) {
             builder.and(qPatientRegInfo.dob.stringValue().containsIgnoreCase(searchDto.getDob()));
         }
-        if (Objects.nonNull(searchDto.getRegistrationTypeEnum())) {
-            builder.and(qPatientRegInfo.registrationTypeEnumKey.stringValue().containsIgnoreCase(searchDto.getRegistrationTypeEnum().name()));
+        if (Objects.nonNull(searchDto.getRegistrationTypeEnumKey())) {
+            builder.and(qPatientRegInfo.registrationTypeEnumKey.stringValue().containsIgnoreCase(searchDto.getRegistrationTypeEnumKey().name()));
         }
         if (Objects.nonNull(searchDto.getPatientTypeEnumKey())) {
             builder.and(qPatientRegInfo.patientTypeEnumKey.stringValue().containsIgnoreCase(searchDto.getPatientTypeEnumKey().name()));

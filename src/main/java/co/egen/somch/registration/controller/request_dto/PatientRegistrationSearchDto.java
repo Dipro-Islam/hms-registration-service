@@ -26,7 +26,7 @@ public class PatientRegistrationSearchDto {
   private String nid;
   private String dob;
   private String patientAccountId;
-  private RegistrationTypeEnum registrationTypeEnum;
+  private RegistrationTypeEnum registrationTypeEnumKey;
   private PatientTypeEnum patientTypeEnumKey;
   private String searchTerm;
   private List<String> patientRegIdList;
