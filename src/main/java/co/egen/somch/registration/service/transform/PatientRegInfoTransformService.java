@@ -43,6 +43,7 @@ public class PatientRegInfoTransformService {
     patientRegInfoBasicDto.setPrivilegedPatientApproved(patientRegInfo.getPrivilegedPatientApproved());
     patientRegInfoBasicDto.setRejectReason(patientRegInfo.getRejectReason());
     patientRegInfoBasicDto.setApproveReason(patientRegInfo.getApproveReason());
+    patientRegInfoBasicDto.setIsJhonDoe(patientRegInfo.getIsJhonDoe());
 
     PatientRegInfoOtherDto patientRegInfoOtherDto = new PatientRegInfoOtherDto();
     patientRegInfoOtherDto.setNationalityId(patientRegInfo.getNationalityId());
@@ -139,6 +140,7 @@ public class PatientRegInfoTransformService {
       patientRegInfo.setPrivilegedPatientApproved(patientRegInfoDto.getPatientRegInfoBasicDto().getPrivilegedPatientApproved());
       patientRegInfo.setRejectReason(patientRegInfoDto.getPatientRegInfoBasicDto().getRejectReason());
       patientRegInfo.setApproveReason(patientRegInfoDto.getPatientRegInfoBasicDto().getApproveReason());
+      patientRegInfo.setIsJhonDoe(patientRegInfoDto.getPatientRegInfoBasicDto().getIsJhonDoe());
     }
     if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoOtherDto())) {
       patientRegInfo.setNationalityId(patientRegInfoDto.getPatientRegInfoOtherDto().getNationalityId());

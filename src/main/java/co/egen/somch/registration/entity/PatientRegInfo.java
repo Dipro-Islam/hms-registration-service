@@ -218,6 +218,9 @@ public class PatientRegInfo extends Auditable {
 
   @Column(name = "is_completed")
   private Boolean isCompleted;
+  
+  @Column(name = "isJhonDoe")
+  private Boolean isJhonDoe;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "patient_account_id", foreignKey = @ForeignKey(name = "fk_reg_patient_reg_info_patient_account_id"))
