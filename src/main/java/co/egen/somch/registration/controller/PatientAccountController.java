@@ -144,4 +144,19 @@ public class PatientAccountController {
             return responseFactory.errorResponse("Error");
         }
     }
+
+    @GetMapping("/search-patient-reg-info")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<PatientAccountDto>> getPatientRegInfoByCurrentPatientAccount() {
+        try {
+            return responseFactory.getResponse(patientAccountService.getPatientRegInfoByCurrentPatientAccount());
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in retrieve patient account {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
 }
