@@ -100,7 +100,7 @@ public class PatientAccountService {
   }
 
   public Boolean isPatientAccount(PatientAccountDto patientAccountDto) {
-    PatientAccount patientAccount = getIncompletePatientAccountBySearchParam(patientAccountDto);
+    PatientAccount patientAccount = getPatientAccountBySearchParam(patientAccountDto);
     return Objects.nonNull(patientAccount) && patientAccount.getIsExist();
   }
 
@@ -242,8 +242,8 @@ public class PatientAccountService {
         .fetchFirst();
   }
 
-  private PatientAccount getIncompletePatientAccountBySearchParam(PatientAccountDto patientAccountDto) {
-    Predicate predicate = incompletePatientAccountPredicateSearch(patientAccountDto);
+  private PatientAccount getPatientAccountBySearchParam(PatientAccountDto patientAccountDto) {
+    Predicate predicate = patientAccountWithMobileAndEmailPredicateSearch(patientAccountDto);
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
     final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
     return query.from(qPatientAccount)
