@@ -242,7 +242,7 @@ public class PatientRegInfoService {
     }
     PatientRegInfoDto patientRegInfoDto = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
 
-    if (patientRegInfo.getPatientRegDocList().size() > 0) {
+    if (!CollectionUtils.isEmpty(patientRegInfo.getPatientRegDocList())) {
       List<PatientRegDocDto> patientRegDocDtoList = patientRegInfo.getPatientRegDocList().stream()
           .map(e -> PatientRegDocTransformService.mapPatientRegDocDto(e, new PatientRegDocDto()))
           .collect(Collectors.toList());
