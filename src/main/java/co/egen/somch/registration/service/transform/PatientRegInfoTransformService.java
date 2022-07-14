@@ -21,9 +21,6 @@ public class PatientRegInfoTransformService {
     patientRegInfoBasicDto.setPatientName(patientRegInfo.getPatientName());
     patientRegInfoBasicDto.setDob(patientRegInfo.getDob() == null ? null :
         DateUtility.getStringFromDate(patientRegInfo.getDob(), "yyyy-MM-dd"));
-    patientRegInfoBasicDto.setAgeInDay(patientRegInfo.getAgeInDay());
-    patientRegInfoBasicDto.setAgeInMonth(patientRegInfo.getAgeInMonth());
-    patientRegInfoBasicDto.setAgeInYear(patientRegInfo.getAgeInYear());
     patientRegInfoBasicDto.setGenderId(patientRegInfo.getGenderId());
     patientRegInfoBasicDto.setGenderName(patientRegInfo.getGenderName());
     patientRegInfoBasicDto.setBloodGroupId(patientRegInfo.getBloodGroupId());
@@ -118,9 +115,6 @@ public class PatientRegInfoTransformService {
       patientRegInfo.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
       patientRegInfo.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
       patientRegInfo.setDob(LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()));
-      patientRegInfo.setAgeInDay(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay());
-      patientRegInfo.setAgeInMonth(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth());
-      patientRegInfo.setAgeInYear(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear());
       patientRegInfo.setGenderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId());
       patientRegInfo.setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
       patientRegInfo.setBloodGroupId(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupId());
