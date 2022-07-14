@@ -107,7 +107,7 @@ public class PatientRegInfoService {
     this.deletePatientRegDocThoseAreNotInDtoList(patientRegInfoDto.getId(), patientRegInfoDto.getPatientRegDocDtoList());
 
     List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
-    if (patientRegInfoDto.getPatientRegDocDtoList().size() > 0) {
+    if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {
       for (PatientRegDocDto patientRegDocDto : patientRegInfoDto.getPatientRegDocDtoList()) {
         PatientRegDoc patientRegDoc = PatientRegDocTransformService.mapPatientRegDoc(new PatientRegDoc(), patientRegDocDto);
         patientRegDoc.setPatientRegInfo(updatedPatientRegInfo);
