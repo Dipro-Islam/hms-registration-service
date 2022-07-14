@@ -102,6 +102,7 @@ public class PatientRegInfoService {
     PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
     newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
     newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
+    newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
     PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
 
     this.deletePatientRegDocThoseAreNotInDtoList(patientRegInfoDto.getId(), patientRegInfoDto.getPatientRegDocDtoList());
