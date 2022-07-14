@@ -102,6 +102,7 @@ public class PatientRegInfoService {
     PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
     newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
     newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
+    newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
     PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
 
     this.deletePatientRegDocThoseAreNotInDtoList(patientRegInfoDto.getId(), patientRegInfoDto.getPatientRegDocDtoList());
@@ -242,7 +243,7 @@ public class PatientRegInfoService {
     }
     PatientRegInfoDto patientRegInfoDto = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
 
-    if (patientRegInfo.getPatientRegDocList().size() > 0) {
+    if (!CollectionUtils.isEmpty(patientRegInfo.getPatientRegDocList())) {
       List<PatientRegDocDto> patientRegDocDtoList = patientRegInfo.getPatientRegDocList().stream()
           .map(e -> PatientRegDocTransformService.mapPatientRegDocDto(e, new PatientRegDocDto()))
           .collect(Collectors.toList());
