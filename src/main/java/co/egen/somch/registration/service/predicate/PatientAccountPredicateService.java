@@ -29,7 +29,7 @@ public class PatientAccountPredicateService {
     return builder;
   }
 
-  public static Predicate incompletePatientAccountPredicateSearch(PatientAccountDto searchDto) {
+  public static Predicate patientAccountWithMobileAndEmailPredicateSearch(PatientAccountDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 
     if (!StringUtils.isEmpty(searchDto.getMobile())) {
@@ -38,7 +38,7 @@ public class PatientAccountPredicateService {
     if (!StringUtils.isEmpty(searchDto.getEmail())) {
       builder.and(account.email.eq(searchDto.getEmail()));
     }
-    builder.and(account.isExist.eq(false));
+
     builder.and(account.enabled.eq(true));
     return builder;
   }
