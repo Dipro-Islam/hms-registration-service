@@ -45,15 +45,6 @@ public class PatientRegInfo extends Auditable {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate dob;
 
-  @Column(name = "age_in_day")
-  private Integer ageInDay;
-
-  @Column(name = "age_in_month")
-  private Integer ageInMonth;
-
-  @Column(name = "age_in_year")
-  private Integer ageInYear;
-
   @Column(name = "gender_id")
   private String genderId; //lookup detail
 
