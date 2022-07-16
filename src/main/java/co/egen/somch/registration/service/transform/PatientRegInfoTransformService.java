@@ -2,11 +2,13 @@ package co.egen.somch.registration.service.transform;
 
 import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.utill.DateUtility;
+import co.egen.somch.registration.entity.PatientAccount;
 import co.egen.somch.registration.entity.PatientRegInfo;
 
 import java.time.LocalDate;
 import java.util.Objects;
 
+import static co.egen.somch.registration.service.transform.PatientTransformService.mapPatient;
 import static co.egen.somch.registration.service.transform.PatientTransformService.mapPatientDto;
 
 public class PatientRegInfoTransformService {
@@ -19,9 +21,6 @@ public class PatientRegInfoTransformService {
     patientRegInfoBasicDto.setPatientName(patientRegInfo.getPatientName());
     patientRegInfoBasicDto.setDob(patientRegInfo.getDob() == null ? null :
         DateUtility.getStringFromDate(patientRegInfo.getDob(), "yyyy-MM-dd"));
-    patientRegInfoBasicDto.setAgeInDay(patientRegInfo.getAgeInDay());
-    patientRegInfoBasicDto.setAgeInMonth(patientRegInfo.getAgeInMonth());
-    patientRegInfoBasicDto.setAgeInYear(patientRegInfo.getAgeInYear());
     patientRegInfoBasicDto.setGenderId(patientRegInfo.getGenderId());
     patientRegInfoBasicDto.setGenderName(patientRegInfo.getGenderName());
     patientRegInfoBasicDto.setBloodGroupId(patientRegInfo.getBloodGroupId());
@@ -41,6 +40,7 @@ public class PatientRegInfoTransformService {
     patientRegInfoBasicDto.setPrivilegedPatientApproved(patientRegInfo.getPrivilegedPatientApproved());
     patientRegInfoBasicDto.setRejectReason(patientRegInfo.getRejectReason());
     patientRegInfoBasicDto.setApproveReason(patientRegInfo.getApproveReason());
+    patientRegInfoBasicDto.setIsJhonDoe(patientRegInfo.getIsJhonDoe());
 
     PatientRegInfoOtherDto patientRegInfoOtherDto = new PatientRegInfoOtherDto();
     patientRegInfoOtherDto.setNationalityId(patientRegInfo.getNationalityId());
@@ -98,8 +98,8 @@ public class PatientRegInfoTransformService {
         .setPatientRegInfoContactDto(patientRegInfoContactDto)
         .setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto)
         .setEnabled(patientRegInfo.getEnabled())
-        .setPatientAccountDto(patientAccountDto)
-        .setPatientAccountId(Objects.nonNull(patientRegInfo.getPatientAccount()) == true ? patientRegInfo.getPatientAccount().getId() : null)
+        .setPatientAccountDto(Objects.nonNull(patientAccountDto.getId()) ? patientAccountDto : null)
+        .setPatientAccountId(patientAccountDto.getId())
         .setIsCompleted(patientRegInfo.getIsCompleted());
   }
 
@@ -108,13 +108,13 @@ public class PatientRegInfoTransformService {
 
     patientRegInfo.setId(patientRegInfoDto.getId());
     patientRegInfo.setIsCompleted(patientRegInfoDto.getIsCompleted());
+    if (Objects.nonNull(patientRegInfoDto.getPatientAccountId())) {
+      patientRegInfo.setPatientAccount(new PatientAccount(patientRegInfoDto.getPatientAccountId()));
+    }
     if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto())) {
       patientRegInfo.setPatientRegId(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId());
       patientRegInfo.setPatientName(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
       patientRegInfo.setDob(LocalDate.parse(patientRegInfoDto.getPatientRegInfoBasicDto().getDob()));
-      patientRegInfo.setAgeInDay(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInDay());
-      patientRegInfo.setAgeInMonth(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInMonth());
-      patientRegInfo.setAgeInYear(patientRegInfoDto.getPatientRegInfoBasicDto().getAgeInYear());
       patientRegInfo.setGenderId(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId());
       patientRegInfo.setGenderName(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName());
       patientRegInfo.setBloodGroupId(patientRegInfoDto.getPatientRegInfoBasicDto().getBloodGroupId());
@@ -134,6 +134,7 @@ public class PatientRegInfoTransformService {
       patientRegInfo.setPrivilegedPatientApproved(patientRegInfoDto.getPatientRegInfoBasicDto().getPrivilegedPatientApproved());
       patientRegInfo.setRejectReason(patientRegInfoDto.getPatientRegInfoBasicDto().getRejectReason());
       patientRegInfo.setApproveReason(patientRegInfoDto.getPatientRegInfoBasicDto().getApproveReason());
+      patientRegInfo.setIsJhonDoe(patientRegInfoDto.getPatientRegInfoBasicDto().getIsJhonDoe());
     }
     if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoOtherDto())) {
       patientRegInfo.setNationalityId(patientRegInfoDto.getPatientRegInfoOtherDto().getNationalityId());

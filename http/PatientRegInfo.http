@@ -57,7 +57,104 @@ Authorization: Bearer {{access_token}}
     "relationship": "sfsf",
     "address":"fsfs"
   },
+  "patientAccountId": "6ed1f501-468f-4af8-b324-af5279a93178",
   "isCompleted": true
+}
+
+
+### update patientRegInfo
+PUT http://localhost:9009/api/v1/registration/patient-reg-info/3148822f-e803-4a6d-8767-b28a90295a11
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "id": "3148822f-e803-4a6d-8767-b28a90295a11",
+  "enabled": true,
+  "patientRegInfoBasicDto": {
+    "id": "3148822f-e803-4a6d-8767-b28a90295a11",
+    "patientRegId": "R012207000024",
+    "patientName": "Ferdous Wahid",
+    "dob": "1990-03-09",
+    "ageInDay": 5,
+    "ageInMonth": 4,
+    "ageInYear": 32,
+    "genderId": "1",
+    "genderName": "Male",
+    "bloodGroupId": null,
+    "bloodGroupName": null,
+    "nationalId": null,
+    "maritalStatusId": null,
+    "maritalStatusName": null,
+    "govtIdType": null,
+    "patientTypeEnumKey": "STUDENT",
+    "patientTypeEnumValue": "Student",
+    "registrationTypeEnumKey": "WALK_IN",
+    "registrationTypeEnumValue": "walk-in",
+    "patientRelationTypeEnumKey": "SELF",
+    "patientRelationTypeEnumValue": "Self",
+    "registrationDate": "2022-07-05 10:05:53",
+    "profileImageFileId": "26ae8023-f9a7-4c83-9457-dff383626fca",
+    "rejectReason": null,
+    "privilegedPatientApproved": null
+  },
+  "patientRegInfoOtherDto": {
+    "nationalityId": null,
+    "nationalityName": null,
+    "religionId": null,
+    "religionName": null,
+    "occupationId": null,
+    "occupationName": null,
+    "identityMark": ""
+  },
+  "patientRegInfoCoDto": {
+    "coName": "fhfhf",
+    "coRelationshipEnumKey": null,
+    "coRelationshipEnumValue": null,
+    "coPhoneNumber": null
+  },
+  "patientRegInfoContactDto": {
+    "phoneNumber": "32424211111",
+    "email": "abc@gm.com",
+    "passportNumber": "",
+    "birthCertificateNumber": null,
+    "presentDivisionId": "",
+    "presentDistrictId": "",
+    "presentUpazilaId": "",
+    "permanentDivisionId": "",
+    "permanentDistrictId": "",
+    "permanentUpazilaId": "",
+    "presentAddressDivision": "",
+    "presentAddressDistrict": "",
+    "presentAddressUpazila": "",
+    "presentAddress": "",
+    "permanentAddressDivision": "",
+    "permanentAddressDistrict": "",
+    "permanentAddressUpazila": "",
+    "permanentAddress": ""
+  },
+  "patientRegInfoEmergencyContactDto": {
+    "contactName": "1231231231",
+    "phoneNumber": "01918777111",
+    "emergencyContractRelationshipEnumKey": null,
+    "emergencyContractRelationshipEnumValue": null,
+    "address": "fsfs"
+  },
+  "patientRegDocDtoList": [
+    {
+      "id": "afadc94e-ebb4-4701-9326-3ff591a07c75",
+      "name": "abcd.jpg",
+      "fileId": "81bf05d4-bce6-478a-8b24-330dc4a710d2",
+      "patientRegInfoDto": null,
+      "patientRegInfoId": "3148822f-e803-4a6d-8767-b28a90295a11"
+    },
+    {
+      "id": "df3b5302-619c-4c73-84c4-5b7ec77da8a3",
+      "name": "download.jpg",
+      "fileId": "ffeebdad-1382-419a-a4c0-40c56b24ebcb",
+      "patientRegInfoDto": null,
+      "patientRegInfoId": "3148822f-e803-4a6d-8767-b28a90295a11"
+    }
+  ]
 }
 
 ### Search patientRegInfo by patientRegId

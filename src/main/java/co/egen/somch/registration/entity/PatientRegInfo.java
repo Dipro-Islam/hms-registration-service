@@ -45,15 +45,6 @@ public class PatientRegInfo extends Auditable {
   @JsonFormat(pattern = "yyyy-MM-dd")
   private LocalDate dob;
 
-  @Column(name = "age_in_day")
-  private Integer ageInDay;
-
-  @Column(name = "age_in_month")
-  private Integer ageInMonth;
-
-  @Column(name = "age_in_year")
-  private Integer ageInYear;
-
   @Column(name = "gender_id")
   private String genderId; //lookup detail
 
@@ -218,6 +209,9 @@ public class PatientRegInfo extends Auditable {
 
   @Column(name = "is_completed")
   private Boolean isCompleted;
+  
+  @Column(name = "isJhonDoe")
+  private Boolean isJhonDoe;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "patient_account_id", foreignKey = @ForeignKey(name = "fk_reg_patient_reg_info_patient_account_id"))

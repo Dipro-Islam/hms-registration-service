@@ -37,6 +37,7 @@ import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -68,6 +69,7 @@ public class PatientRegInfoService {
   private final ReportResourceService reportResourceService;
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
+  @Transactional
   public PatientRegInfoDto savePatientRegInfo(PatientRegInfoDto patientRegInfoDto) {
     //todo distributed lock
     synchronized (this) {
@@ -94,17 +96,19 @@ public class PatientRegInfoService {
     }
   }
 
+  @Transactional
   public PatientRegInfoDto updateRegistration(String id, PatientRegInfoDto patientRegInfoDto) {
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
     PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
     newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
+    newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
     newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
     PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
 
     this.deletePatientRegDocThoseAreNotInDtoList(patientRegInfoDto.getId(), patientRegInfoDto.getPatientRegDocDtoList());
 
     List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
-    if (patientRegInfoDto.getPatientRegDocDtoList().size() > 0) {
+    if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {
       for (PatientRegDocDto patientRegDocDto : patientRegInfoDto.getPatientRegDocDtoList()) {
         PatientRegDoc patientRegDoc = PatientRegDocTransformService.mapPatientRegDoc(new PatientRegDoc(), patientRegDocDto);
         patientRegDoc.setPatientRegInfo(updatedPatientRegInfo);
@@ -126,8 +130,8 @@ public class PatientRegInfoService {
     return t3;
   }
 
-
-  private void deletePatientRegDocThoseAreNotInDtoList(String patientRegInfoId, List<PatientRegDocDto> patientRegDocDtoList) {
+  @Transactional
+  public void deletePatientRegDocThoseAreNotInDtoList(String patientRegInfoId, List<PatientRegDocDto> patientRegDocDtoList) {
     final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
     final JPAQuery<PatientRegDoc> query = new JPAQuery<>(entityManager);
 
@@ -208,6 +212,7 @@ public class PatientRegInfoService {
     return fileService.getFile("patientRegInfo.get()", "fileTypeEnumKey");
   }
 
+  @Transactional
   public void disablePatientRegInfo(String id) {
     Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findById(id);
     if (registrationOptional.isEmpty()) {
@@ -238,7 +243,7 @@ public class PatientRegInfoService {
     }
     PatientRegInfoDto patientRegInfoDto = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
 
-    if (patientRegInfo.getPatientRegDocList().size() > 0) {
+    if (!CollectionUtils.isEmpty(patientRegInfo.getPatientRegDocList())) {
       List<PatientRegDocDto> patientRegDocDtoList = patientRegInfo.getPatientRegDocList().stream()
           .map(e -> PatientRegDocTransformService.mapPatientRegDocDto(e, new PatientRegDocDto()))
           .collect(Collectors.toList());
@@ -285,11 +290,13 @@ public class PatientRegInfoService {
 
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientRegInfo.class));
     var resultPageList = querydsl.applySorting(pageable.getSort(), query)
         .from(qPatientRegInfo)
         .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
+        .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
         .where(predicate)
         .limit(pageable.getPageSize())
         .offset(pageable.getOffset())
@@ -307,10 +314,12 @@ public class PatientRegInfoService {
 
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
     var resultPageList = query
         .from(qPatientRegInfo)
         .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
+        .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
         .where(predicate)
         .fetch();
 
@@ -433,7 +442,7 @@ public class PatientRegInfoService {
         .collect(Collectors.toList());
   }
 
-
+  @Transactional
   public PrivilegeStatusRequest privilegeStatus(String patientRegId, PrivilegeStatusRequest privilegeStatusRequest) {
 
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
@@ -458,6 +467,7 @@ public class PatientRegInfoService {
     return privilegeStatusRequest;
   }
 
+  @Transactional
   public PatientRegInfoDto updateRegistration(PatientRegInfoDto patientRegInfoDto, PatientAccount patientAccount) {
     PatientRegInfo patientRegInfo = mapPatientRegInfo(new PatientRegInfo(),patientRegInfoDto);
     patientRegInfo.setPatientAccount(patientAccount);
