@@ -33,8 +33,8 @@ public class Employee extends Auditable {
   @Column(name = "username")
   private String username;
 
-  @Column(name = "keycloakUserId")
-  private String keycloakUserId;
+  @Column(name = "password")
+  private String password;
 
   @Column(name = "email")
   private String email;
