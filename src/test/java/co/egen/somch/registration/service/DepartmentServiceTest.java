@@ -1,6 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.DepartmentDto;
+import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
@@ -44,11 +45,13 @@ public class DepartmentServiceTest {
 	private DepartmentDto departmentDto;
 	@Mock
 	private ModelMapper modelMapper;
+	@Mock
+	private CurrentEmployeeProvider currentEmployeeProvider;
 	
 	@BeforeEach
 	void setUp() {
 		MockitoAnnotations.openMocks(this);
-		departmentService = new DepartmentService(entityManager, departmentRepository, entityValidationService,modelMapper);
+		departmentService = new DepartmentService(entityManager, departmentRepository, entityValidationService,modelMapper, currentEmployeeProvider);
 		//department = mock(Department.class);
 	}
 	
