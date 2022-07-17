@@ -2,6 +2,7 @@ package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.file_service.FileInfoDto;
 import co.egen.somch.common.dto.registration_service.EnumDto;
+import co.egen.somch.common.dto.registration_service.PatientAccountDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
@@ -302,5 +303,20 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse();
     }
   }
-  
+
+  @PutMapping("update-patient-reg-info-account")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<List<PatientRegInfoDto>>> updatePatientRegInfoAccount(
+      @Valid @RequestBody PatientAccountDto patientAccountDto) {
+    try {
+      return responseFactory.updateResponse("patient reg info account update successful",
+          patientRegInfoService.updatePatientRegInfoAccount(patientAccountDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      log.error("Error in patient reg info account update {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
 }

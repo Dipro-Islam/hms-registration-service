@@ -2,6 +2,7 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.file_service.FileInfoDto;
 import co.egen.somch.common.dto.registration_service.EnumDto;
+import co.egen.somch.common.dto.registration_service.PatientAccountDto;
 import co.egen.somch.common.dto.registration_service.PatientRegDocDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.file_service.FileCategoryEnum;
@@ -18,6 +19,7 @@ import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.enums.ReportResourceEnum;
 import co.egen.somch.registration.proxy.file_service.FileService;
+import co.egen.somch.registration.repository.PatientAccountRepository;
 import co.egen.somch.registration.repository.PatientRegDocRepository;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
@@ -473,5 +475,25 @@ public class PatientRegInfoService {
     patientRegInfo.setPatientAccount(patientAccount);
     patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
     return mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+  }
+
+  @Transactional
+  public List<PatientRegInfoDto> updatePatientRegInfoAccount(PatientAccountDto patientAccountDto) {
+    //todo login current patient id
+    String id = "eb2121cc-61d4-480f-8eba-ded820e64d13";
+    PatientAccount patientAccount = entityValidationService.validatePatient(id);
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+      var resultList = query
+          .from(qPatientRegInfo)
+          .where(qPatientRegInfo.phoneNumber.eq(patientAccount.getMobile())
+              .and(qPatientRegInfo.id.in(patientAccountDto.getPatientRegInfoId())))
+          .fetch();
+      resultList.stream().map(patientRegInfo -> {
+        patientRegInfo.setPatientAccount(patientAccount);
+        return patientRegInfo;
+      });
+    List<PatientRegInfo> savePatientRegInfoList =patientRegInfoRepository.saveAll(resultList);
+    return savePatientRegInfoList.stream().map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto())).collect(Collectors.toList());
   }
 }
