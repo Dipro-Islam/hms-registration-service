@@ -4,7 +4,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name" : "dep 6"
+  "name": "dep 6"
 }
 
 ### Get department
@@ -18,7 +18,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "searchTerm" : "mental"
+  "searchTerm": "mental"
 }
 
 ### search department
@@ -27,8 +27,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "page" : 0,
-  "size" : 100000
+  "page": 0,
+  "size": 100000
 }
 
 ### search department
@@ -37,8 +37,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "page" : 0,
-  "size" : 10
+  "page": 0,
+  "size": 10
 }
 
 ### search department list
@@ -54,4 +54,13 @@ Authorization: Bearer {{access_token}}
 GET http://localhost:9014/api/v1/registration/department/employee/8b5dd56a-216d-4b14-8bb3-516b4deb482a/employeeType/DOCTOR
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
-####
+
+###
+POST http://localhost:9014/api/v1/registration/department/current-employee-department
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "radiology": true
+}
+
