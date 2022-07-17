@@ -43,7 +43,9 @@ public class EmployeePredicateService {
     if (!StringUtils.isEmpty(searchDto.getContactNumber())) {
       builder.and(qEmployee.contactNumber.containsIgnoreCase(searchDto.getContactNumber()));
     }
-
+    if (!CollectionUtils.isEmpty(searchDto.getEmployeeIdList())) {
+      builder.and(qEmployee.employeeId.in(searchDto.getEmployeeIdList()));
+    }
     builder.and(qEmployee.enabled.eq(true));
 
     BooleanBuilder orBuilder = new BooleanBuilder();

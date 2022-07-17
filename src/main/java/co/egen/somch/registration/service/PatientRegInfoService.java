@@ -480,7 +480,7 @@ public class PatientRegInfoService {
   @Transactional
   public List<PatientRegInfoDto> updatePatientRegInfoAccount(PatientAccountDto patientAccountDto) {
     //todo login current patient id
-    String id = "eb2121cc-61d4-480f-8eba-ded820e64d13";
+    String id = patientAccountDto.getId();
     PatientAccount patientAccount = entityValidationService.validatePatient(id);
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
