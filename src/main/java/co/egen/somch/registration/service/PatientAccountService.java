@@ -152,7 +152,9 @@ public class PatientAccountService {
   }
 
   public PatientAccountDto getPatientAccountById(String id) {
-    PatientAccount patientAccount = getCompletePatientAccountBySearchParam(PatientAccountDto.builder().id(id).build());
+    PatientAccountDto patientAccountDto = new PatientAccountDto();
+    patientAccountDto.setId(id);
+    PatientAccount patientAccount = getCompletePatientAccountBySearchParam(patientAccountDto);
     if (Objects.nonNull(patientAccount)) {
       PatientAccountDto responsePatientAccountDto = mapPatientDto(patientAccount, new PatientAccountDto());
       addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
@@ -161,10 +163,11 @@ public class PatientAccountService {
     throw new NotFoundException("data not found");
   }
 
-  public PatientAccountDto getPatientRegInfoByCurrentPatientAccount() {
+  public PatientAccountDto getPatientRegInfoByCurrentPatientAccount(String id) {
     //todo login current patient id
-    String id = "eb2121cc-61d4-480f-8eba-ded820e64d13";
-    PatientAccount patientAccount = getCompletePatientAccountBySearchParam(PatientAccountDto.builder().id(id).build());
+    PatientAccountDto patientAccountDto = new PatientAccountDto();
+    patientAccountDto.setId(id);
+    PatientAccount patientAccount = getCompletePatientAccountBySearchParam(patientAccountDto);
     if (Objects.nonNull(patientAccount)) {
       PatientAccountDto responsePatientAccountDto = mapPatientDto(patientAccount, new PatientAccountDto());
       addPatientRegInfoIdsByMobileNoInPatientAccountDto(patientAccount.getMobile(), responsePatientAccountDto);
