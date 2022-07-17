@@ -7,6 +7,7 @@ import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.PatientAccount;
 import co.egen.somch.registration.entity.PatientRegInfo;
@@ -48,6 +49,7 @@ public class PatientAccountService {
   private final EntityManager entityManager;
   private final PasswordEncoder passwordEncoder;
   private final Pattern pattern = Pattern.compile("^(?:\\+88)?(01[3-9]\\d{8})");
+  private final CurrentEmployeeProvider currentEmployeeProvider;
 
   @Transactional
   public PatientAccountDto savePatient(PatientAccountDto patientAccountDto) {
@@ -154,6 +156,18 @@ public class PatientAccountService {
     if (Objects.nonNull(patientAccount)) {
       PatientAccountDto responsePatientAccountDto = mapPatientDto(patientAccount, new PatientAccountDto());
       addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
+      return responsePatientAccountDto;
+    }
+    throw new NotFoundException("data not found");
+  }
+
+  public PatientAccountDto getPatientRegInfoByCurrentPatientAccount() {
+    //todo login current patient id
+    String id = "eb2121cc-61d4-480f-8eba-ded820e64d13";
+    PatientAccount patientAccount = getCompletePatientAccountBySearchParam(PatientAccountDto.builder().id(id).build());
+    if (Objects.nonNull(patientAccount)) {
+      PatientAccountDto responsePatientAccountDto = mapPatientDto(patientAccount, new PatientAccountDto());
+      addPatientRegInfoIdsByMobileNoInPatientAccountDto(patientAccount.getMobile(), responsePatientAccountDto);
       return responsePatientAccountDto;
     }
     throw new NotFoundException("data not found");
@@ -298,6 +312,18 @@ public class PatientAccountService {
       responsePatientAccountDto.setDob(getStringFromDate(selfPatientRegInfo.getDob(), YYYY_MM_DD));
       responsePatientAccountDto.setGenderName(selfPatientRegInfo.getGenderName());
     }
+    responsePatientAccountDto.setPatientRegInfoId(patientRegInfoIds);
+  }
+
+  private void addPatientRegInfoIdsByMobileNoInPatientAccountDto(String mobile, PatientAccountDto responsePatientAccountDto) {
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+    var patientRegInfoList = query
+        .from(qPatientRegInfo)
+        .where(qPatientRegInfo.phoneNumber.eq(mobile))
+        .fetch();
+    List<String> patientRegInfoIds = patientRegInfoList.stream()
+        .map(patientRegInfo -> patientRegInfo.getPatientRegId()).collect(Collectors.toList());
     responsePatientAccountDto.setPatientRegInfoId(patientRegInfoIds);
   }
 }

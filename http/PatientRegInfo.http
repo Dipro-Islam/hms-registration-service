@@ -273,4 +273,16 @@ GET http://localhost:9014/api/v1/registration/patient-reg-info/download-id-card-
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
+### Update patientRegInfo for patient account
+PUT http://localhost:9014/api/v1/registration/patient-reg-info/update-patient-reg-info-account
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
+{
+  "patientRegInfoId":[
+    "R012203000003",
+    "R012203000002",
+    "R012203000001",
+    "R012203000004"
+  ]
+}

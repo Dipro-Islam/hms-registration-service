@@ -137,4 +137,7 @@ GET http://localhost:9009/registration-service/api/v1/registration/patient-accou
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
-
+### get PatientRegInfoByCurrentPatientAccount
+GET http://localhost:9009/registration-service/api/v1/registration/patient-account/search-patient-reg-info
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
