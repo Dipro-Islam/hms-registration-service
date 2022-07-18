@@ -46,6 +46,7 @@ public class PatientAccountService {
   private final PasswordEncoder passwordEncoder;
   private final Pattern pattern = Pattern.compile("^(?:\\+88)?(01[3-9]\\d{8})");
   private final CurrentEmployeeProvider currentEmployeeProvider;
+  private final SmsService smsService;
 
   @Transactional
   public PatientAccountDto savePatient(PatientAccountRequestDto patientAccountRequestDto) {
@@ -96,6 +97,7 @@ public class PatientAccountService {
     return preparePatientAccountDto(savedPatientAccount, savedPatientRegInfoDto);
   }
 
+  @Transactional
   public PatientAccountDto login(PatientAccountRequestDto patientAccountRequestDto) {
     PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
     PatientAccountDto responsePatientAccountDto = getPatientAccountByEmailOrMobileAndPassword(patientAccountDto, patientAccountRequestDto);
@@ -110,6 +112,7 @@ public class PatientAccountService {
     return Objects.nonNull(patientAccount) && patientAccount.getIsExist();
   }
 
+  @Transactional
   public Boolean sendOTP(PatientAccountDto patientAccountDto) {
     validateMobileNumber(patientAccountDto);
     PatientAccount patientAccount = getPatientAccountByMobile(patientAccountDto);
@@ -123,6 +126,7 @@ public class PatientAccountService {
     return true;
   }
 
+  @Transactional
   public Boolean verifyOTP(PatientAccountDto patientAccountDto) {
     validateMobileNumber(patientAccountDto);
     Predicate predicate = patientAccountWithMobileAndOTPPredicateSearch(patientAccountDto);
@@ -141,6 +145,7 @@ public class PatientAccountService {
     return false;
   }
 
+  @Transactional
   public PatientAccountDto updatePassword(PatientAccountRequestDto patientAccountRequestDto) {
     PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
     validateMobileNumber(patientAccountDto);
@@ -278,11 +283,6 @@ public class PatientAccountService {
     return String.format("%06d", random.nextInt(1000000));
   }
 
-  private void sendOTPInMobile(String mobile, String otp, int minutes) {
-    // todo sms send for otp
-    log.info("send sms for otp");
-  }
-
   private void validateMobileNumber(PatientAccountDto patientAccountDto) {
     Matcher matcher = pattern.matcher(patientAccountDto.getMobile());
     if (!matcher.matches()) {
@@ -292,14 +292,15 @@ public class PatientAccountService {
 
   private void sendOTPInAccount(String mobile, RegistrationTypeEnum registrationTypeEnumKey, PatientAccount patientAccount) {
     String otp = generateOTP();
-    LocalDateTime otpExpire = LocalDateTime.now().plusMinutes(5);
+    LocalDateTime now = LocalDateTime.now();
+    LocalDateTime otpExpire = now.plusMinutes(5);
     patientAccount.setMobile(mobile);
     patientAccount.setOtp(otp);
     patientAccount.setOtpExpireTime(otpExpire);
     patientAccount.setOtpVerified(false);
     patientAccount.setRegistrationTypeEnumKey(registrationTypeEnumKey);
     patientAccountRepository.save(patientAccount);
-    sendOTPInMobile(mobile, otp, otpExpire.getMinute());
+    smsService.sendSms(mobile, otp, otpExpire.getMinute() - now.getMinute());
   }
 
   private void addPatientRegInfoIdsInPatientAccountDto(PatientAccountDto responsePatientAccountDto) {
