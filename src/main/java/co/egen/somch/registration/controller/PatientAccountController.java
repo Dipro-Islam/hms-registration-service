@@ -1,7 +1,6 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.registration_service.PatientAccountDto;
-
 import co.egen.somch.common.dto.registration_service.PatientAccountRequestDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
@@ -15,8 +14,6 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.Objects;
-
-import static co.egen.somch.registration.service.transform.PatientTransformService.mapPatientAccountDto;
 
 @RestController
 @RequestMapping(path = "/patient-account", produces = {"application/json"})
