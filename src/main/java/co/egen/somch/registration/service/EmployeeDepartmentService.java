@@ -9,6 +9,7 @@ import co.egen.somch.registration.repository.EmployeeDepartmentRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.transform.EmployeeDepartmentTransformService;
 import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,6 +23,8 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
 import java.util.List;
+
+import static co.egen.somch.registration.service.predicate.EmployeeDepartmentPredicateService.employeeDepartmentSearch;
 
 @Service
 @Slf4j
@@ -97,16 +100,7 @@ public class EmployeeDepartmentService {
         final QDepartment d = QDepartment.department;
         final QEmployee e = QEmployee.employee;
 
-        BooleanBuilder whereCondition = new BooleanBuilder();
-        if (!StringUtils.isEmpty(employeeDepartmentSearchDto.getSearchTerm())) {
-            whereCondition.or(ed.employeeId.eq(employeeDepartmentSearchDto.getSearchTerm()));
-            whereCondition.or(ed.employee.fullName.containsIgnoreCase(employeeDepartmentSearchDto.getSearchTerm()));
-            whereCondition.or(ed.employee.firstName.containsIgnoreCase(employeeDepartmentSearchDto.getSearchTerm()));
-            whereCondition.or(ed.employee.lastName.containsIgnoreCase(employeeDepartmentSearchDto.getSearchTerm()));
-            whereCondition.or(ed.employee.employeeId.containsIgnoreCase(employeeDepartmentSearchDto.getSearchTerm()));
-            whereCondition.or(ed.departmentId.eq(employeeDepartmentSearchDto.getSearchTerm()));
-            whereCondition.or(ed.department.name.containsIgnoreCase(employeeDepartmentSearchDto.getSearchTerm()));
-        }
+        Predicate predicate = employeeDepartmentSearch(employeeDepartmentSearchDto);
 
         Pageable pageable = PageRequest.of(employeeDepartmentSearchDto.getPage(), employeeDepartmentSearchDto.getSize());
         final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
@@ -118,7 +112,7 @@ public class EmployeeDepartmentService {
                 .from(ed)
                 .leftJoin(ed.employee, e)
                 .leftJoin(ed.department, d)
-                .where(whereCondition.and(ed.enabled.eq(true)))
+                .where(predicate)
                 .orderBy(ed.createdBy.desc())
                 .limit(pageable.getPageSize())
                 .offset(pageable.getOffset())
