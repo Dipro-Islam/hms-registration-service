@@ -147,10 +147,10 @@ public class PatientAccountController {
 
     @GetMapping("/search-patient-reg-info")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> getPatientRegInfoByCurrentPatientAccount(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<PatientAccountDto>> getPatientRegInfoByCurrentPatientAccount(@RequestParam("id") String patientAccountId) {
         try {
             // todo remove id param , replace by current patient
-            return responseFactory.getResponse(patientAccountService.getPatientRegInfoByCurrentPatientAccount(id));
+            return responseFactory.getResponse(patientAccountService.getPatientRegInfoByCurrentPatientAccount(patientAccountId));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
