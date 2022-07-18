@@ -41,8 +41,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "email":"shaiful.islam@egeneration.co",
-  "mobile":"01798111111",
+  "email":"mahua.sunny@egeneration.co",
+  "mobile":"01914871419",
   "password":"123456",
   "registrationTypeEnumKey":"WALK_IN",
   "osType":"IOS"
@@ -55,14 +55,14 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "mobile":"01798111111",
+  "mobile":"01914871421",
   "password":"123456",
   "registrationTypeEnumKey":"WALK_IN",
   "osType":"IOS",
 
-  "patientName":"shaiful islam test",
+  "patientName":"Shamima Majid",
   "dob":"1990-01-01",
-  "genderName":"Male",
+  "genderName":"Female",
   "patientTypeEnumKey":"GENERAL",
   "patientRelationTypeEnumKey":"SELF"
 }
@@ -76,7 +76,7 @@ Authorization: Bearer {{access_token}}
   "email":"shaiful.islam@egeneration.co",
   "password":"123456",
   "osType":"IOS",
-  "status": true
+  "isExist": true
 }
 
 ### login with mobile
@@ -84,10 +84,10 @@ POST http://localhost:9009/registration-service/api/v1/registration/patient-acco
 Content-Type: application/json
 
 {
-  "mobile":"01798111111",
-  "password":"123456",
+  "mobile":"01914871421",
+  "password":"234567",
   "osType":"IOS",
-  "status": true
+  "isExist": true
 }
 
 ### login with mobile
@@ -98,7 +98,7 @@ Content-Type: application/json
   "mobile":"0179811111177",
   "password":"123456",
   "osType":"IOS",
-  "status": true
+  "isExist": true
 }
 
 ### update password
@@ -107,12 +107,11 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "email":"shaiful.islam@egeneration.co",
-  "mobile":"01798111111",
-  "password":"123456",
-  "newPassword":"234567",
+  "mobile":"01914871421",
+  "password":"234567",
+  "newPassword":"123456",
   "registrationTypeEnumKey":"WALK_IN",
-  "status": true
+  "isExist": true
 }
 
 ### login with mobile after update password
@@ -124,7 +123,7 @@ Authorization: Bearer {{access_token}}
   "mobile":"01798111111",
   "password":"234567",
   "osType":"IOS",
-  "status": true
+  "isExist": true
 }
 
 ### get complete patient account

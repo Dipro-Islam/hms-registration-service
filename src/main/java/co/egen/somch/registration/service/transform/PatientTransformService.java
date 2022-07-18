@@ -1,6 +1,7 @@
 package co.egen.somch.registration.service.transform;
 
 import co.egen.somch.common.dto.registration_service.PatientAccountDto;
+import co.egen.somch.common.dto.registration_service.PatientAccountRequestDto;
 import co.egen.somch.registration.entity.PatientAccount;
 
 public class PatientTransformService {
@@ -11,16 +12,34 @@ public class PatientTransformService {
 				.setEmail(patientAccount.getEmail())
 				.setRegistrationTypeEnumKey(patientAccount.getRegistrationTypeEnumKey())
 				.setMobile(patientAccount.getMobile())
-				.setOsType(patientAccount.getOsType())
-				.setPassword("*****");
+				.setOsType(patientAccount.getOsType());
 	}
 	
-	public static PatientAccount mapPatient(PatientAccount patientAccount, PatientAccountDto patientAccountDto){
+	public static PatientAccount mapPatient(PatientAccount patientAccount, PatientAccountRequestDto patientAccountRequestDto){
 		return patientAccount
-				.setEmail(patientAccountDto.getEmail())
-				.setMobile(patientAccountDto.getMobile())
-				.setRegistrationTypeEnumKey(patientAccountDto.getRegistrationTypeEnumKey())
-				.setOsType(patientAccountDto.getOsType())
-				.setPassword(patientAccountDto.getPassword());
+				.setEmail(patientAccountRequestDto.getEmail())
+				.setMobile(patientAccountRequestDto.getMobile())
+				.setRegistrationTypeEnumKey(patientAccountRequestDto.getRegistrationTypeEnumKey())
+				.setOsType(patientAccountRequestDto.getOsType())
+				.setPassword(patientAccountRequestDto.getPassword());
+	}
+
+	public static PatientAccountDto mapPatientAccountDto(PatientAccountRequestDto patientAccountRequestDto){
+		PatientAccountDto patientAccountDto = new PatientAccountDto();
+		return patientAccountDto
+				.setId(patientAccountRequestDto.getId())
+				.setEmail(patientAccountRequestDto.getEmail())
+				.setMobile(patientAccountRequestDto.getMobile())
+				.setRegistrationTypeEnumKey(patientAccountRequestDto.getRegistrationTypeEnumKey())
+				.setPatientRegInfoId(patientAccountRequestDto.getPatientRegInfoId())
+				.setPatientName(patientAccountRequestDto.getPatientName())
+				.setOtp(patientAccountRequestDto.getOtp())
+				.setDob(patientAccountRequestDto.getDob())
+				.setGenderId(patientAccountRequestDto.getGenderId())
+				.setGenderName(patientAccountRequestDto.getGenderName())
+				.setOsType(patientAccountRequestDto.getOsType())
+				.setIsExist(patientAccountRequestDto.getIsExist())
+				.setPatientTypeEnumKey(patientAccountRequestDto.getPatientTypeEnumKey())
+				.setPatientRelationTypeEnumKey(patientAccountRequestDto.getPatientRelationTypeEnumKey());
 	}
 }
