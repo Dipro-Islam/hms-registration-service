@@ -117,7 +117,7 @@ public class EmployeeDepartmentController {
       if (Objects.nonNull(employeeDepartmentSearchDto.getPage())) {
         return responseFactory.getResponse(employeeDepartmentService.getAllEmployeeDepartmentPage(employeeDepartmentSearchDto));
       } else {
-        return responseFactory.getResponse(employeeDepartmentService.getAllEmployeeDepartmentList());
+        return responseFactory.getResponse(employeeDepartmentService.getAllEmployeeDepartmentList(employeeDepartmentSearchDto));
       }
     } catch (Exception e) {
       log.error("Error in EmployeeDepartment search  {}", e.getMessage());

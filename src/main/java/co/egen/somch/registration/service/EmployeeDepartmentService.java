@@ -121,11 +121,13 @@ public class EmployeeDepartmentService {
         return new PageImpl<>(employeeDepartmentProjectionList, pageable, query.fetchCount());
     }
 
-    public Page<EmployeeDepartmentProjection> getAllEmployeeDepartmentList() {
+    public Page<EmployeeDepartmentProjection> getAllEmployeeDepartmentList(EmployeeDepartmentSearchDto employeeDepartmentSearchDto) {
 
         final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
         final QDepartment d = QDepartment.department;
         final QEmployee e = QEmployee.employee;
+
+        Predicate predicate = employeeDepartmentSearch(employeeDepartmentSearchDto);
 
         final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
         List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
@@ -135,7 +137,7 @@ public class EmployeeDepartmentService {
                 .from(ed)
                 .leftJoin(ed.employee, e)
                 .leftJoin(ed.department, d)
-                .where(ed.enabled.eq(true))
+                .where(predicate)
                 .orderBy(ed.createdBy.desc())
                 .fetch();
         return new PageImpl<>(employeeDepartmentProjectionList);
