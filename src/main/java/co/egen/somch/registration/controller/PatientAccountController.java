@@ -1,6 +1,8 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.registration_service.PatientAccountDto;
+
+import co.egen.somch.common.dto.registration_service.PatientAccountRequestDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -14,6 +16,8 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 import java.util.Objects;
 
+import static co.egen.somch.registration.service.transform.PatientTransformService.mapPatientAccountDto;
+
 @RestController
 @RequestMapping(path = "/patient-account", produces = {"application/json"})
 @RequiredArgsConstructor
@@ -25,9 +29,9 @@ public class PatientAccountController {
 
     @PostMapping()
     @PreAuthorize("permitAll")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> save(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+    public ResponseEntity<ApiResponse<PatientAccountDto>> save(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
-            return responseFactory.saveResponse("patient account save success", patientAccountService.savePatient(patientAccountDto));
+            return responseFactory.saveResponse("patient account save success", patientAccountService.savePatient(patientAccountRequestDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -55,10 +59,11 @@ public class PatientAccountController {
 
     @PostMapping("/login")
     @PreAuthorize("permitAll")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> login(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+    public ResponseEntity<ApiResponse<PatientAccountDto>> login(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
-            if(Objects.nonNull(patientAccountService.login(patientAccountDto))) {
-                return responseFactory.getResponse(patientAccountService.login(patientAccountDto));
+            PatientAccountDto patientAccountDto = patientAccountService.login(patientAccountRequestDto);
+            if(Objects.nonNull(patientAccountDto)) {
+                return responseFactory.getResponse(patientAccountDto);
             } else {
                 return responseFactory.notFound("login unsuccessful");
             }
@@ -131,10 +136,10 @@ public class PatientAccountController {
 
     @PostMapping("/update-password")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+    public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
             return responseFactory.updateResponse("update password successful", patientAccountService
-                .updatePassword(patientAccountDto));
+                .updatePassword(patientAccountRequestDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -147,10 +152,10 @@ public class PatientAccountController {
 
     @GetMapping("/search-patient-reg-info")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> getPatientRegInfoByCurrentPatientAccount(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<PatientAccountDto>> getPatientRegInfoByCurrentPatientAccount(@RequestParam("id") String patientAccountId) {
         try {
             // todo remove id param , replace by current patient
-            return responseFactory.getResponse(patientAccountService.getPatientRegInfoByCurrentPatientAccount(id));
+            return responseFactory.getResponse(patientAccountService.getPatientRegInfoByCurrentPatientAccount(patientAccountId));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
