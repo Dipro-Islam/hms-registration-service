@@ -2,7 +2,6 @@ package co.egen.somch.registration.proxy.file_service;
 
 import co.egen.somch.common.dto.file_service.FileInfoDto;
 import co.egen.somch.common.model.ApiResponse;
-import co.egen.somch.common.service.FileServiceProxyConfiguration;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;

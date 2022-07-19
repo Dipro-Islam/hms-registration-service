@@ -7,7 +7,7 @@ import java.util.List;
 
 @Data
 public class EmployeeSearchDto {
-    private String id;
+
     private String employeeTypeEnumKey;
     private String employeeId;
     private String name;
