@@ -1,0 +1,22 @@
+
+###
+POST http://localhost:9014/api/v1/registration/employee-resource-access
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "employeeId": "c9cbb788-962e-43b3-b2fd-ed3b9267cf21",
+  "departmentId": "4d9658c6-da6b-4c10-92cf-dcb01fa9568d"
+}
+
+###
+POST http://localhost:9014/api/v1/registration/employee-resource-access/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "searchTerm": "",
+  "page": 0,
+  "size": 10
+}
+####

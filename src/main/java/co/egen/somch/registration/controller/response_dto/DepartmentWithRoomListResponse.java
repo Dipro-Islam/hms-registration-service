@@ -7,9 +7,10 @@ import java.util.List;
 
 @Data
 @Builder
-public class DepartmentRoomResponse {
+public class DepartmentWithRoomListResponse {
 
     private String departmentId;
     private String departmentName;
-    private List<RoomResponse> rooms;
+    
+    private List<RoomResponse> roomResponseList;
 }

@@ -8,9 +8,14 @@ import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.controller.request_dto.ForgetPasswordResetRequest;
 import co.egen.somch.registration.controller.request_dto.PasswordResetRequest;
 import co.egen.somch.registration.controller.request_dto.VerifyForgetPasswordRequest;
-import co.egen.somch.registration.controller.response_dto.DepartmentRoomResponse;
+import co.egen.somch.registration.controller.response_dto.DepartmentWithRoomListResponse;
 import co.egen.somch.registration.controller.response_dto.RoomResponse;
 import co.egen.somch.registration.entity.*;
+import co.egen.somch.registration.entity.QDepartment;
+import co.egen.somch.registration.entity.QDepartmentRoom;
+import co.egen.somch.registration.entity.QEmployee;
+import co.egen.somch.registration.entity.QEmployeeRoom;
+import co.egen.somch.registration.entity.QRoom;
 import co.egen.somch.registration.repository.EmployeeDepartmentRepository;
 import co.egen.somch.registration.repository.EmployeeRepository;
 import co.egen.somch.registration.repository.EmployeeRoomRepository;
@@ -26,6 +31,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.time.LocalDateTime;
@@ -238,34 +244,40 @@ public class EmployeeService {
         return passwordCode;
     }
 
-    public List<DepartmentRoomResponse> getEmployeeDepartmentRoomList(String employeeId) {
+    public List<DepartmentWithRoomListResponse> getEmployeeDepartmentRoomList(String employeeId) {
 
         final QRoom room = QRoom.room;
         final QEmployeeRoom employeeRoom = QEmployeeRoom.employeeRoom;
-
         final QDepartment department = QDepartment.department;
         final QDepartmentRoom departmentRoom = QDepartmentRoom.departmentRoom;
-
+        
         final JPAQuery<EmployeeRoom> employeeRoomQuery = new JPAQuery<>(entityManager);
         final JPAQuery<DepartmentRoom> departmentRoomQuery = new JPAQuery<>(entityManager);
 
-        var employeeRoomList = employeeRoomQuery.from(employeeRoom)
+        /*var roomListByEmployee = employeeRoomQuery.from(employeeRoom)
                 .leftJoin(employeeRoom.room, room).fetchJoin()
                 .where(employeeRoom.employeeId.eq(employeeId)
                         .and(employeeRoom.enabled.eq(Boolean.TRUE)))
+                .fetch();*/
+
+        //todo from ResourceWiseAccessEnum
+        List<EmployeeRoom> employeeRoomList = employeeRoomQuery.from(employeeRoom)
+                .where(employeeRoom.employeeId.eq(employeeId).and(employeeRoom.enabled.eq(Boolean.TRUE)))
                 .fetch();
-
-        System.out.println(employeeRoomList.size());
-
-        var roomIdList = employeeRoomList.stream()
+        
+        if(CollectionUtils.isEmpty(employeeRoomList)) {
+            throw new RuntimeException("No rom is assigned for this doctor");
+        }
+        
+        List<String> employeeRoomIdList = employeeRoomList.stream()
                 .map(itm -> itm.getRoomId())
-                .peek(System.out::println)
+                //.peek(System.out::println)
                 .collect(Collectors.toList());
 
         var departmentRoomList = departmentRoomQuery.from(departmentRoom)
                 .leftJoin(departmentRoom.department, department).fetchJoin()
                 .leftJoin(departmentRoom.room, room).fetchJoin()
-                .where(departmentRoom.roomId.in(roomIdList)
+                .where(departmentRoom.roomId.in(employeeRoomIdList)
                         .and(departmentRoom.enabled.eq(Boolean.TRUE)))
                 .fetch();
 
@@ -278,10 +290,10 @@ public class EmployeeService {
 
         return departmentRoomGroupMap.entrySet()
                 .stream()
-                .map(itm -> DepartmentRoomResponse.builder()
+                .map(itm -> DepartmentWithRoomListResponse.builder()
                         .departmentId(itm.getKey())
                         .departmentName(departmentMap.get(itm.getKey()).getName())
-                        .rooms(itm.getValue().stream()
+                        .roomResponseList(itm.getValue().stream()
                                 .map(r -> RoomResponse.builder()
                                         .roomId(r.getRoom().getId())
                                         .roomName(r.getRoom().getName())

@@ -6,7 +6,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
-import co.egen.somch.registration.controller.response_dto.DepartmentRoomResponse;
+import co.egen.somch.registration.controller.response_dto.DepartmentWithRoomListResponse;
 import co.egen.somch.registration.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -24,16 +24,16 @@ import java.util.Objects;
 @Slf4j
 @RequiredArgsConstructor
 public class EmployeeController {
-
+    
     private final EmployeeService employeeService;
     private final ApiResponseEntityFactory responseFactory;
-
+    
     @PostMapping()
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<EmployeeDto>> save(@Valid @RequestBody EmployeeDto employeeDto) {
         try {
             return responseFactory.saveResponse("employee save success",
-                employeeService.saveEmployee(employeeDto));
+                                                employeeService.saveEmployee(employeeDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -43,14 +43,14 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
-
+    
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<EmployeeDto>> update(@PathVariable("id") String id,
-                                                       @Valid @RequestBody EmployeeDto employeeDto) {
+                                                           @Valid @RequestBody EmployeeDto employeeDto) {
         try {
             return responseFactory.updateResponse("employee updated success",
-                employeeService.updateEmployee(id, employeeDto));
+                                                  employeeService.updateEmployee(id, employeeDto));
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -59,7 +59,7 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
-
+    
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
@@ -74,7 +74,7 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
-
+    
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<EmployeeDto>> getById(@PathVariable("id") String id) {
@@ -88,7 +88,7 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
-
+    
     @PostMapping("/search")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<EmployeeDto>>> getAllEmployee(@RequestBody EmployeeSearchDto employeeSearchDto) {
@@ -103,7 +103,7 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
-
+    
     @GetMapping("/employeeType/{employeeType}/room/{roomId}")
     @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<EmployeeDto>>> getAllEmployeeByRoomId(@PathVariable String employeeType, @PathVariable String roomId) {
@@ -117,21 +117,21 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
-
-  @GetMapping("/employeeTypeList")
-  public ResponseEntity<ApiResponse<List<EnumDto>>> getEmployeeTypeEnumList() {
-    try {
-      return responseFactory.getResponse(employeeService.getEmployeeTypeEnumList());
-    } catch (Exception e) {
-      log.error("Error in EmployeeTypeEnumList enum {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
+    
+    @GetMapping("/employeeTypeList")
+    public ResponseEntity<ApiResponse<List<EnumDto>>> getEmployeeTypeEnumList() {
+        try {
+            return responseFactory.getResponse(employeeService.getEmployeeTypeEnumList());
+        } catch (Exception e) {
+            log.error("Error in EmployeeTypeEnumList enum {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
     }
-  }
-
-
+    
+    
     @GetMapping("/department-room/employee/{employeeId}")
     @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<DepartmentRoomResponse>>> getEmployeeDepartmentRoomList(@PathVariable String employeeId) {
+    public ResponseEntity<ApiResponse<List<DepartmentWithRoomListResponse>>> getEmployeeDepartmentRoomList(@PathVariable String employeeId) {
         try {
             var employeeDepartmentRoomList = employeeService.getEmployeeDepartmentRoomList(employeeId);
             return responseFactory.getResponse(employeeDepartmentRoomList);
