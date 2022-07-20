@@ -1,7 +1,7 @@
 package co.egen.somch.registration.entity;
 
-import co.egen.somch.registration.enums.ResourceEnum;
-import co.egen.somch.registration.enums.ResourceWiseAccessEnum;
+import co.egen.somch.common.enums.registration_service.ResourceEnum;
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
@@ -11,7 +11,7 @@ import javax.persistence.*;
 
 
 @Entity
-@Table(name = "reg_employee-resource-access")
+@Table(name = "reg_employee_resource_access")
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)

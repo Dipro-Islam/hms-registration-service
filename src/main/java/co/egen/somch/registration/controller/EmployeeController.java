@@ -7,6 +7,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.controller.response_dto.DepartmentWithRoomListResponse;
+import co.egen.somch.registration.controller.response_dto.RoomWithDepartmentAndAppointmentResponse;
 import co.egen.somch.registration.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -129,20 +130,7 @@ public class EmployeeController {
     }
     
     
-    @GetMapping("/department-room/employee/{employeeId}")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<DepartmentWithRoomListResponse>>> getEmployeeDepartmentRoomList(@PathVariable String employeeId) {
-        try {
-            var employeeDepartmentRoomList = employeeService.getEmployeeDepartmentRoomList(employeeId);
-            return responseFactory.getResponse(employeeDepartmentRoomList);
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in getting room info by departmentId {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
+  
 
 
     /*@PostMapping("/setup/employee-profile-image")

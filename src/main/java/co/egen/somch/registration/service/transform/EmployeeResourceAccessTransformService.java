@@ -1,6 +1,6 @@
 package co.egen.somch.registration.service.transform;
 
-import co.egen.somch.registration.dto.EmployeeResourceAccessDto;
+import co.egen.somch.common.dto.registration_service.EmployeeResourceAccessDto;
 import co.egen.somch.registration.entity.EmployeeResourceAccess;
 
 public class EmployeeResourceAccessTransformService {
@@ -10,6 +10,7 @@ public class EmployeeResourceAccessTransformService {
 		return new EmployeeResourceAccessDto()
 			.setId(employeeResourceAccess.getId())
 			.setEmployeeId(employeeResourceAccess.getEmployeeId())
+			.setResourceId(employeeResourceAccess.getResourceId())
 			.setResourceEnum(employeeResourceAccess.getResourceEnum())
 			.setResourceWiseAccessEnum(employeeResourceAccess.getResourceWiseAccessEnum());
 	}
@@ -18,6 +19,7 @@ public class EmployeeResourceAccessTransformService {
 		return new EmployeeResourceAccess()
 			.setId(employeeResourceAccessDto.getId())
 			.setEmployeeId(employeeResourceAccessDto.getEmployeeId())
+			.setResourceId(employeeResourceAccessDto.getResourceId())
 			.setResourceEnum(employeeResourceAccessDto.getResourceEnum())
 			.setResourceWiseAccessEnum(employeeResourceAccessDto.getResourceWiseAccessEnum());
 	}

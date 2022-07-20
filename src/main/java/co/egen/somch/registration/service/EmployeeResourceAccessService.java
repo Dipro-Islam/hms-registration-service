@@ -1,7 +1,7 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.dto.registration_service.EmployeeResourceAccessDto;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceAccessSearchDto;
-import co.egen.somch.registration.dto.EmployeeResourceAccessDto;
 import co.egen.somch.registration.entity.EmployeeResourceAccess;
 import co.egen.somch.registration.repository.EmployeeResourceAccessRepository;
 import co.egen.somch.registration.service.predicate.EmployeeResourceAccessPredicateService;
@@ -11,9 +11,10 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 @Slf4j
@@ -48,13 +49,18 @@ public class EmployeeResourceAccessService {
 	
 	public Page<EmployeeResourceAccessDto> searchEmployeeResourceAccessList(EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto) {
 		
-		List<EmployeeResourceAccessDto> employeeResourceAccessDtoList = employeeResourceAccessRepository.findByEnabledTrue().stream()
-			.filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
+		Predicate predicate = EmployeeResourceAccessPredicateService.employeeResourceAccessSearch(employeeResourceAccessSearchDto);
+		Iterable<EmployeeResourceAccess> employeeResourceAccessIterable =  employeeResourceAccessRepository.findAll(predicate);
+		List<EmployeeResourceAccessDto> employeeResourceAccessDtoList = StreamSupport
+			.stream(employeeResourceAccessIterable.spliterator(), true)
+			.collect(Collectors.toList()).stream()
 			.map(era -> EmployeeResourceAccessTransformService.mapEmployeeResourceAccessDto(era))
 			.collect(Collectors.toList());
 		
 		return new PageImpl<>(employeeResourceAccessDtoList);
 	}
+	
+
 	
 	
 }

@@ -4,6 +4,7 @@ import co.egen.somch.registration.controller.request_dto.EmployeeResourceAccessS
 import co.egen.somch.registration.entity.QEmployeeResourceAccess;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
+import org.springframework.util.StringUtils;
 
 public class EmployeeResourceAccessPredicateService {
 	
@@ -13,16 +14,18 @@ public class EmployeeResourceAccessPredicateService {
 		
 		BooleanBuilder builder = new BooleanBuilder();
 		
-		/*String searchTerm = employeeResourceAccessSearchDto.getSearchTerm();
-		if (!StringUtils.isEmpty(employeeResourceAccessSearchDto.getSearchTerm())) {
-			builder.or(qEmployeeResourceAccess.name.containsIgnoreCase(searchTerm));
-			builder.or(qLookupDetail.lookupEnumValue.containsIgnoreCase(searchTerm));
-			
-			boolean isValue = Arrays.stream(LookupEnum.values()).anyMatch(t -> t.name().equals(searchTerm));
-			if (isValue) {
-				builder.or(qLookupDetail.lookupEnumKey.eq(LookupEnum.valueOf(searchTerm)));
-			}
-		}*/
+		if (!StringUtils.isEmpty(employeeResourceAccessSearchDto.getEmployeeId())) {
+			builder.or(qEmployeeResourceAccess.employeeId.eq(employeeResourceAccessSearchDto.getEmployeeId()));
+		}
+		if (!StringUtils.isEmpty(employeeResourceAccessSearchDto.getResourceEnum())) {
+			builder.or(qEmployeeResourceAccess.resourceEnum.eq(employeeResourceAccessSearchDto.getResourceEnum()));
+		}
+		if (!StringUtils.isEmpty(employeeResourceAccessSearchDto.getResourceId())) {
+			builder.or(qEmployeeResourceAccess.resourceId.eq(employeeResourceAccessSearchDto.getResourceId()));
+		}
+		if (!StringUtils.isEmpty(employeeResourceAccessSearchDto.getResourceWiseAccessEnum())) {
+			builder.or(qEmployeeResourceAccess.resourceWiseAccessEnum.eq(employeeResourceAccessSearchDto.getResourceWiseAccessEnum()));
+		}
 		builder.and(qEmployeeResourceAccess.enabled.eq(true));
 		return builder;
 	}

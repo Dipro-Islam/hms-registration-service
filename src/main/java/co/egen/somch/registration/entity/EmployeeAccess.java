@@ -1,0 +1,29 @@
+package co.egen.somch.registration.entity;
+
+import co.egen.somch.common.enums.registration_service.AccessEnum;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+import org.hibernate.annotations.GenericGenerator;
+
+import javax.persistence.*;
+
+
+@Entity
+@Table(name = "reg_employee_access")
+@Data
+@NoArgsConstructor
+@Accessors(chain = true)
+public class EmployeeAccess extends Auditable {
+	
+	@Id
+	@GeneratedValue(generator = "uuid")
+	@GenericGenerator(name = "uuid", strategy = "uuid2")
+	private String id;
+	
+	private String employeeId;
+	
+	@Enumerated(EnumType.STRING)
+	private AccessEnum accessEnum;
+	
+}

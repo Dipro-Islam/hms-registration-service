@@ -1,14 +1,10 @@
 package co.egen.somch.registration.controller;
 
-import co.egen.somch.common.dto.registration_service.LookupDetailDto;
+import co.egen.somch.common.dto.registration_service.EmployeeResourceAccessDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceAccessSearchDto;
-import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
-import co.egen.somch.registration.dto.EmployeeResourceAccessDto;
-import co.egen.somch.registration.proxy.authorization_service.AuthorizationServiceProxyImpl;
-import co.egen.somch.registration.service.EmployeeDepartmentService;
 import co.egen.somch.registration.service.EmployeeResourceAccessService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -20,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
 import java.util.Objects;
 
 @RestController
@@ -67,6 +64,7 @@ public class EmployeeResourceAccessController {
 		}
 	}
 	
+
 	
 	
 }

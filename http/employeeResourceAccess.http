@@ -6,7 +6,10 @@ Authorization: Bearer {{access_token}}
 
 {
   "employeeId": "c9cbb788-962e-43b3-b2fd-ed3b9267cf21",
-  "departmentId": "4d9658c6-da6b-4c10-92cf-dcb01fa9568d"
+  "resourceId": "4d9658c6-da6b-4c10-92cf-dcb01fa9568d",
+  "resourceEnum": "4d9658c6-da6b-4c10-92cf-dcb01fa9568d",
+  "resourceWiseAccessEnum": "4d9658c6-da6b-4c10-92cf-dcb01fa9568d",
+
 }
 
 ###
@@ -15,7 +18,9 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "searchTerm": "",
+  "employeeId": "d88373cf-383f-46cc-8d08-5471b7f8a062",
+  "resourceEnum": "ROOM",
+  "resourceWiseAccessEnum": "CAN_PRESCRIBE_IN_ROOM",
   "page": 0,
   "size": 10
 }
