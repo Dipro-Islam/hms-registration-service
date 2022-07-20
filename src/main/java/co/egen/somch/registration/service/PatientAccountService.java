@@ -21,9 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Objects;
-import java.util.Random;
+import java.util.*;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -33,6 +31,7 @@ import static co.egen.somch.registration.service.predicate.PatientAccountPredica
 import static co.egen.somch.registration.service.predicate.PatientRegInfoPredicateService.getPatientRegInfoSearchPredicateByPhoneAndEmail;
 import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDto;
 import static co.egen.somch.registration.service.transform.PatientTransformService.*;
+import static org.bouncycastle.asn1.x500.style.RFC4519Style.l;
 
 @Service
 @Slf4j
@@ -181,6 +180,12 @@ public class PatientAccountService {
     if (Objects.nonNull(patientAccount)) {
       PatientAccountDto responsePatientAccountDto = mapPatientDto(patientAccount, new PatientAccountDto());
       addPatientRegInfoIdsByMobileNoInPatientAccountDto(patientAccount.getMobile(), responsePatientAccountDto);
+      List<String> regIdsForMatchedMobile = responsePatientAccountDto.getPatientRegInfoId();
+      addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
+      List<String> regIdsForMatchedAccount = responsePatientAccountDto.getPatientRegInfoId();
+      Set<String> set = new HashSet<>(regIdsForMatchedMobile);
+      set.addAll(regIdsForMatchedAccount);
+      responsePatientAccountDto.setPatientRegInfoId(new ArrayList<>(set));
       return responsePatientAccountDto;
     }
     throw new NotFoundException("data not found");
