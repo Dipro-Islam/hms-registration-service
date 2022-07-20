@@ -5,6 +5,7 @@ import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.registration.configuration.AppConfiguration;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.PatientAccount;
 import co.egen.somch.registration.entity.PatientRegInfo;
@@ -31,7 +32,6 @@ import static co.egen.somch.registration.service.predicate.PatientAccountPredica
 import static co.egen.somch.registration.service.predicate.PatientRegInfoPredicateService.getPatientRegInfoSearchPredicateByPhoneAndEmail;
 import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDto;
 import static co.egen.somch.registration.service.transform.PatientTransformService.*;
-import static org.bouncycastle.asn1.x500.style.RFC4519Style.l;
 
 @Service
 @Slf4j
@@ -46,6 +46,7 @@ public class PatientAccountService {
   private final Pattern pattern = Pattern.compile("^(?:\\+88)?(01[3-9]\\d{8})");
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final SmsService smsService;
+  private final AppConfiguration appConfiguration;
 
   @Transactional
   public PatientAccountDto savePatient(PatientAccountRequestDto patientAccountRequestDto) {
@@ -320,7 +321,7 @@ public class PatientAccountService {
   private void sendOTPInAccount(String mobile, RegistrationTypeEnum registrationTypeEnumKey, PatientAccount patientAccount) {
     String otp = generateOTP();
     LocalDateTime now = LocalDateTime.now();
-    LocalDateTime otpExpire = now.plusMinutes(5);
+    LocalDateTime otpExpire = now.plusMinutes(appConfiguration.getExpirationTime());
     patientAccount.setMobile(mobile);
     patientAccount.setOtp(otp);
     patientAccount.setOtpExpireTime(otpExpire);
