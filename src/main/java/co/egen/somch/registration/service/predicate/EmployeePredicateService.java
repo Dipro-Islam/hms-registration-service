@@ -60,6 +60,9 @@ public class EmployeePredicateService {
         );
       }
     }
+    if (!StringUtils.isEmpty(searchDto.getEmployeeTypeEnumValue())) {
+      builder.or(qEmployee.employeeTypeEnumValue.equalsIgnoreCase(searchDto.getEmployeeTypeEnumValue().toLowerCase()));
+    }
     if (!StringUtils.isEmpty(searchDto.getEmployeeId())) {
       builder.or(qEmployee.employeeId.eq(searchDto.getEmployeeId()));
     }

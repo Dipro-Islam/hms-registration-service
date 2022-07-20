@@ -9,6 +9,7 @@ import java.util.List;
 public class EmployeeSearchDto {
     private String id;
     private String employeeTypeEnumKey;
+    private String employeeTypeEnumValue;
     private String employeeId;
     private String name;
     private String contactNumber;
