@@ -279,10 +279,23 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "patientRegInfoId":[
-    "R012203000003",
-    "R012203000002",
-    "R012203000001",
-    "R012203000004"
+  "id": "dfe64ef2-2255-4f6b-970d-fed903cf73e2",
+  "patientRegInfoBasicDtoList":[
+    {
+      "patientRegId":"R012203000003",
+      "patientRelationTypeEnumKey": "FATHER"
+    },
+    {
+      "patientRegId":"R012203000013",
+      "patientRelationTypeEnumKey": "MOTHER"
+    },
+    {
+      "patientRegId":"R012203000009",
+      "patientRelationTypeEnumKey": "BROTHER"
+    },
+    {
+      "patientRegId":"R012203000011",
+      "patientRelationTypeEnumKey": "SELF"
+    }
   ]
 }
