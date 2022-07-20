@@ -19,3 +19,6 @@ springdoc:
 
 app:
   resource_file_location: 'C:/workspace/somch/registration-service/src/main/resources'
+
+# in minutes
+otp.expirationTime: 5

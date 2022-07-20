@@ -140,3 +140,15 @@ Authorization: Bearer {{access_token}}
 GET http://localhost:9009/registration-service/api/v1/registration/patient-account/search-patient-reg-info?id=dfe64ef2-2255-4f6b-970d-fed903cf73e2
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+### reset password
+POST http://localhost:9009/registration-service/api/v1/registration/patient-account/reset-password
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "mobile":"01798111111",
+  "otp":"544128",
+  "newPassword":"234567"
+
+}

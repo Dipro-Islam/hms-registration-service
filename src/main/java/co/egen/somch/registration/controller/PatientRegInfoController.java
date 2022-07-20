@@ -7,6 +7,7 @@ import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.controller.request_dto.PatientRegInfoAccountUpdateDto;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.service.PatientRegInfoService;
@@ -307,10 +308,10 @@ public class PatientRegInfoController {
   @PutMapping("update-patient-reg-info-account")
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<List<PatientRegInfoDto>>> updatePatientRegInfoAccount(
-      @Valid @RequestBody PatientAccountDto patientAccountDto) {
+      @Valid @RequestBody PatientRegInfoAccountUpdateDto patientRegInfoAccountUpdateDto) {
     try {
       return responseFactory.updateResponse("patient reg info account update successful",
-          patientRegInfoService.updatePatientRegInfoAccount(patientAccountDto));
+          patientRegInfoService.updatePatientRegInfoAccount(patientRegInfoAccountUpdateDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());

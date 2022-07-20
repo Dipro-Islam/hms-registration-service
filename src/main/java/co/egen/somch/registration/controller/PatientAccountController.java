@@ -162,4 +162,20 @@ public class PatientAccountController {
             return responseFactory.errorResponse("Error");
         }
     }
+
+    @PostMapping("/reset-password")
+    @PreAuthorize("hasAnyRole('system-admin')")
+    public ResponseEntity<ApiResponse<PatientAccountDto>> resetPassword(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
+        try {
+            return responseFactory.updateResponse("reset password successful", patientAccountService
+                .resetPassword(patientAccountRequestDto));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in reset password {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
 }

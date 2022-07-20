@@ -1,10 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.file_service.FileInfoDto;
-import co.egen.somch.common.dto.registration_service.EnumDto;
-import co.egen.somch.common.dto.registration_service.PatientAccountDto;
-import co.egen.somch.common.dto.registration_service.PatientRegDocDto;
-import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.enums.file_service.FileCategoryEnum;
 import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
@@ -13,6 +10,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
+import co.egen.somch.registration.controller.request_dto.PatientRegInfoAccountUpdateDto;
 import co.egen.somch.registration.controller.request_dto.PatientRegInfoReportDto;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
@@ -478,21 +476,28 @@ public class PatientRegInfoService {
   }
 
   @Transactional
-  public List<PatientRegInfoDto> updatePatientRegInfoAccount(PatientAccountDto patientAccountDto) {
+  public List<PatientRegInfoDto> updatePatientRegInfoAccount(PatientRegInfoAccountUpdateDto patientRegInfoAccountUpdateDto) {
     //todo login current patient id
-    String id = patientAccountDto.getId();
+    String id = patientRegInfoAccountUpdateDto.getId();
+    List<String> regInfoIds = patientRegInfoAccountUpdateDto.getPatientRegInfoBasicDtoList().stream()
+        .map(patientRegInfoBasicDto -> patientRegInfoBasicDto.getPatientRegId()).collect(Collectors.toList());
     PatientAccount patientAccount = entityValidationService.validatePatient(id);
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
       var resultList = query
           .from(qPatientRegInfo)
-          .where(qPatientRegInfo.phoneNumber.eq(patientAccount.getMobile())
-              .and(qPatientRegInfo.id.in(patientAccountDto.getPatientRegInfoId())))
+          .where(qPatientRegInfo.patientRegId.in(regInfoIds))
           .fetch();
-      resultList.stream().map(patientRegInfo -> {
-        patientRegInfo.setPatientAccount(patientAccount);
-        return patientRegInfo;
-      });
+
+      for(PatientRegInfoBasicDto patientRegInfoBasicDto : patientRegInfoAccountUpdateDto.getPatientRegInfoBasicDtoList()){
+        for(PatientRegInfo patientRegInfo : resultList){
+          if(patientRegInfo.getPatientRegId().equals(patientRegInfoBasicDto.getPatientRegId())){
+            patientRegInfo.setPatientAccount(patientAccount);
+            patientRegInfo.setPatientRelationTypeEnumKey(patientRegInfoBasicDto.getPatientRelationTypeEnumKey());
+          }
+        }
+      }
+
     List<PatientRegInfo> savePatientRegInfoList =patientRegInfoRepository.saveAll(resultList);
     return savePatientRegInfoList.stream().map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto())).collect(Collectors.toList());
   }
