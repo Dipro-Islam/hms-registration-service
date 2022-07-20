@@ -191,6 +191,28 @@ public class PatientAccountService {
     throw new NotFoundException("data not found");
   }
 
+  public PatientAccountDto resetPassword(PatientAccountRequestDto patientAccountRequestDto) {
+    PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
+    validateMobileNumber(patientAccountDto);
+    Predicate predicate = patientAccountWithMobileAndOTPPredicateSearch(patientAccountDto);
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
+    PatientAccount patientAccount = query.from(qPatientAccount)
+        .where(qPatientAccount.otpExpireTime.after(LocalDateTime.now())
+            .and(qPatientAccount.otpVerified.eq(true))
+            .and(predicate))
+        .fetchFirst();
+    if (Objects.nonNull(patientAccount)) {
+      String encodedPassword = passwordEncoder.encode(patientAccountRequestDto.getNewPassword());
+      patientAccount.setPassword(encodedPassword);
+      PatientAccount savedPatientAccount = patientAccountRepository.save(patientAccount);
+      PatientAccountDto responsePatientAccountDto = mapPatientDto(savedPatientAccount, new PatientAccountDto());
+      addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
+      return responsePatientAccountDto;
+    }
+    throw new NotFoundException("data not found");
+  }
+
   private PatientAccountDto preparePatientAccountDto(PatientAccount savedPatientAccount, PatientRegInfoDto savedPatientRegInfoDto) {
     PatientAccountDto responsePatientAccountDto = mapPatientDto(savedPatientAccount, new PatientAccountDto());
     if (Objects.nonNull(savedPatientRegInfoDto) && Objects.nonNull(savedPatientRegInfoDto.getPatientRegInfoBasicDto())) {
