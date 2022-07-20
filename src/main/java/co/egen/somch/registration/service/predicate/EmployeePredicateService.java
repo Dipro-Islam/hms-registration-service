@@ -51,7 +51,14 @@ public class EmployeePredicateService {
       builder.or(qEmployee.id.eq(searchDto.getId()));
     }
     if (!StringUtils.isEmpty(searchDto.getEmployeeTypeEnumKey())) {
-      builder.or(qEmployee.employeeTypeEnumKey.eq(EmployeeTypeEnum.valueOf(searchDto.getEmployeeTypeEnumKey().trim())));
+      boolean isValue = Arrays.stream(EmployeeTypeEnum.values())
+        .anyMatch(t -> t.name().equals(searchDto.getEmployeeTypeEnumKey().trim()));
+      if (isValue) {
+        builder.or(qEmployee.employeeTypeEnumKey.eq(
+          EmployeeTypeEnum.valueOf(searchDto.getEmployeeTypeEnumKey().trim())
+          )
+        );
+      }
     }
     if (!StringUtils.isEmpty(searchDto.getEmployeeId())) {
       builder.or(qEmployee.employeeId.eq(searchDto.getEmployeeId()));
