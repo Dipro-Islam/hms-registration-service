@@ -9,6 +9,6 @@ import org.springframework.context.annotation.Configuration;
 @ConfigurationProperties(prefix = "otp")
 @Getter
 @Setter
-public class AppConfiguration {
+public class OtpConfiguration {
   private int expirationTime;
 }
