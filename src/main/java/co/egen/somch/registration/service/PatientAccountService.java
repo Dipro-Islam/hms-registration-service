@@ -5,7 +5,7 @@ import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
-import co.egen.somch.registration.configuration.AppConfiguration;
+import co.egen.somch.registration.configuration.OtpConfiguration;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.PatientAccount;
 import co.egen.somch.registration.entity.PatientRegInfo;
@@ -46,7 +46,7 @@ public class PatientAccountService {
   private final Pattern pattern = Pattern.compile("^(?:\\+88)?(01[3-9]\\d{8})");
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final SmsService smsService;
-  private final AppConfiguration appConfiguration;
+  private final OtpConfiguration otpConfiguration;
 
   @Transactional
   public PatientAccountDto savePatient(PatientAccountRequestDto patientAccountRequestDto) {
@@ -211,7 +211,7 @@ public class PatientAccountService {
       addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
       return responsePatientAccountDto;
     }
-    throw new NotFoundException("data not found");
+    throw new NotFoundException("Please verify OTP or OTP is already expired");
   }
 
   private PatientAccountDto preparePatientAccountDto(PatientAccount savedPatientAccount, PatientRegInfoDto savedPatientRegInfoDto) {
@@ -321,7 +321,7 @@ public class PatientAccountService {
   private void sendOTPInAccount(String mobile, RegistrationTypeEnum registrationTypeEnumKey, PatientAccount patientAccount) {
     String otp = generateOTP();
     LocalDateTime now = LocalDateTime.now();
-    LocalDateTime otpExpire = now.plusMinutes(appConfiguration.getExpirationTime());
+    LocalDateTime otpExpire = now.plusMinutes(otpConfiguration.getExpirationTime());
     patientAccount.setMobile(mobile);
     patientAccount.setOtp(otp);
     patientAccount.setOtpExpireTime(otpExpire);
