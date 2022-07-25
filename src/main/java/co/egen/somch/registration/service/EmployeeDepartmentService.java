@@ -1,6 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDepartmentDto;
+import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.EmployeeDepartmentSearchDto;
 import co.egen.somch.registration.dto.projection.EmployeeDepartmentProjection;
 import co.egen.somch.registration.dto.projection.QEmployeeDepartmentProjection;
@@ -31,136 +32,137 @@ import static co.egen.somch.registration.service.predicate.EmployeeDepartmentPre
 @RequiredArgsConstructor
 @Transactional
 public class EmployeeDepartmentService {
-
+    
     private final EntityManager entityManager;
     private final EmployeeDepartmentRepository employeeDepartmentRepository;
     private final EntityValidationService entityValidationService;
-
+    private final CurrentEmployeeProvider currentEmployeeProvider;
+    
     public EmployeeDepartmentDto save(EmployeeDepartmentDto employeeDepartmentDto) {
-
+        
         var employee = entityValidationService.validateEmployee(employeeDepartmentDto.getEmployeeId());
         var department = entityValidationService.validateDepartment(employeeDepartmentDto.getDepartmentId());
-
+        
         EmployeeDepartment employeeDepartment = new EmployeeDepartment();
         employeeDepartment.setDepartment(department);
         employeeDepartment.setEmployee(employee);
         employeeDepartmentRepository.save(employeeDepartment);
-
+        
         return EmployeeDepartmentTransformService
-                .mapEmployeeDepartmentDto(employeeDepartment, new EmployeeDepartmentDto());
+            .mapEmployeeDepartmentDto(employeeDepartment, new EmployeeDepartmentDto());
     }
-
+    
     public EmployeeDepartmentDto update(String id, EmployeeDepartmentDto employeeDepartmentDto) {
-
+        
         var employeeDepartment = entityValidationService
-                .validateEmployeeDepartment(id);
-
+            .validateEmployeeDepartment(id);
+        
         var employee = entityValidationService.validateEmployee(employeeDepartmentDto.getEmployeeId());
         var department = entityValidationService.validateDepartment(employeeDepartmentDto.getDepartmentId());
-
+        
         employeeDepartment.setEmployee(employee);
         employeeDepartment.setDepartment(department);
         employeeDepartment = employeeDepartmentRepository.save(employeeDepartment);
-
+        
         return EmployeeDepartmentTransformService
-                .mapEmployeeDepartmentDto(employeeDepartment, new EmployeeDepartmentDto());
+            .mapEmployeeDepartmentDto(employeeDepartment, new EmployeeDepartmentDto());
     }
-
+    
     public void disableEmployeeDepartment(String id) {
-
+        
         var employeeDepartment = entityValidationService
-                .validateEmployeeDepartment(id);
+            .validateEmployeeDepartment(id);
         employeeDepartment.setEnabled(false);
         employeeDepartmentRepository.save(employeeDepartment);
     }
-
+    
     public EmployeeDepartmentProjection getEmployeeDepartmentById(String id) {
-
+        
         entityValidationService.validateEmployeeDepartment(id);
-
+        
         final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
         final QDepartment d = QDepartment.department;
         final QEmployee e = QEmployee.employee;
         final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
-
+        
         return query.from(ed)
-                .leftJoin(ed.employee, e)
-                .leftJoin(ed.department, d)
-                .where(ed.enabled.eq(true).and(ed.id.eq(id)))
-                .select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
-                        e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
-                        e.motherName, d.id, d.name))
-                .fetchFirst();
+            .leftJoin(ed.employee, e)
+            .leftJoin(ed.department, d)
+            .where(ed.enabled.eq(true).and(ed.id.eq(id)))
+            .select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
+                                                      e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
+                                                      e.motherName, d.id, d.name))
+            .fetchFirst();
     }
-
-
+    
+    
     public Page<EmployeeDepartmentProjection> getAllEmployeeDepartmentPage(EmployeeDepartmentSearchDto employeeDepartmentSearchDto) {
-
+        
         final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
         final QDepartment d = QDepartment.department;
         final QEmployee e = QEmployee.employee;
-
+        
         Predicate predicate = employeeDepartmentSearch(employeeDepartmentSearchDto);
-
+        
         Pageable pageable = PageRequest.of(employeeDepartmentSearchDto.getPage(), employeeDepartmentSearchDto.getSize());
         final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
-
+        
         List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
-                .select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
-                        e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
-                        e.motherName, d.id, d.name))
-                .from(ed)
-                .leftJoin(ed.employee, e)
-                .leftJoin(ed.department, d)
-                .where(predicate)
-                .orderBy(ed.createdBy.desc())
-                .limit(pageable.getPageSize())
-                .offset(pageable.getOffset())
-                .fetch();
-
+            .select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
+                                                      e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
+                                                      e.motherName, d.id, d.name))
+            .from(ed)
+            .leftJoin(ed.employee, e)
+            .leftJoin(ed.department, d)
+            .where(predicate)
+            .orderBy(ed.createdBy.desc())
+            .limit(pageable.getPageSize())
+            .offset(pageable.getOffset())
+            .fetch();
+        
         return new PageImpl<>(employeeDepartmentProjectionList, pageable, query.fetchCount());
     }
-
+    
     public Page<EmployeeDepartmentProjection> getAllEmployeeDepartmentList(EmployeeDepartmentSearchDto employeeDepartmentSearchDto) {
-
+        
         final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
         final QDepartment d = QDepartment.department;
         final QEmployee e = QEmployee.employee;
-
+        
         Predicate predicate = employeeDepartmentSearch(employeeDepartmentSearchDto);
-
+        
         final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
         List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
-                .select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
-                        e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
-                        e.motherName, d.id, d.name))
-                .from(ed)
-                .leftJoin(ed.employee, e)
-                .leftJoin(ed.department, d)
-                .where(predicate)
-                .orderBy(ed.createdBy.desc())
-                .fetch();
+            .select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
+                                                      e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
+                                                      e.motherName, d.id, d.name))
+            .from(ed)
+            .leftJoin(ed.employee, e)
+            .leftJoin(ed.department, d)
+            .where(predicate)
+            .orderBy(ed.createdBy.desc())
+            .fetch();
         return new PageImpl<>(employeeDepartmentProjectionList);
     }
-
-    public List<EmployeeDepartmentProjection> getByEmployeeId(String employeeId) {
-
+    
+    public List<EmployeeDepartmentProjection> getByLoggedInEmployeeId() {
+        String employeeId = currentEmployeeProvider.getCurrentEmployee().getUserId();
         final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
         final QDepartment d = QDepartment.department;
         final QEmployee e = QEmployee.employee;
-
+        
         final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
         return query.from(ed)
-                .leftJoin(ed.employee, e)
-                .leftJoin(ed.department, d)
-                .where(
-                        ed.enabled.eq(true)
-                                .and(ed.employeeId.eq(employeeId))
-                )
-                .orderBy(ed.createdBy.desc())
-                .select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
-                        e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
-                        e.motherName, d.id, d.name))
-                .fetch();
+            .leftJoin(ed.employee, e)
+            .leftJoin(ed.department, d)
+            .where(
+                ed.enabled.eq(true)
+                    .and(ed.employeeId.eq(employeeId))
+            )
+            .orderBy(ed.createdBy.desc())
+            .select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
+                                                      e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
+                                                      e.motherName, d.id, d.name))
+            .fetch();
     }
 }

@@ -35,8 +35,8 @@ public class EmployeeDepartmentController {
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<EmployeeDepartmentDto>> save(@Valid @RequestBody EmployeeDepartmentDto employeeDepartmentDto) {
     try {
-//          log.info("Saving employee department info with employee id [{}] and department id [{}]",
-//            employeeDepartmentDto.getEmployee().getId(), employeeDepartmentDto.getDepartment().getId());
+      //log.info("Saving employee department info with employee id [{}] and department id [{}]",
+      //employeeDepartmentDto.getEmployee().getId(), employeeDepartmentDto.getDepartment().getId());
       return responseFactory.saveResponse(
         "employee department save success",
         employeeDepartmentService.save(employeeDepartmentDto));
@@ -108,7 +108,6 @@ public class EmployeeDepartmentController {
     }
   }
 
-
   @PostMapping("/search")
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> getAllEmployeeRoom(
@@ -130,11 +129,8 @@ public class EmployeeDepartmentController {
   public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>>
   getAllEmployeeDepartmentByEmployeeId(Principal principal) {
     try {
-
-      //todo: need to rewrite the service. value is fixed now. need employee id form security.
-      System.out.println(principal.getName());
-      String employeeId ="c9cbb788-962e-43b3-b2fd-ed3b9267cf21";
-      return responseFactory.getResponse(employeeDepartmentService.getByEmployeeId(employeeId));
+   
+      return responseFactory.getResponse(employeeDepartmentService.getByLoggedInEmployeeId());
 
     } catch (Exception e) {
       log.error("Error in EmployeeDepartment search  {}", e.getMessage());
