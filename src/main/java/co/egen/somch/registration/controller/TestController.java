@@ -1,7 +1,5 @@
 package co.egen.somch.registration.controller;
 
-import co.egen.somch.common.dto.registration_service.DepartmentDto;
-import co.egen.somch.common.dto.registration_service.EmployeeDepartmentDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -44,7 +42,7 @@ public class TestController {
     }*/
     
     @GetMapping("/test3/{v}")
-    public ResponseEntity<ApiResponse<List<EmployeeDepartmentDto>>> test3(@PathVariable Integer v) {
+    public ResponseEntity<ApiResponse<List<Object>>> test3(@PathVariable Integer v) {
         return responseFactory.getResponse(testService.getEmployeeDepartmentTest3(v));
     }
     

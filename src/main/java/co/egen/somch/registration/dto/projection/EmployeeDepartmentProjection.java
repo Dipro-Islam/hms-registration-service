@@ -29,6 +29,13 @@ public class EmployeeDepartmentProjection {
     private String departmentName;
 
     @QueryProjection
+    public EmployeeDepartmentProjection(String employeeId,  String departmentId, String departmentName) {
+        this.employeeId = employeeId;
+        this.departmentId = departmentId;
+        this.departmentName = departmentName;
+    }
+
+   // @QueryProjection
     public EmployeeDepartmentProjection(String id, String employeePkId, String employeeId,
                                         String emailPersonal, String contactNumber,
                                         String fullName, String firstName, String lastName,

@@ -24,7 +24,6 @@ public class EmployeeResourceAccess extends Auditable {
 	
 	private String employeeId;
 	
-	
 	private String resourceId;
 	
 	@Enumerated(EnumType.STRING)

@@ -1,6 +1,5 @@
 package co.egen.somch.registration.service;
 
-import co.egen.somch.common.dto.registration_service.EmployeeDepartmentDto;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import lombok.RequiredArgsConstructor;
@@ -49,7 +48,7 @@ public class TestService {
     
     
     @Transactional
-    public List<EmployeeDepartmentDto> getEmployeeDepartmentTest3(Integer v) {
+    public List<Object> getEmployeeDepartmentTest3(Integer v) {
 
         throw new RuntimeException("");
        /* try {

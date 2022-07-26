@@ -24,4 +24,9 @@ Authorization: Bearer {{access_token}}
   "page": 0,
   "size": 10
 }
+
+###
+GET http://localhost:9014/api/v1/registration/employee-resource-access/test
+Content-Type: application/json
+
 ####

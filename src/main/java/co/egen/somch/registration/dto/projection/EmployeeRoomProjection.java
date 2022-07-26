@@ -40,6 +40,27 @@ public class EmployeeRoomProjection {
 	
 	@QueryProjection
 	public EmployeeRoomProjection(
+		String employeeId, String roomId, String name) {
+		this.id = id;
+		this.employeeId = employeeId;
+		this.emailPersonal = emailPersonal;
+		this.contactNumber = contactNumber;
+		this.fullName = fullName;
+		this.firstName = firstName;
+		this.lastName = lastName;
+		this.fatherName = fatherName;
+		this.motherName = motherName;
+		this.employeeTypeEnumKey = employeeTypeEnumKey;
+		this.roomId = roomId;
+		this.name = name;
+		this.description = description;
+		this.capacity = capacity;
+		this.size = size;
+		this.floorName = floorName;
+	}
+
+	//@QueryProjection
+	public EmployeeRoomProjection(
 		String id, String employeeId, String emailPersonal, String contactNumber, String fullName,
 		String firstName, String lastName, String fatherName,
 		String motherName,EmployeeTypeEnum employeeTypeEnumKey, String roomId, String name, String description,

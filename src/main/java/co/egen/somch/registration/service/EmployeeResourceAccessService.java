@@ -1,17 +1,22 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.EmployeeResourceAccessDto;
+import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceAccessSearchDto;
-import co.egen.somch.registration.entity.EmployeeResourceAccess;
+import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
+import co.egen.somch.registration.dto.projection.QEmployeeRoomProjection;
+import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.EmployeeResourceAccessRepository;
 import co.egen.somch.registration.service.predicate.EmployeeResourceAccessPredicateService;
 import co.egen.somch.registration.service.transform.EmployeeResourceAccessTransformService;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
@@ -20,9 +25,11 @@ import java.util.stream.StreamSupport;
 @Slf4j
 @RequiredArgsConstructor
 public class EmployeeResourceAccessService {
-	
+
+	private final CurrentEmployeeProvider currentEmployeeProvider;
+	private final EntityManager entityManager;
 	private final EmployeeResourceAccessRepository employeeResourceAccessRepository;
-	
+
 	public EmployeeResourceAccessDto save(EmployeeResourceAccessDto employeeResourceAccessDto) {
 		EmployeeResourceAccess employeeResourceAccess= EmployeeResourceAccessTransformService.mapEmployeeResourceAccess(employeeResourceAccessDto);
 		EmployeeResourceAccess employeeResourceAccessDb = employeeResourceAccessRepository.save(employeeResourceAccess);
@@ -32,11 +39,11 @@ public class EmployeeResourceAccessService {
 	public Page<EmployeeResourceAccessDto> searchEmployeeResourceAccessPage(EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto) {
 		Predicate predicate = EmployeeResourceAccessPredicateService.employeeResourceAccessSearch(employeeResourceAccessSearchDto);
 		Pageable pageable = PageRequest.of(employeeResourceAccessSearchDto.getPage(), employeeResourceAccessSearchDto.getSize(),
-		                                   Sort.by("createdDate").descending());
+				Sort.by("createdDate").descending());
 		Page<EmployeeResourceAccess> employeeResourceAccessPage = employeeResourceAccessRepository.findAll(predicate, pageable);
 		List<EmployeeResourceAccessDto> employeeResourceAccessList = employeeResourceAccessPage.getContent().stream()
-			.map(era -> EmployeeResourceAccessTransformService.mapEmployeeResourceAccessDto(era))
-			.collect(Collectors.toList());
+				.map(era -> EmployeeResourceAccessTransformService.mapEmployeeResourceAccessDto(era))
+				.collect(Collectors.toList());
 		return new PageImpl<>(employeeResourceAccessList, pageable, employeeResourceAccessPage.getTotalElements());
 	}
 
@@ -44,49 +51,38 @@ public class EmployeeResourceAccessService {
 		Predicate predicate = EmployeeResourceAccessPredicateService.employeeResourceAccessSearch(employeeResourceAccessSearchDto);
 		Iterable<EmployeeResourceAccess> employeeResourceAccessIterable =  employeeResourceAccessRepository.findAll(predicate);
 		List<EmployeeResourceAccessDto> employeeResourceAccessDtoList = StreamSupport
-			.stream(employeeResourceAccessIterable.spliterator(), true)
-			.collect(Collectors.toList()).stream()
-			.map(era -> EmployeeResourceAccessTransformService.mapEmployeeResourceAccessDto(era))
-			.collect(Collectors.toList());
+				.stream(employeeResourceAccessIterable.spliterator(), true)
+				.collect(Collectors.toList()).stream()
+				.map(era -> EmployeeResourceAccessTransformService.mapEmployeeResourceAccessDto(era))
+				.collect(Collectors.toList());
 		return new PageImpl<>(employeeResourceAccessDtoList);
 	}
 
 
-	/*public List<DepartmentDto> getDepartmentIdListByEmployeeIdAndType(String employeeId, String employeeType) {
-		entityValidationService.validateEmployeeByIdAndType(employeeId, employeeType);
-		final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
-		final QDepartment d = QDepartment.department;
-		final JPAQuery<EmployeeResourceAccess> query = new JPAQuery<>(entityManager);
-		return query.from(ed)
-				.leftJoin(ed.department, d)
-				.where(
-						ed.enabled.eq(true)
-								.and(ed.employeeId.eq(employeeId))
-								.and(ed.employee.employeeTypeEnumKey.eq(EmployeeTypeEnum.valueOf(employeeType)))
-				)
-				.fetch()
-				.stream()
-				.map(edp -> {var departmentDto = new DepartmentDto();
-					BeanUtils.copyProperties(edp.getDepartment(), departmentDto);return departmentDto;})
-				.collect(Collectors.toList());
+	public Page<EmployeeRoomProjection> getDepartmentListByCurrentEmployee(){
+		return searchEmployeeDepartmentProjectionPage(List.of(currentEmployeeProvider.getCurrentEmployee().getUsername()),List.of());
 	}
 
-	public List<DepartmentDto> getDepartmentListByCurrentEmployee(DepartmentSearchDto departmentSearchDto) {
-		String employeeId = currentEmployeeProvider.getCurrentEmployee().getUserId();
-		Predicate predicate = departmentSearch(departmentSearchDto);
-		final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
-		final QDepartment d = QDepartment.department;
-		final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
+	public Page<EmployeeRoomProjection> searchEmployeeDepartmentProjectionPage(List<String> employeeIdList, List<String> departmentIdList){
+		//Predicate predicate = departmentSearch(departmentSearchDto);
+		final QEmployeeResourceAccess qEmployeeResourceAccess = QEmployeeResourceAccess.employeeResourceAccess;
+		final QEmployee qEmployee = QEmployee.employee;
+		final QDepartment qDepartment = QDepartment.department;
+		final QRoom qRoom = QRoom.room;
 
-		var resultList = query.from(ed)
-				.leftJoin(ed.department, d).fetchJoin()
-				.where(ed.enabled.eq(true).and(ed.employeeId.eq(employeeId)).and(predicate)).fetch();
+		final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+		query.from(qEmployeeResourceAccess)
+				.leftJoin(qRoom)
+				.on(qEmployeeResourceAccess.resourceId.eq(qRoom.id));
 
-		return resultList.stream().map(edp -> {String id = edp.getDepartmentId();
-			return mapDepartmentDto(findDepartmentById(id), new DepartmentDto());
-		}).collect(Collectors.toList());
+		List<EmployeeRoomProjection> employeeRoomProjectionList = query
+				.select(new QEmployeeRoomProjection( qEmployeeResourceAccess.employeeId, qRoom.id, qRoom.name))
+				.fetch();
+
+		return new PageImpl<>(employeeRoomProjectionList);
 	}
 
+	/*
 
 	public Page<RoomEmployeeProjection> getDepartmentEmployeeRoomSearchPage(
 			RoomEmployeeSearchDto derSearchDto ) {
@@ -113,12 +109,12 @@ public class EmployeeResourceAccessService {
 				.fetch();
 
 		return new PageImpl<>(roomEmployeeProjectionList, pageable, query.fetchCount());
-	}*/
+	}
 
-  /*public Page<RoomEmployeeProjection> getDepartmentEmployeeRoomSearchList(
+
+	public Page<RoomEmployeeProjection> getDepartmentEmployeeRoomSearchList(
       RoomEmployeeSearchDto derSearchDto
   ) {
-
     final QDepartmentRoom departmentRoom = QDepartmentRoom.departmentRoom;
     final QEmployeeDepartment employeeDepartment = QEmployeeDepartment.employeeDepartment;
     final QEmployeeRoom employeeRoom = QEmployeeRoom.employeeRoom;
@@ -229,5 +225,5 @@ public class EmployeeResourceAccessService {
 						e.motherName, d.id, d.name))
 				.fetch();
 	}*/
-	
+
 }

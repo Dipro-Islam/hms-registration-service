@@ -11,10 +11,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Objects;
@@ -24,18 +21,18 @@ import java.util.Objects;
 @Slf4j
 @RequiredArgsConstructor
 public class EmployeeResourceAccessController {
-	
+
 	private final EmployeeResourceAccessService employeeResourceAccessService;
 	private final ApiResponseEntityFactory responseFactory;
-	
+
 	@PostMapping()
 	@PreAuthorize("hasAnyRole('system-admin')")
 	public ResponseEntity<ApiResponse<EmployeeResourceAccessDto>> save(
-		@RequestBody EmployeeResourceAccessDto employeeResourceAccessDto) {
+			@RequestBody EmployeeResourceAccessDto employeeResourceAccessDto) {
 		try {
 			return responseFactory.saveResponse(
-				"employeeResourceAccess save success",
-				employeeResourceAccessService.save(employeeResourceAccessDto));
+					"employeeResourceAccess save success",
+					employeeResourceAccessService.save(employeeResourceAccessDto));
 		} catch (NotFoundException e) {
 			log.error("{}", e.getMessage());
 			return responseFactory.notFound(e.getMessage());
@@ -45,12 +42,11 @@ public class EmployeeResourceAccessController {
 			return responseFactory.errorResponse("Error");
 		}
 	}
-	
-	
+
 	@PostMapping("/search")
 	@PreAuthorize("hasAnyRole('system-admin')")
 	public ResponseEntity<ApiResponse<Page<EmployeeResourceAccessDto>>> searchEmployeeResourceAccessPage(
-		@RequestBody EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto) {
+			@RequestBody EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto) {
 		try {
 			if(Objects.nonNull(employeeResourceAccessSearchDto.getPage())) {
 				return responseFactory.getResponse(employeeResourceAccessService.searchEmployeeResourceAccessPage(employeeResourceAccessSearchDto));
@@ -63,8 +59,19 @@ public class EmployeeResourceAccessController {
 			return responseFactory.errorResponse("Error");
 		}
 	}
-	
 
-	
-	
+	@GetMapping("/test")
+	@PreAuthorize("permitAll")
+	public ResponseEntity<ApiResponse<Page<?>>> test() {
+		try {
+			return responseFactory.getResponse(employeeResourceAccessService.searchEmployeeDepartmentProjectionPage(List.of(),List.of()));
+
+		} catch (Exception e) {
+			e.printStackTrace();
+			log.error("Error in searchDepartment {}", e.getMessage());
+			return responseFactory.errorResponse("Error");
+		}
+	}
+
+
 }
