@@ -1,7 +1,9 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.file_service.FileInfoDto;
-import co.egen.somch.common.dto.registration_service.*;
+import co.egen.somch.common.dto.registration_service.EnumDto;
+import co.egen.somch.common.dto.registration_service.PatientRegDocDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.file_service.FileCategoryEnum;
 import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
@@ -17,7 +19,6 @@ import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.enums.ReportResourceEnum;
 import co.egen.somch.registration.proxy.file_service.FileService;
-import co.egen.somch.registration.repository.PatientAccountRepository;
 import co.egen.somch.registration.repository.PatientRegDocRepository;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
@@ -486,21 +487,21 @@ public class PatientRegInfoService {
     PatientAccount patientAccount = entityValidationService.validatePatient(id);
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
-      var resultList = query
-          .from(qPatientRegInfo)
-          .where(qPatientRegInfo.patientRegId.in(regInfoIds))
-          .fetch();
+    var resultList = query
+        .from(qPatientRegInfo)
+        .where(qPatientRegInfo.patientRegId.in(regInfoIds))
+        .fetch();
+    var regMap = patientRegInfoAccountUpdateDto.getPatientRegInfoBasicDtoList().stream()
+        .collect(Collectors.toMap(itm -> itm.getPatientRegId(), itm -> itm));
+    var responseResultList = resultList.stream()
+        .filter(itm -> regMap.containsKey(itm.getPatientRegId()))
+        .map(patientRegInfo -> {
+          patientRegInfo.setPatientAccount(patientAccount);
+          patientRegInfo.setPatientRelationTypeEnumKey(regMap.get(patientRegInfo.getPatientRegId()).getPatientRelationTypeEnumKey());
+          return patientRegInfo;
+        }).collect(Collectors.toList());
 
-      for(PatientRegInfoBasicDto patientRegInfoBasicDto : patientRegInfoAccountUpdateDto.getPatientRegInfoBasicDtoList()){
-        for(PatientRegInfo patientRegInfo : resultList){
-          if(patientRegInfo.getPatientRegId().equals(patientRegInfoBasicDto.getPatientRegId())){
-            patientRegInfo.setPatientAccount(patientAccount);
-            patientRegInfo.setPatientRelationTypeEnumKey(patientRegInfoBasicDto.getPatientRelationTypeEnumKey());
-          }
-        }
-      }
-
-    List<PatientRegInfo> savePatientRegInfoList =patientRegInfoRepository.saveAll(resultList);
+    List<PatientRegInfo> savePatientRegInfoList = patientRegInfoRepository.saveAll(responseResultList);
     return savePatientRegInfoList.stream().map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto())).collect(Collectors.toList());
   }
 }
