@@ -119,35 +119,8 @@ public class DepartmentController {
     }
   }
 
-  @GetMapping("/employee/{employeeId}/employeeType/{employeeType}")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<List<DepartmentDto>>> getDepartmentListByEmployeeIdAndType(
-    @PathVariable String employeeId, @PathVariable String employeeType) {
-    try {
-      return responseFactory.getResponse(
-        departmentService.getDepartmentListByEmployeeIdAndType(employeeId, employeeType)
-      );
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in getting department info by employeeId and employeeType {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
 
-  @PostMapping("/current-employee-department")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  public ResponseEntity<ApiResponse<List<DepartmentDto>>> getDepartmentListByCurrentEmployee(
-      @RequestBody DepartmentSearchDto departmentSearchDto) {
-    try {
-      return responseFactory.getResponse(departmentService.getDepartmentListByCurrentEmployee(departmentSearchDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in getting department info by employeeId and employeeType {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
+
+
+
 }

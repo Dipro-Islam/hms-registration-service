@@ -293,7 +293,7 @@ public class PatientRegInfoService {
     final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientRegInfo.class));
-    var resultPageList = querydsl.applySorting(pageable.getSort(), query)
+    List<PatientRegInfo> patientRegInfoList = querydsl.applySorting(pageable.getSort(), query)
         .from(qPatientRegInfo)
         .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
         .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
@@ -302,11 +302,13 @@ public class PatientRegInfoService {
         .offset(pageable.getOffset())
         .fetch();
 
-    var resultList = resultPageList.stream()
+    //patientRegInfoList.forEach(e-> System.out.println(e.getRegistrationTypeEnumKey() + "::::"+e.getRegistrationTypeEnumValue()));
+
+    List<PatientRegInfoDto> patientRegInfoDtoList = patientRegInfoList.stream()
         .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
         .collect(Collectors.toList());
 
-    return new PageImpl<>(resultList, pageable, query.fetchCount());
+    return new PageImpl<>(patientRegInfoDtoList, pageable, query.fetchCount());
   }
 
   public Page<PatientRegInfoDto> getAllPatientRegInfoList(PatientRegistrationSearchDto searchDto) {

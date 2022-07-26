@@ -6,9 +6,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
 import co.egen.somch.registration.entity.Department;
-import co.egen.somch.registration.entity.EmployeeDepartment;
 import co.egen.somch.registration.entity.QDepartment;
-import co.egen.somch.registration.entity.QEmployeeDepartment;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.transform.DepartmentTransformService;
@@ -36,31 +34,31 @@ import static co.egen.somch.registration.service.transform.DepartmentTransformSe
 @Slf4j
 @RequiredArgsConstructor
 public class DepartmentService {
-    
+
     private final EntityManager entityManager;
     private final DepartmentRepository departmentRepository;
     private final EntityValidationService entityValidationService;
     private final ModelMapper modelMapper2;
     private final CurrentEmployeeProvider currentEmployeeProvider;
-    
+
     public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
         System.out.println(departmentDto);
         Department department = DepartmentTransformService.mapDepartment(new Department(), departmentDto);
         Department savedDepartment = departmentRepository.save(department);
         return mapDepartmentDto(savedDepartment, new DepartmentDto());
     }
-    
+
     public DepartmentDto updateDepartment(String id, DepartmentDto departmentDto) {
-        
+
         if (Objects.equals(departmentDto.getDepartmentParentId(), id)) {
             throw new IllegalStateException("Same Department cannot be parent !!!!");
         }
-        
+
         Department department = entityValidationService.validateDepartment(id);
         department.setName(departmentDto.getName());
         if (departmentDto.getDepartmentParentId() != null) {
             department.setDepartmentParent(entityValidationService
-                                               .validateDepartment(departmentDto.getDepartmentParentId()));
+                .validateDepartment(departmentDto.getDepartmentParentId()));
         }
         department.setReportHeader(departmentDto.getReportHeader());
         department.setDepartmentHead(departmentDto.getDepartmentHead());
@@ -78,10 +76,10 @@ public class DepartmentService {
         department.setPrescriptionStore(departmentDto.getPrescriptionStore());
         department.setRequisitionTo(departmentDto.getRequisitionTo());
         department = departmentRepository.save(department);
-        
+
         return mapDepartmentDto(department, new DepartmentDto());
     }
-    
+
     public void disableDepartment(String id) {
         Optional<Department> departmentOptional = departmentRepository.findById(id);
         if (departmentOptional.isEmpty()) {
@@ -92,7 +90,7 @@ public class DepartmentService {
             departmentRepository.save(department);
         });
     }
-    
+
     public DepartmentDto getDepartmentById(String id) {
         Optional<Department> departmentOptional = departmentRepository.findById(id);
         if (departmentOptional.isEmpty()) {
@@ -101,18 +99,18 @@ public class DepartmentService {
         return departmentOptional.map(d -> mapDepartmentDto(d, new DepartmentDto()))
             .orElse(new DepartmentDto());
     }
-    
+
     //todo do left join with department departmentParent
     public Page<DepartmentDto> searchDepartment(DepartmentSearchDto departmentSearchDto) {
-        
+
         final QDepartment dept = QDepartment.department;
         final QDepartment parentDept = new QDepartment("parentDept");
         final JPAQuery<Department> query = new JPAQuery<>(entityManager);
-        
+
         Predicate predicate = departmentSearch(departmentSearchDto);
         Pageable pageable = PageRequest.of(departmentSearchDto.getPage(), departmentSearchDto.getSize(),
-                                           Sort.by("createdDate").descending());
-        
+            Sort.by("createdDate").descending());
+
         var departmentList = query.from(dept)
             .leftJoin(dept.departmentParent, parentDept)
             .where(predicate)
@@ -120,27 +118,27 @@ public class DepartmentService {
             .offset(pageable.getOffset())
             .orderBy(dept.createdDate.desc())
             .fetch();
-        
+
         var resultList = departmentList
             .stream()
             .map(d -> {
                 var itm = mapDepartmentDto(d, new DepartmentDto());
                 if (Objects.nonNull(itm.getDepartmentParentId())) {
                     itm.setDepartmentParent(mapDepartmentDto(entityValidationService
-                                                                      .validateDepartment(itm.getDepartmentParentId()), new DepartmentDto()));
+                        .validateDepartment(itm.getDepartmentParentId()), new DepartmentDto()));
                 }
                 return itm;
             })
             .collect(Collectors.toList());
-        
+
         return new PageImpl<>(resultList, pageable, query.fetchCount());
     }
-    
+
     //todo do left join with department departmentParent
     public Page<DepartmentDto> getAllDepartmentPage(DepartmentSearchDto departmentSearchDto) {
         Predicate predicate = departmentSearch(departmentSearchDto);
-        
-        
+
+
         var resultList = StreamSupport.stream(
                 departmentRepository.findAll(predicate).spliterator(), false
             )
@@ -148,58 +146,13 @@ public class DepartmentService {
                 var itm = mapDepartmentDto(d, new DepartmentDto());
                 if (Objects.nonNull(itm.getDepartmentParentId())) {
                     itm.setDepartmentParent(mapDepartmentDto(entityValidationService
-                                                                      .validateDepartment(itm.getDepartmentParentId()), new DepartmentDto()));
+                        .validateDepartment(itm.getDepartmentParentId()), new DepartmentDto()));
                 }
                 return itm;
             }).sorted(Comparator.comparing(DepartmentDto::getName))
             .collect(Collectors.toList());
-        
+
         return new PageImpl<>(resultList);
-    }
-    
-    public List<DepartmentDto> getDepartmentListByEmployeeIdAndType(String employeeId, String employeeType) {
-        entityValidationService.validateEmployeeByIdAndType(employeeId, employeeType);
-        final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
-        final QDepartment d = QDepartment.department;
-        final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
-        
-        //todo wrong query
-        return query.from(ed)
-            .leftJoin(ed.department, d)
-            .where(
-                ed.enabled.eq(true)
-                    .and(ed.employeeId.eq(employeeId))
-                    .and(ed.employee.employeeTypeEnumKey.eq(EmployeeTypeEnum.valueOf(employeeType)))
-            )
-            .fetch()
-            .stream()
-            .map(edp -> {
-                var departmentDto = new DepartmentDto();
-                BeanUtils.copyProperties(edp.getDepartment(), departmentDto);
-                return departmentDto;
-            }).collect(Collectors.toList());
-    }
-
-    public List<DepartmentDto> getDepartmentListByCurrentEmployee(DepartmentSearchDto departmentSearchDto) {
-        String employeeId = currentEmployeeProvider.getCurrentEmployee().getUserId();
-        Predicate predicate = departmentSearch(departmentSearchDto);
-        final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
-        final QDepartment d = QDepartment.department;
-        final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
-
-        var resultList = query.from(ed)
-            .leftJoin(ed.department, d).fetchJoin()
-            .where(
-                ed.enabled.eq(true)
-                    .and(ed.employeeId.eq(employeeId))
-                    .and(predicate))
-            .fetch();
-
-        return resultList.stream()
-            .map(edp -> {
-                String id = edp.getDepartmentId();
-               return mapDepartmentDto(findDepartmentById(id), new DepartmentDto());
-            }).collect(Collectors.toList());
     }
 
     private Department findDepartmentById(String id){

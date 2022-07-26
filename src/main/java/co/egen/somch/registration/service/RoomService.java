@@ -261,27 +261,4 @@ public class RoomService {
   }
 
 
-  public List<RoomDto> getRoomListByEmployeeIdAndType(String employeeId, String employeeType) {
-    entityValidationService.validateEmployee(employeeId);
-    final QEmployeeRoom er = QEmployeeRoom.employeeRoom;
-    final QRoom r = QRoom.room;
-    final JPAQuery<EmployeeRoom> query = new JPAQuery<>(entityManager);
-
-    return query.from(er)
-      .leftJoin(er.room, r)
-      .where(
-        er.enabled.eq(true)
-          .and(er.employeeId.eq(employeeId))
-          .and(er.employee.employeeTypeEnumKey.eq(EmployeeTypeEnum.valueOf(employeeType)))
-      )
-      .fetch()
-      .stream()
-      .map(erm -> {
-        var roomDto = new RoomDto();
-        BeanUtils.copyProperties(erm.getRoom(), roomDto);
-        return roomDto;
-      }).collect(Collectors.toList());
-  }
-
-
 }

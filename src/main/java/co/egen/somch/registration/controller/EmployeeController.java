@@ -104,21 +104,7 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
-    @GetMapping("/employeeType/{employeeType}/room/{roomId}")
-    @PreAuthorize("hasAnyRole('system-admin')")
-    public ResponseEntity<ApiResponse<List<EmployeeDto>>> getAllEmployeeByRoomId(@PathVariable String employeeType, @PathVariable String roomId) {
-        try {
-            return responseFactory.getResponse(employeeService.getAllEmployeeByRoomId(employeeType,roomId));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in getting room info by departmentId {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-    
+
     @GetMapping("/employeeTypeList")
     public ResponseEntity<ApiResponse<List<EnumDto>>> getEmployeeTypeEnumList() {
         try {
@@ -128,8 +114,7 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
-    
+
   
 
 

@@ -16,9 +16,7 @@ public class PatientRegInfoPredicateService {
 
     public static Predicate getPatientRegInfoSearchPredicate(PatientRegistrationSearchDto searchDto) {
         BooleanBuilder builder = new BooleanBuilder();
-
         if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
-
             LocalDateTime startOfDay = LocalDateTime.of(searchDto.getStartDate(), LocalTime.MIN);
             LocalDateTime endOfDay = LocalDateTime.of(searchDto.getEndDate(), LocalTime.MAX);
             builder.and(qPatientRegInfo.registrationDate.between(startOfDay, endOfDay));

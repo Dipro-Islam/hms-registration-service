@@ -50,9 +50,7 @@ public class Room extends Auditable {
     
    /* @OneToMany(mappedBy = "room",fetch = FetchType.LAZY)
     private List<DoctorRoomLog> doctorRoomLogList;*/
-  
-  @OneToMany(mappedBy = "room", fetch = FetchType.LAZY)
-  private List<EmployeeRoom> employeeRoomList;
+
   
   @OneToMany(mappedBy = "room", fetch = FetchType.LAZY)
   private List<DepartmentRoom> departmentRoomList;

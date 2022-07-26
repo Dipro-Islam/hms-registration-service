@@ -3,6 +3,7 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.dto.registration_service.DepartmentRoomDto;
 import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.DepartmentRoomSearchDto;
 import co.egen.somch.registration.dto.projection.DepartmentRoomProjection;
 import co.egen.somch.registration.dto.projection.QDepartmentRoomProjection;
@@ -31,6 +32,7 @@ import java.util.Optional;
 public class DepartmentRoomService {
 
   private final EntityManager entityManager;
+  private final CurrentEmployeeProvider currentEmployeeProvider;
   private final DepartmentRoomRepository departmentRoomRepository;
   private final EntityValidationService entityValidationService;
 
@@ -159,36 +161,12 @@ public class DepartmentRoomService {
     return new PageImpl<>(departmentRoomProjectionList);
   }
 
-  public List<DepartmentRoomProjection> getDepartmentRoomListByEmployeeIdAndType(String employeeId, String employeeType) {
-    entityValidationService.validateEmployeeByIdAndType(employeeId, employeeType);
+  public List<DepartmentRoomProjection> getByCurrentEmployeeId() {
 
-    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
-    final QEmployeeRoom er = QEmployeeRoom.employeeRoom;
-    final QRoom r = QRoom.room;
-    final QDepartment d = QDepartment.department;
-    final QEmployee e = QEmployee.employee;
-    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+    entityValidationService.validateEmployee(currentEmployeeProvider.getCurrentEmployee().getUserId());
 
-    return query.from(dr)
-      .innerJoin(dr.room, r)
-      .innerJoin(dr.department, d)
-      .leftJoin(er).on(dr.roomId.eq(er.roomId))
-      .leftJoin(er.employee, e)
-      .where(
-        dr.enabled.eq(true)
-          .and(er.enabled.eq(true))
-          .and(er.employeeId.eq(employeeId))
-          .and(e.employeeTypeEnumKey.eq(EmployeeTypeEnum.valueOf(employeeType)))
-      )
-      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
-        r.name, r.description, r.capacity, r.size, r.floorName))
-      .fetch();
-  }
-
-  public List<DepartmentRoomProjection> getByEmployeeId(String employeeId) {
-    entityValidationService.validateEmployee(employeeId);
-
-    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
+    return null;
+    /*final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
     final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
     final QRoom r = QRoom.room;
     final QDepartment d = QDepartment.department;
@@ -206,7 +184,7 @@ public class DepartmentRoomService {
       )
       .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
         r.name, r.description, r.capacity, r.size, r.floorName))
-      .fetch();
+      .fetch();*/
 
   }
 }

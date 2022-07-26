@@ -38,10 +38,10 @@ public class TestController {
         }
     }
     
-    @GetMapping("/test2/{v}")
+    /*@GetMapping("/test2/{v}")
     public ResponseEntity<ApiResponse<List<DepartmentDto>>> test2(@PathVariable Integer v) {
         return responseFactory.getResponse(testService.getDepartmentTest2(v));
-    }
+    }*/
     
     @GetMapping("/test3/{v}")
     public ResponseEntity<ApiResponse<List<EmployeeDepartmentDto>>> test3(@PathVariable Integer v) {

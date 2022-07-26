@@ -5,11 +5,8 @@ import co.egen.somch.common.dto.registration_service.EnumDto;
 import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.*;
-import co.egen.somch.registration.controller.response_dto.RoomWithDepartmentAndAppointmentResponse;
 import co.egen.somch.registration.entity.*;
-import co.egen.somch.registration.repository.EmployeeDepartmentRepository;
 import co.egen.somch.registration.repository.EmployeeRepository;
-import co.egen.somch.registration.repository.EmployeeRoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -22,7 +19,6 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.time.LocalDateTime;
@@ -39,11 +35,8 @@ import static co.egen.somch.registration.service.predicate.EmployeePredicateServ
 public class EmployeeService {
 
     private final EmployeeRepository employeeRepository;
-    private final EmployeeRoomRepository employeeRoomRepository;
     private final EntityManager entityManager;
     private final EntityValidationService entityValidationService;
-    private final EmployeeDepartmentRepository employeeDepartmentRepository;
-    private final EmployeeResourceAccessService employeeResourceAccessService;
 
 
     public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
@@ -141,27 +134,6 @@ public class EmployeeService {
         return new PageImpl<>(employeeDtoList);
     }
 
-    public List<EmployeeDto> getAllEmployeeByRoomId(String employeeType, String roomId) {
-        entityValidationService.validateRoom(roomId);
-        final QEmployeeRoom er = QEmployeeRoom.employeeRoom;
-        final QEmployee emp = QEmployee.employee;
-        final JPAQuery<EmployeeRoom> query = new JPAQuery<>(entityManager);
-
-        return query.from(er)
-                .leftJoin(er.employee, emp)
-                .where(
-                        er.enabled.eq(true)
-                                .and(er.roomId.eq(roomId))
-                                .and(er.employee.employeeTypeEnumKey.eq(EmployeeTypeEnum.valueOf(employeeType)))
-                )
-                .fetch()
-                .stream()
-                .map(employeeRoom -> {
-                    var employeeDto = new EmployeeDto();
-                    BeanUtils.copyProperties(employeeRoom.getEmployee(), employeeDto);
-                    return employeeDto;
-                }).collect(Collectors.toList());
-    }
 
 
     public List<EnumDto> getEmployeeTypeEnumList() {

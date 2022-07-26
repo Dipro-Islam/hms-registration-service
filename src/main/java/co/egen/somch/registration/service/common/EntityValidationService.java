@@ -20,10 +20,8 @@ public class EntityValidationService {
     private final DepartmentRepository departmentRepository;
     private final PatientRegInfoRepository patientRegInfoRepository;
     private final LookupDetailRepository lookupDetailRepository;
-    private final EmployeeRoomRepository employeeRoomRepository;
     private final EmployeeRepository employeeRepository;
     private final DepartmentRoomRepository departmentRoomRepository;
-    private final EmployeeDepartmentRepository employeeDepartmentRepository;
 
     public Department validateDepartment(String id) {
         Objects.requireNonNull(id);
@@ -58,20 +56,6 @@ public class EntityValidationService {
         return employeeRepository.findByIdAndEmployeeTypeEnumKey(id, EmployeeTypeEnum.valueOf(employeeType))
             .orElseThrow(() -> new NotFoundException(
                 String.format("Employee not found with id [%s] and type [%s]", id, employeeType)));
-    }
-
-    public EmployeeRoom validateEmployeeRoom(String id) {
-        Objects.requireNonNull(id);
-        return employeeRoomRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException(
-                String.format("Employee room not found with id [%s]", id)));
-    }
-
-    public EmployeeDepartment validateEmployeeDepartment(String id) {
-        Objects.requireNonNull(id);
-        return employeeDepartmentRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException(
-                String.format("Employee Department not found with id [%s]", id)));
     }
 
     public DepartmentRoom validateDepartmentRoom(String id) {

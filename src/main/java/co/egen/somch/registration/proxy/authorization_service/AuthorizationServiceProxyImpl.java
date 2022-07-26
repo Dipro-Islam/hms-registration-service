@@ -2,8 +2,6 @@ package co.egen.somch.registration.proxy.authorization_service;
 
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.registration.dto.acl.UserInfoAttributeDto;
-import co.egen.somch.registration.entity.Employee;
-import co.egen.somch.registration.repository.EmployeeRoomRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -17,14 +15,10 @@ import java.util.Set;
 public class AuthorizationServiceProxyImpl {
 	
 	private final AuthorizationServiceProxy authorizationServiceProxy;
-	private final EmployeeRoomRepository employeeRoomRepository;
-	
+
 	@Autowired
-	public AuthorizationServiceProxyImpl(
-		AuthorizationServiceProxy authorizationServiceProxy,
-		EmployeeRoomRepository employeeRoomRepository) {
+	public AuthorizationServiceProxyImpl(AuthorizationServiceProxy authorizationServiceProxy) {
 		this.authorizationServiceProxy = authorizationServiceProxy;
-		this.employeeRoomRepository = employeeRoomRepository;
 	}
 	
 	@SuppressWarnings({"rawtypes", "unchecked"})

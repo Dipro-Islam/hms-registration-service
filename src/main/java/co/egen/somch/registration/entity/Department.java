@@ -53,8 +53,6 @@ public class Department extends Auditable {
   private Boolean prescriptionStore;
   private Boolean requisitionTo;
 
-  @OneToMany(mappedBy = "department", fetch = FetchType.LAZY)
-  private List<EmployeeDepartment> employeeDepartmentList;
 
   @OneToMany(mappedBy = "department", fetch = FetchType.LAZY)
   private List<DepartmentRoom> departmentRoomList;

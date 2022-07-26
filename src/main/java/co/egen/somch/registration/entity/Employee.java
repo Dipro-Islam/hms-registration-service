@@ -254,16 +254,7 @@ public class Employee extends Auditable {
   
   @Column(name = "forget_password_code_generated_time")
   private LocalDateTime forgetPasswordCodeGeneratedTime;
-  
-  @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
-  private List<EmployeeDepartment> employeeDepartmentList;
-  
-  @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
-  private List<EmployeeRoom> employeeRoomList;
-  
-  @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
-  private List<EmployeeBranch> employeeBranchList;
-  
+
   public Employee(String id) {
     this.id = id;
   }

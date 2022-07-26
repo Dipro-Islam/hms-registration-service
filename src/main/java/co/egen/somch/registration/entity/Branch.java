@@ -29,9 +29,6 @@ public class Branch extends Auditable {
   @Column(name = "name")
   private String name;
 
-  @OneToMany(mappedBy = "branch", fetch = FetchType.LAZY)
-  private List<EmployeeBranch> employeeBranchList;
-
   public Branch(String id) {
     this.id = id;
   }
