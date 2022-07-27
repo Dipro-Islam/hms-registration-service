@@ -91,9 +91,9 @@ public class PatientAccountService {
       PatientRegInfoDto patientRegInfoDto = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
       patientRegInfoDto.setPatientAccountId(savedPatientAccount.getId());
       savedPatientRegInfoDto = patientRegInfoService.updateRegistration(patientRegInfoDto, savedPatientAccount);
-    } else {
+    } /*else {
       savedPatientRegInfoDto = createPatientRegInfoDto(patientAccountDto, savedPatientAccount, savedPatientRegInfoDto);
-    }
+    }*/
     return preparePatientAccountDto(savedPatientAccount, savedPatientRegInfoDto);
   }
 
