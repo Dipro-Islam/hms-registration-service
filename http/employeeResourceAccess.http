@@ -25,13 +25,23 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
-GET http://localhost:9014/api/v1/registration/employee-resource-access/test
-Content-Type: application/json
-
-###
-
 GET http://localhost:9014/api/v1/registration/employee-resource-access/departmentListByCurrentEmployee
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
-####
+###
+GET http://localhost:9014/api/v1/registration/employee-resource-access/employeeListByDepartmentList
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+GET http://localhost:9014/api/v1/registration/employee-resource-access/departmentListByCurrentEmployee
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###
+GET http://localhost:9014/api/v1/registration/employee-resource-access/employeeListByDepartmentList
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+###

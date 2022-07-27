@@ -63,6 +63,19 @@ public class EmployeeResourceAccessService {
 	}
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 	public Page<EmployeeDepartmentProjection> getDepartmentListByCurrentEmployee(){
 		return searchEmployeeDepartmentProjectionPage(List.of(currentEmployeeProvider.getCurrentEmployee().getUsername()),List.of());
 	}
@@ -88,6 +101,13 @@ public class EmployeeResourceAccessService {
 		return new PageImpl<>(employeeDepartmentProjectionList);
 	}
 
+
+
+
+
+
+
+
 	public Page<EmployeeDepartmentProjection> departmentListByCurrentEmployee(){
 		//Predicate predicate = departmentSearch(departmentSearchDto);
 		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getUserId();
@@ -112,8 +132,29 @@ public class EmployeeResourceAccessService {
 		return new PageImpl<>(employeeDepartmentProjectionList);
 	}
 
+	public Page<EmployeeDepartmentProjection> employeeListByDepartmentList(List<String> departmentList){
+		final QEmployeeResourceAccess qEmployeeResourceAccess = QEmployeeResourceAccess.employeeResourceAccess;
+		final QEmployee qEmployee = QEmployee.employee;
+		final QDepartment qDepartment = QDepartment.department;
+
+		final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+		query.from(qEmployeeResourceAccess)
+				.leftJoin(qEmployee).on(qEmployeeResourceAccess.employeeId.eq(qEmployee.id))
+				.leftJoin(qDepartment).on(qEmployeeResourceAccess.resourceId.eq(qDepartment.id))
+				.where(qEmployeeResourceAccess.resourceId.in(departmentList)
+						.and(qEmployeeResourceAccess.resourceEnum.eq(ResourceEnum.DEPARTMENT))
+						.and(qEmployeeResourceAccess.resourceWiseAccessEnum.eq(ResourceWiseAccessEnum.MEMBER))
+				);
+		List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
+				.select(new QEmployeeDepartmentProjection(qEmployeeResourceAccess.id, qEmployee.id, qEmployee.employeeId, qEmployee.emailPersonal,
+						qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
+						qEmployee.motherName, qDepartment.id, qDepartment.name))
+				.fetch();
+
+		return new PageImpl<>(employeeDepartmentProjectionList);
+	}
+
 	public Page<EmployeeRoomProjection> roomListByCurrentEmployee(){
-		//Predicate predicate = departmentSearch(departmentSearchDto);
 		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getUserId();
 		final QEmployeeResourceAccess qEmployeeResourceAccess = QEmployeeResourceAccess.employeeResourceAccess;
 		final QEmployee qEmployee = QEmployee.employee;
@@ -152,64 +193,43 @@ public class EmployeeResourceAccessService {
 		return new PageImpl<>(employeeRoomProjectionList);
 	}
 
-	/*public EmployeeDepartmentProjection getEmployeeDepartmentById(String id) {
-		entityValidationService.validateEmployeeDepartment(id);
-		final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
-		final QDepartment d = QDepartment.department;
-		final QEmployee e = QEmployee.employee;
-		final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
-		return query.from(ed)
-				.leftJoin(ed.employee, e)
-				.leftJoin(ed.department, d)
-				.where(ed.enabled.eq(true).and(ed.id.eq(id)))
-				.select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
-						e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
-						e.motherName, d.id, d.name))
-				.fetchFirst();
-	}
+	public Page<EmployeeRoomProjection> employeeListByRoomList(List<String> roomList){
+		final QEmployeeResourceAccess qEmployeeResourceAccess = QEmployeeResourceAccess.employeeResourceAccess;
+		final QEmployee qEmployee = QEmployee.employee;
+		final QRoom qRoom = QRoom.room;
 
-
-	public Page<EmployeeDepartmentProjection> getAllEmployeeDepartmentPage(EmployeeDepartmentSearchDto employeeDepartmentSearchDto) {
-		final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
-		final QDepartment d = QDepartment.department;
-		final QEmployee e = QEmployee.employee;
-		Predicate predicate = employeeDepartmentSearch(employeeDepartmentSearchDto);
-		Pageable pageable = PageRequest.of(employeeDepartmentSearchDto.getPage(), employeeDepartmentSearchDto.getSize());
-		final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
-		List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
-				.select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
-						e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
-						e.motherName, d.id, d.name))
-				.from(ed)
-				.leftJoin(ed.employee, e)
-				.leftJoin(ed.department, d)
-				.where(predicate)
-				.orderBy(ed.createdBy.desc())
-				.limit(pageable.getPageSize())
-				.offset(pageable.getOffset())
+		final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+		query.from(qEmployeeResourceAccess)
+				.leftJoin(qEmployee).on(qEmployeeResourceAccess.employeeId.eq(qEmployee.id))
+				.leftJoin(qRoom).on(qEmployeeResourceAccess.resourceId.eq(qRoom.id))
+				.where(qEmployeeResourceAccess.resourceId.in(roomList)
+						.and(qEmployeeResourceAccess.resourceEnum.eq(ResourceEnum.ROOM))
+						.and(qEmployeeResourceAccess.resourceWiseAccessEnum.eq(ResourceWiseAccessEnum.MEMBER))
+				);
+		List<EmployeeRoomProjection> employeeRoomProjectionList = query
+				.select(new QEmployeeRoomProjection(
+						qEmployeeResourceAccess.id,
+						qEmployee.id,
+						qEmployee.employeeId,
+						qEmployee.emailPersonal,
+						qEmployee.contactNumber,
+						qEmployee.fullName,
+						qEmployee.firstName,
+						qEmployee.lastName,
+						qEmployee.fatherName,
+						qEmployee.motherName,
+						qEmployee.employeeTypeEnumKey,
+						qRoom.id,
+						qRoom.name,
+						qRoom.description,
+						qRoom.capacity,
+						qRoom.size,
+						qRoom.floorName))
 				.fetch();
-		return new PageImpl<>(employeeDepartmentProjectionList, pageable, query.fetchCount());
+
+		return new PageImpl<>(employeeRoomProjectionList);
 	}
 
-	public Page<EmployeeDepartmentProjection> getAllEmployeeDepartmentList(EmployeeDepartmentSearchDto employeeDepartmentSearchDto) {
-		final QEmployeeDepartment ed = QEmployeeDepartment.employeeDepartment;
-		final QDepartment d = QDepartment.department;
-		final QEmployee e = QEmployee.employee;
-		Predicate predicate = employeeDepartmentSearch(employeeDepartmentSearchDto);
-		final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
-		List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
-				.select(new QEmployeeDepartmentProjection(ed.id, e.id, e.employeeId, e.emailPersonal,
-						e.contactNumber, e.fullName, e.firstName, e.lastName, e.fatherName,
-						e.motherName, d.id, d.name))
-				.from(ed)
-				.leftJoin(ed.employee, e)
-				.leftJoin(ed.department, d)
-				.where(predicate)
-				.orderBy(ed.createdBy.desc())
-				.fetch();
-		return new PageImpl<>(employeeDepartmentProjectionList);
-	}
 
-}*/
 
 }

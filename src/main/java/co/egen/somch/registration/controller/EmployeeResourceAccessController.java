@@ -6,6 +6,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceAccessSearchDto;
 import co.egen.somch.registration.dto.projection.EmployeeDepartmentProjection;
+import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
 import co.egen.somch.registration.service.EmployeeResourceAccessService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -61,18 +62,10 @@ public class EmployeeResourceAccessController {
 		}
 	}
 
-	@GetMapping("/test")
-	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<?>>> test() {
-		try {
-			return responseFactory.getResponse(employeeResourceAccessService.searchEmployeeDepartmentProjectionPage(List.of(),List.of()));
 
-		} catch (Exception e) {
-			e.printStackTrace();
-			log.error("Error in searchDepartment {}", e.getMessage());
-			return responseFactory.errorResponse("Error");
-		}
-	}
+
+
+
 
 	@GetMapping("/departmentListByCurrentEmployee")
 	@PreAuthorize("permitAll")
@@ -82,6 +75,42 @@ public class EmployeeResourceAccessController {
 		} catch (Exception e) {
 			e.printStackTrace();
 			log.error("Error in searchDepartment {}", e.getMessage());
+			return responseFactory.errorResponse("Error");
+		}
+	}
+
+	@GetMapping("/employeeListByDepartmentList")
+	@PreAuthorize("permitAll")
+	public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> employeeListByDepartmentList(List<String> departmentList) {
+		try {
+			return responseFactory.getResponse(employeeResourceAccessService.employeeListByDepartmentList(departmentList));
+		} catch (Exception e) {
+			e.printStackTrace();
+			log.error("Error in searchDepartment {}", e.getMessage());
+			return responseFactory.errorResponse("Error");
+		}
+	}
+
+	@GetMapping("/roomListByCurrentEmployee")
+	@PreAuthorize("permitAll")
+	public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> roomListByCurrentEmployee() {
+		try {
+			return responseFactory.getResponse(employeeResourceAccessService.roomListByCurrentEmployee());
+		} catch (Exception e) {
+			e.printStackTrace();
+			log.error("Error in searchRoom {}", e.getMessage());
+			return responseFactory.errorResponse("Error");
+		}
+	}
+
+	@GetMapping("/employeeListByRoomList")
+	@PreAuthorize("permitAll")
+	public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> employeeListByRoomList(List<String> roomList) {
+		try {
+			return responseFactory.getResponse(employeeResourceAccessService.employeeListByRoomList(roomList));
+		} catch (Exception e) {
+			e.printStackTrace();
+			log.error("Error in searchRoom {}", e.getMessage());
 			return responseFactory.errorResponse("Error");
 		}
 	}
