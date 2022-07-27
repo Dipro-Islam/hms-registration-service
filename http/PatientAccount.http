@@ -12,7 +12,7 @@ Content-Type: application/json
 
 {
   "mobile":"01798111111",
-  "registrationTypeEnumKey":"WALK_IN",
+  "registrationTypeEnumKey":"WEB_PORTAL",
   "isExist": false
 }
 
@@ -22,7 +22,7 @@ Content-Type: application/json
 
 {
   "mobile":"01798111111",
-  "registrationTypeEnumKey":"WALK_IN",
+  "registrationTypeEnumKey":"WEB_PORTAL",
   "isExist": true
 }
 
@@ -44,7 +44,7 @@ Authorization: Bearer {{access_token}}
   "email":"mahua.sunny@egeneration.co",
   "mobile":"01914871419",
   "password":"123456",
-  "registrationTypeEnumKey":"WALK_IN",
+  "registrationTypeEnumKey":"WEB_PORTAL",
   "osType":"IOS"
 }
 
@@ -55,12 +55,12 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "mobile":"01914871421",
+  "mobile":"01914871422",
   "password":"123456",
-  "registrationTypeEnumKey":"WALK_IN",
+  "registrationTypeEnumKey":"WEB_PORTAL",
   "osType":"IOS",
 
-  "patientName":"Shamima Majid",
+  "patientName":"Annie",
   "dob":"1990-01-01",
   "genderName":"Female",
   "patientTypeEnumKey":"GENERAL",
@@ -110,7 +110,7 @@ Authorization: Bearer {{access_token}}
   "mobile":"01914871421",
   "password":"234567",
   "newPassword":"123456",
-  "registrationTypeEnumKey":"WALK_IN",
+  "registrationTypeEnumKey":"WEB_PORTAL",
   "isExist": true
 }
 
