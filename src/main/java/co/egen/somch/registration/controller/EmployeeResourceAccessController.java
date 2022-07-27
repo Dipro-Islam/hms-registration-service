@@ -5,6 +5,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceAccessSearchDto;
+import co.egen.somch.registration.dto.projection.EmployeeDepartmentProjection;
 import co.egen.somch.registration.service.EmployeeResourceAccessService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -73,5 +74,16 @@ public class EmployeeResourceAccessController {
 		}
 	}
 
+	@GetMapping("/departmentListByCurrentEmployee")
+	@PreAuthorize("permitAll")
+	public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> departmentListByCurrentEmployee() {
+		try {
+			return responseFactory.getResponse(employeeResourceAccessService.departmentListByCurrentEmployee());
+		} catch (Exception e) {
+			e.printStackTrace();
+			log.error("Error in searchDepartment {}", e.getMessage());
+			return responseFactory.errorResponse("Error");
+		}
+	}
 
 }

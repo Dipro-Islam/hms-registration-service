@@ -8,8 +8,7 @@ Authorization: Bearer {{access_token}}
   "employeeId": "c9cbb788-962e-43b3-b2fd-ed3b9267cf21",
   "resourceId": "4d9658c6-da6b-4c10-92cf-dcb01fa9568d",
   "resourceEnum": "4d9658c6-da6b-4c10-92cf-dcb01fa9568d",
-  "resourceWiseAccessEnum": "4d9658c6-da6b-4c10-92cf-dcb01fa9568d",
-
+  "resourceWiseAccessEnum": "4d9658c6-da6b-4c10-92cf-dcb01fa9568d"
 }
 
 ###
@@ -28,5 +27,11 @@ Authorization: Bearer {{access_token}}
 ###
 GET http://localhost:9014/api/v1/registration/employee-resource-access/test
 Content-Type: application/json
+
+###
+
+GET http://localhost:9014/api/v1/registration/employee-resource-access/departmentListByCurrentEmployee
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 ####

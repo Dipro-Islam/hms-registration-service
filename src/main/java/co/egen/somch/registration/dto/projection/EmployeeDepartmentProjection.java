@@ -13,10 +13,11 @@ import lombok.experimental.Accessors;
 @EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
 public class EmployeeDepartmentProjection {
-    private String id;
 
-    private String employeePkId;
+    private String employeeResourceAccessId;
+
     private String employeeId;
+    private String employeeNcId;
     private String emailPersonal;
     private String contactNumber;
     private String fullName;
@@ -29,21 +30,21 @@ public class EmployeeDepartmentProjection {
     private String departmentName;
 
     @QueryProjection
-    public EmployeeDepartmentProjection(String employeeId,  String departmentId, String departmentName) {
+    public EmployeeDepartmentProjection(String employeeResourceAccessId,
+                                        String employeeId,
+                                        String employeeNcId,
+                                        String emailPersonal,
+                                        String contactNumber,
+                                        String fullName,
+                                        String firstName,
+                                        String lastName,
+                                        String fatherName,
+                                        String motherName,
+                                        String departmentId,
+                                        String departmentName) {
+        this.employeeResourceAccessId = employeeResourceAccessId;
         this.employeeId = employeeId;
-        this.departmentId = departmentId;
-        this.departmentName = departmentName;
-    }
-
-   // @QueryProjection
-    public EmployeeDepartmentProjection(String id, String employeePkId, String employeeId,
-                                        String emailPersonal, String contactNumber,
-                                        String fullName, String firstName, String lastName,
-                                        String fatherName, String motherName,
-                                        String departmentId, String departmentName) {
-        this.id = id;
-        this.employeePkId = employeePkId;
-        this.employeeId = employeeId;
+        this.employeeNcId = employeeNcId;
         this.emailPersonal = emailPersonal;
         this.contactNumber = contactNumber;
         this.fullName = fullName;
