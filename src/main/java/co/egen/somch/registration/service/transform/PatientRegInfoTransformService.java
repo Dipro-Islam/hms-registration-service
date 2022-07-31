@@ -99,15 +99,13 @@ public class PatientRegInfoTransformService {
         .setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto)
         .setEnabled(patientRegInfo.getEnabled())
         .setPatientAccountDto(Objects.nonNull(patientAccountDto.getId()) ? patientAccountDto : null)
-        .setPatientAccountId(patientAccountDto.getId())
-        .setIsCompleted(patientRegInfo.getIsCompleted());
+        .setPatientAccountId(patientAccountDto.getId());
   }
 
 
   public static PatientRegInfo mapPatientRegInfo(PatientRegInfo patientRegInfo, PatientRegInfoDto patientRegInfoDto) {
 
     patientRegInfo.setId(patientRegInfoDto.getId());
-    patientRegInfo.setIsCompleted(patientRegInfoDto.getIsCompleted());
     if (Objects.nonNull(patientRegInfoDto.getPatientAccountId())) {
       patientRegInfo.setPatientAccount(new PatientAccount(patientRegInfoDto.getPatientAccountId()));
     }

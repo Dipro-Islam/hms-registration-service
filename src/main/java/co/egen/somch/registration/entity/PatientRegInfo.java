@@ -206,9 +206,6 @@ public class PatientRegInfo extends Auditable {
   
   @Column(name = "privileged_patient_approved")
   private Boolean privilegedPatientApproved;
-
-  @Column(name = "is_completed")
-  private Boolean isCompleted;
   
   @Column(name = "isJhonDoe")
   private Boolean isJhonDoe;
