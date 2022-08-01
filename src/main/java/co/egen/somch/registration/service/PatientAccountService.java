@@ -342,13 +342,13 @@ public class PatientAccountService {
         .fetch();
     List<String> patientRegInfoIds = patientRegInfoList.stream()
         .map(patientRegInfo -> patientRegInfo.getPatientRegId()).collect(Collectors.toList());
-    PatientRegInfo selfPatientRegInfo = patientRegInfoList.stream()
-        .filter(patientRegInfo -> PatientRelationTypeEnum.SELF.equals(patientRegInfo.getPatientRelationTypeEnumKey())).findFirst().get();
-    if (Objects.nonNull(selfPatientRegInfo)) {
-      responsePatientAccountDto.setPatientName(selfPatientRegInfo.getPatientName());
-      responsePatientAccountDto.setDob(getStringFromDate(selfPatientRegInfo.getDob(), YYYY_MM_DD));
-      responsePatientAccountDto.setGenderName(selfPatientRegInfo.getGenderName());
-    }
+    Optional<PatientRegInfo> selfPatientRegInfo = patientRegInfoList.stream()
+        .filter(patientRegInfo -> PatientRelationTypeEnum.SELF.equals(patientRegInfo.getPatientRelationTypeEnumKey())).findFirst();
+    selfPatientRegInfo.ifPresent(patientRegInfo -> {
+      responsePatientAccountDto.setPatientName(patientRegInfo.getPatientName());
+      responsePatientAccountDto.setDob(getStringFromDate(patientRegInfo.getDob(), YYYY_MM_DD));
+      responsePatientAccountDto.setGenderName(patientRegInfo.getGenderName());
+    });
     responsePatientAccountDto.setPatientRegInfoId(patientRegInfoIds);
   }
 
