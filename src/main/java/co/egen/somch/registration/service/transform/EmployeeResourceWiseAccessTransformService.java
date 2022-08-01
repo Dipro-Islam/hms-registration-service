@@ -1,0 +1,29 @@
+package co.egen.somch.registration.service.transform;
+
+import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
+import co.egen.somch.registration.entity.EmployeeResourceWiseAccess;
+
+public class EmployeeResourceWiseAccessTransformService {
+	
+	public static EmployeeResourceWiseAccessDto mapEmployeeResourceWiseAccessDto(EmployeeResourceWiseAccess employeeResourceWiseAccess){
+		return new EmployeeResourceWiseAccessDto()
+			.setId(employeeResourceWiseAccess.getId())
+			.setEmployeeId(employeeResourceWiseAccess.getEmployeeId())
+			.setResourceId(employeeResourceWiseAccess.getResourceId())
+			.setResourceEnumKey(employeeResourceWiseAccess.getResourceEnumKey())
+			.setResourceEnumValue(employeeResourceWiseAccess.getResourceEnumValue())
+			.setResourceWiseAccessEnumKey(employeeResourceWiseAccess.getResourceWiseAccessEnumKey())
+			.setResourceWiseAccessEnumValue(employeeResourceWiseAccess.getResourceWiseAccessEnumValue());
+	}
+	
+	public static EmployeeResourceWiseAccess mapEmployeeResourceWiseAccess(EmployeeResourceWiseAccessDto employeeResourceAccessDto){
+		return new EmployeeResourceWiseAccess()
+			.setId(employeeResourceAccessDto.getId())
+			.setEmployeeId(employeeResourceAccessDto.getEmployeeId())
+			.setResourceId(employeeResourceAccessDto.getResourceId())
+				.setResourceEnumKey(employeeResourceAccessDto.getResourceEnumKey())
+				.setResourceEnumValue(employeeResourceAccessDto.getResourceEnumValue())
+				.setResourceWiseAccessEnumKey(employeeResourceAccessDto.getResourceWiseAccessEnumKey())
+				.setResourceWiseAccessEnumValue(employeeResourceAccessDto.getResourceWiseAccessEnumValue());
+	}
+}

@@ -1,5 +1,6 @@
 package co.egen.somch.registration.dto.projection;
 
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import com.querydsl.core.annotations.QueryProjection;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -29,11 +30,14 @@ public class EmployeeBranchProjection {
     private String branchId;
     private String branchName;
 
+    private String resourceWiseAccessEnumKey;
+    private String resourceWiseAccessEnumValue;
+
     @QueryProjection
     public EmployeeBranchProjection(String employeeResourceAccessId, String employeeId, String employeeNcId, String emailPersonal,
-                                    String contactNumber, String fullName, String firstName,
-                                    String lastName, String fatherName, String motherName,
-                                    String branchId, String branchName) {
+                                    String contactNumber, String fullName, String firstName, String lastName, String fatherName,
+                                    String motherName, String branchId, String branchName, String resourceWiseAccessEnumKey,
+                                    String resourceWiseAccessEnumValue) {
         this.employeeResourceAccessId = employeeResourceAccessId;
         this.employeeId = employeeId;
         this.employeeNcId = employeeNcId;
@@ -46,7 +50,7 @@ public class EmployeeBranchProjection {
         this.motherName = motherName;
         this.branchId = branchId;
         this.branchName = branchName;
+        this.resourceWiseAccessEnumKey = resourceWiseAccessEnumKey;
+        this.resourceWiseAccessEnumValue = resourceWiseAccessEnumValue;
     }
-
-
 }

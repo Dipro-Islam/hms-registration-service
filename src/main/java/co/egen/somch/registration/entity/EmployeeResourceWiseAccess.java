@@ -11,11 +11,11 @@ import javax.persistence.*;
 
 
 @Entity
-@Table(name = "reg_employee_resource_access")
+@Table(name = "reg_employee_resource_wise_access")
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
-public class EmployeeResourceAccess extends Auditable {
+public class EmployeeResourceWiseAccess extends Auditable {
 	
 	@Id
 	@GeneratedValue(generator = "uuid")
@@ -27,9 +27,12 @@ public class EmployeeResourceAccess extends Auditable {
 	private String resourceId;
 	
 	@Enumerated(EnumType.STRING)
-	private ResourceEnum resourceEnum;
-	
+	private ResourceEnum resourceEnumKey;
+	private String resourceEnumValue;
+
 	@Enumerated(EnumType.STRING)
-	private ResourceWiseAccessEnum resourceWiseAccessEnum;
-	
+	private ResourceWiseAccessEnum resourceWiseAccessEnumKey;
+
+	private String resourceWiseAccessEnumValue;
+
 }

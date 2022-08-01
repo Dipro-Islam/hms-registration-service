@@ -1,13 +1,14 @@
 package co.egen.somch.registration.controller;
 
-import co.egen.somch.common.dto.registration_service.EmployeeResourceAccessDto;
+import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.controller.request_dto.EmployeeResourceAccessSearchDto;
+import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
+import co.egen.somch.registration.dto.projection.EmployeeBranchProjection;
 import co.egen.somch.registration.dto.projection.EmployeeDepartmentProjection;
 import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
-import co.egen.somch.registration.service.EmployeeResourceAccessService;
+import co.egen.somch.registration.service.EmployeeResourceWiseAccessService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -19,22 +20,22 @@ import java.util.List;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/employee-resource-access", produces = {"application/json"})
+@RequestMapping(path = "/employee-resource-wise-access", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
-public class EmployeeResourceAccessController {
+public class EmployeeResourceWiseAccessController {
 
-	private final EmployeeResourceAccessService employeeResourceAccessService;
+	private final EmployeeResourceWiseAccessService employeeResourceWiseAccessService;
 	private final ApiResponseEntityFactory responseFactory;
 
 	@PostMapping()
 	@PreAuthorize("hasAnyRole('system-admin')")
-	public ResponseEntity<ApiResponse<EmployeeResourceAccessDto>> save(
-			@RequestBody EmployeeResourceAccessDto employeeResourceAccessDto) {
+	public ResponseEntity<ApiResponse<EmployeeResourceWiseAccessDto>> save(
+			@RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
 		try {
 			return responseFactory.saveResponse(
 					"employeeResourceAccess save success",
-					employeeResourceAccessService.save(employeeResourceAccessDto));
+					employeeResourceWiseAccessService.save(employeeResourceWiseAccessDto));
 		} catch (NotFoundException e) {
 			log.error("{}", e.getMessage());
 			return responseFactory.notFound(e.getMessage());
@@ -47,13 +48,13 @@ public class EmployeeResourceAccessController {
 
 	@PostMapping("/search")
 	@PreAuthorize("hasAnyRole('system-admin')")
-	public ResponseEntity<ApiResponse<Page<EmployeeResourceAccessDto>>> searchEmployeeResourceAccessPage(
-			@RequestBody EmployeeResourceAccessSearchDto employeeResourceAccessSearchDto) {
+	public ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessDto>>> searchEmployeeResourceAccessPage(
+			@RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
 		try {
-			if(Objects.nonNull(employeeResourceAccessSearchDto.getPage())) {
-				return responseFactory.getResponse(employeeResourceAccessService.searchEmployeeResourceAccessPage(employeeResourceAccessSearchDto));
+			if(Objects.nonNull(employeeResourceWiseAccessSearchDto.getPage())) {
+				return responseFactory.getResponse(employeeResourceWiseAccessService.searchEmployeeResourceWiseAccessPage(employeeResourceWiseAccessSearchDto));
 			} else {
-				return responseFactory.getResponse(employeeResourceAccessService.searchEmployeeResourceAccessList(employeeResourceAccessSearchDto));
+				return responseFactory.getResponse(employeeResourceWiseAccessService.searchEmployeeResourceWiseAccessList(employeeResourceWiseAccessSearchDto));
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -67,11 +68,35 @@ public class EmployeeResourceAccessController {
 
 
 
+	@GetMapping("/branchListByCurrentEmployee")
+	@PreAuthorize("permitAll")
+	public ResponseEntity<ApiResponse<Page<EmployeeBranchProjection>>> branchListByCurrentEmployee() {
+		try {
+			return responseFactory.getResponse(employeeResourceWiseAccessService.branchListByCurrentEmployee());
+		} catch (Exception e) {
+			e.printStackTrace();
+			log.error("Error in searchBranch {}", e.getMessage());
+			return responseFactory.errorResponse("Error");
+		}
+	}
+
+	@GetMapping("/employeeListByBranchList")
+	@PreAuthorize("permitAll")
+	public ResponseEntity<ApiResponse<Page<EmployeeBranchProjection>>> employeeListByBranchList(List<String> branchList) {
+		try {
+			return responseFactory.getResponse(employeeResourceWiseAccessService.employeeListByBranchList(branchList));
+		} catch (Exception e) {
+			e.printStackTrace();
+			log.error("Error in searchBranch {}", e.getMessage());
+			return responseFactory.errorResponse("Error");
+		}
+	}
+
 	@GetMapping("/departmentListByCurrentEmployee")
 	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> departmentListByCurrentEmployee() {
 		try {
-			return responseFactory.getResponse(employeeResourceAccessService.departmentListByCurrentEmployee());
+			return responseFactory.getResponse(employeeResourceWiseAccessService.departmentListByCurrentEmployee());
 		} catch (Exception e) {
 			e.printStackTrace();
 			log.error("Error in searchDepartment {}", e.getMessage());
@@ -83,7 +108,7 @@ public class EmployeeResourceAccessController {
 	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> employeeListByDepartmentList(List<String> departmentList) {
 		try {
-			return responseFactory.getResponse(employeeResourceAccessService.employeeListByDepartmentList(departmentList));
+			return responseFactory.getResponse(employeeResourceWiseAccessService.employeeListByDepartmentList(departmentList));
 		} catch (Exception e) {
 			e.printStackTrace();
 			log.error("Error in searchDepartment {}", e.getMessage());
@@ -95,7 +120,7 @@ public class EmployeeResourceAccessController {
 	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> roomListByCurrentEmployee() {
 		try {
-			return responseFactory.getResponse(employeeResourceAccessService.roomListByCurrentEmployee());
+			return responseFactory.getResponse(employeeResourceWiseAccessService.roomListByCurrentEmployee());
 		} catch (Exception e) {
 			e.printStackTrace();
 			log.error("Error in searchRoom {}", e.getMessage());
@@ -107,7 +132,7 @@ public class EmployeeResourceAccessController {
 	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> employeeListByRoomList(List<String> roomList) {
 		try {
-			return responseFactory.getResponse(employeeResourceAccessService.employeeListByRoomList(roomList));
+			return responseFactory.getResponse(employeeResourceWiseAccessService.employeeListByRoomList(roomList));
 		} catch (Exception e) {
 			e.printStackTrace();
 			log.error("Error in searchRoom {}", e.getMessage());

@@ -13,19 +13,22 @@ import javax.persistence.Enumerated;
 @AllArgsConstructor
 @NoArgsConstructor
 @Accessors(chain = true)
-public class EmployeeResourceAccessSearchDto {
+public class EmployeeResourceWiseAccessSearchDto {
 	
 	private String searchTerm;
 	
 	private String employeeId;
 	
 	private String resourceId;
-	
+
 	@Enumerated(EnumType.STRING)
-	private ResourceEnum resourceEnum;
-	
+	private ResourceEnum resourceEnumKey;
+	private String resourceEnumValue;
+
 	@Enumerated(EnumType.STRING)
-	private ResourceWiseAccessEnum resourceWiseAccessEnum;
+	private ResourceWiseAccessEnum resourceWiseAccessEnumKey;
+
+	private String resourceWiseAccessEnumValue;
 	
 	private Integer page;
 	private Integer size = 10;
