@@ -10,7 +10,6 @@ import lombok.experimental.Accessors;
 @Getter
 @Setter
 @Accessors(chain = true)
-@EqualsAndHashCode(of = {"employeeResourceAccessId"})
 @NoArgsConstructor
 public class EmployeeDepartmentProjection {
 
@@ -29,19 +28,15 @@ public class EmployeeDepartmentProjection {
     private String departmentId;
     private String departmentName;
 
+    private String resourceWiseAccessEnumKey;
+    private String resourceWiseAccessEnumValue;
+
     @QueryProjection
-    public EmployeeDepartmentProjection(String employeeResourceAccessId,
-                                        String employeeId,
-                                        String employeeNcId,
-                                        String emailPersonal,
-                                        String contactNumber,
-                                        String fullName,
-                                        String firstName,
-                                        String lastName,
-                                        String fatherName,
-                                        String motherName,
-                                        String departmentId,
-                                        String departmentName) {
+
+    public EmployeeDepartmentProjection(String employeeResourceAccessId, String employeeId, String employeeNcId, String emailPersonal,
+                                        String contactNumber, String fullName, String firstName, String lastName, String fatherName,
+                                        String motherName, String departmentId, String departmentName,
+                                        String resourceWiseAccessEnumKey, String resourceWiseAccessEnumValue) {
         this.employeeResourceAccessId = employeeResourceAccessId;
         this.employeeId = employeeId;
         this.employeeNcId = employeeNcId;
@@ -52,8 +47,9 @@ public class EmployeeDepartmentProjection {
         this.lastName = lastName;
         this.fatherName = fatherName;
         this.motherName = motherName;
-
         this.departmentId = departmentId;
         this.departmentName = departmentName;
+        this.resourceWiseAccessEnumKey = resourceWiseAccessEnumKey;
+        this.resourceWiseAccessEnumValue = resourceWiseAccessEnumValue;
     }
 }

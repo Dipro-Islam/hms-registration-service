@@ -81,9 +81,11 @@ public class EmployeeResourceWiseAccessService {
 				.on(qEmployeeResourceWiseAccess.resourceId.eq(qRoom.id));
 
 		List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
-				.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeId, qEmployee.emailPersonal,
-						qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
-						qEmployee.motherName, qDepartment.id, qDepartment.name))
+				.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeId,
+						qEmployee.emailPersonal, qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName,
+						qEmployee.lastName, qEmployee.fatherName, qEmployee.motherName, qDepartment.id, qDepartment.name,
+						qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
+						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
 				.fetch();
 
 		return new PageImpl<>(employeeDepartmentProjectionList);
@@ -107,7 +109,8 @@ public class EmployeeResourceWiseAccessService {
 		List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
 				.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeId, qEmployee.emailPersonal,
 						qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
-						qEmployee.motherName, qDepartment.id, qDepartment.name))
+						qEmployee.motherName, qDepartment.id, qDepartment.name,		qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
+						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
 				.fetch();
 
 		return new PageImpl<>(employeeDepartmentProjectionList);
@@ -128,7 +131,8 @@ public class EmployeeResourceWiseAccessService {
 		List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
 				.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeId, qEmployee.emailPersonal,
 						qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
-						qEmployee.motherName, qDepartment.id, qDepartment.name))
+						qEmployee.motherName, qDepartment.id, qDepartment.name,		qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
+						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
 				.fetch();
 
 		return new PageImpl<>(employeeDepartmentProjectionList);
@@ -166,7 +170,9 @@ public class EmployeeResourceWiseAccessService {
 						qRoom.description,
 						qRoom.capacity,
 						qRoom.size,
-						qRoom.floorName))
+						qRoom.floorName,
+						qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
+						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
 				.fetch();
 
 		return new PageImpl<>(employeeRoomProjectionList);
@@ -202,7 +208,10 @@ public class EmployeeResourceWiseAccessService {
 						qRoom.description,
 						qRoom.capacity,
 						qRoom.size,
-						qRoom.floorName))
+						qRoom.floorName,
+						qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
+						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue
+				))
 				.fetch();
 
 		return new PageImpl<>(employeeRoomProjectionList);

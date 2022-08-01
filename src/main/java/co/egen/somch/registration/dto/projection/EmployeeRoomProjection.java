@@ -14,7 +14,6 @@ import javax.persistence.Enumerated;
 @Getter
 @Setter
 @Accessors(chain = true)
-@EqualsAndHashCode(of = {"employeeResourceAccessId"})
 @NoArgsConstructor
 public class EmployeeRoomProjection {
 	private String employeeResourceAccessId;
@@ -35,11 +34,18 @@ public class EmployeeRoomProjection {
 	private String name;
 	private String description;
 	private Integer capacity;
-	private String size;
+	private String roomSize;
 	private String floorName;
 
+	private String resourceWiseAccessEnumKey;
+	private String resourceWiseAccessEnumValue;
+
 	@QueryProjection
-	public EmployeeRoomProjection(String employeeResourceAccessId, String employeeId, String employeeNcId, String emailPersonal, String contactNumber, String fullName, String firstName, String lastName, String fatherName, String motherName, EmployeeTypeEnum employeeTypeEnumKey, String roomId, String name, String description, Integer capacity, String size, String floorName) {
+	public EmployeeRoomProjection(String employeeResourceAccessId, String employeeId, String employeeNcId, String emailPersonal,
+																String contactNumber, String fullName, String firstName, String lastName, String fatherName,
+																String motherName, EmployeeTypeEnum employeeTypeEnumKey, String roomId, String name,
+																String description, Integer capacity, String roomSize, String floorName,
+																String resourceWiseAccessEnumKey, String resourceWiseAccessEnumValue) {
 		this.employeeResourceAccessId = employeeResourceAccessId;
 		this.employeeId = employeeId;
 		this.employeeNcId = employeeNcId;
@@ -55,7 +61,9 @@ public class EmployeeRoomProjection {
 		this.name = name;
 		this.description = description;
 		this.capacity = capacity;
-		this.size = size;
+		this.roomSize = roomSize;
 		this.floorName = floorName;
+		this.resourceWiseAccessEnumKey = resourceWiseAccessEnumKey;
+		this.resourceWiseAccessEnumValue = resourceWiseAccessEnumValue;
 	}
 }

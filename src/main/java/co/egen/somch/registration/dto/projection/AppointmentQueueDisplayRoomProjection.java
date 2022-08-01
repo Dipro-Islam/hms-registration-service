@@ -14,7 +14,6 @@ import javax.persistence.Enumerated;
 @Getter
 @Setter
 @Accessors(chain = true)
-@EqualsAndHashCode(of = {"id"})
 @NoArgsConstructor
 public class AppointmentQueueDisplayRoomProjection {
   private String id;

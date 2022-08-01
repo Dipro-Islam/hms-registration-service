@@ -11,7 +11,6 @@ import lombok.experimental.Accessors;
 @Getter
 @Setter
 @Accessors(chain = true)
-@EqualsAndHashCode(of = {"employeeResourceAccessId"})
 @NoArgsConstructor
 public class EmployeeBranchProjection {
 
