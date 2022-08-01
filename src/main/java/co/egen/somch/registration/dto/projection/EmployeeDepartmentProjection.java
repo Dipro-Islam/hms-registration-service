@@ -10,7 +10,7 @@ import lombok.experimental.Accessors;
 @Getter
 @Setter
 @Accessors(chain = true)
-@EqualsAndHashCode(of = {"id"})
+@EqualsAndHashCode(of = {"employeeResourceAccessId"})
 @NoArgsConstructor
 public class EmployeeDepartmentProjection {
 

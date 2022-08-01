@@ -14,7 +14,7 @@ import javax.persistence.Enumerated;
 @Getter
 @Setter
 @Accessors(chain = true)
-@EqualsAndHashCode(of = {"id"})
+@EqualsAndHashCode(of = {"employeeResourceAccessId"})
 @NoArgsConstructor
 public class EmployeeRoomProjection {
 	private String employeeResourceAccessId;

@@ -80,11 +80,11 @@ public class PatientRegInfo extends Auditable {
   @Column(name = "registration_type_enum_value", nullable = false)
   private String registrationTypeEnumValue;
 
-  @Column(name = "patient_relation_type_enum_key", nullable = false)
+  @Column(name = "patient_relation_type_enum_key")
   @Enumerated(EnumType.STRING)
   private PatientRelationTypeEnum patientRelationTypeEnumKey;
 
-  @Column(name = "patient_relation_type_enum_value", nullable = false)
+  @Column(name = "patient_relation_type_enum_value")
   private String patientRelationTypeEnumValue;
 
   @Column(name = "nationality_id")
