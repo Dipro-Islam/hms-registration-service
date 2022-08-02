@@ -181,7 +181,7 @@ public class EmployeeResourceWiseAccessService {
 				.fetch();
 	}
 
-	public Page<EmployeeRoomProjection> employeeListByRoomList(EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto){
+	public List<EmployeeRoomProjection> employeeListByRoomList(EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto){
 		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
 		final QEmployee qEmployee = QEmployee.employee;
 		final QRoom qRoom = QRoom.room;
@@ -194,7 +194,7 @@ public class EmployeeResourceWiseAccessService {
 						.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.ROOM))
 						.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList()))
 				);
-		List<EmployeeRoomProjection> employeeRoomProjectionList = query
+		return  query
 				.select(new QEmployeeRoomProjection(
 						qEmployeeResourceWiseAccess.id,
 						qEmployee.id,
@@ -233,8 +233,6 @@ public class EmployeeResourceWiseAccessService {
 						.setMotherName(itm.getMotherName())
 						.setEmployeeTypeEnumKey(itm.getEmployeeTypeEnumKey()))
 				.collect(Collectors.toList());*/
-
-		return new PageImpl<>(employeeRoomProjectionList);
 	}
 
 	public Page<EmployeeBranchProjection> branchListByCurrentEmployee(){
