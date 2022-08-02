@@ -94,7 +94,7 @@ public class EmployeeResourceWiseAccessController {
 
 	@GetMapping("/departmentListByCurrentEmployee")
 	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> departmentListByCurrentEmployee() {
+	public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> departmentListByCurrentEmployee() {
 		try {
 			return responseFactory.getResponse(employeeResourceWiseAccessService.departmentListByCurrentEmployee());
 		} catch (Exception e) {
@@ -118,7 +118,7 @@ public class EmployeeResourceWiseAccessController {
 
 	@GetMapping("/roomListByCurrentEmployee")
 	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> roomListByCurrentEmployee() {
+	public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployee() {
 		try {
 			return responseFactory.getResponse(employeeResourceWiseAccessService.roomListByCurrentEmployee());
 		} catch (Exception e) {
