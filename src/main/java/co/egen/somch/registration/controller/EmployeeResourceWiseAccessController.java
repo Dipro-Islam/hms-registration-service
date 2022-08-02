@@ -133,7 +133,7 @@ public class EmployeeResourceWiseAccessController {
 
 	@PostMapping("/employeeListByRoomList")
 	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> employeeListByRoomList(
+	public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> employeeListByRoomList(
 			@RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto
 	) {
 		try {
