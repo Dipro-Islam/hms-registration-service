@@ -1,5 +1,6 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
@@ -20,6 +21,9 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -177,7 +181,7 @@ public class EmployeeResourceWiseAccessService {
 				.fetch();
 	}
 
-	public Page<EmployeeRoomProjection> employeeListByRoomList(List<String> roomList){
+	public Page<EmployeeRoomProjection> employeeListByRoomList(EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto){
 		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
 		final QEmployee qEmployee = QEmployee.employee;
 		final QRoom qRoom = QRoom.room;
@@ -186,8 +190,9 @@ public class EmployeeResourceWiseAccessService {
 		query.from(qEmployeeResourceWiseAccess)
 				.leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
 				.leftJoin(qRoom).on(qEmployeeResourceWiseAccess.resourceId.eq(qRoom.id))
-				.where(qEmployeeResourceWiseAccess.resourceId.in(roomList)
+				.where(qEmployeeResourceWiseAccess.resourceId.in(employeeResourceWiseAccessSearchDto.getResourceIdList())
 						.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.ROOM))
+						.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList()))
 				);
 		List<EmployeeRoomProjection> employeeRoomProjectionList = query
 				.select(new QEmployeeRoomProjection(
@@ -212,6 +217,22 @@ public class EmployeeResourceWiseAccessService {
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue
 				))
 				.fetch();
+
+		/*List<EmployeeDto> employeeDtoList=employeeRoomProjectionList
+				.parallelStream()
+				.filter( distinctByKey(itm -> itm.getEmployeeId()) )
+				.map(itm -> new EmployeeDto()
+						.setId(itm.getEmployeeId())
+						.setEmployeeId(itm.getEmployeeNcId())
+						.setEmailPersonal(itm.getEmailPersonal())
+						.setContactNumber(itm.getContactNumber())
+						.setFullName(itm.getFullName())
+						.setFirstName(itm.getFirstName())
+						.setLastName(itm.getLastName())
+						.setFatherName(itm.getFatherName())
+						.setMotherName(itm.getMotherName())
+						.setEmployeeTypeEnumKey(itm.getEmployeeTypeEnumKey()))
+				.collect(Collectors.toList());*/
 
 		return new PageImpl<>(employeeRoomProjectionList);
 	}
@@ -251,5 +272,13 @@ public class EmployeeResourceWiseAccessService {
 
 	public Page<EmployeeBranchProjection> employeeListByBranchList(List<String> branchList) {
 		return new PageImpl<>(null);
+	}
+
+
+
+	// todo move to common
+	public static <T> java.util.function.Predicate<T> distinctByKey(Function<? super T, Object> keyExtractor){
+		Map<Object, Boolean> map = new ConcurrentHashMap<>();
+		return t -> map.putIfAbsent(keyExtractor.apply(t), Boolean.TRUE) == null;
 	}
 }

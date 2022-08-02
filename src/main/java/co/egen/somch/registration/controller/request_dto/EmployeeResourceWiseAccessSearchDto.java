@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.experimental.Accessors;
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
+import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -20,6 +21,7 @@ public class EmployeeResourceWiseAccessSearchDto {
 	private String employeeId;
 	
 	private String resourceId;
+	private List<String> resourceIdList;
 
 	@Enumerated(EnumType.STRING)
 	private ResourceEnum resourceEnumKey;
@@ -27,6 +29,7 @@ public class EmployeeResourceWiseAccessSearchDto {
 
 	@Enumerated(EnumType.STRING)
 	private ResourceWiseAccessEnum resourceWiseAccessEnumKey;
+	private List<ResourceWiseAccessEnum> resourceWiseAccessEnumKeyList;
 
 	private String resourceWiseAccessEnumValue;
 	
