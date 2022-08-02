@@ -211,5 +211,4 @@ public class DepartmentRoomService {
       .fetch();
   }
 
-
 }
