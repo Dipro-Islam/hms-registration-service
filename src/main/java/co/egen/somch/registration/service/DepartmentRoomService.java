@@ -2,6 +2,7 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.DepartmentRoomDto;
 import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.DepartmentRoomSearchDto;
@@ -23,8 +24,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -33,6 +36,7 @@ public class DepartmentRoomService {
 
   private final EntityManager entityManager;
   private final CurrentEmployeeProvider currentEmployeeProvider;
+  private final EmployeeResourceWiseAccessService employeeResourceWiseAccessService;
   private final DepartmentRoomRepository departmentRoomRepository;
   private final EntityValidationService entityValidationService;
 
@@ -163,32 +167,24 @@ public class DepartmentRoomService {
 
   public List<DepartmentRoomProjection> getByCurrentEmployeeId() {
 
-return List.of();
+    var roomIdList = employeeResourceWiseAccessService.roomListByCurrentEmployee(Arrays.asList(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM))
+      .stream().map(er -> er.getRoomId())
+      .distinct().collect(Collectors.toList());
 
-   // roomListByCurrentEmployee()
-
-
-
-
-/*    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
+    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
     final QRoom r = QRoom.room;
     final QDepartment d = QDepartment.department;
-    final QEmployee e = QEmployee.employee;
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
 
     return query.from(dr)
       .innerJoin(dr.room, r)
       .innerJoin(dr.department, d)
-
       .where(
         dr.enabled.eq(true)
           .and(dr.roomId.in(roomIdList))
       )
       .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
         r.name, r.description, r.capacity, r.size, r.floorName))
-      .fetch();*/
-
-
-
+      .fetch();
   }
 }
