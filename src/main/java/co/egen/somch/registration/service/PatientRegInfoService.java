@@ -290,20 +290,14 @@ public class PatientRegInfoService {
         Sort.by("registrationDate").descending());
 
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
-    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
-    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientRegInfo.class));
     List<PatientRegInfo> patientRegInfoList = querydsl.applySorting(pageable.getSort(), query)
         .from(qPatientRegInfo)
-        .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
-        .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
         .where(predicate)
         .limit(pageable.getPageSize())
         .offset(pageable.getOffset())
         .fetch();
-
-    //patientRegInfoList.forEach(e-> System.out.println(e.getRegistrationTypeEnumKey() + "::::"+e.getRegistrationTypeEnumValue()));
 
     List<PatientRegInfoDto> patientRegInfoDtoList = patientRegInfoList.stream()
         .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
@@ -316,13 +310,9 @@ public class PatientRegInfoService {
     Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
 
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
-    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
-    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
     var resultPageList = query
         .from(qPatientRegInfo)
-        .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
-        .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
         .where(predicate)
         .fetch();
 
@@ -333,6 +323,141 @@ public class PatientRegInfoService {
     return new PageImpl<>(resultList);
   }
 
+  public Page<PatientRegInfoDto> searchPatientRegInfoWithAccount(PatientRegistrationSearchDto searchDto) {
+    Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
+    Pageable pageable = PageRequest.of(
+      searchDto.getPage(), searchDto.getSize(),
+      Sort.by("registrationDate").descending());
+
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientRegInfo.class));
+    List<PatientRegInfo> patientRegInfoList = querydsl.applySorting(pageable.getSort(), query)
+      .from(qPatientRegInfo)
+      .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
+
+    List<PatientRegInfoDto> patientRegInfoDtoList = patientRegInfoList.stream()
+      .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
+      .collect(Collectors.toList());
+
+    return new PageImpl<>(patientRegInfoDtoList, pageable, query.fetchCount());
+  }
+
+  public Page<PatientRegInfoDto> getAllPatientRegInfoWithAccountList(PatientRegistrationSearchDto searchDto) {
+    Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
+
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+    var resultPageList = query
+      .from(qPatientRegInfo)
+      .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
+      .where(predicate)
+      .fetch();
+
+    List<PatientRegInfoDto> resultList = resultPageList.stream()
+      .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
+      .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList);
+  }
+
+  public Page<PatientRegInfoDto> searchPatientRegInfoWithAccountAndDoc(PatientRegistrationSearchDto searchDto) {
+    Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
+    Pageable pageable = PageRequest.of(
+      searchDto.getPage(), searchDto.getSize(),
+      Sort.by("registrationDate").descending());
+
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientRegInfo.class));
+    List<PatientRegInfo> patientRegInfoList = querydsl.applySorting(pageable.getSort(), query)
+      .from(qPatientRegInfo)
+      .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
+      .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
+
+    List<PatientRegInfoDto> patientRegInfoDtoList = patientRegInfoList.stream()
+      .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
+      .collect(Collectors.toList());
+
+    return new PageImpl<>(patientRegInfoDtoList, pageable, query.fetchCount());
+  }
+
+  public Page<PatientRegInfoDto> getAllPatientRegInfoWithAccountAndDocList(PatientRegistrationSearchDto searchDto) {
+    Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
+
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+    var resultPageList = query
+      .from(qPatientRegInfo)
+      .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
+      .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
+      .where(predicate)
+      .fetch();
+
+    List<PatientRegInfoDto> resultList = resultPageList.stream()
+      .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
+      .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList);
+  }
+
+  public Page<PatientRegInfoDto> searchPatientRegInfoWithDoc(PatientRegistrationSearchDto searchDto) {
+    Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
+    Pageable pageable = PageRequest.of(
+      searchDto.getPage(), searchDto.getSize(),
+      Sort.by("registrationDate").descending());
+
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientRegInfo.class));
+    List<PatientRegInfo> patientRegInfoList = querydsl.applySorting(pageable.getSort(), query)
+      .from(qPatientRegInfo)
+      .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
+
+    List<PatientRegInfoDto> patientRegInfoDtoList = patientRegInfoList.stream()
+      .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
+      .collect(Collectors.toList());
+
+    return new PageImpl<>(patientRegInfoDtoList, pageable, query.fetchCount());
+  }
+
+  public Page<PatientRegInfoDto> getAllPatientRegInfoWithDocList(PatientRegistrationSearchDto searchDto) {
+    Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
+
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+    var resultPageList = query
+      .from(qPatientRegInfo)
+      .leftJoin(qPatientRegInfo.patientRegDocList, qPatientRegDoc).fetchJoin()
+      .where(predicate)
+      .fetch();
+
+    List<PatientRegInfoDto> resultList = resultPageList.stream()
+      .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
+      .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList);
+  }
 
   public byte[] generateRegistrationSlip(String id) throws IOException, JRException {
 

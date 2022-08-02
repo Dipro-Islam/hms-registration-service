@@ -151,8 +151,57 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse();
     }
   }
-  
 
+  @PostMapping("/search-with-account")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccount(
+    @RequestBody PatientRegistrationSearchDto searchDto) {
+    try {
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoWithAccount(searchDto));
+      } else {
+        return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountList(searchDto));
+      }
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+
+  @PostMapping("/search-with-account-doc")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccountAndDoc(
+    @RequestBody PatientRegistrationSearchDto searchDto) {
+    try {
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoWithAccountAndDoc(searchDto));
+      } else {
+        return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountAndDocList(searchDto));
+      }
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+
+  @PostMapping("/search-with-doc")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithDoc(
+    @RequestBody PatientRegistrationSearchDto searchDto) {
+    try {
+      if (Objects.nonNull(searchDto.getPage())) {
+        return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoWithDoc(searchDto));
+      } else {
+        return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithDocList(searchDto));
+      }
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
   
   @GetMapping("/registrationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumList() {

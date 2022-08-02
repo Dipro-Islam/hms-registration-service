@@ -163,8 +163,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "patientRegId":"R01220200001",
-  "page": 0
+  "patientRegId":"R012207000016"
 }
 
 ### Search patientRegInfo for pagination
