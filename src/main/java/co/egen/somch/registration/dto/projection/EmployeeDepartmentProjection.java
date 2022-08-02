@@ -32,7 +32,6 @@ public class EmployeeDepartmentProjection {
     private String resourceWiseAccessEnumValue;
 
     @QueryProjection
-
     public EmployeeDepartmentProjection(String employeeResourceAccessId, String employeeId, String employeeNcId, String emailPersonal,
                                         String contactNumber, String fullName, String firstName, String lastName, String fatherName,
                                         String motherName, String departmentId, String departmentName,

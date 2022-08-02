@@ -92,7 +92,7 @@ public class EmployeeResourceWiseAccessService {
 	}
 
 
-	public Page<EmployeeDepartmentProjection> departmentListByCurrentEmployee(){
+	public List<EmployeeDepartmentProjection> departmentListByCurrentEmployee(){
 		//Predicate predicate = departmentSearch(departmentSearchDto);
 		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getUserId();
 		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
@@ -106,14 +106,12 @@ public class EmployeeResourceWiseAccessService {
 				.where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
 						.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.DEPARTMENT))
 				);
-		List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
-				.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeId, qEmployee.emailPersonal,
+		return  query.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeId, qEmployee.emailPersonal,
 						qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
 						qEmployee.motherName, qDepartment.id, qDepartment.name,		qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
 				.fetch();
 
-		return new PageImpl<>(employeeDepartmentProjectionList);
 	}
 
 	public Page<EmployeeDepartmentProjection> employeeListByDepartmentList(List<String> departmentList){
@@ -138,7 +136,7 @@ public class EmployeeResourceWiseAccessService {
 		return new PageImpl<>(employeeDepartmentProjectionList);
 	}
 
-	public Page<EmployeeRoomProjection> roomListByCurrentEmployee(){
+	public List<EmployeeRoomProjection> roomListByCurrentEmployee(){
 		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getUserId();
 		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
 		final QEmployee qEmployee = QEmployee.employee;
@@ -152,7 +150,8 @@ public class EmployeeResourceWiseAccessService {
 				.where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
 						.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.ROOM))
 				);
-		List<EmployeeRoomProjection> employeeRoomProjectionList = query
+
+		return query
 				.select(new QEmployeeRoomProjection(
 						qEmployeeResourceWiseAccess.id,
 						qEmployee.id,
@@ -174,8 +173,6 @@ public class EmployeeResourceWiseAccessService {
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
 				.fetch();
-
-		return new PageImpl<>(employeeRoomProjectionList);
 	}
 
 	public Page<EmployeeRoomProjection> employeeListByRoomList(List<String> roomList){
