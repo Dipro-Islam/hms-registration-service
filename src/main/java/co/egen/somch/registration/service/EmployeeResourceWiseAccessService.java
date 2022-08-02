@@ -136,7 +136,8 @@ public class EmployeeResourceWiseAccessService {
 		return new PageImpl<>(employeeDepartmentProjectionList);
 	}
 
-	public List<EmployeeRoomProjection> roomListByCurrentEmployee(){
+	public List<EmployeeRoomProjection> roomListByCurrentEmployee(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList){
+
 		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getUserId();
 		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
 		final QEmployee qEmployee = QEmployee.employee;
@@ -149,6 +150,7 @@ public class EmployeeResourceWiseAccessService {
 				.leftJoin(qRoom).on(qEmployeeResourceWiseAccess.resourceId.eq(qRoom.id))
 				.where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
 						.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.ROOM))
+						.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
 				);
 
 		return query
