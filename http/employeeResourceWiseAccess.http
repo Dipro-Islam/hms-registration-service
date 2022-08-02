@@ -55,3 +55,10 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ###
+
+POST http://localhost:9014/api/v1/registration/employee-resource-wise-access/roomListByCurrentEmployee
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+["CAN_PRESCRIBE_IN_ROOM"]
+###

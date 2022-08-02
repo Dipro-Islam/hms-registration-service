@@ -118,8 +118,7 @@ public class Employee extends Auditable {
   
   @Column(name = "nationality")
   private String nationality;
-  
-  
+
   @Column(name = "employee_type_enum_key", length = 40)
   @Enumerated(EnumType.STRING)
   private EmployeeTypeEnum employeeTypeEnumKey;

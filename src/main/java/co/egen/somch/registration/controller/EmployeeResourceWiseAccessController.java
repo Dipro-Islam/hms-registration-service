@@ -1,6 +1,7 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -94,7 +95,7 @@ public class EmployeeResourceWiseAccessController {
 
 	@GetMapping("/departmentListByCurrentEmployee")
 	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> departmentListByCurrentEmployee() {
+	public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> departmentListByCurrentEmployee() {
 		try {
 			return responseFactory.getResponse(employeeResourceWiseAccessService.departmentListByCurrentEmployee());
 		} catch (Exception e) {
@@ -116,11 +117,12 @@ public class EmployeeResourceWiseAccessController {
 		}
 	}
 
-	@GetMapping("/roomListByCurrentEmployee")
+	@PostMapping("/roomListByCurrentEmployee")
 	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> roomListByCurrentEmployee() {
+	public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployee(
+			@RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
 		try {
-			return responseFactory.getResponse(employeeResourceWiseAccessService.roomListByCurrentEmployee());
+			return responseFactory.getResponse(employeeResourceWiseAccessService.roomListByCurrentEmployee(resourceWiseAccessEnumList));
 		} catch (Exception e) {
 			e.printStackTrace();
 			log.error("Error in searchRoom {}", e.getMessage());
