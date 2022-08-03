@@ -95,7 +95,7 @@ public class EmployeeResourceWiseAccessController {
 	}
 
 	@GetMapping("/departmentListByCurrentEmployee")
-	@PreAuthorize("permitAll")
+  @PreAuthorize("hasAnyRole('system-admin')")
 	public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> departmentListByCurrentEmployee() {
 		try {
 			return responseFactory.getResponse(employeeResourceWiseAccessService.departmentListByCurrentEmployee());
