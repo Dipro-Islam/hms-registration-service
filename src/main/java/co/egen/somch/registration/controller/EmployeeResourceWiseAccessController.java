@@ -1,5 +1,6 @@
 package co.egen.somch.registration.controller;
 
+import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
@@ -130,18 +131,18 @@ public class EmployeeResourceWiseAccessController {
 		}
 	}
 
-	@GetMapping("/employeeListByRoomList")
+	@PostMapping("/employeeListByRoomList")
 	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> employeeListByRoomList(List<String> roomList) {
+	public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> employeeListByRoomList(
+			@RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto
+	) {
 		try {
-			return responseFactory.getResponse(employeeResourceWiseAccessService.employeeListByRoomList(roomList));
+			return responseFactory.getResponse(employeeResourceWiseAccessService.employeeListByRoomList(employeeResourceWiseAccessSearchDto));
 		} catch (Exception e) {
 			e.printStackTrace();
 			log.error("Error in searchRoom {}", e.getMessage());
 			return responseFactory.errorResponse("Error");
 		}
 	}
-
-
 
 }

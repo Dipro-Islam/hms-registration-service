@@ -62,3 +62,14 @@ Authorization: Bearer {{access_token}}
 
 ["CAN_PRESCRIBE_IN_ROOM"]
 ###
+
+POST http://localhost:9014/api/v1/registration/employee-resource-wise-access/employeeListByRoomList
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "resourceIdList": ["480d130b-27fa-472c-ba7c-bd3c63362b7f","5879490a-4fda-4be9-b2e6-c90190293ee1"],
+  "resourceWiseAccessEnumKeyList": ["CAN_PRESCRIBE_IN_ROOM"]
+}
+###
+
