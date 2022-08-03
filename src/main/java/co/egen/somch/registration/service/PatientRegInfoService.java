@@ -56,6 +56,8 @@ import java.util.stream.Collectors;
 import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfo;
 import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDto;
 import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDtoWithAccount;
+import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDtoWithAccountAndDoc;
+import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDtoWithDoc;
 
 @Service
 @Slf4j
@@ -410,7 +412,7 @@ public class PatientRegInfoService {
       .fetch();
 
     List<PatientRegInfoDto> resultList = resultPageList.stream()
-      .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
+      .map(patientRegInfo -> mapPatientRegInfoDtoWithAccountAndDoc(patientRegInfo, new PatientRegInfoDto()))
       .collect(Collectors.toList());
 
     return new PageImpl<>(resultList);
@@ -435,7 +437,7 @@ public class PatientRegInfoService {
       .fetch();
 
     List<PatientRegInfoDto> patientRegInfoDtoList = patientRegInfoList.stream()
-      .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
+      .map(patientRegInfo -> mapPatientRegInfoDtoWithDoc(patientRegInfo, new PatientRegInfoDto()))
       .collect(Collectors.toList());
 
     return new PageImpl<>(patientRegInfoDtoList, pageable, query.fetchCount());
