@@ -254,6 +254,9 @@ public class Employee extends Auditable {
   @Column(name = "forget_password_code_generated_time")
   private LocalDateTime forgetPasswordCodeGeneratedTime;
 
+  @Column(name = "signatory", length = 5000)
+  private String signatory;
+
   public Employee(String id) {
     this.id = id;
   }
