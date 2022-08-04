@@ -6,6 +6,7 @@ import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.DepartmentRoomSearchDto;
 import co.egen.somch.registration.dto.projection.DepartmentRoomProjection;
+import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
 import co.egen.somch.registration.service.DepartmentRoomService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -121,14 +122,32 @@ public class DepartmentRoomController {
   }
 
 
-  @GetMapping("/getByEmployeeId")
+  @GetMapping("/getByCurrentEmployee")
   @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<List<DepartmentRoomProjection>>>
-  getAllDepartmentRoomByEmployeeId(Principal principal) {
+  getAllDepartmentRoomByEmployeeId() {
     try {
       return responseFactory.getResponse(departmentRoomService.getByCurrentEmployeeId());
     } catch (Exception e) {
       log.error("Error in EmployeeDepartment search  {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+
+  @GetMapping(value = {"/department/{departmentId}"})
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<List<DepartmentRoomProjection>>> getAllByDepartmentId(@PathVariable String departmentId) {
+    try {
+      return responseFactory.getResponse(
+        departmentRoomService.getAllByDepartmentId(departmentId)
+      );
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in getting employee room info by departmentId {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
