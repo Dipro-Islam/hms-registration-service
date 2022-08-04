@@ -9,23 +9,26 @@ import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
 
-
 @Entity
-@Table(name = "reg_employee_resource_wise_access")
+@Table(name = "reg_employee_resource_wise_access",
+		uniqueConstraints = {
+				@UniqueConstraint(name = "uk_reg_employee_resource_wise_access_employeeId_resourceId_resourceWiseAccessEnumKey",
+						columnNames = {"employeeId", "resourceId", "resourceWiseAccessEnumKey"})
+		})
 @Data
 @NoArgsConstructor
 @Accessors(chain = true)
 public class EmployeeResourceWiseAccess extends Auditable {
-	
+
 	@Id
 	@GeneratedValue(generator = "uuid")
 	@GenericGenerator(name = "uuid", strategy = "uuid2")
 	private String id;
-	
+
 	private String employeeId;
-	
+
 	private String resourceId;
-	
+
 	@Enumerated(EnumType.STRING)
 	private ResourceEnum resourceEnumKey;
 	private String resourceEnumValue;

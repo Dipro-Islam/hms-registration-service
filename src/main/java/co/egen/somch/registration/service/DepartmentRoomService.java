@@ -40,6 +40,7 @@ public class DepartmentRoomService {
   private final EntityManager entityManager;
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final EmployeeResourceWiseAccessService employeeResourceWiseAccessService;
+  private final EmployeeResourceWiseAccessServiceForRoom employeeResourceWiseAccessServiceForRoom;
   private final DepartmentRoomRepository departmentRoomRepository;
   private final EntityValidationService entityValidationService;
 
@@ -170,7 +171,7 @@ public class DepartmentRoomService {
 
   public List<DepartmentRoomProjection> getByCurrentEmployeeId() {
 
-    var roomIdList = employeeResourceWiseAccessService.roomListByCurrentEmployee(Arrays.asList(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM))
+    var roomIdList = employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployee(Arrays.asList(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM))
       .stream().map(er -> er.getRoomId())
       .distinct().collect(Collectors.toList());
 
