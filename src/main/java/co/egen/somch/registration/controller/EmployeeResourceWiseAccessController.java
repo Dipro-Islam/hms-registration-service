@@ -10,7 +10,8 @@ import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAcc
 import co.egen.somch.registration.dto.projection.EmployeeBranchProjection;
 import co.egen.somch.registration.dto.projection.EmployeeDepartmentProjection;
 import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
-import co.egen.somch.registration.service.EmployeeResourceWiseAccessService;
+import co.egen.somch.registration.dto.projection.EmployeeWiseEmployeeProjection;
+import co.egen.somch.registration.service.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -27,8 +28,12 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class EmployeeResourceWiseAccessController {
 
-	private final EmployeeResourceWiseAccessService employeeResourceWiseAccessService;
 	private final ApiResponseEntityFactory responseFactory;
+	private final EmployeeResourceWiseAccessService employeeResourceWiseAccessService;
+	private final EmployeeResourceWiseAccessServiceForBranch employeeResourceWiseAccessServiceForBranch;
+	private final EmployeeResourceWiseAccessServiceForDepartment employeeResourceWiseAccessServiceForDepartment;
+	private final EmployeeResourceWiseAccessServiceForRoom employeeResourceWiseAccessServiceForRoom;
+	private final EmployeeResourceWiseAccessServiceForEmployee employeeResourceWiseAccessServiceForEmployee;
 
 	@PostMapping()
 	@PreAuthorize("hasAnyRole('system-admin')")
@@ -65,84 +70,5 @@ public class EmployeeResourceWiseAccessController {
 		}
 	}
 
-
-
-
-
-
-	@GetMapping("/branchListByCurrentEmployee")
-	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<EmployeeBranchProjection>>> branchListByCurrentEmployee() {
-		try {
-			return responseFactory.getResponse(employeeResourceWiseAccessService.branchListByCurrentEmployee());
-		} catch (Exception e) {
-			e.printStackTrace();
-			log.error("Error in searchBranch {}", e.getMessage());
-			return responseFactory.errorResponse("Error");
-		}
-	}
-
-	@GetMapping("/employeeListByBranchList")
-	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<EmployeeBranchProjection>>> employeeListByBranchList(List<String> branchList) {
-		try {
-			return responseFactory.getResponse(employeeResourceWiseAccessService.employeeListByBranchList(branchList));
-		} catch (Exception e) {
-			e.printStackTrace();
-			log.error("Error in searchBranch {}", e.getMessage());
-			return responseFactory.errorResponse("Error");
-		}
-	}
-
-	@GetMapping("/departmentListByCurrentEmployee")
-	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> departmentListByCurrentEmployee() {
-		try {
-			return responseFactory.getResponse(employeeResourceWiseAccessService.departmentListByCurrentEmployee());
-		} catch (Exception e) {
-			e.printStackTrace();
-			log.error("Error in searchDepartment {}", e.getMessage());
-			return responseFactory.errorResponse("Error");
-		}
-	}
-
-	@GetMapping("/employeeListByDepartmentList")
-	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> employeeListByDepartmentList(List<String> departmentList) {
-		try {
-			return responseFactory.getResponse(employeeResourceWiseAccessService.employeeListByDepartmentList(departmentList));
-		} catch (Exception e) {
-			e.printStackTrace();
-			log.error("Error in searchDepartment {}", e.getMessage());
-			return responseFactory.errorResponse("Error");
-		}
-	}
-
-	@PostMapping("/roomListByCurrentEmployee")
-	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployee(
-			@RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
-		try {
-			return responseFactory.getResponse(employeeResourceWiseAccessService.roomListByCurrentEmployee(resourceWiseAccessEnumList));
-		} catch (Exception e) {
-			e.printStackTrace();
-			log.error("Error in searchRoom {}", e.getMessage());
-			return responseFactory.errorResponse("Error");
-		}
-	}
-
-	@PostMapping("/employeeListByRoomList")
-	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> employeeListByRoomList(
-			@RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto
-	) {
-		try {
-			return responseFactory.getResponse(employeeResourceWiseAccessService.employeeListByRoomList(employeeResourceWiseAccessSearchDto));
-		} catch (Exception e) {
-			e.printStackTrace();
-			log.error("Error in searchRoom {}", e.getMessage());
-			return responseFactory.errorResponse("Error");
-		}
-	}
 
 }
