@@ -66,7 +66,9 @@ public class EmployeeTransformService {
       .setPermanentAddressDistrict(employee.getPermanentAddressDistrict())
       .setPermanentAddressCountry(employee.getPermanentAddressCountry())
       .setProfileImageFileId(employee.getProfileImageFileId())
-      .setSignatureFileId(employee.getSignatureFileId());
+      .setSignatureFileId(employee.getSignatureFileId())
+      .setSignatory(employee.getSignatory());
+
   }
 
   public static Employee mapEmployee(Employee employee, EmployeeDto employeeDto) {
@@ -130,6 +132,7 @@ public class EmployeeTransformService {
       .setPermanentAddressDistrict(employeeDto.getPermanentAddressDistrict())
       .setPermanentAddressCountry(employeeDto.getPermanentAddressCountry())
       .setProfileImageFileId(employeeDto.getProfileImageFileId())
-      .setSignatureFileId(employeeDto.getSignatureFileId());
+      .setSignatureFileId(employeeDto.getSignatureFileId())
+      .setSignatory(employeeDto.getSignatory());
   }
 }
