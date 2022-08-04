@@ -136,13 +136,13 @@ public class EmployeeResourceWiseAccessController {
 		}
 	}
 
-	@PostMapping("/employeeListByRoomList")
+	@PostMapping("/employee-wise-room")
 	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> employeeListByRoomList(
+	public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> getEmployeeWiseRoom(
 			@RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto
 	) {
 		try {
-			return responseFactory.getResponse(employeeResourceWiseAccessServiceForRoom.employeeListByRoomList(employeeResourceWiseAccessSearchDto));
+			return responseFactory.getResponse(employeeResourceWiseAccessServiceForRoom.getEmployeeWiseRoom(employeeResourceWiseAccessSearchDto));
 		} catch (Exception e) {
 			e.printStackTrace();
 			log.error("Error in searchRoom {}", e.getMessage());
@@ -163,7 +163,7 @@ public class EmployeeResourceWiseAccessController {
 		}
 	}
 
-	@PostMapping("/employeeListByEmplloyeeList")
+	@PostMapping("/employeeListByEmployeeList")
 	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<Page<EmployeeWiseEmployeeProjection>>> employeeListByEmployeeList(
 			@RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto

@@ -8,11 +8,14 @@ import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAcc
 import co.egen.somch.registration.dto.projection.*;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.EmployeeResourceWiseAccessRepository;
+import com.querydsl.core.BooleanBuilder;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.util.List;
@@ -68,19 +71,27 @@ public class EmployeeResourceWiseAccessServiceForRoom {
 				.fetch();
 	}
 
-	public Page<EmployeeRoomProjection> employeeListByRoomList(EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto){
+	public Page<EmployeeRoomProjection> getEmployeeWiseRoom(EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto){
 		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
 		final QEmployee qEmployee = QEmployee.employee;
 		final QRoom qRoom = QRoom.room;
 
+		BooleanBuilder whereCondition = new BooleanBuilder();
 		final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+
+		if (!CollectionUtils.isEmpty(employeeResourceWiseAccessSearchDto.getEmployeeIdList())) {
+			whereCondition.and(qEmployeeResourceWiseAccess.employeeId.in(employeeResourceWiseAccessSearchDto.getEmployeeIdList()));
+		}
+		if (!CollectionUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceIdList())) {
+			whereCondition.and(qEmployeeResourceWiseAccess.resourceId.in(employeeResourceWiseAccessSearchDto.getResourceIdList()));
+		}
+		whereCondition.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.ROOM));
+		whereCondition.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList()));
+
 		query.from(qEmployeeResourceWiseAccess)
 				.leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
 				.leftJoin(qRoom).on(qEmployeeResourceWiseAccess.resourceId.eq(qRoom.id))
-				.where(qEmployeeResourceWiseAccess.resourceId.in(employeeResourceWiseAccessSearchDto.getResourceIdList())
-						.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.ROOM))
-						.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList()))
-				);
+				.where( whereCondition );
 		List<EmployeeRoomProjection> employeeRoomProjectionList = query
 				.select(new QEmployeeRoomProjection(
 						qEmployeeResourceWiseAccess.id,

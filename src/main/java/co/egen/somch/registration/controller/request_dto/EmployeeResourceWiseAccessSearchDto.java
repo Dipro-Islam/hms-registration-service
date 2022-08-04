@@ -19,7 +19,8 @@ public class EmployeeResourceWiseAccessSearchDto {
 	private String searchTerm;
 	
 	private String employeeId;
-	
+	private List<String> employeeIdList;
+
 	private String resourceId;
 	private List<String> resourceIdList;
 
