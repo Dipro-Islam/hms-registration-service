@@ -19,6 +19,7 @@ import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @Slf4j
@@ -82,11 +83,17 @@ public class EmployeeResourceWiseAccessServiceForRoom {
 		if (!CollectionUtils.isEmpty(employeeResourceWiseAccessSearchDto.getEmployeeIdList())) {
 			whereCondition.and(qEmployeeResourceWiseAccess.employeeId.in(employeeResourceWiseAccessSearchDto.getEmployeeIdList()));
 		}
+		if (!StringUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceId())) {
+			whereCondition.and(qEmployeeResourceWiseAccess.resourceId.eq(employeeResourceWiseAccessSearchDto.getResourceId()));
+		}
+
 		if (!CollectionUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceIdList())) {
 			whereCondition.and(qEmployeeResourceWiseAccess.resourceId.in(employeeResourceWiseAccessSearchDto.getResourceIdList()));
 		}
+		if (!CollectionUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList())) {
+			whereCondition.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList()));
+		}
 		whereCondition.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.ROOM));
-		whereCondition.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList()));
 
 		query.from(qEmployeeResourceWiseAccess)
 				.leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))

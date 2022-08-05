@@ -1,6 +1,5 @@
 package co.egen.somch.registration.controller;
 
-import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
@@ -59,9 +58,11 @@ public class EmployeeResourceWiseAccessController {
 			@RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
 		try {
 			if(Objects.nonNull(employeeResourceWiseAccessSearchDto.getPage())) {
-				return responseFactory.getResponse(employeeResourceWiseAccessService.searchEmployeeResourceWiseAccessPage(employeeResourceWiseAccessSearchDto));
+				return responseFactory.getResponse(
+						employeeResourceWiseAccessService.searchEmployeeResourceWiseAccessPage(employeeResourceWiseAccessSearchDto));
 			} else {
-				return responseFactory.getResponse(employeeResourceWiseAccessService.searchEmployeeResourceWiseAccessList(employeeResourceWiseAccessSearchDto));
+				return responseFactory.getResponse(
+						employeeResourceWiseAccessService.searchEmployeeResourceWiseAccessList(employeeResourceWiseAccessSearchDto));
 			}
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -112,7 +113,8 @@ public class EmployeeResourceWiseAccessController {
 
 	@GetMapping("/employeeListByDepartmentList")
 	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> employeeListByDepartmentList(List<String> departmentList) {
+	public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> employeeListByDepartmentList(
+			List<String> departmentList) {
 		try {
 			return responseFactory.getResponse(
 					employeeResourceWiseAccessServiceForDepartment.employeeListByDepartmentList(departmentList));
