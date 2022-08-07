@@ -73,3 +73,11 @@ Authorization: Bearer {{access_token}}
 }
 ###
 
+###
+
+POST http://localhost:9009/api/v1/registration/employee-resource-wise-access/employeeListByCurrentEmployee
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+["AUTHORITY_TRANSFER_STORE_REQUISITION_APPROVAL"]
+###

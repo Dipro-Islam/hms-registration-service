@@ -2,10 +2,19 @@ package co.egen.somch.registration.dto.projection;
 
 import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import com.querydsl.core.annotations.QueryProjection;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.Accessors;
 
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 
+
+@Getter
+@Setter
+@Accessors(chain = true)
+@NoArgsConstructor
 public class EmployeeWiseEmployeeProjection {
 
   private String employeeResourceAccessId;

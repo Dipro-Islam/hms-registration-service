@@ -154,6 +154,7 @@ public class EmployeeResourceWiseAccessController {
 		}
 	}
 
+
 	@PostMapping("/employeeListByCurrentEmployee")
 	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<List<EmployeeWiseEmployeeProjection>>> employeeListByCurrentEmployee(
@@ -168,9 +169,9 @@ public class EmployeeResourceWiseAccessController {
 		}
 	}
 
-	@PostMapping("/employeeListByEmployeeList")
+	@PostMapping("/employee-wise-employee")
 	@PreAuthorize("permitAll")
-	public ResponseEntity<ApiResponse<Page<EmployeeWiseEmployeeProjection>>> employeeListByEmployeeList(
+	public ResponseEntity<ApiResponse<Page<EmployeeWiseEmployeeProjection>>> getEmployeeWiseEmployee(
 			@RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto
 	) {
 		try {
@@ -182,5 +183,6 @@ public class EmployeeResourceWiseAccessController {
 			return responseFactory.errorResponse("Error");
 		}
 	}
+
 
 }

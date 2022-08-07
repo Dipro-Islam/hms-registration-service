@@ -122,23 +122,6 @@ public class EmployeeResourceWiseAccessServiceForRoom {
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue
 				))
 				.fetch();
-
-		/*List<EmployeeDto> employeeDtoList=employeeRoomProjectionList
-				.parallelStream()
-				.filter( distinctByKey(itm -> itm.getEmployeeId()) )
-				.map(itm -> new EmployeeDto()
-						.setId(itm.getEmployeeId())
-						.setEmployeeId(itm.getEmployeeNcId())
-						.setEmailPersonal(itm.getEmailPersonal())
-						.setContactNumber(itm.getContactNumber())
-						.setFullName(itm.getFullName())
-						.setFirstName(itm.getFirstName())
-						.setLastName(itm.getLastName())
-						.setFatherName(itm.getFatherName())
-						.setMotherName(itm.getMotherName())
-						.setEmployeeTypeEnumKey(itm.getEmployeeTypeEnumKey()))
-				.collect(Collectors.toList());*/
-
 		return new PageImpl<>(employeeRoomProjectionList);
 	}
 
