@@ -120,7 +120,7 @@ public class PatientAccountService {
       sendOTPInAccount(patientAccountDto.getMobile(), patientAccountDto.getRegistrationTypeEnumKey(), patientAccount);
     } else {
       sendOTPInAccount(patientAccountDto.getMobile(), patientAccountDto.getRegistrationTypeEnumKey(), PatientAccount.builder()
-          .isExist(patientAccountDto.getIsExist())
+          .isExist(false)
           .build());
     }
     return true;
