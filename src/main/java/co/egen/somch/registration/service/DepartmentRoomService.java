@@ -24,6 +24,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.util.Arrays;
@@ -129,6 +130,14 @@ public class DepartmentRoomService {
 
     BooleanBuilder whereCondition = new BooleanBuilder();
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+
+    if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getDepartmentIdLIst())) {
+      whereCondition.and(dr.departmentId.in(departmentRoomSearchDto.getSearchTerm()));
+    }
+    if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getRoomIdList())) {
+      whereCondition.or(dr.roomId.in(departmentRoomSearchDto.getRoomIdList()));
+    }
+
     if (!StringUtils.isEmpty(departmentRoomSearchDto.getSearchTerm())) {
       whereCondition.or(dr.departmentId.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
       whereCondition.or(dr.department.name.eq(departmentRoomSearchDto.getSearchTerm()));
