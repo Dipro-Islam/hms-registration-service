@@ -17,38 +17,12 @@ public class EmployeePredicateService {
   
   public static Predicate getEmployeeSearchPredicate(EmployeeSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
-
-//    if (!StringUtils.isEmpty(searchDto.getEmployeeTypeEnumKey())) {
-//      boolean isValue = Arrays.stream(EmployeeTypeEnum.values())
-//        .anyMatch(t -> t.name().equals(searchDto.getEmployeeTypeEnumKey().trim()));
-//      if (isValue) {
-//        builder.and(qEmployee.employeeTypeEnumKey.eq(
-//          EmployeeTypeEnum.valueOf(searchDto.getEmployeeTypeEnumKey().trim())
-//          )
-//        );
-//      }
-//    }
-//    if (!StringUtils.isEmpty(searchDto.getEmployeeId())) {
-//      builder.and(qEmployee.employeeId.containsIgnoreCase(searchDto.getEmployeeId()));
-//    }
-//    Optional.ofNullable(searchDto.getEmployeeIdList()).ifPresent(itm-> builder.and(qEmployee.id.in(itm)));
-//
-//    if (!StringUtils.isEmpty(searchDto.getName())) {
-//      builder.and(
-//        qEmployee.fullName.containsIgnoreCase(searchDto.getName())
-//          .or(qEmployee.firstName.containsIgnoreCase(searchDto.getName()))
-//          .or(qEmployee.lastName.containsIgnoreCase(searchDto.getName()))
-//      );
-//    }
-//    if (!StringUtils.isEmpty(searchDto.getContactNumber())) {
-//      builder.and(qEmployee.contactNumber.containsIgnoreCase(searchDto.getContactNumber()));
-//    }
-//    if (!CollectionUtils.isEmpty(searchDto.getEmployeeIdList())) {
-//      builder.and(qEmployee.employeeId.in(searchDto.getEmployeeIdList()));
-//    }
     
     if (!StringUtils.isEmpty(searchDto.getId())) {
       builder.or(qEmployee.id.eq(searchDto.getId()));
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getIdList())) {
+      builder.or(qEmployee.id.in(searchDto.getIdList()));
     }
     if (!StringUtils.isEmpty(searchDto.getEmployeeTypeEnumKey())) {
       boolean isValue = Arrays.stream(EmployeeTypeEnum.values())
