@@ -8,6 +8,7 @@ import java.util.List;
 @Data
 public class EmployeeSearchDto {
     private String id;
+    private List<String> ids;
     private String employeeTypeEnumKey;
     private String employeeTypeEnumValue;
     private String employeeId;
