@@ -21,8 +21,8 @@ public class EmployeePredicateService {
     if (!StringUtils.isEmpty(searchDto.getId())) {
       builder.or(qEmployee.id.eq(searchDto.getId()));
     }
-    if (!CollectionUtils.isEmpty(searchDto.getIds())) {
-      builder.or(qEmployee.id.in(searchDto.getIds()));
+    if (!CollectionUtils.isEmpty(searchDto.getIdList())) {
+      builder.or(qEmployee.id.in(searchDto.getIdList()));
     }
     if (!StringUtils.isEmpty(searchDto.getEmployeeTypeEnumKey())) {
       boolean isValue = Arrays.stream(EmployeeTypeEnum.values())
