@@ -21,6 +21,9 @@ public class PatientRegInfoPredicateService {
             LocalDateTime endOfDay = LocalDateTime.of(searchDto.getEndDate(), LocalTime.MAX);
             builder.and(qPatientRegInfo.registrationDate.between(startOfDay, endOfDay));
         }
+        if (!StringUtils.isEmpty(searchDto.getId())) {
+            builder.and(qPatientRegInfo.id.eq(searchDto.getId()));
+        }
         if (!StringUtils.isEmpty(searchDto.getPatientRegId())) {
             builder.and(qPatientRegInfo.patientRegId.containsIgnoreCase(searchDto.getPatientRegId()));
         }
