@@ -90,7 +90,7 @@ public class PatientAccountService {
     if (Objects.nonNull(patientRegInfo)) {
       PatientRegInfoDto patientRegInfoDto = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
       patientRegInfoDto.setPatientAccountId(savedPatientAccount.getId());
-      savedPatientRegInfoDto = patientRegInfoService.updateRegistration(patientRegInfoDto, savedPatientAccount);
+//      savedPatientRegInfoDto = patientRegInfoService.updateRegistration(patientRegInfoDto, savedPatientAccount);
     } /*else {
       savedPatientRegInfoDto = createPatientRegInfoDto(patientAccountDto, savedPatientAccount, savedPatientRegInfoDto);
     }*/
