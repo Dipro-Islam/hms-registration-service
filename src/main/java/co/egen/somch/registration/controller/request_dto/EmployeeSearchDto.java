@@ -11,10 +11,10 @@ public class EmployeeSearchDto {
     private List<String> idList;
     private String employeeTypeEnumKey;
     private String employeeTypeEnumValue;
-    private String employeeId;
+    private String employeeNcId;
     private String name;
     private String contactNumber;
-    private List<String> employeeIdList;
+    private List<String> employeeNcIdList;
     private String searchTerm;
     private Integer page;
     private Integer size = 10;

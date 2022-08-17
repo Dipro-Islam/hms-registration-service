@@ -9,7 +9,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
 
 import java.util.Arrays;
-import java.util.Optional;
 
 public class EmployeePredicateService {
 
@@ -19,38 +18,38 @@ public class EmployeePredicateService {
     BooleanBuilder builder = new BooleanBuilder();
     
     if (!StringUtils.isEmpty(searchDto.getId())) {
-      builder.or(qEmployee.id.eq(searchDto.getId()));
+      builder.and(qEmployee.id.eq(searchDto.getId()));
     }
     if (!CollectionUtils.isEmpty(searchDto.getIdList())) {
-      builder.or(qEmployee.id.in(searchDto.getIdList()));
+      builder.and(qEmployee.id.in(searchDto.getIdList()));
     }
     if (!StringUtils.isEmpty(searchDto.getEmployeeTypeEnumKey())) {
       boolean isValue = Arrays.stream(EmployeeTypeEnum.values())
         .anyMatch(t -> t.name().equals(searchDto.getEmployeeTypeEnumKey().trim()));
       if (isValue) {
-        builder.or(qEmployee.employeeTypeEnumKey.eq(
+        builder.and(qEmployee.employeeTypeEnumKey.eq(
           EmployeeTypeEnum.valueOf(searchDto.getEmployeeTypeEnumKey().trim())
           )
         );
       }
     }
     if (!StringUtils.isEmpty(searchDto.getEmployeeTypeEnumValue())) {
-      builder.or(qEmployee.employeeTypeEnumValue.equalsIgnoreCase(searchDto.getEmployeeTypeEnumValue().toLowerCase()));
+      builder.and(qEmployee.employeeTypeEnumValue.equalsIgnoreCase(searchDto.getEmployeeTypeEnumValue().toLowerCase()));
     }
-    if (!StringUtils.isEmpty(searchDto.getEmployeeId())) {
-      builder.or(qEmployee.employeeId.eq(searchDto.getEmployeeId()));
+    if (!StringUtils.isEmpty(searchDto.getEmployeeNcId())) {
+      builder.and(qEmployee.employeeNcId.eq(searchDto.getEmployeeNcId()));
     }
     if (!StringUtils.isEmpty(searchDto.getName())) {
-      builder.or(qEmployee.fullName.containsIgnoreCase(searchDto.getName())
-                     .or(qEmployee.firstName.containsIgnoreCase(searchDto.getName()))
-                     .or(qEmployee.lastName.containsIgnoreCase(searchDto.getName()))
+      builder.and(qEmployee.fullName.containsIgnoreCase(searchDto.getName())
+                     .and(qEmployee.firstName.containsIgnoreCase(searchDto.getName()))
+                     .and(qEmployee.lastName.containsIgnoreCase(searchDto.getName()))
       );
     }
     if (!StringUtils.isEmpty(searchDto.getContactNumber())) {
-      builder.or(qEmployee.contactNumber.eq(searchDto.getContactNumber()));
+      builder.and(qEmployee.contactNumber.eq(searchDto.getContactNumber()));
     }
-    if (!CollectionUtils.isEmpty(searchDto.getEmployeeIdList())) {
-      builder.or(qEmployee.employeeId.in(searchDto.getEmployeeIdList()));
+    if (!CollectionUtils.isEmpty(searchDto.getEmployeeNcIdList())) {
+      builder.and(qEmployee.employeeNcId.in(searchDto.getEmployeeNcIdList()));
     }
     
     builder.and(qEmployee.enabled.eq(true));
@@ -58,14 +57,14 @@ public class EmployeePredicateService {
     BooleanBuilder orBuilder = new BooleanBuilder();
     if (!StringUtils.isEmpty(searchDto.getSearchTerm())) {
       String searchTerm = searchDto.getSearchTerm();
-      orBuilder.or(qEmployee.fullName.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.contactNumber.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.email.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.jobTitleName.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.jobTypeName.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.bloodGroup.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.religion.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.maritalStatus.containsIgnoreCase(searchTerm));
+      orBuilder.and(qEmployee.fullName.containsIgnoreCase(searchTerm));
+      orBuilder.and(qEmployee.contactNumber.containsIgnoreCase(searchTerm));
+      orBuilder.and(qEmployee.email.containsIgnoreCase(searchTerm));
+      orBuilder.and(qEmployee.jobTitleName.containsIgnoreCase(searchTerm));
+      orBuilder.and(qEmployee.jobTypeName.containsIgnoreCase(searchTerm));
+      orBuilder.and(qEmployee.bloodGroup.containsIgnoreCase(searchTerm));
+      orBuilder.and(qEmployee.religion.containsIgnoreCase(searchTerm));
+      orBuilder.and(qEmployee.maritalStatus.containsIgnoreCase(searchTerm));
     }
     return builder.and(orBuilder);
   }
