@@ -8,7 +8,7 @@ public class EmployeeTransformService {
   public static EmployeeDto mapEmployeeDto(Employee employee, EmployeeDto employeeDto) {
     return employeeDto
       .setId(employee.getId())
-      .setEmployeeId(employee.getEmployeeId())
+      .setEmployeeNcId(employee.getEmployeeNcId())
       .setSalutation(employee.getSalutation())
       .setFullName(employee.getFullName())
       .setFirstName(employee.getFirstName())
@@ -74,7 +74,7 @@ public class EmployeeTransformService {
   public static Employee mapEmployee(Employee employee, EmployeeDto employeeDto) {
     return employee
       .setId(employeeDto.getId())
-      .setEmployeeId(employeeDto.getEmployeeId())
+      .setEmployeeNcId(employeeDto.getEmployeeNcId())
       .setSalutation(employeeDto.getSalutation())
       .setFullName(employeeDto.getFullName())
       .setFirstName(employeeDto.getFirstName())

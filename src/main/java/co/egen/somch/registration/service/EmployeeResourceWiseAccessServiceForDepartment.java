@@ -42,7 +42,7 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
 				.on(qEmployeeResourceWiseAccess.resourceId.eq(qRoom.id));
 
 		List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
-				.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeId,
+				.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId,
 						qEmployee.emailPersonal, qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName,
 						qEmployee.lastName, qEmployee.fatherName, qEmployee.motherName, qDepartment.id, qDepartment.name,
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
@@ -67,7 +67,7 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
 				.where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
 						.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.DEPARTMENT))
 				);
-		return  query.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeId, qEmployee.emailPersonal,
+		return  query.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
 						qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
 						qEmployee.motherName, qDepartment.id, qDepartment.name,		qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
@@ -88,7 +88,7 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
 						.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.DEPARTMENT))
 				);
 		List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
-				.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeId, qEmployee.emailPersonal,
+				.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
 						qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
 						qEmployee.motherName, qDepartment.id, qDepartment.name,		qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))

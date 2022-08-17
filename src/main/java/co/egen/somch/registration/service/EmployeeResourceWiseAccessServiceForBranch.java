@@ -42,7 +42,7 @@ public class EmployeeResourceWiseAccessServiceForBranch {
 				.select(new QEmployeeBranchProjection(
 						qEmployeeResourceWiseAccess.id,
 						qEmployee.id,
-						qEmployee.employeeId,
+						qEmployee.employeeNcId,
 						qEmployee.emailPersonal,
 						qEmployee.contactNumber,
 						qEmployee.fullName,

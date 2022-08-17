@@ -52,7 +52,7 @@ public class EmployeeResourceWiseAccessServiceForRoom {
 				.select(new QEmployeeRoomProjection(
 						qEmployeeResourceWiseAccess.id,
 						qEmployee.id,
-						qEmployee.employeeId,
+						qEmployee.employeeNcId,
 						qEmployee.emailPersonal,
 						qEmployee.contactNumber,
 						qEmployee.fullName,
@@ -103,7 +103,7 @@ public class EmployeeResourceWiseAccessServiceForRoom {
 				.select(new QEmployeeRoomProjection(
 						qEmployeeResourceWiseAccess.id,
 						qEmployee.id,
-						qEmployee.employeeId,
+						qEmployee.employeeNcId,
 						qEmployee.emailPersonal,
 						qEmployee.contactNumber,
 						qEmployee.fullName,

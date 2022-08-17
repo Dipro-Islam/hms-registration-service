@@ -26,8 +26,9 @@ public class Employee extends Auditable {
   @GeneratedValue(generator = "uuid")
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
-  
-  private String employeeId;
+
+  @Column(name = "employee_nc_id")
+  private String employeeNcId;
   
   @Column(name = "username")
   private String username;
