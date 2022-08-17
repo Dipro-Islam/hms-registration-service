@@ -25,6 +25,7 @@ public class ReportResourceService {
     public void loadAllResource() {
         try {
             cashResource.put(ReportResourceEnum.SOMCH_LOGO, ImageIO.read(functionInputStream.apply("/reports/images/somch_logo.png")));
+            cashResource.put(ReportResourceEnum.SOMCH_LOGO_SM, ImageIO.read(functionInputStream.apply("/reports/images/somch_logo_sm.png")));
             cashResource.put(ReportResourceEnum.E_GENERATION_LOGO, ImageIO.read(functionInputStream.apply("/reports/images/eGeneration.png")));
             cashResource.put(ReportResourceEnum.MARS_LOGO, ImageIO.read(functionInputStream.apply("/reports/images/mars.png")));
             cashResource.put(ReportResourceEnum.FRONT_IMAGE, ImageIO.read(functionInputStream.apply("/reports/images/health-card-front.png")));

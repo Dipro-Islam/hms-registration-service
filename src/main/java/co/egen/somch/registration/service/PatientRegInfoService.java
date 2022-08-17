@@ -44,6 +44,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
 import javax.persistence.EntityManager;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.time.LocalDate;
@@ -518,7 +519,13 @@ public class PatientRegInfoService {
       PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
 
       var params = new HashMap<String, Object>();
-      params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+      byte[] patientImage = fileService.getFile(patientRegInfo.getId(), "fileTypeEnumKey");
+      params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO_SM));
+      if(patientImage.length != 0) {
+        params.put("patientImage", ImageIO.read(new ByteArrayInputStream(patientImage)));
+      } else {
+        params.put("patientImage", ImageIO.read(functionInputStream.apply("/reports/images/avaterImage.jpg")));
+      }
       params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
       params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
       params.put("frontImage", reportResourceService.getResource(ReportResourceEnum.FRONT_IMAGE));
