@@ -89,7 +89,7 @@
 					<text><![CDATA[রোগীর আইডি কার্ড]]></text>
 				</staticText>
 				<textField>
-					<reportElement x="1" y="207" width="219" height="20" uuid="8c967b3c-44fb-47de-92fe-aa80bfdebad1">
+					<reportElement x="17" y="207" width="200" height="20" uuid="8c967b3c-44fb-47de-92fe-aa80bfdebad1">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -99,7 +99,7 @@
 					<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="12" y="264" width="80" height="20" uuid="59223848-ad36-4d86-9786-baed2303247c">
+					<reportElement x="18" y="264" width="80" height="20" uuid="59223848-ad36-4d86-9786-baed2303247c">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -109,7 +109,7 @@
 					<text><![CDATA[রোগীর আইডি :]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="95" y="268" width="120" height="15" uuid="c785b8fb-ad63-442b-a296-6898b60f8383">
+					<reportElement x="101" y="268" width="110" height="15" uuid="c785b8fb-ad63-442b-a296-6898b60f8383">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
@@ -117,7 +117,7 @@
 					<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="18" y="284" width="60" height="20" uuid="747e91ba-347d-4581-9356-1214b298d268">
+					<reportElement x="29" y="284" width="60" height="20" uuid="747e91ba-347d-4581-9356-1214b298d268">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Right" verticalAlignment="Top">
@@ -126,7 +126,7 @@
 					<text><![CDATA[রক্তের গ্রুপ :]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="104" y="284" width="32" height="20" uuid="44457a03-01f3-40f9-aa22-dd00966ca3df">
+					<reportElement x="115" y="284" width="32" height="20" uuid="44457a03-01f3-40f9-aa22-dd00966ca3df">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Left" verticalAlignment="Top">
@@ -135,21 +135,21 @@
 					<text><![CDATA[,লিঙ্গ :]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="12" y="305" width="80" height="20" uuid="c1d2d5b8-9c81-4fe1-9b77-3474d183cfd3"/>
+					<reportElement x="22" y="305" width="80" height="20" uuid="c1d2d5b8-9c81-4fe1-9b77-3474d183cfd3"/>
 					<textElement textAlignment="Right" verticalAlignment="Top">
 						<font fontName="Kalpurush" size="12" isBold="true"/>
 					</textElement>
 					<text><![CDATA[জন্ম তারিখ :]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="79" y="287" width="23" height="15" uuid="6ae9f5ff-0c56-4d8d-9277-2aca25c0e856">
+					<reportElement x="90" y="287" width="23" height="15" uuid="6ae9f5ff-0c56-4d8d-9277-2aca25c0e856">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$F{bloodGroupName}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="137" y="287" width="80" height="15" uuid="d1c1b5b0-f81a-4513-8711-f46915337bfb">
+					<reportElement x="148" y="287" width="70" height="15" uuid="d1c1b5b0-f81a-4513-8711-f46915337bfb">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -157,7 +157,9 @@
 					<textFieldExpression><![CDATA[$F{genderName}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="94" y="308" width="120" height="15" uuid="a264bfab-e205-479b-b3a0-4c3de067fe85"/>
+					<reportElement x="104" y="308" width="100" height="15" uuid="a264bfab-e205-479b-b3a0-4c3de067fe85">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
 					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$F{dob}]]></textFieldExpression>
 				</textField>
