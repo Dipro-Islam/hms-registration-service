@@ -164,7 +164,7 @@ public class PatientAccountController {
     }
 
     @PostMapping("/reset-password")
-    @PreAuthorize("hasAnyRole('system-admin')")
+    @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<PatientAccountDto>> resetPassword(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
             return responseFactory.updateResponse("reset password successful", patientAccountService
