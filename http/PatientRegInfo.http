@@ -290,3 +290,27 @@ Authorization: Bearer {{access_token}}
     }
   ]
 }
+
+
+### Search patientRegInfo for all list
+POST http://localhost:9014/api/v1/registration/patient-reg-info/search-with-account
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "idList":[
+    "92a6d934-df69-466d-b98f-36a8370b8466",
+    "78d54e59-6244-4b22-8203-6ac877db3df4",
+    "78529237-f98e-41e9-b066-a798b6ba03c7",
+    "83e69916-ea4f-456b-b062-3a917605ae94",
+    "ed1b1334-0056-4233-94f3-d834125bca5c",
+    "2345d2db-e662-4ef4-a1ba-1f6858420450",
+    "3b7b47db-ae4a-439e-ae8d-3083eb8376b4",
+    "b1717691-7154-47f2-a23d-8390202febbe",
+    "def18083-c9a3-456d-a450-5cf974069505",
+    "058734c3-f780-463e-929f-6e17a5843b51",
+    "357ee320-44bc-4e3b-8f39-16fc1a1028e2",
+    "545d45ea-9b13-488b-a858-da90997601e3",
+    "96a9347a-7f68-43f1-8abf-17a98c7c47cb"
+  ]
+}
