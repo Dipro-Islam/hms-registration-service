@@ -132,7 +132,7 @@ public class PatientAccountController {
     }
 
     @PostMapping("/update-password")
-    @PreAuthorize("hasAnyRole('system-admin')")
+    //@PreAuthorize("hasAnyRole('patient')")
     public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
             return responseFactory.updateResponse("update password successful", patientAccountService

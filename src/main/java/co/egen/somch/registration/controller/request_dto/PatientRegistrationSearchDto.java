@@ -17,6 +17,7 @@ import java.util.List;
 public class PatientRegistrationSearchDto {
 
   private String id;
+  private List<String> idList;
   private LocalDate startDate;
   private LocalDate endDate;
   private String patientRegId;

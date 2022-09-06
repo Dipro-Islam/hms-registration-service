@@ -103,7 +103,6 @@ Content-Type: application/json
 ### update password
 POST http://localhost:9009/registration-service/api/v1/registration/patient-account/update-password
 Content-Type: application/json
-Authorization: Bearer {{access_token}}
 
 {
   "mobile":"01914871421",
@@ -116,11 +115,10 @@ Authorization: Bearer {{access_token}}
 ### login with mobile after update password
 POST http://localhost:9009/registration-service/api/v1/registration/patient-account/login
 Content-Type: application/json
-Authorization: Bearer {{access_token}}
 
 {
-  "mobile":"01798111111",
-  "password":"234567",
+  "mobile":"01798098365",
+  "password":"123456",
   "osType":"IOS",
   "isExist": true
 }
