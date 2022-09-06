@@ -340,7 +340,7 @@ public class PatientAccountService {
         .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
         .where(qPatientRegInfo.patientAccountId.eq(responsePatientAccountDto.getId()))
         .fetch();
-    List<String> patientRegInfoIds = patientRegInfoList.stream()
+    List<String> patientIds = patientRegInfoList.stream()
         .map(patientRegInfo -> patientRegInfo.getId()).collect(Collectors.toList());
     Optional<PatientRegInfo> selfPatientRegInfo = patientRegInfoList.stream()
         .filter(patientRegInfo -> PatientRelationTypeEnum.SELF.equals(patientRegInfo.getPatientRelationTypeEnumKey())).findFirst();
@@ -349,7 +349,7 @@ public class PatientAccountService {
       responsePatientAccountDto.setDob(getStringFromDate(patientRegInfo.getDob(), YYYY_MM_DD));
       responsePatientAccountDto.setGenderName(patientRegInfo.getGenderName());
     });
-    responsePatientAccountDto.setPatientRegInfoId(patientRegInfoIds);
+    responsePatientAccountDto.setPatientRegInfoId(patientIds);
   }
 
   private void addPatientRegInfoIdsByMobileNoInPatientAccountDto(String mobile, PatientAccountDto responsePatientAccountDto) {
@@ -359,8 +359,8 @@ public class PatientAccountService {
         .from(qPatientRegInfo)
         .where(qPatientRegInfo.phoneNumber.eq(mobile))
         .fetch();
-    List<String> patientRegInfoIds = patientRegInfoList.stream()
+    List<String> patientIds = patientRegInfoList.stream()
         .map(patientRegInfo -> patientRegInfo.getId()).collect(Collectors.toList());
-    responsePatientAccountDto.setPatientRegInfoId(patientRegInfoIds);
+    responsePatientAccountDto.setPatientRegInfoId(patientIds);
   }
 }
