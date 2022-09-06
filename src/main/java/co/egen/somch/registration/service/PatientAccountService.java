@@ -341,7 +341,7 @@ public class PatientAccountService {
         .where(qPatientRegInfo.patientAccountId.eq(responsePatientAccountDto.getId()))
         .fetch();
     List<String> patientRegInfoIds = patientRegInfoList.stream()
-        .map(patientRegInfo -> patientRegInfo.getPatientRegId()).collect(Collectors.toList());
+        .map(patientRegInfo -> patientRegInfo.getId()).collect(Collectors.toList());
     Optional<PatientRegInfo> selfPatientRegInfo = patientRegInfoList.stream()
         .filter(patientRegInfo -> PatientRelationTypeEnum.SELF.equals(patientRegInfo.getPatientRelationTypeEnumKey())).findFirst();
     selfPatientRegInfo.ifPresent(patientRegInfo -> {
@@ -360,7 +360,7 @@ public class PatientAccountService {
         .where(qPatientRegInfo.phoneNumber.eq(mobile))
         .fetch();
     List<String> patientRegInfoIds = patientRegInfoList.stream()
-        .map(patientRegInfo -> patientRegInfo.getPatientRegId()).collect(Collectors.toList());
+        .map(patientRegInfo -> patientRegInfo.getId()).collect(Collectors.toList());
     responsePatientAccountDto.setPatientRegInfoId(patientRegInfoIds);
   }
 }
