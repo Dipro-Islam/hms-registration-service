@@ -1,11 +1,14 @@
 package co.egen.somch.registration.dto.report;
 
+import lombok.*;
+import lombok.experimental.Accessors;
 
-import lombok.Builder;
-import lombok.Data;
-
-@Data
+@Setter
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 @Builder
+@Accessors(chain = true)
 public class PatientRegInfoReportDto {
 	private String patientName;
 	private String patientRegId;

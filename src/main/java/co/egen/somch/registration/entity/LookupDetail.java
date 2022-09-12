@@ -11,8 +11,11 @@ import java.util.List;
 
 @Entity
 @Table(name = "reg_lookup_detail")
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Accessors(chain = true)
 public class LookupDetail extends Auditable {
 

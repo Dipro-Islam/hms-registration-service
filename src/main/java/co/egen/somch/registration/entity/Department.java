@@ -1,20 +1,19 @@
 package co.egen.somch.registration.entity;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
-import javax.validation.constraints.NotBlank;
 import java.util.List;
 
 @Entity
 @Table(name = "reg_department")
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @Accessors(chain = true)
 public class Department extends Auditable {
 
@@ -30,7 +29,7 @@ public class Department extends Auditable {
   @JoinColumn(name = "department_parent_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reg_department_department_parent_id"))
   private Department departmentParent;
 
-  @Column(name = "department_parent_id" , insertable = false, updatable = false)
+  @Column(name = "department_parent_id", insertable = false, updatable = false)
   private String departmentParentId;
 
   @Column(name = "report_header")

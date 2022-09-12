@@ -3,10 +3,7 @@ package co.egen.somch.registration.entity;
 import co.egen.somch.common.enums.registration_service.OSTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -18,11 +15,12 @@ import java.util.List;
 
 @Entity
 @Table(name = "reg_patient_account")
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
-@Accessors(chain = true)
 @Builder
+@Accessors(chain = true)
 public class PatientAccount extends Auditable {
 	@Id
 	@GeneratedValue(generator="uuid")
