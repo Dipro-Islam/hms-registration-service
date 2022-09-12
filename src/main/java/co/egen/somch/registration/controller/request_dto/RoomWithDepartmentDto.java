@@ -2,19 +2,17 @@ package co.egen.somch.registration.controller.request_dto;
 
 import co.egen.somch.common.dto.registration_service.DepartmentDto;
 import co.egen.somch.common.dto.registration_service.RoomDto;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 
 import java.util.List;
 
 
-@Data
-@Builder
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @Accessors(chain = true)
 public class RoomWithDepartmentDto extends RoomDto {
 

@@ -2,8 +2,7 @@ package co.egen.somch.registration.entity;
 
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
@@ -15,8 +14,11 @@ import javax.persistence.*;
 				@UniqueConstraint(name = "uk_reg_employee_resource_wise_access_employeeId_resourceId_resourceWiseAccessEnumKey",
 						columnNames = {"employeeId", "resourceId", "resourceWiseAccessEnumKey"})
 		})
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Accessors(chain = true)
 public class EmployeeResourceWiseAccess extends Auditable {
 

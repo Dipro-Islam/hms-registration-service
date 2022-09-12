@@ -1,18 +1,18 @@
 package co.egen.somch.registration.controller.request_dto;
 
 import co.egen.somch.common.enums.registration_service.LookupEnum;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
 import java.util.List;
 
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @Accessors(chain = true)
 public class AppointmentQueueDisplayRoomRequestSearchDto {
   

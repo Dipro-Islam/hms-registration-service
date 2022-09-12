@@ -4,9 +4,8 @@ import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 import org.springframework.format.annotation.DateTimeFormat;
 
@@ -16,12 +15,15 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Data
 @Table(name = "reg_patient_reg_info", uniqueConstraints = {
-  @UniqueConstraint(name = "uk_reg_patient_reg_info_patient_reg_id", columnNames = "patient_reg_id")
+        @UniqueConstraint(name = "uk_reg_patient_reg_info_patient_reg_id", columnNames = "patient_reg_id")
 })
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
+@Accessors(chain = true)
 public class PatientRegInfo extends Auditable {
 
   @Id
@@ -200,13 +202,13 @@ public class PatientRegInfo extends Auditable {
 
   @Column(name = "reject_reason")
   private String rejectReason;
-  
+
   @Column(name = "approve_reason")
   private String approveReason;
-  
+
   @Column(name = "privileged_patient_approved")
   private Boolean privilegedPatientApproved;
-  
+
   @Column(name = "isJhonDoe")
   private Boolean isJhonDoe;
 
@@ -216,8 +218,8 @@ public class PatientRegInfo extends Auditable {
 
   @Column(name = "patient_account_id", insertable = false, updatable = false)
   private String patientAccountId;
-  
-  @OneToMany(mappedBy = "patientRegInfo",fetch = FetchType.LAZY)
+
+  @OneToMany(mappedBy = "patientRegInfo", fetch = FetchType.LAZY)
   private List<PatientRegDoc> patientRegDocList;
 
   public PatientRegInfo(String id) {

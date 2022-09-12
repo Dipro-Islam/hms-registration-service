@@ -1,15 +1,15 @@
 package co.egen.somch.registration.controller.request_dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 
 import java.util.List;
 
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 @Accessors(chain = true)
 public class AppointmentQueueDisplayRoomRequestDto {
   private List<String> roomIdList;

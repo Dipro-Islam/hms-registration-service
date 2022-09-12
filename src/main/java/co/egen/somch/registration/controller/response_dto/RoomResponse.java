@@ -1,10 +1,14 @@
 package co.egen.somch.registration.controller.response_dto;
 
-import lombok.Builder;
-import lombok.Data;
+import lombok.*;
+import lombok.experimental.Accessors;
 
-@Data
+@Setter
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 @Builder
+@Accessors(chain = true)
 public class RoomResponse {
 
     private String roomId;

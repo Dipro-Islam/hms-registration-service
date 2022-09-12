@@ -1,8 +1,7 @@
 package co.egen.somch.registration.entity;
 
 
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
@@ -10,8 +9,11 @@ import javax.persistence.*;
 
 @Entity
 @Table(name = "reg_lookup_detail_relation")
-@Data
+@Setter
+@Getter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Accessors(chain = true)
 public class LookupDetailRelation extends Auditable {
 
