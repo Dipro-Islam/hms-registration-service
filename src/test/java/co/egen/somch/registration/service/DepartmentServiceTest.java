@@ -26,39 +26,39 @@ import static org.mockito.Mockito.*;
 @SpringBootTest
 @ActiveProfiles("local")
 public class DepartmentServiceTest {
-	
+
 	private DepartmentService departmentService;
-	
+
 	@Mock
 	private EntityManager entityManager;
-	
+
 	@Autowired
 	private DepartmentRepository departmentRepository;
 
-  @Autowired
-  private EntityValidationService entityValidationService;
-	
+	@Autowired
+	private EntityValidationService entityValidationService;
+
 	@Mock
 	private Department department;
-	
+
 	@Mock
 	private DepartmentDto departmentDto;
 	@Mock
 	private ModelMapper modelMapper;
 	@Mock
 	private CurrentEmployeeProvider currentEmployeeProvider;
-	
+
 	@BeforeEach
 	void setUp() {
 		MockitoAnnotations.openMocks(this);
 		departmentService = new DepartmentService(entityManager, departmentRepository, entityValidationService,modelMapper, currentEmployeeProvider);
 		//department = mock(Department.class);
 	}
-	
+
 	@Test
 	public void getAllDepartmentListTest(){
 		assertThat(departmentService.getAllDepartmentPage(null).getContent().get(0).getId(),
-		           is(equalTo("159ad85c-300e-4096-8b0f-546976190655")));
+				is(equalTo("159ad85c-300e-4096-8b0f-546976190655")));
 	}
 
 	@Test
@@ -67,7 +67,7 @@ public class DepartmentServiceTest {
 		DepartmentDto departmentDto2 = departmentService.getDepartmentById(Mockito.any());
 		assertThat(departmentDto2, is(equalTo(departmentDto)));
 	}
-	
+
 	@Test
 	public void shouldCallDeleteMethodOfProductRepository_whenDeleteProductIsCalled()  {
 		doNothing().when(departmentRepository).deleteById(Mockito.any());
@@ -75,7 +75,7 @@ public class DepartmentServiceTest {
 		departmentService.disableDepartment(Mockito.any());
 		verify(departmentRepository, times(1)).deleteById("5");
 	}
-	
+
 	@Test
 	public void shouldThrowNullPointerException_whenGetProductByIdIsCalledWithoutContext() throws Exception {
 		DepartmentDto departmentDtoDb = departmentService.getDepartmentById("159ad85c-300e-4096-8b0f-546976190655");
@@ -86,7 +86,7 @@ public class DepartmentServiceTest {
 		DepartmentDto savedDepartmentDto = departmentService.saveDepartment(departmentDto);
 		assertThat(savedDepartmentDto, is(equalTo(department)));
 	}
-	
+
 	@Test
 	public void shouldVerifyThatGetProductByIdIsCalled() throws Exception {
 		Mockito.doReturn(department).when(departmentService).getDepartmentById(Mockito.any());

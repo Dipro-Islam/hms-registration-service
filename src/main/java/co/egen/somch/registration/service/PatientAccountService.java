@@ -102,10 +102,28 @@ public class PatientAccountService {
     PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
     PatientAccountDto responsePatientAccountDto = getPatientAccountByEmailOrMobileAndPassword(patientAccountDto, patientAccountRequestDto);
     if (Objects.nonNull(responsePatientAccountDto)) {
-      addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
+
+      final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+      final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+      var patientRegInfoList = query
+              .from(qPatientRegInfo)
+              .where(qPatientRegInfo.phoneNumber.eq(responsePatientAccountDto.getMobile()))
+              .fetch();
+      List<String> patientRegInfoIdList = patientRegInfoList.stream()
+              .map(patientRegInfo -> patientRegInfo.getId()).collect(Collectors.toList());
+
+      Optional<PatientRegInfo> selfPatientRegInfo = patientRegInfoList.stream()
+              .filter(patientRegInfo -> PatientRelationTypeEnum.SELF.equals(patientRegInfo.getPatientRelationTypeEnumKey())).findFirst();
+      selfPatientRegInfo.ifPresent(patientRegInfo -> {
+        responsePatientAccountDto.setPatientName(patientRegInfo.getPatientName());
+        responsePatientAccountDto.setDob(getStringFromDate(patientRegInfo.getDob(), YYYY_MM_DD));
+        responsePatientAccountDto.setGenderName(patientRegInfo.getGenderName());
+      });
+      responsePatientAccountDto.setPatientRegInfoId(patientRegInfoIdList);
     }
     return responsePatientAccountDto;
   }
+
 
   public Boolean isPatientAccount(PatientAccountDto patientAccountDto) {
     PatientAccount patientAccount = getPatientAccountBySearchParam(patientAccountDto);
