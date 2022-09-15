@@ -107,7 +107,7 @@ public class PatientRegInfoService {
     //todo: need to throw the proper exception instead of NotFoundException
     if(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey() == PatientRelationTypeEnum.SELF
       && checkSelfPatientRelationTypeExist(patientRegInfoDto)){
-        throw new NotFoundException("Relation type Self can not be more the once.");
+        throw new NotFoundException("Can not have more than one self");
     }
 
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
