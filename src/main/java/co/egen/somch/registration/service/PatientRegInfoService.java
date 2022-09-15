@@ -103,6 +103,13 @@ public class PatientRegInfoService {
 
   @Transactional
   public PatientRegInfoDto updateRegistration(String id, PatientRegInfoDto patientRegInfoDto) {
+
+    //todo: need to throw the proper exception instead of NotFoundException
+    if(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey() == PatientRelationTypeEnum.SELF
+      && checkSelfPatientRelationTypeExist(patientRegInfoDto)){
+        throw new NotFoundException("Can not have more than one self");
+    }
+
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
     PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
     newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
@@ -133,6 +140,25 @@ public class PatientRegInfoService {
     var t3 = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
     t3.setPatientRegDocDtoList(patientRegDocDtoList);
     return t3;
+  }
+
+  private boolean checkSelfPatientRelationTypeExist(PatientRegInfoDto patientRegInfoDto) {
+
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+    var patientRegInfoList = query.from(qPatientRegInfo)
+      .where(
+        qPatientRegInfo.phoneNumber.eq(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())
+          .and(qPatientRegInfo.patientRelationTypeEnumKey.eq(PatientRelationTypeEnum.SELF))
+          .and(
+            qPatientRegInfo.patientRegId.ne(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRegId())
+          )
+      ).fetch();
+
+    if (!CollectionUtils.isEmpty(patientRegInfoList)) {
+      return true;
+    }
+    return false;
   }
 
   @Transactional
