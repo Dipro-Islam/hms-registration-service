@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="patient_card_ledger_bn" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="40" rightMargin="20" topMargin="40" bottomMargin="20" whenResourceMissingType="Error" uuid="b64cf1dc-2ae7-4f86-baaf-308b3b46e644">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="patient_card_ledger_bn" pageWidth="490" pageHeight="690" whenNoDataType="AllSectionsNoDetail" columnWidth="470" leftMargin="10" rightMargin="10" topMargin="0" bottomMargin="10" whenResourceMissingType="Error" isIgnorePagination="true" uuid="b64cf1dc-2ae7-4f86-baaf-308b3b46e644">
 	<property name="ireport.zoom" value="2.5937424601000614"/>
 	<property name="ireport.x" value="61"/>
 	<property name="ireport.y" value="0"/>
@@ -24,19 +24,16 @@
 	<field name="bloodGroupName" class="java.lang.String"/>
 	<field name="genderName" class="java.lang.String"/>
 	<field name="dob" class="java.lang.String"/>
-	<background>
-		<band height="270"/>
-	</background>
 	<title>
 		<band splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 		</band>
 	</title>
 	<detail>
-		<band height="500">
+		<band height="400">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<frame>
-				<reportElement positionType="Float" x="10" y="24" width="515" height="366" uuid="0cea4ee6-802c-46b4-b8f4-dc7984bdd2aa">
+				<reportElement positionType="Float" x="10" y="24" width="450" height="366" uuid="0cea4ee6-802c-46b4-b8f4-dc7984bdd2aa">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -301,37 +298,4 @@
 			</frame>
 		</band>
 	</detail>
-	<pageFooter>
-		<band height="44">
-			<line>
-				<reportElement x="1" y="31" width="531" height="1" uuid="7cb60d31-2e4a-4dae-b82c-d54fbb18525a"/>
-			</line>
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="FixRelativeToBottom" x="0" y="31" width="239" height="13" isRemoveLineWhenBlank="true" uuid="09d69e2a-5cb4-4fe3-9ae5-2508e943383f"/>
-				<textElement verticalAlignment="Top">
-					<font fontName="SansSerif" size="10" isItalic="false"/>
-				</textElement>
-				<textFieldExpression><![CDATA[" Printing Date & Time : "+new SimpleDateFormat("dd/MM/yyyy hh:mm a").format(new Date())]]></textFieldExpression>
-			</textField>
-			<textField evaluationTime="Master" isBlankWhenNull="true">
-				<reportElement positionType="FixRelativeToBottom" x="239" y="31" width="82" height="13" uuid="c07147d7-faa2-495a-86c7-8459bad3338d">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Top">
-					<font fontName="SansSerif" size="10"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Page No. "+$V{MASTER_CURRENT_PAGE}+" of "+$V{MASTER_TOTAL_PAGES}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement positionType="FixRelativeToBottom" x="389" y="31" width="144" height="13" uuid="2ff0d0ac-b0b6-4f0a-8a1e-559038349e4f"/>
-				<textElement>
-					<font fontName="SansSerif" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Powered by eGeneration]]></text>
-			</staticText>
-		</band>
-	</pageFooter>
 </jasperReport>
