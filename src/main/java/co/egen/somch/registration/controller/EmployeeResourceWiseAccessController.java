@@ -6,10 +6,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
-import co.egen.somch.registration.dto.projection.EmployeeBranchProjection;
-import co.egen.somch.registration.dto.projection.EmployeeDepartmentProjection;
-import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
-import co.egen.somch.registration.dto.projection.EmployeeWiseEmployeeProjection;
+import co.egen.somch.registration.dto.projection.*;
 import co.egen.somch.registration.service.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -32,6 +29,7 @@ public class EmployeeResourceWiseAccessController {
 	private final EmployeeResourceWiseAccessServiceForDepartment employeeResourceWiseAccessServiceForDepartment;
 	private final EmployeeResourceWiseAccessServiceForRoom employeeResourceWiseAccessServiceForRoom;
 	private final EmployeeResourceWiseAccessServiceForEmployee employeeResourceWiseAccessServiceForEmployee;
+	private final EmployeeResourceWiseAccessServiceForStore employeeResourceWiseAccessServiceForStore;
 	private final ApiResponseEntityFactory responseFactory;
 
 	@PostMapping()
@@ -184,5 +182,32 @@ public class EmployeeResourceWiseAccessController {
 		}
 	}
 
+	@PostMapping("/storeListByCurrentEmployee")
+	@PreAuthorize("permitAll")
+	public ResponseEntity<ApiResponse<List<EmployeeStoreProjection>>> storeListByCurrentEmployee(
+					@RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
+		try {
+			return responseFactory.getResponse(
+							employeeResourceWiseAccessServiceForStore.storeListByCurrentEmployee(resourceWiseAccessEnumList));
+		} catch (Exception e) {
+			e.printStackTrace();
+			log.error("Error in searchStore {}", e.getMessage());
+			return responseFactory.errorResponse("Error");
+		}
+	}
 
+	@PostMapping("/employee-wise-store")
+	@PreAuthorize("permitAll")
+	public ResponseEntity<ApiResponse<Page<EmployeeStoreProjection>>> getEmployeeWiseStore(
+					@RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto
+	) {
+		try {
+			return responseFactory.getResponse(
+							employeeResourceWiseAccessServiceForStore.getEmployeeWiseStore(employeeResourceWiseAccessSearchDto));
+		} catch (Exception e) {
+			e.printStackTrace();
+			log.error("Error in searchStore {}", e.getMessage());
+			return responseFactory.errorResponse("Error");
+		}
+	}
 }
