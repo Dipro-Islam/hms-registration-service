@@ -81,3 +81,29 @@ Authorization: Bearer {{access_token}}
 
 ["AUTHORITY_TRANSFER_STORE_REQUISITION_APPROVAL"]
 ###
+
+
+
+
+###
+POST http://localhost:9014/api/v1/registration/employee-resource-wise-access
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "employeeId": "d88373cf-383f-46cc-8d08-5471b7f8a062",
+  "resourceId": "1",
+  "resourceEnumKey": "STORE",
+  "resourceEnumValue": "store",
+  "resourceWiseAccessEnumKey": "REQUISITION_AUTHORITY_ON_BEHALF_OF",
+  "resourceWiseAccessEnumValue": "REQUISITION_AUTHORITY_ON_BEHALF_OF"
+}
+
+###
+POST http://localhost:9014/api/v1/registration/employee-resource-wise-access/employee-wise-store
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "employeeId": "d88373cf-383f-46cc-8d08-5471b7f8a062"
+}
