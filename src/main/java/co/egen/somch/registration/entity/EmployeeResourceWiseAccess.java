@@ -40,4 +40,6 @@ public class EmployeeResourceWiseAccess extends Auditable {
 
 	private String resourceWiseAccessEnumValue;
 
+	private Boolean isDefault;
+
 }

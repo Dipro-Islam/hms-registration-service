@@ -33,6 +33,7 @@ public class EmployeeResourceWiseAccessSearchDto {
 	private List<ResourceWiseAccessEnum> resourceWiseAccessEnumKeyList;
 
 	private String resourceWiseAccessEnumValue;
+	private Boolean isDefault;
 	
 	private Integer page;
 	private Integer size = 10;
