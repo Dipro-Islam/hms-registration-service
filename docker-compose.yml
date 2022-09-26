@@ -1,10 +1,23 @@
 version: "3"
 
 services:
-  registration-service-1:
+  registration-service-dev-1:
     image: shaiful365/registration-service-0.0.1
-    container_name: registration-service-1
+    container_name: registration-service-dev-1
+    profiles:
+      - "dev"
+    ports :
+      - '9014:9014'
+    environment:
+      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=dev"
+
+
+  registration-service-qa-1:
+    image: shaiful365/registration-service-0.0.1
+    container_name: registration-service-qa-1
     ports :
       - '9014:9014'
 
-# sudo docker-compose -f docker-compose.yml up -d
+# sudo docker-compose -f docker-compose.yml --profile dev up -d
+# sudo docker-compose -f docker-compose.yml --profile qa up -d
+
