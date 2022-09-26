@@ -24,14 +24,14 @@ public class RoleApiInfo {
     private String id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "role")
+    @JoinColumn(name = "roleId")
     private Role role;
 
     @Column(name = "roleId", insertable = false, updatable = false)
     private String roleId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "role")
+    @JoinColumn(name = "apiInfoId")
     private ApiInfo apiInfo;
 
     @Column(name = "apiInfoId", insertable = false, updatable = false)
