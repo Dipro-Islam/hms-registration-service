@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="patient_card_ledger_bn" pageWidth="490" pageHeight="690" whenNoDataType="AllSectionsNoDetail" columnWidth="470" leftMargin="10" rightMargin="10" topMargin="0" bottomMargin="10" whenResourceMissingType="Error" isIgnorePagination="true" uuid="b64cf1dc-2ae7-4f86-baaf-308b3b46e644">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="patient_card_ledger_bn" pageWidth="688" pageHeight="972" whenNoDataType="AllSectionsNoDetail" columnWidth="668" leftMargin="10" rightMargin="10" topMargin="0" bottomMargin="10" whenResourceMissingType="Error" isIgnorePagination="true" uuid="b64cf1dc-2ae7-4f86-baaf-308b3b46e644">
 	<property name="ireport.zoom" value="2.5937424601000614"/>
 	<property name="ireport.x" value="61"/>
 	<property name="ireport.y" value="0"/>
@@ -30,21 +30,13 @@
 		</band>
 	</title>
 	<detail>
-		<band height="400">
+		<band height="680">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<frame>
-				<reportElement positionType="Float" x="10" y="24" width="450" height="366" uuid="0cea4ee6-802c-46b4-b8f4-dc7984bdd2aa">
+				<reportElement positionType="Float" x="115" y="160" width="450" height="366" uuid="0cea4ee6-802c-46b4-b8f4-dc7984bdd2aa">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<componentElement>
-					<reportElement positionType="Float" x="60" y="178" width="109" height="30" uuid="5f635a6e-eb7d-42e7-8dae-59e3e750a5a8">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" moduleWidth="1.0" textPosition="none" quietZone="1.0" verticalQuietZone="1.0">
-						<jr:codeExpression><![CDATA[$F{patientRegId}]]></jr:codeExpression>
-					</jr:Code128>
-				</componentElement>
 				<image hAlign="Center" vAlign="Middle">
 					<reportElement x="378" y="343" width="40" height="15" uuid="021f683f-86b9-4cbe-9345-e36a0d82880e">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -85,16 +77,6 @@
 					</textElement>
 					<text><![CDATA[রোগীর আইডি কার্ড]]></text>
 				</staticText>
-				<textField>
-					<reportElement x="17" y="207" width="200" height="20" uuid="8c967b3c-44fb-47de-92fe-aa80bfdebad1">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Center" verticalAlignment="Top">
-						<font fontName="Kalpurush" size="12"/>
-					</textElement>
-					<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
-				</textField>
 				<staticText>
 					<reportElement x="18" y="264" width="80" height="20" uuid="59223848-ad36-4d86-9786-baed2303247c">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -219,7 +201,7 @@
 					<textFieldExpression><![CDATA[$P{issueDate}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement x="1" y="232" width="219" height="30" uuid="60044e11-a63d-4519-9354-306a80427881">
+					<reportElement x="1" y="227" width="219" height="30" uuid="60044e11-a63d-4519-9354-306a80427881">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b34dbee4-5488-47e2-8c58-1955bb8d5925"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -295,6 +277,15 @@
 					</reportElement>
 					<imageExpression><![CDATA[$P{patientImage}]]></imageExpression>
 				</image>
+				<componentElement>
+					<reportElement x="67" y="183" width="100" height="37" uuid="7faf437d-2f7c-4f1a-a886-6ab5234467e6">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" moduleWidth="1.0">
+						<jr:codeExpression><![CDATA[$F{patientRegId}]]></jr:codeExpression>
+					</jr:Code128>
+				</componentElement>
 			</frame>
 		</band>
 	</detail>
