@@ -3,10 +3,7 @@ package co.egen.somch.registration.entity;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
-
 import javax.persistence.*;
-import java.util.List;
-
 
 @Entity
 @Table(name = "reg_role_api_info")
@@ -16,7 +13,7 @@ import java.util.List;
 @AllArgsConstructor
 @Builder
 @Accessors(chain = true)
-public class RoleApiInfo {
+public class RoleApiInfo extends Auditable {
 
     @Id
     @GeneratedValue(generator = "uuid")
@@ -24,7 +21,7 @@ public class RoleApiInfo {
     private String id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "roleId")
+    @JoinColumn(name = "roleName")
     private Role role;
 
     @Column(name = "roleId", insertable = false, updatable = false)

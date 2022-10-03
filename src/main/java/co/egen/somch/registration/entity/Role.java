@@ -16,7 +16,7 @@ import java.util.List;
 @AllArgsConstructor
 @Builder
 @Accessors(chain = true)
-public class Role  {
+public class Role  extends Auditable {
 
     @Id
     @GeneratedValue(generator = "uuid")
@@ -27,5 +27,8 @@ public class Role  {
 
     @OneToMany(mappedBy = "role", fetch = FetchType.LAZY)
     private List<RoleApiInfo> roleApiInfoList;
+
+    @Column(name = "uiComponentAclMetaDtoForRoleJson")
+    private String uiComponentAclMetaDtoForRoleJson;  // { version: 'v1',uiComponentAclDtoIdList: ['1','4','4-1']}
 
 }

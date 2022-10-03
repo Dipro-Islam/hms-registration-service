@@ -15,9 +15,11 @@ public class UiComponentAclDto {
 
     private String id;
     private String name;
-    private UiComponentAclTypeEnum UiComponentAclTypeEnum;
+    private UiComponentAclTypeEnum type;
     private Integer level;
     private String parentRefId;
     private List<UiComponentAclDto> uiComponentAclDtoList;
+    private Boolean expanded;
+    private Boolean selected;
 
 }

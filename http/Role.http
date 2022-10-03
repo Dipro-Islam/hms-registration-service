@@ -1,0 +1,36 @@
+
+###
+POST http://localhost:9009/api/v1/registration/role
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "doctor",
+  "uiComponentAclMetaDtoForRoleJson": "[]"
+}
+
+###
+
+###
+PUT http://localhost:9009/api/v1/registration/role/0c87186a-23a9-4f7f-8d93-06cc1c123eb0
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "id": "0c87186a-23a9-4f7f-8d93-06cc1c123eb0",
+  "name": "finance officer l1",
+  "uiComponentAclMetaDtoForRoleJson": "[1]"
+}
+
+###
+POST http://localhost:9009/api/v1/registration/role/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "idList": ["ed43b8ad-a424-4707-85e7-c600075277fe"],
+  "page": 0,
+  "size": 100
+}
+
+###

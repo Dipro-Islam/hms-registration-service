@@ -16,7 +16,7 @@ import java.util.List;
 @AllArgsConstructor
 @Builder
 @Accessors(chain = true)
-public class ApiInfo  {
+public class ApiInfo  extends Auditable {
 
     @Id
     @GeneratedValue(generator = "uuid")

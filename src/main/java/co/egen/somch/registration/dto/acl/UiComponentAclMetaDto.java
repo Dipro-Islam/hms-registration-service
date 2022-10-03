@@ -14,6 +14,6 @@ import java.util.List;
 public class UiComponentAclMetaDto {
 
     private String version;
-    private List<UiComponentAclDto> uiComponentAclList;
+    private List<UiComponentAclDto> uiComponentAclDtoList;
 
 }

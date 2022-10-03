@@ -1,0 +1,86 @@
+package co.egen.somch.registration.controller;
+
+import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.controller.request_dto.RoleSearchDto;
+import co.egen.somch.registration.dto.acl.RoleDto;
+import co.egen.somch.registration.service.RoleService;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+import javax.validation.Valid;
+
+@RestController
+@RequestMapping(path = "/role")
+@Slf4j
+@AllArgsConstructor
+public class RoleController {
+
+  private final ApiResponseEntityFactory responseFactory;
+  private final RoleService roleService;
+
+  @PostMapping()
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<RoleDto>> save(@Valid @RequestBody RoleDto roleDto) {
+    try {
+      return responseFactory.saveResponse(
+        "role save success", roleService.saveRole(roleDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in role {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PutMapping("/{id}")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<RoleDto>> update(
+    @PathVariable("id") String id,  @Valid @RequestBody RoleDto roleDto) {
+    try {
+      return responseFactory.updateResponse("updated successfully", roleService.updateRole(id, roleDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in role {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @DeleteMapping("/{id}")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+    try {
+      roleService.disableRole(id);
+      return responseFactory.deleteResponse();
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      log.error("Error in role {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PostMapping("/search")
+  @PreAuthorize("hasAnyRole('system-admin')")
+  public ResponseEntity<ApiResponse<Page<RoleDto>>> searchRole(
+    @RequestBody RoleSearchDto roleSearchDto) {
+    try {
+        return responseFactory.getResponse(roleService.searchRole(roleSearchDto));
+    } catch (Exception e) {
+      log.error("Error in searchRole {}", e.getMessage());
+      e.printStackTrace();
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+}

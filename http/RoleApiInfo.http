@@ -1,0 +1,12 @@
+
+###
+POST http://localhost:9014/api/v1/registration/room-employee/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "page": 0,
+  "size": 100
+}
+
+###
