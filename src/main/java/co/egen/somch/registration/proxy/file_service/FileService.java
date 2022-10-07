@@ -4,7 +4,6 @@ package co.egen.somch.registration.proxy.file_service;
 import co.egen.somch.common.dto.file_service.FileInfoDto;
 import co.egen.somch.common.dto.file_service.FileInfoRequestDto;
 import co.egen.somch.common.model.ApiResponse;
-import co.egen.somch.registration.proxy.authorization_service.AuthorizationServiceProxy;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +17,6 @@ import org.springframework.web.multipart.MultipartFile;
 @RequiredArgsConstructor
 public class FileService {
 	
-	private final AuthorizationServiceProxy authorizationServiceProxy;
 	private final FileServiceProxy fileServiceProxy;
 	
 	public ResponseEntity<ApiResponse<FileInfoDto>> fileUpload(MultipartFile file, String fileCategoryEnumKey) {

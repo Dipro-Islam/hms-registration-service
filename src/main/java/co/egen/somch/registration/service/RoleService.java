@@ -1,32 +1,24 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.RoleSearchDto;
 import co.egen.somch.registration.dto.acl.RoleDto;
-import co.egen.somch.registration.entity.Role;
 import co.egen.somch.registration.entity.QRole;
+import co.egen.somch.registration.entity.Role;
 import co.egen.somch.registration.repository.RoleRepository;
-import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.RolePredicateService;
 import co.egen.somch.registration.service.transform.RoleTransformService;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+
 import javax.persistence.EntityManager;
-import java.util.Comparator;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import java.util.stream.StreamSupport;
 
 @Service
 @Slf4j
@@ -35,10 +27,7 @@ public class RoleService {
 
   private final EntityManager entityManager;
   private final RoleRepository roleRepository;
-  private final EntityValidationService entityValidationService;
-  private final ModelMapper modelMapper2;
-  private final CurrentEmployeeProvider currentEmployeeProvider;
-  private final ObjectMapper objectMapper;
+
   public RoleDto saveRole(RoleDto roleDto) {
     Role role = RoleTransformService.toRole(roleDto);
     Role savedRole = roleRepository.save(role);

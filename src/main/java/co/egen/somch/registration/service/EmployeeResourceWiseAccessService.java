@@ -1,7 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security.CurrentEmployeeProvider;
 import co.egen.somch.registration.entity.EmployeeResourceWiseAccess;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.registration.repository.EmployeeResourceWiseAccessRepository;

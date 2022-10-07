@@ -1,9 +1,8 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.DepartmentDto;
-import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.QDepartment;
@@ -15,13 +14,11 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
-import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.Comparator;
-import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -38,8 +35,6 @@ public class DepartmentService {
     private final EntityManager entityManager;
     private final DepartmentRepository departmentRepository;
     private final EntityValidationService entityValidationService;
-    private final ModelMapper modelMapper2;
-    private final CurrentEmployeeProvider currentEmployeeProvider;
 
     public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
         System.out.println(departmentDto);

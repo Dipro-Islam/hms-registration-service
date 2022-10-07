@@ -1,7 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security.CurrentEmployeeProvider;
 import co.egen.somch.registration.entity.DepartmentRoom;
 import co.egen.somch.registration.dto.projection.*;
 import co.egen.somch.registration.entity.*;
@@ -26,7 +26,7 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
 
 
 	public Page<EmployeeDepartmentProjection> getDepartmentListByCurrentEmployee(){
-		return searchEmployeeDepartmentProjectionPage(List.of(currentEmployeeProvider.getCurrentEmployee().getUsername()),List.of());
+		return searchEmployeeDepartmentProjectionPage(List.of(currentEmployeeProvider.getCurrentEmployee().getId()),List.of());
 	}
 
 	public Page<EmployeeDepartmentProjection> searchEmployeeDepartmentProjectionPage(List<String> employeeIdList, List<String> departmentIdList){
@@ -55,7 +55,7 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
 
 	public List<EmployeeDepartmentProjection> departmentListByCurrentEmployee(){
 		//Predicate predicate = departmentSearch(departmentSearchDto);
-		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getUserId();
+		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getId();
 		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
 		final QEmployee qEmployee = QEmployee.employee;
 		final QDepartment qDepartment = QDepartment.department;

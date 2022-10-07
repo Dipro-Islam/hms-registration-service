@@ -1,15 +1,11 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.DepartmentRoomDto;
-import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.DepartmentRoomSearchDto;
 import co.egen.somch.registration.dto.projection.DepartmentRoomProjection;
-import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
 import co.egen.somch.registration.dto.projection.QDepartmentRoomProjection;
-import co.egen.somch.registration.dto.projection.QEmployeeRoomProjection;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.DepartmentRoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
@@ -29,7 +25,6 @@ import org.springframework.util.CollectionUtils;
 import javax.persistence.EntityManager;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -39,7 +34,6 @@ import java.util.stream.Collectors;
 public class DepartmentRoomService {
 
   private final EntityManager entityManager;
-  private final CurrentEmployeeProvider currentEmployeeProvider;
   private final EmployeeResourceWiseAccessService employeeResourceWiseAccessService;
   private final EmployeeResourceWiseAccessServiceForRoom employeeResourceWiseAccessServiceForRoom;
   private final DepartmentRoomRepository departmentRoomRepository;

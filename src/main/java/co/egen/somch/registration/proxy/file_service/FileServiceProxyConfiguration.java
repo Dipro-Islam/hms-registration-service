@@ -1,6 +1,6 @@
 package co.egen.somch.registration.proxy.file_service;
 
-import co.egen.somch.common.interceptor.AuthInterceptor;
+import co.egen.somch.common.feign.FeignOauthInterceptor;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import feign.codec.Decoder;
@@ -21,8 +21,8 @@ import org.springframework.web.client.RestTemplate;
 public class FileServiceProxyConfiguration {
 	
 	@Bean
-	AuthInterceptor authFeign() {
-		return new AuthInterceptor();
+	FeignOauthInterceptor authFeign() {
+		return new FeignOauthInterceptor();
 	}
 	
 	@Bean

@@ -1,7 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security.CurrentEmployeeProvider;
 import co.egen.somch.registration.entity.DepartmentRoom;
 import co.egen.somch.registration.dto.projection.*;
 import co.egen.somch.registration.entity.*;
@@ -26,7 +26,7 @@ public class EmployeeResourceWiseAccessServiceForBranch {
 
 
 	public Page<EmployeeBranchProjection> branchListByCurrentEmployee(){
-		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getUserId();
+		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getId();
 		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
 		final QEmployee qEmployee = QEmployee.employee;
 		final QBranch qBranch = QBranch.branch;

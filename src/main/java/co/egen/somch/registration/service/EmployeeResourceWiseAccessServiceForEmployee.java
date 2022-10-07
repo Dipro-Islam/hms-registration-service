@@ -2,14 +2,13 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
-import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
 import co.egen.somch.registration.dto.projection.EmployeeWiseEmployeeProjection;
-import co.egen.somch.registration.dto.projection.QEmployeeRoomProjection;
 import co.egen.somch.registration.dto.projection.QEmployeeWiseEmployeeProjection;
-import co.egen.somch.registration.entity.*;
-import co.egen.somch.registration.repository.EmployeeResourceWiseAccessRepository;
+import co.egen.somch.registration.entity.DepartmentRoom;
+import co.egen.somch.registration.entity.QEmployee;
+import co.egen.somch.registration.entity.QEmployeeResourceWiseAccess;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -29,7 +28,7 @@ public class EmployeeResourceWiseAccessServiceForEmployee {
 	private final EntityManager entityManager;
 
 	public List<EmployeeWiseEmployeeProjection> employeeListByCurrentEmployee(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList){
-		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getUserId();
+		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getId();
 		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
 		QEmployee emp1 = new QEmployee("emp1");
 		QEmployee empResource2 = new QEmployee("empResource2");

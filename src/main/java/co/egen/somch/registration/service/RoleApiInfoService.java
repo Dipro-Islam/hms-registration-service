@@ -1,7 +1,6 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.RoleApiInfoSearchDto;
 import co.egen.somch.registration.dto.acl.RoleApiInfoDto;
 import co.egen.somch.registration.entity.QRoleApiInfo;

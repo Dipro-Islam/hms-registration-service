@@ -4,7 +4,6 @@ import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
 import co.egen.somch.registration.configuration.OtpConfiguration;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.PatientAccount;
@@ -44,7 +43,6 @@ public class PatientAccountService {
   private final EntityManager entityManager;
   private final PasswordEncoder passwordEncoder;
   private final Pattern pattern = Pattern.compile("^(?:\\+88)?(01[3-9]\\d{8})");
-  private final CurrentEmployeeProvider currentEmployeeProvider;
   private final SmsService smsService;
   private final OtpConfiguration otpConfiguration;
 

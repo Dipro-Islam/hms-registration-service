@@ -2,7 +2,7 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
-import co.egen.somch.common.service.CurrentEmployeeProvider;
+import co.egen.somch.common.security.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.registration.dto.projection.EmployeeStoreProjection;
 import co.egen.somch.registration.dto.projection.QEmployeeStoreProjection;
@@ -36,7 +36,7 @@ public class EmployeeResourceWiseAccessServiceForStore {
 
 	public List<EmployeeStoreProjection> storeListByCurrentEmployee(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList){
 
-		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getUserId();
+		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getId();
 		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
 		final QEmployee qEmployee = QEmployee.employee;
 
