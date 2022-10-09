@@ -3,6 +3,7 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.exception.UnknownException;
 import co.egen.somch.registration.service.TestService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -35,7 +36,9 @@ public class TestController {
 
     @PostMapping("/test1")
     public ResponseEntity<ApiResponse<String>> test1() {
-        return responseFactory.getResponse("success");
+
+        throw new UnknownException();
+        //return responseFactory.getResponse("success");
     }
 
     /*@GetMapping("/test2/{id}")
