@@ -394,6 +394,10 @@ public class Employee extends Auditable {
     private String docLicenceNo;
 
     */
-  
-  
+
+  @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
+  private List<EmployeeRole> employeeRoleList;
+
+
+
 }

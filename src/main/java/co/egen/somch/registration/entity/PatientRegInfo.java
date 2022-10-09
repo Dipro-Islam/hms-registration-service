@@ -66,7 +66,7 @@ public class PatientRegInfo extends Auditable {
   private String maritalStatusName;//lookup detail
 
   @Column(name = "govt_id_type", length = 120)
-  private String govtIdType; //todo need to change to enum
+  private String govtIdType;
 
   @Column(name = "patient_Type_Enum_Key", nullable = false)
   @Enumerated(EnumType.STRING)

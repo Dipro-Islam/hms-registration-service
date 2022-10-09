@@ -2,7 +2,7 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
-import co.egen.somch.common.security.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.registration.dto.projection.EmployeeStoreProjection;
 import co.egen.somch.registration.dto.projection.QEmployeeStoreProjection;

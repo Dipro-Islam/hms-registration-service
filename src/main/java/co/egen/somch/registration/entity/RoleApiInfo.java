@@ -21,7 +21,7 @@ public class RoleApiInfo extends Auditable {
     private String id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "roleName")
+    @JoinColumn(name = "roleId")
     private Role role;
 
     @Column(name = "roleId", insertable = false, updatable = false)

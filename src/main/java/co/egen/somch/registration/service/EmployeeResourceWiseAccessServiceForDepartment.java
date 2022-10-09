@@ -1,7 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
-import co.egen.somch.common.security.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.registration.entity.DepartmentRoom;
 import co.egen.somch.registration.dto.projection.*;
 import co.egen.somch.registration.entity.*;

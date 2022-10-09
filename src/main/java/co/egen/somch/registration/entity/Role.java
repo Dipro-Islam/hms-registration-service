@@ -9,7 +9,9 @@ import java.util.List;
 
 
 @Entity
-@Table(name = "reg_role")
+@Table(name = "reg_role", uniqueConstraints = {
+  @UniqueConstraint(name = "uk_roleh_name", columnNames = "name")
+})
 @Setter
 @Getter
 @NoArgsConstructor

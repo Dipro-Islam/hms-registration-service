@@ -136,7 +136,7 @@ public class PatientRegInfoController {
   }
   
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
+  @PreAuthorize("hasAnyRole('system-admin','employee')  ")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistration(
       @RequestBody PatientRegistrationSearchDto searchDto) {
     try {

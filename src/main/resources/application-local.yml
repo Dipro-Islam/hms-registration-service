@@ -7,6 +7,12 @@ eureka:
     instance-id: ${spring.application.name}:${server.port}
 
 
+security:
+  oauth2:
+    resource:
+      jwk:
+        key-set-uri: http://localhost:9009/api/v1/authentication/oauth2/jwk
+
 spring:
   datasource:
     hikari:

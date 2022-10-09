@@ -2,7 +2,6 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.DepartmentDto;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.common.security.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.QDepartment;
@@ -13,7 +12,6 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 

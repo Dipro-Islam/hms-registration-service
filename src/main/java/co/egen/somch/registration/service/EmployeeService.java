@@ -41,8 +41,6 @@ public class EmployeeService {
 
     public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
         var employee = new Employee();
-
-        //todo camelcase convention missing
         Optional<Employee> duplicateCheck = employeeRepository.findByUsername(employeeDto.getUsername());
         if (duplicateCheck.isPresent()) {
             throw new NotFoundException(String.format("User name already exist!"));
@@ -51,8 +49,6 @@ public class EmployeeService {
         employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
 
         Employee employeeDb = employeeRepository.save(employee);
-
-        // todo: need to set the employee id to keyclock security
         var employeeDtoReturn = new EmployeeDto();
         BeanUtils.copyProperties(employeeDb, employeeDtoReturn);
         return employeeDtoReturn;

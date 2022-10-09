@@ -1,14 +1,13 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.DepartmentDto;
-import co.egen.somch.common.security.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.repository.DepartmentRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -42,7 +41,7 @@ public class DepartmentServiceMockTest {
 	
 	@BeforeEach
 	void setUp() {
-		MockitoAnnotations.openMocks(this);
+		//MockitoAnnotations.openMocks(this);
 		//departmentRepository = mock(DepartmentRepository.class);
 		departmentService =  new DepartmentService(entityManager, departmentRepository, entityValidationService);
 	}

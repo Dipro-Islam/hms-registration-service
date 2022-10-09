@@ -7,10 +7,7 @@ import co.egen.somch.registration.service.TestService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -35,15 +32,16 @@ public class TestController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
-    /*@GetMapping("/test2/{v}")
-    public ResponseEntity<ApiResponse<List<DepartmentDto>>> test2(@PathVariable Integer v) {
-        return responseFactory.getResponse(testService.getDepartmentTest2(v));
-    }*/
-    
-    @GetMapping("/test3/{v}")
-    public ResponseEntity<ApiResponse<List<Object>>> test3(@PathVariable Integer v) {
-        return responseFactory.getResponse(testService.getEmployeeDepartmentTest3(v));
+
+    @PostMapping("/test1")
+    public ResponseEntity<ApiResponse<String>> test1() {
+        return responseFactory.getResponse("success");
     }
-    
+
+    /*@GetMapping("/test2/{id}")
+    public ResponseEntity<ApiResponse<List<Object>>> test2(@PathVariable Integer v) {
+        return responseFactory.getResponse(testService.getEmployeeDepartmentTest3(v));
+    }*/
+
+
 }
