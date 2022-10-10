@@ -3,6 +3,7 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.registration.exception.UnknownException;
 import co.egen.somch.registration.service.TestService;
 import lombok.AllArgsConstructor;
@@ -20,10 +21,14 @@ public class TestController {
     
     private final ApiResponseEntityFactory responseFactory;
     private final TestService testService;
-    
-    @GetMapping("/test")
+    private final CurrentEmployeeProvider currentEmployeeProvider;
+
+    @PostMapping("/test")
     public ResponseEntity<ApiResponse<String>> test() {
         try {
+            System.out.println(currentEmployeeProvider.getCurrentEmployee().getId());
+            System.out.println(currentEmployeeProvider.getCurrentEmployee().getFullName());
+            System.out.println(currentEmployeeProvider.getCurrentEmployee().getUsername());
             return responseFactory.getResponse("test success");
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
