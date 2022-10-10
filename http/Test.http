@@ -1,0 +1,25 @@
+POST http://localhost:9009/api/v1/registration/patient-reg-info/search
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "size": 10,
+  "startDate": "2022-10-10",
+  "endDate": "2022-10-10",
+  "patientRegId": null,
+  "phone": null,
+  "bloodGroup": null,
+  "nid": null,
+  "dob": null,
+  "registrationTypeEnumKey": null,
+  "patientTypeEnumKey": null,
+  "searchTerm": null,
+  "id": null,
+  "patientRegIdList": null,
+  "patientTypeEnumKeyList": null,
+  "privilegePatientTypeList": null,
+  "page": 0
+}
+
+###
+

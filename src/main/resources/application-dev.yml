@@ -6,7 +6,6 @@ eureka:
     hostname: 116.68.206.155
     instance-id: ${spring.application.name}:${server.port}
 
-
 security:
   oauth2:
     resource:

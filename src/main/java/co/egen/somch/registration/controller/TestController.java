@@ -37,6 +37,12 @@ public class TestController {
     @PostMapping("/test1")
     public ResponseEntity<ApiResponse<String>> test1() {
 
+        return responseFactory.getResponse("success test1");
+    }
+
+    @PostMapping("/test2")
+    public ResponseEntity<ApiResponse<String>> test2() {
+
         throw new UnknownException();
         //return responseFactory.getResponse("success");
     }
