@@ -30,7 +30,6 @@ public class DepartmentRoomController {
   private final ApiResponseEntityFactory responseFactory;
 
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<DepartmentRoomDto>> save(@Valid @RequestBody DepartmentRoomDto departmentRoomDto) {
     try {
       log.info("Saving user room info with user id [{}] and room id [{}]",
@@ -52,7 +51,6 @@ public class DepartmentRoomController {
   }
 
   @PutMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<DepartmentRoomDto>> update(
       @PathVariable String id,
       @Valid @RequestBody DepartmentRoomDto departmentRoomDto) {
@@ -75,7 +73,6 @@ public class DepartmentRoomController {
   }
 
   @DeleteMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
     try {
       log.info("Deleting Department room with id [%s]", id);
@@ -92,7 +89,6 @@ public class DepartmentRoomController {
   }
 
   @GetMapping("{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<DepartmentRoomProjection>> getById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(departmentRoomService.getDepartmentRoomById(id));
@@ -107,7 +103,6 @@ public class DepartmentRoomController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<DepartmentRoomProjection>>> getAllDepartmentRoom(@RequestBody DepartmentRoomSearchDto departmentRoomSearchDto) {
     try {
       if(Objects.nonNull(departmentRoomSearchDto.getPage())) {
@@ -123,7 +118,6 @@ public class DepartmentRoomController {
 
 
   @GetMapping("/getByCurrentEmployee")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<List<DepartmentRoomProjection>>>
   getAllDepartmentRoomByEmployeeId() {
     try {
@@ -136,7 +130,6 @@ public class DepartmentRoomController {
 
 
   @GetMapping(value = {"/department/{departmentId}"})
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<List<DepartmentRoomProjection>>> getAllByDepartmentId(@PathVariable String departmentId) {
     try {
       return responseFactory.getResponse(

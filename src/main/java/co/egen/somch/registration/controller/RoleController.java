@@ -10,8 +10,8 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+
 import javax.validation.Valid;
 
 @RestController
@@ -24,7 +24,6 @@ public class RoleController {
   private final RoleService roleService;
 
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<RoleDto>> save(@Valid @RequestBody RoleDto roleDto) {
     try {
       return responseFactory.saveResponse(
@@ -40,7 +39,6 @@ public class RoleController {
   }
 
   @PutMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<RoleDto>> update(
     @PathVariable("id") String id,  @Valid @RequestBody RoleDto roleDto) {
     try {
@@ -56,7 +54,6 @@ public class RoleController {
   }
 
   @DeleteMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
     try {
       roleService.disableRole(id);
@@ -71,7 +68,6 @@ public class RoleController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<RoleDto>>> searchRole(
     @RequestBody RoleSearchDto roleSearchDto) {
     try {

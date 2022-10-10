@@ -6,14 +6,11 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
-import co.egen.somch.registration.controller.response_dto.DepartmentWithRoomListResponse;
-import co.egen.somch.registration.controller.response_dto.RoomWithDepartmentAndAppointmentResponse;
 import co.egen.somch.registration.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -30,7 +27,6 @@ public class EmployeeController {
     private final ApiResponseEntityFactory responseFactory;
     
     @PostMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<EmployeeDto>> save(@Valid @RequestBody EmployeeDto employeeDto) {
         try {
             return responseFactory.saveResponse("employee save success",
@@ -46,7 +42,6 @@ public class EmployeeController {
     }
     
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<EmployeeDto>> update(@PathVariable("id") String id,
                                                            @Valid @RequestBody EmployeeDto employeeDto) {
         try {
@@ -62,7 +57,6 @@ public class EmployeeController {
     }
     
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
         try {
             employeeService.disableEmployee(id);
@@ -77,7 +71,6 @@ public class EmployeeController {
     }
     
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<EmployeeDto>> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(employeeService.getEmployeeById(id));
@@ -91,7 +84,6 @@ public class EmployeeController {
     }
     
     @PostMapping("/search")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<EmployeeDto>>> getAllEmployee(@RequestBody EmployeeSearchDto employeeSearchDto) {
         try {
             if(Objects.nonNull(employeeSearchDto.getPage())) {
@@ -119,7 +111,6 @@ public class EmployeeController {
 
 
     /*@PostMapping("/setup/employee-profile-image")
-    @PreAuthorize("hasRole('ROLE_VIEW_EMPLOYEE')")
     public ResponseEntity<?> employeeProfileImageSave(
         @RequestPart(value = "file") MultipartFile file) {
         try {
@@ -132,7 +123,6 @@ public class EmployeeController {
     }*/
     
     /*@PostMapping("/setup/employee-signature")
-    @PreAuthorize("hasRole('ROLE_VIEW_EMPLOYEE')")
     public ResponseEntity<?> employeeSignatureSave(
         @RequestPart(value = "file") MultipartFile file) {
         try {

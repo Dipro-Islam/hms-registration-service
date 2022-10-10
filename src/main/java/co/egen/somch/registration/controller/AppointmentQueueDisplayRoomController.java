@@ -26,7 +26,6 @@ public class AppointmentQueueDisplayRoomController {
   private final AppointmentQueueDisplayRoomService appointmentQueueDisplayRoomService;
 
   @PostMapping()
-  //@PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Boolean>> save(@Valid @RequestBody AppointmentQueueDisplayRoomRequestDto appointmentQueueDisplayRoomRequestDto) {
     try {
       return responseFactory.saveResponse(

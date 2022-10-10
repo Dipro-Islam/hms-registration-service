@@ -2,7 +2,6 @@ package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.file_service.FileInfoDto;
 import co.egen.somch.common.dto.registration_service.EnumDto;
-import co.egen.somch.common.dto.registration_service.PatientAccountDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
@@ -18,7 +17,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -37,7 +35,6 @@ public class PatientRegInfoController {
   private final ApiResponseEntityFactory responseFactory;
   
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> save(
       @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
     try {
@@ -53,7 +50,6 @@ public class PatientRegInfoController {
   }
   
   @PutMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> update(
       @PathVariable String id,
       @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
@@ -73,7 +69,6 @@ public class PatientRegInfoController {
   }
   
   @PutMapping("/privilege-status/{patientRegId}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PrivilegeStatusRequest>> privilegeStatus(
       @PathVariable String patientRegId,
       @Valid @RequestBody PrivilegeStatusRequest privilegeStatusRequest) {
@@ -93,7 +88,6 @@ public class PatientRegInfoController {
   }
   
   @DeleteMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> delete(@PathVariable("id") String id) {
     try {
       patientRegInfoService.disablePatientRegInfo(id);
@@ -108,7 +102,6 @@ public class PatientRegInfoController {
   }
   
   @GetMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> getRegistrationById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(patientRegInfoService.getPatientRegInfoById(id));
@@ -122,7 +115,6 @@ public class PatientRegInfoController {
   }
 
   @PostMapping("/findOne")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> getOnePatientRegInfo(@RequestBody PatientRegistrationSearchDto searchDto) {
     try {
       return responseFactory.getResponse(patientRegInfoService.getOnePatientRegInfo(searchDto));
@@ -136,7 +128,6 @@ public class PatientRegInfoController {
   }
   
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin','employee')  ")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistration(
       @RequestBody PatientRegistrationSearchDto searchDto) {
     try {
@@ -153,7 +144,6 @@ public class PatientRegInfoController {
   }
 
   @PostMapping("/search-with-account")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccount(
     @RequestBody PatientRegistrationSearchDto searchDto) {
     try {
@@ -170,7 +160,6 @@ public class PatientRegInfoController {
   }
 
   @PostMapping("/search-with-account-doc")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccountAndDoc(
     @RequestBody PatientRegistrationSearchDto searchDto) {
     try {
@@ -187,7 +176,6 @@ public class PatientRegInfoController {
   }
 
   @PostMapping("/search-with-doc")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithDoc(
     @RequestBody PatientRegistrationSearchDto searchDto) {
     try {
@@ -234,7 +222,6 @@ public class PatientRegInfoController {
   }
   
   @PostMapping("/profile-image")
-  //@PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
   public ResponseEntity<ApiResponse<FileInfoDto>> savePatientProfileImage(@RequestPart(value = "file") MultipartFile file) {
     try {
       ResponseEntity<ApiResponse<FileInfoDto>> t= patientRegInfoService.savePatientProfileImage(file);
@@ -266,7 +253,6 @@ public class PatientRegInfoController {
   }
   
   @PostMapping("/registration-doc")
-  //@PreAuthorize("hasRole('ROLE_FILE_UPLOAD')")
   public ResponseEntity<ApiResponse<FileInfoDto>> saveRegistrationDoc(@RequestPart(value = "file") MultipartFile file) {
     try {
       ResponseEntity<ApiResponse<FileInfoDto>> t= patientRegInfoService.saveRegistrationDoc(file);
@@ -355,7 +341,6 @@ public class PatientRegInfoController {
   }
 
   @PutMapping("update-patient-reg-info-account")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<List<PatientRegInfoDto>>> updatePatientRegInfoAccount(
       @Valid @RequestBody PatientRegInfoAccountUpdateDto patientRegInfoAccountUpdateDto) {
     try {

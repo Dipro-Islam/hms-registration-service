@@ -10,7 +10,6 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -25,7 +24,6 @@ public class RoleApiInfoController {
   private final RoleApiInfoService roleApiInfoService;
 
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<RoleApiInfoDto>> save(@Valid @RequestBody RoleApiInfoDto roleApiInfoDto) {
     try {
       return responseFactory.saveResponse(
@@ -41,7 +39,6 @@ public class RoleApiInfoController {
   }
 
   @PutMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<RoleApiInfoDto>> update(
     @PathVariable("id") String id,
     @Valid @RequestBody RoleApiInfoDto roleApiInfoDto) {
@@ -59,7 +56,6 @@ public class RoleApiInfoController {
   }
 
   @DeleteMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
     try {
       roleApiInfoService.disableRoleApiInfo(id);
@@ -74,7 +70,6 @@ public class RoleApiInfoController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<RoleApiInfoDto>>> searchRoleApiInfo(
     @RequestBody RoleApiInfoSearchDto roleApiInfoSearchDto) {
     try {

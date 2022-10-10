@@ -12,7 +12,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -33,7 +32,6 @@ public class EmployeeResourceWiseAccessController {
 	private final ApiResponseEntityFactory responseFactory;
 
 	@PostMapping()
-	@PreAuthorize("hasAnyRole('system-admin')")
 	public ResponseEntity<ApiResponse<EmployeeResourceWiseAccessDto>> save(
 			@RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
 		try {
@@ -51,7 +49,6 @@ public class EmployeeResourceWiseAccessController {
 	}
 
 	@PostMapping("/search")
-	@PreAuthorize("hasAnyRole('system-admin')")
 	public ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessDto>>> searchEmployeeResourceAccessPage(
 			@RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
 		try {
@@ -72,7 +69,6 @@ public class EmployeeResourceWiseAccessController {
 
 
 	@GetMapping("/branchListByCurrentEmployee")
-	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<Page<EmployeeBranchProjection>>> branchListByCurrentEmployee() {
 		try {
 			return responseFactory.getResponse(employeeResourceWiseAccessServiceForBranch.branchListByCurrentEmployee());
@@ -84,7 +80,6 @@ public class EmployeeResourceWiseAccessController {
 	}
 
 	@GetMapping("/employeeListByBranchList")
-	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<Page<EmployeeBranchProjection>>> employeeListByBranchList(List<String> branchList) {
 		try {
 			return responseFactory.getResponse(
@@ -97,7 +92,6 @@ public class EmployeeResourceWiseAccessController {
 	}
 
 	@GetMapping("/departmentListByCurrentEmployee")
-	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> departmentListByCurrentEmployee() {
 		try {
 			return responseFactory.getResponse(
@@ -110,7 +104,6 @@ public class EmployeeResourceWiseAccessController {
 	}
 
 	@GetMapping("/employeeListByDepartmentList")
-	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> employeeListByDepartmentList(
 			List<String> departmentList) {
 		try {
@@ -124,7 +117,6 @@ public class EmployeeResourceWiseAccessController {
 	}
 
 	@PostMapping("/roomListByCurrentEmployee")
-	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployee(
 			@RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
 		try {
@@ -138,7 +130,6 @@ public class EmployeeResourceWiseAccessController {
 	}
 
 	@PostMapping("/employee-wise-room")
-	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> getEmployeeWiseRoom(
 			@RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto
 	) {
@@ -154,7 +145,6 @@ public class EmployeeResourceWiseAccessController {
 
 
 	@PostMapping("/employeeListByCurrentEmployee")
-	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<List<EmployeeWiseEmployeeProjection>>> employeeListByCurrentEmployee(
 			@RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
 		try {
@@ -168,7 +158,6 @@ public class EmployeeResourceWiseAccessController {
 	}
 
 	@PostMapping("/employee-wise-employee")
-	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<Page<EmployeeWiseEmployeeProjection>>> getEmployeeWiseEmployee(
 			@RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto
 	) {
@@ -183,7 +172,6 @@ public class EmployeeResourceWiseAccessController {
 	}
 
 	@PostMapping("/storeListByCurrentEmployee")
-	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<List<EmployeeStoreProjection>>> storeListByCurrentEmployee(
 					@RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
 		try {
@@ -197,7 +185,6 @@ public class EmployeeResourceWiseAccessController {
 	}
 
 	@PostMapping("/employee-wise-store")
-	@PreAuthorize("permitAll")
 	public ResponseEntity<ApiResponse<Page<EmployeeStoreProjection>>> getEmployeeWiseStore(
 					@RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto
 	) {
