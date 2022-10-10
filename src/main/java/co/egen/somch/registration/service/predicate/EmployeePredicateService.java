@@ -13,10 +13,10 @@ import java.util.Arrays;
 public class EmployeePredicateService {
 
   private static final QEmployee qEmployee = QEmployee.employee;
-  
+
   public static Predicate getEmployeeSearchPredicate(EmployeeSearchDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
-    
+
     if (!StringUtils.isEmpty(searchDto.getId())) {
       builder.and(qEmployee.id.eq(searchDto.getId()));
     }
@@ -28,7 +28,7 @@ public class EmployeePredicateService {
         .anyMatch(t -> t.name().equals(searchDto.getEmployeeTypeEnumKey().trim()));
       if (isValue) {
         builder.and(qEmployee.employeeTypeEnumKey.eq(
-          EmployeeTypeEnum.valueOf(searchDto.getEmployeeTypeEnumKey().trim())
+            EmployeeTypeEnum.valueOf(searchDto.getEmployeeTypeEnumKey().trim())
           )
         );
       }
@@ -41,8 +41,8 @@ public class EmployeePredicateService {
     }
     if (!StringUtils.isEmpty(searchDto.getName())) {
       builder.and(qEmployee.fullName.containsIgnoreCase(searchDto.getName())
-                     .and(qEmployee.firstName.containsIgnoreCase(searchDto.getName()))
-                     .and(qEmployee.lastName.containsIgnoreCase(searchDto.getName()))
+        .and(qEmployee.firstName.containsIgnoreCase(searchDto.getName()))
+        .and(qEmployee.lastName.containsIgnoreCase(searchDto.getName()))
       );
     }
     if (!StringUtils.isEmpty(searchDto.getContactNumber())) {
@@ -51,22 +51,23 @@ public class EmployeePredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getEmployeeNcIdList())) {
       builder.and(qEmployee.employeeNcId.in(searchDto.getEmployeeNcIdList()));
     }
-    
+
     builder.and(qEmployee.enabled.eq(true));
-    
-    BooleanBuilder orBuilder = new BooleanBuilder();
-    if (!StringUtils.isEmpty(searchDto.getSearchTerm())) {
+
+    if (StringUtils.isNotEmpty(searchDto.getSearchTerm())) {
+      BooleanBuilder orBuilder = new BooleanBuilder();
       String searchTerm = searchDto.getSearchTerm();
-      orBuilder.and(qEmployee.fullName.containsIgnoreCase(searchTerm));
-      orBuilder.and(qEmployee.contactNumber.containsIgnoreCase(searchTerm));
-      orBuilder.and(qEmployee.email.containsIgnoreCase(searchTerm));
-      orBuilder.and(qEmployee.jobTitleName.containsIgnoreCase(searchTerm));
-      orBuilder.and(qEmployee.jobTypeName.containsIgnoreCase(searchTerm));
-      orBuilder.and(qEmployee.bloodGroup.containsIgnoreCase(searchTerm));
-      orBuilder.and(qEmployee.religion.containsIgnoreCase(searchTerm));
-      orBuilder.and(qEmployee.maritalStatus.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.fullName.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.contactNumber.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.email.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.jobTitleName.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.jobTypeName.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.bloodGroup.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.religion.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.maritalStatus.containsIgnoreCase(searchTerm));
+      builder.and(orBuilder);
     }
-    return builder.and(orBuilder);
+    return builder;
   }
 
 }
