@@ -1,5 +1,3 @@
-                                                                                                                                                                                                'medicine', true, true, true, true, true, true, false, true, null, true, false, false, false);
-
 /*can sell ticket and do appointment*/
 INSERT INTO reg_employee_resource_wise_access (id,employeeid, resourceid, resourceenumkey, resourceenumvalue,
 resourcewiseaccessenumkey,resourcewiseaccessenumvalue,enabled,created_by,created_at) VALUES
@@ -12,7 +10,6 @@ resourcewiseaccessenumkey,resourcewiseaccessenumvalue,enabled,created_by,created
 ('6','employee-0','dental','DEPARTMENT','department','CAN_MAKE_APPOINTMENT_IN_OPD','CAN_MAKE_APPOINTMENT_IN_OPD',true,'system-generated','2022-05-18 11:04:43.436860'),
 ('7','employee-0','eye','DEPARTMENT','department','CAN_MAKE_APPOINTMENT_IN_OPD','CAN_MAKE_APPOINTMENT_IN_OPD',true,'system-generated','2022-05-18 11:04:43.436860'),
 ('8','employee-0','emergency','DEPARTMENT','department','CAN_MAKE_APPOINTMENT_IN_OPD','CAN_MAKE_APPOINTMENT_IN_OPD',true,'system-generated','2022-05-18 11:04:43.436860');
-
 
 
 
@@ -41,14 +38,12 @@ resourcewiseaccessenumkey,resourcewiseaccessenumvalue,enabled,created_by,created
 ('1020','employee-0','emergency-405','ROOM','room','CAN_PRESCRIBE_IN_ROOM','CAN_PRESCRIBE_IN_ROOM',true,'system-generated','2022-05-18 11:04:43.436860');
 
 
-
-
-
-
-
-
-
-
-
+/*can REQUISITION_AUTHORITY_STORE_WISE and REQUISITION_AUTHORITY_ON_BEHALF_OF on store*/
+INSERT INTO reg_employee_resource_wise_access (id,employeeid, resourceid, resourceenumkey, resourceenumvalue,
+resourcewiseaccessenumkey,resourcewiseaccessenumvalue,enabled,created_by,created_at) VALUES
+('2001','employee-0','store-0','STORE','store','REQUISITION_AUTHORITY_STORE_WISE','rasw',true,'system-generated','2022-05-18 11:04:43.436860'),
+('2002','employee-0','store-1','STORE','store','REQUISITION_AUTHORITY_STORE_WISE','rasw',true,'system-generated','2022-05-18 11:04:43.436860'),
+('2003','employee-0','store-2','STORE','store','REQUISITION_AUTHORITY_STORE_WISE','rasw',true,'system-generated','2022-05-18 11:04:43.436860'),
+('2004','employee-0','employee-1','STORE','store','REQUISITION_AUTHORITY_ON_BEHALF_OF','raobo',true,'system-generated','2022-05-18 11:04:43.436860');
 
 
