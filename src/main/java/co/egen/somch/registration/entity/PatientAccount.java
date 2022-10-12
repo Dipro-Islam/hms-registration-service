@@ -54,9 +54,6 @@ public class PatientAccount extends Auditable {
 	@Column(name = "otp_verified")
 	private Boolean otpVerified;
 
-	@Column(name = "is_exist" , nullable = false)
-	private Boolean isExist = false;
-
 	@Column(name = "registration_type_enum_key", nullable = false)
 	@Enumerated(EnumType.STRING)
 	private RegistrationTypeEnum registrationTypeEnumKey;
