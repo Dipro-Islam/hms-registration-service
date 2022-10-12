@@ -28,7 +28,6 @@ public class BranchController {
   private final ApiResponseEntityFactory responseFactory;
 
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<BranchDto>> save(@Valid @RequestBody BranchDto branchDto) {
     try {
       return responseFactory.saveResponse("branch save success",
@@ -43,7 +42,6 @@ public class BranchController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<BranchDto>>> searchBranch(@RequestBody BranchSearchDto searchDto) {
     try {
       if (Objects.nonNull(searchDto.getPage())) {

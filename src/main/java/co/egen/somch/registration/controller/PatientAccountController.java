@@ -9,7 +9,6 @@ import co.egen.somch.registration.service.PatientAccountService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -25,7 +24,6 @@ public class PatientAccountController {
     private final ApiResponseEntityFactory responseFactory;
 
     @PostMapping()
-    @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<PatientAccountDto>> save(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
             return responseFactory.saveResponse("patient account save success", patientAccountService.savePatient(patientAccountRequestDto));
@@ -40,7 +38,6 @@ public class PatientAccountController {
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<PatientAccountDto>> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(patientAccountService.getPatientAccountById(id));
@@ -55,7 +52,6 @@ public class PatientAccountController {
     }
 
     @PostMapping("/login")
-    @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<PatientAccountDto>> login(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
             PatientAccountDto patientAccountDto = patientAccountService.login(patientAccountRequestDto);
@@ -75,7 +71,6 @@ public class PatientAccountController {
     }
 
     @PostMapping("/is-exist")
-    @PreAuthorize("permitAll") // why it is permit all
     public ResponseEntity<ApiResponse<Boolean>> isPatientAccount(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             if(patientAccountService.isPatientAccount(patientAccountDto)) {
@@ -94,7 +89,6 @@ public class PatientAccountController {
     }
 
     @PostMapping("/send-otp")
-    @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<Boolean>> sendOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             if(patientAccountService.sendOTP(patientAccountDto)) {
@@ -113,7 +107,6 @@ public class PatientAccountController {
     }
 
     @PostMapping("/verify-otp")
-    @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<Boolean>> verifyOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         try {
             if(patientAccountService.verifyOTP(patientAccountDto)) {
@@ -132,7 +125,6 @@ public class PatientAccountController {
     }
 
     @PostMapping("/update-password")
-    //@PreAuthorize("hasAnyRole('patient')")
     public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
             return responseFactory.updateResponse("update password successful", patientAccountService
@@ -148,7 +140,6 @@ public class PatientAccountController {
     }
 
     @GetMapping("/search-patient-reg-info")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<PatientAccountDto>> getPatientRegInfoByCurrentPatientAccount(@RequestParam("id") String patientAccountId) {
         try {
             // todo remove id param , replace by current patient
@@ -164,7 +155,6 @@ public class PatientAccountController {
     }
 
     @PostMapping("/reset-password")
-    @PreAuthorize("permitAll")
     public ResponseEntity<ApiResponse<PatientAccountDto>> resetPassword(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
             return responseFactory.updateResponse("reset password successful", patientAccountService

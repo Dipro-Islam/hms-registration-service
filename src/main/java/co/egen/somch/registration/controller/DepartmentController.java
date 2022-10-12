@@ -39,7 +39,6 @@ public class DepartmentController {
   }
   )
   @PostMapping()
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<DepartmentDto>> save(@Valid @RequestBody DepartmentDto departmentDto) {
     try {
       return responseFactory.saveResponse(
@@ -56,7 +55,6 @@ public class DepartmentController {
   }
 
   @PutMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<DepartmentDto>> update(
     @PathVariable("id") String id,
     @Valid @RequestBody DepartmentDto departmentDto) {
@@ -74,7 +72,6 @@ public class DepartmentController {
   }
 
   @DeleteMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
     try {
       departmentService.disableDepartment(id);
@@ -89,7 +86,6 @@ public class DepartmentController {
   }
 
   @GetMapping("/{id}")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<DepartmentDto>> getById(@PathVariable("id") String id) {
     try {
       return responseFactory.getResponse(departmentService.getDepartmentById(id));
@@ -103,7 +99,6 @@ public class DepartmentController {
   }
 
   @PostMapping("/search")
-  @PreAuthorize("hasAnyRole('system-admin')")
   public ResponseEntity<ApiResponse<Page<DepartmentDto>>> searchDepartment(
     @RequestBody DepartmentSearchDto departmentSearchDto) {
     try {

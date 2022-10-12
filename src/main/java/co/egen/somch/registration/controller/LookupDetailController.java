@@ -11,7 +11,6 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,7 +26,6 @@ public class LookupDetailController {
     private final ApiResponseEntityFactory responseFactory;
     
     @PostMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<LookupDetailDto>> save(@RequestBody LookupDetailDto lookupDetailDto) {
         try {
             return responseFactory.saveResponse(
@@ -44,7 +42,6 @@ public class LookupDetailController {
     }
     
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<LookupDetailDto>> update(
         @PathVariable("id") String id, @RequestBody LookupDetailDto lookupDetailDto) {
         try {
@@ -60,7 +57,6 @@ public class LookupDetailController {
     }
     
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
         try {
             lookupDetailService.disable(id);
@@ -75,7 +71,6 @@ public class LookupDetailController {
     }
     
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<LookupDetailDto>> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(lookupDetailService.getLookupDetailById(id));
@@ -89,7 +84,6 @@ public class LookupDetailController {
     }
     
     @PostMapping("/byEnumKeyList")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<LookupDetailByLookupEnumResponse<LookupDetailDto>>>> searchLookupDetailByEnumKeyList(
         @RequestBody LookupDetailSearchDto lookupDetailSearchDto) {
         try {
@@ -103,7 +97,6 @@ public class LookupDetailController {
     
     
     @PostMapping("/search")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<LookupDetailDto>>> searchLookupDetailPage(
         @RequestBody LookupDetailSearchDto lookupDetailSearchDto) {
         try {

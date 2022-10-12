@@ -11,7 +11,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -28,7 +27,6 @@ public class RoomController {
     private final ApiResponseEntityFactory responseFactory;
     
     @PostMapping()
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> save(@Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
         try {
             return responseFactory.saveResponse("room save success",
@@ -43,7 +41,6 @@ public class RoomController {
     }
     
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> updateRoom(
         @PathVariable("id") String id,
         @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
@@ -61,7 +58,6 @@ public class RoomController {
     }
     
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
         try {
             roomService.disableRoom(id);
@@ -76,7 +72,6 @@ public class RoomController {
     }
     
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<RoomDto>> getById(@PathVariable("id") String id) {
         try {
             return responseFactory.getResponse(roomService.getRoomById(id));
@@ -90,7 +85,6 @@ public class RoomController {
     }
     
     @PostMapping("/search")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<RoomDto>>> getAllRoom(@RequestBody RoomSearchDto roomSearchDto) {
         try {
             if(Objects.nonNull(roomSearchDto.getPage())) {
@@ -105,7 +99,6 @@ public class RoomController {
     }
     
     @PostMapping("/searchWithDepartment")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<Page<RoomWithDepartmentDto>>> searchWithDepartment(@RequestBody RoomSearchDto roomSearchDto) {
         try {
             if(Objects.nonNull(roomSearchDto.getPage())) {
@@ -120,7 +113,6 @@ public class RoomController {
     }
     
     @GetMapping("/department/{departmentId}")
-    @PreAuthorize("hasAnyRole('system-admin')")
     public ResponseEntity<ApiResponse<List<RoomDto>>> getRoomListByDepartmentId(@PathVariable String departmentId) {
         try {
             return responseFactory.getResponse(roomService.getAllRoomByDepartmentId(departmentId));
