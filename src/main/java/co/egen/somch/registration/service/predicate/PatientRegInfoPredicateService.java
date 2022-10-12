@@ -78,6 +78,7 @@ public class PatientRegInfoPredicateService {
             orBuilder.or(qPatientRegInfo.registrationTypeEnumValue.containsIgnoreCase(searchTerm));
             orBuilder.or(qPatientRegInfo.patientTypeEnumKey.stringValue().containsIgnoreCase(searchTerm));
             orBuilder.or(qPatientRegInfo.patientTypeEnumValue.containsIgnoreCase(searchTerm));
+            orBuilder.or(qPatientRegInfo.govtIdType.containsIgnoreCase(searchTerm));
         }
         return builder.and(orBuilder);
     }
