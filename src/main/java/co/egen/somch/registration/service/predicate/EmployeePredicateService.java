@@ -69,6 +69,7 @@ public class EmployeePredicateService {
       orBuilder.or(qEmployee.religion.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.maritalStatus.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.employeeTypeEnumKey.stringValue().containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.employeeNcId.containsIgnoreCase(searchTerm));
       builder.and(orBuilder);
     }
     return builder;
