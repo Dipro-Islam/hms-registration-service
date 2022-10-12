@@ -32,7 +32,7 @@ public class EmployeeResourceWiseAccessController {
 	private final EmployeeResourceWiseAccessServiceForStore employeeResourceWiseAccessServiceForStore;
 	private final ApiResponseEntityFactory responseFactory;
 
-	@PostMapping()
+	@PostMapping("/save")
 	@PreAuthorize("hasAnyRole('system-admin')")
 	public ResponseEntity<ApiResponse<EmployeeResourceWiseAccessDto>> save(
 			@RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
