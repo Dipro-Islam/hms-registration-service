@@ -86,7 +86,31 @@ public class EmployeeResourceWiseAccessService {
           qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
         .fetch();
     } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.ROOM)) {
-
+      final QRoom qRoom = QRoom.room;
+      query.from(qEmployeeResourceWiseAccess)
+        .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+        .leftJoin(qRoom).on(qEmployeeResourceWiseAccess.resourceId.eq(qRoom.id))
+        .where(qEmployeeResourceWiseAccess.resourceEnumKey.eq(searchDto.getResourceEnumKey())
+        )
+        .orderBy()
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset());
+      projectionList = query.select(new QEmployeeResourceWiseAccessProjection(qEmployeeResourceWiseAccess.id,
+          qEmployee.id, qEmployee.fullName, qEmployeeResourceWiseAccess.resourceEnumValue, qRoom.id, qRoom.name,
+          qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
+        .fetch();
+    }else if (searchDto.getResourceEnumKey().equals(ResourceEnum.STORE)) {
+      query.from(qEmployeeResourceWiseAccess)
+        .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+        .where(qEmployeeResourceWiseAccess.resourceEnumKey.eq(searchDto.getResourceEnumKey())
+        )
+        .orderBy()
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset());
+      projectionList = query.select(new QEmployeeResourceWiseAccessProjection(qEmployeeResourceWiseAccess.id,
+          qEmployee.id, qEmployee.fullName, qEmployeeResourceWiseAccess.resourceEnumValue, qEmployeeResourceWiseAccess.resourceId, null,
+          qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
+        .fetch();
     }
 
     return new PageImpl<>(projectionList, pageable, query.fetchCount());
