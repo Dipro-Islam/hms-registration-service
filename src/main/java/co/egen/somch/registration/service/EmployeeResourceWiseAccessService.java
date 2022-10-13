@@ -1,18 +1,24 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
+import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
-import co.egen.somch.registration.entity.EmployeeResourceWiseAccess;
+import co.egen.somch.registration.dto.projection.EmployeeResourceWiseAccessProjection;
+import co.egen.somch.registration.dto.projection.QEmployeeResourceWiseAccessProjection;
+import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.registration.repository.EmployeeResourceWiseAccessRepository;
 import co.egen.somch.registration.service.predicate.EmployeeResourceWiseAccessPredicateService;
 import co.egen.somch.registration.service.transform.EmployeeResourceWiseAccessTransformService;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
@@ -22,37 +28,68 @@ import java.util.stream.StreamSupport;
 @RequiredArgsConstructor
 public class EmployeeResourceWiseAccessService {
 
-	private final CurrentEmployeeProvider currentEmployeeProvider;
-	private final EntityManager entityManager;
-	private final EmployeeResourceWiseAccessRepository employeeResourceWiseAccessRepository;
+  private final CurrentEmployeeProvider currentEmployeeProvider;
+  private final EntityManager entityManager;
+  private final EmployeeResourceWiseAccessRepository employeeResourceWiseAccessRepository;
 
-	public EmployeeResourceWiseAccessDto save(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-		EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
-				.mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
-		EmployeeResourceWiseAccess employeeResourceWiseAccessDb = employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
-		return EmployeeResourceWiseAccessTransformService.mapEmployeeResourceWiseAccessDto(employeeResourceWiseAccessDb);
-	}
+  public EmployeeResourceWiseAccessDto save(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
+      .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
+    EmployeeResourceWiseAccess employeeResourceWiseAccessDb = employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
+    return EmployeeResourceWiseAccessTransformService.mapEmployeeResourceWiseAccessDto(employeeResourceWiseAccessDb);
+  }
 
-	public Page<EmployeeResourceWiseAccessDto> searchEmployeeResourceWiseAccessPage(EmployeeResourceWiseAccessSearchDto employeeResourceAccessSearchDto) {
-		Predicate predicate = EmployeeResourceWiseAccessPredicateService.employeeResourceAccessSearch(employeeResourceAccessSearchDto);
-		Pageable pageable = PageRequest.of(employeeResourceAccessSearchDto.getPage(), employeeResourceAccessSearchDto.getSize(),
-				Sort.by("createdDate").descending());
-		Page<EmployeeResourceWiseAccess> employeeResourceAccessPage = employeeResourceWiseAccessRepository.findAll(predicate, pageable);
-		List<EmployeeResourceWiseAccessDto> employeeResourceAccessList = employeeResourceAccessPage.getContent().stream()
-				.map(era -> EmployeeResourceWiseAccessTransformService.mapEmployeeResourceWiseAccessDto(era))
-				.collect(Collectors.toList());
-		return new PageImpl<>(employeeResourceAccessList, pageable, employeeResourceAccessPage.getTotalElements());
-	}
+  public Page<EmployeeResourceWiseAccessDto> searchEmployeeResourceWiseAccessPage(EmployeeResourceWiseAccessSearchDto employeeResourceAccessSearchDto) {
+    Predicate predicate = EmployeeResourceWiseAccessPredicateService.employeeResourceAccessSearch(employeeResourceAccessSearchDto);
+    Pageable pageable = PageRequest.of(employeeResourceAccessSearchDto.getPage(), employeeResourceAccessSearchDto.getSize(),
+      Sort.by("createdDate").descending());
+    Page<EmployeeResourceWiseAccess> employeeResourceAccessPage = employeeResourceWiseAccessRepository.findAll(predicate, pageable);
+    List<EmployeeResourceWiseAccessDto> employeeResourceAccessList = employeeResourceAccessPage.getContent().stream()
+      .map(era -> EmployeeResourceWiseAccessTransformService.mapEmployeeResourceWiseAccessDto(era))
+      .collect(Collectors.toList());
+    return new PageImpl<>(employeeResourceAccessList, pageable, employeeResourceAccessPage.getTotalElements());
+  }
 
-	public Page<EmployeeResourceWiseAccessDto> searchEmployeeResourceWiseAccessList(EmployeeResourceWiseAccessSearchDto employeeResourceAccessSearchDto) {
-		Predicate predicate = EmployeeResourceWiseAccessPredicateService.employeeResourceAccessSearch(employeeResourceAccessSearchDto);
-		Iterable<EmployeeResourceWiseAccess> employeeResourceAccessIterable =  employeeResourceWiseAccessRepository.findAll(predicate);
-		List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList = StreamSupport
-				.stream(employeeResourceAccessIterable.spliterator(), true)
-				.collect(Collectors.toList()).stream()
-				.map(era -> EmployeeResourceWiseAccessTransformService.mapEmployeeResourceWiseAccessDto(era))
-				.collect(Collectors.toList());
-		return new PageImpl<>(employeeResourceWiseAccessDtoList);
-	}
+  public Page<EmployeeResourceWiseAccessDto> searchEmployeeResourceWiseAccessList(EmployeeResourceWiseAccessSearchDto employeeResourceAccessSearchDto) {
+    Predicate predicate = EmployeeResourceWiseAccessPredicateService.employeeResourceAccessSearch(employeeResourceAccessSearchDto);
+    Iterable<EmployeeResourceWiseAccess> employeeResourceAccessIterable = employeeResourceWiseAccessRepository.findAll(predicate);
+    List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList = StreamSupport
+      .stream(employeeResourceAccessIterable.spliterator(), true)
+      .collect(Collectors.toList()).stream()
+      .map(era -> EmployeeResourceWiseAccessTransformService.mapEmployeeResourceWiseAccessDto(era))
+      .collect(Collectors.toList());
+    return new PageImpl<>(employeeResourceWiseAccessDtoList);
+  }
+
+
+  public Page<EmployeeResourceWiseAccessProjection> resourceWiseAccessPage(EmployeeResourceWiseAccessSearchDto searchDto) {
+    Predicate predicate = EmployeeResourceWiseAccessPredicateService.employeeResourceAccessSearch(searchDto);
+    Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
+      Sort.by("createdDate").descending());
+
+    final JPAQuery<EmployeeResourceWiseAccess> query = new JPAQuery<>(entityManager);
+    final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
+    final QEmployee qEmployee = QEmployee.employee;
+    List<EmployeeResourceWiseAccessProjection> projectionList = new ArrayList<>();
+    if (searchDto.getResourceEnumKey().equals(ResourceEnum.DEPARTMENT)) {
+      final QDepartment qDepartment = QDepartment.department;
+      query.from(qEmployeeResourceWiseAccess)
+        .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+        .leftJoin(qDepartment).on(qEmployeeResourceWiseAccess.resourceId.eq(qDepartment.id))
+        .where(qEmployeeResourceWiseAccess.resourceEnumKey.eq(searchDto.getResourceEnumKey())
+        )
+        .orderBy()
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset());
+      projectionList = query.select(new QEmployeeResourceWiseAccessProjection(qEmployeeResourceWiseAccess.id,
+          qEmployee.id, qEmployee.fullName, qEmployeeResourceWiseAccess.resourceEnumValue, qDepartment.id, qDepartment.name,
+          qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
+        .fetch();
+    } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.ROOM)) {
+
+    }
+
+    return new PageImpl<>(projectionList, pageable, query.fetchCount());
+  }
 
 }
