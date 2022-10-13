@@ -61,14 +61,12 @@ public class PatientAccountService {
     if (!Objects.isNull(savedPatientAccount)) {
       PatientAccount patientAccount = mapPatient(new PatientAccount(), patientAccountRequestDto);
       patientAccount.setId(savedPatientAccount.getId());
-      patientAccount.setIsExist(true);
       String encodedPassword = passwordEncoder.encode(patientAccountRequestDto.getPassword());
       patientAccount.setPassword(encodedPassword);
 
       savedPatientAccount = patientAccountRepository.save(patientAccount);
     } else {
       PatientAccount patientAccount = mapPatient(new PatientAccount(), patientAccountRequestDto);
-      patientAccount.setIsExist(true);
       String encodedPassword = passwordEncoder.encode(patientAccountRequestDto.getPassword());
       patientAccount.setPassword(encodedPassword);
       savedPatientAccount = patientAccountRepository.save(patientAccount);
@@ -125,7 +123,7 @@ public class PatientAccountService {
 
   public Boolean isPatientAccount(PatientAccountDto patientAccountDto) {
     PatientAccount patientAccount = getPatientAccountBySearchParam(patientAccountDto);
-    return Objects.nonNull(patientAccount) && patientAccount.getIsExist();
+    return Objects.nonNull(patientAccount);
   }
 
   @Transactional
@@ -136,7 +134,6 @@ public class PatientAccountService {
       sendOTPInAccount(patientAccountDto.getMobile(), patientAccountDto.getRegistrationTypeEnumKey(), patientAccount);
     } else {
       sendOTPInAccount(patientAccountDto.getMobile(), patientAccountDto.getRegistrationTypeEnumKey(), PatientAccount.builder()
-          .isExist(false)
           .build());
     }
     return true;

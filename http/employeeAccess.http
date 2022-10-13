@@ -1,0 +1,25 @@
+
+###
+POST http://localhost:9014/api/v1/registration/employee-access
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "employeeId": "employee-0",
+  "accessEnumKey": "APPROVE_DEMAND",
+  "accessEnumValue": "APPROVE_DEMAND"
+}
+
+
+
+###
+POST http://localhost:9014/api/v1/registration/employee-access/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "employeeId": ["employee-0"],
+  "accessEnum": ["APPROVE_DEMAND"],
+  "page": 0,
+  "size": 10
+}

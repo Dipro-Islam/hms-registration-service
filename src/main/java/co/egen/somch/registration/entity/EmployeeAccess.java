@@ -1,6 +1,7 @@
 package co.egen.somch.registration.entity;
 
 import co.egen.somch.common.enums.registration_service.AccessEnum;
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
@@ -24,8 +25,9 @@ public class EmployeeAccess extends Auditable {
 	private String id;
 	
 	private String employeeId;
-	
+
 	@Enumerated(EnumType.STRING)
-	private AccessEnum accessEnum;
+	private AccessEnum accessEnumKey;
+	private String accessEnumValue;
 	
 }
