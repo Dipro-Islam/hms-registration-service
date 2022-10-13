@@ -11,8 +11,6 @@ resourcewiseaccessenumkey,resourcewiseaccessenumvalue,enabled,created_by,created
 ('7','employee-0','eye','DEPARTMENT','department','CAN_MAKE_APPOINTMENT_IN_OPD','CAN_MAKE_APPOINTMENT_IN_OPD',true,'system-generated','2022-05-18 11:04:43.436860'),
 ('8','employee-0','emergency','DEPARTMENT','department','CAN_MAKE_APPOINTMENT_IN_OPD','CAN_MAKE_APPOINTMENT_IN_OPD',true,'system-generated','2022-05-18 11:04:43.436860');
 
-
-
 /*can sell ticket and do appointment*/
 INSERT INTO reg_employee_resource_wise_access (id,employeeid, resourceid, resourceenumkey, resourceenumvalue,
 resourcewiseaccessenumkey,resourcewiseaccessenumvalue,enabled,created_by,created_at) VALUES
@@ -45,5 +43,6 @@ resourcewiseaccessenumkey,resourcewiseaccessenumvalue,enabled,created_by,created
 ('2002','employee-0','store-1','STORE','store','REQUISITION_AUTHORITY_STORE_WISE','rasw',true,'system-generated','2022-05-18 11:04:43.436860'),
 ('2003','employee-0','store-2','STORE','store','REQUISITION_AUTHORITY_STORE_WISE','rasw',true,'system-generated','2022-05-18 11:04:43.436860'),
 ('2004','employee-0','employee-1','STORE','store','REQUISITION_AUTHORITY_ON_BEHALF_OF','raobo',true,'system-generated','2022-05-18 11:04:43.436860');
+
 
 

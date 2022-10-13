@@ -24,7 +24,8 @@ public class FileServiceProxyConfiguration {
 	FeignOauthInterceptor authFeign() {
 		return new FeignOauthInterceptor();
 	}
-	
+
+
 	@Bean
 	public Decoder feignDecoder() {
 		ObjectMapper objectMapper = new ObjectMapper();
