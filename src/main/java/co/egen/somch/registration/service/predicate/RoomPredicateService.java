@@ -4,6 +4,7 @@ import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
 import co.egen.somch.registration.entity.QRoom;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 
 public class RoomPredicateService {
@@ -20,6 +21,14 @@ public class RoomPredicateService {
       orBuilder.or(room.buildingName.containsIgnoreCase(searchTerm));
 
       builder.and(orBuilder);
+    }
+
+    if (!StringUtils.isBlank(roomSearchDto.getId())) {
+      builder.and(room.id.eq(roomSearchDto.getId()));
+    }
+
+    if (CollectionUtils.isNotEmpty(roomSearchDto.getIdList())) {
+      builder.and(room.id.in(roomSearchDto.getIdList()));
     }
     builder.and(room.enabled.eq(true));
     return builder;

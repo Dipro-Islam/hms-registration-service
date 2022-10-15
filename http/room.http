@@ -1,4 +1,16 @@
 
+POST http://localhost:9009/api/v1/registration/room/search
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "size": 1,
+  "id": "eye-301",
+  "page": 0
+}
+
+###
+
 ###
 POST http://localhost:9009/api/v1/registration/room
 Content-Type: application/json

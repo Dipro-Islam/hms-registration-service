@@ -4,6 +4,8 @@ package co.egen.somch.registration.controller.request_dto;
 import lombok.*;
 import lombok.experimental.Accessors;
 
+import java.util.List;
+
 @Setter
 @Getter
 @NoArgsConstructor
@@ -12,6 +14,8 @@ import lombok.experimental.Accessors;
 @Accessors(chain = true)
 public class RoomSearchDto {
 	
+	private String id;
+	private List<String> idList;
 	private String searchTerm;
 	private Integer page;
 	private Integer size = 10;
