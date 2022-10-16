@@ -13,6 +13,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, String> {
     Optional<Employee> findByIdAndEmployeeTypeEnumKey(String id, EmployeeTypeEnum employeeTypeEnumKey);
 
     Optional<Employee> findByUsername(String username);
+    Optional<Employee> findByEmployeeNcId(String employeeNcId);
 
     Optional<Employee> findByEmail(String email);
 
