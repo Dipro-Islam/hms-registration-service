@@ -31,9 +31,9 @@ public class EmployeeController {
         try {
             return responseFactory.saveResponse("employee save success",
                                                 employeeService.saveEmployee(employeeDto));
-        } catch (NotFoundException e) {
+        } catch (IllegalArgumentException e) {
             log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
+            return responseFactory.badRequest(e.getMessage());
         } catch (Exception e) {
             log.error("Error in employee save {}", e.getMessage());
             e.printStackTrace();
@@ -50,6 +50,9 @@ public class EmployeeController {
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.badRequest(e.getMessage());
         } catch (Exception e) {
             log.error("Error in employee update {}", e.getMessage());
             return responseFactory.errorResponse("Error");
