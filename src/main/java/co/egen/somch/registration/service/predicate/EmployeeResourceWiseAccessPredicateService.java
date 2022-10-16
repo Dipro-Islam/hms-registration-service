@@ -4,7 +4,8 @@ import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAcc
 import co.egen.somch.registration.entity.QEmployeeResourceWiseAccess;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
-import org.springframework.util.StringUtils;
+import org.apache.commons.lang3.ObjectUtils;
+import org.apache.commons.lang3.StringUtils;
 
 public class EmployeeResourceWiseAccessPredicateService {
 	
@@ -14,26 +15,42 @@ public class EmployeeResourceWiseAccessPredicateService {
 		
 		BooleanBuilder builder = new BooleanBuilder();
 		
-		if (!StringUtils.isEmpty(employeeResourceWiseAccessSearchDto.getEmployeeId())) {
+		if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getEmployeeId())) {
 			builder.or(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessSearchDto.getEmployeeId()));
 		}
-		if (!StringUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceId())) {
+		if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceId())) {
 			builder.or(qEmployeeResourceWiseAccess.resourceId.eq(employeeResourceWiseAccessSearchDto.getResourceId()));
 		}
-		if (!StringUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceEnumKey())) {
+		if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceEnumKey())) {
 			builder.or(qEmployeeResourceWiseAccess.resourceEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceEnumKey()));
 		}
-		if (!StringUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceEnumValue())) {
+		if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceEnumValue())) {
 			builder.or(qEmployeeResourceWiseAccess.resourceEnumValue.eq(employeeResourceWiseAccessSearchDto.getResourceEnumValue()));
 		}
-		if (!StringUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey())) {
+		if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey())) {
 			builder.or(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey()));
 		}
-		if (!StringUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumValue())) {
+		if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumValue())) {
 			builder.or(qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue.eq(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumValue()));
 		}
 		builder.and(qEmployeeResourceWiseAccess.enabled.eq(true));
 		return builder;
 	}
+
+  public static Predicate resourceWiseAccessSearch(EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
+
+    BooleanBuilder builder = new BooleanBuilder();
+
+    if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceEnumKey())) {
+      builder.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceEnumKey()));
+    }
+    if (org.apache.commons.lang3.StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getSearchTerm())) {
+      BooleanBuilder bb = new BooleanBuilder();
+      bb.or(qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue.containsIgnoreCase(employeeResourceWiseAccessSearchDto.getSearchTerm()));
+      builder.and(bb);
+    }
+    builder.and(qEmployeeResourceWiseAccess.enabled.eq(true));
+    return builder;
+  }
 	
 }

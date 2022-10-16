@@ -35,6 +35,7 @@ public class EmployeeResourceWiseAccessService {
   public EmployeeResourceWiseAccessDto save(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
       .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
+    employeeResourceWiseAccess.setEnabled(employeeResourceWiseAccessDto.getEnabled());
     EmployeeResourceWiseAccess employeeResourceWiseAccessDb = employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
     return EmployeeResourceWiseAccessTransformService.mapEmployeeResourceWiseAccessDto(employeeResourceWiseAccessDb);
   }
@@ -45,7 +46,7 @@ public class EmployeeResourceWiseAccessService {
       Sort.by("createdDate").descending());
     Page<EmployeeResourceWiseAccess> employeeResourceAccessPage = employeeResourceWiseAccessRepository.findAll(predicate, pageable);
     List<EmployeeResourceWiseAccessDto> employeeResourceAccessList = employeeResourceAccessPage.getContent().stream()
-      .map(era -> EmployeeResourceWiseAccessTransformService.mapEmployeeResourceWiseAccessDto(era))
+      .map(EmployeeResourceWiseAccessTransformService::mapEmployeeResourceWiseAccessDto)
       .collect(Collectors.toList());
     return new PageImpl<>(employeeResourceAccessList, pageable, employeeResourceAccessPage.getTotalElements());
   }
@@ -56,14 +57,14 @@ public class EmployeeResourceWiseAccessService {
     List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList = StreamSupport
       .stream(employeeResourceAccessIterable.spliterator(), true)
       .collect(Collectors.toList()).stream()
-      .map(era -> EmployeeResourceWiseAccessTransformService.mapEmployeeResourceWiseAccessDto(era))
+      .map(EmployeeResourceWiseAccessTransformService::mapEmployeeResourceWiseAccessDto)
       .collect(Collectors.toList());
     return new PageImpl<>(employeeResourceWiseAccessDtoList);
   }
 
 
   public Page<EmployeeResourceWiseAccessProjection> resourceWiseAccessPage(EmployeeResourceWiseAccessSearchDto searchDto) {
-    Predicate predicate = EmployeeResourceWiseAccessPredicateService.employeeResourceAccessSearch(searchDto);
+    Predicate predicate = EmployeeResourceWiseAccessPredicateService.resourceWiseAccessSearch(searchDto);
     Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
       Sort.by("createdDate").descending());
 
@@ -71,45 +72,56 @@ public class EmployeeResourceWiseAccessService {
     final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
     final QEmployee qEmployee = QEmployee.employee;
     List<EmployeeResourceWiseAccessProjection> projectionList = new ArrayList<>();
-    if (searchDto.getResourceEnumKey().equals(ResourceEnum.DEPARTMENT)) {
+
+    if (searchDto.getResourceEnumKey().equals(ResourceEnum.BRANCH)) {
+      final QBranch qBranch = QBranch.branch;
+      query.from(qEmployeeResourceWiseAccess)
+        .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+        .leftJoin(qBranch).on(qEmployeeResourceWiseAccess.resourceId.eq(qBranch.id))
+        .where(predicate)
+        .orderBy()
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset());
+      projectionList = query.select(new QEmployeeResourceWiseAccessProjection(qEmployeeResourceWiseAccess.id,
+          qEmployee.id, qEmployee.fullName, qEmployeeResourceWiseAccess.resourceEnumValue, qBranch.id, qBranch.name,
+          qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault, qEmployeeResourceWiseAccess.enabled))
+        .fetch();
+    } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.DEPARTMENT)) {
       final QDepartment qDepartment = QDepartment.department;
       query.from(qEmployeeResourceWiseAccess)
         .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
         .leftJoin(qDepartment).on(qEmployeeResourceWiseAccess.resourceId.eq(qDepartment.id))
-        .where(qEmployeeResourceWiseAccess.resourceEnumKey.eq(searchDto.getResourceEnumKey())
-        )
+        .where(predicate)
         .orderBy()
         .limit(pageable.getPageSize())
         .offset(pageable.getOffset());
       projectionList = query.select(new QEmployeeResourceWiseAccessProjection(qEmployeeResourceWiseAccess.id,
           qEmployee.id, qEmployee.fullName, qEmployeeResourceWiseAccess.resourceEnumValue, qDepartment.id, qDepartment.name,
-          qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
+          qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault, qEmployeeResourceWiseAccess.enabled))
         .fetch();
     } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.ROOM)) {
       final QRoom qRoom = QRoom.room;
       query.from(qEmployeeResourceWiseAccess)
         .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
         .leftJoin(qRoom).on(qEmployeeResourceWiseAccess.resourceId.eq(qRoom.id))
-        .where(qEmployeeResourceWiseAccess.resourceEnumKey.eq(searchDto.getResourceEnumKey())
-        )
+        .where(predicate)
         .orderBy()
         .limit(pageable.getPageSize())
         .offset(pageable.getOffset());
       projectionList = query.select(new QEmployeeResourceWiseAccessProjection(qEmployeeResourceWiseAccess.id,
           qEmployee.id, qEmployee.fullName, qEmployeeResourceWiseAccess.resourceEnumValue, qRoom.id, qRoom.name,
-          qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
+          qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault, qEmployeeResourceWiseAccess.enabled))
         .fetch();
-    }else if (searchDto.getResourceEnumKey().equals(ResourceEnum.STORE)) {
+    } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.STORE)) {
       query.from(qEmployeeResourceWiseAccess)
         .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
-        .where(qEmployeeResourceWiseAccess.resourceEnumKey.eq(searchDto.getResourceEnumKey())
-        )
+        .where(predicate)
         .orderBy()
         .limit(pageable.getPageSize())
         .offset(pageable.getOffset());
       projectionList = query.select(new QEmployeeResourceWiseAccessProjection(qEmployeeResourceWiseAccess.id,
           qEmployee.id, qEmployee.fullName, qEmployeeResourceWiseAccess.resourceEnumValue, qEmployeeResourceWiseAccess.resourceId, null,
-          qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
+          qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault, qEmployeeResourceWiseAccess.enabled))
         .fetch();
     }
 
