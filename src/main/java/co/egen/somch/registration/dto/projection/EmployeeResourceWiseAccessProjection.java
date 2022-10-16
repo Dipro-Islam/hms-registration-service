@@ -20,12 +20,13 @@ public class EmployeeResourceWiseAccessProjection {
   private String resourceName;
   private String resourceWiseAccessEnumValue;
   private Boolean isDefault;
+  private Boolean enabled;
 
 
   @QueryProjection
   public EmployeeResourceWiseAccessProjection(String id, String employeeId, String employeeName,
                                               String resourceEnumValue, String resourceId, String resourceName,
-                                              String resourceWiseAccessEnumValue, Boolean isDefault) {
+                                              String resourceWiseAccessEnumValue, Boolean isDefault, Boolean enabled) {
     this.id = id;
     this.employeeId = employeeId;
     this.employeeName = employeeName;
@@ -34,6 +35,7 @@ public class EmployeeResourceWiseAccessProjection {
     this.resourceName = resourceName;
     this.resourceWiseAccessEnumValue = resourceWiseAccessEnumValue;
     this.isDefault = isDefault;
+    this.enabled = enabled;
   }
 
 }
