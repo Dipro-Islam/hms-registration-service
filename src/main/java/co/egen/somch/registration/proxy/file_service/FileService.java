@@ -29,9 +29,9 @@ public class FileService {
 		}
 	}
 	
-	public byte[] getFile(String id, String fileTypeEnumKey) {
+	public byte[] getFile(String fileId) {
 		try {
-			return fileServiceProxy.fileDownload(id, fileTypeEnumKey);
+			return fileServiceProxy.fileDownload(fileId);
 		} catch (Exception e) {
 			log.error("Cannot connect to file server !!!");
 			return new byte[0];

@@ -229,7 +229,7 @@ public class PatientRegInfoService {
     PatientRegInfo patientRegInfo = patientRegInfoRepository.findById(registrationId)
         .orElseThrow(() -> new NotFoundException(
             String.format("PatientRegInfo not found with id [%s]", registrationId)));
-    return fileService.getFile("patientRegInfo.get()", "fileTypeEnumKey");
+    return fileService.getFile("patientRegInfo.get()");
   }
 
   public ResponseEntity<ApiResponse<FileInfoDto>> saveRegistrationDoc(MultipartFile file) {
@@ -240,7 +240,7 @@ public class PatientRegInfoService {
     PatientRegInfo patientRegInfo = patientRegInfoRepository.findById(registrationId)
         .orElseThrow(() -> new NotFoundException(
             String.format("PatientRegInfo not found with id [%s]", registrationId)));
-    return fileService.getFile("patientRegInfo.get()", "fileTypeEnumKey");
+    return fileService.getFile("patientRegInfo.get()");
   }
 
   @Transactional
@@ -545,11 +545,13 @@ public class PatientRegInfoService {
       PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
 
       var params = new HashMap<String, Object>();
-      byte[] patientImage = fileService.getFile(patientRegInfo.getId(), "fileTypeEnumKey");
+      byte[] patientImage = fileService.getFile(patientRegInfo.getProfileImageFileId());
       params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO_SM));
       if(patientImage.length != 0) {
+        System.out.println("patientImage.length != 0");
         params.put("patientImage", ImageIO.read(new ByteArrayInputStream(patientImage)));
       } else {
+        System.out.println("patientImage.length == 0");
         params.put("patientImage", ImageIO.read(functionInputStream.apply("/reports/images/avaterImage.jpg")));
       }
       params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));

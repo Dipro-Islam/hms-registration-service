@@ -1,7 +1,5 @@
 POST http://localhost:9014/api/v1/registration/test
-Authorization: Bearer {{access_token}}
 Content-Type: application/json
-
 
 ###
 

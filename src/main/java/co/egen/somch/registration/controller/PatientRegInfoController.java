@@ -26,7 +26,7 @@ import java.util.Objects;
 import java.util.UUID;
 
 @RestController
-@RequestMapping(path = "/patient-reg-info", produces = {"application/json"})
+@RequestMapping(path = "/patient-reg-info")
 @Slf4j
 @AllArgsConstructor
 public class PatientRegInfoController {
