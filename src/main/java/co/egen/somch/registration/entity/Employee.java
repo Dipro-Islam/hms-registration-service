@@ -258,6 +258,9 @@ public class Employee extends Auditable {
   @Column(name = "signatory", length = 5000)
   private String signatory;
 
+  @Column(name = "specialities", length = 5000)
+  private String specialityList;
+
   public Employee(String id) {
     this.id = id;
   }
