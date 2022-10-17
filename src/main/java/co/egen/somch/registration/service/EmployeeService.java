@@ -37,6 +37,7 @@ public class EmployeeService {
     private final EmployeeRepository employeeRepository;
     private final EntityManager entityManager;
     private final EntityValidationService entityValidationService;
+    private final LookupDetailService lookupDetailService;
 
     public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
         var employee = new Employee();
@@ -49,6 +50,8 @@ public class EmployeeService {
         BeanUtils.copyProperties(employeeDto, employee);
         employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
 
+        employee.setSpecialityList(lookupDetailService
+            .getLookupDetailDtoListAsString(employeeDto.getSpecialityList()));
         employeeRepository.save(employee);
         BeanUtils.copyProperties(employee, employeeDto);
         return employeeDto;
@@ -83,6 +86,8 @@ public class EmployeeService {
         Employee employee = entityValidationService.validateEmployee(id);
         var employeeDto = new EmployeeDto();
         BeanUtils.copyProperties(employee, employeeDto);
+        employeeDto.setSpecialityList(lookupDetailService
+            .getLookupDetailDtoListFromString(employee.getSpecialityList()));
         return employeeDto;
     }
 
