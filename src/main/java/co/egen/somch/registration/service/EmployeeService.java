@@ -38,54 +38,49 @@ public class EmployeeService {
     private final EntityManager entityManager;
     private final EntityValidationService entityValidationService;
 
-
     public EmployeeDto saveEmployee(EmployeeDto employeeDto) {
         var employee = new Employee();
-        Optional<Employee> duplicateCheck = employeeRepository.findByUsername(employeeDto.getUsername());
-        if (duplicateCheck.isPresent()) {
-            throw new NotFoundException(String.format("User name already exist!"));
+        if (isUsernameExists(employeeDto)) {
+            throw new IllegalArgumentException(String.format("Username already exist!"));
+        }
+        if (isEmployeeNcIdExists(employeeDto)) {
+            throw new IllegalArgumentException(String.format("Employee NC ID already exist!"));
         }
         BeanUtils.copyProperties(employeeDto, employee);
         employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
 
-        Employee employeeDb = employeeRepository.save(employee);
-        var employeeDtoReturn = new EmployeeDto();
-        BeanUtils.copyProperties(employeeDb, employeeDtoReturn);
-        return employeeDtoReturn;
+        employeeRepository.save(employee);
+        BeanUtils.copyProperties(employee, employeeDto);
+        return employeeDto;
     }
 
     public EmployeeDto updateEmployee(String id, EmployeeDto employeeDto) {
-        Optional<Employee> employeeOptional = employeeRepository.findById(id);
-        if (employeeOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Employee not found with id [%s]", id));
+
+        Employee employee  = entityValidationService.validateEmployee(id);
+
+        if (isUsernameExists(employeeDto) && !employee.getUsername().equals(employeeDto.getUsername())) {
+            throw new IllegalArgumentException(String.format("Username already exist!"));
         }
-        var ref = new Object() {
-            Employee updatedEmployee;
-        };
-        employeeOptional.ifPresent(employee -> {
-            BeanUtils.copyProperties(employeeDto, employee);
-            employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
-            ref.updatedEmployee = employeeRepository.save(employee);
-        });
-        BeanUtils.copyProperties(ref.updatedEmployee, employeeDto);
+        if (isEmployeeNcIdExists(employeeDto) && !employee.getEmployeeNcId().equals(employeeDto.getEmployeeNcId())) {
+            throw new IllegalArgumentException(String.format("Employee NC ID already exist!"));
+        }
+
+        BeanUtils.copyProperties(employeeDto, employee);
+        employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
+        employeeRepository.save(employee);
+
+        BeanUtils.copyProperties(employee, employeeDto);
         return employeeDto;
     }
 
     public void disableEmployee(String id) {
-        Optional<Employee> employeeOptional = employeeRepository.findById(id);
-        if (employeeOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Employee not found with id [%s]", id));
-        }
-        employeeOptional.ifPresent(employee -> {
-            employee.setEnabled(false);
-            employeeRepository.save(employee);
-        });
+        Employee employee = entityValidationService.validateEmployee(id);
+        employee.setEnabled(false);
+        employeeRepository.save(employee);
     }
 
     public EmployeeDto getEmployeeById(String id) {
-        Employee employee = employeeRepository.findById(id).orElseThrow(
-                () -> new NotFoundException(String.format("Employee not found with id [%s]", id)));
-
+        Employee employee = entityValidationService.validateEmployee(id);
         var employeeDto = new EmployeeDto();
         BeanUtils.copyProperties(employee, employeeDto);
         return employeeDto;
@@ -223,5 +218,14 @@ public class EmployeeService {
         return resourceBucketService.getFile(employeeOptional.get().getSignatureFileId(),
                                              ResourceCategoryConstant.EmployeeSignature);
     }*/
+
+
+    public boolean isUsernameExists(EmployeeDto employeeDto) {
+      return employeeRepository.findByUsername(employeeDto.getUsername()).isPresent();
+    }
+
+    public boolean isEmployeeNcIdExists(EmployeeDto employeeDto) {
+        return employeeRepository.findByEmployeeNcId(employeeDto.getEmployeeNcId()).isPresent();
+    }
 
 }
