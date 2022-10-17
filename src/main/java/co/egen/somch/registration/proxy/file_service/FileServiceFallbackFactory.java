@@ -25,7 +25,7 @@ public class FileServiceFallbackFactory implements FallbackFactory<FileServicePr
 			}
 			
 			@Override
-			public byte[] fileDownload(String id, String fileTypeEnumKey) {
+			public byte[] fileDownload(String id) {
 				return new byte[0];
 			}
 			
