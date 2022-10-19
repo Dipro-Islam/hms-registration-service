@@ -102,7 +102,7 @@ public class PatientRegInfoService {
   }
 
   @Transactional
-  public PatientRegInfoDto updateRegistration(String id, PatientRegInfoDto patientRegInfoDto) {
+  public PatientRegInfoDto updateRegistration(PatientRegInfoDto patientRegInfoDto) {
 
     //todo: need to throw the proper exception instead of NotFoundException
     if(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey() == PatientRelationTypeEnum.SELF
@@ -110,7 +110,7 @@ public class PatientRegInfoService {
         throw new NotFoundException("Can not have more than one self");
     }
 
-    PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(id);
+    PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegInfoDto.getId());
     PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
     newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
     newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
