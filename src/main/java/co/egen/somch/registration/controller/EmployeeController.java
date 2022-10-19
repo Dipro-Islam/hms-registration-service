@@ -81,6 +81,7 @@ public class EmployeeController {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
+            e.printStackTrace();
             log.error("Error in getting employee info by id {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }

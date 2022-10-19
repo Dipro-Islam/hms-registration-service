@@ -12,7 +12,9 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.RandomStringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -70,6 +72,10 @@ public class EmployeeService {
 
         BeanUtils.copyProperties(employeeDto, employee);
         employee.setEmployeeTypeEnumValue(employeeDto.getEmployeeTypeEnumKey().getValue());
+        if(CollectionUtils.isNotEmpty(employeeDto.getSpecialityList())) {
+            employee.setSpecialityList(lookupDetailService
+                .getLookupDetailDtoListAsString(employeeDto.getSpecialityList()));
+        }
         employeeRepository.save(employee);
 
         BeanUtils.copyProperties(employee, employeeDto);
@@ -86,8 +92,10 @@ public class EmployeeService {
         Employee employee = entityValidationService.validateEmployee(id);
         var employeeDto = new EmployeeDto();
         BeanUtils.copyProperties(employee, employeeDto);
-        employeeDto.setSpecialityList(lookupDetailService
-            .getLookupDetailDtoListFromString(employee.getSpecialityList()));
+        if(StringUtils.isNotEmpty(employee.getSpecialityList())) {
+            employeeDto.setSpecialityList(lookupDetailService
+                .getLookupDetailDtoListFromString(employee.getSpecialityList()));
+        }
         return employeeDto;
     }
 
