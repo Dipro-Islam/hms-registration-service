@@ -49,15 +49,14 @@ public class PatientRegInfoController {
     }
   }
   
-  @PutMapping("/{id}")
+  @PutMapping()
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> update(
-      @PathVariable String id,
       @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
     try {
       //patientRegInfoService.updateRegistration(id, patientRegInfoDto);
       return responseFactory.updateResponse(
           "updated successfully",
-          patientRegInfoService.updateRegistration(id, patientRegInfoDto));
+          patientRegInfoService.updateRegistration(patientRegInfoDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
