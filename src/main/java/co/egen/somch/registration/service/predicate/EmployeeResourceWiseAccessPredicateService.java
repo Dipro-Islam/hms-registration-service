@@ -49,7 +49,6 @@ public class EmployeeResourceWiseAccessPredicateService {
       bb.or(qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue.containsIgnoreCase(employeeResourceWiseAccessSearchDto.getSearchTerm()));
       builder.and(bb);
     }
-    builder.and(qEmployeeResourceWiseAccess.enabled.eq(true));
     return builder;
   }
 	
