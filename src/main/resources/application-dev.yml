@@ -3,8 +3,9 @@ eureka:
     serviceUrl:
       defaultZone: http://116.68.206.158:9011/eureka
   instance:
-    hostname: 116.68.206.155
+    hostname: 116.68.206.158
     instance-id: ${spring.application.name}:${server.port}
+    preferIpAddress: false
 
 security:
   oauth2:
