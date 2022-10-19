@@ -6,7 +6,7 @@ cd /home/somch/somch_dev/registration-service ; \
 sudo docker compose -f docker-compose.yml --profile dev down ; \
 sudo docker image rm  shaiful365/registration-service-0.0.1 ; \
 git pull ; \
-mvn clean install ; \
+mvn clean package ; \
 sudo docker build -t shaiful365/registration-service-0.0.1 . ; \
 sudo docker compose -f docker-compose.yml --profile dev up -d
 
