@@ -112,10 +112,10 @@ public class EmployeeResourceWiseAccessController {
   @PostMapping("/departmentListByCurrentEmployee")
   @PreAuthorize("permitAll")
   public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> departmentListByCurrentEmployee(
-          @RequestBody EmployeeResourceWiseAccessSearchDto searchDto) {
+          @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
     try {
       return responseFactory.getResponse(
-        employeeResourceWiseAccessServiceForDepartment.departmentListByCurrentEmployee(searchDto));
+        employeeResourceWiseAccessServiceForDepartment.departmentListByCurrentEmployee(resourceWiseAccessEnumList));
     } catch (Exception e) {
       e.printStackTrace();
       log.error("Error in searchDepartment {}", e.getMessage());
