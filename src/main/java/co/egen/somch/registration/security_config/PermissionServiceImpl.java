@@ -16,7 +16,7 @@ public class PermissionServiceImpl implements PermissionService {
 
   public List<ApiInfoDto> getPermitAllUriList(){
     List<ApiInfoDto> permitAllApiInfoDtoList= List.of(
-      new ApiInfoDto("post","/api/v1/registration/test2/{id}")
+      new ApiInfoDto("post","/api/v1/registration/test-with-out-auth")
     );
 
     return permitAllApiInfoDtoList;

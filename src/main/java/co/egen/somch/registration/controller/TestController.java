@@ -23,8 +23,21 @@ public class TestController {
     private final TestService testService;
     private final CurrentEmployeeProvider currentEmployeeProvider;
 
-    @PostMapping("/test")
-    public ResponseEntity<ApiResponse<String>> test() {
+    @PostMapping("/test-with-out-auth")
+    public ResponseEntity<ApiResponse<String>> testWithoutAuth() {
+        try {
+            return responseFactory.getResponse("test success");
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            log.error("Error in department {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @PostMapping("/test-with-auth")
+    public ResponseEntity<ApiResponse<String>> testWithAuth() {
         try {
             System.out.println(currentEmployeeProvider.getCurrentEmployee().getId());
             System.out.println(currentEmployeeProvider.getCurrentEmployee().getFullName());
