@@ -1,6 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.registration.entity.DepartmentRoom;
@@ -54,7 +55,7 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
   }
 
 
-  public List<EmployeeDepartmentProjection> departmentListByCurrentEmployee(EmployeeResourceWiseAccessSearchDto searchDto) {
+  public List<EmployeeDepartmentProjection> departmentListByCurrentEmployee(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
     //Predicate predicate = departmentSearch(departmentSearchDto);
     String currentEmployeeId = currentEmployeeProvider.getCurrentEmployee().getId();
     final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
@@ -68,7 +69,7 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
             .where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
                     .and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.DEPARTMENT))
                     .and(qEmployeeResourceWiseAccess.enabled.eq(true))
-                    .and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(searchDto.getResourceWiseAccessEnumKey()))
+                    .and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
             );
     return query.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
                     qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
