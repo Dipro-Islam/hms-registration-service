@@ -16,6 +16,7 @@ public class BranchTransformService {
 
   public static Branch mapBranch(Branch branch, BranchDto branchDto) {
     return branch
+        .setId(branchDto.getId())
         .setName(branchDto.getName());
   }
 }
