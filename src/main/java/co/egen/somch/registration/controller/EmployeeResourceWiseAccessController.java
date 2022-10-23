@@ -224,4 +224,18 @@ public class EmployeeResourceWiseAccessController {
       return responseFactory.errorResponse("Error");
     }
   }
+
+  @PostMapping("/roomListByCurrentEmployeeAndDepartment")
+  @PreAuthorize("permitAll")
+  public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployeeAndDepartment(
+          @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList, List<String> departmentIdList) {
+    try {
+      return responseFactory.getResponse(
+              employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployeeAndDepartment(resourceWiseAccessEnumList, departmentIdList));
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in searchRoom {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
 }

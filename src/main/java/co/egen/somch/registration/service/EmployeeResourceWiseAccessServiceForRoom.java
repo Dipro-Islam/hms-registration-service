@@ -125,5 +125,48 @@ public class EmployeeResourceWiseAccessServiceForRoom {
 		return new PageImpl<>(employeeRoomProjectionList);
 	}
 
+	public List<EmployeeRoomProjection> roomListByCurrentEmployeeAndDepartment(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList, List<String> departmentIdList){
 
+		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getId();
+		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
+		final QEmployee qEmployee = QEmployee.employee;
+		final QDepartment qDepartment = QDepartment.department;
+		final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
+		final QRoom qRoom = QRoom.room;
+
+		final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+		query.from(qEmployeeResourceWiseAccess)
+				.leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+				.leftJoin(qRoom).on(qEmployeeResourceWiseAccess.resourceId.eq(qRoom.id))
+				.leftJoin(qDepartmentRoom.room, qRoom)
+				.leftJoin(qDepartmentRoom.department, qDepartment)
+				.where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
+						.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.ROOM))
+						.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
+						.and(qDepartment.id.in(departmentIdList))
+				);
+
+		return query
+				.select(new QEmployeeRoomProjection(
+						qEmployeeResourceWiseAccess.id,
+						qEmployee.id,
+						qEmployee.employeeNcId,
+						qEmployee.emailPersonal,
+						qEmployee.contactNumber,
+						qEmployee.fullName,
+						qEmployee.firstName,
+						qEmployee.lastName,
+						qEmployee.fatherName,
+						qEmployee.motherName,
+						qEmployee.employeeTypeEnumKey,
+						qRoom.id,
+						qRoom.name,
+						qRoom.description,
+						qRoom.capacity,
+						qRoom.size,
+						qRoom.floorName,
+						qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
+						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
+				.fetch();
+	}
 }
