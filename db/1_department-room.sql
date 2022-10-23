@@ -3,7 +3,7 @@ INSERT INTO reg_department (id, created_by, created_at, enabled, name) VALUES
 ('medicine', 'system-generated', '2022-01-01 00:00:00.00000', true, 'Medicine'),
 ('dental', 'system-generated', '2022-01-01 00:00:00.00000', true, 'Dental OPD'),
 ('eye', 'system-generated', '2022-01-01 00:00:00.00000', true, 'Eye'),
-('emergency', 'system-generated', '2022-01-01 00:00:00.00000', true, 'Emergency'),
+('emergency', 'system-generated', '2022-01-01 00:00:00.00000', true, 'Emergency');
 
 INSERT INTO reg_room (id, created_by, created_at, enabled, name) VALUES
 ('medicine-101', 'system-generated', '2022-01-01 00:00:00.00000', true, 'Medicine-101'),
