@@ -54,9 +54,9 @@ public class DepartmentController {
     }
   }
 
-  @PutMapping("/{id}")
+  @PutMapping()
   public ResponseEntity<ApiResponse<DepartmentDto>> update(
-    @PathVariable("id") String id,
+    @RequestParam("id") String id,
     @Valid @RequestBody DepartmentDto departmentDto) {
     try {
       return responseFactory.updateResponse("updated successfully",
@@ -71,24 +71,11 @@ public class DepartmentController {
     }
   }
 
-  @DeleteMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+  @DeleteMapping()
+  public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
     try {
       departmentService.disableDepartment(id);
       return responseFactory.deleteResponse();
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in department {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
-
-  @GetMapping("/{id}")
-  public ResponseEntity<ApiResponse<DepartmentDto>> getById(@PathVariable("id") String id) {
-    try {
-      return responseFactory.getResponse(departmentService.getDepartmentById(id));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());

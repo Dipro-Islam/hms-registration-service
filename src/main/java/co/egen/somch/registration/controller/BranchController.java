@@ -53,8 +53,8 @@ public class BranchController {
     }
   }
 
-  @DeleteMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+  @DeleteMapping()
+  public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
     try {
       branchService.disableBranch(id);
       return responseFactory.deleteResponse();
