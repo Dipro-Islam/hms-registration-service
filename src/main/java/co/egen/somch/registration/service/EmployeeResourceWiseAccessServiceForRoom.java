@@ -62,6 +62,7 @@ public class EmployeeResourceWiseAccessServiceForRoom {
 						qEmployee.fatherName,
 						qEmployee.motherName,
 						qEmployee.employeeTypeEnumKey,
+						qEmployee.specialityList,
 						qRoom.id,
 						qRoom.name,
 						qRoom.description,
@@ -113,6 +114,7 @@ public class EmployeeResourceWiseAccessServiceForRoom {
 						qEmployee.fatherName,
 						qEmployee.motherName,
 						qEmployee.employeeTypeEnumKey,
+						qEmployee.specialityList,
 						qRoom.id,
 						qRoom.name,
 						qRoom.description,
@@ -123,6 +125,7 @@ public class EmployeeResourceWiseAccessServiceForRoom {
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue
 				))
 				.fetch();
+
 		return new PageImpl<>(employeeRoomProjectionList);
 	}
 
@@ -160,6 +163,7 @@ public class EmployeeResourceWiseAccessServiceForRoom {
 						qEmployee.fatherName,
 						qEmployee.motherName,
 						qEmployee.employeeTypeEnumKey,
+						qEmployee.specialityList,
 						qRoom.id,
 						qRoom.name,
 						qRoom.description,
