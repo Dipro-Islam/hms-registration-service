@@ -3,6 +3,7 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
+import co.egen.somch.registration.controller.request_dto.RoomAccessSearchDto;
 import co.egen.somch.registration.entity.DepartmentRoom;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.registration.dto.projection.*;
@@ -125,7 +126,7 @@ public class EmployeeResourceWiseAccessServiceForRoom {
 		return new PageImpl<>(employeeRoomProjectionList);
 	}
 
-	public List<EmployeeRoomProjection> roomListByCurrentEmployeeAndDepartment(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList, List<String> departmentIdList){
+	public List<EmployeeRoomProjection> roomListByCurrentEmployeeAndDepartment(RoomAccessSearchDto roomAccessSearchDto){
 
 		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getId();
 		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
@@ -142,8 +143,8 @@ public class EmployeeResourceWiseAccessServiceForRoom {
 				.leftJoin(qDepartmentRoom.department, qDepartment)
 				.where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
 						.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.ROOM))
-						.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
-						.and(qDepartment.id.in(departmentIdList))
+						.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(roomAccessSearchDto.getResourceWiseAccessEnumList()))
+						.and(qDepartment.id.in(roomAccessSearchDto.getDepartmentIdList()))
 				);
 
 		return query

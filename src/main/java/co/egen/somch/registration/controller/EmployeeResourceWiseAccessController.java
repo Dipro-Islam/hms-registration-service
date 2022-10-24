@@ -6,6 +6,7 @@ import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
+import co.egen.somch.registration.controller.request_dto.RoomAccessSearchDto;
 import co.egen.somch.registration.dto.projection.EmployeeResourceWiseAccessProjection;
 import co.egen.somch.registration.dto.projection.*;
 import co.egen.somch.registration.service.*;
@@ -228,10 +229,10 @@ public class EmployeeResourceWiseAccessController {
   @PostMapping("/roomListByCurrentEmployeeAndDepartment")
   @PreAuthorize("permitAll")
   public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployeeAndDepartment(
-          @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList, List<String> departmentIdList) {
+    @RequestBody RoomAccessSearchDto roomAccessSearchDto) {
     try {
       return responseFactory.getResponse(
-              employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployeeAndDepartment(resourceWiseAccessEnumList, departmentIdList));
+              employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployeeAndDepartment(roomAccessSearchDto));
     } catch (Exception e) {
       e.printStackTrace();
       log.error("Error in searchRoom {}", e.getMessage());
