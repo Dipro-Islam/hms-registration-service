@@ -10,6 +10,7 @@ import lombok.experimental.Accessors;
 
 import javax.persistence.EnumType;
 import javax.persistence.Enumerated;
+import java.util.List;
 
 @Getter
 @Setter
@@ -29,6 +30,7 @@ public class EmployeeRoomProjection {
 	private String motherName;
   @Enumerated(EnumType.STRING)
   private EmployeeTypeEnum employeeTypeEnumKey;
+	private String specialityJsonString;
 
 	private String roomId;
 	private String name;
@@ -43,7 +45,8 @@ public class EmployeeRoomProjection {
 	@QueryProjection
 	public EmployeeRoomProjection(String employeeResourceAccessId, String employeeId, String employeeNcId, String emailPersonal,
 																String contactNumber, String fullName, String firstName, String lastName, String fatherName,
-																String motherName, EmployeeTypeEnum employeeTypeEnumKey, String roomId, String name,
+																String motherName, EmployeeTypeEnum employeeTypeEnumKey,
+																String specialityJsonString, String roomId, String name,
 																String description, Integer capacity, String roomSize, String floorName,
 																String resourceWiseAccessEnumKey, String resourceWiseAccessEnumValue) {
 		this.employeeResourceAccessId = employeeResourceAccessId;
@@ -57,6 +60,7 @@ public class EmployeeRoomProjection {
 		this.fatherName = fatherName;
 		this.motherName = motherName;
 		this.employeeTypeEnumKey = employeeTypeEnumKey;
+		this.specialityJsonString = specialityJsonString;
 		this.roomId = roomId;
 		this.name = name;
 		this.description = description;
