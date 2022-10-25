@@ -5,16 +5,19 @@ import co.egen.somch.registration.entity.RoleApiInfo;
 
 public class RoleApiInfoTransformService {
 
-  public static RoleApiInfoDto toRoleApiInfoDto(RoleApiInfo role) {
+  public static RoleApiInfoDto toRoleApiInfoDto(RoleApiInfo roleApiInfo) {
     return new RoleApiInfoDto()
-      .setId(role.getId())
-
+      .setId(roleApiInfo.getId())
+      .setRoleDtoId(roleApiInfo.getRoleId())
+      .setApiInfoDtoId(roleApiInfo.getApiInfoId())
       ;
   }
 
-  public static RoleApiInfo toRoleApiInfo(RoleApiInfoDto roleDto) {
+  public static RoleApiInfo toRoleApiInfo(RoleApiInfoDto roleApiInfoDto) {
     return new RoleApiInfo()
-      .setId(roleDto.getId())
+      .setId(roleApiInfoDto.getId())
+      .setRoleId(roleApiInfoDto.getRoleDtoId())
+      .setApiInfoId(roleApiInfoDto.getRoleDtoId())
       ;
   }
 }
