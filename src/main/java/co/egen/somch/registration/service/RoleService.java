@@ -1,8 +1,11 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.RoleSearchDto;
 import co.egen.somch.registration.dto.acl.RoleDto;
+import co.egen.somch.registration.entity.EmployeeRole;
+import co.egen.somch.registration.entity.QEmployeeRole;
 import co.egen.somch.registration.entity.QRole;
 import co.egen.somch.registration.entity.Role;
 import co.egen.somch.registration.repository.RoleRepository;
@@ -25,6 +28,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class RoleService {
 
+  private final CurrentEmployeeProvider currentEmployeeProvider;
   private final EntityManager entityManager;
   private final RoleRepository roleRepository;
 
@@ -86,4 +90,21 @@ public class RoleService {
     return new PageImpl<>(roleDtoList, pageable, query.fetchCount());
   }
 
+  public List<RoleDto> currentEmployeeRole(RoleSearchDto roleSearchDto) {
+    final QRole qRole = QRole.role;
+    final QEmployeeRole qEmployeeRole = QEmployeeRole.employeeRole;
+    final JPAQuery<EmployeeRole> query = new JPAQuery<>(entityManager);
+
+    List<EmployeeRole> employeeRoleList = query.from(qEmployeeRole)
+      .leftJoin(qEmployeeRole.role,qRole)
+      .where(qEmployeeRole.employeeId.eq(currentEmployeeProvider.getCurrentEmployee().getId()))
+      .fetch();
+
+    var roleList= employeeRoleList.parallelStream().map(e-> e.getRole()).collect(Collectors.toList());
+
+    List<RoleDto> roleDtoList = roleList.parallelStream()
+      .map(RoleTransformService::toRoleDto)
+      .collect(Collectors.toList());
+    return roleDtoList;
+  }
 }

@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RestController
 @RequestMapping(path = "/role")
@@ -72,6 +73,18 @@ public class RoleController {
     @RequestBody RoleSearchDto roleSearchDto) {
     try {
         return responseFactory.getResponse(roleService.searchRole(roleSearchDto));
+    } catch (Exception e) {
+      log.error("Error in searchRole {}", e.getMessage());
+      e.printStackTrace();
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PostMapping("/current-employee-role")
+  public ResponseEntity<ApiResponse<List<RoleDto>>> currentEmployeeRole(
+    @RequestBody RoleSearchDto roleSearchDto) {
+    try {
+        return responseFactory.getResponse(roleService.currentEmployeeRole(roleSearchDto));
     } catch (Exception e) {
       log.error("Error in searchRole {}", e.getMessage());
       e.printStackTrace();
