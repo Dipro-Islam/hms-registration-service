@@ -1,6 +1,7 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
+import co.egen.somch.common.dto.registration_service.EmployeeWithPasswordDto;
 import co.egen.somch.common.dto.registration_service.EnumDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
@@ -27,10 +28,10 @@ public class EmployeeController {
     private final ApiResponseEntityFactory responseFactory;
     
     @PostMapping()
-    public ResponseEntity<ApiResponse<EmployeeDto>> save(@Valid @RequestBody EmployeeDto employeeDto) {
+    public ResponseEntity<ApiResponse<EmployeeDto>> save(@Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
         try {
             return responseFactory.saveResponse("employee save success",
-                                                employeeService.saveEmployee(employeeDto));
+                                                employeeService.saveEmployee(employeeWithPasswordDto));
         } catch (IllegalArgumentException e) {
             log.error("{}", e.getMessage());
             return responseFactory.badRequest(e.getMessage());
@@ -43,10 +44,10 @@ public class EmployeeController {
     
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<EmployeeDto>> update(@PathVariable("id") String id,
-                                                           @Valid @RequestBody EmployeeDto employeeDto) {
+                                                           @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
         try {
             return responseFactory.updateResponse("employee updated success",
-                                                  employeeService.updateEmployee(id, employeeDto));
+                                                  employeeService.updateEmployee(id, employeeWithPasswordDto));
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -54,6 +55,7 @@ public class EmployeeController {
             log.error("{}", e.getMessage());
             return responseFactory.badRequest(e.getMessage());
         } catch (Exception e) {
+            e.printStackTrace();
             log.error("Error in employee update {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
