@@ -154,6 +154,7 @@ public class EmployeeResourceWiseAccessServiceForRoom {
                 .where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
                         .and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.ROOM))
                         .and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(roomAccessSearchDto.getResourceWiseAccessEnumList()))
+                        .and(qEmployeeResourceWiseAccess.enabled.eq(true))
                 );
 
         return query
