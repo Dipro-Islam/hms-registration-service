@@ -5,6 +5,7 @@ import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAcc
 import co.egen.somch.registration.entity.QEmployeeResourceWiseAccess;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
+import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 
@@ -49,6 +50,9 @@ public class EmployeeResourceWiseAccessPredicateService {
       BooleanBuilder bb = new BooleanBuilder();
       bb.or(qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue.containsIgnoreCase(employeeResourceWiseAccessSearchDto.getSearchTerm()));
       builder.and(bb);
+    }
+    if(CollectionUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList())) {
+      builder.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList()));
     }
     return builder;
   }
