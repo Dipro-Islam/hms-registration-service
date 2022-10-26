@@ -96,7 +96,7 @@ public class RoleService {
     final JPAQuery<EmployeeRole> query = new JPAQuery<>(entityManager);
 
     List<EmployeeRole> employeeRoleList = query.from(qEmployeeRole)
-      .leftJoin(qEmployeeRole.role,qRole)
+      .leftJoin(qEmployeeRole.role,qRole).fetchJoin()
       .where(qEmployeeRole.employeeId.eq(currentEmployeeProvider.getCurrentEmployee().getId()))
       .fetch();
 
