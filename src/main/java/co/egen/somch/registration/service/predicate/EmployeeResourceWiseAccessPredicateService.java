@@ -42,30 +42,33 @@ public class EmployeeResourceWiseAccessPredicateService {
   public static Predicate resourceWiseAccessSearch(EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
 
     BooleanBuilder builder = new BooleanBuilder();
-
+    if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getEmployeeId())) {
+      builder.and(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessSearchDto.getEmployeeId()));
+    }
     if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceEnumKey())) {
       builder.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceEnumKey()));
-    }
-    if (org.apache.commons.lang3.StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getSearchTerm())) {
-      BooleanBuilder bb = new BooleanBuilder();
-      bb.or(qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue.containsIgnoreCase(employeeResourceWiseAccessSearchDto.getSearchTerm()));
-      builder.and(bb);
     }
     if(CollectionUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList())) {
       builder.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList()));
     }
-    return builder;
+    BooleanBuilder orBuilder = new BooleanBuilder();
+    if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getSearchTerm())) {
+      orBuilder.or(qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue.containsIgnoreCase(employeeResourceWiseAccessSearchDto.getSearchTerm()));
+    }
+    return builder.and(orBuilder);
   }
 
   public static Predicate searchDuplicate(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     BooleanBuilder bb = new BooleanBuilder();
     if (StringUtils.isNotEmpty(employeeResourceWiseAccessDto.getId())) {
-      bb.and(qEmployeeResourceWiseAccess.id.ne(employeeResourceWiseAccessDto.getId()));
+      bb.and(qEmployeeResourceWiseAccess.id.eq(employeeResourceWiseAccessDto.getId()));
+    }
+    if (StringUtils.isNotEmpty(employeeResourceWiseAccessDto.getEmployeeId())) {
+      bb.and(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessDto.getEmployeeId()));
     }
     if (StringUtils.isNotEmpty(employeeResourceWiseAccessDto.getResourceId())) {
       bb.and(qEmployeeResourceWiseAccess.resourceId.eq(employeeResourceWiseAccessDto.getResourceId()));
     }
-
     if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessDto.getResourceWiseAccessEnumKey())) {
       bb.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(employeeResourceWiseAccessDto.getResourceWiseAccessEnumKey()));
     }

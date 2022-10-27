@@ -2,11 +2,13 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.registration.dto.projection.EmployeeResourceWiseAccessProjection;
 import co.egen.somch.registration.dto.projection.QEmployeeResourceWiseAccessProjection;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
+import co.egen.somch.registration.repository.EmployeeRepository;
 import co.egen.somch.registration.repository.EmployeeResourceWiseAccessRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.EmployeeResourceWiseAccessPredicateService;
@@ -38,13 +40,14 @@ public class EmployeeResourceWiseAccessService {
   private final EntityManager entityManager;
   private final EmployeeResourceWiseAccessRepository employeeResourceWiseAccessRepository;
   private final EntityValidationService entityValidationService;
+  private final EmployeeRepository employeeRepository;
 
   public Boolean save(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     if (entityValidationService.validateDuplicateResourceWiseAccess(employeeResourceWiseAccessDto)) {
       return false;
     } else {
       EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
-              .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
+          .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
       employeeResourceWiseAccess.setEnabled(employeeResourceWiseAccessDto.getEnabled());
       employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
       return true;
@@ -139,21 +142,22 @@ public class EmployeeResourceWiseAccessService {
                       qEmployeeResourceWiseAccess.enabled))
               .fetch();
     } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.STORE)) {
-      query.from(qEmployeeResourceWiseAccess)
+      List<EmployeeResourceWiseAccess> employeeResourceWiseAccessList = query.from(qEmployeeResourceWiseAccess)
               .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
               .where(predicate)
               .orderBy()
               .limit(pageable.getPageSize())
-              .offset(pageable.getOffset());
-      projectionList = query.select(new QEmployeeResourceWiseAccessProjection(
-                      qEmployeeResourceWiseAccess.id,
-                      qEmployee.id, qEmployee.fullName,
-                      qEmployeeResourceWiseAccess.resourceEnumValue,
-                      qEmployeeResourceWiseAccess.resourceId, null,
-                      qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey,
-                      qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
-                      qEmployeeResourceWiseAccess.isDefault, qEmployeeResourceWiseAccess.enabled))
+              .offset(pageable.getOffset())
               .fetch();
+      projectionList = employeeResourceWiseAccessList.stream()
+          .map(itm-> {
+            var employeeResourceWiseAccessProjection = new EmployeeResourceWiseAccessProjection();
+            BeanUtils.copyProperties(itm,employeeResourceWiseAccessProjection);
+            employeeRepository.findById(itm.getEmployeeId()).ifPresent(employee -> {
+              employeeResourceWiseAccessProjection.setEmployeeName(employee.getFullName());
+            });
+            return employeeResourceWiseAccessProjection;
+          }).collect(Collectors.toList());
     } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.EMPLOYEE)) {
       //todo: need to be efficient
       List<EmployeeResourceWiseAccess> employeeResourceWiseAccessList = query.from(qEmployeeResourceWiseAccess)
@@ -184,9 +188,39 @@ public class EmployeeResourceWiseAccessService {
   }
 
 
+  public EmployeeResourceWiseAccessDto storeAccessSave(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+
+    if (entityValidationService.validateDuplicateResourceWiseAccess(employeeResourceWiseAccessDto)) {
+      throw new IllegalArgumentException("Store access already given !!!!");
+    }
+
+    EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
+        .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
+    employeeResourceWiseAccess.setEnabled(employeeResourceWiseAccessDto.getEnabled());
+    employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
+
+    BeanUtils.copyProperties(employeeResourceWiseAccess,employeeResourceWiseAccessDto);
+    return employeeResourceWiseAccessDto;
+  }
+
+
+  public EmployeeResourceWiseAccessDto storeAccessUpdate(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+
+    EmployeeResourceWiseAccess employeeResourceWiseAccess = entityValidationService
+        .validateEmployeeResourceWiseAccess(employeeResourceWiseAccessDto.getId());
+
+    BeanUtils.copyProperties(employeeResourceWiseAccessDto,employeeResourceWiseAccess);
+
+    employeeResourceWiseAccess.setEnabled(employeeResourceWiseAccessDto.getEnabled());
+    employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
+
+    BeanUtils.copyProperties(employeeResourceWiseAccess,employeeResourceWiseAccessDto);
+    return employeeResourceWiseAccessDto;
+  }
+
+
   public EmployeeResourceWiseAccessDto authorityTransferSave(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
 
-    //todo: need validation for transfer to authority
     if(entityValidationService.validateDuplicateResourceWiseAccess(employeeResourceWiseAccessDto)) {
       throw new IllegalArgumentException(String
           .format("Duplicate resource id found [%s] with ResourceWiseAccessEnum [%s]",
@@ -194,13 +228,17 @@ public class EmployeeResourceWiseAccessService {
               employeeResourceWiseAccessDto.getResourceWiseAccessEnumKey()));
     };
 
+    if(employeeResourceWiseAccessDto.getResourceWiseAccessEnumKey()
+        .equals(ResourceWiseAccessEnum.REQUISITION_AUTHORITY_ON_BEHALF_OF)) {
+      isValidAccessForRequisitionAuthorityOnBehalfOf(employeeResourceWiseAccessDto);
+    }
+
     EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
         .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
     employeeResourceWiseAccess.setEnabled(employeeResourceWiseAccessDto.getEnabled());
     employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
 
     return employeeResourceWiseAccessDto;
-
   }
 
 
@@ -216,5 +254,29 @@ public class EmployeeResourceWiseAccessService {
     BeanUtils.copyProperties(employeeResourceWiseAccess, employeeResourceWiseAccessDto);
 
     return employeeResourceWiseAccessDto;
+  }
+
+  public Boolean isValidAccessForRequisitionAuthorityOnBehalfOf(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+
+    List<EmployeeResourceWiseAccess> employeeResourceWiseAccessList = employeeResourceWiseAccessRepository
+        .findAllByEmployeeIdAndResourceEnumKeyAndResourceWiseAccessEnumKeyAndEnabledTrue(
+            employeeResourceWiseAccessDto.getEmployeeId(), ResourceEnum.STORE, ResourceWiseAccessEnum.REQUISITION_AUTHORITY_STORE_WISE
+        );
+
+    if(employeeResourceWiseAccessList.size()==0) {
+      throw new IllegalArgumentException(String
+          .format("Employee doesn't have any access right to Store wise Requisition"));
+    }
+
+    List<EmployeeResourceWiseAccess> employeeTransferToResourceWiseAccessList = employeeResourceWiseAccessRepository
+        .findAllByEmployeeIdAndResourceEnumKeyAndEnabledTrue(
+            employeeResourceWiseAccessDto.getResourceId(), ResourceEnum.STORE
+        );
+
+    if(employeeTransferToResourceWiseAccessList.size()==0) {
+      throw new IllegalArgumentException(String
+          .format("Transfer To Employee ID doesn't have any access to Store"));
+    }
+    return Boolean.TRUE;
   }
 }

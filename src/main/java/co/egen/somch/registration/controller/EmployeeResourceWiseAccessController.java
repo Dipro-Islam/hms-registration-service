@@ -37,7 +37,7 @@ public class EmployeeResourceWiseAccessController {
 
   @PostMapping("/save")
   public ResponseEntity<ApiResponse<Object>> save(
-          @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+      @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     try {
       if (employeeResourceWiseAccessService.save(employeeResourceWiseAccessDto)) {
         if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessDto.getId())) {
@@ -54,6 +54,38 @@ public class EmployeeResourceWiseAccessController {
     } catch (Exception e) {
       e.printStackTrace();
       log.error("Error in employeeResourceAccess {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PostMapping("/store-access-save")
+  public ResponseEntity<ApiResponse<Object>> storeAccessSave(
+          @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    try {
+      return responseFactory.saveResponse("save successfully",
+          employeeResourceWiseAccessService.storeAccessSave(employeeResourceWiseAccessDto));
+    } catch (IllegalArgumentException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.errorResponse(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in EmployeeResourceWiseAccessController::storeAccessSave {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PutMapping("/store-access-update")
+  public ResponseEntity<ApiResponse<Object>> storeAccessUpdate(
+      @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    try {
+      return responseFactory.updateResponse("update successfully",
+          employeeResourceWiseAccessService.storeAccessUpdate(employeeResourceWiseAccessDto));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in EmployeeResourceWiseAccessController::storeAccessUpdate {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -255,7 +287,7 @@ public class EmployeeResourceWiseAccessController {
       return responseFactory.saveResponse("save successfully");
     } catch (IllegalArgumentException e) {
       log.warn("{}", e.getMessage());
-      return responseFactory.errorResponse("Already Authority Transferred !!!");
+      return responseFactory.errorResponse(e.getMessage());
     } catch (Exception e) {
       e.printStackTrace();
       log.error("Error in EmployeeResourceWiseAccessController::authorityTransferSave {}", e.getMessage());
