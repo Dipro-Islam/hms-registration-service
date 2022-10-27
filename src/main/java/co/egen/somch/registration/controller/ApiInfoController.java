@@ -3,6 +3,7 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.controller.request_dto.ApiInfoSearchByRoleApiInfoDto;
 import co.egen.somch.registration.controller.request_dto.ApiInfoSearchDto;
 import co.egen.somch.registration.controller.request_dto.RoleApiInfoSearchDto;
 import co.egen.somch.registration.dto.acl.ApiInfoDto;
@@ -31,6 +32,18 @@ public class ApiInfoController {
     @RequestBody ApiInfoSearchDto apiInfoSearchDto) {
     try {
         return responseFactory.getResponse(apiInfoService.searchApiInfo(apiInfoSearchDto));
+    } catch (Exception e) {
+      log.error("Error in searchRoleApiInfo {}", e.getMessage());
+      e.printStackTrace();
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @PostMapping("/search/by-role-api-info")
+  public ResponseEntity<ApiResponse<Page<ApiInfoDto>>> searchApiInfoByRoleApiInfo(
+    @RequestBody ApiInfoSearchByRoleApiInfoDto apiInfoSearchByRoleApiInfoDto) {
+    try {
+        return responseFactory.getResponse(apiInfoService.searchApiInfoByRoleApiInfo(apiInfoSearchByRoleApiInfoDto));
     } catch (Exception e) {
       log.error("Error in searchRoleApiInfo {}", e.getMessage());
       e.printStackTrace();

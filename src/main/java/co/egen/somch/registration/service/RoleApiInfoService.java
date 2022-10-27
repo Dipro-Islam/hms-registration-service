@@ -36,6 +36,12 @@ public class RoleApiInfoService {
     return RoleApiInfoTransformService.toRoleApiInfoDto(savedRoleApiInfo);
   }
 
+  public List<RoleApiInfoDto> saveRoleApiInfoList(List<RoleApiInfoDto> roleApiInfoDtoList) {
+    var roleApiInfoList = roleApiInfoDtoList.parallelStream().map(e-> RoleApiInfoTransformService.toRoleApiInfo(e)).collect(Collectors.toList());
+    var savedRoleApiInfoList = roleApiInfoRepository.saveAll(roleApiInfoList);
+    return savedRoleApiInfoList.parallelStream().map(e-> RoleApiInfoTransformService.toRoleApiInfoDto(e)).collect(Collectors.toList());
+  }
+
   public RoleApiInfoDto updateRoleApiInfo(String id, RoleApiInfoDto roleApiInfoDto) {
     return null;
   }
@@ -73,5 +79,6 @@ public class RoleApiInfoService {
 
     return new PageImpl<>(roleApiInfoDtoList, pageable, query.fetchCount());
   }
+
 
 }

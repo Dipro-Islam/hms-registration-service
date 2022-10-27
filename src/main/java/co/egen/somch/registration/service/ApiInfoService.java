@@ -1,9 +1,12 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.registration.controller.request_dto.ApiInfoSearchByRoleApiInfoDto;
 import co.egen.somch.registration.controller.request_dto.ApiInfoSearchDto;
 import co.egen.somch.registration.dto.acl.ApiInfoDto;
 import co.egen.somch.registration.entity.ApiInfo;
 import co.egen.somch.registration.entity.QApiInfo;
+import co.egen.somch.registration.entity.QRoleApiInfo;
+import co.egen.somch.registration.entity.RoleApiInfo;
 import co.egen.somch.registration.repository.ApiInfoRepository;
 import co.egen.somch.registration.service.predicate.ApiInfoPredicateService;
 import co.egen.somch.registration.service.transform.ApiInfoTransformService;
@@ -48,4 +51,28 @@ public class ApiInfoService {
     return new PageImpl<>(apiInfoDtoList, pageable, query.fetchCount());
   }
 
+  public Page<ApiInfoDto> searchApiInfoByRoleApiInfo(ApiInfoSearchByRoleApiInfoDto apiInfoSearchByRoleApiInfoDto) {
+
+    final QApiInfo qApiInfo = QApiInfo.apiInfo;
+    final QRoleApiInfo qRoleApiInfo = QRoleApiInfo.roleApiInfo;
+    final JPAQuery<RoleApiInfo> query = new JPAQuery<>(entityManager);
+
+    Predicate predicate = ApiInfoPredicateService.apiInfoSearchByRoleApiInfo(apiInfoSearchByRoleApiInfoDto);
+    Pageable pageable = PageRequest.of(apiInfoSearchByRoleApiInfoDto.getPage(), apiInfoSearchByRoleApiInfoDto.getSize());
+
+    var roleApiInfoList = query.from(qRoleApiInfo)
+      .leftJoin(qRoleApiInfo.apiInfo, qApiInfo).fetchJoin()
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
+
+    var apiInfoList = roleApiInfoList.parallelStream().map(e-> e.getApiInfo()).collect(Collectors.toList());
+
+    List<ApiInfoDto> apiInfoDtoList = apiInfoList.stream()
+      .map(ApiInfoTransformService::toApiInfoDto)
+      .collect(Collectors.toList());
+
+    return new PageImpl<>(apiInfoDtoList, pageable, query.fetchCount());
+  }
 }

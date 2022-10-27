@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
+import java.util.List;
 
 @RestController
 @RequestMapping(path = "/role-api-info")
@@ -23,6 +24,21 @@ public class RoleApiInfoController {
   private final ApiResponseEntityFactory responseFactory;
   private final RoleApiInfoService roleApiInfoService;
 
+  @PostMapping("/save/list")
+  public ResponseEntity<ApiResponse<List<RoleApiInfoDto>>> saveList(
+    @Valid @RequestBody List<RoleApiInfoDto> roleApiInfoDtoList) {
+    try {
+      return responseFactory.saveResponse(
+        "roleApiInfo save success", roleApiInfoService.saveRoleApiInfoList(roleApiInfoDtoList));
+    } catch (NotFoundException e) {
+      log.error("{}", e.getMessage());
+      return responseFactory.notFound(e.getMessage());
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in roleApiInfo {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
   @PostMapping()
   public ResponseEntity<ApiResponse<RoleApiInfoDto>> save(@Valid @RequestBody RoleApiInfoDto roleApiInfoDto) {
     try {
@@ -73,12 +89,13 @@ public class RoleApiInfoController {
   public ResponseEntity<ApiResponse<Page<RoleApiInfoDto>>> searchRoleApiInfo(
     @RequestBody RoleApiInfoSearchDto roleApiInfoSearchDto) {
     try {
-        return responseFactory.getResponse(roleApiInfoService.searchRoleApiInfo(roleApiInfoSearchDto));
+      return responseFactory.getResponse(roleApiInfoService.searchRoleApiInfo(roleApiInfoSearchDto));
     } catch (Exception e) {
       log.error("Error in searchRoleApiInfo {}", e.getMessage());
       e.printStackTrace();
       return responseFactory.errorResponse("Error");
     }
   }
+
 
 }
