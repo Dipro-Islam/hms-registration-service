@@ -10,7 +10,6 @@ import lombok.experimental.Accessors;
 @Getter
 @Setter
 @Accessors(chain = true)
-@NoArgsConstructor
 public class EmployeeResourceWiseAccessProjection {
 
   private String id;
@@ -23,6 +22,10 @@ public class EmployeeResourceWiseAccessProjection {
   private String resourceWiseAccessEnumValue;
   private Boolean isDefault;
   private Boolean enabled;
+
+  public EmployeeResourceWiseAccessProjection() {
+
+  }
 
 
   @QueryProjection

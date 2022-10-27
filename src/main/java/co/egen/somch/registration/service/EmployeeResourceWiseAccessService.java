@@ -16,12 +16,16 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.ObjectUtils;
+import org.hibernate.DuplicateMappingException;
+import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -150,8 +154,67 @@ public class EmployeeResourceWiseAccessService {
                       qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
                       qEmployeeResourceWiseAccess.isDefault, qEmployeeResourceWiseAccess.enabled))
               .fetch();
+    } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.EMPLOYEE)) {
+      //todo: need to be efficient
+      List<EmployeeResourceWiseAccess> employeeResourceWiseAccessList = query.from(qEmployeeResourceWiseAccess)
+          .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id)).fetchJoin()
+          .where(predicate)
+          .orderBy()
+          .limit(pageable.getPageSize())
+          .offset(pageable.getOffset())
+          .fetch();
+
+      projectionList = employeeResourceWiseAccessList.stream()
+              .map(itm-> {
+                var employeeResourceWiseAccessProjection = new EmployeeResourceWiseAccessProjection();
+                BeanUtils.copyProperties(itm,employeeResourceWiseAccessProjection);
+                Optional.ofNullable(entityValidationService.validateEmployee(itm.getEmployeeId()))
+                    .ifPresent(employee -> {
+                      employeeResourceWiseAccessProjection.setEmployeeName(employee.getFullName());
+                    });
+                Optional.ofNullable(entityValidationService.validateEmployee(itm.getResourceId()))
+                    .ifPresent(employee -> {
+                      employeeResourceWiseAccessProjection.setResourceName(employee.getFullName());
+                    });
+
+                return employeeResourceWiseAccessProjection;
+              }).collect(Collectors.toList());
     }
     return new PageImpl<>(projectionList, pageable, query.fetchCount());
   }
 
+
+  public EmployeeResourceWiseAccessDto authorityTransferSave(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+
+    //todo: need validation for transfer to authority
+    if(entityValidationService.validateDuplicateResourceWiseAccess(employeeResourceWiseAccessDto)) {
+      throw new IllegalArgumentException(String
+          .format("Duplicate resource id found [%s] with ResourceWiseAccessEnum [%s]",
+              employeeResourceWiseAccessDto.getResourceId(),
+              employeeResourceWiseAccessDto.getResourceWiseAccessEnumKey()));
+    };
+
+    EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
+        .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
+    employeeResourceWiseAccess.setEnabled(employeeResourceWiseAccessDto.getEnabled());
+    employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
+
+    return employeeResourceWiseAccessDto;
+
+  }
+
+
+  public EmployeeResourceWiseAccessDto authorityTransferUpdate(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+
+    Objects.requireNonNull(employeeResourceWiseAccessDto.getId());
+    EmployeeResourceWiseAccess employeeResourceWiseAccess = entityValidationService
+        .validateEmployeeResourceWiseAccess(employeeResourceWiseAccessDto.getId());
+    BeanUtils.copyProperties(employeeResourceWiseAccessDto, employeeResourceWiseAccess);
+
+    employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
+
+    BeanUtils.copyProperties(employeeResourceWiseAccess, employeeResourceWiseAccessDto);
+
+    return employeeResourceWiseAccessDto;
+  }
 }

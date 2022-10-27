@@ -246,4 +246,39 @@ public class EmployeeResourceWiseAccessController {
       return responseFactory.errorResponse("Error");
     }
   }
+
+  @PostMapping("/authority-transfer-save")
+  public ResponseEntity<ApiResponse<EmployeeResourceWiseAccessDto>> authorityTransferSave(
+      @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    try {
+      employeeResourceWiseAccessService.authorityTransferSave(employeeResourceWiseAccessDto);
+      return responseFactory.saveResponse("save successfully");
+    } catch (IllegalArgumentException e) {
+      log.warn("{}", e.getMessage());
+      return responseFactory.errorResponse("Already Authority Transferred !!!");
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in EmployeeResourceWiseAccessController::authorityTransferSave {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+
+  @PutMapping("/authority-transfer-update")
+  public ResponseEntity<ApiResponse<EmployeeResourceWiseAccessDto>> authorityTransferUpdate(
+      @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    try {
+      employeeResourceWiseAccessService.authorityTransferUpdate(employeeResourceWiseAccessDto);
+      return responseFactory.saveResponse("save successfully");
+    } catch (IllegalArgumentException e) {
+      log.warn("{}", e.getMessage());
+      return responseFactory.errorResponse("Already Authority Transferred !!!");
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in EmployeeResourceWiseAccessController::authorityTransferSave {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+
 }

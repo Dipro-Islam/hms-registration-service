@@ -95,4 +95,10 @@ public class EntityValidationService {
     return employeeResourceWiseAccessRepository.exists(predicate);
   }
 
+  public EmployeeResourceWiseAccess validateEmployeeResourceWiseAccess(String id) {
+    Objects.requireNonNull(id);
+    return employeeResourceWiseAccessRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException(String
+            .format("EmployeeResourceWiseAccess not found with id: [%s]", id)));
+  }
 }
