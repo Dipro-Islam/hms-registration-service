@@ -3,7 +3,9 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.RoleApiInfoSearchDto;
 import co.egen.somch.registration.dto.acl.RoleApiInfoDto;
+import co.egen.somch.registration.entity.ApiInfo;
 import co.egen.somch.registration.entity.QRoleApiInfo;
+import co.egen.somch.registration.entity.Role;
 import co.egen.somch.registration.entity.RoleApiInfo;
 import co.egen.somch.registration.repository.RoleApiInfoRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
@@ -19,6 +21,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -37,7 +40,12 @@ public class RoleApiInfoService {
   }
 
   public List<RoleApiInfoDto> saveRoleApiInfoList(List<RoleApiInfoDto> roleApiInfoDtoList) {
-    var roleApiInfoList = roleApiInfoDtoList.parallelStream().map(e-> RoleApiInfoTransformService.toRoleApiInfo(e)).collect(Collectors.toList());
+
+    var roleApiInfoList = roleApiInfoDtoList.parallelStream()
+      .filter(rad -> !Objects.isNull(rad.getRoleDto().getId()) && !Objects.isNull(rad.getApiInfoDto().getId()) )
+      .map(rad->  new RoleApiInfo().setRole(new Role(rad.getRoleDto().getId())).setApiInfo(new ApiInfo(rad.getApiInfoDto().getId()))  )
+      .collect(Collectors.toList());
+
     var savedRoleApiInfoList = roleApiInfoRepository.saveAll(roleApiInfoList);
     return savedRoleApiInfoList.parallelStream().map(e-> RoleApiInfoTransformService.toRoleApiInfoDto(e)).collect(Collectors.toList());
   }

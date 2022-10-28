@@ -3,10 +3,13 @@ package co.egen.somch.registration.service.transform;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.registration.entity.Employee;
 
+import java.util.Objects;
+
 public class EmployeeTransformService {
 
-  public static EmployeeDto mapEmployeeDto(Employee employee, EmployeeDto employeeDto) {
-    return employeeDto
+  public static EmployeeDto toEmployeeDto(Employee employee) {
+    if(Objects.isNull(employee)){ return null; }
+    return new EmployeeDto()
       .setId(employee.getId())
       .setEmployeeNcId(employee.getEmployeeNcId())
       .setSalutation(employee.getSalutation())
@@ -71,8 +74,9 @@ public class EmployeeTransformService {
 
   }
 
-  public static Employee mapEmployee(Employee employee, EmployeeDto employeeDto) {
-    return employee
+  public static Employee toEmployee(EmployeeDto employeeDto) {
+    if(Objects.isNull(employeeDto)){ return null; }
+    return new Employee()
       .setId(employeeDto.getId())
       .setEmployeeNcId(employeeDto.getEmployeeNcId())
       .setSalutation(employeeDto.getSalutation())

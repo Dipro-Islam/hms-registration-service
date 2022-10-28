@@ -14,7 +14,9 @@ import java.util.List;
 public class ApiInfoSearchByRoleApiInfoDto {
 
   private List<String> roleApiInfoDtoIdList;
+  private List<String> roleIdList;
 
   private Integer page;
   private Integer size = 10;
+  
 }

@@ -28,6 +28,9 @@ public class ApiInfoPredicateService {
 		if (!CollectionUtils.isEmpty(apiInfoSearchByRoleApiInfoDto.getRoleApiInfoDtoIdList())) {
 			builder.and(qRoleApiInfo.id.in(apiInfoSearchByRoleApiInfoDto.getRoleApiInfoDtoIdList()));
     }
+		if (!CollectionUtils.isEmpty(apiInfoSearchByRoleApiInfoDto.getRoleIdList())) {
+			builder.and(qRoleApiInfo.roleId.in(apiInfoSearchByRoleApiInfoDto.getRoleIdList()));
+    }
 		return builder;
 	}
 }

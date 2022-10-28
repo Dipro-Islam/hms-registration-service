@@ -30,4 +30,7 @@ public class ApiInfo {
     @OneToMany(mappedBy = "apiInfo", fetch = FetchType.LAZY)
     private List<RoleApiInfo> roleApiInfoList;
 
+    public ApiInfo(String id) {
+        this.id = id;
+    }
 }

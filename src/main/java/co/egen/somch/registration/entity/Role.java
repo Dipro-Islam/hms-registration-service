@@ -33,4 +33,7 @@ public class Role  extends Auditable {
     @Column(name = "uiComponentAclMetaDtoForRoleJson")
     private String uiComponentAclMetaDtoForRoleJson;  // { version: 'v1',uiComponentAclDtoIdList: ['1','4','4-1']}
 
+    public Role(String id) {
+        this.id = id;
+    }
 }

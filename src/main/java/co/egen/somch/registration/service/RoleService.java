@@ -74,7 +74,7 @@ public class RoleService {
       .orderBy(qRole.createdDate.desc())
       .fetch();
 
-    List<RoleDto> roleDtoList = roleList.stream()
+    List<RoleDto> roleDtoList = roleList.parallelStream()
       .map(RoleTransformService::toRoleDto)
       .collect(Collectors.toList());
 

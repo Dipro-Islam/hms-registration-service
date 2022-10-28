@@ -5,8 +5,12 @@ import co.egen.somch.common.dto.registration_service.EmployeeWithPasswordDto;
 import co.egen.somch.common.dto.registration_service.EnumDto;
 import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.registration.controller.request_dto.*;
-import co.egen.somch.registration.entity.*;
+import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
+import co.egen.somch.registration.controller.request_dto.ForgetPasswordResetRequest;
+import co.egen.somch.registration.controller.request_dto.PasswordResetRequest;
+import co.egen.somch.registration.controller.request_dto.VerifyForgetPasswordRequest;
+import co.egen.somch.registration.entity.Employee;
+import co.egen.somch.registration.entity.QEmployee;
 import co.egen.somch.registration.repository.EmployeeRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import com.querydsl.core.types.Predicate;
@@ -22,12 +26,10 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
 import javax.persistence.EntityManager;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 

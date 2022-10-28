@@ -1,0 +1,8 @@
+### Save branch
+POST http://localhost:9014/api/v1/registration/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name" : "Branch-3"
+}
