@@ -1,19 +1,22 @@
 package co.egen.somch.registration.entity;
 
-
-import lombok.*;
+import co.egen.somch.common.enums.LookupEnumRelationEnum;
+import co.egen.somch.common.enums.ModuleEnum;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
 
 @Entity
-@Table(name = "reg_lookup_detail_relation")
+@Table(name = "LookupDetail_Relation")
 @Setter
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 @Accessors(chain = true)
 public class LookupDetailRelation extends Auditable {
 
@@ -22,18 +25,41 @@ public class LookupDetailRelation extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "lookup_detail_id_one", nullable = false, foreignKey = @ForeignKey(name = "fk_reg_lookup_detail_relation_lookup_detail_id_one"))
-  private LookupDetail lookupDetailOne;
+  @Column( nullable = false)
+  @Enumerated(EnumType.STRING)
+  private LookupEnumRelationEnum lookupEnumRelationEnumKey;
 
-  @Column(name = "lookup_detail_id_one", insertable = false, updatable = false)
-  private String lookupDetailOneId;
+  @Column( nullable = false)
+  @Enumerated(EnumType.STRING)
+  private ModuleEnum moduleEnumKey1;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "lookup_detail_id_many", nullable = false, foreignKey = @ForeignKey(name = "fk_reg_lookup_detail_relation_lookup_detail_id_many"))
-	private LookupDetail lookupDetailMany;
+  @Column( nullable = false)
+  private String lookupEnumKey1;
 
-  @Column(name = "lookup_detail_id_many", insertable = false, updatable = false)
-  private String lookupDetailManyId;
-	
+  @Column
+  private String lookupEnumValue1;
+
+  @Column(nullable = false)
+  private String lookupDetailId1;
+
+  @Column
+  private String lookupDetailName1;
+
+
+  @Column( nullable = false)
+  @Enumerated(EnumType.STRING)
+  private ModuleEnum moduleEnumKey2;
+
+  @Column(nullable = false)
+  private String lookupEnumKey2;
+
+  @Column
+  private String lookupEnumValue2;
+
+  @Column(nullable = false)
+  private String lookupDetailId2;
+
+  @Column
+  private String lookupDetailName2;
+
 }

@@ -1,0 +1,105 @@
+package co.egen.somch.registration.service;
+
+
+import co.egen.somch.common.dto.LookupDetailRelationDto;
+import co.egen.somch.common.dto.LookupEnumRelationEnumDto;
+import co.egen.somch.common.enums.LookupEnumRelationEnum;
+import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.registration.controller.request_dto.LookupDetailRelationSearchDto;
+import co.egen.somch.registration.entity.LookupDetailRelation;
+import co.egen.somch.registration.entity.QLookupDetailRelation;
+import co.egen.somch.registration.repository.LookupDetailRelationRepository;
+import co.egen.somch.registration.service.common.EntityValidationService;
+import co.egen.somch.registration.service.predicate.LookupDetailRelationPredicateService;
+import co.egen.somch.registration.service.transform.LookupDetailRelationTransform;
+import com.querydsl.core.types.Predicate;
+import com.querydsl.core.types.dsl.PathBuilderFactory;
+import com.querydsl.jpa.impl.JPAQuery;
+import lombok.AllArgsConstructor;
+import org.springframework.beans.BeanUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.support.Querydsl;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.EntityManager;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+
+@Service
+@AllArgsConstructor
+public class LookupDetailRelationService {
+
+  private final EntityManager entityManager;
+  private final LookupDetailRelationRepository lookupDetailRelationRepository;
+
+  @Transactional
+  public LookupDetailRelationDto save(LookupDetailRelationDto lookupDetailRelationDto) {
+    LookupDetailRelation lookupDetailRelation = LookupDetailRelationTransform
+      .toLookupDetailRelation(lookupDetailRelationDto);
+    return LookupDetailRelationTransform.toLookupDetailRelationDto(
+      lookupDetailRelationRepository.save(lookupDetailRelation));
+  }
+
+  @Transactional
+  public LookupDetailRelationDto update(LookupDetailRelationDto lookupDetailRelationDto) {
+    LookupDetailRelation lookupDetailRelation = validateLookupDetailRelation(lookupDetailRelationDto.getId());
+    BeanUtils.copyProperties(lookupDetailRelationDto, lookupDetailRelation);
+    lookupDetailRelation.setId(lookupDetailRelationDto.getId());
+    lookupDetailRelationRepository.save(lookupDetailRelation);
+    return LookupDetailRelationTransform.toLookupDetailRelationDto(lookupDetailRelation);
+  }
+
+  @Transactional
+  public void disable(String id) {
+    LookupDetailRelation lookupDetailRelation = validateLookupDetailRelation(id);
+    lookupDetailRelation.setEnabled(false);
+    lookupDetailRelationRepository.save(lookupDetailRelation);
+  }
+
+  public LookupDetailRelation validateLookupDetailRelation(String id) {
+    Objects.requireNonNull(id);
+    return lookupDetailRelationRepository.findById(id)
+      .orElseThrow(() -> new NotFoundException(String.format("LookupDetailRelation not found with id: [%s]", id)));
+  }
+
+  public Page<LookupDetailRelationDto> search(LookupDetailRelationSearchDto searchDto) {
+    Predicate predicate = LookupDetailRelationPredicateService.getLookupDetailRelationPredicate(searchDto);
+    Pageable pageable =  PageRequest.of(searchDto.getPage(), searchDto.getSize());
+
+    final QLookupDetailRelation qLookupDetailRelation = QLookupDetailRelation.lookupDetailRelation;
+    final JPAQuery<LookupDetailRelation> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(LookupDetailRelation.class));
+    var lookupDetailRelationList = querydsl.applySorting(pageable.getSort(), query)
+      .from(qLookupDetailRelation)
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .fetch();
+    List<LookupDetailRelationDto> resultList = lookupDetailRelationList.stream()
+      .map(LookupDetailRelationTransform::toLookupDetailRelationDto)
+      .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList, pageable, query.fetchCount());
+  }
+
+  public List<LookupEnumRelationEnumDto> getLookupEnumRelationEnumDtoList() {
+    return LookupEnumRelationEnum.getEnumValueList()
+      .parallelStream()
+      .map(e -> new LookupEnumRelationEnumDto()
+        .setLookupEnumKeyRelationEnumKey(e)
+        .setLookupEnumKeyRelationEnumValue(e.getValue())
+        .setLookupEnumKeyRelationEnumDescription(e.getDescription())
+        .setModuleEnumKey1(e.getModule1())
+        .setLookupEnumKey1(e.getLookupEnumKey1())
+        .setModule2Key(e.getModule2())
+        .setLookupEnumKey2(e.getLookupEnumKey2())
+      )
+      .collect(Collectors.toList());
+  }
+
+}

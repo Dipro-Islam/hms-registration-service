@@ -54,12 +54,6 @@ public class LookupDetail extends Auditable {
   @Column(name = "lookup_status_value")
   private String statusEnumValue;
 
-  @OneToMany(mappedBy = "lookupDetailOne", fetch = FetchType.LAZY)
-  private List<LookupDetailRelation> lookupDetailRelationListOne;
-
-  @OneToMany(mappedBy = "lookupDetailMany", fetch = FetchType.LAZY)
-  private List<LookupDetailRelation> lookupDetailRelationListMany;
-
   @OneToMany(mappedBy = "lookupDetail", fetch = FetchType.LAZY)
   private List<AppointmentQueueDisplayRoom> appointmentQueueDisplayRoomList;
 

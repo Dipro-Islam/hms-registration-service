@@ -1,0 +1,55 @@
+
+###
+POST http://localhost:9009/api/v1/registration/type-enum-key-or-lookup-detail-id-relation
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "typeEnumOrLookupEnumKeyRelationEnumKey": "Opd_LookupEnum_Dose__Pharmacy_PackType",
+  "moduleEnumKey1":"OPD",
+  "typeEnumOrLookupEnumKey1":"LookupEnum_Dose",
+  "typeEnumKeyOrLookupDetailId1": "dose-id-1",
+  "typeEnumValueOrLookupDetailName1":"dose-name-1",
+  "moduleEnumKey2":"Pharmacy",
+  "typeEnumOrLookupEnumKey2": "PackType",
+  "typeEnumKeyOrLookupDetailId2":"CAPSULE",
+  "typeEnumValueOrLookupDetailName2": "Capsule"
+}
+
+###
+POST http://localhost:9009/api/v1/registration/type-enum-key-or-lookup-detail-id-relation
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "typeEnumOrLookupEnumKeyRelationEnumKey": "OPD_LookupEnum_VISUAL_ACQUITY__OPD_LookupEnum_VISUAL_ACQUITY_VALUE",
+  "moduleEnumKey1":"OPD",
+  "typeEnumOrLookupEnumKey1":"LookupEnum_VISUAL_ACQUITY",
+  "typeEnumKeyOrLookupDetailId1": "842",
+  "typeEnumValueOrLookupDetailName1":"Unaided",
+  "moduleEnumKey2":"OPD",
+  "typeEnumOrLookupEnumKey2": "LookupEnum_VISUAL_ACQUITY_VALUE",
+  "typeEnumKeyOrLookupDetailId2":"CAPSULE",
+  "typeEnumValueOrLookupDetailName2": "Capsule"
+}
+
+###
+
+
+###
+POST http://localhost:9009/api/v1/registration/type-enum-key-or-lookup-detail-id-relation/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+
+}
+
+###
+POST http://localhost:9009/api/v1/registration/type-enum-key-or-lookup-detail-id-relation/type-enum-or-lookup-enum-key-relation-enum-dto
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+
+}
