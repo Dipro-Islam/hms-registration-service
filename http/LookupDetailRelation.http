@@ -1,0 +1,57 @@
+###
+POST http://localhost:9009/api/v1/registration/lookup-detail-relation
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "lookupEnumKeyRelationEnumKey": "Pharmacy_PackType__Opd_LookupEnum_Dose",
+  "moduleEnumKey1":"Pharmacy",
+  "lookupEnumKey1":"PACK_TYPE",
+  "lookupEnumValue1":"Pack type",
+  "lookupDetailId1": "CAPSULE",
+  "lookupDetailName1":"Capsule",
+  "moduleEnumKey2":"OPD",
+  "lookupEnumKey2": "DOSE",
+  "lookupEnumValue2": "Dose",
+  "lookupDetailId2":"CAPSULE",
+  "lookupDetailName2": "Capsule"
+}
+
+###
+POST http://localhost:9009/api/v1/registration/lookup-detail-relation
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "lookupEnumKeyRelationEnumKey": "Pharmacy_PackType__Opd_LookupEnum_Dose",
+  "moduleEnumKey1":"Pharmacy",
+  "lookupEnumKey1":"LookupEnum_Dose",
+  "lookupEnumValue1":"LookupEnum_Dose",
+  "lookupDetailId1": "dose-1",
+  "lookupDetailName1":"dose-name-1",
+  "moduleEnumKey2":"Pharmacy",
+  "lookupEnumKey2": "PackType",
+  "lookupDetailId2":"CAPSULE",
+  "lookupDetailName2": "Capsule"
+}
+
+###
+
+
+###
+POST http://localhost:9009/api/v1/registration/lookup-detail-relation/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+
+}
+
+###
+POST http://localhost:9009/api/v1/registration/lookup-detail-relation/type-enum-or-lookup-enum-key-relation-enum-dto
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+
+}

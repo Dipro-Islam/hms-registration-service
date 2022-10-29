@@ -11,15 +11,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
-@CacheConfig(cacheNames = "lookupCache")
 public class LookupEnumService {
-
-  private final EntityManager entityManager;
-
-  @Autowired
-  public LookupEnumService(EntityManager entityManager) {
-    this.entityManager = entityManager;
-  }
 
   public List<LookupEnumDto> getAllLookupEnum() {
     return LookupEnum.getEnumListWithKeyAndValueAndParentKey().stream()
