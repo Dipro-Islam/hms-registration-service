@@ -11,7 +11,8 @@ public class BranchTransformService {
   public static BranchDto mapBranchDto(Branch branch, BranchDto branchDto) {
     return branchDto
         .setId(branch.getId())
-        .setName(branch.getName());
+        .setName(branch.getName())
+        .setEnabled(branch.getEnabled());
   }
 
   public static Branch mapBranch(Branch branch, BranchDto branchDto) {
