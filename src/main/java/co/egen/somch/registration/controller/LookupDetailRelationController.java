@@ -10,7 +10,9 @@ import co.egen.somch.registration.service.LookupDetailRelationService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -24,13 +26,18 @@ public class LookupDetailRelationController {
   private final ApiResponseEntityFactory responseFactory;
   private final LookupDetailRelationService lookupDetailRelationService;
 
+  @ExceptionHandler
+  @ResponseStatus(HttpStatus.BAD_REQUEST)
+  public void handle(HttpMessageNotReadableException e) {
+    e.printStackTrace();
+  }
+
   @PostMapping()
   public ResponseEntity<ApiResponse<LookupDetailRelationDto>> save(
-    @RequestBody LookupDetailRelationDto typeEnumKeyOrLookupDetailRelationDto) {
+    @RequestBody LookupDetailRelationDto lookupDetailRelationDto) {
     try {
-      return responseFactory.saveResponse(
-        "Lookup detail relation save success",
-        lookupDetailRelationService.save(typeEnumKeyOrLookupDetailRelationDto));
+      return responseFactory.saveResponse( "Lookup detail relation save success",
+        lookupDetailRelationService.save(lookupDetailRelationDto));
     } catch (Exception e) {
       e.printStackTrace();
       log.error("Error in LookupDetailRelationController::saveLookupDetailRelation {}", e.getMessage());

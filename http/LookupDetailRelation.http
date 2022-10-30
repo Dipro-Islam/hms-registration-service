@@ -4,7 +4,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "lookupEnumKeyRelationEnumKey": "Pharmacy_PackType__Opd_LookupEnum_Dose",
+  "lookupEnumKeyRelationEnumKey": "Pharmacy_PackType__Opd_Dose",
   "moduleEnumKey1":"Pharmacy",
   "lookupEnumKey1":"PACK_TYPE",
   "lookupEnumValue1":"Pack type",
@@ -23,19 +23,18 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "lookupEnumKeyRelationEnumKey": "Pharmacy_PackType__Opd_LookupEnum_Dose",
-  "moduleEnumKey1":"Pharmacy",
-  "lookupEnumKey1":"LookupEnum_Dose",
-  "lookupEnumValue1":"LookupEnum_Dose",
-  "lookupDetailId1": "dose-1",
-  "lookupDetailName1":"dose-name-1",
-  "moduleEnumKey2":"Pharmacy",
-  "lookupEnumKey2": "PackType",
-  "lookupDetailId2":"CAPSULE",
-  "lookupDetailName2": "Capsule"
+  "lookupEnumKeyRelationEnumKey": "OPD_VISUAL_ACQUITY__OPD_VISUAL_ACQUITY_VALUE",
+  "moduleEnumKey1":"OPD",
+  "lookupEnumKey1":"VISUAL_ACQUITY",
+  "lookupEnumValue1":"Visual acquity",
+  "lookupDetailId1": "842",
+  "lookupDetailName1":"Unaided",
+  "moduleEnumKey2":"OPD",
+  "lookupEnumKey2": "VISUAL_ACQUITY_VALUE",
+  "lookupEnumValue2": "Visual acquity value",
+  "lookupDetailId2":"845",
+  "lookupDetailName2": "6/6"
 }
-
-###
 
 
 ###
