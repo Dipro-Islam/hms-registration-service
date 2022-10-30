@@ -43,14 +43,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-
-}
-
-###
-POST http://localhost:9009/api/v1/registration/lookup-detail-relation/type-enum-or-lookup-enum-key-relation-enum-dto
-Content-Type: application/json
-Authorization: Bearer {{access_token}}
-
-{
-
+  "idList": ["f8489f3a-6239-4e0d-92f5-457a008bad5a"],
+  "page": 0,
+  "size": 500
 }

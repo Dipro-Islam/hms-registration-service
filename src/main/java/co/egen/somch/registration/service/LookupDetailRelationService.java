@@ -87,19 +87,6 @@ public class LookupDetailRelationService {
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
-  public List<LookupEnumRelationEnumDto> getLookupEnumRelationEnumDtoList() {
-    return LookupEnumRelationEnum.getEnumValueList()
-      .parallelStream()
-      .map(e -> new LookupEnumRelationEnumDto()
-        .setLookupEnumKeyRelationEnumKey(e)
-        .setLookupEnumKeyRelationEnumValue(e.getValue())
-        .setLookupEnumKeyRelationEnumDescription(e.getDescription())
-        .setModuleEnumKey1(e.getModule1())
-        .setLookupEnumKey1(e.getLookupEnumKey1())
-        .setModule2Key(e.getModule2())
-        .setLookupEnumKey2(e.getLookupEnumKey2())
-      )
-      .collect(Collectors.toList());
-  }
+
 
 }

@@ -89,13 +89,5 @@ public class LookupDetailRelationController {
     }
   }
 
-  @GetMapping("/lookup-enum-relation-enum-dto")
-  public ResponseEntity<ApiResponse<List<LookupEnumRelationEnumDto>>> getEnumList() {
-    try {
-      return responseFactory.getResponse(lookupDetailRelationService.getLookupEnumRelationEnumDtoList());
-    } catch (Exception e) {
-      log.error("Error in LookupDetailRelationController::getEnumList {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
+
 }
