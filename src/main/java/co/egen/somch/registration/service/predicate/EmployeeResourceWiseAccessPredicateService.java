@@ -45,10 +45,16 @@ public class EmployeeResourceWiseAccessPredicateService {
     if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getEmployeeId())) {
       builder.and(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessSearchDto.getEmployeeId()));
     }
+    if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceId())) {
+      builder.and(qEmployeeResourceWiseAccess.resourceId.eq(employeeResourceWiseAccessSearchDto.getResourceId()));
+    }
+    if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey())) {
+      builder.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey()));
+    }
     if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceEnumKey())) {
       builder.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceEnumKey()));
     }
-    if(CollectionUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList())) {
+    if (CollectionUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList())) {
       builder.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList()));
     }
     BooleanBuilder orBuilder = new BooleanBuilder();
