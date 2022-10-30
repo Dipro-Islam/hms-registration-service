@@ -61,7 +61,7 @@ public class EmployeeResourceWiseAccessPredicateService {
   public static Predicate searchDuplicate(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     BooleanBuilder bb = new BooleanBuilder();
     if (StringUtils.isNotEmpty(employeeResourceWiseAccessDto.getId())) {
-      bb.and(qEmployeeResourceWiseAccess.id.eq(employeeResourceWiseAccessDto.getId()));
+      bb.and(qEmployeeResourceWiseAccess.id.ne(employeeResourceWiseAccessDto.getId()));
     }
     if (StringUtils.isNotEmpty(employeeResourceWiseAccessDto.getEmployeeId())) {
       bb.and(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessDto.getEmployeeId()));
