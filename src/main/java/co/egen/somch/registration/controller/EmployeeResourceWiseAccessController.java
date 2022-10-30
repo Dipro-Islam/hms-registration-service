@@ -41,12 +41,12 @@ public class EmployeeResourceWiseAccessController {
     try {
       if (employeeResourceWiseAccessService.save(employeeResourceWiseAccessDto)) {
         if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessDto.getId())) {
-          return responseFactory.saveResponse("update successfully");
+          return responseFactory.saveResponse("Update Successfully");
         } else {
-          return responseFactory.saveResponse("save successfully");
+          return responseFactory.saveResponse("Save Successfully");
         }
       } else {
-        return responseFactory.saveResponse("Duplicate cannot be saved");
+        return responseFactory.errorResponse("Duplicate cannot be saved");
       }
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
