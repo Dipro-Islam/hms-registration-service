@@ -10,7 +10,7 @@ public class LookupDetailRelationTransform {
 
     return new LookupDetailRelationDto()
       .setId(lookupDetailIdRelation.getId())
-      .setLookupEnumKeyRelationEnumKey(lookupDetailIdRelation.getLookupEnumRelationEnumKey())
+      .setLookupEnumRelationEnumKey(lookupDetailIdRelation.getLookupEnumRelationEnumKey())
 
       .setModuleEnumKey1(lookupDetailIdRelation.getModuleEnumKey1())
       .setLookupEnumKey1(lookupDetailIdRelation.getLookupEnumKey1())
@@ -33,7 +33,7 @@ public class LookupDetailRelationTransform {
 
     return new LookupDetailRelation()
       .setId(lookupDetailIdRelationDto.getId())
-      .setLookupEnumRelationEnumKey(lookupDetailIdRelationDto.getLookupEnumKeyRelationEnumKey())
+      .setLookupEnumRelationEnumKey(lookupDetailIdRelationDto.getLookupEnumRelationEnumKey())
 
       .setModuleEnumKey1(lookupDetailIdRelationDto.getModuleEnumKey1())
       .setLookupEnumKey1(lookupDetailIdRelationDto.getLookupEnumKey1())
