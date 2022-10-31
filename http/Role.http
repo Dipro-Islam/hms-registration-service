@@ -34,3 +34,25 @@ Authorization: Bearer {{access_token}}
 }
 
 ###
+POST http://localhost:9014/api/v1/registration/role/current-employee-role
+Content-Type: application/json
+
+{
+  "idList": [],
+  "page": 0,
+  "size": 500
+}
+
+###
+###
+POST http://localhost:9014/api/v1/registration/role/current-employee-role
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "idList": [],
+  "page": 0,
+  "size": 500
+}
+
+###

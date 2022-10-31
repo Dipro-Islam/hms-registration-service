@@ -30,7 +30,7 @@ public class Role  extends Auditable {
     @OneToMany(mappedBy = "role", fetch = FetchType.LAZY)
     private List<RoleApiInfo> roleApiInfoList;
 
-    @Column(name = "uiComponentAclMetaDtoForRoleJson")
+    @Column(length=2485760,name = "uiComponentAclMetaDtoForRoleJson") // length=10485760 is max
     private String uiComponentAclMetaDtoForRoleJson;  // { version: 'v1',uiComponentAclDtoIdList: ['1','4','4-1']}
 
     public Role(String id) {
