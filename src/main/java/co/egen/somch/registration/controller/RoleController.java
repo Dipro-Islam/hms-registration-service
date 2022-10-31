@@ -10,6 +10,9 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
@@ -72,6 +75,8 @@ public class RoleController {
   public ResponseEntity<ApiResponse<Page<RoleDto>>> searchRole(
     @RequestBody RoleSearchDto roleSearchDto) {
     try {
+
+
         return responseFactory.getResponse(roleService.searchRole(roleSearchDto));
     } catch (Exception e) {
       log.error("Error in searchRole {}", e.getMessage());
@@ -84,6 +89,10 @@ public class RoleController {
   public ResponseEntity<ApiResponse<List<RoleDto>>> currentEmployeeRole(
     @RequestBody RoleSearchDto roleSearchDto) {
     try {
+      System.out.println("ssssssssssss");
+      SecurityContext s =SecurityContextHolder.getContext();
+      Authentication a =SecurityContextHolder.getContext().getAuthentication();
+
         return responseFactory.getResponse(roleService.currentEmployeeRole(roleSearchDto));
     } catch (Exception e) {
       log.error("Error in searchRole {}", e.getMessage());

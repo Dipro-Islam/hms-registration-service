@@ -22,5 +22,13 @@ public class PermissionServiceImpl implements PermissionService {
     return permitAllApiInfoDtoList;
   }
 
+  public List<ApiInfoDto> getAuthenticateOnlyUriList(){
+    List<ApiInfoDto> permitAllApiInfoDtoList= List.of(
+      new ApiInfoDto("post","/api/v1/registration/role/current-employee-role")
+    );
+
+    return permitAllApiInfoDtoList;
+  }
+
 
 }
