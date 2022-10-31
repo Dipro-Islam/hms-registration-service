@@ -14,13 +14,13 @@ public class EmployeeRolePredicateService {
 
 		BooleanBuilder builder = new BooleanBuilder();
 		if (!CollectionUtils.isEmpty(employeeRoleSearchDto.getIdList())) {
-			builder.or(qEmployeeRole.id.in(employeeRoleSearchDto.getIdList()));
+			builder.and(qEmployeeRole.id.in(employeeRoleSearchDto.getIdList()));
     }
 		if (!CollectionUtils.isEmpty(employeeRoleSearchDto.getEmployeeIdList())) {
-			builder.or(qEmployeeRole.employeeId.in(employeeRoleSearchDto.getEmployeeIdList()));
+			builder.and(qEmployeeRole.employeeId.in(employeeRoleSearchDto.getEmployeeIdList()));
     }
 		if (!CollectionUtils.isEmpty(employeeRoleSearchDto.getRoleIdList())) {
-			builder.or(qEmployeeRole.roleId.in(employeeRoleSearchDto.getRoleIdList()));
+			builder.and(qEmployeeRole.roleId.in(employeeRoleSearchDto.getRoleIdList()));
     }
     builder.and(qEmployeeRole.enabled.eq(true));
 		return builder;

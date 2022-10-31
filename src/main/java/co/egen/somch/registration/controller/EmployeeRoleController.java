@@ -37,6 +37,21 @@ public class EmployeeRoleController {
             return responseFactory.errorResponse("Error");
         }
     }
+
+    @DeleteMapping()
+    public ResponseEntity<ApiResponse<EmployeeRoleDto>> delete(@RequestParam String employeeRoleId) {
+        try {
+            employeeRoleService.delete(employeeRoleId);
+            return responseFactory.deleteResponse("employee role removed successfully" );
+        } catch (IllegalArgumentException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.badRequest(e.getMessage());
+        } catch (Exception e) {
+            log.error("Error in employee save {}", e.getMessage());
+            e.printStackTrace();
+            return responseFactory.errorResponse("Error");
+        }
+    }
     
     @PostMapping("/search/with-employee-and-role")
     public ResponseEntity<ApiResponse<Page<EmployeeRoleDto>>> searchWithEmployeeAndRole(
