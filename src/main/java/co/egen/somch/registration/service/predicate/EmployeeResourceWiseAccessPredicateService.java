@@ -1,6 +1,7 @@
 package co.egen.somch.registration.service.predicate;
 
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
+import co.egen.somch.registration.controller.request_dto.EmployeeListByResourceListSearchDto;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.registration.entity.QEmployeeResourceWiseAccess;
 import com.querydsl.core.BooleanBuilder;
@@ -78,6 +79,28 @@ public class EmployeeResourceWiseAccessPredicateService {
     if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessDto.getResourceWiseAccessEnumKey())) {
       bb.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(employeeResourceWiseAccessDto.getResourceWiseAccessEnumKey()));
     }
+
+    return bb;
+
+  }
+
+
+  public static Predicate searchEmployeeList(EmployeeListByResourceListSearchDto employeeListByResourceListSearchDto) {
+    BooleanBuilder bb = new BooleanBuilder();
+
+    if (ObjectUtils.isNotEmpty(employeeListByResourceListSearchDto.getResourceEnumKey())) {
+      bb.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(employeeListByResourceListSearchDto.getResourceEnumKey()));
+    }
+
+    if (ObjectUtils.isNotEmpty(employeeListByResourceListSearchDto.getResourceIdList())) {
+      bb.and(qEmployeeResourceWiseAccess.resourceId.in(employeeListByResourceListSearchDto.getResourceIdList()));
+    }
+
+    if (ObjectUtils.isNotEmpty(employeeListByResourceListSearchDto.getResourceWiseAccessEnumList())) {
+      bb.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeListByResourceListSearchDto.getResourceWiseAccessEnumList()));
+    }
+
+    bb.and(qEmployeeResourceWiseAccess.enabled.eq(true));
 
     return bb;
 
