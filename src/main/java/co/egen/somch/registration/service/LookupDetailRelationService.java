@@ -10,6 +10,7 @@ import co.egen.somch.registration.entity.LookupDetailRelation;
 import co.egen.somch.registration.entity.QLookupDetailRelation;
 import co.egen.somch.registration.repository.LookupDetailRelationRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
+import co.egen.somch.registration.service.enums.LookupDetailRelationSortKey;
 import co.egen.somch.registration.service.predicate.LookupDetailRelationPredicateService;
 import co.egen.somch.registration.service.transform.LookupDetailRelationTransform;
 import com.querydsl.core.types.Predicate;
@@ -17,10 +18,7 @@ import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.BeanUtils;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,6 +27,9 @@ import javax.persistence.EntityManager;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+
+import static co.egen.somch.common.utill.PageSortUtil.getPageable;
+import static co.egen.somch.common.utill.PageSortUtil.getSort;
 
 @Service
 @AllArgsConstructor
@@ -67,9 +68,9 @@ public class LookupDetailRelationService {
       .orElseThrow(() -> new NotFoundException(String.format("LookupDetailRelation not found with id: [%s]", id)));
   }
 
-  public Page<LookupDetailRelationDto> search(LookupDetailRelationSearchDto searchDto) {
+  public Page<LookupDetailRelationDto> searchPage(LookupDetailRelationSearchDto searchDto) {
     Predicate predicate = LookupDetailRelationPredicateService.getLookupDetailRelationPredicate(searchDto);
-    Pageable pageable =  PageRequest.of(searchDto.getPage(), searchDto.getSize());
+    Pageable pageable = getPageable(searchDto, LookupDetailRelationSortKey.sortKeyMap);
 
     final QLookupDetailRelation qLookupDetailRelation = QLookupDetailRelation.lookupDetailRelation;
     final JPAQuery<LookupDetailRelation> query = new JPAQuery<>(entityManager);
@@ -85,6 +86,25 @@ public class LookupDetailRelationService {
       .collect(Collectors.toList());
 
     return new PageImpl<>(resultList, pageable, query.fetchCount());
+  }
+
+  public Page<LookupDetailRelationDto> searchList(LookupDetailRelationSearchDto searchDto) {
+    Predicate predicate = LookupDetailRelationPredicateService.getLookupDetailRelationPredicate(searchDto);
+    Sort sort = getSort(searchDto, LookupDetailRelationSortKey.sortKeyMap);
+
+    final QLookupDetailRelation qLookupDetailRelation = QLookupDetailRelation.lookupDetailRelation;
+    final JPAQuery<LookupDetailRelation> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(LookupDetailRelation.class));
+    var lookupDetailRelationList = querydsl.applySorting(sort, query)
+      .from(qLookupDetailRelation)
+      .where(predicate)
+      .fetch();
+
+    List<LookupDetailRelationDto> resultList = lookupDetailRelationList.stream()
+      .map(LookupDetailRelationTransform::toLookupDetailRelationDto)
+      .collect(Collectors.toList());
+
+    return new PageImpl<>(resultList);
   }
 
 

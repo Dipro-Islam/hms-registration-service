@@ -80,9 +80,10 @@ public class LookupDetailRelationController {
     try {
       if (Objects.nonNull(lookupDetailRelationSearchDto.getPage())) {
         return responseFactory.getResponse(
-          lookupDetailRelationService.search(lookupDetailRelationSearchDto));
+          lookupDetailRelationService.searchPage(lookupDetailRelationSearchDto));
+      } else {
+        return responseFactory.getResponse(lookupDetailRelationService.searchList(lookupDetailRelationSearchDto));
       }
-      throw new RuntimeException("no page number error");
     } catch (Exception e) {
       log.error("Error in LookupDetailRelationController::searchLookupDetailRelation {}", e.getMessage());
       return responseFactory.errorResponse("Error");
