@@ -1,5 +1,6 @@
 package co.egen.somch.registration.entity;
 
+import co.egen.somch.common.enums.ModuleEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
@@ -26,6 +27,10 @@ public class ApiInfo {
     private String method;
 
     private String uri;
+
+    @Column
+    @Enumerated(EnumType.STRING)
+    private ModuleEnum moduleEnumKey;
 
     @OneToMany(mappedBy = "apiInfo", fetch = FetchType.LAZY)
     private List<RoleApiInfo> roleApiInfoList;
