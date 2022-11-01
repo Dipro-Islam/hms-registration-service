@@ -12,7 +12,7 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "Lookup_Detail_Relation")
+@Table(name = "lookup_detail_relation")
 @Setter
 @Getter
 @NoArgsConstructor
