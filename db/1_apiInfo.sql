@@ -1,16 +1,14 @@
 
-INSERT INTO reg_api_info (id, method, uri) VALUES
-('post_/api/v1/registration/role/current-employee-role', 'post', '/api/v1/registration/role/current-employee-role'),
-('post_/api/v1/reg/department', 'post', '/api/v1/reg/department'),
-('put_/api/v1/reg/department', 'put', '/api/v1/reg/department'),
-('delete_/api/v1/reg/department', 'delete', '/api/v1/reg/department/'),
-('post_/api/v1/reg/department/search', 'post', '/api/v1/reg/department/search'),
-('get_/api/v1/reg/branch', 'get', '/api/v1/reg/branch'),
-('post_/api/v1/reg/branch', 'post', '/api/v1/reg/branch'),
-('put_/api/v1/reg/branch', 'put', '/api/v1/reg/branch'),
-('delete_/api/v1/reg/branch', 'delete', '/api/v1/reg/branch'),
-('post_/api/v1/reg/branch/search', 'post', '/api/v1/reg/branch/search')
+INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
+('get_/api/v1/pharmacy/store/current-employee-store-list', 'get', '/api/v1/pharmacy/store/current-employee-store-list', 'Pharmacy'),
+('post_/api/v1/pharmacy/store/search', 'post', '/api/v1/pharmacy/store/search', 'Pharmacy'),
+('post_/api/v1/pharmacy/inventory-lookup-detail/byEnumKeyList', 'post', '/api/v1/pharmacy/inventory-lookup-detail/byEnumKeyList', 'Pharmacy'),
+('get_/api/v1/pharmacy/pharmacy-lookup-enum/pack-type', 'get', '/api/v1/pharmacy/pharmacy-lookup-enum/pack-type', 'Pharmacy'),
+('get_/api/v1/pharmacy/item-requisition-template/user-template', 'get', '/api/v1/pharmacy/item-requisition-template/user-template', 'Pharmacy'),
+('post_/api/v1/pharmacy/item-issue/search', 'post', '/api/v1/pharmacy/item-issue/search','Pharmacy')
+
 ;
 
-
-
+/*
+('post_/api/v1/registration/role/current-employee-role', 'post', '/api/v1/registration/role/current-employee-role', 'Registration'),
+*/

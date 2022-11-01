@@ -9,19 +9,22 @@ public class RoleTransformService {
 
   public static RoleDto toRoleDto(Role role) {
     if(Objects.isNull(role)){ return null; }
-    return new RoleDto()
-      .setId(role.getId())
-      .setName(role.getName())
-      .setUiComponentAclMetaDtoForRoleJson(role.getUiComponentAclMetaDtoForRoleJson())
-      ;
+    return RoleDto.builder()
+      .id(role.getId())
+      .name(role.getName())
+      .enabled(role.getEnabled())
+      .uiComponentAclMetaDtoForRoleJson(role.getUiComponentAclMetaDtoForRoleJson())
+      .build();
   }
 
   public static Role toRole(RoleDto roleDto) {
     if(Objects.isNull(roleDto)){ return null; }
-    return new Role()
-      .setId(roleDto.getId())
-      .setName(roleDto.getName())
-      .setUiComponentAclMetaDtoForRoleJson(roleDto.getUiComponentAclMetaDtoForRoleJson())
-      ;
+    Role role = Role.builder()
+      .id(roleDto.getId())
+      .name(roleDto.getName())
+      .uiComponentAclMetaDtoForRoleJson(roleDto.getUiComponentAclMetaDtoForRoleJson())
+      .build();
+    role.setEnabled(roleDto.getEnabled());
+    return role;
   }
 }
