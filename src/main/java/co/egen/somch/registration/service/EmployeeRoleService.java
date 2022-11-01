@@ -63,8 +63,13 @@ public class EmployeeRoleService {
 
 
   public Boolean delete(String employeeRoleId) {
-    var employeeRole = employeeRoleRepository.getById(employeeRoleId);
-    employeeRole.setEnabled(false);
+    final QEmployeeRole qEmployeeRole = QEmployeeRole.employeeRole;
+    final JPAQuery<EmployeeRole> query = new JPAQuery<>(entityManager);
+
+    var employeeRole = query.from(qEmployeeRole)
+      .where(qEmployeeRole.id.eq(employeeRoleId))
+      .fetchOne();
+
     employeeRoleRepository.delete(employeeRole);
     return true;
   }
