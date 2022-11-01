@@ -54,6 +54,14 @@ public class EmployeePredicateService {
 
     builder.and(qEmployee.enabled.eq(true));
 
+    if (StringUtils.isNotEmpty(searchDto.getUsernameFullNameEmployeeNcIdAutoSearch())) {
+      BooleanBuilder orBuilder2 = new BooleanBuilder();
+      orBuilder2.or(qEmployee.username.containsIgnoreCase(searchDto.getUsernameFullNameEmployeeNcIdAutoSearch()));
+      orBuilder2.or(qEmployee.fullName.containsIgnoreCase(searchDto.getUsernameFullNameEmployeeNcIdAutoSearch()));
+      orBuilder2.or(qEmployee.employeeNcId.containsIgnoreCase(searchDto.getUsernameFullNameEmployeeNcIdAutoSearch()));
+      builder.and(orBuilder2);
+    }
+
     if (StringUtils.isNotEmpty(searchDto.getSearchTerm())) {
       BooleanBuilder orBuilder = new BooleanBuilder();
       String searchTerm = searchDto.getSearchTerm();
