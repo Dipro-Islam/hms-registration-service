@@ -313,5 +313,19 @@ public class EmployeeResourceWiseAccessController {
     }
   }
 
+  @GetMapping("/id")
+  public ResponseEntity<ApiResponse<EmployeeResourceWiseAccessDto>> getResourceWiseAccessInfoById(
+      @RequestParam String id) {
+    try {
+      EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto =
+          employeeResourceWiseAccessService.getResourceWiseAccessInfo(id);
+      return responseFactory.getResponse(employeeResourceWiseAccessDto);
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in EmployeeResourceWiseAccessController::getResourceWiseAccessInfoById {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
 
 }
