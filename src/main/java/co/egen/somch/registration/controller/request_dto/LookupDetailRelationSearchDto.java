@@ -18,7 +18,6 @@ import java.util.List;
 public class LookupDetailRelationSearchDto extends SearchDto {
 
   private List<String> idList;
-
   private List<LookupEnumRelationEnum> lookupEnumRelationEnumKeyList;
   private List<ModuleEnum> moduleEnumKey1List;
   private List<String> lookupEnumKey1List;
@@ -32,5 +31,4 @@ public class LookupDetailRelationSearchDto extends SearchDto {
   private List<String> lookupDetailName2List;
 
   private String searchTerm;
-
 }
