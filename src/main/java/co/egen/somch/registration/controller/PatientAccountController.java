@@ -15,7 +15,7 @@ import javax.validation.Valid;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/patient-account", produces = {"application/json"})
+@RequestMapping(path = "/patient-account")
 @RequiredArgsConstructor
 @Slf4j
 public class PatientAccountController {
@@ -24,9 +24,11 @@ public class PatientAccountController {
     private final ApiResponseEntityFactory responseFactory;
 
     @PostMapping()
-    public ResponseEntity<ApiResponse<PatientAccountDto>> save(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
+    public ResponseEntity<ApiResponse<PatientAccountDto>> save(
+      @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
-            return responseFactory.saveResponse("patient account save success", patientAccountService.savePatient(patientAccountRequestDto));
+            return responseFactory.saveResponse("patient account save success",
+              patientAccountService.savePatient(patientAccountRequestDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -37,8 +39,8 @@ public class PatientAccountController {
         }
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> getById(@PathVariable("id") String id) {
+    @GetMapping()
+    public ResponseEntity<ApiResponse<PatientAccountDto>> getById(@RequestParam("id") String id) {
         try {
             return responseFactory.getResponse(patientAccountService.getPatientAccountById(id));
         } catch (NotFoundException e) {
@@ -52,7 +54,8 @@ public class PatientAccountController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> login(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
+    public ResponseEntity<ApiResponse<PatientAccountDto>> login(
+      @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
             PatientAccountDto patientAccountDto = patientAccountService.login(patientAccountRequestDto);
             if(Objects.nonNull(patientAccountDto)) {
@@ -125,7 +128,8 @@ public class PatientAccountController {
     }
 
     @PostMapping("/update-password")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
+    public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(
+      @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
             return responseFactory.updateResponse("update password successful", patientAccountService
                 .updatePassword(patientAccountRequestDto));
@@ -140,10 +144,12 @@ public class PatientAccountController {
     }
 
     @GetMapping("/search-patient-reg-info")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> getPatientRegInfoByCurrentPatientAccount(@RequestParam("id") String patientAccountId) {
+    public ResponseEntity<ApiResponse<PatientAccountDto>> getPatientRegInfoByCurrentPatientAccount(
+      @RequestParam("id") String patientAccountId) {
         try {
             // todo remove id param , replace by current patient
-            return responseFactory.getResponse(patientAccountService.getPatientRegInfoByCurrentPatientAccount(patientAccountId));
+            return responseFactory.getResponse(
+              patientAccountService.getPatientRegInfoByCurrentPatientAccount(patientAccountId));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -155,7 +161,8 @@ public class PatientAccountController {
     }
 
     @PostMapping("/reset-password")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> resetPassword(@Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
+    public ResponseEntity<ApiResponse<PatientAccountDto>> resetPassword(
+      @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
             return responseFactory.updateResponse("reset password successful", patientAccountService
                 .resetPassword(patientAccountRequestDto));

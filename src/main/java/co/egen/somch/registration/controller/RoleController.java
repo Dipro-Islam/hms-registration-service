@@ -42,7 +42,7 @@ public class RoleController {
     }
   }
 
-  @PutMapping("/{id}")
+  @PutMapping()
   public ResponseEntity<ApiResponse<RoleDto>> update(
     @PathVariable("id") String id,  @Valid @RequestBody RoleDto roleDto) {
     try {
@@ -57,7 +57,7 @@ public class RoleController {
     }
   }
 
-  @DeleteMapping("/{id}")
+  @DeleteMapping()
   public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
     try {
       roleService.disableRole(id);

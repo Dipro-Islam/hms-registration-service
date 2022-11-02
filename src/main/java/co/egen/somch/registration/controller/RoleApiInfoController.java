@@ -54,9 +54,9 @@ public class RoleApiInfoController {
     }
   }
 
-  @PutMapping("/{id}")
+  @PutMapping()
   public ResponseEntity<ApiResponse<RoleApiInfoDto>> update(
-    @PathVariable("id") String id,
+    @RequestParam("id") String id,
     @Valid @RequestBody RoleApiInfoDto roleApiInfoDto) {
     try {
       return responseFactory.updateResponse("updated successfully",
@@ -71,8 +71,8 @@ public class RoleApiInfoController {
     }
   }
 
-  @DeleteMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+  @DeleteMapping()
+  public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
     try {
       roleApiInfoService.disableRoleApiInfo(id);
       return responseFactory.deleteResponse();

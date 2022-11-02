@@ -41,7 +41,7 @@ public class LookupDetailController {
         }
     }
     
-    @PutMapping("/{id}")
+    @PutMapping()
     public ResponseEntity<ApiResponse<LookupDetailDto>> update(
         @PathVariable("id") String id, @RequestBody LookupDetailDto lookupDetailDto) {
         try {
@@ -56,7 +56,7 @@ public class LookupDetailController {
         }
     }
     
-    @DeleteMapping("/{id}")
+    @DeleteMapping()
     public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
         try {
             lookupDetailService.disable(id);
@@ -69,20 +69,7 @@ public class LookupDetailController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<LookupDetailDto>> getById(@PathVariable("id") String id) {
-        try {
-            return responseFactory.getResponse(lookupDetailService.getLookupDetailById(id));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in LookupDetail {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-    
+
     @PostMapping("/byEnumKeyList")
     public ResponseEntity<ApiResponse<List<LookupDetailByLookupEnumResponse<LookupDetailDto>>>> searchLookupDetailByEnumKeyList(
         @RequestBody LookupDetailSearchDto lookupDetailSearchDto) {
@@ -94,7 +81,6 @@ public class LookupDetailController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
     
     @PostMapping("/search")
     public ResponseEntity<ApiResponse<Page<LookupDetailDto>>> searchLookupDetailPage(
@@ -111,6 +97,5 @@ public class LookupDetailController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
     
 }

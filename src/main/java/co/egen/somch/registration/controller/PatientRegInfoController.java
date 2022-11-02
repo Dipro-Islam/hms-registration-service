@@ -67,14 +67,12 @@ public class PatientRegInfoController {
     }
   }
   
-  @PutMapping("/privilege-status/{patientRegId}")
+  @PutMapping("/privilege-status")
   public ResponseEntity<ApiResponse<PrivilegeStatusRequest>> privilegeStatus(
-      @PathVariable String patientRegId,
+      @RequestParam String patientRegId,
       @Valid @RequestBody PrivilegeStatusRequest privilegeStatusRequest) {
     try {
-
-      return responseFactory.updateResponse(
-          "updated successfully",
+      return responseFactory.updateResponse("updated successfully",
           patientRegInfoService.privilegeStatus(patientRegId, privilegeStatusRequest));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
@@ -86,8 +84,8 @@ public class PatientRegInfoController {
     }
   }
   
-  @DeleteMapping("/{id}")
-  public ResponseEntity<ApiResponse<PatientRegInfoDto>> delete(@PathVariable("id") String id) {
+  @DeleteMapping()
+  public ResponseEntity<ApiResponse<PatientRegInfoDto>> delete(@RequestParam("id") String id) {
     try {
       patientRegInfoService.disablePatientRegInfo(id);
       return responseFactory.deleteResponse();
@@ -100,8 +98,9 @@ public class PatientRegInfoController {
     }
   }
   
-  @GetMapping("/{id}")
-  public ResponseEntity<ApiResponse<PatientRegInfoDto>> getRegistrationById(@PathVariable("id") String id) {
+  @GetMapping()
+  public ResponseEntity<ApiResponse<PatientRegInfoDto>> getRegistrationById(
+    @RequestParam("id") String id) {
     try {
       return responseFactory.getResponse(patientRegInfoService.getPatientRegInfoById(id));
     } catch (NotFoundException e) {
@@ -114,7 +113,8 @@ public class PatientRegInfoController {
   }
 
   @PostMapping("/findOne")
-  public ResponseEntity<ApiResponse<PatientRegInfoDto>> getOnePatientRegInfo(@RequestBody PatientRegistrationSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<PatientRegInfoDto>> getOnePatientRegInfo(
+    @RequestBody PatientRegistrationSearchDto searchDto) {
     try {
       return responseFactory.getResponse(patientRegInfoService.getOnePatientRegInfo(searchDto));
     } catch (NotFoundException e) {
@@ -283,7 +283,7 @@ public class PatientRegInfoController {
   }
   
   @GetMapping("/download-id-card-pos/{id}")
-  public ResponseEntity<?> getRegistrationSlip(@PathVariable String id) {
+  public ResponseEntity<?> getRegistrationSlip(@RequestParam String id) {
     System.out.println("download-id-card-pos"+id);
     try {
       String fileName = UUID.randomUUID().toString().concat(".pdf");
@@ -302,8 +302,8 @@ public class PatientRegInfoController {
     }
   }
   
-  @GetMapping("/download-id-card/{id}")
-  public ResponseEntity<?> getPatientIdCard(@PathVariable String id) {
+  @GetMapping("/download-id-card")
+  public ResponseEntity<?> getPatientIdCard(@RequestParam String id) {
     System.out.println("download-id-card"+id);
     try {
       String fileName = UUID.randomUUID().toString().concat(".pdf");
@@ -320,8 +320,8 @@ public class PatientRegInfoController {
     }
   }
   
-  @GetMapping("/download-id-card-laser/{id}")
-  public ResponseEntity<?> getPatientIdCardLedger(@PathVariable String id) {
+  @GetMapping("/download-id-card-laser")
+  public ResponseEntity<?> getPatientIdCardLedger(@RequestParam String id) {
     try {
       String fileName = UUID.randomUUID().toString().concat(".pdf");
       HttpHeaders headers = new HttpHeaders();

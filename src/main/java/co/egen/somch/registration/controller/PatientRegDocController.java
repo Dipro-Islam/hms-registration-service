@@ -7,10 +7,7 @@ import co.egen.somch.registration.service.PatientRegDocService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(path = "/patient-reg-doc", produces = {"application/json"})
@@ -21,10 +18,10 @@ public class PatientRegDocController {
 	private final PatientRegDocService patientRegDocService;
 	private final ApiResponseEntityFactory responseFactory;
 	
-	@DeleteMapping("/{patientRegDocId}")
+	@DeleteMapping()
 	//@PreAuthorize("hasAnyRole('system-admin')")
 	public ResponseEntity<ApiResponse<Object>> delete(
-		@PathVariable String patientRegDocId) {
+		@RequestParam String patientRegDocId) {
 		
 		try {
 			patientRegDocService.deletePatientRegDoc(patientRegDocId);

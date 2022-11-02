@@ -60,8 +60,8 @@ public class LookupDetailRelationController {
     }
   }
 
-  @DeleteMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> disable(@PathVariable("id") String id) {
+  @DeleteMapping()
+  public ResponseEntity<ApiResponse<Object>> disable(@RequestParam("id") String id) {
     try {
       lookupDetailRelationService.disable(id);
       return responseFactory.deleteResponse();

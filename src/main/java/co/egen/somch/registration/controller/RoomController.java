@@ -40,9 +40,9 @@ public class RoomController {
         }
     }
     
-    @PutMapping("/{id}")
+    @PutMapping()
     public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> updateRoom(
-        @PathVariable("id") String id,
+        @RequestParam("id") String id,
         @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
         try {
             return responseFactory.updateResponse("Successfully Updated",
@@ -58,7 +58,7 @@ public class RoomController {
     }
     
     @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
         try {
             roomService.disableRoom(id);
             return responseFactory.deleteResponse();
@@ -71,8 +71,8 @@ public class RoomController {
         }
     }
     
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<RoomDto>> getById(@PathVariable("id") String id) {
+    @GetMapping()
+    public ResponseEntity<ApiResponse<RoomDto>> getById(@RequestParam("id") String id) {
         try {
             return responseFactory.getResponse(roomService.getRoomById(id));
         } catch (NotFoundException e) {
@@ -99,7 +99,8 @@ public class RoomController {
     }
     
     @PostMapping("/searchWithDepartment")
-    public ResponseEntity<ApiResponse<Page<RoomWithDepartmentDto>>> searchWithDepartment(@RequestBody RoomSearchDto roomSearchDto) {
+    public ResponseEntity<ApiResponse<Page<RoomWithDepartmentDto>>> searchWithDepartment(
+      @RequestBody RoomSearchDto roomSearchDto) {
         try {
             if(Objects.nonNull(roomSearchDto.getPage())) {
                 return responseFactory.getResponse(roomService.getAllRoomWithDepartmentPage(roomSearchDto));
@@ -112,8 +113,8 @@ public class RoomController {
         }
     }
     
-    @GetMapping("/department/{departmentId}")
-    public ResponseEntity<ApiResponse<List<RoomDto>>> getRoomListByDepartmentId(@PathVariable String departmentId) {
+    @GetMapping("/department")
+    public ResponseEntity<ApiResponse<List<RoomDto>>> getRoomListByDepartmentId(@RequestParam String departmentId) {
         try {
             return responseFactory.getResponse(roomService.getAllRoomByDepartmentId(departmentId));
         } catch (NotFoundException e) {
