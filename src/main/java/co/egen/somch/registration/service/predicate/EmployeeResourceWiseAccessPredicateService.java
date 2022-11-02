@@ -10,6 +10,8 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 
+import java.util.Objects;
+
 public class EmployeeResourceWiseAccessPredicateService {
 
   private static final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
@@ -108,6 +110,26 @@ public class EmployeeResourceWiseAccessPredicateService {
 
     return bb;
 
+  }
+
+
+  public static Predicate duplicateAuthorityTransfer(EmployeeResourceWiseAccessDto accessDto) {
+
+    BooleanBuilder builder = new BooleanBuilder();
+
+    if(StringUtils.isNotEmpty(accessDto.getEmployeeId())) {
+      builder.and(qEmployeeResourceWiseAccess.employeeId.eq(accessDto.getEmployeeId()));
+    }
+    if(Objects.nonNull(accessDto.getResourceEnumKey())) {
+      builder.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(accessDto.getResourceEnumKey()));
+    }
+    if(StringUtils.isNotEmpty(accessDto.getResourceId())) {
+      builder.and(qEmployeeResourceWiseAccess.resourceId.eq(accessDto.getResourceId()));
+    }
+    if(Objects.nonNull(accessDto.getResourceWiseAccessEnumKey())) {
+      builder.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(accessDto.getResourceWiseAccessEnumKey()));
+    }
+    return builder;
   }
 
 

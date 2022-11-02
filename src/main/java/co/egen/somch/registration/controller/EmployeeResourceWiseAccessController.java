@@ -112,14 +112,14 @@ public class EmployeeResourceWiseAccessController {
 
   @PostMapping("/search-by-resource")
   @PreAuthorize("permitAll")
-  public ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessProjection>>> resourceWiseAccess(
+  public ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessProjection>>> searchResourceWiseAccess(
     @RequestBody EmployeeResourceWiseAccessSearchDto searchDto) {
     try {
       return responseFactory.getResponse(
         employeeResourceWiseAccessService.resourceWiseAccessPage(searchDto));
     } catch (Exception e) {
       e.printStackTrace();
-      log.error("Error in searchDepartment {}", e.getMessage());
+      log.error("Error in EmployeeResourceWiseAccessController::searchResourceWiseAccess {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
