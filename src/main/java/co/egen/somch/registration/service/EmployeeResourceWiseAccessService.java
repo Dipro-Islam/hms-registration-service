@@ -2,12 +2,13 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
-import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
-import co.egen.somch.common.security_config.CurrentEmployeeProvider;
+import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.registration.dto.projection.EmployeeResourceWiseAccessProjection;
 import co.egen.somch.registration.dto.projection.QEmployeeResourceWiseAccessProjection;
 import co.egen.somch.registration.entity.*;
-import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
+import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreDto;
+import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreSearchDto;
+import co.egen.somch.registration.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.registration.repository.*;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.EmployeeResourceWiseAccessPredicateService;
@@ -16,8 +17,6 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.ObjectUtils;
-import org.hibernate.DuplicateMappingException;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
@@ -25,8 +24,6 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -35,7 +32,6 @@ import java.util.stream.StreamSupport;
 @RequiredArgsConstructor
 public class EmployeeResourceWiseAccessService {
 
-  private final CurrentEmployeeProvider currentEmployeeProvider;
   private final EntityManager entityManager;
   private final EmployeeResourceWiseAccessRepository employeeResourceWiseAccessRepository;
   private final EntityValidationService entityValidationService;
@@ -43,6 +39,7 @@ public class EmployeeResourceWiseAccessService {
   private final BranchRepository branchRepository;
   private final DepartmentRepository departmentRepository;
   private final RoomRepository roomRepository;
+  private final PharmacySupport pharmacySupport;
 
   public Boolean save(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     if (entityValidationService.validateDuplicateResourceWiseAccess(employeeResourceWiseAccessDto)) {
@@ -241,9 +238,11 @@ public class EmployeeResourceWiseAccessService {
   public EmployeeResourceWiseAccessDto authorityTransferSave (EmployeeResourceWiseAccessDto
                                                                   employeeResourceWiseAccessDto){
 
-    if (entityValidationService.validateDuplicateResourceWiseAccess(employeeResourceWiseAccessDto)) {
+    if (isDuplicateAuthorityTransferExists(employeeResourceWiseAccessDto)) {
       throw new IllegalArgumentException(String
-          .format("Duplicate resource id found [%s] with ResourceWiseAccessEnum [%s]",
+          .format("Duplicate authority transfer exists for employeeId: [%s], resourceenumkey: [%s], resourceId: [%s], resourceWiseAccessEnumKey: [%s]",
+              employeeResourceWiseAccessDto.getEmployeeId(),
+              employeeResourceWiseAccessDto.getResourceEnumKey(),
               employeeResourceWiseAccessDto.getResourceId(),
               employeeResourceWiseAccessDto.getResourceWiseAccessEnumKey()));
     }
@@ -265,44 +264,26 @@ public class EmployeeResourceWiseAccessService {
 
 
 
-  public EmployeeResourceWiseAccessDto authorityTransferUpdate (EmployeeResourceWiseAccessDto
-                                                                    employeeResourceWiseAccessDto){
+  public EmployeeResourceWiseAccessDto authorityTransferUpdate (EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto){
 
-    Objects.requireNonNull(employeeResourceWiseAccessDto.getId());
     EmployeeResourceWiseAccess employeeResourceWiseAccess = entityValidationService
         .validateEmployeeResourceWiseAccess(employeeResourceWiseAccessDto.getId());
     BeanUtils.copyProperties(employeeResourceWiseAccessDto, employeeResourceWiseAccess);
 
+    employeeResourceWiseAccessRepository.findById(employeeResourceWiseAccessDto.getResourceId())
+        .ifPresent(itm -> {
+          employeeResourceWiseAccess.setResourceEnumKey(ResourceEnum.EMPLOYEE);
+          employeeResourceWiseAccess.setResourceEnumValue(ResourceEnum.EMPLOYEE.getValue());
+          employeeResourceWiseAccess.setResourceWiseAccessEnumKey(itm.getResourceWiseAccessEnumKey());
+          employeeResourceWiseAccess.setResourceWiseAccessEnumValue(itm.getResourceWiseAccessEnumValue());
+        });
+
+    employeeResourceWiseAccess.setEnabled(employeeResourceWiseAccessDto.getEnabled());
     employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
 
     BeanUtils.copyProperties(employeeResourceWiseAccess, employeeResourceWiseAccessDto);
 
     return employeeResourceWiseAccessDto;
-  }
-
-  public Boolean isValidAccessForRequisitionAuthorityOnBehalfOf (EmployeeResourceWiseAccessDto
-                                                                     employeeResourceWiseAccessDto){
-
-    List<EmployeeResourceWiseAccess> employeeResourceWiseAccessList = employeeResourceWiseAccessRepository
-        .findAllByEmployeeIdAndResourceEnumKeyAndResourceWiseAccessEnumKeyAndEnabledTrue(
-            employeeResourceWiseAccessDto.getEmployeeId(), ResourceEnum.STORE, ResourceWiseAccessEnum.REQUISITION_AUTHORITY_STORE_WISE
-        );
-
-    if (employeeResourceWiseAccessList.size() == 0) {
-      throw new IllegalArgumentException(String
-          .format("Employee doesn't have any access right to Store wise Requisition"));
-    }
-
-    List<EmployeeResourceWiseAccess> employeeTransferToResourceWiseAccessList = employeeResourceWiseAccessRepository
-        .findAllByEmployeeIdAndResourceEnumKeyAndEnabledTrue(
-            employeeResourceWiseAccessDto.getResourceId(), ResourceEnum.STORE
-        );
-
-    if (employeeTransferToResourceWiseAccessList.size() == 0) {
-      throw new IllegalArgumentException(String
-          .format("Transfer To Employee ID doesn't have any access to Store"));
-    }
-    return Boolean.TRUE;
   }
 
   public EmployeeResourceWiseAccessDto getResourceWiseAccessInfo (String id){
@@ -349,12 +330,25 @@ public class EmployeeResourceWiseAccessService {
         });
         break;
       }
-      default: {
-        itm.setResourceName(itm.getResourceId());
+      case STORE: {
+        StoreDto storeDto = pharmacySupport.search(StoreSearchDto.builder().id(itm.getResourceId()).build()).stream()
+            .findFirst()
+            .orElseThrow(()-> new IllegalArgumentException(String
+                .format("Store not found with id [%s]", itm.getResourceId())));
+        itm.setResourceName(storeDto.getStoreName());
         break;
       }
     }
     return itm;
+  }
+
+  public boolean isDuplicateAuthorityTransferExists(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+
+    Predicate predicate = EmployeeResourceWiseAccessPredicateService
+        .duplicateAuthorityTransfer(employeeResourceWiseAccessDto);
+
+    return employeeResourceWiseAccessRepository.exists(predicate);
+
   }
 
 
