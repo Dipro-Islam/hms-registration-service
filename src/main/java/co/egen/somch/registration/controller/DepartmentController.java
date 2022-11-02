@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/department", produces = {"application/json"})
+@RequestMapping(path = "/department")
 @Slf4j
 @AllArgsConstructor
 @Tag(name = "DepartmentController", description = "DepartmentController description")

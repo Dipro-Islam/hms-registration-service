@@ -23,15 +23,16 @@ import java.util.Objects;
 @Slf4j
 @RequiredArgsConstructor
 public class EmployeeController {
-    
+
     private final EmployeeService employeeService;
     private final ApiResponseEntityFactory responseFactory;
-    
+
     @PostMapping()
-    public ResponseEntity<ApiResponse<EmployeeDto>> save(@Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
+    public ResponseEntity<ApiResponse<EmployeeDto>> save(
+      @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
         try {
             return responseFactory.saveResponse("employee save success",
-                                                employeeService.saveEmployee(employeeWithPasswordDto));
+              employeeService.saveEmployee(employeeWithPasswordDto));
         } catch (IllegalArgumentException e) {
             log.error("{}", e.getMessage());
             return responseFactory.badRequest(e.getMessage());
@@ -41,13 +42,14 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
-    @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<EmployeeDto>> update(@PathVariable("id") String id,
-                                                           @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
+
+    @PutMapping()
+    public ResponseEntity<ApiResponse<EmployeeDto>> update(
+      @RequestParam("id") String id,
+      @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
         try {
             return responseFactory.updateResponse("employee updated success",
-                                                  employeeService.updateEmployee(id, employeeWithPasswordDto));
+              employeeService.updateEmployee(id, employeeWithPasswordDto));
         } catch (NotFoundException e) {
             log.warn("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -60,9 +62,10 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
-    @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+
+    @DeleteMapping()
+    public ResponseEntity<ApiResponse<Object>> delete(
+      @RequestParam("id") String id) {
         try {
             employeeService.disableEmployee(id);
             return responseFactory.deleteResponse();
@@ -74,9 +77,10 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<EmployeeDto>> getById(@PathVariable("id") String id) {
+
+    @GetMapping()
+    public ResponseEntity<ApiResponse<EmployeeDto>> getById(
+      @RequestParam("id") String id) {
         try {
             return responseFactory.getResponse(employeeService.getEmployeeById(id));
         } catch (NotFoundException e) {
@@ -88,9 +92,10 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
     @PostMapping("/search")
-    public ResponseEntity<ApiResponse<Page<EmployeeDto>>> getAllEmployee(@RequestBody EmployeeSearchDto employeeSearchDto) {
+    public ResponseEntity<ApiResponse<Page<EmployeeDto>>> getAllEmployee(
+      @RequestBody EmployeeSearchDto employeeSearchDto) {
         try {
             if(Objects.nonNull(employeeSearchDto.getPage())) {
                 return responseFactory.getResponse(employeeService.getAllEmployeePage(employeeSearchDto));
@@ -112,8 +117,6 @@ public class EmployeeController {
             return responseFactory.errorResponse("Error");
         }
     }
-
-  
 
 
     /*@PostMapping("/setup/employee-profile-image")

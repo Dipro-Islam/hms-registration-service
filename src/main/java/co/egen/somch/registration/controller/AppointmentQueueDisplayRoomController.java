@@ -18,7 +18,7 @@ import javax.validation.Valid;
 import java.util.List;
 
 @RestController
-@RequestMapping(path = "/queue-display-room", produces = {"application/json"})
+@RequestMapping(path = "/queue-display-room")
 @Slf4j
 @RequiredArgsConstructor
 public class AppointmentQueueDisplayRoomController {
@@ -26,10 +26,10 @@ public class AppointmentQueueDisplayRoomController {
   private final AppointmentQueueDisplayRoomService appointmentQueueDisplayRoomService;
 
   @PostMapping()
-  public ResponseEntity<ApiResponse<Boolean>> save(@Valid @RequestBody AppointmentQueueDisplayRoomRequestDto appointmentQueueDisplayRoomRequestDto) {
+  public ResponseEntity<ApiResponse<Boolean>> save(
+    @Valid @RequestBody AppointmentQueueDisplayRoomRequestDto appointmentQueueDisplayRoomRequestDto) {
     try {
-      return responseFactory.saveResponse(
-          "department save success",
+      return responseFactory.saveResponse( "department save success",
           appointmentQueueDisplayRoomService.saveAppointmentQueueDisplayRoom(appointmentQueueDisplayRoomRequestDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
@@ -54,6 +54,5 @@ public class AppointmentQueueDisplayRoomController {
       return responseFactory.errorResponse("Error");
     }
   }
-
 
 }

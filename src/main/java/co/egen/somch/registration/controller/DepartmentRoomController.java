@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Objects;
 
 @RestController
-@RequestMapping(path = "/department-room", produces = {"application/json"})
+@RequestMapping(path = "/department-room")
 @Slf4j
 @RequiredArgsConstructor
 public class DepartmentRoomController {
@@ -50,60 +50,9 @@ public class DepartmentRoomController {
     }
   }
 
-  @PutMapping("/{id}")
-  public ResponseEntity<ApiResponse<DepartmentRoomDto>> update(
-      @PathVariable String id,
-      @Valid @RequestBody DepartmentRoomDto departmentRoomDto) {
-    try {
-      log.info("update user room info with user id [{}] and room id [{}]",
-          departmentRoomDto.getDepartment().getId(), departmentRoomDto.getRoom().getId());
-      DepartmentRoomDto savedDepartmentRoomDto = departmentRoomService.update(id, departmentRoomDto);
-      return responseFactory.updateResponse("Department room updated success", savedDepartmentRoomDto);
-    } catch (NotFoundException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (IllegalArgumentException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.badRequest(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in PatientAccount Room {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
-
-  @DeleteMapping("/{id}")
-  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
-    try {
-      log.info("Deleting Department room with id [%s]", id);
-      departmentRoomService.disableDepartmentRoom(id);
-
-      return responseFactory.deleteResponse("Successfully Deleted");
-    } catch (NotFoundException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in department room delete {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
-
-  @GetMapping("{id}")
-  public ResponseEntity<ApiResponse<DepartmentRoomProjection>> getById(@PathVariable("id") String id) {
-    try {
-      return responseFactory.getResponse(departmentRoomService.getDepartmentRoomById(id));
-    } catch (NotFoundException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in getting department room info by id {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
-
   @PostMapping("/search")
-  public ResponseEntity<ApiResponse<Page<DepartmentRoomProjection>>> getAllDepartmentRoom(@RequestBody DepartmentRoomSearchDto departmentRoomSearchDto) {
+  public ResponseEntity<ApiResponse<Page<DepartmentRoomProjection>>> getAllDepartmentRoom(
+    @RequestBody DepartmentRoomSearchDto departmentRoomSearchDto) {
     try {
       if(Objects.nonNull(departmentRoomSearchDto.getPage())) {
         return responseFactory.getResponse(departmentRoomService.getAllDepartmentRoomPage(departmentRoomSearchDto));
@@ -129,8 +78,9 @@ public class DepartmentRoomController {
   }
 
 
-  @GetMapping(value = {"/department/{departmentId}"})
-  public ResponseEntity<ApiResponse<List<DepartmentRoomProjection>>> getAllByDepartmentId(@PathVariable String departmentId) {
+  @GetMapping(value = {"/department"})
+  public ResponseEntity<ApiResponse<List<DepartmentRoomProjection>>> getAllByDepartmentId(
+    @RequestParam String departmentId) {
     try {
       return responseFactory.getResponse(
         departmentRoomService.getAllByDepartmentId(departmentId)

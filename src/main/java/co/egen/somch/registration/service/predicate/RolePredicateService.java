@@ -6,6 +6,8 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.springframework.util.CollectionUtils;
 
+import java.util.Objects;
+
 public class RolePredicateService {
 
   private static final QRole qRole = QRole.role;
@@ -16,7 +18,11 @@ public class RolePredicateService {
 		if (!CollectionUtils.isEmpty(roleSearchDto.getIdList())) {
 			builder.or(qRole.id.in(roleSearchDto.getIdList()));
     }
-    builder.and(qRole.enabled.eq(true));
+
+		if (!Objects.isNull(roleSearchDto.getEnabled())) {
+			builder.or(qRole.enabled.eq(roleSearchDto.getEnabled()));
+    }
+
 		return builder;
 	}
 }

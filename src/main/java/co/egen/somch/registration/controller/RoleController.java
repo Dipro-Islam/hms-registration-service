@@ -75,8 +75,6 @@ public class RoleController {
   public ResponseEntity<ApiResponse<Page<RoleDto>>> searchRole(
     @RequestBody RoleSearchDto roleSearchDto) {
     try {
-
-
         return responseFactory.getResponse(roleService.searchRole(roleSearchDto));
     } catch (Exception e) {
       log.error("Error in searchRole {}", e.getMessage());
@@ -89,7 +87,7 @@ public class RoleController {
   public ResponseEntity<ApiResponse<List<RoleDto>>> currentEmployeeRole(
     @RequestBody RoleSearchDto roleSearchDto) {
     try {
-      System.out.println("ssssssssssss");
+
       SecurityContext s =SecurityContextHolder.getContext();
       Authentication a =SecurityContextHolder.getContext().getAuthentication();
 
