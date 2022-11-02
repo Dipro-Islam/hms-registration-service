@@ -78,4 +78,25 @@ public class EmployeeWiseEmployeeProjection {
     this.resourceWiseAccessEnumKey = resourceWiseAccessEnumKey;
     this.resourceWiseAccessEnumValue = resourceWiseAccessEnumValue;
   }
+
+  @QueryProjection
+  public EmployeeWiseEmployeeProjection(String employeeResourceAccessId, String resourceEmployeeId,
+                                        String resourceEmployeeNcId, String resourceEmailPersonal, String resourceContactNumber,
+                                        String resourceFullName, String resourceFirstName, String resourceLastName, String resourceFatherName,
+                                        String resourceMotherName, EmployeeTypeEnum resourceEmployeeTypeEnumKey, String resourceWiseAccessEnumKey,
+                                        String resourceWiseAccessEnumValue) {
+    this.employeeResourceAccessId = employeeResourceAccessId;
+    this.resourceEmployeeId = resourceEmployeeId;
+    this.resourceEmployeeNcId = resourceEmployeeNcId;
+    this.resourceEmailPersonal = resourceEmailPersonal;
+    this.resourceContactNumber = resourceContactNumber;
+    this.resourceFullName = resourceFullName;
+    this.resourceFirstName = resourceFirstName;
+    this.resourceLastName = resourceLastName;
+    this.resourceFatherName = resourceFatherName;
+    this.resourceMotherName = resourceMotherName;
+    this.resourceEmployeeTypeEnumKey = resourceEmployeeTypeEnumKey;
+    this.resourceWiseAccessEnumKey = resourceWiseAccessEnumKey;
+    this.resourceWiseAccessEnumValue = resourceWiseAccessEnumValue;
+  }
 }
