@@ -15,6 +15,7 @@ public class EmployeeListByResourceListSearchDto {
 
   @Enumerated(EnumType.STRING)
   private ResourceEnum resourceEnumKey;
+  private List<String> employeeIdList;
   private List<String> resourceIdList;
   private List<ResourceWiseAccessEnum> resourceWiseAccessEnumList;
 }
