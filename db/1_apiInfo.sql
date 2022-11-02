@@ -55,11 +55,6 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('delete_/api/v1/registration/employee-role', 'delete', '/api/v1/registration/employee-role', 'Registration'),
 ('post_/api/v1/registration/employee-role/search/with-employee-and-role', 'post', '/api/v1/registration/employee-role/search/with-employee-and-role', 'Registration'),
 
-
-
-
-
-
 ('post_/api/v1/registration/forget-password', 'post', '/api/v1/registration/forget-password', 'Registration'),
 ('post_/api/v1/registration/forget-password/code-verify', 'post', '/api/v1/registration/forget-password/code-verify', 'Registration'),
 ('post_/api/v1/registration/forget-password/reset-password', 'post', '/api/v1/registration/forget-password/reset-password', 'Registration'),
@@ -126,8 +121,8 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/registration/room/search', 'post', '/api/v1/registration/room/search', 'Registration'),
 ('post_/api/v1/registration/room/searchWithDepartment', 'post', '/api/v1/registration/room/searchWithDepartment', 'Registration'),
 ('post_/api/v1/registration/room/department', 'post', '/api/v1/registration/room/department', 'Registration')
-
 ;
+
 
 INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/opd/appointment', 'post', '/api/v1/opd/appointment', 'OPD'),
@@ -149,7 +144,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 
 ('post_/api/v1/opd/favorite', 'post', '/api/v1/opd/favorite', 'OPD'),
 ('post_/api/v1/opd/favorite/byEnumKeyList', 'post', '/api/v1/opd/favorite/byEnumKeyList', 'OPD'),
-('post_/api/v1/opd/favorite', 'post', '/api/v1/opd/favorite/search', 'OPD'),
+('post_/api/v1/opd/favorite/search', 'post', '/api/v1/opd/favorite/search', 'OPD'),
 ('delete_/api/v1/opd/favorite', 'delete', '/api/v1/opd/favorite', 'OPD'),
 
 ('post_/api/v1/opd/favorite-investigation', 'post', '/api/v1/opd/favorite-investigation', 'OPD'),
@@ -209,8 +204,6 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/opd/prescription-template/findOne', 'post', '/api/v1/opd/prescription-template/findOne', 'OPD'),
 
 ('post_/api/v1/opd/prescription-vital/search', 'post', '/api/v1/opd/prescription-vital/search', 'OPD'),
-
-
 
 ('post_/api/v1/opd/referred-patient', 'post', '/api/v1/opd/referred-patient', 'OPD'),
 ('post_/api/v1/opd/referred-patient/search', 'post', '/api/v1/opd/referred-patient/search', 'OPD'),
