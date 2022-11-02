@@ -1,24 +1,35 @@
 INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/registration/api-info/search', 'post', '/api/v1/registration/api-info/search', 'Registration'),
 ('post_/api/v1/registration/api-info/search/by-role-api-info', 'post', '/api/v1/registration/api-info/search/by-role-api-info', 'Registration'),
+
 ('post_/api/v1/registration/queue-display-room', 'post', '/api/v1/registration/queue-display-room', 'Registration'),
 ('post_/api/v1/registration/queue-display-room/getQueueDisplayWithDepartment', 'post', '/api/v1/registration/queue-display-room/getQueueDisplayWithDepartment', 'Registration'),
+
 ('post_/api/v1/registration/branch', 'post', '/api/v1/registration/branch', 'Registration'),
 ('put_/api/v1/registration/branch', 'put', '/api/v1/registration/branch', 'Registration'),
 ('delete_/api/v1/registration/branch', 'delete', '/api/v1/registration/branch', 'Registration'),
 ('post_/api/v1/registration/branch/search', 'post', '/api/v1/registration/branch/search', 'Registration'),
+
 ('post_/api/v1/registration/department', 'post', '/api/v1/registration/department', 'Registration'),
 ('put_/api/v1/registration/department', 'put', '/api/v1/registration/department', 'Registration'),
 ('delete_/api/v1/registration/department', 'delete', '/api/v1/registration/department', 'Registration'),
 ('post_/api/v1/registration/department/search', 'post', '/api/v1/registration/department/search', 'Registration'),
+
 ('post_/api/v1/registration/department-room', 'post', '/api/v1/registration/department-room', 'Registration'),
 ('post_/api/v1/registration/department-room/search', 'post', '/api/v1/registration/department-room/search', 'Registration'),
 ('get_/api/v1/registration/department-room/getByCurrentEmployee', 'get', '/api/v1/registration/department-room/getByCurrentEmployee', 'Registration'),
+('get_/api/v1/registration/department-room/department', 'get', '/api/v1/registration/department-room/department', 'Registration'),
+
 ('post_/api/v1/registration/employee-access', 'post', '/api/v1/registration/employee-access', 'Registration'),
 ('post_/api/v1/registration/employee-access/search', 'post', '/api/v1/registration/employee-access/search', 'Registration'),
+
 ('post_/api/v1/registration/employee', 'post', '/api/v1/registration/employee', 'Registration'),
+('put_/api/v1/registration/employee', 'put', '/api/v1/registration/employee', 'Registration'),
+('delete_/api/v1/registration/employee', 'delete', '/api/v1/registration/employee', 'Registration'),
+('get_/api/v1/registration/employee', 'get', '/api/v1/registration/employee', 'Registration'),
 ('post_/api/v1/registration/employee/search', 'post', '/api/v1/registration/employee/search', 'Registration'),
 ('get_/api/v1/registration/employee/employeeTypeList', 'get', '/api/v1/registration/employee/employeeTypeList', 'Registration'),
+
 ('post_/api/v1/registration/employee-resource-wise-access/save', 'post', '/api/v1/registration/employee-resource-wise-access/save', 'Registration'),
 ('post_/api/v1/registration/employee-resource-wise-access/store-access-save', 'post', '/api/v1/registration/employee-resource-wise-access/store-access-save', 'Registration'),
 ('put_/api/v1/registration/employee-resource-wise-access/store-access-update', 'put', '/api/v1/registration/employee-resource-wise-access/store-access-update', 'Registration'),
@@ -38,21 +49,38 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/registration/employee-resource-wise-access/authority-transfer-save', 'post', '/api/v1/registration/employee-resource-wise-access/authority-transfer-save', 'Registration'),
 ('post_/api/v1/registration/employee-resource-wise-access/authority-transfer-update', 'post', '/api/v1/registration/employee-resource-wise-access/authority-transfer-update', 'Registration'),
 ('get_/api/v1/registration/employee-resource-wise-access/id', 'get', '/api/v1/registration/employee-resource-wise-access/id', 'Registration'),
+
+
 ('post_/api/v1/registration/employee-role', 'post', '/api/v1/registration/employee-role', 'Registration'),
 ('delete_/api/v1/registration/employee-role', 'delete', '/api/v1/registration/employee-role', 'Registration'),
 ('post_/api/v1/registration/employee-role/search/with-employee-and-role', 'post', '/api/v1/registration/employee-role/search/with-employee-and-role', 'Registration'),
+
+
+
+
+
+
 ('post_/api/v1/registration/forget-password', 'post', '/api/v1/registration/forget-password', 'Registration'),
 ('post_/api/v1/registration/forget-password/code-verify', 'post', '/api/v1/registration/forget-password/code-verify', 'Registration'),
 ('post_/api/v1/registration/forget-password/reset-password', 'post', '/api/v1/registration/forget-password/reset-password', 'Registration'),
+
 ('post_/api/v1/registration/lookup-detail', 'post', '/api/v1/registration/lookup-detail', 'Registration'),
+('put_/api/v1/registration/lookup-detail', 'put', '/api/v1/registration/lookup-detail', 'Registration'),
+('delete_/api/v1/registration/lookup-detail', 'delete', '/api/v1/registration/lookup-detail', 'Registration'),
 ('post_/api/v1/registration/lookup-detail/byEnumKeyList', 'post', '/api/v1/registration/lookup-detail/byEnumKeyList', 'Registration'),
 ('post_/api/v1/registration/lookup-detail/search', 'post', '/api/v1/registration/lookup-detail/search', 'Registration'),
+
 ('post_/api/v1/registration/lookup-detail-relation', 'post', '/api/v1/registration/lookup-detail-relation', 'Registration'),
 ('put_/api/v1/registration/lookup-detail-relation', 'put', '/api/v1/registration/lookup-detail-relation', 'Registration'),
+('delete_/api/v1/registration/lookup-detail-relation', 'delete', '/api/v1/registration/lookup-detail-relation', 'Registration'),
 ('post_/api/v1/registration/lookup-detail-relation/search', 'post', '/api/v1/registration/lookup-detail-relation/search', 'Registration'),
+
 ('get_/api/v1/registration/lookup-enum', 'get', '/api/v1/registration/lookup-enum', 'Registration'),
+
 ('post_/api/v1/registration/lookup-enum-relation-enum/search', 'post', '/api/v1/registration/lookup-enum-relation-enum/search', 'Registration'),
+
 ('post_/api/v1/registration/patient-account', 'post', '/api/v1/registration/patient-account', 'Registration'),
+('get/api/v1/registration/patient-account', 'get', '/api/v1/registration/patient-account', 'Registration'),
 ('post_/api/v1/registration/patient-account/login', 'post', '/api/v1/registration/patient-account/login', 'Registration'),
 ('post_/api/v1/registration/patient-account/is-exist', 'post', '/api/v1/registration/patient-account/is-exist', 'Registration'),
 ('post_/api/v1/registration/patient-account/send-otp', 'post', '/api/v1/registration/patient-account/send-otp', 'Registration'),
@@ -60,7 +88,10 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/registration/patient-account/update-password', 'post', '/api/v1/registration/patient-account/update-password', 'Registration'),
 ('get_/api/v1/registration/patient-account/search-patient-reg-info', 'get', '/api/v1/registration/patient-account/search-patient-reg-info', 'Registration'),
 ('post_/api/v1/registration/patient-account/reset-password', 'post', '/api/v1/registration/patient-account/reset-password', 'Registration'),
+
+('delete_/api/v1/registration/patient-reg-doc', 'delete', '/api/v1/registration/patient-reg-doc', 'Registration'),
 ('post_/api/v1/registration/patient-reg-info', 'post', '/api/v1/registration/patient-reg-info', 'Registration'),
+
 ('put_/api/v1/registration/patient-reg-info', 'put', '/api/v1/registration/patient-reg-info', 'Registration'),
 ('post_/api/v1/registration/patient-reg-info/findOne', 'post', '/api/v1/registration/patient-reg-info/findOne', 'Registration'),
 ('post_/api/v1/registration/patient-reg-info/search', 'post', '/api/v1/registration/patient-reg-info/search', 'Registration'),
@@ -75,19 +106,27 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/registration/patient-reg-info/registration-doc', 'post', '/api/v1/registration/patient-reg-info/registration-doc', 'Registration'),
 ('get_/api/v1/registration/patient-reg-info/registration-doc', 'get', '/api/v1/registration/patient-reg-info/registration-doc', 'Registration'),
 ('put_/api/v1/registration/patient-reg-info/update-patient-reg-info-account', 'put', '/api/v1/registration/patient-reg-info/update-patient-reg-info-account', 'Registration'),
-('post_/api/v1/registration/role-api-info', 'post', '/api/v1/registration/role-api-info', 'Registration'),
+
 ('post_/api/v1/registration/role-api-info/save/list', 'post', '/api/v1/registration/role-api-info/save/list', 'Registration'),
-('post_/api/v1/registration/role-api-info/search', 'post', '/api/v1/registration/role-api-info/search', 'Registration'),
+('post_/api/v1/registration/role-api-info', 'post', '/api/v1/registration/role-api-info', 'Registration'),
+('put_/api/v1/registration/role-api-info', 'put', '/api/v1/registration/role-api-info', 'Registration'),
+('delete_/api/v1/registration/role-api-info', 'delete', '/api/v1/registration/role-api-info', 'Registration'),
+('search_/api/v1/registration/role-api-info', 'search', '/api/v1/registration/role-api-info/search', 'Registration'),
+
 ('post_/api/v1/registration/role', 'post', '/api/v1/registration/role', 'Registration'),
+('put_/api/v1/registration/role', 'put', '/api/v1/registration/role', 'Registration'),
+('delete_/api/v1/registration/role', 'delete', '/api/v1/registration/role', 'Registration'),
 ('post_/api/v1/registration/role/search', 'post', '/api/v1/registration/role/search', 'Registration'),
 ('post_/api/v1/registration/role/current-employee-role', 'post', '/api/v1/registration/role/current-employee-role', 'Registration'),
+
 ('post_/api/v1/registration/room', 'post', '/api/v1/registration/room', 'Registration'),
+('put_/api/v1/registration/room', 'put', '/api/v1/registration/room', 'Registration'),
+('delete_/api/v1/registration/room', 'delete', '/api/v1/registration/room', 'Registration'),
+('get_/api/v1/registration/room', 'get', '/api/v1/registration/room', 'Registration'),
 ('post_/api/v1/registration/room/search', 'post', '/api/v1/registration/room/search', 'Registration'),
 ('post_/api/v1/registration/room/searchWithDepartment', 'post', '/api/v1/registration/room/searchWithDepartment', 'Registration'),
-('post_/api/v1/registration/test-with-out-auth', 'post', '/api/v1/registration/test-with-out-auth', 'Registration'),
-('post_/api/v1/registration/test-with-auth', 'post', '/api/v1/registration/test-with-auth', 'Registration'),
-('post_/api/v1/registration/test1', 'post', '/api/v1/registration/test1', 'Registration'),
-('post_/api/v1/registration/test2', 'post', '/api/v1/registration/test2', 'Registration')
+('post_/api/v1/registration/room/department', 'post', '/api/v1/registration/room/department', 'Registration')
+
 ;
 
 INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES

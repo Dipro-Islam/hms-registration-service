@@ -27,7 +27,8 @@ public class ForgetPasswordController {
     private final EmployeeService employeeService;
 
     @PostMapping
-    public ResponseEntity<ApiResponse<String>> forgetPassword(@Valid @RequestBody ForgetPasswordResetRequest forgetPasswordResetRequest) {
+    public ResponseEntity<ApiResponse<String>> forgetPassword(
+      @Valid @RequestBody ForgetPasswordResetRequest forgetPasswordResetRequest) {
         try {
             log.info("Forget password request for email : {}", forgetPasswordResetRequest.getEmail());
             employeeService.forgetPassword(forgetPasswordResetRequest);

@@ -57,7 +57,7 @@ public class LookupDetailController {
     }
     
     @DeleteMapping()
-    public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+    public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
         try {
             lookupDetailService.disable(id);
             return responseFactory.deleteResponse();
@@ -71,10 +71,11 @@ public class LookupDetailController {
     }
 
     @PostMapping("/byEnumKeyList")
-    public ResponseEntity<ApiResponse<List<LookupDetailByLookupEnumResponse<LookupDetailDto>>>> searchLookupDetailByEnumKeyList(
-        @RequestBody LookupDetailSearchDto lookupDetailSearchDto) {
+    public ResponseEntity<ApiResponse<List<LookupDetailByLookupEnumResponse<LookupDetailDto>>>>
+    searchLookupDetailByEnumKeyList( @RequestBody LookupDetailSearchDto lookupDetailSearchDto) {
         try {
-            return responseFactory.getResponse(lookupDetailService.getAllLookupDetailPageByEnumKeyList(lookupDetailSearchDto));
+            return responseFactory.getResponse(
+              lookupDetailService.getAllLookupDetailPageByEnumKeyList(lookupDetailSearchDto));
         } catch (Exception e) {
             e.printStackTrace();
             log.error("Error in searchDepartment {}", e.getMessage());

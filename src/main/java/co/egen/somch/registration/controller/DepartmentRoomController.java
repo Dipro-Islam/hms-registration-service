@@ -77,7 +77,6 @@ public class DepartmentRoomController {
     }
   }
 
-
   @GetMapping(value = {"/department"})
   public ResponseEntity<ApiResponse<List<DepartmentRoomProjection>>> getAllByDepartmentId(
     @RequestParam String departmentId) {

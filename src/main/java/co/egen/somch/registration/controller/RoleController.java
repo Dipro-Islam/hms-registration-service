@@ -58,7 +58,7 @@ public class RoleController {
   }
 
   @DeleteMapping()
-  public ResponseEntity<ApiResponse<Object>> delete(@PathVariable("id") String id) {
+  public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
     try {
       roleService.disableRole(id);
       return responseFactory.deleteResponse();

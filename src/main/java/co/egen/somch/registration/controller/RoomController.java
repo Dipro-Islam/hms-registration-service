@@ -27,7 +27,8 @@ public class RoomController {
     private final ApiResponseEntityFactory responseFactory;
     
     @PostMapping()
-    public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> save(@Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
+    public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> save(
+      @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
         try {
             return responseFactory.saveResponse("room save success",
                                                 roomService.saveRoom(roomWithDepartmentDto));
@@ -57,7 +58,7 @@ public class RoomController {
         }
     }
     
-    @DeleteMapping("/{id}")
+    @DeleteMapping()
     public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
         try {
             roomService.disableRoom(id);
