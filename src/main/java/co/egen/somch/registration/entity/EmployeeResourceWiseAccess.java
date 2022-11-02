@@ -11,8 +11,8 @@ import javax.persistence.*;
 @Entity
 @Table(name = "reg_employee_resource_wise_access",
 		uniqueConstraints = {
-				@UniqueConstraint(name = "uk_reg_employee_resource_wise_access_employeeId_resourceId_resourceWiseAccessEnumKey",
-						columnNames = {"employeeId", "resourceId", "resourceWiseAccessEnumKey"})
+				@UniqueConstraint(name = "uk_reg_employee_resource_wise_access_employeeId_resourceenumkey_resourceId_resourceWiseAccessEnumKey",
+						columnNames = {"employeeId", "resourceenumkey", "resourceId", "resourceWiseAccessEnumKey"})
 		})
 @Setter
 @Getter
@@ -30,6 +30,8 @@ public class EmployeeResourceWiseAccess extends Auditable {
 	private String employeeId;
 
 	private String resourceId;
+
+	private String resourceName;
 
 	@Enumerated(EnumType.STRING)
 	private ResourceEnum resourceEnumKey;

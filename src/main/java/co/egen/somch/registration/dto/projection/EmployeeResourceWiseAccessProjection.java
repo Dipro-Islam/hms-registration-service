@@ -1,5 +1,6 @@
 package co.egen.somch.registration.dto.projection;
 
+import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import com.querydsl.core.annotations.QueryProjection;
 import lombok.Getter;
@@ -15,6 +16,7 @@ public class EmployeeResourceWiseAccessProjection {
   private String id;
   private String employeeId;
   private String employeeName;
+  private ResourceEnum resourceEnumKey;
   private String resourceEnumValue;
   private String resourceId;
   private String resourceName;
