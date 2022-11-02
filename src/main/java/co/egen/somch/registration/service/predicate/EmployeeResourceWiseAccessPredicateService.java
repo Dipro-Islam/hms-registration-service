@@ -92,6 +92,10 @@ public class EmployeeResourceWiseAccessPredicateService {
       bb.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(employeeListByResourceListSearchDto.getResourceEnumKey()));
     }
 
+    if (ObjectUtils.isNotEmpty(employeeListByResourceListSearchDto.getEmployeeIdList())) {
+      bb.and(qEmployeeResourceWiseAccess.employeeId.in(employeeListByResourceListSearchDto.getEmployeeIdList()));
+    }
+
     if (ObjectUtils.isNotEmpty(employeeListByResourceListSearchDto.getResourceIdList())) {
       bb.and(qEmployeeResourceWiseAccess.resourceId.in(employeeListByResourceListSearchDto.getResourceIdList()));
     }
