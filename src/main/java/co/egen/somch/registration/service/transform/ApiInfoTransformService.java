@@ -10,7 +10,7 @@ public class ApiInfoTransformService {
       .setId(apiInfo.getId())
       .setMethod(apiInfo.getMethod())
       .setUri(apiInfo.getUri())
-
+      .setModuleEnumKey(apiInfo.getModuleEnumKey())
       ;
   }
 
@@ -19,6 +19,7 @@ public class ApiInfoTransformService {
       .setId(apiInfoDto.getId())
       .setMethod(apiInfoDto.getMethod())
       .setUri(apiInfoDto.getUri())
+      .setModuleEnumKey(apiInfoDto.getModuleEnumKey())
       ;
   }
 }
