@@ -50,7 +50,8 @@ public class EmployeeResourceWiseAccessServiceForEmployee {
           .from(qEmployeeResourceWiseAccessSub)
           .where(qEmployeeResourceWiseAccessSub.employeeId.eq(currentEmployeeId)
             .and(qEmployeeResourceWiseAccessSub.resourceEnumKey.eq(ResourceEnum.EMPLOYEE)
-              .and(qEmployeeResourceWiseAccessSub.resourceWiseAccessEnumKey.in(employeeListByResourceListSearchDto.getResourceWiseAccessEnumList()))))));
+              .and(qEmployeeResourceWiseAccessSub.resourceWiseAccessEnumKey.in(employeeListByResourceListSearchDto.getResourceWiseAccessEnumList()))
+              .and(qEmployeeResourceWiseAccessSub.enabled.eq(true))))));
     List<EmployeeWiseEmployeeProjection> employeeRoomProjectionList = query
       .select(new QEmployeeWiseEmployeeProjection(
         qEmployeeResourceWiseAccess.id,
