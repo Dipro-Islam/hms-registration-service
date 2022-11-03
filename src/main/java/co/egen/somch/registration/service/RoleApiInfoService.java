@@ -2,7 +2,9 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.registration.controller.request_dto.RoleApiInfoSearchDto;
+import co.egen.somch.registration.controller.request_dto.RoleSearchDto;
 import co.egen.somch.registration.dto.acl.RoleApiInfoDto;
+import co.egen.somch.registration.dto.acl.RoleDto;
 import co.egen.somch.registration.entity.ApiInfo;
 import co.egen.somch.registration.entity.QRoleApiInfo;
 import co.egen.somch.registration.entity.Role;
@@ -32,6 +34,7 @@ public class RoleApiInfoService {
 
   private final EntityManager entityManager;
   private final RoleApiInfoRepository roleApiInfoRepository;
+  private final RoleService roleService;
 
   public RoleApiInfoDto saveRoleApiInfo(RoleApiInfoDto roleApiInfoDto) {
     RoleApiInfo roleApiInfo = RoleApiInfoTransformService.toRoleApiInfo(roleApiInfoDto);
@@ -40,6 +43,23 @@ public class RoleApiInfoService {
   }
 
   public List<RoleApiInfoDto> saveRoleApiInfoList(List<RoleApiInfoDto> roleApiInfoDtoList) {
+
+    // get all dbRoleApiInfoList by crnt role from db
+    // those who are not in roleApiInfoDtoList remove those dbRoleApiInfoList
+    // those who are new in roleApiInfoDtoList(check by dbRoleApiInfoList) save those to db
+
+    var roleIdList = roleApiInfoDtoList.parallelStream()
+      .filter(rad -> !Objects.isNull(rad.getRoleDto().getId()) && !Objects.isNull(rad.getApiInfoDto().getId()) )
+      .map(rad->  rad.getRoleDto().getId() )
+      .collect(Collectors.toList());
+
+    final QRoleApiInfo qRoleApiInfo = QRoleApiInfo.roleApiInfo;
+    final JPAQuery<RoleApiInfo> query = new JPAQuery<>(entityManager);
+
+    var dbRoleApiInfoList = query.from(qRoleApiInfo)
+      .where(qRoleApiInfo.roleId.in(roleIdList)).fetch();
+
+
 
     var roleApiInfoList = roleApiInfoDtoList.parallelStream()
       .filter(rad -> !Objects.isNull(rad.getRoleDto().getId()) && !Objects.isNull(rad.getApiInfoDto().getId()) )
