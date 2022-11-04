@@ -23,7 +23,6 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 import static co.egen.somch.registration.service.predicate.DepartmentPredicateService.departmentSearch;
-import static co.egen.somch.registration.service.transform.DepartmentTransformService.mapDepartmentDto;
 
 @Service
 @Slf4j
@@ -36,9 +35,9 @@ public class DepartmentService {
 
     public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
         System.out.println(departmentDto);
-        Department department = DepartmentTransformService.mapDepartment(new Department(), departmentDto);
+        Department department = DepartmentTransformService.toDepartment(departmentDto);
         Department savedDepartment = departmentRepository.save(department);
-        return mapDepartmentDto(savedDepartment, new DepartmentDto());
+        return DepartmentTransformService.toDepartmentDto(savedDepartment);
     }
 
     public DepartmentDto updateDepartment(String id, DepartmentDto departmentDto) {
@@ -70,7 +69,7 @@ public class DepartmentService {
         department.setRequisitionTo(departmentDto.getRequisitionTo());
         department = departmentRepository.save(department);
 
-        return mapDepartmentDto(department, new DepartmentDto());
+        return DepartmentTransformService.toDepartmentDto(department);
     }
 
     public void disableDepartment(String id) {
@@ -89,7 +88,7 @@ public class DepartmentService {
         if (departmentOptional.isEmpty()) {
             throw new NotFoundException(String.format("Department not found with id [%s]", id));
         }
-        return departmentOptional.map(d -> mapDepartmentDto(d, new DepartmentDto()))
+        return departmentOptional.map(d -> DepartmentTransformService.toDepartmentDto(d))
             .orElse(new DepartmentDto());
     }
 
@@ -115,10 +114,10 @@ public class DepartmentService {
         var resultList = departmentList
             .stream()
             .map(d -> {
-                var itm = mapDepartmentDto(d, new DepartmentDto());
+                var itm = DepartmentTransformService.toDepartmentDto(d);
                 if (Objects.nonNull(itm.getDepartmentParentId())) {
-                    itm.setDepartmentParent(mapDepartmentDto(entityValidationService
-                        .validateDepartment(itm.getDepartmentParentId()), new DepartmentDto()));
+                    itm.setDepartmentParent(DepartmentTransformService.toDepartmentDto(entityValidationService
+                        .validateDepartment(itm.getDepartmentParentId())));
                 }
                 return itm;
             })
@@ -136,10 +135,10 @@ public class DepartmentService {
                 departmentRepository.findAll(predicate).spliterator(), false
             )
             .map(d -> {
-                var itm = mapDepartmentDto(d, new DepartmentDto());
+                var itm = DepartmentTransformService.toDepartmentDto(d);
                 if (Objects.nonNull(itm.getDepartmentParentId())) {
-                    itm.setDepartmentParent(mapDepartmentDto(entityValidationService
-                        .validateDepartment(itm.getDepartmentParentId()), new DepartmentDto()));
+                    itm.setDepartmentParent(DepartmentTransformService.toDepartmentDto(entityValidationService
+                        .validateDepartment(itm.getDepartmentParentId())));
                 }
                 return itm;
             }).sorted(Comparator.comparing(DepartmentDto::getName))

@@ -10,7 +10,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "reg_role", uniqueConstraints = {
-  @UniqueConstraint(name = "uk_roleh_name", columnNames = "name")
+  @UniqueConstraint(name = "uk_role_name", columnNames = "name")
 })
 @Setter
 @Getter
@@ -30,7 +30,7 @@ public class Role  extends Auditable {
     @OneToMany(mappedBy = "role", fetch = FetchType.LAZY)
     private List<RoleApiInfo> roleApiInfoList;
 
-    private Boolean systemAdminFlag;
+    private Boolean showOnDD;
 
     @Column(length=2485760,name = "uiComponentAclMetaDtoForRoleJson") // length=10485760 is max
     private String uiComponentAclMetaDtoForRoleJson;  // { version: 'v1',uiComponentAclDtoIdList: ['1','4','4-1']}

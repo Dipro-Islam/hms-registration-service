@@ -17,6 +17,7 @@ public class RoleDto {
   private String name;
   private List<RoleApiInfoDto> roleApiInfoDtoList;
   private Boolean enabled;
+  private Boolean showOnDD;
   private String uiComponentAclMetaDtoForRoleJson;  // { version: 'v1',uiComponentAclDtoIdList: ['1','4','4-1']}
 
 

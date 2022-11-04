@@ -1,15 +1,18 @@
 package co.egen.somch.registration.service.transform;
 
+import co.egen.somch.common.dto.opd_service.PrescriptionTreatmentDto;
 import co.egen.somch.common.dto.registration_service.DepartmentDto;
 import co.egen.somch.registration.entity.Department;
 
+import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class DepartmentTransformService {
 
 
-    public static DepartmentDto mapDepartmentDto(Department department, DepartmentDto departmentDto) {
-        return departmentDto
+    public static DepartmentDto toDepartmentDto(Department department) {
+        return new DepartmentDto()
                 .setId(department.getId())
                 .setName(department.getName())
                 .setDepartmentHead(department.getDepartmentHead())
@@ -32,8 +35,8 @@ public class DepartmentTransformService {
                 .setEnabled(department.getEnabled());
     }
 
-    public static Department mapDepartment(Department department, DepartmentDto departmentDto) {
-        return department
+    public static Department toDepartment(DepartmentDto departmentDto) {
+        return new Department()
                 .setId(departmentDto.getId())
                 .setName(departmentDto.getName())
                 .setClinical(departmentDto.getClinical())
@@ -53,4 +56,17 @@ public class DepartmentTransformService {
                 .setReportHeader(departmentDto.getReportHeader())
                 .setDepartmentParent(Objects.nonNull(departmentDto.getDepartmentParentId()) ? new Department(departmentDto.getDepartmentParentId()) : null);
     }
+
+
+    public static List<DepartmentDto> toDepartmentDtoList(List<Department> prescriptionTreatmentList) {
+        return prescriptionTreatmentList.parallelStream().map(DepartmentTransformService::toDepartmentDto).collect(Collectors.toList());
+    }
+
+    public static List<Department> toDepartmentList(List<DepartmentDto> prescriptionTreatmentDtoList) {
+        return prescriptionTreatmentDtoList.parallelStream().map(DepartmentTransformService::toDepartment).collect(Collectors.toList());
+    }
+
+
+
+
 }

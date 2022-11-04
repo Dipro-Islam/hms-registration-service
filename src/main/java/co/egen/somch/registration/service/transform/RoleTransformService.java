@@ -12,6 +12,7 @@ public class RoleTransformService {
     return RoleDto.builder()
       .id(role.getId())
       .name(role.getName())
+      .showOnDD(role.getShowOnDD())
       .enabled(role.getEnabled())
       .uiComponentAclMetaDtoForRoleJson(role.getUiComponentAclMetaDtoForRoleJson())
       .build();
@@ -25,6 +26,7 @@ public class RoleTransformService {
       .uiComponentAclMetaDtoForRoleJson(roleDto.getUiComponentAclMetaDtoForRoleJson())
       .build();
     role.setEnabled(roleDto.getEnabled());
+    role.setShowOnDD(roleDto.getShowOnDD());
     return role;
   }
 }
