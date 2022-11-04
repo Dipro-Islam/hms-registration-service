@@ -4,7 +4,7 @@ import co.egen.somch.common.dto.registration_service.*;
 import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
-import co.egen.somch.registration.configuration.OtpConfiguration;
+import co.egen.somch.registration.config.app_config.OtpConfiguration;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.PatientAccount;
 import co.egen.somch.registration.entity.PatientRegInfo;

@@ -1,4 +1,4 @@
-package co.egen.somch.registration.configuration;
+package co.egen.somch.registration.config.app_config;
 
 import lombok.Getter;
 import lombok.Setter;
