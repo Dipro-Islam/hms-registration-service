@@ -25,33 +25,22 @@ public class Department extends Auditable {
   @Column(name = "name")
   private String name;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "department_parent_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reg_department_department_parent_id"))
-  private Department departmentParent;
-
-  @Column(name = "department_parent_id", insertable = false, updatable = false)
-  private String departmentParentId;
-
   @Column(name = "report_header")
   private String reportHeader;
 
   @Column(name = "department_head")
   private String departmentHead;
 
-  private Boolean clinical;
-  private Boolean dental;
-  private Boolean medical;
+  private Boolean opd;
   private Boolean ipd;
-  private Boolean pathology;
-  private Boolean radiology;
-  private Boolean defaultInd;
-  private Boolean cashPoint;
+  private Boolean dental;
   private Boolean eye;
-  private Boolean dispensary;
-  private Boolean centralStore;
-  private Boolean prescriptionStore;
-  private Boolean requisitionTo;
 
+  private Boolean radiology;
+  private Boolean pathology;
+  private Boolean laboratory;
+
+  private Boolean defaultFlag;
 
   @OneToMany(mappedBy = "department", fetch = FetchType.LAZY)
   private List<DepartmentRoom> departmentRoomList;

@@ -12,58 +12,53 @@ public class DepartmentTransformService {
 
 
     public static DepartmentDto toDepartmentDto(Department department) {
+
         return new DepartmentDto()
-                .setId(department.getId())
-                .setName(department.getName())
-                .setDepartmentHead(department.getDepartmentHead())
-                .setReportHeader(department.getReportHeader())
-                .setDepartmentParentId(department.getDepartmentParentId())
-                .setClinical(department.getClinical())
-                .setDental(department.getDental())
-                .setMedical(department.getMedical())
-                .setIpd(department.getIpd())
-                .setPathology(department.getPathology())
-                .setRadiology(department.getRadiology())
-                .setDefaultInd(department.getDefaultInd())
-                .setCashPoint(department.getCashPoint())
-                .setEye(department.getEye())
-                .setDispensary(department.getDispensary())
-                .setCentralStore(department.getCentralStore())
-                .setPrescriptionStore(department.getPrescriptionStore())
-                .setRequisitionTo(department.getRequisitionTo())
-                .setIpd(department.getIpd())
-                .setEnabled(department.getEnabled());
+          .setId(department.getId())
+          .setName(department.getName())
+          .setReportHeader(department.getReportHeader())
+          .setDepartmentHead(department.getDepartmentHead())
+
+          .setOpd(department.getOpd())
+          .setIpd(department.getIpd())
+          .setDental(department.getDental())
+          .setEye(department.getEye())
+
+          .setRadiology(department.getRadiology())
+          .setPathology(department.getPathology())
+          .setLaboratory(department.getLaboratory())
+          .setDefaultFlag(department.getDefaultFlag())
+          .setEnabled(department.getEnabled());
     }
 
     public static Department toDepartment(DepartmentDto departmentDto) {
-        return new Department()
-                .setId(departmentDto.getId())
-                .setName(departmentDto.getName())
-                .setClinical(departmentDto.getClinical())
-                .setDental(departmentDto.getDental())
-                .setMedical(departmentDto.getMedical())
-                .setIpd(departmentDto.getIpd())
-                .setPathology(departmentDto.getPathology())
-                .setRadiology(departmentDto.getRadiology())
-                .setDefaultInd(departmentDto.getDefaultInd())
-                .setCashPoint(departmentDto.getCashPoint())
-                .setEye(departmentDto.getEye())
-                .setDispensary(departmentDto.getDispensary())
-                .setCentralStore(departmentDto.getCentralStore())
-                .setPrescriptionStore(departmentDto.getPrescriptionStore())
-                .setRequisitionTo(departmentDto.getRequisitionTo())
-                .setDepartmentHead(departmentDto.getDepartmentHead())
-                .setReportHeader(departmentDto.getReportHeader())
-                .setDepartmentParent(Objects.nonNull(departmentDto.getDepartmentParentId()) ? new Department(departmentDto.getDepartmentParentId()) : null);
+        var department = Department.builder()
+          .id(departmentDto.getId())
+          .name(departmentDto.getName())
+          .reportHeader(departmentDto.getReportHeader())
+          .departmentHead(departmentDto.getDepartmentHead())
+
+          .opd(departmentDto.getOpd())
+          .ipd(departmentDto.getIpd())
+          .dental(departmentDto.getDental())
+          .eye(departmentDto.getEye())
+
+          .radiology(departmentDto.getRadiology())
+          .pathology(departmentDto.getPathology())
+          .laboratory(departmentDto.getLaboratory())
+          .defaultFlag(departmentDto.getDefaultFlag())
+          .build() ;
+        department.setEnabled(departmentDto.getEnabled());
+        return department;
     }
 
 
-    public static List<DepartmentDto> toDepartmentDtoList(List<Department> prescriptionTreatmentList) {
-        return prescriptionTreatmentList.parallelStream().map(DepartmentTransformService::toDepartmentDto).collect(Collectors.toList());
+    public static List<DepartmentDto> toDepartmentDtoList(List<Department> departmentList) {
+        return departmentList.parallelStream().map(DepartmentTransformService::toDepartmentDto).collect(Collectors.toList());
     }
 
-    public static List<Department> toDepartmentList(List<DepartmentDto> prescriptionTreatmentDtoList) {
-        return prescriptionTreatmentDtoList.parallelStream().map(DepartmentTransformService::toDepartment).collect(Collectors.toList());
+    public static List<Department> toDepartmentList(List<DepartmentDto> departmentDtoList) {
+        return departmentDtoList.parallelStream().map(DepartmentTransformService::toDepartment).collect(Collectors.toList());
     }
 
 

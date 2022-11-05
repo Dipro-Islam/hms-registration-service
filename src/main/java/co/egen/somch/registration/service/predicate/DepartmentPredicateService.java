@@ -18,53 +18,54 @@ public class DepartmentPredicateService {
     String searchTerm = departmentSearchDto.getSearchTerm();
 
     BooleanBuilder builder = new BooleanBuilder();
-    if (StringUtils.isNotBlank(searchTerm)) {
-      builder.or(dept.name.containsIgnoreCase(searchTerm));
-      builder.or(dept.departmentHead.containsIgnoreCase(searchTerm));
+
+    if (!CollectionUtils.isEmpty(departmentSearchDto.getIdList())) {
+      builder.and(dept.id.in(departmentSearchDto.getIdList()));
     }
-    if (!CollectionUtils.isEmpty(departmentSearchDto.getDepartmentIdList())) {
-      builder.and(dept.id.in(departmentSearchDto.getDepartmentIdList()));
+    if (!CollectionUtils.isEmpty(departmentSearchDto.getNameList())) {
+      builder.and(dept.name.in(departmentSearchDto.getNameList()));
     }
-    if (Objects.nonNull(departmentSearchDto.getClinical())) {
-      builder.and(dept.clinical.eq(departmentSearchDto.getClinical()));
-    }
-    if (Objects.nonNull(departmentSearchDto.getDental())) {
-      builder.and(dept.dental.eq(departmentSearchDto.getDental()));
-    }
-    if (Objects.nonNull(departmentSearchDto.getMedical())) {
-      builder.and(dept.medical.eq(departmentSearchDto.getMedical()));
+
+    if (Objects.nonNull(departmentSearchDto.getOpd())) {
+      builder.and(dept.opd.eq(departmentSearchDto.getOpd()));
     }
     if (Objects.nonNull(departmentSearchDto.getIpd())) {
       builder.and(dept.ipd.eq(departmentSearchDto.getIpd()));
     }
-    if (Objects.nonNull(departmentSearchDto.getPathology())) {
-      builder.and(dept.pathology.eq(departmentSearchDto.getPathology()));
-    }
-    if (Objects.nonNull(departmentSearchDto.getRadiology())) {
-      builder.and(dept.radiology.eq(departmentSearchDto.getRadiology()));
-    }
-    if (Objects.nonNull(departmentSearchDto.getDefaultInd())) {
-      builder.and(dept.defaultInd.eq(departmentSearchDto.getDefaultInd()));
-    }
-    if (Objects.nonNull(departmentSearchDto.getCashPoint())) {
-      builder.and(dept.cashPoint.eq(departmentSearchDto.getCashPoint()));
+
+    if (Objects.nonNull(departmentSearchDto.getDental())) {
+      builder.and(dept.dental.eq(departmentSearchDto.getDental()));
     }
     if (Objects.nonNull(departmentSearchDto.getEye())) {
       builder.and(dept.eye.eq(departmentSearchDto.getEye()));
     }
-    if (Objects.nonNull(departmentSearchDto.getDispensary())) {
-      builder.and(dept.dispensary.eq(departmentSearchDto.getDispensary()));
+
+    if (Objects.nonNull(departmentSearchDto.getRadiology())) {
+      builder.and(dept.radiology.eq(departmentSearchDto.getRadiology()));
     }
-    if (Objects.nonNull(departmentSearchDto.getCentralStore())) {
-      builder.and(dept.centralStore.eq(departmentSearchDto.getCentralStore()));
+    if (Objects.nonNull(departmentSearchDto.getPathology())) {
+      builder.and(dept.pathology.eq(departmentSearchDto.getPathology()));
     }
-    if (Objects.nonNull(departmentSearchDto.getPrescriptionStore())) {
-      builder.and(dept.prescriptionStore.eq(departmentSearchDto.getPrescriptionStore()));
+    if (Objects.nonNull(departmentSearchDto.getLaboratory())) {
+      builder.and(dept.laboratory.eq(departmentSearchDto.getLaboratory()));
     }
-    if (Objects.nonNull(departmentSearchDto.getRequisitionTo())) {
-      builder.and(dept.requisitionTo.eq(departmentSearchDto.getRequisitionTo()));
+
+    if (Objects.nonNull(departmentSearchDto.getDefaultFlag())) {
+      builder.and(dept.defaultFlag.eq(departmentSearchDto.getDefaultFlag()));
     }
-    builder.and(dept.enabled.eq(true));
+
+    if (StringUtils.isNotBlank(searchTerm)) {
+      builder.or(dept.name.containsIgnoreCase(searchTerm));
+      builder.or(dept.departmentHead.containsIgnoreCase(searchTerm));
+    }
+
+    if (Objects.nonNull(departmentSearchDto.getEnabled())) {
+      builder.and(dept.enabled.eq(departmentSearchDto.getEnabled()));
+    }
+
+    if (!CollectionUtils.isEmpty(departmentSearchDto.getDepartmentIdList())) {
+      builder.and(dept.id.in(departmentSearchDto.getDepartmentIdList()));
+    }
     return builder;
   }
 }

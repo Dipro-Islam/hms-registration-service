@@ -5,6 +5,7 @@ import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.config.controller_config.BadRequestHandler;
 import co.egen.somch.registration.controller.request_dto.EmployeeListByResourceListSearchDto;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.registration.controller.request_dto.RoomAccessSearchDto;
@@ -26,7 +27,7 @@ import java.util.Objects;
 @RequestMapping(path = "/employee-resource-wise-access", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
-public class EmployeeResourceWiseAccessController {
+public class EmployeeResourceWiseAccessController extends BadRequestHandler {
 
   private final EmployeeResourceWiseAccessService employeeResourceWiseAccessService;
   private final EmployeeResourceWiseAccessServiceForBranch employeeResourceWiseAccessServiceForBranch;

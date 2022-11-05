@@ -13,20 +13,25 @@ import java.util.List;
 @Builder
 @Accessors(chain = true)
 public class DepartmentSearchDto {
-  private Boolean clinical;
-  private Boolean dental;
-  private Boolean medical;
+
+  private List<String> idList;
+  private List<String> nameList;
+
+  private Boolean opd;
   private Boolean ipd;
-  private Boolean pathology;
-  private Boolean radiology;
-  private Boolean defaultInd;
-  private Boolean cashPoint;
+  private Boolean dental;
   private Boolean eye;
-  private Boolean dispensary;
-  private Boolean centralStore;
-  private Boolean prescriptionStore;
-  private Boolean requisitionTo;
+
+  private Boolean radiology;
+  private Boolean pathology;
+  private Boolean laboratory;
+
+  private Boolean defaultFlag;
+
   private String searchTerm;
+
+  private Boolean enabled;
+
   private Integer page;
   private Integer size = 10;
   private List<String> departmentIdList;
