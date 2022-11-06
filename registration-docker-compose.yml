@@ -23,6 +23,17 @@ services:
       - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=qa"
 
 
+  registration-service-stage-1:
+    image: shaiful365/registration-service-0.0.1
+    container_name: registration-service-stage-1
+    profiles:
+      - "stage"
+    ports:
+      - '9014:9014'
+    environment:
+      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=stage"
+
+
 
 # sudo docker-compose -f docker-compose.yml --profile dev up -d
 # sudo docker-compose -f docker-compose.yml --profile qa up -d
