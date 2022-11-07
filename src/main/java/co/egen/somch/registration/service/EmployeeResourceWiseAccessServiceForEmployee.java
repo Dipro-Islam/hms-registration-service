@@ -21,6 +21,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -31,16 +32,16 @@ public class EmployeeResourceWiseAccessServiceForEmployee {
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final EntityManager entityManager;
 
-  public List<EmployeeWiseEmployeeProjection> employeeListByCurrentEmployee(EmployeeListByResourceListSearchDto employeeListByResourceListSearchDto) {
+  public List<EmployeeWiseEmployeeProjection> employeeListByCurrentEmployee
+    (EmployeeListByResourceListSearchDto employeeListByResourceListSearchDto) {
 
-    Predicate predicate = EmployeeResourceWiseAccessPredicateService.searchEmployeeList(employeeListByResourceListSearchDto);
+    Predicate predicate = EmployeeResourceWiseAccessPredicateService
+      .searchEmployeeList(employeeListByResourceListSearchDto);
 
     String currentEmployeeId = currentEmployeeProvider.getCurrentEmployee().getId();
     QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
     QEmployeeResourceWiseAccess qEmployeeResourceWiseAccessSub = new QEmployeeResourceWiseAccess("resourceAccessSub");
     QEmployee qEmployee = QEmployee.employee;
-    //QEmployee empResource2 = new QEmployee("empResource2");
-
 
     final JPAQuery<QEmployeeResourceWiseAccess> query = new JPAQuery<>(entityManager);
     query.from(qEmployeeResourceWiseAccess)
@@ -49,10 +50,10 @@ public class EmployeeResourceWiseAccessServiceForEmployee {
         JPAExpressions.select(qEmployeeResourceWiseAccessSub.resourceId)
           .from(qEmployeeResourceWiseAccessSub)
           .where(qEmployeeResourceWiseAccessSub.employeeId.eq(currentEmployeeId)
-            .and(qEmployeeResourceWiseAccessSub.resourceEnumKey.eq(ResourceEnum.EMPLOYEE)
-              .and(qEmployeeResourceWiseAccessSub.resourceWiseAccessEnumKey.in(employeeListByResourceListSearchDto.getResourceWiseAccessEnumList()))
-              .and(qEmployeeResourceWiseAccessSub.enabled.eq(true))))));
-    List<EmployeeWiseEmployeeProjection> employeeRoomProjectionList = query
+            .and(qEmployeeResourceWiseAccessSub.resourceEnumKey.eq(ResourceEnum.EMPLOYEE))
+            .and(qEmployeeResourceWiseAccessSub.resourceWiseAccessEnumKey.in(employeeListByResourceListSearchDto.getResourceWiseAccessEnumList()))
+            .and(qEmployeeResourceWiseAccessSub.enabled.eq(true)))));
+    return query
       .select(new QEmployeeWiseEmployeeProjection(
         qEmployeeResourceWiseAccess.id,
         qEmployee.id,
@@ -69,8 +70,6 @@ public class EmployeeResourceWiseAccessServiceForEmployee {
         qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue
       ))
       .fetch();
-    return employeeRoomProjectionList;
-
   }
 
 
