@@ -9,8 +9,10 @@ import co.egen.somch.registration.dto.projection.QDepartmentRoomProjection;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.DepartmentRoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
+import co.egen.somch.registration.service.predicate.DepartmentRoomPredicateService;
 import co.egen.somch.registration.service.transform.DepartmentRoomTransformService;
 import com.querydsl.core.BooleanBuilder;
+import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -28,6 +30,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
+
+import static co.egen.somch.registration.service.predicate.EmployeePredicateService.getEmployeeSearchPredicate;
 
 @Service
 @Slf4j
@@ -102,88 +106,32 @@ public class DepartmentRoomService {
     return departmentRoomRepository.findAllByRoomId(roomId);
   }
 
-  public DepartmentRoomProjection getDepartmentRoomById(String id) {
-    entityValidationService.validateDepartmentRoom(id);
-    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
-    final QRoom r = QRoom.room;
-    final QDepartment d = QDepartment.department;
-    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
-
-    return query.from(dr)
-      .leftJoin(dr.department, d)
-      .leftJoin(dr.room, r)
-      .where(dr.enabled.eq(true).and(dr.id.eq(id)))
-      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
-        r.name, r.description, r.capacity, r.size, r.floorName))
-      .fetchFirst();
-  }
 
   public Page<DepartmentRoomProjection> getAllDepartmentRoomPage(DepartmentRoomSearchDto departmentRoomSearchDto) {
     final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
     final QRoom r = QRoom.room;
     final QDepartment d = QDepartment.department;
 
-    BooleanBuilder whereCondition = new BooleanBuilder();
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
 
-    if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getDepartmentIdList())) {
-      whereCondition.and(dr.departmentId.in(departmentRoomSearchDto.getDepartmentIdList()));
-    }
-    if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getRoomIdList())) {
-      whereCondition.or(dr.roomId.in(departmentRoomSearchDto.getRoomIdList()));
-    }
-
-    if (!StringUtils.isEmpty(departmentRoomSearchDto.getSearchTerm())) {
-      whereCondition.or(dr.departmentId.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
-      whereCondition.or(dr.department.name.eq(departmentRoomSearchDto.getSearchTerm()));
-      whereCondition.or(dr.roomId.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
-      whereCondition.or(dr.room.name.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
-      whereCondition.or(dr.room.floorName.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
-    }
-
-
-    if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getDepartmentTypeList())) {
-      if(departmentRoomSearchDto.getDepartmentTypeList().contains("opd")){
-        whereCondition.and(dr.department.opd.eq(true));
-      }
-      if(departmentRoomSearchDto.getDepartmentTypeList().contains("ipd")){
-        whereCondition.and(dr.department.ipd.eq(true));
-      }
-      if(departmentRoomSearchDto.getDepartmentTypeList().contains("dental")){
-        whereCondition.and(dr.department.dental.eq(true));
-      }
-      if(departmentRoomSearchDto.getDepartmentTypeList().contains("eye")){
-        whereCondition.and(dr.department.eye.eq(true));
-      }
-      if(departmentRoomSearchDto.getDepartmentTypeList().contains("emergency")){
-        whereCondition.and(dr.department.emergency.eq(true));
-      }
-      if(departmentRoomSearchDto.getDepartmentTypeList().contains("radiology")){
-        whereCondition.and(dr.department.radiology.eq(true));
-      }
-      if(departmentRoomSearchDto.getDepartmentTypeList().contains("pathology")){
-        whereCondition.and(dr.department.pathology.eq(true));
-      }
-      if(departmentRoomSearchDto.getDepartmentTypeList().contains("laboratory")){
-        whereCondition.and(dr.department.laboratory.eq(true));
-      }
-    }
-
+    Predicate predicate = DepartmentRoomPredicateService.getDepartmentRoomSearchPredicate(departmentRoomSearchDto);
 
     Pageable pageable = PageRequest.of(departmentRoomSearchDto.getPage(), departmentRoomSearchDto.getSize());
     query.from(dr)
       .leftJoin(dr.department, d)
       .leftJoin(dr.room, r)
-      .where(whereCondition.and(dr.enabled.eq(true)))
+      .where(predicate)
       .orderBy(dr.createdBy.desc())
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset());
 
     List<DepartmentRoomProjection> departmentRoomProjectionList = query
-      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
-        r.name, r.description, r.capacity, r.size, r.floorName))
+      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name,
+        d.opd, d.ipd, d.dental, d.eye, d.emergency, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
+        r.id, r.name, r.description, r.capacity, r.size, r.floorName))
       .fetch();
     return new PageImpl<>(departmentRoomProjectionList, pageable, query.fetchCount());
+
   }
 
   public Page<DepartmentRoomProjection> getAllDepartmentRoomList() {
@@ -197,14 +145,15 @@ public class DepartmentRoomService {
       .leftJoin(dr.room, r)
       .where(dr.enabled.eq(true))
       .orderBy(dr.createdBy.desc())
-      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
-        r.name, r.description, r.capacity, r.size, r.floorName))
+      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name ,
+        d.opd, d.ipd, d.dental, d.eye, d.emergency, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
+        r.id,r.name, r.description, r.capacity, r.size, r.floorName))
       .fetch();
     return new PageImpl<>(departmentRoomProjectionList);
   }
 
   public List<DepartmentRoomProjection> getByCurrentEmployeeId() {
-
+    // why CAN_PRESCRIBE_IN_ROOM only?
     var roomIdList = employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployee(Arrays.asList(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM))
       .stream().map(er -> er.getRoomId())
       .distinct().collect(Collectors.toList());
@@ -221,8 +170,9 @@ public class DepartmentRoomService {
         dr.enabled.eq(true)
           .and(dr.roomId.in(roomIdList))
       )
-      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
-        r.name, r.description, r.capacity, r.size, r.floorName))
+      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name,
+        d.opd, d.ipd, d.dental, d.eye, d.emergency, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
+        r.id, r.name, r.description, r.capacity, r.size, r.floorName))
       .fetch();
   }
 
@@ -241,8 +191,9 @@ public class DepartmentRoomService {
         dr.enabled.eq(true)
           .and(dr.departmentId.eq(departmentId))
       )
-      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name, r.id,
-        r.name, r.description, r.capacity, r.size, r.floorName))
+      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name,
+        d.opd, d.ipd, d.dental, d.eye, d.emergency, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
+        r.id,r.name, r.description, r.capacity, r.size, r.floorName))
       .fetch();
   }
 
