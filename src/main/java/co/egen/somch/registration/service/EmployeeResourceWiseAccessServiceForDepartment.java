@@ -10,6 +10,7 @@ import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.EmployeeResourceWiseAccessRepository;
 import co.egen.somch.registration.service.predicate.EmployeeResourceWiseAccessPredicateService;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.jpa.JPAExpressions;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -17,7 +18,10 @@ import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -60,11 +64,12 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
   public List<EmployeeDepartmentProjection> departmentListByCurrentEmployee(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
     //Predicate predicate = departmentSearch(departmentSearchDto);
     String currentEmployeeId = currentEmployeeProvider.getCurrentEmployee().getId();
-    final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
+    QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
+    final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccessSub = new QEmployeeResourceWiseAccess("resourceAccessSub");
     final QEmployee qEmployee = QEmployee.employee;
     final QDepartment qDepartment = QDepartment.department;
 
-    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+    final JPAQuery<EmployeeResourceWiseAccess> query = new JPAQuery<>(entityManager);
     query.from(qEmployeeResourceWiseAccess)
             .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
             .leftJoin(qDepartment).on(qEmployeeResourceWiseAccess.resourceId.eq(qDepartment.id))
@@ -73,11 +78,34 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
                     .and(qEmployeeResourceWiseAccess.enabled.eq(true))
                     .and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
             );
-    return query.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
-                    qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
-                    qEmployee.motherName, qDepartment.id, qDepartment.name, qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
-                    qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
-            .fetch();
+    List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = new ArrayList<>(query.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
+        qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
+        qEmployee.motherName, qDepartment.id, qDepartment.name, qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
+        qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
+      .fetch());
+
+
+    final JPAQuery<EmployeeResourceWiseAccess> queryAuthTrans = new JPAQuery<>(entityManager);
+    queryAuthTrans.from(qEmployeeResourceWiseAccess)
+      .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+      .leftJoin(qDepartment).on(qEmployeeResourceWiseAccess.resourceId.eq(qDepartment.id))
+      .where(qEmployeeResourceWiseAccess.id.in(JPAExpressions.select(qEmployeeResourceWiseAccessSub.resourceId)
+          .from(qEmployeeResourceWiseAccessSub)
+          .where(qEmployeeResourceWiseAccessSub.employeeId.eq(currentEmployeeId)
+            .and(qEmployeeResourceWiseAccessSub.resourceEnumKey.eq(ResourceEnum.EMPLOYEE))
+              .and(qEmployeeResourceWiseAccessSub.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
+            .and(qEmployeeResourceWiseAccess.enabled.eq(true))))
+        .and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.DEPARTMENT))
+        .and(qEmployeeResourceWiseAccess.enabled.eq(true))
+        .and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
+      );
+    employeeDepartmentProjectionList.addAll(queryAuthTrans.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
+        qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
+        qEmployee.motherName, qDepartment.id, qDepartment.name, qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
+        qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
+      .fetch());
+
+    return employeeDepartmentProjectionList.stream().sorted(Comparator.comparing(EmployeeDepartmentProjection::getDepartmentName)).collect(Collectors.toList());
 
   }
 
