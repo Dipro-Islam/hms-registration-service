@@ -26,10 +26,9 @@ public class PharmacyAPIFallbackFactory implements FallbackFactory<PharmacyAPI> 
   public PharmacyAPI create(Throwable cause) {
     return new PharmacyAPI() {
       @Override
-      public ResponseEntity<ApiResponse<List<StoreDto>>> search(StoreSearchDto searchDto) {
+      public ResponseEntity<ApiResponse<List<StoreDto>>> storeSearch(StoreSearchDto searchDto) {
         return responseFactory.errorResponse("PharmacyAPIFallbackFactory::search of pharmacy_service ERROR");
       }
-
     };
   }
 }

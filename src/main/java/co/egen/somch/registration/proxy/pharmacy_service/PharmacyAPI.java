@@ -1,6 +1,7 @@
 package co.egen.somch.registration.proxy.pharmacy_service;
 
 import co.egen.somch.common.feign.FeignProxyConfig;
+import co.egen.somch.common.feign.RegistrationMicroServiceUsingFeignApi;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreDto;
 import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreSearchDto;
@@ -18,8 +19,8 @@ import java.util.List;
     configuration = FeignProxyConfig.class)
 public interface PharmacyAPI {
 
-  @PostMapping("/api/v1/pharmacy/store/search-list")
-  @PreAuthorize("hasAnyRole('system-admin')")
-  ResponseEntity<ApiResponse<List<StoreDto>>> search(@RequestBody StoreSearchDto searchDto);
+  //@PostMapping("/api/v1/pharmacy/store/search-list")
+  @PostMapping(RegistrationMicroServiceUsingFeignApi.PharmacyAPIStoreSearch)
+  ResponseEntity<ApiResponse<List<StoreDto>>> storeSearch(@RequestBody StoreSearchDto searchDto);
 
 }

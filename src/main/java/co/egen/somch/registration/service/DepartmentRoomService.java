@@ -25,6 +25,7 @@ import org.springframework.util.CollectionUtils;
 import javax.persistence.EntityManager;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -125,8 +126,8 @@ public class DepartmentRoomService {
     BooleanBuilder whereCondition = new BooleanBuilder();
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
 
-    if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getDepartmentIdLIst())) {
-      whereCondition.and(dr.departmentId.in(departmentRoomSearchDto.getSearchTerm()));
+    if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getDepartmentIdList())) {
+      whereCondition.and(dr.departmentId.in(departmentRoomSearchDto.getDepartmentIdList()));
     }
     if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getRoomIdList())) {
       whereCondition.or(dr.roomId.in(departmentRoomSearchDto.getRoomIdList()));
@@ -139,6 +140,36 @@ public class DepartmentRoomService {
       whereCondition.or(dr.room.name.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
       whereCondition.or(dr.room.floorName.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
     }
+
+
+    if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getDepartmentTypeList())) {
+      if(departmentRoomSearchDto.getDepartmentTypeList().contains("opd")){
+        whereCondition.and(dr.department.opd.eq(true));
+      }
+      if(departmentRoomSearchDto.getDepartmentTypeList().contains("ipd")){
+        whereCondition.and(dr.department.ipd.eq(true));
+      }
+      if(departmentRoomSearchDto.getDepartmentTypeList().contains("dental")){
+        whereCondition.and(dr.department.dental.eq(true));
+      }
+      if(departmentRoomSearchDto.getDepartmentTypeList().contains("eye")){
+        whereCondition.and(dr.department.eye.eq(true));
+      }
+      if(departmentRoomSearchDto.getDepartmentTypeList().contains("emergency")){
+        whereCondition.and(dr.department.emergency.eq(true));
+      }
+      if(departmentRoomSearchDto.getDepartmentTypeList().contains("radiology")){
+        whereCondition.and(dr.department.radiology.eq(true));
+      }
+      if(departmentRoomSearchDto.getDepartmentTypeList().contains("pathology")){
+        whereCondition.and(dr.department.pathology.eq(true));
+      }
+      if(departmentRoomSearchDto.getDepartmentTypeList().contains("laboratory")){
+        whereCondition.and(dr.department.laboratory.eq(true));
+      }
+    }
+
+
     Pageable pageable = PageRequest.of(departmentRoomSearchDto.getPage(), departmentRoomSearchDto.getSize());
     query.from(dr)
       .leftJoin(dr.department, d)

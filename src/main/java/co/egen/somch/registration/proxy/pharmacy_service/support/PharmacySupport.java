@@ -19,7 +19,7 @@ public class PharmacySupport {
   }
 
   public List<StoreDto> search(StoreSearchDto searchDto) {
-    ApiResponse<List<StoreDto>> apiRes = pharmacyAPI.search(searchDto).getBody();
+    ApiResponse<List<StoreDto>> apiRes = pharmacyAPI.storeSearch(searchDto).getBody();
 
     return apiRes.getData();
   }

@@ -13,8 +13,10 @@ import java.util.List;
 @Accessors(chain = true)
 public class DepartmentRoomSearchDto {
 
-	private List<String> departmentIdLIst;
+	private List<String> departmentIdList;
 	private List<String> roomIdList;
+
+	private List<String> departmentTypeList;   //opd ipd dental eye emergency radiology pathology laboratory;
 
 	private String searchTerm;
 	private Integer page;

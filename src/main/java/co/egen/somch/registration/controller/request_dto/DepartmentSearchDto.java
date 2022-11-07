@@ -21,6 +21,7 @@ public class DepartmentSearchDto {
   private Boolean ipd;
   private Boolean dental;
   private Boolean eye;
+  private Boolean emergency;
 
   private Boolean radiology;
   private Boolean pathology;
