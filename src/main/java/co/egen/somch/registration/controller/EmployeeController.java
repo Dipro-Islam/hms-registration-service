@@ -79,8 +79,7 @@ public class EmployeeController {
     }
 
     @GetMapping()
-    public ResponseEntity<ApiResponse<EmployeeDto>> getById(
-      @RequestParam("id") String id) {
+    public ResponseEntity<ApiResponse<EmployeeDto>> getById( @RequestParam("id") String id) {
         try {
             return responseFactory.getResponse(employeeService.getEmployeeById(id));
         } catch (NotFoundException e) {

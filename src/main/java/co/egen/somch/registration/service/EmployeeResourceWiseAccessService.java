@@ -24,6 +24,7 @@ import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -148,6 +149,13 @@ public class EmployeeResourceWiseAccessService {
           .limit(pageable.getPageSize())
           .offset(pageable.getOffset())
           .fetch();
+
+      List<String> storeIds = employeeResourceWiseAccessList.stream()
+          .map(itm -> itm.getResourceId()).collect(Collectors.toList());
+      Map<String, String> storeDotMap = pharmacySupport.search(StoreSearchDto.builder()
+              .idList(storeIds).build()).stream()
+          .collect(Collectors.toMap(itm -> itm.getId(), itm -> itm.getStoreName()));
+
       projectionList = employeeResourceWiseAccessList.stream()
           .map(itm -> {
             var employeeResourceWiseAccessProjection = new EmployeeResourceWiseAccessProjection();
@@ -155,6 +163,9 @@ public class EmployeeResourceWiseAccessService {
             employeeRepository.findById(itm.getEmployeeId()).ifPresent(employee -> {
               employeeResourceWiseAccessProjection.setEmployeeName(employee.getFullName());
             });
+            employeeResourceWiseAccessProjection.setResourceName(storeDotMap
+                .containsKey(itm.getResourceId()) ? storeDotMap.get(itm.getResourceId()) : null);
+
             return employeeResourceWiseAccessProjection;
           }).collect(Collectors.toList());
     } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.DISCOUNT)) {
@@ -205,7 +216,7 @@ public class EmployeeResourceWiseAccessService {
   }
 
 
-  public EmployeeResourceWiseAccessDto storeAccessSave (EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto){
+  public EmployeeResourceWiseAccessDto storeAccessSave(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
 
     if (entityValidationService.validateDuplicateResourceWiseAccess(employeeResourceWiseAccessDto)) {
       throw new IllegalArgumentException("Store access already given !!!!");
@@ -220,8 +231,7 @@ public class EmployeeResourceWiseAccessService {
     return employeeResourceWiseAccessDto;
   }
 
-  public EmployeeResourceWiseAccessDto storeAccessUpdate (EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto)
-  {
+  public EmployeeResourceWiseAccessDto storeAccessUpdate(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
 
     EmployeeResourceWiseAccess employeeResourceWiseAccess = entityValidationService
         .validateEmployeeResourceWiseAccess(employeeResourceWiseAccessDto.getId());
@@ -235,8 +245,8 @@ public class EmployeeResourceWiseAccessService {
     return employeeResourceWiseAccessDto;
   }
 
-  public EmployeeResourceWiseAccessDto authorityTransferSave (EmployeeResourceWiseAccessDto
-                                                                  employeeResourceWiseAccessDto){
+  public EmployeeResourceWiseAccessDto authorityTransferSave(EmployeeResourceWiseAccessDto
+                                                                 employeeResourceWiseAccessDto) {
 
     if (isDuplicateAuthorityTransferExists(employeeResourceWiseAccessDto)) {
       throw new IllegalArgumentException(String
@@ -263,8 +273,7 @@ public class EmployeeResourceWiseAccessService {
   }
 
 
-
-  public EmployeeResourceWiseAccessDto authorityTransferUpdate (EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto){
+  public EmployeeResourceWiseAccessDto authorityTransferUpdate(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
 
     EmployeeResourceWiseAccess employeeResourceWiseAccess = entityValidationService
         .validateEmployeeResourceWiseAccess(employeeResourceWiseAccessDto.getId());
@@ -286,7 +295,7 @@ public class EmployeeResourceWiseAccessService {
     return employeeResourceWiseAccessDto;
   }
 
-  public EmployeeResourceWiseAccessDto getResourceWiseAccessInfo (String id){
+  public EmployeeResourceWiseAccessDto getResourceWiseAccessInfo(String id) {
 
     var employeeResourceWiseAccessDto = new EmployeeResourceWiseAccessDto();
 
@@ -302,7 +311,7 @@ public class EmployeeResourceWiseAccessService {
 
   }
 
-  public EmployeeResourceWiseAccessDto getResourceName (EmployeeResourceWiseAccessDto itm){
+  public EmployeeResourceWiseAccessDto getResourceName(EmployeeResourceWiseAccessDto itm) {
     switch (itm.getResourceEnumKey()) {
       case BRANCH: {
         branchRepository.findById(itm.getResourceId()).ifPresent(branch -> {
@@ -333,7 +342,7 @@ public class EmployeeResourceWiseAccessService {
       case STORE: {
         StoreDto storeDto = pharmacySupport.search(StoreSearchDto.builder().id(itm.getResourceId()).build()).stream()
             .findFirst()
-            .orElseThrow(()-> new IllegalArgumentException(String
+            .orElseThrow(() -> new IllegalArgumentException(String
                 .format("Store not found with id [%s]", itm.getResourceId())));
         itm.setResourceName(storeDto.getStoreName());
         break;
