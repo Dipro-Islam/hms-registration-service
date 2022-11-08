@@ -1,5 +1,5 @@
 
-###
+### LookupEnumRelationEnumController::search
 POST http://localhost:9009/api/v1/registration/lookup-enum-relation-enum/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}

@@ -38,10 +38,10 @@ public class LookupDetailRelationController extends BadRequestHandler {
 
   @PutMapping()
   public ResponseEntity<ApiResponse<LookupDetailRelationDto>> update(
-    @RequestBody LookupDetailRelationDto typeEnumKeyOrLookupDetailRelationDto) {
+    @RequestBody LookupDetailRelationDto lookupDetailRelationDto) {
     try {
       return responseFactory.updateResponse("Lookup detail relation updated successfully",
-        lookupDetailRelationService.update(typeEnumKeyOrLookupDetailRelationDto));
+        lookupDetailRelationService.update(lookupDetailRelationDto));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());

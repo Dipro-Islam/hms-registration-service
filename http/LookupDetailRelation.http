@@ -1,10 +1,11 @@
-###
+
+### LookupDetailRelationController::save
 POST http://localhost:9009/api/v1/registration/lookup-detail-relation
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "lookupEnumKeyRelationEnumKey": "Pharmacy_PackType__Opd_Dose",
+  "lookupEnumKeyRelationEnumKey": "PHARMACY_PACK_TYPE__OPD_DOSE",
   "moduleEnumKey1":"Pharmacy",
   "lookupEnumKey1":"PACK_TYPE",
   "lookupEnumValue1":"Pack type",
@@ -13,8 +14,8 @@ Authorization: Bearer {{access_token}}
   "moduleEnumKey2":"OPD",
   "lookupEnumKey2": "DOSE",
   "lookupEnumValue2": "Dose",
-  "lookupDetailId2":"CAPSULE",
-  "lookupDetailName2": "Capsule"
+  "lookupDetailId2":"1",
+  "lookupDetailName2": "1+1+1"
 }
 
 ###

@@ -37,7 +37,7 @@ public class LookupDetailRelationTransform {
 
       .setModuleEnumKey1(lookupDetailIdRelationDto.getModuleEnumKey1())
       .setLookupEnumKey1(lookupDetailIdRelationDto.getLookupEnumKey1())
-      .setLookupEnumValue1(lookupDetailIdRelationDto.getLookupEnumKey1())
+      .setLookupEnumValue1(lookupDetailIdRelationDto.getLookupEnumValue1())
       .setLookupDetailId1(lookupDetailIdRelationDto.getLookupDetailId1())
       .setLookupDetailName1(lookupDetailIdRelationDto.getLookupDetailName1())
 
@@ -45,7 +45,7 @@ public class LookupDetailRelationTransform {
       .setLookupEnumKey2(lookupDetailIdRelationDto.getLookupEnumKey2())
       .setLookupEnumValue2(lookupDetailIdRelationDto.getLookupEnumValue2())
       .setLookupDetailId2(lookupDetailIdRelationDto.getLookupDetailId2())
-      .setLookupDetailName2(lookupDetailIdRelationDto.getLookupDetailId2())
+      .setLookupDetailName2(lookupDetailIdRelationDto.getLookupDetailName2())
 
       //.setCreatedDate(lookupDetailIdRelationDto.getCreatedDate())
       //.setLastModifiedDate(lookupDetailIdRelationDto.getLastModifiedDate())
