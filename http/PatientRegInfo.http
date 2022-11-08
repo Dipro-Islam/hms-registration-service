@@ -211,6 +211,17 @@ Authorization: Bearer {{access_token}}
   "page": 0
 }
 
+### Search patientRegInfo by for page
+POST http://localhost:9014/api/v1/registration/patient-reg-info/patient/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "patientAccountId": "8a5a97c5-a9a4-4b00-84c3-2a481d23cb0d",
+  "page": 0,
+  "size": 10
+}
+
 
 ### patient single
 GET http://localhost:9009/api/v1/registration/patient-reg-info/e68008d1-9030-4f1e-9a77-fbc38cee1dc6

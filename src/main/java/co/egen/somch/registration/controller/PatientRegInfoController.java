@@ -142,6 +142,17 @@ public class PatientRegInfoController {
     }
   }
 
+  @PostMapping("/patient/search")
+  public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationForPatient(PatientRegistrationSearchDto searchDto) {
+    try {
+        return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoForPatient(searchDto));
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+
   @PostMapping("/search-with-account")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccount(
     @RequestBody PatientRegistrationSearchDto searchDto) {

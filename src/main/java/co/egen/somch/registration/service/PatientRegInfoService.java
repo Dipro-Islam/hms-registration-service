@@ -10,6 +10,8 @@ import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.common.security_config.CurrentEmployeeProvider;
+import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
 import co.egen.somch.registration.controller.request_dto.PatientRegInfoAccountUpdateDto;
@@ -72,6 +74,9 @@ public class PatientRegInfoService {
   private final EntityValidationService entityValidationService;
   private final FileService fileService;
   private final ReportResourceService reportResourceService;
+  private final CurrentEmployeeProvider currentEmployeeProvider;
+  private final CurrentPatientAccountProvider currentPatientAccountProvider;
+
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
   @Transactional
@@ -314,6 +319,30 @@ public class PatientRegInfoService {
   }
 
   public Page<PatientRegInfoDto> searchPatientRegInfo(PatientRegistrationSearchDto searchDto) {
+    Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
+    Pageable pageable = PageRequest.of(
+        searchDto.getPage(), searchDto.getSize(),
+        Sort.by("registrationDate").descending());
+
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+    Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(PatientRegInfo.class));
+    List<PatientRegInfo> patientRegInfoList = querydsl.applySorting(pageable.getSort(), query)
+        .from(qPatientRegInfo)
+        .where(predicate)
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset())
+        .fetch();
+
+    List<PatientRegInfoDto> patientRegInfoDtoList = patientRegInfoList.stream()
+        .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
+        .collect(Collectors.toList());
+
+    return new PageImpl<>(patientRegInfoDtoList, pageable, query.fetchCount());
+  }
+  public Page<PatientRegInfoDto> searchPatientRegInfoForPatient(PatientRegistrationSearchDto searchDto) {
+    searchDto.setPhone(currentPatientAccountProvider.getCurrentPatientAccount().getMobile());
+
     Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
     Pageable pageable = PageRequest.of(
         searchDto.getPage(), searchDto.getSize(),
