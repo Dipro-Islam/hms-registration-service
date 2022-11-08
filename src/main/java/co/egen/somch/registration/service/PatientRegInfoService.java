@@ -609,9 +609,9 @@ public class PatientRegInfoService {
   }
 
   @Transactional
-  public PrivilegeStatusRequest privilegeStatus(String patientRegId, PrivilegeStatusRequest privilegeStatusRequest) {
+  public PrivilegeStatusRequest privilegeStatus(String patientId, PrivilegeStatusRequest privilegeStatusRequest) {
 
-    PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
+    PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientId);
     patientRegInfo.setRejectReason(privilegeStatusRequest.getRejectReason());
     patientRegInfo.setApproveReason(privilegeStatusRequest.getApproveReason());
     if (privilegeStatusRequest.getStatus().equals("reject")) {
