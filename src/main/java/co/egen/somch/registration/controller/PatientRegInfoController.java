@@ -69,11 +69,11 @@ public class PatientRegInfoController {
   
   @PutMapping("/privilege-status")
   public ResponseEntity<ApiResponse<PrivilegeStatusRequest>> privilegeStatus(
-      @RequestParam String patientRegId,
+      @RequestParam String patientId,
       @Valid @RequestBody PrivilegeStatusRequest privilegeStatusRequest) {
     try {
       return responseFactory.updateResponse("updated successfully",
-          patientRegInfoService.privilegeStatus(patientRegId, privilegeStatusRequest));
+          patientRegInfoService.privilegeStatus(patientId, privilegeStatusRequest));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound(e.getMessage());
