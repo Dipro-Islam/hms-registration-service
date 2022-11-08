@@ -61,7 +61,7 @@ public class EmployeeResourceWiseAccessService {
     Page<EmployeeResourceWiseAccess> employeeResourceAccessPage = employeeResourceWiseAccessRepository.findAll(predicate, pageable);
     List<EmployeeResourceWiseAccessDto> employeeResourceAccessList = employeeResourceAccessPage.getContent().stream()
         .map(EmployeeResourceWiseAccessTransformService::mapEmployeeResourceWiseAccessDto)
-        .map(itm -> getResourceName(itm)).collect(Collectors.toList());
+        .map(this::getResourceName).collect(Collectors.toList());
     return new PageImpl<>(employeeResourceAccessList, pageable, employeeResourceAccessPage.getTotalElements());
   }
 
@@ -72,7 +72,7 @@ public class EmployeeResourceWiseAccessService {
         .stream(employeeResourceAccessIterable.spliterator(), true)
         .collect(Collectors.toList()).stream()
         .map(EmployeeResourceWiseAccessTransformService::mapEmployeeResourceWiseAccessDto)
-        .map(itm -> getResourceName(itm)).collect(Collectors.toList());
+        .map(this::getResourceName).collect(Collectors.toList());
     return new PageImpl<>(employeeResourceWiseAccessDtoList);
   }
 
@@ -311,44 +311,44 @@ public class EmployeeResourceWiseAccessService {
 
   }
 
-  public EmployeeResourceWiseAccessDto getResourceName(EmployeeResourceWiseAccessDto itm) {
-    switch (itm.getResourceEnumKey()) {
+  public EmployeeResourceWiseAccessDto getResourceName(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    switch (employeeResourceWiseAccessDto.getResourceEnumKey()) {
       case BRANCH: {
-        branchRepository.findById(itm.getResourceId()).ifPresent(branch -> {
-          itm.setResourceName(branch.getName());
+        branchRepository.findById(employeeResourceWiseAccessDto.getResourceId()).ifPresent(branch -> {
+          employeeResourceWiseAccessDto.setResourceName(branch.getName());
         });
         break;
       }
       case DEPARTMENT: {
-        departmentRepository.findById(itm.getResourceId()).ifPresent(dept -> {
-          itm.setResourceName(dept.getName());
+        departmentRepository.findById(employeeResourceWiseAccessDto.getResourceId()).ifPresent(dept -> {
+          employeeResourceWiseAccessDto.setResourceName(dept.getName());
         });
         break;
       }
       case EMPLOYEE: {
-        employeeResourceWiseAccessRepository.findById(itm.getResourceId()).ifPresent(rwa -> {
+        employeeResourceWiseAccessRepository.findById(employeeResourceWiseAccessDto.getResourceId()).ifPresent(rwa -> {
           employeeRepository.findById(rwa.getEmployeeId()).ifPresent(emp -> {
-            itm.setResourceName(emp.getFullName());
+            employeeResourceWiseAccessDto.setResourceName(emp.getFullName());
           });
         });
         break;
       }
       case ROOM: {
-        roomRepository.findById(itm.getResourceId()).ifPresent(room -> {
-          itm.setResourceName(room.getName());
+        roomRepository.findById(employeeResourceWiseAccessDto.getResourceId()).ifPresent(room -> {
+          employeeResourceWiseAccessDto.setResourceName(room.getName());
         });
         break;
       }
       case STORE: {
-        StoreDto storeDto = pharmacySupport.search(StoreSearchDto.builder().id(itm.getResourceId()).build()).stream()
+        StoreDto storeDto = pharmacySupport.search(StoreSearchDto.builder().id(employeeResourceWiseAccessDto.getResourceId()).build()).stream()
             .findFirst()
             .orElseThrow(() -> new IllegalArgumentException(String
-                .format("Store not found with id [%s]", itm.getResourceId())));
-        itm.setResourceName(storeDto.getStoreName());
+                .format("Store not found with id [%s]", employeeResourceWiseAccessDto.getResourceId())));
+        employeeResourceWiseAccessDto.setResourceName(storeDto.getStoreName());
         break;
       }
     }
-    return itm;
+    return employeeResourceWiseAccessDto;
   }
 
   public boolean isDuplicateAuthorityTransferExists(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
