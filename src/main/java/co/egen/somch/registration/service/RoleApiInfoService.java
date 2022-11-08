@@ -1,6 +1,8 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.utill.MultiCollectionUtil;
+import co.egen.somch.common.utill.SingleCollectionUtil;
 import co.egen.somch.registration.controller.request_dto.RoleApiInfoSearchDto;
 import co.egen.somch.registration.controller.request_dto.RoleSearchDto;
 import co.egen.somch.registration.dto.acl.RoleApiInfoDto;
@@ -44,30 +46,24 @@ public class RoleApiInfoService {
 
   public List<RoleApiInfoDto> saveRoleApiInfoList(List<RoleApiInfoDto> roleApiInfoDtoList) {
 
-    // get all dbRoleApiInfoList by crnt role from db
-    // those who are not in roleApiInfoDtoList remove those dbRoleApiInfoList
-    // those who are new in roleApiInfoDtoList(check by dbRoleApiInfoList) save those to db
-
-    var roleIdList = roleApiInfoDtoList.parallelStream()
-      .filter(rad -> !Objects.isNull(rad.getRoleDto().getId()) && !Objects.isNull(rad.getApiInfoDto().getId()) )
-      .map(rad->  rad.getRoleDto().getId() )
-      .collect(Collectors.toList());
-
+    //get apiInfo id list of roleApiInfoList for Db by role id of roleApiInfoDtoList.get(0).getRoleDto().getId()
     final QRoleApiInfo qRoleApiInfo = QRoleApiInfo.roleApiInfo;
     final JPAQuery<RoleApiInfo> query = new JPAQuery<>(entityManager);
+    var roleApiInfoListFromDb = query.from(qRoleApiInfo).where(qRoleApiInfo.roleId.eq(roleApiInfoDtoList.get(0).getRoleDto().getId())).fetch();
+    var roleApiInfoIdListFromDb = roleApiInfoListFromDb.parallelStream().map(ra->  ra.getId() ).collect(Collectors.toList());
+    var roleApiInfoIdList = roleApiInfoDtoList.parallelStream().map(ra->  ra.getId() ).collect(Collectors.toList());
 
-    var dbRoleApiInfoList = query.from(qRoleApiInfo)
-      .where(qRoleApiInfo.roleId.in(roleIdList)).fetch();
 
+    //those apiInfo id list who are not in current roleApiInfoDtoList but in db should be deleted
+    var notInRoleApiInfoIdListButInDb = MultiCollectionUtil.getUniqueElementListOfFirstListBySecondList(roleApiInfoIdListFromDb,roleApiInfoIdList);
+    roleApiInfoRepository.deleteAllById(notInRoleApiInfoIdListButInDb);
 
-
-    var roleApiInfoList = roleApiInfoDtoList.parallelStream()
-      .filter(rad -> !Objects.isNull(rad.getRoleDto().getId()) && !Objects.isNull(rad.getApiInfoDto().getId()) )
-      .map(rad->  new RoleApiInfo().setRole(new Role(rad.getRoleDto().getId())).setApiInfo(new ApiInfo(rad.getApiInfoDto().getId()))  )
-      .collect(Collectors.toList());
-
-    var savedRoleApiInfoList = roleApiInfoRepository.saveAll(roleApiInfoList);
-    return savedRoleApiInfoList.parallelStream().map(e-> RoleApiInfoTransformService.toRoleApiInfoDto(e)).collect(Collectors.toList());
+    //those are newly add should be added
+    var notInDbButInRoleApiInfoIdList = MultiCollectionUtil.getUniqueElementListOfFirstListBySecondList(roleApiInfoIdList,roleApiInfoIdListFromDb);
+    var roleApiInfoDtoList2 = roleApiInfoDtoList.stream().filter(e -> notInDbButInRoleApiInfoIdList.contains(e.getId())  ).collect(Collectors.toList());
+    var roleApiInfoList2 =  RoleApiInfoTransformService.toRoleApiInfoList(roleApiInfoDtoList2);
+    var savedRoleApiInfoList = roleApiInfoRepository.saveAll(roleApiInfoList2);
+    return RoleApiInfoTransformService.toRoleApiInfoDtoList(savedRoleApiInfoList);
   }
 
   public RoleApiInfoDto updateRoleApiInfo(String id, RoleApiInfoDto roleApiInfoDto) {
