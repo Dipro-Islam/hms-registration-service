@@ -170,6 +170,21 @@ public class EmployeeResourceWiseAccessController extends BadRequestHandler {
     }
   }
 
+  @PostMapping("/roomListByCurrentEmployeeAndDepartment")
+  public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployeeAndDepartment(
+    @RequestBody RoomAccessSearchDto roomAccessSearchDto) {
+    try {
+      return responseFactory.getResponse(
+        employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployeeAndDepartment(roomAccessSearchDto));
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in searchRoom {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+
+
   @PostMapping("/roomListByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployee(
     @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
