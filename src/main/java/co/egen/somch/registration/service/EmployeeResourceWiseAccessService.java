@@ -1,11 +1,14 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.dto.billing_service.DiscountAuthorityDto;
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.registration.dto.projection.EmployeeResourceWiseAccessProjection;
 import co.egen.somch.registration.dto.projection.QEmployeeResourceWiseAccessProjection;
 import co.egen.somch.registration.entity.*;
+import co.egen.somch.registration.proxy.billing_service.dto.DiscountAuthoritySearchDto;
+import co.egen.somch.registration.proxy.billing_service.support.BillingSupport;
 import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreDto;
 import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreSearchDto;
 import co.egen.somch.registration.proxy.pharmacy_service.support.PharmacySupport;
@@ -25,6 +28,8 @@ import javax.persistence.EntityManager;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
@@ -41,6 +46,7 @@ public class EmployeeResourceWiseAccessService {
   private final DepartmentRepository departmentRepository;
   private final RoomRepository roomRepository;
   private final PharmacySupport pharmacySupport;
+  private final BillingSupport billingSupport;
 
   public Boolean save(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     if (entityValidationService.validateDuplicateResourceWiseAccess(employeeResourceWiseAccessDto)) {
@@ -61,8 +67,96 @@ public class EmployeeResourceWiseAccessService {
     Page<EmployeeResourceWiseAccess> employeeResourceAccessPage = employeeResourceWiseAccessRepository.findAll(predicate, pageable);
     List<EmployeeResourceWiseAccessDto> employeeResourceAccessList = employeeResourceAccessPage.getContent().stream()
         .map(EmployeeResourceWiseAccessTransformService::mapEmployeeResourceWiseAccessDto)
-        .map(this::getResourceName).collect(Collectors.toList());
+        .collect(Collectors.toList());
+    setResourceName(employeeResourceAccessList);
     return new PageImpl<>(employeeResourceAccessList, pageable, employeeResourceAccessPage.getTotalElements());
+  }
+
+  public List<EmployeeResourceWiseAccessDto> setResourceName(List<EmployeeResourceWiseAccessDto> employeeResourceAccessList) {
+
+    List<String> hospitalIdList = getResourceIdListByResourceEnum(employeeResourceAccessList, ResourceEnum.HOSPITAL);
+    List<String> branchIdList = getResourceIdListByResourceEnum(employeeResourceAccessList, ResourceEnum.BRANCH);
+    List<String> departmentIdList = getResourceIdListByResourceEnum(employeeResourceAccessList, ResourceEnum.DEPARTMENT);
+    List<String> roomIdList = getResourceIdListByResourceEnum(employeeResourceAccessList, ResourceEnum.ROOM);
+    List<String> storeIdList = getResourceIdListByResourceEnum(employeeResourceAccessList, ResourceEnum.STORE);
+    List<String> employeeIdList = getResourceIdListByResourceEnum(employeeResourceAccessList, ResourceEnum.EMPLOYEE);
+    List<String> discountIdList = getResourceIdListByResourceEnum(employeeResourceAccessList, ResourceEnum.DISCOUNT);
+
+    CompletableFuture<List<Branch>> branchFuture = CompletableFuture
+        .supplyAsync(() -> branchRepository.findAllByIdInAndEnabledTrue(branchIdList));
+    CompletableFuture<List<Department>> departmentFuture = CompletableFuture
+        .supplyAsync(() -> departmentRepository.findAllByIdInAndEnabledTrue(departmentIdList));
+    CompletableFuture<List<Room>> roomFuture = CompletableFuture
+        .supplyAsync(() -> roomRepository.findAllByIdInAndEnabledTrue(roomIdList));
+    CompletableFuture<List<StoreDto>> storeFuture = CompletableFuture
+        .supplyAsync(() -> pharmacySupport
+            .search(StoreSearchDto.builder().idList(storeIdList).build()));
+    CompletableFuture<List<Employee>> employeeFuture = CompletableFuture
+        .supplyAsync(() -> employeeRepository.findAllByIdInAndEnabledTrue(employeeIdList));
+    CompletableFuture<List<DiscountAuthorityDto>> discountFuture = CompletableFuture
+        .supplyAsync(() -> billingSupport
+            .searchDiscountAuthority(DiscountAuthoritySearchDto.builder().idList(discountIdList).build()));
+
+    CompletableFuture.allOf(branchFuture, departmentFuture, roomFuture,storeFuture,employeeFuture, discountFuture).join();
+
+    try {
+      Map<String, String> branchNameMap = branchFuture.get().stream()
+          .collect(Collectors.toMap(itm-> itm.getId(), itm-> itm.getName()));
+      Map<String,String> departmentNameMap = departmentFuture.get().stream()
+          .collect(Collectors.toMap(itm-> itm.getId(), itm-> itm.getName()));
+      Map<String,String> roomMap = roomFuture.get().stream()
+          .collect(Collectors.toMap(itm-> itm.getId(), itm-> itm.getName()));
+      Map<String,String> storeMap = storeFuture.get().stream()
+          .collect(Collectors.toMap(itm-> itm.getId(), itm-> itm.getStoreName()));
+      Map<String,String> employeeMap = employeeFuture.get().stream()
+          .collect(Collectors.toMap(itm-> itm.getId(), itm-> itm.getFullName()));
+      Map<String,String> discountMap = discountFuture.get().stream()
+              .collect(Collectors.toMap(itm-> itm.getId(), itm-> itm.getDiscountAuthorityName()));
+
+      employeeResourceAccessList.parallelStream().forEachOrdered(employeeResourceWiseAccessDto-> {
+        switch (employeeResourceWiseAccessDto.getResourceEnumKey()) {
+          case BRANCH: {
+            employeeResourceWiseAccessDto.setResourceName(branchNameMap.get(employeeResourceWiseAccessDto.getResourceId()));
+            break;
+          }
+          case DEPARTMENT: {
+            employeeResourceWiseAccessDto.setResourceName(departmentNameMap.get(employeeResourceWiseAccessDto.getResourceId()));
+            break;
+          }
+          case EMPLOYEE: {
+            employeeResourceWiseAccessDto.setResourceName(employeeMap.get(employeeResourceWiseAccessDto.getResourceId()));
+            break;
+          }
+          case ROOM: {
+            employeeResourceWiseAccessDto.setResourceName(roomMap.get(employeeResourceWiseAccessDto.getResourceId()));
+            break;
+          }
+          case STORE: {
+            employeeResourceWiseAccessDto.setResourceName(storeMap.get(employeeResourceWiseAccessDto.getResourceId()));
+            break;
+          }
+          case DISCOUNT: {
+            employeeResourceWiseAccessDto.setResourceName(discountMap.get(employeeResourceWiseAccessDto.getResourceId()));
+            break;
+          }
+          default: {
+            employeeResourceWiseAccessDto.setResourceName(employeeResourceWiseAccessDto.getResourceId());
+            break;
+          }
+        }
+      });
+
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+
+    return employeeResourceAccessList;
+  }
+
+  public List<String> getResourceIdListByResourceEnum(List<EmployeeResourceWiseAccessDto> accessList, ResourceEnum resourceEnum) {
+    return accessList.stream()
+        .filter(itm-> itm.getResourceEnumKey().equals(resourceEnum))
+        .map(itm-> itm.getResourceId()).collect(Collectors.toList());
   }
 
   public Page<EmployeeResourceWiseAccessDto> searchEmployeeResourceWiseAccessList(EmployeeResourceWiseAccessSearchDto employeeResourceAccessSearchDto) {
@@ -215,7 +309,6 @@ public class EmployeeResourceWiseAccessService {
 
   }
 
-
   public EmployeeResourceWiseAccessDto storeAccessSave(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
 
     if (entityValidationService.validateDuplicateResourceWiseAccess(employeeResourceWiseAccessDto)) {
@@ -271,7 +364,6 @@ public class EmployeeResourceWiseAccessService {
 
     return employeeResourceWiseAccessDto;
   }
-
 
   public EmployeeResourceWiseAccessDto authorityTransferUpdate(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
 
@@ -347,6 +439,16 @@ public class EmployeeResourceWiseAccessService {
         employeeResourceWiseAccessDto.setResourceName(storeDto.getStoreName());
         break;
       }
+      case DISCOUNT: {
+        DiscountAuthorityDto discountAuthorityDto = billingSupport
+            .searchDiscountAuthority(DiscountAuthoritySearchDto.builder().id(employeeResourceWiseAccessDto.getResourceId()).build())
+                .stream().findFirst().orElseThrow();
+        employeeResourceWiseAccessDto.setResourceName(discountAuthorityDto.getDiscountAuthorityName());
+        break;
+      }
+      default:
+        employeeResourceWiseAccessDto.setResourceName(employeeResourceWiseAccessDto.getResourceId());
+        break;
     }
     return employeeResourceWiseAccessDto;
   }
