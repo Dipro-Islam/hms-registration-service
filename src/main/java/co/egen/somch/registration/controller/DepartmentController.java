@@ -101,5 +101,21 @@ public class DepartmentController {
     }
   }
 
+  @PostMapping("/patient/search")
+  public ResponseEntity<ApiResponse<Page<DepartmentDto>>> searchDepartmentForPatient(
+    @RequestBody DepartmentSearchDto departmentSearchDto) {
+    try {
+      if (Objects.nonNull(departmentSearchDto.getPage())) {
+        return responseFactory.getResponse(departmentService.searchDepartment(departmentSearchDto));
+      } else {
+        return responseFactory.getResponse(departmentService.getAllDepartmentPage(departmentSearchDto));
+      }
+    } catch (Exception e) {
+      log.error("Error in searchDepartment {}", e.getMessage());
+      e.printStackTrace();
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
 
 }

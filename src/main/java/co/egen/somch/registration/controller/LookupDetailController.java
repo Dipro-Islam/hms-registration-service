@@ -82,6 +82,19 @@ public class LookupDetailController {
             return responseFactory.errorResponse("Error");
         }
     }
+
+    @PostMapping("/patient/byEnumKeyList")
+    public ResponseEntity<ApiResponse<List<LookupDetailByLookupEnumResponse<LookupDetailDto>>>>
+    searchLookupDetailByEnumKeyListForPatient( @RequestBody LookupDetailSearchDto lookupDetailSearchDto) {
+        try {
+            return responseFactory.getResponse(
+              lookupDetailService.getAllLookupDetailPageByEnumKeyList(lookupDetailSearchDto));
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in searchDepartment {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
     
     @PostMapping("/search")
     public ResponseEntity<ApiResponse<Page<LookupDetailDto>>> searchLookupDetailPage(

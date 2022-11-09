@@ -210,6 +210,16 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse("Error");
     }
   }
+
+  @GetMapping("/patient/registrationTypeList")
+  public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumListForPatient() {
+    try {
+      return responseFactory.getResponse(patientRegInfoService.getRegistrationTypeEnumList());
+    } catch (Exception e) {
+      log.error("Error in registrationTypeList enum {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
   
   @GetMapping("/patientRelationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientRelationTypeEnumList() {
@@ -220,9 +230,29 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse("Error");
     }
   }
+
+  @GetMapping("/patient/patientRelationTypeList")
+  public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientRelationTypeEnumListForPatient() {
+    try {
+      return responseFactory.getResponse(patientRegInfoService.getPatientRelationTypeEnumList());
+    } catch (Exception e) {
+      log.error("Error in patientRelationTypeList enum {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
   
   @GetMapping("/patientTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientTypeEnumList() {
+    try {
+      return responseFactory.getResponse(patientRegInfoService.getPatientTypeEnumList());
+    } catch (Exception e) {
+      log.error("Error in PatientTypeEnumList enum {}", e.getMessage());
+      return responseFactory.errorResponse("Error");
+    }
+  }
+
+  @GetMapping("/patient/patientTypeList")
+  public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientTypeEnumListForPatient() {
     try {
       return responseFactory.getResponse(patientRegInfoService.getPatientTypeEnumList());
     } catch (Exception e) {
