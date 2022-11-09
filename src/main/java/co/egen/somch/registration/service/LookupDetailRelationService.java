@@ -52,7 +52,8 @@ public class LookupDetailRelationService {
     BeanUtils.copyProperties(lookupDetailRelationDto, lookupDetailRelation);
     lookupDetailRelation.setId(lookupDetailRelationDto.getId());
     lookupDetailRelationRepository.save(lookupDetailRelation);
-    return LookupDetailRelationTransform.toLookupDetailRelationDto(lookupDetailRelation);
+    BeanUtils.copyProperties(lookupDetailRelation, lookupDetailRelationDto);
+    return lookupDetailRelationDto;
   }
 
   @Transactional
@@ -78,6 +79,7 @@ public class LookupDetailRelationService {
     var lookupDetailRelationList = querydsl.applySorting(pageable.getSort(), query)
       .from(qLookupDetailRelation)
       .where(predicate)
+        .orderBy(qLookupDetailRelation.createdBy.desc())
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
