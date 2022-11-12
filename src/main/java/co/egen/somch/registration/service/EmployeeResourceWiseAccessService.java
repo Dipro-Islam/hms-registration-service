@@ -60,6 +60,7 @@ public class EmployeeResourceWiseAccessService {
     }
   }
 
+  //todo get all getResourceName by list
   public Page<EmployeeResourceWiseAccessDto> searchEmployeeResourceWiseAccessPage(EmployeeResourceWiseAccessSearchDto employeeResourceAccessSearchDto) {
     Predicate predicate = EmployeeResourceWiseAccessPredicateService.employeeResourceAccessSearch(employeeResourceAccessSearchDto);
     Pageable pageable = PageRequest.of(employeeResourceAccessSearchDto.getPage(), employeeResourceAccessSearchDto.getSize(),
@@ -159,11 +160,12 @@ public class EmployeeResourceWiseAccessService {
         .map(itm-> itm.getResourceId()).collect(Collectors.toList());
   }
 
+  //todo get all getResourceName by list
   public Page<EmployeeResourceWiseAccessDto> searchEmployeeResourceWiseAccessList(EmployeeResourceWiseAccessSearchDto employeeResourceAccessSearchDto) {
     Predicate predicate = EmployeeResourceWiseAccessPredicateService.employeeResourceAccessSearch(employeeResourceAccessSearchDto);
-    Iterable<EmployeeResourceWiseAccess> employeeResourceAccessIterable = employeeResourceWiseAccessRepository.findAll(predicate);
+    Iterable<EmployeeResourceWiseAccess> employeeResourceWiseAccessIterable = employeeResourceWiseAccessRepository.findAll(predicate);
     List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList = StreamSupport
-        .stream(employeeResourceAccessIterable.spliterator(), true)
+        .stream(employeeResourceWiseAccessIterable.spliterator(), true)
         .collect(Collectors.toList()).stream()
         .map(EmployeeResourceWiseAccessTransformService::mapEmployeeResourceWiseAccessDto)
         .map(this::getResourceName).collect(Collectors.toList());

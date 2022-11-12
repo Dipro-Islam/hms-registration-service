@@ -21,22 +21,22 @@ public class EmployeeResourceWiseAccessPredicateService {
     BooleanBuilder builder = new BooleanBuilder();
 
     if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getEmployeeId())) {
-      builder.or(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessSearchDto.getEmployeeId()));
+      builder.and(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessSearchDto.getEmployeeId()));
     }
     if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceId())) {
-      builder.or(qEmployeeResourceWiseAccess.resourceId.eq(employeeResourceWiseAccessSearchDto.getResourceId()));
+      builder.and(qEmployeeResourceWiseAccess.resourceId.eq(employeeResourceWiseAccessSearchDto.getResourceId()));
     }
     if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceEnumKey())) {
-      builder.or(qEmployeeResourceWiseAccess.resourceEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceEnumKey()));
+      builder.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceEnumKey()));
     }
     if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceEnumValue())) {
-      builder.or(qEmployeeResourceWiseAccess.resourceEnumValue.eq(employeeResourceWiseAccessSearchDto.getResourceEnumValue()));
+      builder.and(qEmployeeResourceWiseAccess.resourceEnumValue.eq(employeeResourceWiseAccessSearchDto.getResourceEnumValue()));
     }
     if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey())) {
-      builder.or(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey()));
+      builder.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey()));
     }
     if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumValue())) {
-      builder.or(qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue.eq(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumValue()));
+      builder.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue.eq(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumValue()));
     }
     builder.and(qEmployeeResourceWiseAccess.enabled.eq(true));
     return builder;

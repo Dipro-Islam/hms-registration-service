@@ -49,7 +49,9 @@ public class DepartmentPredicateService {
     if (Objects.nonNull(departmentSearchDto.getLaboratory())) {
       builder.and(dept.laboratory.eq(departmentSearchDto.getLaboratory()));
     }
-
+    if (Objects.nonNull(departmentSearchDto.getBloodBank())) {
+      builder.and(dept.bloodBank.eq(departmentSearchDto.getBloodBank()));
+    }
     if (Objects.nonNull(departmentSearchDto.getDefaultFlag())) {
       builder.and(dept.defaultFlag.eq(departmentSearchDto.getDefaultFlag()));
     }

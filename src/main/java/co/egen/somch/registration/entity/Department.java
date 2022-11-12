@@ -40,6 +40,7 @@ public class Department extends Auditable {
   private Boolean radiology;
   private Boolean pathology;
   private Boolean laboratory;
+  private Boolean bloodBank;
 
   private Boolean defaultFlag;
 
