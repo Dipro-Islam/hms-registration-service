@@ -6,6 +6,7 @@ import co.egen.somch.common.dto.registration_service.EnumDto;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.config.controller_config.BadRequestHandler;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +23,7 @@ import java.util.Objects;
 @RequestMapping(path = "/employee", produces = {"application/json"})
 @Slf4j
 @RequiredArgsConstructor
-public class EmployeeController {
+public class EmployeeController extends BadRequestHandler {
 
     private final EmployeeService employeeService;
     private final ApiResponseEntityFactory responseFactory;
