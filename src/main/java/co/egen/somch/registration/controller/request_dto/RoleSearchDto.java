@@ -14,6 +14,8 @@ import java.util.List;
 public class RoleSearchDto {
 
   private List<String> idList;
+  private List<String> nameList;
+
   private Boolean enabled;
 
   private Integer page;

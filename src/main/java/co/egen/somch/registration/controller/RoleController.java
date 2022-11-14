@@ -10,13 +10,16 @@ import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.provider.OAuth2Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import javax.validation.Valid;
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 @RequestMapping(path = "/role")
@@ -75,7 +78,7 @@ public class RoleController {
   public ResponseEntity<ApiResponse<Page<RoleDto>>> searchRole(
     @RequestBody RoleSearchDto roleSearchDto) {
     try {
-        return responseFactory.getResponse(roleService.searchRole(roleSearchDto));
+      return responseFactory.getResponse(roleService.searchRole(roleSearchDto));
     } catch (Exception e) {
       log.error("Error in searchRole {}", e.getMessage());
       e.printStackTrace();
@@ -87,11 +90,13 @@ public class RoleController {
   public ResponseEntity<ApiResponse<List<RoleDto>>> currentEmployeeRole(
     @RequestBody RoleSearchDto roleSearchDto) {
     try {
+      OAuth2Authentication oAuth2Authentication=(OAuth2Authentication) SecurityContextHolder.getContext().getAuthentication();
+      UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = (UsernamePasswordAuthenticationToken)oAuth2Authentication.getUserAuthentication();
+      if(usernamePasswordAuthenticationToken.getAuthorities().parallelStream().anyMatch(e-> Objects.equals(e.getAuthority(),"super-admin"))){
+        return responseFactory.getResponse(List.of(new RoleDto().setName("super-admin")));
+      }
 
-      SecurityContext s =SecurityContextHolder.getContext();
-      Authentication a =SecurityContextHolder.getContext().getAuthentication();
-
-        return responseFactory.getResponse(roleService.currentEmployeeRole(roleSearchDto));
+      return responseFactory.getResponse(roleService.currentEmployeeRole(roleSearchDto));
     } catch (Exception e) {
       log.error("Error in searchRole {}", e.getMessage());
       e.printStackTrace();

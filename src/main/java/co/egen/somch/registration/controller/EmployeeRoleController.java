@@ -19,15 +19,30 @@ import java.util.Objects;
 @Slf4j
 @RequiredArgsConstructor
 public class EmployeeRoleController {
-    
+
     private final EmployeeRoleService employeeRoleService;
     private final ApiResponseEntityFactory responseFactory;
-    
+
     @PostMapping()
     public ResponseEntity<ApiResponse<EmployeeRoleDto>> save(@Valid @RequestBody EmployeeRoleDto employeeRoleDto) {
         try {
             return responseFactory.saveResponse(
               "employee save success", employeeRoleService.save(employeeRoleDto));
+        } catch (IllegalArgumentException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.badRequest(e.getMessage());
+        } catch (Exception e) {
+            log.error("Error in employee save {}", e.getMessage());
+            e.printStackTrace();
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
+    @PostMapping("/saveEmployeeWithSystemAdminRole")
+    public ResponseEntity<ApiResponse<EmployeeRoleDto>> saveEmployeeWithSystemAdminRole(@Valid @RequestBody EmployeeRoleDto employeeRoleDto) {
+        try {
+            return responseFactory.saveResponse(
+              "employee save success", employeeRoleService.saveEmployeeWithSystemAdminRole(employeeRoleDto));
         } catch (IllegalArgumentException e) {
             log.error("{}", e.getMessage());
             return responseFactory.badRequest(e.getMessage());
@@ -52,7 +67,7 @@ public class EmployeeRoleController {
             return responseFactory.errorResponse("Error");
         }
     }
-    
+
     @PostMapping("/search/with-employee-and-role")
     public ResponseEntity<ApiResponse<Page<EmployeeRoleDto>>> searchWithEmployeeAndRole(
       @RequestBody EmployeeRoleWithEmployeeAndRoleSearchDto employeeRoleWithEmployeeAndRoleSearchDto) {

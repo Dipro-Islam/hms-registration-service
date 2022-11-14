@@ -1,0 +1,54 @@
+### employee login through gateway
+POST http://116.68.206.158:9009/api/v1/authentication/employee/authenticate
+Content-Type: application/json
+
+{
+  "username": "system-admin-shaiful",
+  "password": "123456"
+}
+
+> {% client.global.set("access_token", response.body.access_token); %}
+
+### employee login through gateway
+POST http://116.68.206.158:9009/api/v1/authentication/employee/authenticate
+Content-Type: application/json
+
+{
+  "username": "sup-adm",
+  "password": "bangla"
+}
+
+> {% client.global.set("access_token", response.body.access_token); %}
+
+
+###
+POST http://localhost:9009/api/v1/registration/employee-role
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "employeeDto": {
+    "id": "employee-5"
+  },
+  "roleDto": {
+    "id": "pharmacy-admin-1"
+  }
+}
+
+
+
+###
+POST http://localhost:9009/api/v1/registration/employee-role/saveEmployeeWithSystemAdminRole
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "employeeDto": {
+    "id": "employee-5"
+  },
+  "roleDto": {
+    "id": "system-admin"
+  }
+}
+
+

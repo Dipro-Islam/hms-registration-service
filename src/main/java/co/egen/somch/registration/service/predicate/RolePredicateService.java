@@ -15,8 +15,12 @@ public class RolePredicateService {
 	public static Predicate roleSearch (RoleSearchDto roleSearchDto) {
 
 		BooleanBuilder builder = new BooleanBuilder();
+
 		if (!CollectionUtils.isEmpty(roleSearchDto.getIdList())) {
 			builder.or(qRole.id.in(roleSearchDto.getIdList()));
+    }
+		if (!CollectionUtils.isEmpty(roleSearchDto.getNameList())) {
+			builder.or(qRole.name.in(roleSearchDto.getNameList()));
     }
 
 		if (!Objects.isNull(roleSearchDto.getEnabled())) {
