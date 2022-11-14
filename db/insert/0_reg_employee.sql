@@ -1,0 +1,45 @@
+INSERT INTO reg_employee (id, created_by, created_at, enabled, update_by, update_at, blood_group, blood_group_id, card_no, contact_number,
+                          degree1, degree2, degree3, degree4, designation, dob, drivinglicenceno, email, email_official, email_personal, employee_nc_id,
+                          employee_type_enum_key, employee_type_enum_value, father_name, first_name, forget_password_code, forget_password_code_generated_time,
+                          full_name, gender_id, gender_name, ipd_consultation_fee, job_title_id, job_title_name, job_type_id, job_type_name, join_date, last_name,
+                          marital_status, marital_status_id, mother_name, nationality, opd_consultation_fee, passport_no, password, permanent_address_1,
+                          permanent_address_2, permanent_address_3, permanent_country, permanent_district, permanent_division, permanent_post, permanent_upazila,
+                          permanent_country_id, permanent_district_id, permanent_division_id, permanent_upazila_id, phone_home, phone_office,
+                          place_of_birth, present_address_1, present_address_2, present_address_3, present_country, present_district, present_division,
+                          present_post, present_upazila, present_cof_address, present_country_id, present_district_id, present_division_id, present_upazila_id,
+                          profile_image_file_id, religion, religion_id, reporting_to, salutation, signatory, signature_file_id, specialities, spouse_name, tin_no, username)
+VALUES
+('employee-0', 'system-generated', '2022-01-01 00:00:00.000000', true, 'employee-0', '2022-10-25 11:53:59.012188', null, null, null, '01918777868', null, null, null, null, null, '2022-10-18', null, null, null, null, 'employee-nc-0', 'DOCTOR', 'Doctor', 'Nazrul Islam', null, null, null, 'Shaiful Islam 0', '1', 'male', null, null, null, null, null, null, null, null, null, 'Abvccc', null, null, null, '$2a$10$Md.Mf/GLXukiyWOU8Kjs5uN2WiOTdXV6KcfoL/P4d9LjWVFbilNue', null, null, null, null, null, null, null, null, null, null, null, null, '01798098365', null, null, 'Flat: 5A, House: 4, Road: 2, Block: C Kaderabad Housing,
+katashur, Mohammadpur, Dhaka: 1207.', null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, '[{
+"id" : "e674177f-eda7-4c46-8b89-069de4c20780",
+"name" : "Cardiology",
+"description" : null,
+"parentLookupDetail" : null,
+"parentId" : null,
+"serialNo" : null,
+"lookupEnumKey" : "SPECIALITY",
+"lookupEnumValue" : "speciality",
+"statusEnumKey" : null,
+"statusEnumValue" : null,
+"enabled" : true
+},{
+"id" : "4f529b71-ddd7-4ddd-9d74-91669f71476f",
+"name" : "Medicine",
+"description" : null,
+"parentLookupDetail" : null,
+"parentId" : null,
+"serialNo" : null,
+"lookupEnumKey" : "SPECIALITY",
+"lookupEnumValue" : "speciality",
+"statusEnumKey" : null,
+"statusEnumValue" : null,
+"enabled" : true
+}]', null, null, 'system-admin-shaiful'),
+
+('employee-1', 'system-generated', '2022-01-01 00:00:00.000000', true, 'employee-0', '2022-11-03 04:24:10.231381', null, null, null, '01768909878', null, null, null, null, null, '1990-10-18', null, null, null, null, '2001', 'DOCTOR', 'Doctor', 'test', null, null, null, 'User 6', '2', 'Female', null, null, null, null, null, null, null, null, null, 'test', null, null, null, '$2a$10$Md.Mf/GLXukiyWOU8Kjs5uN2WiOTdXV6KcfoL/P4d9LjWVFbilNue', null, null, null, null, null, null, null, null, null, null, null, null, '01798098365', null, null, 'Flat: 5A, House: 4, Road: 2, Block: C Kaderabad Housing,
+katashur, Mohammadpur, Dhaka: 1207.', null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 'username-1'),
+('employee-2', 'system-generated', '2022-01-01 00:00:00.000000', true, 'employee-0', '2022-11-07 14:41:07.377219', null, null, null, '01918777868', null, null, null, null, null, '2022-11-01', null, null, null, null, 'employee-nc-2', 'DOCTOR', 'Doctor', 'Md Ruhul Amin', null, null, null, 'Ferdous Wahid', '1', 'Male', null, null, null, null, null, null, null, null, null, 'Ferdous Ara', null, null, null, '$2a$10$Md.Mf/GLXukiyWOU8Kjs5uN2WiOTdXV6KcfoL/P4d9LjWVFbilNue', null, null, null, null, null, null, null, null, null, null, null, null, '017', null, null, 'Flat: 5A, House: 4, Road: 2, Block: C Kaderabad Housing,
+katashur, Mohammadpur, Dhaka: 1207.', null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 'username-2'),
+('employee-4', 'system-generated', '2022-01-01 00:00:00.000000', true, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 'employee-nc-4', null, null, null, null, null, null, 'Tamim 4', null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, '$2a$10$Md.Mf/GLXukiyWOU8Kjs5uN2WiOTdXV6KcfoL/P4d9LjWVFbilNue', null, null, null, null, null, null, null, null, null, null, null, null, '017', null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 'username-4'),
+('employee-5', 'system-generated', '2022-01-01 00:00:00.000000', true, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 'employee-nc-5', null, null, null, null, null, null, 'Mahadi 5', null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, '$2a$10$Md.Mf/GLXukiyWOU8Kjs5uN2WiOTdXV6KcfoL/P4d9LjWVFbilNue', null, null, null, null, null, null, null, null, null, null, null, null, '017', null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 'username-5'),
+('employee-3', 'system-generated', '2022-01-01 00:00:00.000000', true, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 'employee-nc-3', null, null, null, null, null, null, 'Mahua Mazid 3', null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, '$2a$10$Md.Mf/GLXukiyWOU8Kjs5uN2WiOTdXV6KcfoL/P4d9LjWVFbilNue', null, null, null, null, null, null, null, null, null, null, null, null, '017', null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 'username-3');
