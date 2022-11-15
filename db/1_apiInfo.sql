@@ -234,7 +234,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 
 ('post_/api/v1/pharmacy/demand/save-demand', 'post', '/api/v1/pharmacy/demand/save-demand', 'Pharmacy'),
 ('post_/api/v1/pharmacy/demand/sub-store-demand-master-list', 'post', '/api/v1/pharmacy/demand/sub-store-demand-master-list', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/demand-detail-list', 'post', '/api/v1/pharmacy/demand/sub-store-demand-master-list', 'Pharmacy'),
+('get_/api/v1/pharmacy/demand/demand-detail-list', 'get', '/api/v1/pharmacy/demand/sub-store-demand-master-list', 'Pharmacy'),
 ('post_/api/v1/pharmacy/demand/update-demand', 'post', '/api/v1/pharmacy/demand/update-demand', 'Pharmacy'),
 ('post_/api/v1/pharmacy/demand/search-by-demand', 'post', '/api/v1/pharmacy/demand/search-by-demand', 'Pharmacy'),
 ('post_/api/v1/pharmacy/demand/save-yearly-sub-store-demand', 'post', '/api/v1/pharmacy/demand/save-yearly-sub-store-demand', 'Pharmacy'),
@@ -255,6 +255,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('get_/api/v1/pharmacy/fiscal-year/current-fiscal-year', 'get', '/api/v1/pharmacy/fiscal-year/current-fiscal-year', 'Pharmacy'),
 ('post_/api/v1/pharmacy/fiscal-year/current-year', 'post', '/api/v1/pharmacy/fiscal-year/current-year', 'Pharmacy'),
 ('put_/api/v1/pharmacy/fiscal-year', 'put', '/api/v1/pharmacy/fiscal-year', 'Pharmacy'),
+('delete_/api/v1/pharmacy/fiscal-year/id', 'delete', '/api/v1/pharmacy/fiscal-year/id', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/inventory-item', 'post', '/api/v1/pharmacy/inventory-item', 'Pharmacy'),
 ('put_/api/v1/pharmacy/inventory-item/id', 'put', '/api/v1/pharmacy/inventory-item/id', 'Pharmacy'),
@@ -304,13 +305,22 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/pharmacy/stock/store-item-stock', 'post', '/api/v1/pharmacy/stock/store-item-stock', 'Pharmacy'),
 ('post_/api/v1/pharmacy/stock/search-stock', 'post', '/api/v1/pharmacy/stock/search-stock', 'Pharmacy'),
 
-('post_/api/v1/pharmacy/medicine-delivery', 'post', '/api/v1/pharmacy/medicine-delivery', 'Pharmacy'),
+('post_/api/v1/pharmacy/medicine-delivery/save/with-medicine-delivery-dto', 'post', '/api/v1/pharmacy/medicine-delivery/save/with-medicine-delivery-dto', 'Pharmacy'),
 ('put_/api/v1/pharmacy/medicine-delivery', 'put', '/api/v1/pharmacy/medicine-delivery', 'Pharmacy'),
+('delete_/api/v1/pharmacy/medicine-delivery', 'delete', '/api/v1/pharmacy/medicine-delivery', 'Pharmacy'),
 ('post_/api/v1/pharmacy/medicine-delivery/search', 'post', '/api/v1/pharmacy/medicine-delivery/search', 'Pharmacy'),
 ('post_/api/v1/pharmacy/medicine-delivery/with-medicine-delivery-detail-list/search', 'post', '/api/v1/pharmacy/medicine-delivery/with-medicine-delivery-detail-list/search', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/medicine-delivery-detail', 'post', '/api/v1/pharmacy/medicine-delivery-detail', 'Pharmacy'),
+('delete_/api/v1/pharmacy/medicine-delivery-detail', 'delete', '/api/v1/pharmacy/medicine-delivery-detail', 'Pharmacy'),
+('post_/api/v1/pharmacy/medicine-delivery-detail/search', 'post', '/api/v1/pharmacy/medicine-delivery-detail/search', 'Pharmacy'),
 ('post_/api/v1/pharmacy/medicine-delivery-detail/with-medicine-delivery/search', 'post', '/api/v1/pharmacy/medicine-delivery-detail/with-medicine-delivery/search', 'Pharmacy'),
+
+
+('post_/api/v1/pharmacy/medicine-delivery-detail-partial', 'post', '/api/v1/pharmacy/medicine-delivery-detail-partial', 'Pharmacy'),
+('put_/api/v1/pharmacy/medicine-delivery-detail-partial', 'put', '/api/v1/pharmacy/medicine-delivery-detail-partial', 'Pharmacy'),
+('delete_/api/v1/pharmacy/medicine-delivery-detail-partial', 'delete', '/api/v1/pharmacy/medicine-delivery-detail-partial', 'Pharmacy'),
+('post_/api/v1/pharmacy/medicine-delivery-detail-partial/search', 'post', '/api/v1/pharmacy/medicine-delivery-detail-partial', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/medicine-delivery-policy-setup', 'post', '/api/v1/pharmacy/medicine-delivery-policy-setup', 'Pharmacy'),
 
@@ -355,7 +365,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('delete_/api/v1/pharmacy/store', 'delete', '/api/v1/pharmacy/store', 'Pharmacy'),
 ('post_/api/v1/pharmacy/store/search', 'post', '/api/v1/pharmacy/store/search', 'Pharmacy'),
 ('post_/api/v1/pharmacy/store/search-list', 'post', '/api/v1/pharmacy/store/search-list', 'Pharmacy'),
-('get_/api/v1/pharmacy/store/current-employee-store-list', 'get', '/api/v1/pharmacy/store/current-employee-store-list', 'Pharmacy')
+('post_/api/v1/pharmacy/store/current-employee-store-list', 'post', '/api/v1/pharmacy/store/current-employee-store-list', 'Pharmacy')
 
 
 ;
