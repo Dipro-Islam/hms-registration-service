@@ -3,10 +3,10 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.EmployeeWithPasswordDto;
 import co.egen.somch.common.dto.registration_service.EnumDto;
+import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.config.controller_config.BadRequestHandler;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
@@ -31,17 +31,10 @@ public class EmployeeController extends BadRequestHandler {
     @PostMapping()
     public ResponseEntity<ApiResponse<EmployeeDto>> save(
       @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
-        try {
+
             return responseFactory.saveResponse("employee save success",
               employeeService.saveEmployee(employeeWithPasswordDto));
-        } catch (IllegalArgumentException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.badRequest(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in employee save {}", e.getMessage());
-            e.printStackTrace();
-            return responseFactory.errorResponse("Error");
-        }
+
     }
 
     @PutMapping()
