@@ -117,7 +117,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/registration/role-api-info', 'post', '/api/v1/registration/role-api-info', 'Registration'),
 ('put_/api/v1/registration/role-api-info', 'put', '/api/v1/registration/role-api-info', 'Registration'),
 ('delete_/api/v1/registration/role-api-info', 'delete', '/api/v1/registration/role-api-info', 'Registration'),
-('search_/api/v1/registration/role-api-info/search', 'post', '/api/v1/registration/role-api-info/search', 'Registration'),
+('post_/api/v1/registration/role-api-info/search', 'post', '/api/v1/registration/role-api-info/search', 'Registration'),
 
 ('post_/api/v1/registration/role', 'post', '/api/v1/registration/role', 'Registration'),
 ('put_/api/v1/registration/role', 'put', '/api/v1/registration/role', 'Registration'),
