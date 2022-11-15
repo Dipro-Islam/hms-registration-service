@@ -14,6 +14,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('put_/api/v1/registration/department', 'put', '/api/v1/registration/department', 'Registration'),
 ('delete_/api/v1/registration/department', 'delete', '/api/v1/registration/department', 'Registration'),
 ('post_/api/v1/registration/department/search', 'post', '/api/v1/registration/department/search', 'Registration'),
+('post_/api/v1/registration/department/patient/search', 'post', '/api/v1/registration/department/patient/search', 'Registration'),
 
 ('post_/api/v1/registration/department-room', 'post', '/api/v1/registration/department-room', 'Registration'),
 ('post_/api/v1/registration/department-room/search', 'post', '/api/v1/registration/department-room/search', 'Registration'),
