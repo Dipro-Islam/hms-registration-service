@@ -366,7 +366,126 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/pharmacy/store/search', 'post', '/api/v1/pharmacy/store/search', 'Pharmacy'),
 ('post_/api/v1/pharmacy/store/search-list', 'post', '/api/v1/pharmacy/store/search-list', 'Pharmacy'),
 ('post_/api/v1/pharmacy/store/current-employee-store-list', 'post', '/api/v1/pharmacy/store/current-employee-store-list', 'Pharmacy')
-
-
 ;
 
+INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
+('post_/api/v1/billing/lookup-detail/byEnumKeyList', 'post', '/api/v1/billing/lookup-detail/byEnumKeyList', 'Billing'),
+
+('post_/api/v1/billing/privilege-patient-type', 'post', '/api/v1/billing/privilege-patient-type', 'Billing'),
+('put_/api/v1/billing/privilege-patient-type', 'put', '/api/v1/billing/privilege-patient-type', 'Billing'),
+('post_/api/v1/billing/privilege-patient-type/search', 'post', '/api/v1/billing/privilege-patient-type/search', 'Billing'),
+
+('post_/api/v1/billing/department-discount', 'post', '/api/v1/billing/department-discount', 'Billing'),
+('put_/api/v1/billing/department-discount', 'put', '/api/v1/billing/department-discount', 'Billing'),
+('delete_/api/v1/billing/department-discount', 'delete', '/api/v1/billing/department-discount', 'Billing'),
+('get_/api/v1/billing/department-discount', 'get', '/api/v1/billing/department-discount', 'Billing'),
+('post_/api/v1/billing/department-discount/search', 'post', '/api/v1/billing/department-discount/search', 'Billing'),
+
+('post_/api/v1/billing/discount-authority', 'post', '/api/v1/billing/discount-authority', 'Billing'),
+('put_/api/v1/billing/discount-authority', 'put', '/api/v1/billing/discount-authority', 'Billing'),
+('delete_/api/v1/billing/discount-authority', 'delete', '/api/v1/billing/discount-authority', 'Billing'),
+('get_/api/v1/billing/discount-authority', 'get', '/api/v1/billing/discount-authority', 'Billing'),
+('post_/api/v1/billing/discount-authority/search', 'post', '/api/v1/billing/discount-authority/search', 'Billing'),
+('post_/api/v1/billing/discount-authority/search-list', 'post', '/api/v1/billing/discount-authority/search-list', 'Billing'),
+
+('get_/api/v1/billing/discount-type', 'get', '/api/v1/billing/discount-type', 'Billing'),
+
+('post_/api/v1/billing/investigation-discount', 'post', '/api/v1/billing/investigation-discount', 'Billing'),
+('put_/api/v1/billing/investigation-discount', 'put', '/api/v1/billing/investigation-discount', 'Billing'),
+('delete_/api/v1/billing/investigation-discount', 'delete', '/api/v1/billing/investigation-discount', 'Billing'),
+('get/api/v1/billing/investigation-discount', 'get', '/api/v1/billing/investigation-discount', 'Billing'),
+('post_/api/v1/billing/investigation-discount/search', 'post', '/api/v1/billing/investigation-discount/search', 'Billing'),
+
+('post_/api/v1/billing/invoice', 'post', '/api/v1/billing/invoice', 'Billing'),
+('post_/api/v1/billing/invoice/invoice-for-ticket', 'post', '/api/v1/billing/invoice/invoice-for-ticket', 'Billing'),
+('get_/api/v1/billing/invoice', 'get', '/api/v1/billing/invoice', 'Billing'),
+('get_/api/v1/billing/invoice/with-free-refund', 'get', '/api/v1/billing/invoice/with-free-refund', 'Billing'),
+('post_/api/v1/billing/invoice/search', 'post', '/api/v1/billing/invoice/search', 'Billing'),
+('post_/api/v1/billing/invoice/search/draft', 'post', '/api/v1/billing/invoice/search/draft', 'Billing'),
+
+('post_/api/v1/billing/invoice-detail/cancel-and-refund-items', 'post', '/api/v1/billing/invoice-detail/cancel-and-refund-items', 'Billing'),
+('post_/api/v1/billing/invoice-detail/approve-draft-items', 'post', '/api/v1/billing/invoice-detail/approve-draft-items', 'Billing'),
+('post_/api/v1/billing/invoice-detail/mark-performed-items', 'post', '/api/v1/billing/invoice-detail/mark-performed-items', 'Billing'),
+('post_/api/v1/billing/invoice-detail/search/billed/items', 'post', '/api/v1/billing/invoice-detail/search/billed/items', 'Billing'),
+
+('post_/api/v1/billing/invoice-file/upload-cancel-refund-item-file', 'post', '/api/v1/billing/invoice-file/upload-cancel-refund-item-file', 'Billing'),
+('post_/api/v1/billing/invoice-file/upload-free-item-file', 'post', '/api/v1/billing/invoice-file/upload-free-item-file', 'Billing'),
+
+('post_/api/v1/billing/invoice-free-refund/free-refund-items', 'post', '/api/v1/billing/invoice-free-refund/free-refund-items', 'Billing'),
+
+('get_/api/v1/billing/invoice-report/print-invoice', 'get', '/api/v1/billing/invoice-report/print-invoice', 'Billing'),
+('post_/api/v1/billing/invoice-report/search', 'post', '/api/v1/billing/invoice-report/search', 'Billing'),
+
+('post_/api/v1/billing/laboratory-support/billing/test-item/by-name', 'post', '/api/v1/billing/laboratory-support/billing/test-item/by-name', 'Billing'),
+('post_/api/v1/billing/laboratory-support/billing/test-item/by-id-list', 'post', '/api/v1/billing/laboratory-support/billing/test-item/by-id-list', 'Billing'),
+
+('get_/api/v1/billing/opd-support/prescription-current-investigation-list', 'get', '/api/v1/billing/opd-support/prescription-current-investigation-list', 'Billing'),
+
+('post_/api/v1/billing/radiology-support/billing/test-item/by-name', 'post', '/api/v1/billing/radiology-support/billing/test-item/by-name', 'Billing'),
+('post_/api/v1/billing/radiology-support/billing/test-item/by-id-list', 'post', '/api/v1/billing/radiology-support/billing/test-item/by-id-list', 'Billing'),
+
+('get_/api/v1/billing/registration-support/patient-reg-info/search', 'get', '/api/v1/billing/registration-support/patient-reg-info/search', 'Billing');
+
+
+
+
+INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
+('post_/api/v1/ris/patient-test/save-billing-invoice', 'post', '/api/v1/ris/patient-test/save-billing-invoice', 'Radiology'),
+('post_/api/v1/ris/patient-test/get-billing-invoice', 'post', '/api/v1/ris/patient-test/get-billing-invoice', 'Radiology'),
+
+('post_/api/v1/ris/report/show-detail', 'post', '/api/v1/ris/report/show-detail', 'Radiology'),
+('post_/api/v1/ris/report/show-summary', 'post', '/api/v1/ris/report/show-summary', 'Radiology'),
+
+('post_/api/v1/ris/report-delivery/get-test-report', 'post', '/api/v1/ris/report-delivery/get-test-report', 'Radiology'),
+('put_/api/v1/ris/report-delivery/confirm-auto', 'put', '/api/v1/ris/report-delivery/confirm-auto', 'Radiology'),
+('put_/api/v1/ris/report-delivery/confirm', 'put', '/api/v1/ris/report-delivery/confirm', 'Radiology'),
+
+('post_/api/v1/ris/report-print/get-patient-test', 'post', '/api/v1/ris/report-print/get-patient-test', 'Radiology'),
+('get_/api/v1/ris/report-print/print', 'get', '/api/v1/ris/report-print/print', 'Radiology'),
+
+('get_/api/v1/ris/report-template/get-item-department', 'get', '/api/v1/ris/report-template/get-item-department', 'Radiology'),
+('post_/api/v1/ris/report-template/save', 'post', '/api/v1/ris/report-template/save', 'Radiology'),
+('post_/api/v1/ris/report-template/get', 'post', '/api/v1/ris/report-template/get', 'Radiology'),
+('get_/api/v1/ris/report-template/get', 'get', '/api/v1/ris/report-template/get', 'Radiology'),
+
+('post_/api/v1/ris/resource-wise-access/get', 'post', '/api/v1/ris/resource-wise-access/get', 'Radiology'),
+('post_/api/v1/ris/resource-wise-access/room', 'post', '/api/v1/ris/resource-wise-access/room', 'Radiology'),
+
+('post_/api/v1/ris/room/save', 'post', '/api/v1/ris/room/save', 'Radiology'),
+('post_/api/v1/ris/room/get', 'post', '/api/v1/ris/room/get', 'Radiology'),
+
+('post_/api/v1/ris/test-appointment/get-pending-patient-test', 'post', '/api/v1/ris/test-appointment/get-pending-patient-test', 'Radiology'),
+('post_/api/v1/ris/test-appointment/get-patient-test', 'post', '/api/v1/ris/test-appointment/get-patient-test', 'Radiology'),
+('post_/api/v1/ris/test-appointment/get-appointment-serial', 'post', '/api/v1/ris/test-appointment/get-appointment-serial', 'Radiology'),
+('put_/api/v1/ris/test-appointment/confirm-booking', 'put', '/api/v1/ris/test-appointment/confirm-booking', 'Radiology'),
+('put_/api/v1/ris/test-appointment/cancel-booking', 'put', '/api/v1/ris/test-appointment/cancel-booking', 'Radiology'),
+('get_/api/v1/ris/test-appointment/serial-slip-print', 'get', '/api/v1/ris/test-appointment/serial-slip-print', 'Radiology'),
+('post_/api/v1/ris/test-appointment/get-appointment-list', 'post', '/api/v1/ris/test-appointment/get-appointment-list', 'Radiology'),
+
+('post_/api/v1/ris/test-image-taken/get-patient-test', 'post', '/api/v1/ris/test-image-taken/get-patient-test', 'Radiology'),
+('put_/api/v1/ris/test-image-taken/confirm', 'put', '/api/v1/ris/test-image-taken/confirm', 'Radiology'),
+
+('post_/api/v1/ris/test-integral/save', 'post', '/api/v1/ris/test-integral/save', 'Radiology'),
+('delete_/api/v1/ris/test-integral/delete', 'delete', '/api/v1/ris/test-integral/delete', 'Radiology'),
+('post_/api/v1/ris/test-integral/get', 'post', '/api/v1/ris/test-integral/get', 'Radiology'),
+('get_/api/v1/ris/test-integral/get', 'get', '/api/v1/ris/test-integral/get', 'Radiology'),
+
+('post_/api/v1/ris/test-integral-request/save', 'post', '/api/v1/ris/test-integral-request/save', 'Radiology'),
+
+('post_/api/v1/ris/test-item/save', 'post', '/api/v1/ris/test-item/save', 'Radiology'),
+('put_/api/v1/ris/test-item/update', 'put', '/api/v1/ris/test-item/update', 'Radiology'),
+('delete_/api/v1/ris/test-item/delete', 'delete', '/api/v1/ris/test-item/delete', 'Radiology'),
+('post_/api/v1/ris/test-item/get', 'post', '/api/v1/ris/test-item/get', 'Radiology'),
+('get_/api/v1/ris/test-item/get', 'get', '/api/v1/ris/test-item/get', 'Radiology'),
+('post_/api/v1/ris/test-item/get-by-ids-for-billing', 'post', '/api/v1/ris/test-item/get-by-ids-for-billing', 'Radiology'),
+('post_/api/v1/ris/test-item/get-by-name-for-billing', 'post', '/api/v1/ris/test-item/get-by-name-for-billing', 'Radiology'),
+('post_/api/v1/ris/test-item/get-by-name-for-prescription', 'post', '/api/v1/ris/test-item/get-by-name-for-prescription', 'Radiology'),
+('post_/api/v1/ris/test-item/get-test', 'post', '/api/v1/ris/test-item/get-test', 'Radiology'),
+('get_/api/v1/ris/test-item/get-test', 'get', '/api/v1/ris/test-item/get-test', 'Radiology'),
+('post_/api/v1/ris/test-item/get-by-department-for-billing', 'post', '/api/v1/ris/test-item/get-by-department-for-billing', 'Radiology'),
+('post_/api/v1/ris/test-item/search', 'post', '/api/v1/ris/test-item/search', 'Radiology'),
+
+('post_/api/v1/ris/test-reporting/get-patient-test', 'post', '/api/v1/ris/test-reporting/get-patient-test', 'Radiology'),
+('get_/api/v1/ris/test-reporting/get-patient-test', 'get', '/api/v1/ris/test-reporting/get-patient-test', 'Radiology'),
+('put_/api/v1/ris/test-reporting/image-recapture', 'put', '/api/v1/ris/test-reporting/image-recapture', 'Radiology'),
+('post_/api/v1/ris/test-reporting/save-test-report', 'post', '/api/v1/ris/test-reporting/save-test-report', 'Radiology');
