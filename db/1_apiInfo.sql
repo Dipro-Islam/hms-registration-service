@@ -358,7 +358,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/pharmacy/stock-reconciliation', 'post', '/api/v1/pharmacy/stock-reconciliation', 'Pharmacy'),
 ('put_/api/v1/pharmacy/stock-reconciliation/submit', 'put', '/api/v1/pharmacy/stock-reconciliation/submit', 'Pharmacy'),
 ('post_/api/v1/pharmacy/stock-reconciliation/search', 'post', '/api/v1/pharmacy/stock-reconciliation/search', 'Pharmacy'),
-('get_/api/v1/pharmacy/stock-reconciliation/reconciliation-detail/reconciliation-id', 'get', '/api/v1/pharmacy/stock-reconciliation/reconciliation-detail/reconciliation-id', 'Pharmacy'),
+('get_/api/v1/pharmacy/stock-reconciliation-detail/reconciliation-id', 'get', '/api/v1/pharmacy/stock-reconciliation-detail/reconciliation-id', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/store', 'post', '/api/v1/pharmacy/store', 'Pharmacy'),
 ('put_/api/v1/pharmacy/store', 'put', '/api/v1/pharmacy/store', 'Pharmacy'),
