@@ -25,6 +25,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import javax.persistence.EntityManager;
 import java.time.LocalDateTime;
@@ -44,6 +45,7 @@ public class EmployeeService {
   private final EntityManager entityManager;
   private final EntityValidationService entityValidationService;
   private final LookupDetailService lookupDetailService;
+  private final PasswordEncoder passwordEncoder;
 
   public EmployeeDto saveEmployee(EmployeeWithPasswordDto employeeWithPasswordDto) {
     var employee = new Employee();
@@ -66,6 +68,7 @@ public class EmployeeService {
       employee.setSpecialityList(lookupDetailService
           .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
     }
+    employee.setPassword(passwordEncoder.encode(employee.getPassword()));
     employeeRepository.save(employee);
     BeanUtils.copyProperties(employee, employeeWithPasswordDto);
     return employeeWithPasswordDto;

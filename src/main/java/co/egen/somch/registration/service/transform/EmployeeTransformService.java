@@ -11,6 +11,7 @@ public class EmployeeTransformService {
     if(Objects.isNull(employee)){ return null; }
     return new EmployeeDto()
       .setId(employee.getId())
+      .setUsername(employee.getUsername())
       .setEmployeeNcId(employee.getEmployeeNcId())
       .setSalutation(employee.getSalutation())
       .setFullName(employee.getFullName())

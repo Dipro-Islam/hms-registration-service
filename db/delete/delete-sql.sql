@@ -15,10 +15,11 @@ DELETE FROM reg_api_info;
 DELETE FROM reg_patient_account;
 DELETE FROM reg_employee_resource_wise_access;
 
-
-
-
 DELETE FROM reg_price_setup;
 DELETE FROM reg_employee_role;
 DELETE FROM reg_appointment_queue_display_room;
 DELETE FROM reg_doctor_room_log;
+
+delete from reg_role_api_info where id <> '';
+delete from reg_api_info where id <> '';
+
