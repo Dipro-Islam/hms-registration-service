@@ -340,6 +340,8 @@ public class PatientAccountService {
     patientAccount.setOtpExpireTime(otpExpire);
     patientAccount.setOtpVerified(false);
     patientAccount.setRegistrationTypeEnumKey(registrationTypeEnumKey);
+    patientAccount.setCreatedBy("anonymous");
+
     patientAccountRepository.save(patientAccount);
     smsService.sendSms(mobile, otp, otpExpire.getMinute() - now.getMinute());
   }
