@@ -22,7 +22,6 @@ public class PermissionServiceImpl implements PermissionService {
       new ApiInfoDto("post","/api/v1/registration/patient-account/verify-otp"),
       new ApiInfoDto("post","/api/v1/registration/patient-account")
     );
-
     return permitAllApiInfoDtoList;
   }
 
