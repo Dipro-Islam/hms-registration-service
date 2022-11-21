@@ -85,7 +85,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/opd/ticket', 'post', '/api/v1/opd/ticket', 'OPD'),
 ('put_/api/v1/opd/ticket', 'put', '/api/v1/opd/ticket', 'OPD'),
 ('post_/api/v1/opd/ticket/search', 'post', '/api/v1/opd/ticket/search', 'OPD'),
-('post_/api/v1/opd/ticket/patient/search', 'post', '/api/v1/opd/ticket/search', 'OPD'),
+('post_/api/v1/opd/ticket/patient/search', 'post', '/api/v1/opd/ticket/patient/search', 'OPD'),
 ('post_/api/v1/opd/ticket/download-registration-ticket', 'post', '/api/v1/opd/ticket/download-registration-ticket', 'OPD')
 ;
 

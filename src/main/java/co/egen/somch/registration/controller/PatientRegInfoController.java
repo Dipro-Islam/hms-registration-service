@@ -143,7 +143,8 @@ public class PatientRegInfoController {
   }
 
   @PostMapping("/patient/search")
-  public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationForPatient(PatientRegistrationSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationForPatient(
+    @RequestBody PatientRegistrationSearchDto searchDto) {
     try {
         return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoForPatient(searchDto));
     } catch (Exception e) {
