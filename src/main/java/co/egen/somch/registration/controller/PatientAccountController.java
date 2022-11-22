@@ -127,21 +127,6 @@ public class PatientAccountController {
         }
     }
 
-    @PostMapping("/update-password")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(
-      @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
-        try {
-            return responseFactory.updateResponse("update password successful", patientAccountService
-                .updatePassword(patientAccountRequestDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in update password {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
 
     @GetMapping("/search-patient-reg-info")
     public ResponseEntity<ApiResponse<PatientAccountDto>> getPatientRegInfoByCurrentPatientAccount(
@@ -160,12 +145,12 @@ public class PatientAccountController {
         }
     }
 
-    @PostMapping("/reset-password")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> resetPassword(
+    @PostMapping("/forget-password-update")
+    public ResponseEntity<ApiResponse<PatientAccountDto>> forgetPasswordUpdate(
       @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         try {
             return responseFactory.updateResponse("reset password successful", patientAccountService
-                .resetPassword(patientAccountRequestDto));
+                .forgetPasswordUpdate(patientAccountRequestDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
@@ -175,4 +160,21 @@ public class PatientAccountController {
             return responseFactory.errorResponse("Error");
         }
     }
+
+    @PostMapping("/update-password")
+    public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(
+      @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
+        try {
+            return responseFactory.updateResponse("update password successful", patientAccountService
+              .updatePassword(patientAccountRequestDto));
+        } catch (NotFoundException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in update password {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
 }

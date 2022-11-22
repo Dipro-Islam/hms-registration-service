@@ -30,7 +30,8 @@ public class PermissionServiceImpl implements PermissionService {
       new ApiInfoDto("post","/api/v1/registration/patient-account/is-exist"),
       new ApiInfoDto("post","/api/v1/registration/patient-account/send-otp"),
       new ApiInfoDto("post","/api/v1/registration/patient-account/verify-otp"),
-      new ApiInfoDto("post","/api/v1/registration/patient-account")
+      new ApiInfoDto("post","/api/v1/registration/patient-account"),
+      new ApiInfoDto("post","/api/v1/registration/patient-account/forget-password-update")
     );
     return permitAllApiInfoDtoList;
   }

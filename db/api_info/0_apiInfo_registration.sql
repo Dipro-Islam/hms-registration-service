@@ -80,9 +80,9 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/registration/patient-account/is-exist', 'post', '/api/v1/registration/patient-account/is-exist', 'Registration'),
 ('post_/api/v1/registration/patient-account/send-otp', 'post', '/api/v1/registration/patient-account/send-otp', 'Registration'),
 ('post_/api/v1/registration/patient-account/verify-otp', 'post', '/api/v1/registration/patient-account/verify-otp', 'Registration'),
-('post_/api/v1/registration/patient-account/update-password', 'post', '/api/v1/registration/patient-account/update-password', 'Registration'),
 ('get_/api/v1/registration/patient-account/search-patient-reg-info', 'get', '/api/v1/registration/patient-account/search-patient-reg-info', 'Registration'),
-('post_/api/v1/registration/patient-account/reset-password', 'post', '/api/v1/registration/patient-account/reset-password', 'Registration'),
+('post_/api/v1/registration/patient-account/forget-password-update', 'post', '/api/v1/registration/patient-account/forget-password-update', 'Registration'),
+('post_/api/v1/registration/patient-account/update-password', 'post', '/api/v1/registration/patient-account/update-password', 'Registration'),
 
 ('delete_/api/v1/registration/patient-reg-doc', 'delete', '/api/v1/registration/patient-reg-doc', 'Registration'),
 

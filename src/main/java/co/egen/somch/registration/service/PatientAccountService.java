@@ -158,21 +158,7 @@ public class PatientAccountService {
     return false;
   }
 
-  @Transactional
-  public PatientAccountDto updatePassword(PatientAccountRequestDto patientAccountRequestDto) {
-    PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
-    validateMobileNumber(patientAccountDto);
-    PatientAccount patientAccount = getCompletePatientAccountBySearchParam(patientAccountDto);
-    if (Objects.nonNull(patientAccount) && passwordEncoder.matches(patientAccountRequestDto.getPassword(), patientAccount.getPassword())) {
-      String encodedPassword = passwordEncoder.encode(patientAccountRequestDto.getNewPassword());
-      patientAccount.setPassword(encodedPassword);
-      PatientAccount savedPatientAccount = patientAccountRepository.save(patientAccount);
-      PatientAccountDto responsePatientAccountDto = mapPatientDto(savedPatientAccount, new PatientAccountDto());
-      addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
-      return responsePatientAccountDto;
-    }
-    throw new NotFoundException("data not found");
-  }
+
 
   public PatientAccountDto getPatientAccountById(String id) {
     PatientAccountDto patientAccountDto = new PatientAccountDto();
@@ -205,27 +191,7 @@ public class PatientAccountService {
     throw new NotFoundException("data not found");
   }
 
-  public PatientAccountDto resetPassword(PatientAccountRequestDto patientAccountRequestDto) {
-    PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
-    validateMobileNumber(patientAccountDto);
-    Predicate predicate = patientAccountWithMobileAndOTPPredicateSearch(patientAccountDto);
-    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
-    final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
-    PatientAccount patientAccount = query.from(qPatientAccount)
-        .where(qPatientAccount.otpExpireTime.after(LocalDateTime.now())
-            .and(qPatientAccount.otpVerified.eq(true))
-            .and(predicate))
-        .fetchFirst();
-    if (Objects.nonNull(patientAccount)) {
-      String encodedPassword = passwordEncoder.encode(patientAccountRequestDto.getNewPassword());
-      patientAccount.setPassword(encodedPassword);
-      PatientAccount savedPatientAccount = patientAccountRepository.save(patientAccount);
-      PatientAccountDto responsePatientAccountDto = mapPatientDto(savedPatientAccount, new PatientAccountDto());
-      addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
-      return responsePatientAccountDto;
-    }
-    throw new NotFoundException("Please verify OTP or OTP is already expired");
-  }
+
 
   private PatientAccountDto preparePatientAccountDto(PatientAccount savedPatientAccount, PatientRegInfoDto savedPatientRegInfoDto) {
     PatientAccountDto responsePatientAccountDto = mapPatientDto(savedPatientAccount, new PatientAccountDto());
@@ -378,4 +344,44 @@ public class PatientAccountService {
         .map(patientRegInfo -> patientRegInfo.getId()).collect(Collectors.toList());
     responsePatientAccountDto.setPatientRegInfoId(patientIds);
   }
+
+
+  public PatientAccountDto forgetPasswordUpdate(PatientAccountRequestDto patientAccountRequestDto) {
+    PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
+    validateMobileNumber(patientAccountDto);
+    Predicate predicate = patientAccountWithMobileAndOTPPredicateSearch(patientAccountDto);
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
+    PatientAccount patientAccount = query.from(qPatientAccount)
+      .where(qPatientAccount.otpExpireTime.after(LocalDateTime.now())
+        .and(qPatientAccount.otpVerified.eq(true))
+        .and(predicate))
+      .fetchFirst();
+    if (Objects.nonNull(patientAccount)) {
+      String encodedPassword = passwordEncoder.encode(patientAccountRequestDto.getNewPassword());
+      patientAccount.setPassword(encodedPassword);
+      PatientAccount savedPatientAccount = patientAccountRepository.save(patientAccount);
+      PatientAccountDto responsePatientAccountDto = mapPatientDto(savedPatientAccount, new PatientAccountDto());
+      addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
+      return responsePatientAccountDto;
+    }
+    throw new NotFoundException("Please verify OTP or OTP is already expired");
+  }
+
+  @Transactional
+  public PatientAccountDto updatePassword(PatientAccountRequestDto patientAccountRequestDto) {
+    PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
+    validateMobileNumber(patientAccountDto);
+    PatientAccount patientAccount = getCompletePatientAccountBySearchParam(patientAccountDto);
+    if (Objects.nonNull(patientAccount) && passwordEncoder.matches(patientAccountRequestDto.getPassword(), patientAccount.getPassword())) {
+      String encodedPassword = passwordEncoder.encode(patientAccountRequestDto.getNewPassword());
+      patientAccount.setPassword(encodedPassword);
+      PatientAccount savedPatientAccount = patientAccountRepository.save(patientAccount);
+      PatientAccountDto responsePatientAccountDto = mapPatientDto(savedPatientAccount, new PatientAccountDto());
+      addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
+      return responsePatientAccountDto;
+    }
+    throw new NotFoundException("data not found");
+  }
+
 }
