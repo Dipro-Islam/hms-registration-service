@@ -164,17 +164,10 @@ public class PatientAccountController {
     @PostMapping("/update-password")
     public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(
       @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
-        try {
+
             return responseFactory.updateResponse("update password successful", patientAccountService
               .updatePassword(patientAccountRequestDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in update password {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+
     }
 
 }
