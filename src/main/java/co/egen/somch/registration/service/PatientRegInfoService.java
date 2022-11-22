@@ -147,6 +147,47 @@ public class PatientRegInfoService {
     return t3;
   }
 
+  @Transactional
+  public PatientRegInfoDto updateRegistrationByPatient(PatientRegInfoDto patientRegInfoDto) {
+
+    //todo: need to throw the proper exception instead of NotFoundException
+    if(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey() == PatientRelationTypeEnum.SELF
+      && checkSelfPatientRelationTypeExist(patientRegInfoDto)){
+        throw new NotFoundException("Can not have more than one self");
+    }
+
+    PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegInfoDto.getId());
+    PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
+    newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
+    newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
+    newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
+    PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
+
+    this.deletePatientRegDocThoseAreNotInDtoList(patientRegInfoDto.getId(), patientRegInfoDto.getPatientRegDocDtoList());
+
+    List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
+    if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {
+      for (PatientRegDocDto patientRegDocDto : patientRegInfoDto.getPatientRegDocDtoList()) {
+        PatientRegDoc patientRegDoc = PatientRegDocTransformService.mapPatientRegDoc(new PatientRegDoc(), patientRegDocDto);
+        patientRegDoc.setPatientRegInfo(updatedPatientRegInfo);
+        //PatientRegDoc updatedPatientRegDoc;
+        if (patientRegDoc.getId().contains("Temp-")) {
+          patientRegDoc.setId(null);
+          PatientRegDoc updatedPatientRegDoc = patientRegDocRepository.save(patientRegDoc);
+          PatientRegDocDto patientRegDocDto1 = PatientRegDocTransformService
+              .mapPatientRegDocDto(updatedPatientRegDoc, new PatientRegDocDto());
+          patientRegDocDtoList.add(patientRegDocDto1);
+        } else {
+          patientRegDocDtoList.add(patientRegDocDto);
+        }
+      }
+    }
+
+    var t3 = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+    t3.setPatientRegDocDtoList(patientRegDocDtoList);
+    return t3;
+  }
+
   private boolean checkSelfPatientRelationTypeExist(PatientRegInfoDto patientRegInfoDto) {
 
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
