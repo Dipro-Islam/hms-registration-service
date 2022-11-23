@@ -1,0 +1,60 @@
+
+    INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
+    ('post_/api/v1/billing/lookup-detail/byEnumKeyList', 'post', '/api/v1/billing/lookup-detail/byEnumKeyList', 'Billing'),
+
+    ('post_/api/v1/billing/privilege-patient-type', 'post', '/api/v1/billing/privilege-patient-type', 'Billing'),
+    ('put_/api/v1/billing/privilege-patient-type', 'put', '/api/v1/billing/privilege-patient-type', 'Billing'),
+    ('post_/api/v1/billing/privilege-patient-type/search', 'post', '/api/v1/billing/privilege-patient-type/search', 'Billing'),
+
+    ('post_/api/v1/billing/department-discount', 'post', '/api/v1/billing/department-discount', 'Billing'),
+    ('put_/api/v1/billing/department-discount', 'put', '/api/v1/billing/department-discount', 'Billing'),
+    ('delete_/api/v1/billing/department-discount', 'delete', '/api/v1/billing/department-discount', 'Billing'),
+    ('get_/api/v1/billing/department-discount', 'get', '/api/v1/billing/department-discount', 'Billing'),
+    ('post_/api/v1/billing/department-discount/search', 'post', '/api/v1/billing/department-discount/search', 'Billing'),
+
+    ('post_/api/v1/billing/discount-authority', 'post', '/api/v1/billing/discount-authority', 'Billing'),
+    ('put_/api/v1/billing/discount-authority', 'put', '/api/v1/billing/discount-authority', 'Billing'),
+    ('delete_/api/v1/billing/discount-authority', 'delete', '/api/v1/billing/discount-authority', 'Billing'),
+    ('get_/api/v1/billing/discount-authority', 'get', '/api/v1/billing/discount-authority', 'Billing'),
+    ('post_/api/v1/billing/discount-authority/search', 'post', '/api/v1/billing/discount-authority/search', 'Billing'),
+    ('post_/api/v1/billing/discount-authority/search-list', 'post', '/api/v1/billing/discount-authority/search-list', 'Billing'),
+
+    ('get_/api/v1/billing/discount-type', 'get', '/api/v1/billing/discount-type', 'Billing'),
+
+    ('post_/api/v1/billing/investigation-discount', 'post', '/api/v1/billing/investigation-discount', 'Billing'),
+    ('put_/api/v1/billing/investigation-discount', 'put', '/api/v1/billing/investigation-discount', 'Billing'),
+    ('delete_/api/v1/billing/investigation-discount', 'delete', '/api/v1/billing/investigation-discount', 'Billing'),
+    ('get/api/v1/billing/investigation-discount', 'get', '/api/v1/billing/investigation-discount', 'Billing'),
+    ('post_/api/v1/billing/investigation-discount/search', 'post', '/api/v1/billing/investigation-discount/search', 'Billing'),
+
+    ('post_/api/v1/billing/invoice', 'post', '/api/v1/billing/invoice', 'Billing'),
+    ('post_/api/v1/billing/invoice/invoice-for-ticket', 'post', '/api/v1/billing/invoice/invoice-for-ticket', 'Billing'),
+    ('get_/api/v1/billing/invoice', 'get', '/api/v1/billing/invoice', 'Billing'),
+    ('get_/api/v1/billing/invoice/with-free-refund', 'get', '/api/v1/billing/invoice/with-free-refund', 'Billing'),
+    ('post_/api/v1/billing/invoice/search', 'post', '/api/v1/billing/invoice/search', 'Billing'),
+    ('post_/api/v1/billing/invoice/search/draft', 'post', '/api/v1/billing/invoice/search/draft', 'Billing'),
+
+    ('post_/api/v1/billing/invoice-detail/cancel-and-refund-items', 'post', '/api/v1/billing/invoice-detail/cancel-and-refund-items', 'Billing'),
+    ('post_/api/v1/billing/invoice-detail/approve-draft-items', 'post', '/api/v1/billing/invoice-detail/approve-draft-items', 'Billing'),
+    ('post_/api/v1/billing/invoice-detail/mark-performed-items', 'post', '/api/v1/billing/invoice-detail/mark-performed-items', 'Billing'),
+    ('post_/api/v1/billing/invoice-detail/search/billed/items', 'post', '/api/v1/billing/invoice-detail/search/billed/items', 'Billing'),
+
+    ('post_/api/v1/billing/invoice-file/upload-cancel-refund-item-file', 'post', '/api/v1/billing/invoice-file/upload-cancel-refund-item-file', 'Billing'),
+    ('post_/api/v1/billing/invoice-file/upload-free-item-file', 'post', '/api/v1/billing/invoice-file/upload-free-item-file', 'Billing'),
+
+    ('post_/api/v1/billing/invoice-free-refund/free-refund-items', 'post', '/api/v1/billing/invoice-free-refund/free-refund-items', 'Billing'),
+
+    ('get_/api/v1/billing/invoice-report/print-invoice', 'get', '/api/v1/billing/invoice-report/print-invoice', 'Billing'),
+    ('post_/api/v1/billing/invoice-report/search', 'post', '/api/v1/billing/invoice-report/search', 'Billing'),
+
+    ('post_/api/v1/billing/laboratory-support/billing/test-item/by-name', 'post', '/api/v1/billing/laboratory-support/billing/test-item/by-name', 'Billing'),
+    ('post_/api/v1/billing/laboratory-support/billing/test-item/by-id-list', 'post', '/api/v1/billing/laboratory-support/billing/test-item/by-id-list', 'Billing'),
+
+    ('get_/api/v1/billing/opd-support/prescription-current-investigation-list', 'get', '/api/v1/billing/opd-support/prescription-current-investigation-list', 'Billing'),
+
+    ('post_/api/v1/billing/radiology-support/billing/test-item/by-name', 'post', '/api/v1/billing/radiology-support/billing/test-item/by-name', 'Billing'),
+    ('post_/api/v1/billing/radiology-support/billing/test-item/by-id-list', 'post', '/api/v1/billing/radiology-support/billing/test-item/by-id-list', 'Billing'),
+
+    ('get_/api/v1/billing/registration-support/patient-reg-info/search', 'get', '/api/v1/billing/registration-support/patient-reg-info/search', 'Billing');
+
+

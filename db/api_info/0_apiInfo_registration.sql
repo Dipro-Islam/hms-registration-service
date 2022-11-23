@@ -48,7 +48,6 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/registration/employee-resource-wise-access/authority-transfer-update', 'post', '/api/v1/registration/employee-resource-wise-access/authority-transfer-update', 'Registration'),
 ('get_/api/v1/registration/employee-resource-wise-access/id', 'get', '/api/v1/registration/employee-resource-wise-access/id', 'Registration'),
 
-
 ('post_/api/v1/registration/employee-role', 'post', '/api/v1/registration/employee-role', 'Registration'),
 ('post_/api/v1/registration/employee-role/saveEmployeeWithSystemAdminRole', 'post', '/api/v1/registration/employee-role/saveEmployeeWithSystemAdminRole', 'Registration'),
 ('delete_/api/v1/registration/employee-role', 'delete', '/api/v1/registration/employee-role', 'Registration'),
