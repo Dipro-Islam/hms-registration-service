@@ -21,10 +21,10 @@ spring:
       maximum-pool-size: 100
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://119.148.6.90:9041/somch_registration_stage
-    name: somch_registration_stage
-    username: somch_stage_user
-    password: somch_stage_user
+    url: jdbc:postgresql://119.148.6.90:9041/somch_registration_dev
+    name: somch_registration_dev
+    username: somch_dev_user
+    password: somch_dev_user
   cloud:
     config:
       uri: http://119.148.6.90:9014
