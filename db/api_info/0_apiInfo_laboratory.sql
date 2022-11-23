@@ -11,7 +11,6 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('put_/api/v1/lis/analyzer-attribute', 'put', '/api/v1/lis/analyzer-attribute', 'Laboratory'),
 ('delete_/api/v1/lis/analyzer-attribute', 'delete', '/api/v1/lis/analyzer-attribute', 'Laboratory'),
 ('get_/api/v1/lis/analyzer-attribute', 'get', '/api/v1/lis/analyzer-attribute', 'Laboratory'),
-('get_/api/v1/lis/analyzer-attribute', 'get', '/api/v1/lis/analyzer-attribute', 'Laboratory'),
 ('get_/api/v1/lis/analyzer-attribute/find-by-analyzer', 'get', '/api/v1/lis/analyzer-attribute/find-by-analyzer', 'Laboratory'),
 ('post_/api/v1/lis/analyzer-attribute/search', 'post', '/api/v1/lis/analyzer-attribute/search', 'Laboratory'),
 ('get_/api/v1/lis/analyzer-attribute/all', 'get', '/api/v1/lis/analyzer-attribute/all', 'Laboratory'),
@@ -76,7 +75,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('get_/api/v1/lis/report-entry/get-report-detail', 'get', '/api/v1/lis/report-entry/get-report-detail', 'Laboratory'),
 ('put_/api/v1/lis/report-entry/save-report-detail', 'put', '/api/v1/lis/report-entry/save-report-detail', 'Laboratory'),
 
-('get_/api/v1/lis/report-print/get', 'get', '/api/v1/lis/report-print/get', 'Laboratory'),
+('get_/api/v1/lis/report-print/print', 'get', '/api/v1/lis/report-print/print', 'Laboratory'),
 
 ('get_/api/v1/lis/report-template/get-test-department', 'get', '/api/v1/lis/report-template/get-test-department', 'Laboratory'),
 ('get_/api/v1/lis/report-template/get-test', 'get', '/api/v1/lis/report-template/get-test', 'Laboratory'),

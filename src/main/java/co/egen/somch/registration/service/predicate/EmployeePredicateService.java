@@ -82,7 +82,7 @@ public class EmployeePredicateService {
       builder.and(orBuilder);
     }
 
-    if ((!Objects.isNull(searchDto.getSystemAdminFlag())) && searchDto.getSystemAdminFlag().equals(true)) {
+    if (!Objects.isNull(searchDto.getSystemAdminFlag())) {
       builder.and(qEmployee.systemAdminFlag.eq(searchDto.getSystemAdminFlag()));
     }
     return builder;
