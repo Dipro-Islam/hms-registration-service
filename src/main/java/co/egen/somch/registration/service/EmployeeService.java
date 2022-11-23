@@ -77,6 +77,7 @@ public class EmployeeService {
 
   public EmployeeDto updateEmployee(String id, EmployeeWithPasswordDto employeeWithPasswordDto) {
 
+    //todo: password update policy need to be fixed
     Employee employee = entityValidationService.validateEmployee(id);
 
     if (isUsernameExists(employeeWithPasswordDto) && !employee.getUsername().equals(employeeWithPasswordDto.getUsername())) {
@@ -94,14 +95,16 @@ public class EmployeeService {
       if (!isValidPassword(employeeWithPasswordDto.getPassword())) {
         throw new IllegalArgumentException("Password policy violation error !!!");
       }
-      employee.setPassword(employeeWithPasswordDto.getPassword());
     }
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
       employee.setSpecialityList(lookupDetailService
           .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
     }
-    employee.setPassword(passwordEncoder.encode(employee.getPassword()));
+    if(Objects.nonNull(employeeWithPasswordDto.getPassword())
+        && Objects.nonNull(employeeWithPasswordDto.getConfirmPassword())) {
+      employee.setPassword(passwordEncoder.encode(employeeWithPasswordDto.getPassword()));
+    }
     employeeRepository.save(employee);
 
     BeanUtils.copyProperties(employee, employeeWithPasswordDto);
