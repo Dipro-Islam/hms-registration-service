@@ -101,6 +101,7 @@ public class EmployeeService {
       employee.setSpecialityList(lookupDetailService
           .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
     }
+    employee.setPassword(passwordEncoder.encode(employee.getPassword()));
     employeeRepository.save(employee);
 
     BeanUtils.copyProperties(employee, employeeWithPasswordDto);
