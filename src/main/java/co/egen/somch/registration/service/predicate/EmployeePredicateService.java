@@ -9,6 +9,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 public class EmployeePredicateService {
 
@@ -79,6 +80,10 @@ public class EmployeePredicateService {
       orBuilder.or(qEmployee.employeeTypeEnumKey.stringValue().containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.employeeNcId.containsIgnoreCase(searchTerm));
       builder.and(orBuilder);
+    }
+
+    if ((!Objects.isNull(searchDto.getSystemAdminFlag())) && searchDto.getSystemAdminFlag().equals(true)) {
+      builder.and(qEmployee.systemAdminFlag.eq(searchDto.getSystemAdminFlag()));
     }
     return builder;
   }

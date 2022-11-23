@@ -22,6 +22,7 @@ public class EmployeeSearchDto {
     private String contactNumber;
     private List<String> employeeNcIdList;
     private String searchTerm;
+    private Boolean systemAdminFlag;
     private String usernameFullNameEmployeeNcIdAutoSearch;
     private Integer page;
     private Integer size = 10;
