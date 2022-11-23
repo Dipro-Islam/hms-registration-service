@@ -50,7 +50,7 @@ public class EntityValidationService {
 
   public Employee validateEmployeeByEmail(String email) {
     Objects.requireNonNull(email);
-    return employeeRepository.findByEmail(email)
+    return employeeRepository.findByEmailOfficial(email)
             .orElseThrow(() -> new NotFoundException(
                     String.format("Employee not found with email [%s]", email)));
   }

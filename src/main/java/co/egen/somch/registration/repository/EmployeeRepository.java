@@ -16,9 +16,9 @@ public interface EmployeeRepository extends JpaRepository<Employee, String> {
     Optional<Employee> findByUsername(String username);
     Optional<Employee> findByEmployeeNcId(String employeeNcId);
 
-    Optional<Employee> findByEmail(String email);
+    Optional<Employee> findByEmailOfficial(String email);
 
-    Optional<Employee> findByEmailAndForgetPasswordCode(String email, String forgetPasswordCode);
+    Optional<Employee> findByEmailOfficialAndForgetPasswordCode(String email, String forgetPasswordCode);
 
     List<Employee> findAllByIdInAndEnabledTrue(List<String> ids);
 

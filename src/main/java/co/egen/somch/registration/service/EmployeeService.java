@@ -27,6 +27,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
 import javax.persistence.EntityManager;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -57,11 +58,11 @@ public class EmployeeService {
       throw new IllegalArgumentException(String.format("Employee NC ID already exist!"));
     }
     // password has to be minimum 1 character upper , minimum 1 character lower and minimum 6 digit
-    if (!isValidPassword(employeeWithPasswordDto.getUserPassword())) {
+    if (!isValidPassword(employeeWithPasswordDto.getPassword())) {
       throw new IllegalArgumentException("Password policy violation error !!!");
     }
     BeanUtils.copyProperties(employeeWithPasswordDto, employee);
-    employee.setPassword(employeeWithPasswordDto.getUserPassword());
+    employee.setPassword(employeeWithPasswordDto.getPassword());
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
 
     if (Objects.nonNull(employeeWithPasswordDto.getSpecialityList())) {
@@ -87,13 +88,13 @@ public class EmployeeService {
 
     BeanUtils.copyProperties(employeeWithPasswordDto, employee);
 
-    if (StringUtils.isNotEmpty(employeeWithPasswordDto.getUserPassword())
+    if (StringUtils.isNotEmpty(employeeWithPasswordDto.getPassword())
         && StringUtils.isNotEmpty(employeeWithPasswordDto.getConfirmPassword())) {
       // password has to be minimum 1 character upper , minimum 1 character lower and minimum 6 digit
-      if (!isValidPassword(employeeWithPasswordDto.getUserPassword())) {
+      if (!isValidPassword(employeeWithPasswordDto.getPassword())) {
         throw new IllegalArgumentException("Password policy violation error !!!");
       }
-      employee.setPassword(employeeWithPasswordDto.getUserPassword());
+      employee.setPassword(employeeWithPasswordDto.getPassword());
     }
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
@@ -208,7 +209,7 @@ public class EmployeeService {
   public boolean codeVerify(VerifyForgetPasswordRequest request) {
     var email = request.getEmail();
     var code = request.getCode();
-    employeeRepository.findByEmailAndForgetPasswordCode(email, code)
+    employeeRepository.findByEmailOfficialAndForgetPasswordCode(email, code)
         .orElseThrow(() -> new NotFoundException(String
             .format("Employee not found with email [%s] and code [%s]", email, code)));
     return Boolean.TRUE;
@@ -216,7 +217,7 @@ public class EmployeeService {
 
   public String getRandomString(String email) {
     var passwordCode = RandomStringUtils.random(6, Boolean.FALSE, Boolean.TRUE);
-    if (employeeRepository.findByEmailAndForgetPasswordCode(email, passwordCode)
+    if (employeeRepository.findByEmailOfficialAndForgetPasswordCode(email, passwordCode)
         .isPresent()) {
       getRandomString(email);
     }

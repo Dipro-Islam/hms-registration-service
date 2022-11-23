@@ -70,7 +70,7 @@ public class EmployeePredicateService {
       orBuilder.or(qEmployee.motherName.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.employeeNcId.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.contactNumber.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.email.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.emailOfficial.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.jobTitleName.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.jobTypeName.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.bloodGroup.containsIgnoreCase(searchTerm));

@@ -35,13 +35,18 @@ public class Employee extends Auditable {
 
   @Column(name = "password")
   private String password;
-  
-  @Column(name = "email")
-  private String email;
-  
+
+  @Column(name = "email_personal")
+  private String emailPersonal;
+
+  @Column(name = "email_official")
+  private String emailOfficial;
+
+  private Boolean systemAdminFlag = false;
+
   @Column(name = "designation")
   private String designation;
-  
+
   @Column(name = "salutation")
   private String salutation;
   
@@ -126,11 +131,7 @@ public class Employee extends Auditable {
   @Column(name = "employee_type_enum_value", length = 50)
   private String employeeTypeEnumValue;
   
-  @Column(name = "email_personal")
-  private String emailPersonal;
-  
-  @Column(name = "email_official")
-  private String emailOfficial;
+
   
   @Column(name = "card_no")
   private String cardNo;
