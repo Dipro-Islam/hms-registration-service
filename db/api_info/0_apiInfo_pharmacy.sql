@@ -1,5 +1,6 @@
 INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/pharmacy/company', 'post', '/api/v1/pharmacy/company', 'Pharmacy'),
+('put_/api/v1/pharmacy/company', 'put', '/api/v1/pharmacy/company', 'Pharmacy'),
 ('post_/api/v1/pharmacy/company/search', 'post', '/api/v1/pharmacy/company/search', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/demand/save-demand', 'post', '/api/v1/pharmacy/demand/save-demand', 'Pharmacy'),
@@ -21,14 +22,14 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('delete_/api/v1/pharmacy/department-store/id', 'delete', '/api/v1/pharmacy/department-store/id', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/fiscal-year', 'post', '/api/v1/pharmacy/fiscal-year', 'Pharmacy'),
-('post_/api/v1/pharmacy/fiscal-year/search', 'post', '/api/v1/pharmacy/fiscal-year/search', 'Pharmacy'),
-('get_/api/v1/pharmacy/fiscal-year/current-fiscal-year', 'get', '/api/v1/pharmacy/fiscal-year/current-fiscal-year', 'Pharmacy'),
-('post_/api/v1/pharmacy/fiscal-year/current-year', 'post', '/api/v1/pharmacy/fiscal-year/current-year', 'Pharmacy'),
 ('put_/api/v1/pharmacy/fiscal-year', 'put', '/api/v1/pharmacy/fiscal-year', 'Pharmacy'),
 ('delete_/api/v1/pharmacy/fiscal-year/id', 'delete', '/api/v1/pharmacy/fiscal-year/id', 'Pharmacy'),
+('get_/api/v1/pharmacy/fiscal-year/current-fiscal-year', 'get', '/api/v1/pharmacy/fiscal-year/current-fiscal-year', 'Pharmacy'),
+('post_/api/v1/pharmacy/fiscal-year/current-year', 'post', '/api/v1/pharmacy/fiscal-year/current-year', 'Pharmacy'),
+('post_/api/v1/pharmacy/fiscal-year/search', 'post', '/api/v1/pharmacy/fiscal-year/search', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/inventory-item', 'post', '/api/v1/pharmacy/inventory-item', 'Pharmacy'),
-('put_/api/v1/pharmacy/inventory-item/id', 'put', '/api/v1/pharmacy/inventory-item/id', 'Pharmacy'),
+('put_/api/v1/pharmacy/inventory-item', 'put', '/api/v1/pharmacy/inventory-item', 'Pharmacy'),
 ('get_/api/v1/pharmacy/inventory-item/id', 'get', '/api/v1/pharmacy/inventory-item/id', 'Pharmacy'),
 ('delete_/api/v1/pharmacy/inventory-item/id', 'delete', '/api/v1/pharmacy/inventory-item/id', 'Pharmacy'),
 ('post_/api/v1/pharmacy/inventory-item/global-search', 'post', '/api/v1/pharmacy/inventory-item/global-search', 'Pharmacy'),

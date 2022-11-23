@@ -130,5 +130,5 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('get_/api/v1/registration/room', 'get', '/api/v1/registration/room', 'Registration'),
 ('post_/api/v1/registration/room/search', 'post', '/api/v1/registration/room/search', 'Registration'),
 ('post_/api/v1/registration/room/searchWithDepartment', 'post', '/api/v1/registration/room/searchWithDepartment', 'Registration'),
-('post_/api/v1/registration/room/department', 'post', '/api/v1/registration/room/department', 'Registration')
+('get_/api/v1/registration/room/department', 'get', '/api/v1/registration/room/department', 'Registration')
 ;

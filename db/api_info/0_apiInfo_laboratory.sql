@@ -12,7 +12,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('delete_/api/v1/lis/analyzer-attribute', 'delete', '/api/v1/lis/analyzer-attribute', 'Laboratory'),
 ('get_/api/v1/lis/analyzer-attribute', 'get', '/api/v1/lis/analyzer-attribute', 'Laboratory'),
 ('get_/api/v1/lis/analyzer-attribute', 'get', '/api/v1/lis/analyzer-attribute', 'Laboratory'),
-('get_/api/v1/lis/analyzer-attribute/find-by-analyzer/{id}', 'get', '/api/v1/lis/analyzer-attribute/find-by-analyzer/{id}', 'Laboratory'),
+('get_/api/v1/lis/analyzer-attribute/find-by-analyzer', 'get', '/api/v1/lis/analyzer-attribute/find-by-analyzer', 'Laboratory'),
 ('post_/api/v1/lis/analyzer-attribute/search', 'post', '/api/v1/lis/analyzer-attribute/search', 'Laboratory'),
 ('get_/api/v1/lis/analyzer-attribute/all', 'get', '/api/v1/lis/analyzer-attribute/all', 'Laboratory'),
 

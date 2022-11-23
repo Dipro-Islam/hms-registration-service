@@ -342,7 +342,7 @@ public class PatientRegInfoController {
     }
   }
   
-  @GetMapping("/download-id-card-pos/{id}")
+  /*@GetMapping("/download-id-card-pos")
   public ResponseEntity<?> getRegistrationSlip(@RequestParam String id) {
     System.out.println("download-id-card-pos"+id);
     try {
@@ -360,7 +360,7 @@ public class PatientRegInfoController {
       log.error("Error in patient registration {}", e.getMessage());
       return responseFactory.errorResponse();
     }
-  }
+  }*/
   
   @GetMapping("/download-id-card")
   public ResponseEntity<?> getPatientIdCard(@RequestParam String id) {
