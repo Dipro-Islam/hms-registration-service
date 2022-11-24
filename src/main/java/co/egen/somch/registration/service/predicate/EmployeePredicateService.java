@@ -66,19 +66,10 @@ public class EmployeePredicateService {
     if (StringUtils.isNotEmpty(searchDto.getSearchTerm())) {
       BooleanBuilder orBuilder = new BooleanBuilder();
       String searchTerm = searchDto.getSearchTerm();
+      orBuilder.or(qEmployee.employeeNcId.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.username.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.fullName.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.fatherName.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.motherName.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.employeeNcId.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.contactNumber.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.emailOfficial.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.jobTitleName.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.jobTypeName.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.bloodGroup.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.religion.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.maritalStatus.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.employeeTypeEnumKey.stringValue().containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.employeeNcId.containsIgnoreCase(searchTerm));
       builder.and(orBuilder);
     }
 
