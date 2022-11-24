@@ -87,23 +87,23 @@ public class EmployeeService {
       throw new IllegalArgumentException(String.format("Employee NC ID already exist!"));
     }
 
-    BeanUtils.copyProperties(employeeWithPasswordDto, employee);
-
     if (StringUtils.isNotEmpty(employeeWithPasswordDto.getPassword())
         && StringUtils.isNotEmpty(employeeWithPasswordDto.getConfirmPassword())) {
       // password has to be minimum 1 character upper , minimum 1 character lower and minimum 6 digit
       if (!isValidPassword(employeeWithPasswordDto.getPassword())) {
         throw new IllegalArgumentException("Password policy violation error !!!");
       }
+      employeeWithPasswordDto.setPassword(passwordEncoder.encode(employeeWithPasswordDto.getPassword()));
+    } else {
+      employeeWithPasswordDto.setPassword(employee.getPassword());
     }
+
+    BeanUtils.copyProperties(employeeWithPasswordDto, employee);
+
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
       employee.setSpecialityList(lookupDetailService
           .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
-    }
-    if(Objects.nonNull(employeeWithPasswordDto.getPassword())
-        && Objects.nonNull(employeeWithPasswordDto.getConfirmPassword())) {
-      employee.setPassword(passwordEncoder.encode(employeeWithPasswordDto.getPassword()));
     }
     employeeRepository.save(employee);
 
