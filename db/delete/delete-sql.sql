@@ -23,3 +23,7 @@ DELETE FROM reg_doctor_room_log;
 delete from reg_role_api_info where id <> '';
 delete from reg_api_info where id <> '';
 
+delete from reg_patient_reg_doc where id <> 'abc';
+delete from reg_patient_reg_info where id <> 'abc';
+delete from reg_patient_account where id <> 'abc';
+
