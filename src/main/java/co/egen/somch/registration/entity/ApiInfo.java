@@ -10,7 +10,10 @@ import java.util.List;
 
 
 @Entity
-@Table(name = "reg_api_info")
+@Table(name = "reg_api_info",
+  uniqueConstraints = {
+    @UniqueConstraint(name = "uk_reg_api_info", columnNames = {"method", "uri"})
+  })
 @Setter
 @Getter
 @NoArgsConstructor
