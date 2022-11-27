@@ -608,11 +608,11 @@ public class PatientRegInfoService {
   }
 
 
-  public byte[] generatePatientIdCardLedger(String patientRegId) {
+  public byte[] generatePatientIdCardLedger(String patientId) {
     try {
       InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card_ledger_bn.jrxml");
 
-      PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegId);
+      PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientId);
 
       var params = new HashMap<String, Object>();
       byte[] patientImage = fileService.getFile(patientRegInfo.getProfileImageFileId());

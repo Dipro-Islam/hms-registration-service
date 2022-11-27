@@ -381,14 +381,14 @@ public class PatientRegInfoController {
   }
   
   @GetMapping("/download-id-card-laser")
-  public ResponseEntity<?> getPatientIdCardLedger(@RequestParam String id) {
+  public ResponseEntity<?> getPatientIdCardLedger(@RequestParam String patientId) {
     try {
       String fileName = UUID.randomUUID().toString().concat(".pdf");
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_PDF);
       headers.setContentDispositionFormData("filename", fileName);
       return ResponseEntity.status(HttpStatus.OK).headers(headers)
-              .body(patientRegInfoService.generatePatientIdCardLedger(id));
+              .body(patientRegInfoService.generatePatientIdCardLedger(patientId));
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
       return responseFactory.notFound();
