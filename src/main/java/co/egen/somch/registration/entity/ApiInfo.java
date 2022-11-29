@@ -23,8 +23,6 @@ import java.util.List;
 public class ApiInfo {
 
     @Id
-    @GeneratedValue(generator = "uuid")
-    @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
 
     private String method;

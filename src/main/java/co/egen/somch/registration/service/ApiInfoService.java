@@ -30,6 +30,16 @@ public class ApiInfoService {
   private final ApiInfoRepository apiInfoRepository;
 
 
+  public List<ApiInfoDto> saveList(List<ApiInfoDto> apiInfoDtoList) {
+    List<ApiInfo> apiInfoList = apiInfoDtoList.stream()
+      .map(ApiInfoTransformService::toApiInfo)
+      .collect(Collectors.toList());
+    List<ApiInfo> apiInfoListFromDb = this.apiInfoRepository.saveAll(apiInfoList);
+    return apiInfoListFromDb.stream()
+      .map(ApiInfoTransformService::toApiInfoDto)
+      .collect(Collectors.toList());
+  }
+
   public Page<ApiInfoDto> searchApiInfo(ApiInfoSearchDto apiInfoSearchDto) {
 
     final QApiInfo qApiInfo = QApiInfo.apiInfo;
@@ -75,4 +85,6 @@ public class ApiInfoService {
 
     return new PageImpl<>(apiInfoDtoList, pageable, query.fetchCount());
   }
+
+
 }
