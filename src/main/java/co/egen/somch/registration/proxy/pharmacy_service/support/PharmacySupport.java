@@ -1,9 +1,9 @@
 package co.egen.somch.registration.proxy.pharmacy_service.support;
 
 
+import co.egen.somch.common.dto.pharmacy_service.StoreDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.registration.proxy.pharmacy_service.PharmacyAPI;
-import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreDto;
 import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreSearchDto;
 import org.springframework.stereotype.Component;
 

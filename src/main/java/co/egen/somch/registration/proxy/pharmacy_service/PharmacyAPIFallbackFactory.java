@@ -1,12 +1,11 @@
 package co.egen.somch.registration.proxy.pharmacy_service;
 
+import co.egen.somch.common.dto.pharmacy_service.StoreDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreDto;
 import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreSearchDto;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.openfeign.FallbackFactory;
-import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 
