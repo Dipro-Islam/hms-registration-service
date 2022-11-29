@@ -27,3 +27,7 @@ delete from reg_patient_reg_doc where id <> 'abc';
 delete from reg_patient_reg_info where id <> 'abc';
 delete from reg_patient_account where id <> 'abc';
 
+delete from reg_role_api_info where roleid = '009e88d1-5fe9-44aa-9b1c-3a5d5ef9feb4';
+
+
+
