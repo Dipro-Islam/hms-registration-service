@@ -1,9 +1,9 @@
 package co.egen.somch.registration.proxy.pharmacy_service;
 
+import co.egen.somch.common.dto.pharmacy_service.StoreDto;
 import co.egen.somch.common.feign.FeignProxyConfig;
 import co.egen.somch.common.feign.RegistrationMicroServiceUsingFeignApi;
 import co.egen.somch.common.model.ApiResponse;
-import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreDto;
 import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreSearchDto;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.data.domain.Page;

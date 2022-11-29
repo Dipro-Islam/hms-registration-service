@@ -1,6 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.billing_service.DiscountAuthorityDto;
+import co.egen.somch.common.dto.pharmacy_service.StoreDto;
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
@@ -9,7 +10,6 @@ import co.egen.somch.registration.dto.projection.QEmployeeResourceWiseAccessProj
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.proxy.billing_service.dto.DiscountAuthoritySearchDto;
 import co.egen.somch.registration.proxy.billing_service.support.BillingSupport;
-import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreDto;
 import co.egen.somch.registration.proxy.pharmacy_service.dto.StoreSearchDto;
 import co.egen.somch.registration.proxy.pharmacy_service.support.PharmacySupport;
 import co.egen.somch.registration.repository.*;
