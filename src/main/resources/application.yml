@@ -4,8 +4,6 @@ server:
     context-path: /api/v1/registration
   max-http-header-size: 2MB
 
-
-
 spring:
   main:
     allow-bean-definition-overriding: true
