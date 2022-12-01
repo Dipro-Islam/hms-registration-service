@@ -12,3 +12,11 @@ sudo docker compose -f registration-docker-compose.yml --profile dev up -d
 
 ### swagger
 http://localhost:9014/api/v1/registration/swagger-ui/index.html
+
+
+
+mvn spring-boot:run -P local
+
+cd /home/somch/somch_dev/registration-service
+mvn clean 
+mvn spring-boot:run -P local
