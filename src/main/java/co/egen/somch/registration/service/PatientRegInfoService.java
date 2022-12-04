@@ -67,7 +67,6 @@ import static co.egen.somch.registration.service.transform.PatientRegInfoTransfo
 @RequiredArgsConstructor
 public class PatientRegInfoService {
 
-
   private final EntityManager entityManager;
   private final PatientRegInfoRepository patientRegInfoRepository;
   private final PatientRegDocRepository patientRegDocRepository;
@@ -76,7 +75,6 @@ public class PatientRegInfoService {
   private final ReportResourceService reportResourceService;
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
-
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
   @Transactional
@@ -87,9 +85,36 @@ public class PatientRegInfoService {
       patientRegInfoDto.getPatientRegInfoBasicDto().setPatientRegId(this.patientRegIdGenerator());
       patientRegInfoDto.getPatientRegInfoBasicDto().setRegistrationDate(LocalDateTime.now());
       PatientRegInfo patientRegInfo = mapPatientRegInfo(new PatientRegInfo(), patientRegInfoDto);
-
       PatientRegInfo savedPatientRegInfo = patientRegInfoRepository.save(patientRegInfo);
+      List<PatientRegDocDto> patientRegDocDtoList=new ArrayList<>();
+      if(!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())){
+        for(PatientRegDocDto patientRegDocDto:patientRegInfoDto.getPatientRegDocDtoList()){
+          PatientRegDoc patientRegDoc= PatientRegDocTransformService.mapPatientRegDoc(new PatientRegDoc(), patientRegDocDto);
+          patientRegDoc.setPatientRegInfo(savedPatientRegInfo);
+          PatientRegDoc savedPatientRegDoc = patientRegDocRepository.save(patientRegDoc);
+          PatientRegDocDto patientRegDocDto1= PatientRegDocTransformService.mapPatientRegDocDto(savedPatientRegDoc, new PatientRegDocDto());
+          patientRegDocDtoList.add(patientRegDocDto1);
+        }
+      }
+      var t=PatientRegInfoTransformService.mapPatientRegInfoDto(savedPatientRegInfo, new PatientRegInfoDto());
+      t.setPatientRegDocDtoList(patientRegDocDtoList);
+      return t;
+    }
+  }
 
+  @Transactional
+  public PatientRegInfoDto savePatientRegInfoByPatientAccount(PatientRegInfoDto patientRegInfoDto) {
+    //todo distributed lock
+    synchronized (this) {
+      patientRegInfoDto.setEnabled(true);
+      patientRegInfoDto.getPatientRegInfoBasicDto().setPatientRegId(this.patientRegIdGenerator());
+      patientRegInfoDto.getPatientRegInfoBasicDto().setRegistrationDate(LocalDateTime.now());
+      PatientRegInfo patientRegInfo = mapPatientRegInfo(new PatientRegInfo(), patientRegInfoDto);
+      if(Objects.nonNull(currentPatientAccountProvider.getCurrentPatientAccount()) &&
+        Objects.nonNull(currentPatientAccountProvider.getCurrentPatientAccount().getId()) ){
+        patientRegInfo.setPatientAccount(new PatientAccount(currentPatientAccountProvider.getCurrentPatientAccount().getId()));
+      }
+      PatientRegInfo savedPatientRegInfo = patientRegInfoRepository.save(patientRegInfo);
       List<PatientRegDocDto> patientRegDocDtoList=new ArrayList<>();
       if(!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())){
         for(PatientRegDocDto patientRegDocDto:patientRegInfoDto.getPatientRegDocDtoList()){
@@ -108,29 +133,24 @@ public class PatientRegInfoService {
 
   @Transactional
   public PatientRegInfoDto updateRegistration(PatientRegInfoDto patientRegInfoDto) {
-
     //todo: need to throw the proper exception instead of NotFoundException
     if(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey() == PatientRelationTypeEnum.SELF
       && checkSelfPatientRelationTypeExist(patientRegInfoDto)){
         throw new NotFoundException("Can not have more than one self");
     }
-
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegInfoDto.getId());
     PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
     newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
     newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
-    newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
     PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
-
     this.deletePatientRegDocThoseAreNotInDtoList(patientRegInfoDto.getId(), patientRegInfoDto.getPatientRegDocDtoList());
-
     List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
     if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {
       for (PatientRegDocDto patientRegDocDto : patientRegInfoDto.getPatientRegDocDtoList()) {
         PatientRegDoc patientRegDoc = PatientRegDocTransformService.mapPatientRegDoc(new PatientRegDoc(), patientRegDocDto);
         patientRegDoc.setPatientRegInfo(updatedPatientRegInfo);
         //PatientRegDoc updatedPatientRegDoc;
-        if (patientRegDoc.getId().contains("Temp-")) {
+        if (patientRegDoc.getId().contains("Temp###")) {
           patientRegDoc.setId(null);
           PatientRegDoc updatedPatientRegDoc = patientRegDocRepository.save(patientRegDoc);
           PatientRegDocDto patientRegDocDto1 = PatientRegDocTransformService
@@ -141,7 +161,6 @@ public class PatientRegInfoService {
         }
       }
     }
-
     var t3 = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
     t3.setPatientRegDocDtoList(patientRegDocDtoList);
     return t3;
@@ -149,29 +168,28 @@ public class PatientRegInfoService {
 
   @Transactional
   public PatientRegInfoDto updateRegistrationByPatient(PatientRegInfoDto patientRegInfoDto) {
-
     //todo: need to throw the proper exception instead of NotFoundException
     if(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey() == PatientRelationTypeEnum.SELF
       && checkSelfPatientRelationTypeExist(patientRegInfoDto)){
         throw new NotFoundException("Can not have more than one self");
     }
-
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegInfoDto.getId());
     PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
     newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
     newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
-    newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
+    if(Objects.nonNull(currentPatientAccountProvider.getCurrentPatientAccount()) &&
+      Objects.nonNull(currentPatientAccountProvider.getCurrentPatientAccount().getId()) ){
+      newPatientRegInfo.setPatientAccount(new PatientAccount(currentPatientAccountProvider.getCurrentPatientAccount().getId()));
+    }
     PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
-
     this.deletePatientRegDocThoseAreNotInDtoList(patientRegInfoDto.getId(), patientRegInfoDto.getPatientRegDocDtoList());
-
     List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
     if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {
       for (PatientRegDocDto patientRegDocDto : patientRegInfoDto.getPatientRegDocDtoList()) {
         PatientRegDoc patientRegDoc = PatientRegDocTransformService.mapPatientRegDoc(new PatientRegDoc(), patientRegDocDto);
         patientRegDoc.setPatientRegInfo(updatedPatientRegInfo);
         //PatientRegDoc updatedPatientRegDoc;
-        if (patientRegDoc.getId().contains("Temp-")) {
+        if (patientRegDoc.getId().contains("Temp###")) {
           patientRegDoc.setId(null);
           PatientRegDoc updatedPatientRegDoc = patientRegDocRepository.save(patientRegDoc);
           PatientRegDocDto patientRegDocDto1 = PatientRegDocTransformService
@@ -182,7 +200,6 @@ public class PatientRegInfoService {
         }
       }
     }
-
     var t3 = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
     t3.setPatientRegDocDtoList(patientRegDocDtoList);
     return t3;
