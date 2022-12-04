@@ -55,6 +55,7 @@ public class LookupDetailService {
     lookupDetail.setSerialNo(lookupDetailDto.getSerialNo());
     lookupDetail.setLookupEnumKey(lookupDetailDto.getLookupEnumKey());
     lookupDetail.setLookupEnumValue(lookupDetailDto.getLookupEnumKey().getValue());
+    lookupDetail.setEnabled(Objects.requireNonNullElse(lookupDetailDto.getEnabled(), Boolean.TRUE));
     return LookupDetailTransformService.mapLookupDetailDto(
         lookupDetailRepository.save(lookupDetail), new LookupDetailDto());
   }

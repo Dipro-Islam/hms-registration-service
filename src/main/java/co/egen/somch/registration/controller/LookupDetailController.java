@@ -43,7 +43,7 @@ public class LookupDetailController {
     
     @PutMapping()
     public ResponseEntity<ApiResponse<LookupDetailDto>> update(
-        @PathVariable("id") String id, @RequestBody LookupDetailDto lookupDetailDto) {
+        @RequestParam("id") String id, @RequestBody LookupDetailDto lookupDetailDto) {
         try {
             lookupDetailService.update(id, lookupDetailDto);
             return responseFactory.updateResponse("Lookup detail updated successfully");
@@ -51,6 +51,7 @@ public class LookupDetailController {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
         } catch (Exception e) {
+            e.printStackTrace();
             log.error("Error in LookupDetail {}", e.getMessage());
             return responseFactory.errorResponse("Error");
         }
