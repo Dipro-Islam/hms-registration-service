@@ -95,7 +95,6 @@ public class EmployeeResourceWiseAccessServiceForStore {
 
 		query.from(qEmployeeResourceWiseAccess)
 				.leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
-				.where(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.STORE))
 				.where( whereCondition );
 		List<EmployeeStoreProjection> employeeRoomProjectionList = query
 				.select(new QEmployeeStoreProjection(
