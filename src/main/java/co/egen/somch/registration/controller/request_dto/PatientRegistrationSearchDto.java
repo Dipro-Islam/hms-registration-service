@@ -2,6 +2,7 @@ package co.egen.somch.registration.controller.request_dto;
 
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
+import co.egen.somch.registration.service.enums.PatientCategoryEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
 
@@ -26,9 +27,11 @@ public class PatientRegistrationSearchDto {
   private String bloodGroup;
   private String nid;
   private String dob;
+  private Boolean isJhonDoe;
   private String patientAccountId;
   private RegistrationTypeEnum registrationTypeEnumKey;
   private PatientTypeEnum patientTypeEnumKey;
+  private PatientCategoryEnum patientCategory;
   private String searchTerm;
   private List<String> patientRegIdList;
   private List<PatientTypeEnum> patientTypeEnumKeyList;
