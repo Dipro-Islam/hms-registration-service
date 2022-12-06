@@ -95,33 +95,6 @@ public class PatientAccountService {
     return preparePatientAccountDto(savedPatientAccount, savedPatientRegInfoDto);
   }
 
-  @Transactional
-  public PatientAccountDto login(PatientAccountRequestDto patientAccountRequestDto) {
-    PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
-    PatientAccountDto responsePatientAccountDto = getPatientAccountByEmailOrMobileAndPassword(patientAccountDto, patientAccountRequestDto);
-    if (Objects.nonNull(responsePatientAccountDto)) {
-
-      final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
-      final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
-      var patientRegInfoList = query
-        .from(qPatientRegInfo)
-        .where(qPatientRegInfo.phoneNumber.eq(responsePatientAccountDto.getMobile()))
-        .fetch();
-      List<String> patientRegInfoIdList = patientRegInfoList.stream()
-        .map(patientRegInfo -> patientRegInfo.getId()).collect(Collectors.toList());
-
-      Optional<PatientRegInfo> selfPatientRegInfo = patientRegInfoList.stream()
-        .filter(patientRegInfo -> PatientRelationTypeEnum.SELF.equals(patientRegInfo.getPatientRelationTypeEnumKey())).findFirst();
-      selfPatientRegInfo.ifPresent(patientRegInfo -> {
-        responsePatientAccountDto.setPatientName(patientRegInfo.getPatientName());
-        responsePatientAccountDto.setDob(getStringFromDate(patientRegInfo.getDob(), YYYY_MM_DD));
-        responsePatientAccountDto.setGenderName(patientRegInfo.getGenderName());
-      });
-      //todo 1
-      //responsePatientAccountDto.setPatientRegInfoId(patientRegInfoIdList);
-    }
-    return responsePatientAccountDto;
-  }
 
 
   public Boolean isPatientAccount(PatientAccountDto patientAccountDto) {
@@ -174,28 +147,6 @@ public class PatientAccountService {
     }
     throw new NotFoundException("data not found");
   }
-
-  public PatientAccountDto getPatientRegInfoByCurrentPatientAccount(String id) {
-    //todo login current patient id
-    PatientAccountDto patientAccountDto = new PatientAccountDto();
-    patientAccountDto.setId(id);
-    PatientAccount patientAccount = getCompletePatientAccountBySearchParam(patientAccountDto);
-    if (Objects.nonNull(patientAccount)) {
-      PatientAccountDto responsePatientAccountDto = mapPatientDto(patientAccount, new PatientAccountDto());
-      addPatientRegInfoIdsByMobileNoInPatientAccountDto(patientAccount.getMobile(), responsePatientAccountDto);
-      //todo 2
-//      List<String> regIdsForMatchedMobile = responsePatientAccountDto.getPatientRegInfoId();
-//      addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
-//      List<String> regIdsForMatchedAccount = responsePatientAccountDto.getPatientRegInfoId();
-//      Set<String> set = new HashSet<>(regIdsForMatchedMobile);
-//      set.addAll(regIdsForMatchedAccount);
-//      responsePatientAccountDto.setPatientRegInfoId(new ArrayList<>(set));
-      return responsePatientAccountDto;
-    }
-    throw new NotFoundException("data not found");
-  }
-
-
 
   private PatientAccountDto preparePatientAccountDto(PatientAccount savedPatientAccount, PatientRegInfoDto savedPatientRegInfoDto) {
     PatientAccountDto responsePatientAccountDto = mapPatientDto(savedPatientAccount, new PatientAccountDto());
@@ -284,14 +235,11 @@ public class PatientAccountService {
   private void addPatientRegInfoIdsInPatientAccountDto(PatientAccountDto responsePatientAccountDto) {
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
-    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
-    var patientRegInfoList = query
+    var patientRegInfoList = new JPAQuery<PatientRegInfo>(entityManager)
       .from(qPatientRegInfo)
       .leftJoin(qPatientRegInfo.patientAccount, qPatientAccount).fetchJoin()
       .where(qPatientRegInfo.patientAccountId.eq(responsePatientAccountDto.getId()))
       .fetch();
-    List<String> patientIds = patientRegInfoList.stream()
-      .map(patientRegInfo -> patientRegInfo.getId()).collect(Collectors.toList());
     Optional<PatientRegInfo> selfPatientRegInfo = patientRegInfoList.stream()
       .filter(patientRegInfo -> PatientRelationTypeEnum.SELF.equals(patientRegInfo.getPatientRelationTypeEnumKey())).findFirst();
     selfPatientRegInfo.ifPresent(patientRegInfo -> {
@@ -299,23 +247,7 @@ public class PatientAccountService {
       responsePatientAccountDto.setDob(getStringFromDate(patientRegInfo.getDob(), YYYY_MM_DD));
       responsePatientAccountDto.setGenderName(patientRegInfo.getGenderName());
     });
-    //todo 3
-    //responsePatientAccountDto.setPatientRegInfoId(patientIds);
   }
-
-  private void addPatientRegInfoIdsByMobileNoInPatientAccountDto(String mobile, PatientAccountDto responsePatientAccountDto) {
-    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
-    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
-    var patientRegInfoList = query
-      .from(qPatientRegInfo)
-      .where(qPatientRegInfo.phoneNumber.eq(mobile))
-      .fetch();
-    List<String> patientIds = patientRegInfoList.stream()
-      .map(patientRegInfo -> patientRegInfo.getId()).collect(Collectors.toList());
-    //todo 3
-    //responsePatientAccountDto.setPatientRegInfoId(patientIds);
-  }
-
 
   public PatientAccountDto forgetPasswordUpdate(PatientAccountRequestDto patientAccountRequestDto) {
     PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);

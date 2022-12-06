@@ -101,6 +101,7 @@ public class PatientRegInfoTransformService {
     patientRegInfoEmergencyContactDto.setEmergencyContractRelationshipEnumValue(patientRegInfo.getEmergencyContractRelationshipEnumKey() != null ? patientRegInfo.getEmergencyContractRelationshipEnumKey().getValue() : null);
     patientRegInfoEmergencyContactDto.setAddress(patientRegInfo.getEmergencyContractAddress());
 
+
     return patientRegInfoDto
         .setId(patientRegInfo.getId())
         .setPatientRegInfoBasicDto(patientRegInfoBasicDto)
@@ -108,7 +109,8 @@ public class PatientRegInfoTransformService {
         .setPatientRegInfoCoDto(patientRegInfoCoDto)
         .setPatientRegInfoContactDto(patientRegInfoContactDto)
         .setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto)
-        .setEnabled(patientRegInfo.getEnabled());
+        .setEnabled(patientRegInfo.getEnabled())
+        .setPatientAccountId(patientRegInfo.getPatientAccountId());
   }
 
   public static PatientRegInfoDto mapPatientRegInfoDtoWithAccount(

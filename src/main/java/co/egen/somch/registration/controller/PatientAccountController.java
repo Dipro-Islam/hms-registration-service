@@ -41,133 +41,51 @@ public class PatientAccountController {
 
     @GetMapping()
     public ResponseEntity<ApiResponse<PatientAccountDto>> getById(@RequestParam("id") String id) {
-        try {
-            return responseFactory.getResponse(patientAccountService.getPatientAccountById(id));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in retrieve patient account {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
-    @PostMapping("/login")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> login(
-      @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
-        try {
-            PatientAccountDto patientAccountDto = patientAccountService.login(patientAccountRequestDto);
-            if(Objects.nonNull(patientAccountDto)) {
-                return responseFactory.getResponse(patientAccountDto);
-            } else {
-                return responseFactory.notFound("login unsuccessful");
-            }
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in login {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+        return responseFactory.getResponse(patientAccountService.getPatientAccountById(id));
     }
 
     @PostMapping("/is-exist")
     public ResponseEntity<ApiResponse<Boolean>> isPatientAccount(@Valid @RequestBody PatientAccountDto patientAccountDto) {
-        try {
-            if(patientAccountService.isPatientAccount(patientAccountDto)) {
-                return responseFactory.getResponse(true);
-            } else {
-                return responseFactory.notFound("patient account does not exist");
-            }
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in patient account exists {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
+        if(patientAccountService.isPatientAccount(patientAccountDto)) {
+            return responseFactory.getResponse(true);
+        } else {
+            return responseFactory.notFound("patient account does not exist");
         }
     }
 
     @PostMapping("/send-otp")
     public ResponseEntity<ApiResponse<Boolean>> sendOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
-        try {
-            if(patientAccountService.sendOTP(patientAccountDto)) {
-                return responseFactory.getResponse(true, "send OTP successfully");
-            } else {
-                return responseFactory.notFound("send OTP unsuccessfully");
-            }
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in send OTP {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
+        if(patientAccountService.sendOTP(patientAccountDto)) {
+            return responseFactory.getResponse(true, "send OTP successfully");
+        } else {
+            return responseFactory.notFound("send OTP unsuccessfully");
         }
+
     }
 
     @PostMapping("/verify-otp")
     public ResponseEntity<ApiResponse<Boolean>> verifyOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
-        try {
-            if(patientAccountService.verifyOTP(patientAccountDto)) {
-                return responseFactory.getResponse( true, "verify OTP successfully");
-            } else {
-                return responseFactory.notFound("verify OTP unsuccessfully");
-            }
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in verify OTP {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
-
-    @GetMapping("/search-patient-reg-info")
-    public ResponseEntity<ApiResponse<PatientAccountDto>> getPatientRegInfoByCurrentPatientAccount(
-      @RequestParam("id") String patientAccountId) {
-        try {
-            // todo remove id param , replace by current patient
-            return responseFactory.getResponse(
-              patientAccountService.getPatientRegInfoByCurrentPatientAccount(patientAccountId));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in retrieve patient account {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
+        if(patientAccountService.verifyOTP(patientAccountDto)) {
+            return responseFactory.getResponse( true, "verify OTP successfully");
+        } else {
+            return responseFactory.notFound("verify OTP unsuccessfully");
         }
     }
 
     @PostMapping("/forget-password-update")
     public ResponseEntity<ApiResponse<PatientAccountDto>> forgetPasswordUpdate(
       @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
-        try {
-            return responseFactory.updateResponse("reset password successful", patientAccountService
-                .forgetPasswordUpdate(patientAccountRequestDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in reset password {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+        return responseFactory.updateResponse("reset password successful", patientAccountService
+          .forgetPasswordUpdate(patientAccountRequestDto));
+
     }
 
     @PostMapping("/update-password")
     public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(
       @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
 
-            return responseFactory.updateResponse("update password successful", patientAccountService
-              .updatePassword(patientAccountRequestDto));
-
+        return responseFactory.updateResponse("update password successful", patientAccountService
+          .updatePassword(patientAccountRequestDto));
     }
 
 }

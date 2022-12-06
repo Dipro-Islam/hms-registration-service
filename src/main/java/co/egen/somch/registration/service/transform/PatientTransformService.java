@@ -37,7 +37,7 @@ public class PatientTransformService {
 				.setGenderId(patientAccountRequestDto.getGenderId())
 				.setGenderName(patientAccountRequestDto.getGenderName())
 				.setOsType(patientAccountRequestDto.getOsType())
-//				.setIsExist(patientAccountRequestDto.getIsExist())
+				.setIsExist(patientAccountRequestDto.getIsExist())
 				.setPatientTypeEnumKey(patientAccountRequestDto.getPatientTypeEnumKey())
 				.setPatientRelationTypeEnumKey(patientAccountRequestDto.getPatientRelationTypeEnumKey());
 	}
