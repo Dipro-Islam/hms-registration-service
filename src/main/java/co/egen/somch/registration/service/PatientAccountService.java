@@ -117,7 +117,8 @@ public class PatientAccountService {
         responsePatientAccountDto.setDob(getStringFromDate(patientRegInfo.getDob(), YYYY_MM_DD));
         responsePatientAccountDto.setGenderName(patientRegInfo.getGenderName());
       });
-      responsePatientAccountDto.setPatientRegInfoId(patientRegInfoIdList);
+      //todo 1
+      //responsePatientAccountDto.setPatientRegInfoId(patientRegInfoIdList);
     }
     return responsePatientAccountDto;
   }
@@ -182,12 +183,13 @@ public class PatientAccountService {
     if (Objects.nonNull(patientAccount)) {
       PatientAccountDto responsePatientAccountDto = mapPatientDto(patientAccount, new PatientAccountDto());
       addPatientRegInfoIdsByMobileNoInPatientAccountDto(patientAccount.getMobile(), responsePatientAccountDto);
-      List<String> regIdsForMatchedMobile = responsePatientAccountDto.getPatientRegInfoId();
-      addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
-      List<String> regIdsForMatchedAccount = responsePatientAccountDto.getPatientRegInfoId();
-      Set<String> set = new HashSet<>(regIdsForMatchedMobile);
-      set.addAll(regIdsForMatchedAccount);
-      responsePatientAccountDto.setPatientRegInfoId(new ArrayList<>(set));
+      //todo 2
+//      List<String> regIdsForMatchedMobile = responsePatientAccountDto.getPatientRegInfoId();
+//      addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
+//      List<String> regIdsForMatchedAccount = responsePatientAccountDto.getPatientRegInfoId();
+//      Set<String> set = new HashSet<>(regIdsForMatchedMobile);
+//      set.addAll(regIdsForMatchedAccount);
+//      responsePatientAccountDto.setPatientRegInfoId(new ArrayList<>(set));
       return responsePatientAccountDto;
     }
     throw new NotFoundException("data not found");
@@ -297,7 +299,8 @@ public class PatientAccountService {
       responsePatientAccountDto.setDob(getStringFromDate(patientRegInfo.getDob(), YYYY_MM_DD));
       responsePatientAccountDto.setGenderName(patientRegInfo.getGenderName());
     });
-    responsePatientAccountDto.setPatientRegInfoId(patientIds);
+    //todo 3
+    //responsePatientAccountDto.setPatientRegInfoId(patientIds);
   }
 
   private void addPatientRegInfoIdsByMobileNoInPatientAccountDto(String mobile, PatientAccountDto responsePatientAccountDto) {
@@ -309,7 +312,8 @@ public class PatientAccountService {
       .fetch();
     List<String> patientIds = patientRegInfoList.stream()
       .map(patientRegInfo -> patientRegInfo.getId()).collect(Collectors.toList());
-    responsePatientAccountDto.setPatientRegInfoId(patientIds);
+    //todo 3
+    //responsePatientAccountDto.setPatientRegInfoId(patientIds);
   }
 
 

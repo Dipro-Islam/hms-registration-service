@@ -31,7 +31,6 @@ public class PatientTransformService {
 				.setEmail(patientAccountRequestDto.getEmail())
 				.setMobile(patientAccountRequestDto.getMobile())
 				.setRegistrationTypeEnumKey(patientAccountRequestDto.getRegistrationTypeEnumKey())
-				.setPatientRegInfoId(patientAccountRequestDto.getPatientRegInfoId())
 				.setPatientName(patientAccountRequestDto.getPatientName())
 				.setOtp(patientAccountRequestDto.getOtp())
 				.setDob(patientAccountRequestDto.getDob())
