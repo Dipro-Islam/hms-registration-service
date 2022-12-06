@@ -18,6 +18,7 @@ import co.egen.somch.registration.controller.request_dto.PatientRegInfoAccountUp
 import co.egen.somch.registration.controller.request_dto.PatientRegInfoReportDto;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
+import co.egen.somch.registration.dto.report.EmergencyPatientRegInfoReportDto;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.enums.ReportResourceEnum;
 import co.egen.somch.registration.proxy.file_service.FileService;
@@ -26,6 +27,7 @@ import co.egen.somch.registration.repository.PatientRegInfoRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.common.ReportResourceService;
 import co.egen.somch.registration.service.predicate.PatientRegInfoPredicateService;
+import co.egen.somch.registration.service.query.PatientRegInfoQueryService;
 import co.egen.somch.registration.service.transform.PatientRegDocTransformService;
 import co.egen.somch.registration.service.transform.PatientRegInfoTransformService;
 import com.querydsl.core.types.Predicate;
@@ -75,6 +77,7 @@ public class PatientRegInfoService {
   private final ReportResourceService reportResourceService;
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
+  private final PatientRegInfoQueryService patientRegInfoQueryService;
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
   @Transactional
@@ -754,4 +757,35 @@ public class PatientRegInfoService {
     List<PatientRegInfo> savePatientRegInfoList = patientRegInfoRepository.saveAll(responseResultList);
     return savePatientRegInfoList.stream().map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto())).collect(Collectors.toList());
   }
+
+
+  //todo: byte[]
+  public void printEmergencyRegisteredPatientList(PatientRegistrationSearchDto searchDto) throws JRException {
+
+    //todo: need to change report directory
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card_ledger_bn.jrxml");
+
+
+    var params = new HashMap<String, Object>();
+    params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO_SM));
+    params.put("startDate", searchDto.getStartDate());
+    params.put("endDate", searchDto.getEndDate());
+
+    List<PatientRegInfo> patientRegInfoList = patientRegInfoQueryService.getPatientRegInfoList(searchDto);
+
+    List<EmergencyPatientRegInfoReportDto> emergencyPatientRegInfoReportDtoList =
+        PatientRegInfoTransformService.toEmergencyPatientRegInfoReportDtoList(patientRegInfoList).stream()
+            .sorted(Comparator.comparing(EmergencyPatientRegInfoReportDto::getRegistrationDate)
+                .thenComparing(EmergencyPatientRegInfoReportDto::getPatientCategory))
+            .collect(Collectors.toList());
+
+
+    //todo: need to create fields in jasper and data binding and fixing return type
+//    JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
+//            .compileReport(reportFile), params,
+//        new JRBeanCollectionDataSource(emergencyPatientRegInfoReportDtoList));
+
+//    return JasperExportManager.exportReportToPdf(jasperPrint);
+  }
+
 }

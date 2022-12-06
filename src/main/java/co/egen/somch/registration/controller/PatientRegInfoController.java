@@ -428,4 +428,23 @@ public class PatientRegInfoController {
       return responseFactory.errorResponse("Error");
     }
   }
+
+  @PostMapping("/emergency-registered-patient-list")
+  public ResponseEntity<?> printEmergencyRegisteredPatientList(@RequestBody PatientRegistrationSearchDto searchDto) {
+    try {
+      String fileName = UUID.randomUUID().toString().concat(".pdf");
+      HttpHeaders headers = new HttpHeaders();
+      headers.setContentType(MediaType.APPLICATION_PDF);
+      headers.setContentDispositionFormData("filename", fileName);
+
+      //todo: place the following line in .body(--) and change return type to byte[]
+      patientRegInfoService.printEmergencyRegisteredPatientList(searchDto);
+      return ResponseEntity.status(HttpStatus.OK).headers(headers)
+          .body(null);
+    } catch (Exception e) {
+      e.printStackTrace();
+      log.error("Error in PatientRegInfoController::printEmergencyRegisteredPatientList [{}]", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
 }

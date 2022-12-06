@@ -325,3 +325,14 @@ Authorization: Bearer {{access_token}}
     "96a9347a-7f68-43f1-8abf-17a98c7c47cb"
   ]
 }
+
+### PatientRegInfoController::printEmergencyRegisteredPatientList
+POST http://localhost:9014/api/v1/registration/patient-reg-info/emergency-registered-patient-list
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "startDate": "2022-11-01",
+  "endDate": "2022-11-30",
+  "patientCategory": null
+}

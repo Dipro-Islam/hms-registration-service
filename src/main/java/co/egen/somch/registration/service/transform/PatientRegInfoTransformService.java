@@ -9,15 +9,21 @@ import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoEmergencyContactDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoOtherDto;
 import co.egen.somch.common.utill.DateUtility;
+import co.egen.somch.registration.dto.report.EmergencyPatientRegInfoReportDto;
 import co.egen.somch.registration.entity.PatientAccount;
 import co.egen.somch.registration.entity.PatientRegDoc;
 import co.egen.somch.registration.entity.PatientRegInfo;
+import co.egen.somch.registration.service.enums.PatientCategoryEnum;
 
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+import static co.egen.somch.common.utill.AgeUtil.AGE_SHORT_FORMATTER;
+import static co.egen.somch.common.utill.AgeUtil.getAge;
+import static co.egen.somch.common.utill.DateUtility.getDate;
+import static co.egen.somch.common.utill.DateUtility.today;
 import static co.egen.somch.registration.service.transform.PatientTransformService.mapPatientDto;
 
 public class PatientRegInfoTransformService {
@@ -233,5 +239,27 @@ public class PatientRegInfoTransformService {
       mapPatientDto(patientRegInfo.getPatientAccount(), patientAccountDto);
     }
     return patientAccountDto;
+  }
+
+  public static EmergencyPatientRegInfoReportDto toEmergencyPatientRegInfoReportDto(PatientRegInfo patientRegInfo) {
+    return EmergencyPatientRegInfoReportDto.builder()
+        .registrationDate(patientRegInfo.getRegistrationDate().toLocalDate())
+        .registrationFormattedDate(DateUtility
+            .getStringFromDateTime(patientRegInfo.getRegistrationDate(), "dd/MM/yyyy"))
+        .patientCategory(Objects.nonNull(patientRegInfo.getIsJhonDoe())
+            ? patientRegInfo.getIsJhonDoe() ? PatientCategoryEnum.JOHN_DOE.getValue() : PatientCategoryEnum.IDENTIFIED.getValue() : "")
+        .patientRegId(patientRegInfo.getPatientRegId())
+        .patientName(patientRegInfo.getPatientName())
+        .genderName(patientRegInfo.getGenderName())
+        .phoneNumber(patientRegInfo.getPhoneNumber())
+        .age(getAge(getDate(patientRegInfo.getDob().toString()), today(), AGE_SHORT_FORMATTER))
+        .patientType(patientRegInfo.getPatientTypeEnumValue())
+        .build();
+  }
+
+  public static List<EmergencyPatientRegInfoReportDto> toEmergencyPatientRegInfoReportDtoList(List<PatientRegInfo> patientRegInfoList) {
+    return patientRegInfoList.stream()
+        .map(itm -> toEmergencyPatientRegInfoReportDto(itm))
+        .collect(Collectors.toList());
   }
 }

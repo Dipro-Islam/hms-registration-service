@@ -2,6 +2,7 @@ package co.egen.somch.registration.service.predicate;
 
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.QPatientRegInfo;
+import co.egen.somch.registration.service.enums.PatientCategoryEnum;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
@@ -9,6 +10,7 @@ import org.apache.commons.lang3.StringUtils;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.Objects;
+import java.util.Optional;
 
 public class PatientRegInfoPredicateService {
 
@@ -60,6 +62,9 @@ public class PatientRegInfoPredicateService {
         if (null != searchDto.getPrivilegePatientTypeList() && !searchDto.getPrivilegePatientTypeList().isEmpty()) {
             builder.and(qPatientRegInfo.patientTypeEnumKey.notIn(searchDto.getPrivilegePatientTypeList()));
         }
+        if(Optional.ofNullable(searchDto.getIsJhonDoe()).isPresent()) {
+            builder.and(qPatientRegInfo.isJhonDoe.eq(searchDto.getIsJhonDoe()));
+        }
 
         //builder.and(qPatientRegInfo.enabled.eq(true));
 
@@ -105,6 +110,25 @@ public class PatientRegInfoPredicateService {
         if (!StringUtils.isEmpty(searchDto.getEmail())) {
             builder.and(qPatientRegInfo.email.eq(searchDto.getEmail()));
         }
+        return builder;
+    }
+
+    public static Predicate printEmergencyRegisteredPatientList(PatientRegistrationSearchDto searchDto) {
+        BooleanBuilder builder = new BooleanBuilder();
+
+        if (Objects.nonNull(searchDto.getStartDate()) && Objects.nonNull(searchDto.getEndDate())) {
+            LocalDateTime startOfDay = LocalDateTime.of(searchDto.getStartDate(), LocalTime.MIN);
+            LocalDateTime endOfDay = LocalDateTime.of(searchDto.getEndDate(), LocalTime.MAX);
+            builder.and(qPatientRegInfo.registrationDate.between(startOfDay, endOfDay));
+        }
+
+        if(Objects.nonNull(searchDto.getPatientCategory()) && searchDto.getPatientCategory().equals(PatientCategoryEnum.IDENTIFIED)) {
+            builder.and(qPatientRegInfo.isJhonDoe.eq(Boolean.FALSE));
+        }
+        if(Objects.nonNull(searchDto.getPatientCategory()) && searchDto.getPatientCategory().equals(PatientCategoryEnum.JOHN_DOE)) {
+            builder.and(qPatientRegInfo.isJhonDoe.eq(Boolean.TRUE));
+        }
+
         return builder;
     }
 }
