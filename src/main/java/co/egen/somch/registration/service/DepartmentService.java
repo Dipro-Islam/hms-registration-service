@@ -64,7 +64,6 @@ public class DepartmentService {
             .orElse(new DepartmentDto());
     }
 
-    //todo do left join with department departmentParent
     public Page<DepartmentDto> searchDepartment(DepartmentSearchDto departmentSearchDto) {
 
         final QDepartment dept = QDepartment.department;

@@ -401,12 +401,11 @@ public class PatientRegInfoService {
 
     return new PageImpl<>(patientRegInfoDtoList, pageable, query.fetchCount());
   }
-  public Page<PatientRegInfoDto> searchPatientRegInfoForPatient(PatientRegistrationSearchDto searchDto) {
-    searchDto.setPhone(currentPatientAccountProvider.getCurrentPatientAccount().getMobile());
-
-    Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicate(searchDto);
-    Pageable pageable = PageRequest.of(
-        searchDto.getPage(), searchDto.getSize(),
+  public Page<PatientRegInfoDto> searchPatientRegInfoForPatient(PatientRegistrationSearchDto patientRegistrationSearchDto) {
+    patientRegistrationSearchDto.setPhone(currentPatientAccountProvider.getCurrentPatientAccount().getMobile());
+    patientRegistrationSearchDto.setPatientAccountId(currentPatientAccountProvider.getCurrentPatientAccount().getId());
+    Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicateByPhoneOrPatientAccount(patientRegistrationSearchDto);
+    Pageable pageable = PageRequest.of( patientRegistrationSearchDto.getPage(), patientRegistrationSearchDto.getSize(),
         Sort.by("registrationDate").descending());
 
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
