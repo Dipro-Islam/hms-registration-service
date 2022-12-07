@@ -92,6 +92,7 @@ public class EmployeeResourceWiseAccessServiceForStore {
 			whereCondition.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList()));
 		}
 		whereCondition.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.STORE));
+		whereCondition.and(qEmployeeResourceWiseAccess.enabled.eq(Boolean.TRUE));
 
 		query.from(qEmployeeResourceWiseAccess)
 				.leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
