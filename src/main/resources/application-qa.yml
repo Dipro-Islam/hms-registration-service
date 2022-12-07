@@ -1,3 +1,5 @@
+profilename: qa
+
 eureka:
   client:
     serviceUrl:

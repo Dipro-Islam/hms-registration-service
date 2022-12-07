@@ -7,11 +7,3 @@ POST http://localhost:9014/api/v1/registration/test-with-out-auth
 Content-Type: application/json
 
 ###
-
-
-
-
-
-
-
-01863909191

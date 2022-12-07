@@ -1,3 +1,5 @@
+profilename: dev
+
 eureka:
   client:
     serviceUrl:

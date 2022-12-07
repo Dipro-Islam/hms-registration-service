@@ -1,3 +1,5 @@
+profilename: stage
+
 eureka:
   client:
     serviceUrl:

@@ -8,6 +8,8 @@ import co.egen.somch.registration.exception.UnknownException;
 import co.egen.somch.registration.service.TestService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,24 +18,21 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping
 @Slf4j
-@AllArgsConstructor
-public class TestController {
-    
-    private final ApiResponseEntityFactory responseFactory;
-    private final TestService testService;
-    private final CurrentEmployeeProvider currentEmployeeProvider;
+//@AllArgsConstructor
+public class ApiTestController {
+
+    @Autowired
+    private  ApiResponseEntityFactory responseFactory;
+
+    @Autowired
+    private  CurrentEmployeeProvider currentEmployeeProvider;
+
+    @Value("${profilename}")
+    private String profileName;
 
     @PostMapping("/test-with-out-auth")
     public ResponseEntity<ApiResponse<String>> testWithoutAuth() {
-        try {
-            return responseFactory.getResponse("test success");
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in department {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+        return responseFactory.getResponse("test success with profile "+ profileName);
     }
 
     @PostMapping("/test-with-auth")
