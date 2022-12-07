@@ -28,11 +28,11 @@ public class BranchController {
     try {
       return responseFactory.saveResponse("branch save success",
           branchService.saveBranch(branchDto));
-    } catch (NotFoundException e) {
+    } catch (IllegalArgumentException e) {
       log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
+      return responseFactory.errorResponse(e.getMessage());
     } catch (Exception e) {
-      log.error("Error in branch save {}", e.getMessage());
+      log.error("Error in BranchController::save {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -43,12 +43,12 @@ public class BranchController {
     try {
       return responseFactory.updateResponse("updated successfully",
               branchService.updateBranch(branchDto));
-    } catch (NotFoundException e) {
+    } catch (IllegalArgumentException e) {
       log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
+      return responseFactory.errorResponse(e.getMessage());
     } catch (Exception e) {
       e.printStackTrace();
-      log.error("Error in branch {}", e.getMessage());
+      log.error("Error in BranchController::update {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -60,9 +60,9 @@ public class BranchController {
       return responseFactory.deleteResponse();
     } catch (NotFoundException e) {
       log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
+      return responseFactory.errorResponse(e.getMessage());
     } catch (Exception e) {
-      log.error("Error in branch {}", e.getMessage());
+      log.error("Error in BranchController::delete {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }
@@ -72,11 +72,10 @@ public class BranchController {
     try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(branchService.searchBranchPage(searchDto));
-      } else {
-        return responseFactory.getResponse(branchService.searchBranchList(searchDto));
       }
+      return responseFactory.getResponse(branchService.searchBranchList(searchDto));
     } catch (Exception e) {
-      log.error("Error in getting all branch {}", e.getMessage());
+      log.error("Error in BranchController::searchBranch {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
   }

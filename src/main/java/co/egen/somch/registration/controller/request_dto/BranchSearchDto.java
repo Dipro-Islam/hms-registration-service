@@ -13,4 +13,5 @@ import lombok.experimental.Accessors;
 public class BranchSearchDto extends SearchDto {
   private String id;
   private String name;
+  private Boolean enabled;
 }
