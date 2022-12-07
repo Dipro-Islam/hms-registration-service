@@ -6,6 +6,7 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 
 import java.util.Objects;
+import java.util.Optional;
 
 public class BranchPredicateService {
 
@@ -21,8 +22,8 @@ public class BranchPredicateService {
     if (Objects.nonNull(searchDto.getName())) {
       builder.and(branch.name.containsIgnoreCase(searchDto.getName()));
     }
-
-    builder.and(branch.enabled.eq(true));
+    Optional.ofNullable(searchDto.getEnabled())
+        .ifPresent(itm-> builder.and(branch.enabled.eq(itm)));
     return builder;
   }
 }
