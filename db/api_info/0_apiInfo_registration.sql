@@ -87,6 +87,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 
 ('post_/api/v1/registration/patient-reg-info', 'post', '/api/v1/registration/patient-reg-info', 'Registration'),
 ('post_/api/v1/registration/patient-reg-info/by-patient', 'post', '/api/v1/registration/patient-reg-info/by-patient', 'Registration'),
+('put_/api/v1/registration/patient-reg-info/update-relationship/by-patient', 'put', '/api/v1/registration/patient-reg-info/update-relationship/by-patient', 'Registration'),
 ('put_/api/v1/registration/patient-reg-info', 'put', '/api/v1/registration/patient-reg-info', 'Registration'),
 ('put_/api/v1/registration/patient-reg-info/by-patient', 'put', '/api/v1/registration/patient-reg-info/by-patient', 'Registration'),
 ('put_/api/v1/registration/patient-reg-info/privilege-status', 'put', '/api/v1/registration/patient-reg-info/privilege-status', 'Registration'),
