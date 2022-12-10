@@ -14,10 +14,7 @@ import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
-import co.egen.somch.registration.controller.request_dto.PatientRegInfoAccountUpdateDto;
-import co.egen.somch.registration.controller.request_dto.PatientRegInfoReportDto;
-import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
-import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
+import co.egen.somch.registration.controller.request_dto.*;
 import co.egen.somch.registration.dto.report.EmergencyPatientRegInfoReportDto;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.enums.ReportResourceEnum;
@@ -206,6 +203,20 @@ public class PatientRegInfoService {
     var t3 = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
     t3.setPatientRegDocDtoList(patientRegDocDtoList);
     return t3;
+  }
+
+  @Transactional
+  public Boolean updateRelationshipByPatient(  List<PatientRelationshipRequestDto> patientRelationshipRequestDtoList) {
+
+    //this.currentPatientAccountProvider.getCurrentPatientAccount().getMobile();
+
+    for(PatientRelationshipRequestDto patientRelationshipRequestDto :patientRelationshipRequestDtoList){
+      PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRelationshipRequestDto.getPatientRegInfoId());
+      patientRegInfo.setPatientRelationTypeEnumKey(patientRelationshipRequestDto.getPatientRelationTypeEnumKey());
+      patientRegInfo.setPatientRelationTypeEnumValue(patientRelationshipRequestDto.getPatientRelationTypeEnumValue());
+      this.patientRegInfoRepository.save(patientRegInfo);
+    }
+    return true;
   }
 
   private boolean checkSelfPatientRelationTypeExist(PatientRegInfoDto patientRegInfoDto) {
