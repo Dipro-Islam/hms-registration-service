@@ -3,6 +3,7 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.dto.file_service.FileInfoDto;
 import co.egen.somch.common.dto.registration_service.EnumDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -30,12 +31,10 @@ import java.util.UUID;
 @RequestMapping(path = "/patient-reg-info")
 @Slf4j
 @AllArgsConstructor
-public class PatientRegInfoForPatientController {
+public class PatientRegInfoForPatientController extends BadRequestHandler {
 
   private final PatientRegInfoService patientRegInfoService;
   private final ApiResponseEntityFactory responseFactory;
-
-
 
   @PostMapping("/by-patient")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> saveRegistrationByPatientAccount(
@@ -76,7 +75,6 @@ public class PatientRegInfoForPatientController {
 
     return responseFactory.updateResponse( "updated successfully",
             patientRegInfoService.updateRelationshipByPatient(patientRelationshipRequestDtoList));
-
   }
 
   @PostMapping("/patient/search")
