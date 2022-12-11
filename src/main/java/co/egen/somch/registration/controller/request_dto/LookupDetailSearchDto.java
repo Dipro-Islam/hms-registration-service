@@ -17,6 +17,9 @@ public class LookupDetailSearchDto {
 	private String searchTerm;
 	
 	private List<LookupEnum> lookupEnumKeyList;
+
+	private Boolean enabled;
+
 	private Integer page;
 	private Integer size = 10;
 }

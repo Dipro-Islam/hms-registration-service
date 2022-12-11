@@ -11,12 +11,15 @@ import co.egen.somch.registration.service.transform.LookupDetailTransformService
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
+import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
@@ -74,15 +77,21 @@ public class LookupDetailService {
 
   public List<LookupDetailByLookupEnumResponse<LookupDetailDto>> getAllLookupDetailPageByEnumKeyList(LookupDetailSearchDto lookupDetailSearchDto) {
 
+
     final QLookupDetail ld = QLookupDetail.lookupDetail;
     final QLookupDetail ldp = new QLookupDetail("ldp");
     final JPAQuery<LookupDetail> query = new JPAQuery<>(entityManager);
 
+    /*BooleanBuilder bb = new BooleanBuilder();
+    if (!CollectionUtils.isEmpty(lookupDetailSearchDto.getLookupEnumKeyList())) {
+      bb.and(ld.id.in(lookupDetailSearchDto.getSearchTerm()));
+    }*/
+
     List<LookupDetail> lookupDetailList = query.from(ld)
         .leftJoin(ld.parentLookupDetail, ldp)
         .where(
-            ld.enabled.eq(true)
-                .and(ld.lookupEnumKey.in(lookupDetailSearchDto.getLookupEnumKeyList()))
+          ld.enabled.eq(true)
+            .and(ld.lookupEnumKey.in(lookupDetailSearchDto.getLookupEnumKeyList()))
         )
         .fetch();
 
