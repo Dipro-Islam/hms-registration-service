@@ -5,7 +5,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 
 ('post_/api/v1/pharmacy/demand/save-demand', 'post', '/api/v1/pharmacy/demand/save-demand', 'Pharmacy'),
 ('post_/api/v1/pharmacy/demand/sub-store-demand-master-list', 'post', '/api/v1/pharmacy/demand/sub-store-demand-master-list', 'Pharmacy'),
-('get_/api/v1/pharmacy/demand/demand-detail-list', 'get', '/api/v1/pharmacy/demand/sub-store-demand-master-list', 'Pharmacy'),
+('get_/api/v1/pharmacy/demand/demand-detail-list', 'get', '/api/v1/pharmacy/demand/demand-detail-list', 'Pharmacy'),
 ('post_/api/v1/pharmacy/demand/update-demand', 'post', '/api/v1/pharmacy/demand/update-demand', 'Pharmacy'),
 ('post_/api/v1/pharmacy/demand/search-by-demand', 'post', '/api/v1/pharmacy/demand/search-by-demand', 'Pharmacy'),
 ('post_/api/v1/pharmacy/demand/save-yearly-sub-store-demand', 'post', '/api/v1/pharmacy/demand/save-yearly-sub-store-demand', 'Pharmacy'),
