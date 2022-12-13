@@ -106,7 +106,6 @@ public class DepartmentRoomService {
     return departmentRoomRepository.findAllByRoomId(roomId);
   }
 
-
   public Page<DepartmentRoomProjection> getAllDepartmentRoomPage(DepartmentRoomSearchDto departmentRoomSearchDto) {
     final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
     final QRoom r = QRoom.room;
@@ -131,19 +130,21 @@ public class DepartmentRoomService {
         r.id, r.name, r.description, r.capacity, r.size, r.floorName))
       .fetch();
     return new PageImpl<>(departmentRoomProjectionList, pageable, query.fetchCount());
-
   }
 
-  public Page<DepartmentRoomProjection> getAllDepartmentRoomList() {
+  public Page<DepartmentRoomProjection> getAllDepartmentRoomList(DepartmentRoomSearchDto departmentRoomSearchDto) {
     final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
     final QRoom r = QRoom.room;
     final QDepartment d = QDepartment.department;
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
 
+    departmentRoomSearchDto.setEnabled(true);
+    Predicate predicate = DepartmentRoomPredicateService.getDepartmentRoomSearchPredicate(departmentRoomSearchDto);
+
     List<DepartmentRoomProjection> departmentRoomProjectionList = query.from(dr)
       .leftJoin(dr.department, d)
       .leftJoin(dr.room, r)
-      .where(dr.enabled.eq(true))
+      .where(predicate)
       .orderBy(dr.createdBy.desc())
       .select(new QDepartmentRoomProjection(dr.id, d.id, d.name ,
         d.opd, d.ipd, d.dental, d.eye, d.emergency, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
@@ -187,10 +188,7 @@ public class DepartmentRoomService {
     return query.from(dr)
       .innerJoin(dr.room, r)
       .innerJoin(dr.department, d)
-      .where(
-        dr.enabled.eq(true)
-          .and(dr.departmentId.eq(departmentId))
-      )
+      .where( dr.enabled.eq(true).and(dr.departmentId.eq(departmentId))  )
       .select(new QDepartmentRoomProjection(dr.id, d.id, d.name,
         d.opd, d.ipd, d.dental, d.eye, d.emergency, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
         r.id,r.name, r.description, r.capacity, r.size, r.floorName))

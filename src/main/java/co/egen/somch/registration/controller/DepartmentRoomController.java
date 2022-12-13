@@ -57,7 +57,7 @@ public class DepartmentRoomController {
       if(Objects.nonNull(departmentRoomSearchDto.getPage())) {
         return responseFactory.getResponse(departmentRoomService.getAllDepartmentRoomPage(departmentRoomSearchDto));
       } else {
-        return responseFactory.getResponse(departmentRoomService.getAllDepartmentRoomList());
+        return responseFactory.getResponse(departmentRoomService.getAllDepartmentRoomList(departmentRoomSearchDto));
       }
     } catch (Exception e) {
       log.error("Error in getting user room list {}", e.getMessage());
