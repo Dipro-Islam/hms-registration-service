@@ -19,6 +19,9 @@ public class DepartmentRoomSearchDto {
 	private List<String> departmentTypeList;   //opd ipd dental eye emergency radiology pathology laboratory;
 
 	private String searchTerm;
+
+	private Boolean enabled;
+
 	private Integer page;
 	private Integer size = 10;
 }

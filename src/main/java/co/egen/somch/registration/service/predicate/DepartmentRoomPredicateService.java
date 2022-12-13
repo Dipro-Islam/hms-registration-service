@@ -11,6 +11,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 public class DepartmentRoomPredicateService {
 
@@ -37,6 +38,9 @@ public class DepartmentRoomPredicateService {
       whereCondition.or(qDepartmentRoom.room.floorName.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
     }
 
+    if (!Objects.isNull(departmentRoomSearchDto.getEnabled())) {
+      whereCondition.and(qDepartmentRoom.enabled.eq(departmentRoomSearchDto.getEnabled()));
+    }
 
     if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getDepartmentTypeList())) {
       if(departmentRoomSearchDto.getDepartmentTypeList().contains("opd")){

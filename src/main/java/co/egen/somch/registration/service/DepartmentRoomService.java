@@ -134,16 +134,19 @@ public class DepartmentRoomService {
 
   }
 
-  public Page<DepartmentRoomProjection> getAllDepartmentRoomList() {
+  public Page<DepartmentRoomProjection> getAllDepartmentRoomList(DepartmentRoomSearchDto departmentRoomSearchDto) {
     final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
     final QRoom r = QRoom.room;
     final QDepartment d = QDepartment.department;
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
 
+    departmentRoomSearchDto.setEnabled(true);
+    Predicate predicate = DepartmentRoomPredicateService.getDepartmentRoomSearchPredicate(departmentRoomSearchDto);
+
     List<DepartmentRoomProjection> departmentRoomProjectionList = query.from(dr)
       .leftJoin(dr.department, d)
       .leftJoin(dr.room, r)
-      .where(dr.enabled.eq(true))
+      .where(predicate)
       .orderBy(dr.createdBy.desc())
       .select(new QDepartmentRoomProjection(dr.id, d.id, d.name ,
         d.opd, d.ipd, d.dental, d.eye, d.emergency, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
