@@ -37,6 +37,8 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -771,12 +773,9 @@ public class PatientRegInfoService {
   }
 
 
-  //todo: byte[]
-  public void printEmergencyRegisteredPatientList(PatientRegistrationSearchDto searchDto) throws JRException {
+  public byte[] printEmergencyRegisteredPatientList(PatientRegistrationSearchDto searchDto) throws JRException {
 
-    //todo: need to change report directory
-    InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card_ledger_bn.jrxml");
-
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/emergency_patient_list_report.jrxml");
 
     var params = new HashMap<String, Object>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO_SM));
@@ -792,12 +791,11 @@ public class PatientRegInfoService {
         .collect(Collectors.toList());
 
 
-    //todo: need to create fields in jasper and data binding and fixing return type
-//    JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
-//            .compileReport(reportFile), params,
-//        new JRBeanCollectionDataSource(emergencyPatientRegInfoReportDtoList));
+    JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
+            .compileReport(reportFile), params, !CollectionUtils.isEmpty(emergencyPatientRegInfoReportDtoList) ?
+        new JRBeanCollectionDataSource(emergencyPatientRegInfoReportDtoList) : new JREmptyDataSource());
 
-//    return JasperExportManager.exportReportToPdf(jasperPrint);
+    return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
 }
