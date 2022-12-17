@@ -114,7 +114,7 @@
 					<text><![CDATA[রক্তের গ্রুপ :]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="106" y="285" width="32" height="20" uuid="44457a03-01f3-40f9-aa22-dd00966ca3df">
+					<reportElement x="108" y="285" width="32" height="20" uuid="44457a03-01f3-40f9-aa22-dd00966ca3df">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -130,7 +130,7 @@
 					<text><![CDATA[জন্ম তারিখ :]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
-					<reportElement x="82" y="284" width="24" height="20" uuid="6ae9f5ff-0c56-4d8d-9277-2aca25c0e856">
+					<reportElement x="82" y="284" width="25" height="20" uuid="6ae9f5ff-0c56-4d8d-9277-2aca25c0e856">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -138,9 +138,9 @@
 					<textFieldExpression><![CDATA[$F{bloodGroupName} !=null ? $F{bloodGroupName} +",": ","]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="137" y="284" width="60" height="20" uuid="d1c1b5b0-f81a-4513-8711-f46915337bfb">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<reportElement x="140" y="284" width="58" height="20" uuid="d1c1b5b0-f81a-4513-8711-f46915337bfb">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Left" verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA[$F{genderName}]]></textFieldExpression>
@@ -171,7 +171,7 @@
 					<textElement textAlignment="Center">
 						<font fontName="Nikosh" size="12"/>
 					</textElement>
-					<text><![CDATA[ঠিকানাঃ মেডিকেল কলেজ রোড,সিলেট]]></text>
+					<text><![CDATA[ঠিকানাঃ মেডিকেল কলেজ রোড, সিলেট]]></text>
 				</staticText>
 				<staticText>
 					<reportElement x="230" y="136" width="60" height="20" uuid="629400d4-e132-4724-9c9f-2b4bc8dc6f5e">
