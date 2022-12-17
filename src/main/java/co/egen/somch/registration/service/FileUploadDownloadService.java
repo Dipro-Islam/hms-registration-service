@@ -9,6 +9,7 @@ import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
@@ -67,16 +68,17 @@ public class FileUploadDownloadService {
   private final FileService fileService;
 
 
-  public ResponseEntity<ApiResponse<FileInfoDto>> upload(MultipartFile file) {
-    return fileService.fileUpload(file, FileCategoryEnum.PatientProfilePicture.toString());
+  public ResponseEntity<ApiResponse<FileInfoDto>> upload(MultipartFile file,String fileCategory) {
+    if(Objects.equals(fileCategory,FileCategoryEnum.PatientPrescriptionRelatedFile.toString())){
+      return fileService.fileUpload(file, FileCategoryEnum.PatientPrescriptionRelatedFile.toString());
+    }
+    throw new UserInformException("file category is unknown");
+
   }
 
+  public byte[] download(String fileId) {
 
-  public byte[] download(String registrationId) {
-    PatientRegInfo patientRegInfo = patientRegInfoRepository.findById(registrationId)
-      .orElseThrow(() -> new NotFoundException(
-        String.format("PatientRegInfo not found with id [%s]", registrationId)));
-    return fileService.getFile("patientRegInfo.get()");
+    return fileService.getFile(fileId);
   }
 
 

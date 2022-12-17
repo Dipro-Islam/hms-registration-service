@@ -1,6 +1,7 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.file_service.FileInfoDto;
+import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -21,7 +22,7 @@ import java.util.UUID;
 @RequestMapping(path = "/file-upload-download")
 @Slf4j
 @AllArgsConstructor
-public class FileUploadDownloadController {
+public class FileUploadDownloadController extends BadRequestHandler {
   
   private final FileUploadDownloadService fileUploadDownloadService;
   private final ApiResponseEntityFactory responseFactory;
@@ -29,10 +30,11 @@ public class FileUploadDownloadController {
 
   @PostMapping("/upload")
   public ResponseEntity<ApiResponse<FileInfoDto>> upload(
-    @RequestPart(value = "file") MultipartFile file
+    @RequestPart(value = "file") MultipartFile file,
+    @RequestParam( "fileCategory") String fileCategory
   ) {
     try {
-      ResponseEntity<ApiResponse<FileInfoDto>> t= fileUploadDownloadService.upload(file);
+      ResponseEntity<ApiResponse<FileInfoDto>> t= fileUploadDownloadService.upload(file,fileCategory);
       t.getBody().getData().setFileRootPath(null);
       t.getBody().getData().setFileRelativePath(null);
       return t;
@@ -43,12 +45,12 @@ public class FileUploadDownloadController {
   }
   
   @GetMapping(value = "/download", produces = "application/octet-stream")
-  public ResponseEntity<?> download(@RequestParam String id) {
+  public ResponseEntity<?> download( @RequestParam( "fileId") String fileId) {
     try {
       final HttpHeaders headers = new HttpHeaders();
       headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=profile.jpg");
       headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.CONTENT_DISPOSITION);
-      byte[] file = this.fileUploadDownloadService.download(id);
+      byte[] file = this.fileUploadDownloadService.download(fileId);
       return ResponseEntity.ok()
           .headers(headers)
           .contentLength(file.length)
