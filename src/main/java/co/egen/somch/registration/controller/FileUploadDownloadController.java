@@ -1,6 +1,7 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.file_service.FileInfoDto;
+import co.egen.somch.common.enums.file_service.FileCategoryEnum;
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
@@ -27,14 +28,12 @@ public class FileUploadDownloadController extends BadRequestHandler {
   private final FileUploadDownloadService fileUploadDownloadService;
   private final ApiResponseEntityFactory responseFactory;
 
-
-  @PostMapping("/upload")
-  public ResponseEntity<ApiResponse<FileInfoDto>> upload(
-    @RequestPart(value = "file") MultipartFile file,
-    @RequestParam( "fileCategory") String fileCategory
+  @PostMapping("/prescription-file-upload")
+  public ResponseEntity<ApiResponse<FileInfoDto>> prescriptionFileUpload(
+    @RequestPart(value = "file") MultipartFile file
   ) {
     try {
-      ResponseEntity<ApiResponse<FileInfoDto>> t= fileUploadDownloadService.upload(file,fileCategory);
+      ResponseEntity<ApiResponse<FileInfoDto>> t= fileUploadDownloadService.upload(file,FileCategoryEnum.PatientPrescriptionRelatedFile.toString());
       t.getBody().getData().setFileRootPath(null);
       t.getBody().getData().setFileRelativePath(null);
       return t;
@@ -43,7 +42,22 @@ public class FileUploadDownloadController extends BadRequestHandler {
       return responseFactory.errorResponse();
     }
   }
-  
+
+  @PostMapping("/employee-signature-upload")
+  public ResponseEntity<ApiResponse<FileInfoDto>> employeeSignatureUpload(
+    @RequestPart(value = "file") MultipartFile file
+  ) {
+    try {
+      ResponseEntity<ApiResponse<FileInfoDto>> t= fileUploadDownloadService.upload(file,FileCategoryEnum.EmployeeSignature.toString());
+      t.getBody().getData().setFileRootPath(null);
+      t.getBody().getData().setFileRelativePath(null);
+      return t;
+    } catch (Exception e) {
+      log.error("Error in patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+
   @GetMapping(value = "/download", produces = "application/octet-stream")
   public ResponseEntity<?> download( @RequestParam( "fileId") String fileId) {
     try {

@@ -21,9 +21,6 @@ public interface FileServiceProxy {
 		@RequestPart(value = "file") MultipartFile file,
 		@RequestPart(value = "fileInfoRequestDtoStr") String fileInfoRequestDtoStr);
 
-	/*@PostMapping(value = "/v1/resource-bucket/get-file")
-	byte[]  employeeProfileImageGet(@RequestBody FileInfoDto fileInfoDto);*/
-
 	@PostMapping(value = RegistrationMicroServiceUsingFeignApi.FileServiceProxyFileDownload)
 	byte[]  fileDownload(@RequestParam String fileId);
 }
