@@ -18,8 +18,8 @@
 	<field name="age" class="java.lang.String"/>
 	<field name="phoneNumber" class="java.lang.String"/>
 	<field name="patientType" class="java.lang.String"/>
-	<variable name="category_COUNT" class="java.lang.Integer" calculation="Count">
-		<variableExpression><![CDATA[$V{categoryGroup_COUNT}]]></variableExpression>
+	<variable name="row_COUNT" class="java.lang.Integer" resetType="Group" resetGroup="categoryGroup" incrementType="Group" incrementGroup="categoryGroup" calculation="Count">
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
 	</variable>
 	<group name="dateGroup">
 		<groupExpression><![CDATA[$F{registrationFormattedDate}]]></groupExpression>
@@ -149,17 +149,17 @@
 					</textElement>
 					<text><![CDATA[:]]></text>
 				</staticText>
-				<textField isBlankWhenNull="true">
-					<reportElement x="524" y="2" width="32" height="20" uuid="80ae22c3-a55d-42ac-ac50-25270d34d564">
+				<textField evaluationTime="Group" evaluationGroup="categoryGroup" isBlankWhenNull="true">
+					<reportElement x="516" y="2" width="32" height="20" uuid="80ae22c3-a55d-42ac-ac50-25270d34d564">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Left" verticalAlignment="Middle">
 						<font isBold="true"/>
-						<paragraph leftIndent="5"/>
+						<paragraph leftIndent="2"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$V{categoryGroup_COUNT}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
 					<reportElement x="68" y="0" width="113" height="20" uuid="42b60ecb-eb8b-4e4d-a0a9-6dac29b7c66e">
@@ -174,7 +174,7 @@
 					<textFieldExpression><![CDATA[$F{patientCategory}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="514" y="2" width="10" height="20" uuid="af0c60f8-e885-4dce-a4d9-bf1072cb0b29">
+					<reportElement x="506" y="2" width="10" height="20" uuid="af0c60f8-e885-4dce-a4d9-bf1072cb0b29">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -184,8 +184,9 @@
 					<text><![CDATA[:]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="444" y="2" width="70" height="20" uuid="34af8e33-d5b6-4988-b3ea-dbf91d7b2ebe">
+					<reportElement x="444" y="2" width="62" height="20" uuid="34af8e33-d5b6-4988-b3ea-dbf91d7b2ebe">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement verticalAlignment="Middle">
 						<font isBold="true"/>
@@ -220,7 +221,7 @@
 				<text><![CDATA[Medical Road, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640247]]></text>
 			</staticText>
 			<line>
-				<reportElement x="195" y="98" width="172" height="1" uuid="9a0b9de2-8050-4f76-9fba-857a12529699">
+				<reportElement x="210" y="98" width="140" height="1" uuid="9a0b9de2-8050-4f76-9fba-857a12529699">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 			</line>
@@ -389,29 +390,48 @@
 		<band/>
 	</columnFooter>
 	<pageFooter>
-		<band height="17">
-			<staticText>
-				<reportElement x="166" y="4" width="176" height="13" uuid="1e49ebbe-10e5-44a9-8a94-1440810b006b">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<text><![CDATA[Powered By eGeneration, MARS & JV]]></text>
-			</staticText>
-			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
-				<reportElement x="0" y="4" width="166" height="13" uuid="72db8221-2d7e-4b48-bdab-19767f1c27f4">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textFieldExpression><![CDATA["Print By: "+$P{preparedBy}]]></textFieldExpression>
-			</textField>
+		<band height="25">
 			<textField>
-				<reportElement mode="Opaque" x="347" y="4" width="162" height="13" backcolor="#FFFFFF" uuid="d836755f-7f5a-42ba-9e4f-a29a4d892775"/>
-				<textElement textAlignment="Right"/>
+				<reportElement mode="Opaque" x="366" y="12" width="162" height="13" backcolor="#FFFFFF" uuid="de0f6cd9-f62a-4516-855d-64eb0a97db4e"/>
+				<textElement textAlignment="Right" verticalAlignment="Bottom">
+					<font size="8"/>
+				</textElement>
 				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
 			</textField>
+			<staticText>
+				<reportElement x="1" y="12" width="39" height="13" uuid="d1f0b250-24bb-401d-9f5a-37e95ad780f9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Print Date:]]></text>
+			</staticText>
 			<textField evaluationTime="Report">
-				<reportElement mode="Opaque" x="509" y="4" width="40" height="13" backcolor="#FFFFFF" uuid="44f1e61b-31ca-457f-a878-1af834139ec1"/>
-				<textElement textAlignment="Left"/>
+				<reportElement mode="Opaque" x="528" y="12" width="40" height="13" backcolor="#FFFFFF" uuid="3919d977-41dd-4829-8f13-c49c99337047"/>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font size="8"/>
+				</textElement>
 				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
+			<textField pattern="dd/MM/yyyy h:mm:ss a z">
+				<reportElement x="40" y="12" width="120" height="13" uuid="575fbaf5-9926-49b2-a77a-ac24ad825e5a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Bottom">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="186" y="12" width="176" height="13" uuid="21936346-2ea6-44d2-94bd-c3a4fe554681">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Powered By: eGeneration Ltd]]></text>
+			</staticText>
 		</band>
 	</pageFooter>
 	<summary>
