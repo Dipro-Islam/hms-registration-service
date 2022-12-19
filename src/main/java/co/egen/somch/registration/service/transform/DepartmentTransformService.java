@@ -23,6 +23,7 @@ public class DepartmentTransformService {
           .setIpd(department.getIpd())
           .setDental(department.getDental())
           .setEye(department.getEye())
+          .setEmergency(department.getEmergency())
 
           .setRadiology(department.getRadiology())
           .setPathology(department.getPathology())
@@ -44,6 +45,7 @@ public class DepartmentTransformService {
           .ipd(departmentDto.getIpd())
           .dental(departmentDto.getDental())
           .eye(departmentDto.getEye())
+          .emergency(departmentDto.getEmergency())
 
           .radiology(departmentDto.getRadiology())
           .pathology(departmentDto.getPathology())
