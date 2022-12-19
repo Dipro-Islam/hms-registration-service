@@ -17,7 +17,6 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('delete_/api/v1/billing/discount-authority', 'delete', '/api/v1/billing/discount-authority', 'Billing'),
 ('get_/api/v1/billing/discount-authority', 'get', '/api/v1/billing/discount-authority', 'Billing'),
 ('post_/api/v1/billing/discount-authority/search', 'post', '/api/v1/billing/discount-authority/search', 'Billing'),
-('post_/api/v1/billing/discount-authority/search-list', 'post', '/api/v1/billing/discount-authority/search-list', 'Billing'),
 
 ('get_/api/v1/billing/discount-type', 'get', '/api/v1/billing/discount-type', 'Billing'),
 
@@ -33,10 +32,10 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('get_/api/v1/billing/invoice/with-free-refund', 'get', '/api/v1/billing/invoice/with-free-refund', 'Billing'),
 ('post_/api/v1/billing/invoice/search', 'post', '/api/v1/billing/invoice/search', 'Billing'),
 ('post_/api/v1/billing/invoice/search/draft', 'post', '/api/v1/billing/invoice/search/draft', 'Billing'),
+('post_/api/v1/billing/invoice/radiology-investigations', 'post', '/api/v1/billing/invoice/radiology-investigations', 'Billing'),
 
 ('post_/api/v1/billing/invoice-detail/cancel-and-refund-items', 'post', '/api/v1/billing/invoice-detail/cancel-and-refund-items', 'Billing'),
-('post_/api/v1/billing/invoice-detail/approve-draft-items', 'post', '/api/v1/billing/invoice-detail/approve-draft-items', 'Billing'),
-('post_/api/v1/billing/invoice-detail/mark-performed-items', 'post', '/api/v1/billing/invoice-detail/mark-performed-items', 'Billing'),
+('post_/api/v1/billing/invoice-detail/performed-items', 'post', '/api/v1/billing/invoice-detail/performed-items', 'Billing'),
 ('post_/api/v1/billing/invoice-detail/search/billed/items', 'post', '/api/v1/billing/invoice-detail/search/billed/items', 'Billing'),
 
 ('post_/api/v1/billing/invoice-file/upload-cancel-refund-item-file', 'post', '/api/v1/billing/invoice-file/upload-cancel-refund-item-file', 'Billing'),
@@ -46,6 +45,11 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 
 ('get_/api/v1/billing/invoice-report/print-invoice', 'get', '/api/v1/billing/invoice-report/print-invoice', 'Billing'),
 ('post_/api/v1/billing/invoice-report/search', 'post', '/api/v1/billing/invoice-report/search', 'Billing'),
+('post_/api/v1/billing/invoice-report/collection-report-summary', 'post', '/api/v1/billing/invoice-report/collection-report-summary', 'Billing'),
+('post_/api/v1/billing/invoice-report/collection-report-detail', 'post', '/api/v1/billing/invoice-report/collection-report-detail', 'Billing'),
+('post_/api/v1/billing/invoice-report/hospital-collection-summary', 'post', '/api/v1/billing/invoice-report/hospital-collection-summary', 'Billing'),
+('post_/api/v1/billing/invoice-report/hospital-collection-detail', 'post', '/api/v1/billing/invoice-report/hospital-collection-detail', 'Billing'),
+('post_/api/v1/billing/invoice-report/refund-detail', 'post', '/api/v1/billing/invoice-report/refund-detail', 'Billing'),
 
 ('post_/api/v1/billing/laboratory-support/billing/test-item/by-name', 'post', '/api/v1/billing/laboratory-support/billing/test-item/by-name', 'Billing'),
 ('post_/api/v1/billing/laboratory-support/billing/test-item/by-id-list', 'post', '/api/v1/billing/laboratory-support/billing/test-item/by-id-list', 'Billing'),
