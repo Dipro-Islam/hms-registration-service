@@ -138,7 +138,6 @@ public class DepartmentRoomService {
     final QDepartment d = QDepartment.department;
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
 
-    departmentRoomSearchDto.setEnabled(true);
     Predicate predicate = DepartmentRoomPredicateService.getDepartmentRoomSearchPredicate(departmentRoomSearchDto);
 
     List<DepartmentRoomProjection> departmentRoomProjectionList = query.from(dr)

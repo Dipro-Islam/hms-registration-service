@@ -3,8 +3,10 @@ package co.egen.somch.registration.service.predicate;
 import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.registration.controller.request_dto.DepartmentRoomSearchDto;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
+import co.egen.somch.registration.entity.QDepartment;
 import co.egen.somch.registration.entity.QDepartmentRoom;
 import co.egen.somch.registration.entity.QEmployee;
+import co.egen.somch.registration.entity.QRoom;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
@@ -17,6 +19,8 @@ public class DepartmentRoomPredicateService {
 
 
   private static final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
+  private static final QRoom qRoom = QRoom.room;
+  private static final QDepartment qDepartment = QDepartment.department;
 
   public static Predicate getDepartmentRoomSearchPredicate(DepartmentRoomSearchDto departmentRoomSearchDto) {
 
@@ -40,6 +44,14 @@ public class DepartmentRoomPredicateService {
 
     if (!Objects.isNull(departmentRoomSearchDto.getEnabled())) {
       whereCondition.and(qDepartmentRoom.enabled.eq(departmentRoomSearchDto.getEnabled()));
+    }
+
+    if (!Objects.isNull(departmentRoomSearchDto.getRoomEnabled())) {
+      whereCondition.and(qDepartmentRoom.room.enabled.eq(departmentRoomSearchDto.getRoomEnabled()));
+    }
+
+    if (!Objects.isNull(departmentRoomSearchDto.getDepartmentEnabled())) {
+      whereCondition.and(qDepartmentRoom.department.enabled.eq(departmentRoomSearchDto.getDepartmentEnabled()));
     }
 
     if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getDepartmentTypeList())) {

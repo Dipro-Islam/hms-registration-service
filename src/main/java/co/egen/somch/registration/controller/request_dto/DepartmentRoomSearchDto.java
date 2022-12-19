@@ -22,6 +22,9 @@ public class DepartmentRoomSearchDto {
 
 	private Boolean enabled;
 
+	private Boolean departmentEnabled;
+	private Boolean roomEnabled;
+
 	private Integer page;
 	private Integer size = 10;
 }
