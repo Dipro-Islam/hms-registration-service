@@ -79,7 +79,7 @@ public class LookupDetailRelationService {
     var lookupDetailRelationList = querydsl.applySorting(pageable.getSort(), query)
       .from(qLookupDetailRelation)
       .where(predicate)
-        .orderBy(qLookupDetailRelation.createdBy.desc())
+      .orderBy(qLookupDetailRelation.createdBy.desc())
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();

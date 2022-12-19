@@ -34,8 +34,6 @@ public class PatientRegInfoForFileController {
   private final PatientRegInfoService patientRegInfoService;
   private final ApiResponseEntityFactory responseFactory;
 
-
-
   @PostMapping("/profile-image")
   public ResponseEntity<ApiResponse<FileInfoDto>> savePatientProfileImage(@RequestPart(value = "file") MultipartFile file) {
     try {
@@ -154,7 +152,6 @@ public class PatientRegInfoForFileController {
       return responseFactory.errorResponse();
     }
   }
-
 
 
 }

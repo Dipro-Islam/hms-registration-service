@@ -1,0 +1,81 @@
+package co.egen.somch.registration.controller;
+
+import co.egen.somch.common.dto.file_service.FileInfoDto;
+import co.egen.somch.common.enums.file_service.FileCategoryEnum;
+import co.egen.somch.common.exception.BadRequestHandler;
+import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.model.ApiResponse;
+import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.service.FileUploadDownloadService;
+import co.egen.somch.registration.service.PatientRegInfoService;
+import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping(path = "/file-upload-download")
+@Slf4j
+@AllArgsConstructor
+public class FileUploadDownloadController extends BadRequestHandler {
+  
+  private final FileUploadDownloadService fileUploadDownloadService;
+  private final ApiResponseEntityFactory responseFactory;
+
+  @PostMapping("/prescription-file-upload")
+  public ResponseEntity<ApiResponse<FileInfoDto>> prescriptionFileUpload(
+    @RequestPart(value = "file") MultipartFile file
+  ) {
+    try {
+      ResponseEntity<ApiResponse<FileInfoDto>> t= fileUploadDownloadService.upload(file,FileCategoryEnum.PatientPrescriptionRelatedFile.toString());
+      t.getBody().getData().setFileRootPath(null);
+      t.getBody().getData().setFileRelativePath(null);
+      return t;
+    } catch (Exception e) {
+      log.error("Error in patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+
+  @PostMapping("/employee-signature-upload")
+  public ResponseEntity<ApiResponse<FileInfoDto>> employeeSignatureUpload(
+    @RequestPart(value = "file") MultipartFile file
+  ) {
+    try {
+      ResponseEntity<ApiResponse<FileInfoDto>> t= fileUploadDownloadService.upload(file,FileCategoryEnum.EmployeeSignature.toString());
+      t.getBody().getData().setFileRootPath(null);
+      t.getBody().getData().setFileRelativePath(null);
+      return t;
+    } catch (Exception e) {
+      log.error("Error in patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+
+  @GetMapping(value = "/download", produces = "application/octet-stream")
+  public ResponseEntity<?> download( @RequestParam( "fileId") String fileId) {
+    try {
+      final HttpHeaders headers = new HttpHeaders();
+      headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=profile.jpg");
+      headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.CONTENT_DISPOSITION);
+      byte[] file = this.fileUploadDownloadService.download(fileId);
+      return ResponseEntity.ok()
+          .headers(headers)
+          .contentLength(file.length)
+          .contentType(MediaType.APPLICATION_OCTET_STREAM)
+          .body(file);
+    } catch (Exception e) {
+      e.printStackTrace();
+      return responseFactory.errorResponse();
+    }
+  }
+
+
+
+}

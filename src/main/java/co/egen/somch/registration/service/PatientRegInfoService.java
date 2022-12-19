@@ -778,7 +778,7 @@ public class PatientRegInfoService {
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/emergency_patient_list_report.jrxml");
 
     var params = new HashMap<String, Object>();
-    params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO_SM));
+    params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("startDate", searchDto.getStartDate());
     params.put("endDate", searchDto.getEndDate());
 

@@ -39,7 +39,7 @@ public class PatientRegInfoPredicateService {
             builder.and(qPatientRegInfo.phoneNumber.containsIgnoreCase(searchDto.getPhone()));
         }
         if (!StringUtils.isEmpty(searchDto.getBloodGroup())) {
-            builder.and(qPatientRegInfo.bloodGroupName.containsIgnoreCase(searchDto.getBloodGroup()));
+            builder.and(qPatientRegInfo.bloodGroupName.eq(searchDto.getBloodGroup()));
         }
         if (!StringUtils.isEmpty(searchDto.getNid())) {
             builder.and(qPatientRegInfo.nationalId.containsIgnoreCase(searchDto.getNid()));

@@ -54,7 +54,7 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
                     qEmployee.emailPersonal, qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName,
                     qEmployee.lastName, qEmployee.fatherName, qEmployee.motherName, qDepartment.id, qDepartment.name,
                     qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
-                    qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
+                    qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
             .fetch();
 
     return new PageImpl<>(employeeDepartmentProjectionList);
@@ -81,7 +81,7 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
     List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = new ArrayList<>(query.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
         qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
         qEmployee.motherName, qDepartment.id, qDepartment.name, qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
-        qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
+        qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
       .fetch());
 
 
@@ -102,7 +102,7 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
     employeeDepartmentProjectionList.addAll(queryAuthTrans.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
         qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
         qEmployee.motherName, qDepartment.id, qDepartment.name, qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
-        qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
+        qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
       .fetch());
 
     return employeeDepartmentProjectionList.stream().sorted(Comparator.comparing(EmployeeDepartmentProjection::getDepartmentName)).collect(Collectors.toList());
@@ -126,7 +126,7 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
             .select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
                     qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
                     qEmployee.motherName, qDepartment.id, qDepartment.name, qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
-                    qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
+                    qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
             .fetch();
 
     return new PageImpl<>(employeeDepartmentProjectionList);
