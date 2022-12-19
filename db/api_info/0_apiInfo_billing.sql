@@ -17,7 +17,6 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('delete_/api/v1/billing/discount-authority', 'delete', '/api/v1/billing/discount-authority', 'Billing'),
 ('get_/api/v1/billing/discount-authority', 'get', '/api/v1/billing/discount-authority', 'Billing'),
 ('post_/api/v1/billing/discount-authority/search', 'post', '/api/v1/billing/discount-authority/search', 'Billing'),
-('post_/api/v1/billing/discount-authority/search-list', 'post', '/api/v1/billing/discount-authority/search-list', 'Billing'),
 
 ('get_/api/v1/billing/discount-type', 'get', '/api/v1/billing/discount-type', 'Billing'),
 
@@ -37,7 +36,6 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 
 ('post_/api/v1/billing/invoice-detail/cancel-and-refund-items', 'post', '/api/v1/billing/invoice-detail/cancel-and-refund-items', 'Billing'),
 ('post_/api/v1/billing/invoice-detail/performed-items', 'post', '/api/v1/billing/invoice-detail/performed-items', 'Billing'),
-('post_/api/v1/billing/invoice-detail/mark-performed-items', 'post', '/api/v1/billing/invoice-detail/mark-performed-items', 'Billing'),
 ('post_/api/v1/billing/invoice-detail/search/billed/items', 'post', '/api/v1/billing/invoice-detail/search/billed/items', 'Billing'),
 
 ('post_/api/v1/billing/invoice-file/upload-cancel-refund-item-file', 'post', '/api/v1/billing/invoice-file/upload-cancel-refund-item-file', 'Billing'),
