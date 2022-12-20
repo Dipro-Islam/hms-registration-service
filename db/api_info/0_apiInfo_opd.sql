@@ -6,7 +6,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/opd/appointment/search/currentEmployee', 'post', '/api/v1/opd/appointment/search/currentEmployee', 'OPD'),
 ('get_/api/v1/opd/appointment/appointmentRoomSummery/department', 'get', '/api/v1/opd/appointment/appointmentRoomSummery/department', 'OPD'),
 ('post_/api/v1/opd/appointment/download-department-serial-slip', 'post', '/api/v1/opd/appointment/download-department-serial-slip', 'OPD'),
-('post_/api/v1/opd/appointment/download-ticket-appointment-slip', 'post', '/api/v1/opd/appointment/download-ticket-appointment-slip', 'OPD'),
+('post_/api/v1/opd/appointment/download-emergency-department-serial-slip', 'post', '/api/v1/opd/appointment/download-emergency-department-serial-slip', 'OPD'),
 
 ('post_/api/v1/opd/appointment-queue/search', 'post', '/api/v1/opd/appointment-queue/search', 'OPD'),
 
@@ -86,6 +86,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('put_/api/v1/opd/ticket', 'put', '/api/v1/opd/ticket', 'OPD'),
 ('post_/api/v1/opd/ticket/search', 'post', '/api/v1/opd/ticket/search', 'OPD'),
 ('post_/api/v1/opd/ticket/patient/search', 'post', '/api/v1/opd/ticket/patient/search', 'OPD'),
-('post_/api/v1/opd/ticket/download-registration-ticket', 'post', '/api/v1/opd/ticket/download-registration-ticket', 'OPD')
+('post_/api/v1/opd/ticket/download-registration-ticket', 'post', '/api/v1/opd/ticket/download-registration-ticket', 'OPD'),
+('post_/api/v1/opd/ticket/download-emergency-registration-ticket', 'post', '/api/v1/opd/appointment/download-emergency-registration-ticket', 'OPD')
 ;
 
