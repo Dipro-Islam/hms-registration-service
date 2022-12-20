@@ -63,7 +63,8 @@ public class EmployeeResourceWiseAccessServiceForStore {
 						qEmployee.employeeTypeEnumKey,
 						qEmployeeResourceWiseAccess.resourceId,
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
-						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
+						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
+						qEmployeeResourceWiseAccess.isDefault))
 				.fetch();
 	}
 
@@ -112,7 +113,8 @@ public class EmployeeResourceWiseAccessServiceForStore {
 						qEmployee.employeeTypeEnumKey,
 						qEmployeeResourceWiseAccess.resourceId,
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
-						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue
+						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
+						qEmployeeResourceWiseAccess.isDefault
 				))
 				.fetch();
 		return new PageImpl<>(employeeRoomProjectionList);

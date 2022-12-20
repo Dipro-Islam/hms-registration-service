@@ -105,5 +105,5 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "employeeId": "d88373cf-383f-46cc-8d08-5471b7f8a062"
+  "employeeId": "0"
 }

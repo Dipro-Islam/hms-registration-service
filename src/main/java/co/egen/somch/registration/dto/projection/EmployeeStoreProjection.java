@@ -34,11 +34,24 @@ public class EmployeeStoreProjection {
 	private String resourceWiseAccessEnumKey;
 	private String resourceWiseAccessEnumValue;
 
+	private Boolean isDefault;
+
 	@QueryProjection
-	public EmployeeStoreProjection(String employeeResourceAccessId, String employeeId, String employeeNcId, String emailPersonal,
-                                 String contactNumber, String fullName, String firstName, String lastName, String fatherName,
-                                 String motherName, EmployeeTypeEnum employeeTypeEnumKey, String storeId,
-                                 String resourceWiseAccessEnumKey, String resourceWiseAccessEnumValue) {
+	public EmployeeStoreProjection(String employeeResourceAccessId,
+																 String employeeId,
+																 String employeeNcId,
+																 String emailPersonal,
+                                 String contactNumber,
+																 String fullName,
+																 String firstName,
+																 String lastName,
+																 String fatherName,
+                                 String motherName,
+																 EmployeeTypeEnum employeeTypeEnumKey,
+																 String storeId,
+                                 String resourceWiseAccessEnumKey,
+																 String resourceWiseAccessEnumValue,
+																 Boolean isDefault) {
 		this.employeeResourceAccessId = employeeResourceAccessId;
 		this.employeeId = employeeId;
 		this.employeeNcId = employeeNcId;
@@ -53,5 +66,6 @@ public class EmployeeStoreProjection {
 		this.storeId = storeId;
 		this.resourceWiseAccessEnumKey = resourceWiseAccessEnumKey;
 		this.resourceWiseAccessEnumValue = resourceWiseAccessEnumValue;
+		this.isDefault = isDefault;
 	}
 }
