@@ -46,15 +46,19 @@ public class RoomTransformService {
   }
 
   public static Room mapRoomFromRoomWithDepartmentDto(Room room, RoomWithDepartmentDto roomWithDepartmentDto) {
-    return room
-      .setId(roomWithDepartmentDto.getId())
-      .setName(roomWithDepartmentDto.getName())
-      .setDescription(roomWithDepartmentDto.getDescription())
-      .setCapacity(roomWithDepartmentDto.getCapacity())
-      .setSize(roomWithDepartmentDto.getSize())
-      .setFloorId(roomWithDepartmentDto.getFloorId())
-      .setFloorName(roomWithDepartmentDto.getFloorName())
-      .setBuildingId(roomWithDepartmentDto.getBuildingId())
-      .setBuildingName(roomWithDepartmentDto.getBuildingName());
+    var rT = room.builder()
+      .id(roomWithDepartmentDto.getId())
+      .name(roomWithDepartmentDto.getName())
+      .description(roomWithDepartmentDto.getDescription())
+      .capacity(roomWithDepartmentDto.getCapacity())
+      .size(roomWithDepartmentDto.getSize())
+      .floorId(roomWithDepartmentDto.getFloorId())
+      .floorName(roomWithDepartmentDto.getFloorName())
+      .buildingId(roomWithDepartmentDto.getBuildingId())
+      .buildingName(roomWithDepartmentDto.getBuildingName())
+      .build()
+      ;
+    rT.setEnabled(roomWithDepartmentDto.getEnabled());
+    return rT;
   }
 }

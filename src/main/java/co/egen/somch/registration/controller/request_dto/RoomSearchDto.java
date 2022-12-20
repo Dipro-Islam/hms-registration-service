@@ -17,6 +17,7 @@ public class RoomSearchDto {
 	private String id;
 	private List<String> idList;
 	private String searchTerm;
+	private Boolean enabled;
 	private Integer page;
 	private Integer size = 10;
 }

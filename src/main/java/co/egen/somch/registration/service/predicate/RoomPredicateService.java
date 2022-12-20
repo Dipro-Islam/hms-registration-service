@@ -7,6 +7,8 @@ import com.querydsl.core.types.Predicate;
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 
+import java.util.Objects;
+
 public class RoomPredicateService {
   private final static QRoom room = QRoom.room;
   
@@ -30,7 +32,10 @@ public class RoomPredicateService {
     if (CollectionUtils.isNotEmpty(roomSearchDto.getIdList())) {
       builder.and(room.id.in(roomSearchDto.getIdList()));
     }
-    builder.and(room.enabled.eq(true));
+    if (Objects.nonNull(roomSearchDto.getEnabled())) {
+      builder.and(room.enabled.eq(roomSearchDto.getEnabled()));
+    }
+    //builder.and(room.enabled.eq(true));
     return builder;
   }
   

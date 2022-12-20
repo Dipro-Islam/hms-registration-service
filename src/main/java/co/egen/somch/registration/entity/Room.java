@@ -1,8 +1,6 @@
 package co.egen.somch.registration.entity;
 
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
 
@@ -11,11 +9,13 @@ import java.util.List;
 
 @Entity
 @Table(name = "reg_room", uniqueConstraints = {
-    @UniqueConstraint(name = "uk_reg_room_name", columnNames = "name")
+  @UniqueConstraint(name = "uk_reg_room_name", columnNames = "name")
 })
-@Getter
 @Setter
+@Getter
 @NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Accessors(chain = true)
 public class Room extends Auditable {
   

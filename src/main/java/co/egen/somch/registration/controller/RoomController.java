@@ -30,8 +30,8 @@ public class RoomController {
     public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> save(
       @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
         try {
-            return responseFactory.saveResponse("room save success",
-                                                roomService.saveRoom(roomWithDepartmentDto));
+            return responseFactory.saveResponse(
+              "room save success", roomService.saveRoom(roomWithDepartmentDto));
         } catch (NotFoundException e) {
             log.error("{}", e.getMessage());
             return responseFactory.notFound(e.getMessage());
