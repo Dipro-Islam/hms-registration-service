@@ -36,6 +36,7 @@ public class Department extends Auditable {
   private Boolean dental;
   private Boolean eye;
   private Boolean emergency;
+  private Boolean therapy;
 
   private Boolean radiology;
   private Boolean pathology;

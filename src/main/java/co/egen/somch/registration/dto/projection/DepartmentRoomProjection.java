@@ -22,6 +22,7 @@ public class DepartmentRoomProjection {
 	private Boolean dental;
 	private Boolean eye;
 	private Boolean emergency;
+	private Boolean therapy;
 
 	private Boolean radiology;
 	private Boolean pathology;
@@ -39,7 +40,7 @@ public class DepartmentRoomProjection {
 
 	@QueryProjection
 	public DepartmentRoomProjection(String id, String departmentId, String departmentName,
-																	Boolean opd, Boolean ipd, Boolean dental, Boolean eye, Boolean emergency,
+																	Boolean opd, Boolean ipd, Boolean dental, Boolean eye, Boolean emergency,Boolean therapy,
 																	Boolean radiology, Boolean pathology, Boolean laboratory, Boolean defaultFlag,
 																	String roomId, String roomName, String description, Integer capacity,
 																	String size, String floorName) {
@@ -51,6 +52,7 @@ public class DepartmentRoomProjection {
 		this.dental = dental;
 		this.eye = eye;
 		this.emergency = emergency;
+		this.therapy = therapy;
 		this.radiology = radiology;
 		this.pathology = pathology;
 		this.laboratory = laboratory;
