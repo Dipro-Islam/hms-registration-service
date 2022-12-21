@@ -8,7 +8,6 @@ import java.util.List;
 
 @Setter
 @Getter
-//TODO need to move/call this to/from common
 public class RoomAccessSearchDto {
 
   private List<ResourceWiseAccessEnum> resourceWiseAccessEnumList;

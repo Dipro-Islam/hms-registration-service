@@ -224,21 +224,6 @@ public class PatientRegInfoController {
     }
   }
 
-  @PutMapping("update-patient-reg-info-account")
-  public ResponseEntity<ApiResponse<List<PatientRegInfoDto>>> updatePatientRegInfoAccount(
-      @Valid @RequestBody PatientRegInfoAccountUpdateDto patientRegInfoAccountUpdateDto) {
-    try {
-      return responseFactory.updateResponse("patient reg info account update successful",
-          patientRegInfoService.updatePatientRegInfoAccount(patientRegInfoAccountUpdateDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in patient reg info account update {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
-
   @PostMapping("/emergency-registered-patient-list")
   public ResponseEntity<?> printEmergencyRegisteredPatientList(@RequestBody PatientRegistrationSearchDto searchDto) {
     try {

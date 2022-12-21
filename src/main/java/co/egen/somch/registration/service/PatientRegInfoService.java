@@ -9,6 +9,7 @@ import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
@@ -81,7 +82,6 @@ public class PatientRegInfoService {
 
   @Transactional
   public PatientRegInfoDto savePatientRegInfo(PatientRegInfoDto patientRegInfoDto) {
-    //todo distributed lock
     synchronized (this) {
       patientRegInfoDto.setEnabled(true);
       patientRegInfoDto.getPatientRegInfoBasicDto().setPatientRegId(this.patientRegIdGenerator());
@@ -106,7 +106,7 @@ public class PatientRegInfoService {
 
   @Transactional
   public PatientRegInfoDto savePatientRegInfoByPatientAccount(PatientRegInfoDto patientRegInfoDto) {
-    //todo distributed lock
+
     synchronized (this) {
       patientRegInfoDto.setEnabled(true);
       patientRegInfoDto.getPatientRegInfoBasicDto().setPatientRegId(this.patientRegIdGenerator());
@@ -135,10 +135,10 @@ public class PatientRegInfoService {
 
   @Transactional
   public PatientRegInfoDto updateRegistration(PatientRegInfoDto patientRegInfoDto) {
-    //todo: need to throw the proper exception instead of NotFoundException
+
     if(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey() == PatientRelationTypeEnum.SELF
       && checkSelfPatientRelationTypeExist(patientRegInfoDto)){
-      throw new NotFoundException("Can not have more than one self");
+      throw new UserInformException("Can not have more than one self");
     }
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegInfoDto.getId());
     PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
@@ -170,7 +170,6 @@ public class PatientRegInfoService {
 
   @Transactional
   public PatientRegInfoDto updateRegistrationByPatient(PatientRegInfoDto patientRegInfoDto) {
-    //todo: need to throw the proper exception instead of NotFoundException
     if(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey() == PatientRelationTypeEnum.SELF
       && checkSelfPatientRelationTypeExist(patientRegInfoDto)){
       throw new NotFoundException("Can not have more than one self");
@@ -271,7 +270,6 @@ public class PatientRegInfoService {
 
 
   public String patientRegIdGenerator() {
-    //todo: need to implement distributed lock
     synchronized (this) {
       LocalDate localDate = LocalDate.now();
       String year = localDate.format(DateTimeFormatter.ofPattern("yy"));
@@ -744,34 +742,6 @@ public class PatientRegInfoService {
     patientRegInfo = patientRegInfoRepository.save(patientRegInfo);
     return mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
   }
-
-  @Transactional
-  public List<PatientRegInfoDto> updatePatientRegInfoAccount(PatientRegInfoAccountUpdateDto patientRegInfoAccountUpdateDto) {
-    //todo login current patient id
-    String id = patientRegInfoAccountUpdateDto.getId();
-    List<String> regInfoIds = patientRegInfoAccountUpdateDto.getPatientRegInfoBasicDtoList().stream()
-      .map(patientRegInfoBasicDto -> patientRegInfoBasicDto.getPatientRegId()).collect(Collectors.toList());
-    PatientAccount patientAccount = entityValidationService.validatePatient(id);
-    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
-    final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
-    var resultList = query
-      .from(qPatientRegInfo)
-      .where(qPatientRegInfo.patientRegId.in(regInfoIds))
-      .fetch();
-    var regMap = patientRegInfoAccountUpdateDto.getPatientRegInfoBasicDtoList().stream()
-      .collect(Collectors.toMap(itm -> itm.getPatientRegId(), itm -> itm));
-    var responseResultList = resultList.stream()
-      .filter(itm -> regMap.containsKey(itm.getPatientRegId()))
-      .map(patientRegInfo -> {
-        patientRegInfo.setPatientAccount(patientAccount);
-        patientRegInfo.setPatientRelationTypeEnumKey(regMap.get(patientRegInfo.getPatientRegId()).getPatientRelationTypeEnumKey());
-        return patientRegInfo;
-      }).collect(Collectors.toList());
-
-    List<PatientRegInfo> savePatientRegInfoList = patientRegInfoRepository.saveAll(responseResultList);
-    return savePatientRegInfoList.stream().map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto())).collect(Collectors.toList());
-  }
-
 
   public byte[] printEmergencyRegisteredPatientList(PatientRegistrationSearchDto searchDto) throws JRException {
 

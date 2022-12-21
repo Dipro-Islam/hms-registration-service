@@ -186,11 +186,9 @@ public class EmployeeService {
     employee.setForgetPasswordCodeGeneratedTime(LocalDateTime.now());
     employeeRepository.save(employee);
 
-    //todo: need to remove
     String url = String.format("http://localhost:4220/auth/reset-password?email=%s&code=%s", employeeEmail, passwordCode);
     System.out.println(url);
 
-    //todo: send email
   }
 
   public void passwordReset(PasswordResetRequest passwordResetRequest) {
@@ -201,11 +199,6 @@ public class EmployeeService {
       throw new IllegalArgumentException(String
           .format("New password and Re-type password don't match for user [%s]", employeeEmail));
     }
-
-    var employee = entityValidationService
-        .validateEmployeeByEmail(employeeEmail);
-
-    //todo: password reset in Keycloak
 
     log.info("Password reset for user {}", employeeEmail);
   }

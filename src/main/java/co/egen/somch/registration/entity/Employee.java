@@ -259,7 +259,6 @@ public class Employee extends Auditable {
   @Column(name = "signatory", length = 5000)
   private String signatory;
 
-  //todo: specialityJson
   @Column(name = "specialities", length = 5000)
   private String specialityList;
 
