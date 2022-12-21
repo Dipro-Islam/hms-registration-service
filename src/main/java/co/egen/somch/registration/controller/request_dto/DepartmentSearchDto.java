@@ -33,6 +33,8 @@ public class DepartmentSearchDto {
 
   private String searchTerm;
 
+  private Boolean onlyLaboratory;
+
   private Boolean enabled;
 
   private Integer page;

@@ -68,6 +68,12 @@ public class DepartmentPredicateService {
     if (!CollectionUtils.isEmpty(departmentSearchDto.getDepartmentIdList())) {
       builder.and(dept.id.in(departmentSearchDto.getDepartmentIdList()));
     }
+
+    if (Objects.nonNull(departmentSearchDto.getOnlyLaboratory())) {
+      builder.or(dept.laboratory.eq(departmentSearchDto.getOnlyLaboratory()));
+      builder.or(dept.pathology.eq(departmentSearchDto.getOnlyLaboratory()));
+      builder.or(dept.bloodBank.eq(departmentSearchDto.getOnlyLaboratory()));
+    }
     return builder;
   }
 }
