@@ -77,7 +77,6 @@ public class EmployeeService {
 
   public EmployeeDto updateEmployee(String id, EmployeeWithPasswordDto employeeWithPasswordDto) {
 
-    //todo: password update policy need to be fix
     Employee employee = entityValidationService.validateEmployee(id);
 
     if (isUsernameExists(employeeWithPasswordDto) && !employee.getUsername().equals(employeeWithPasswordDto.getUsername())) {
