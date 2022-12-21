@@ -55,6 +55,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('get_/api/v1/ris/test-item/get-test', 'get', '/api/v1/ris/test-item/get-test', 'Radiology'),
 ('post_/api/v1/ris/test-item/get-by-department-for-billing', 'post', '/api/v1/ris/test-item/get-by-department-for-billing', 'Radiology'),
 ('post_/api/v1/ris/test-item/search', 'post', '/api/v1/ris/test-item/search', 'Radiology'),
+('post_/api/v1/ris/test-item/get-by-investigation-ids-and-prescription-nc-id', 'post', '/api/v1/ris/test-item/get-by-investigation-ids-and-prescription-nc-id', 'Radiology'),
 
 ('post_/api/v1/ris/test-reporting/get-patient-test', 'post', '/api/v1/ris/test-reporting/get-patient-test', 'Radiology'),
 ('get_/api/v1/ris/test-reporting/get-patient-test', 'get', '/api/v1/ris/test-reporting/get-patient-test', 'Radiology'),
