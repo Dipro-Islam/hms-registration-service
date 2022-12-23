@@ -76,7 +76,6 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 
 ('post_/api/v1/opd/prescription-vital/search', 'post', '/api/v1/opd/prescription-vital/search', 'OPD'),
 
-('post_/api/v1/opd/referred-patient', 'post', '/api/v1/opd/referred-patient', 'OPD'),
 ('post_/api/v1/opd/referred-patient/search', 'post', '/api/v1/opd/referred-patient/search', 'OPD'),
 ('post_/api/v1/opd/referred-patient/search/currentEmployee', 'post', '/api/v1/opd/referred-patient/search/currentEmployee', 'OPD'),
 ('post_/api/v1/opd/referred-patient/search-with-detail', 'post', '/api/v1/opd/referred-patient/search-with-detail', 'OPD'),
