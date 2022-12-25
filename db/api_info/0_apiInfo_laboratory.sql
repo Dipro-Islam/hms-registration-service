@@ -71,6 +71,7 @@ INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
 ('post_/api/v1/lis/patient-test-result-detail/update-test-status', 'post', '/api/v1/lis/patient-test-result-detail/update-test-status', 'Laboratory'),
 ('post_/api/v1/lis/patient-test-result-detail/update-report-status', 'post', '/api/v1/lis/patient-test-result-detail/update-report-status', 'Laboratory'),
 ('post_/api/v1/lis/patient-test-result-detail/save-entry', 'post', '/api/v1/lis/patient-test-result-detail/save-entry', 'Laboratory'),
+('put_/api/v1/lis/patient-test/cancel-patient-test-details', 'put', '/api/v1/lis/patient-test/cancel-patient-test-details', 'Laboratory'),
 
 ('get_/api/v1/lis/report-entry/get-report-detail', 'get', '/api/v1/lis/report-entry/get-report-detail', 'Laboratory'),
 ('put_/api/v1/lis/report-entry/save-report-detail', 'put', '/api/v1/lis/report-entry/save-report-detail', 'Laboratory'),
