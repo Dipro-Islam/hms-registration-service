@@ -25,41 +25,41 @@ public class LookupDetailRelation extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @Column( nullable = false)
+  @Column(name = "lookup_enum_relation_enum_key")
   @Enumerated(EnumType.STRING)
   private LookupEnumRelationEnum lookupEnumRelationEnumKey;
 
-  @Column( nullable = false)
+  @Column(name = "module_enum_key_1")
   @Enumerated(EnumType.STRING)
   private ModuleEnum moduleEnumKey1;
 
-  @Column( nullable = false)
+  @Column(name = "lookup_enum_key_1")
   private String lookupEnumKey1;
 
-  @Column
+  @Column(name = "lookup_enum_value_1")
   private String lookupEnumValue1;
 
-  @Column(nullable = false)
+  @Column(name = "lookup_detail_id_1")
   private String lookupDetailId1;
 
-  @Column
+  @Column(name = "lookup_detail_name_1")
   private String lookupDetailName1;
 
 
-  @Column( nullable = false)
+  @Column(name = "module_enum_key_2")
   @Enumerated(EnumType.STRING)
   private ModuleEnum moduleEnumKey2;
 
-  @Column(nullable = false)
+  @Column(name = "lookup_enum_key_2")
   private String lookupEnumKey2;
 
-  @Column
+  @Column(name = "lookup_enum_value_2")
   private String lookupEnumValue2;
 
-  @Column(nullable = false)
+  @Column(name = "lookup_detail_id_2")
   private String lookupDetailId2;
 
-  @Column
+  @Column(name = "lookup_detail_name_2")
   private String lookupDetailName2;
 
 }

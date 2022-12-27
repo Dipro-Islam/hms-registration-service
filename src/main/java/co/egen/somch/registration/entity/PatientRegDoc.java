@@ -33,6 +33,5 @@ public class PatientRegDoc extends Auditable {
   
   @Column(name = "patient_reg_info_id", insertable = false, updatable = false)
   private String patientRegInfoId;
-  
-  
+
 }

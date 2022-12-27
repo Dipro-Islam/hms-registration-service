@@ -17,25 +17,11 @@ public class DoctorRoomLog extends Auditable {
     @GeneratedValue(generator="uuid")
     @GenericGenerator(name = "uuid", strategy = "uuid2")
     private String id;
-    
-    
-    @Column(name = "doctorRoomStatusEnumKey")
-	private String doctorRoomStatusEnumKey;
-    
-    /*@ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "employee_id")
-    private Employee employee;
-    
-    @Column(name = "employee_id", insertable = false, updatable = false)
-    private String employeeId;*/
-    
-    /*@ManyToOne
-    @JoinColumn(name = "room_id")
-    private Room room;
-    
-    @Column(name = "room_id", insertable = false, updatable = false)
-    private String roomId;*/
-    
-    
+
+
+    @Column(name = "doctor_room_status_enum_key")
+    private String doctorRoomStatusEnumKey;
+
+
 
 }

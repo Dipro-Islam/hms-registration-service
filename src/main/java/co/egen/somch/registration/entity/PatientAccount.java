@@ -64,4 +64,5 @@ public class PatientAccount extends Auditable {
 	public PatientAccount(String id) {
 		this.id = id;
 	}
+
 }

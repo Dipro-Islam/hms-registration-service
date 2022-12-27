@@ -177,7 +177,6 @@ public class PatientRegInfo extends Auditable {
   @Column(name = "permanent_upazila")
   private String permanentAddressUpazila;
 
-
   @Column(name = "permanent_address")
   private String permanentAddress;
 
@@ -225,4 +224,5 @@ public class PatientRegInfo extends Auditable {
   public PatientRegInfo(String id) {
     this.id = id;
   }
+
 }

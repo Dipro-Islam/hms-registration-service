@@ -42,6 +42,7 @@ public class Employee extends Auditable {
   @Column(name = "email_official")
   private String emailOfficial;
 
+  @Column(name = "system_admin_flag")
   private Boolean systemAdminFlag = false;
 
   @Column(name = "designation")
@@ -107,8 +108,7 @@ public class Employee extends Auditable {
   
   @Column(name = "contact_number")
   private String contactNumber;
-  
-  
+
   //other
   @Column(name = "religion")
   private String religion;
@@ -128,11 +128,10 @@ public class Employee extends Auditable {
   @Column(name = "employee_type_enum_key", length = 40)
   @Enumerated(EnumType.STRING)
   private EmployeeTypeEnum employeeTypeEnumKey;
+
   @Column(name = "employee_type_enum_value", length = 50)
   private String employeeTypeEnumValue;
-  
 
-  
   @Column(name = "card_no")
   private String cardNo;
   
@@ -177,8 +176,10 @@ public class Employee extends Auditable {
   
   @Column(name = "present_address_1")
   private String presentAddress1;
+
   @Column(name = "present_address_2")
   private String presentAddress2;
+
   @Column(name = "present_address_3")
   private String presentAddress3;
   
@@ -212,8 +213,10 @@ public class Employee extends Auditable {
   
   @Column(name = "permanent_address_1")
   private String permanentAddress1;
+
   @Column(name = "permanent_address_2")
   private String permanentAddress2;
+
   @Column(name = "permanent_address_3")
   private String permanentAddress3;
   
@@ -265,139 +268,6 @@ public class Employee extends Auditable {
   public Employee(String id) {
     this.id = id;
   }
-
-  /*
-    @Column(name = "designation")
-    private String designation;
-
-    @Column(name = "prefered_addr")
-    private String preferredAddress;
-
-    @Column(name = "referal_ind")
-    private Integer referralInd;
-
-    @Column(name = "reporting_ind")
-    private Integer reportingInd;
-
-    @Column(name = "ws_ind")
-    private Integer wsInd;
-
-    @Column(name = "rep_type")
-    private String repType;
-
-    @Column(name = "int_ext_ind")
-    private Integer intExtInd;
-
-    @Column(name = "opd_consultation_ind")
-    private Integer opdConsultationInd;
-
-    @Column(name = "opd_appointment_pol")
-    private Integer opdAppointmentPol;
-
-    @Column(name = "opd_confeecoll_pol")
-    private Integer opdConfeecollPol;
-
-    @Column(name = "avg_duration_min")
-    private Integer avgDurationMin;
-
-    @Column(name = "avg_load_per_day")
-    private Integer avgLoadPerDay;
-
-    @Column(name = "block_load")
-    private Integer blockLoad;
-
-    @Column(name = "ipd_consultation_ind")
-    private Integer ipdConsultationInd;
-
-    @Column(name = "emr_consultation_ind")
-    private Integer ermConsultationInd;
-
-    @Column(name = "primary_doctor_ind")
-    private Integer primaryDoctorInd;
-
-    @Column(name = "duty_doctor_ind")
-    private Integer dutyDoctorInd;
-
-    @Column(name = "anaestesiologis_ind")
-    private Integer anaestesiologisInd;
-
-    @Column(name = "nurse_ind")
-    private Integer nurseInd;
-
-    @Column(name = "sample_coll_ind")
-    private Integer sampleCollInd;
-
-    @Column(name = "surgeon_ind")
-    private Integer surgeonInd;
-
-    @Column(name = "specialization_pk_no")
-    private Long specializationId;
-
-    @Column(name = "room_no")
-    private Long roomNo;
-
-    @Column(name = "emr_consultation_fee")
-    private Double emrConsultationFee;
-
-    @Column(name = "daycare_consultation_fee")
-    private Double dayCareConsultationFee;
-
-    @Column(name = "opd_consultation_fee_fl")
-    private Double opdConsultationFeeFl;
-
-    @Column(name = "opd_consultation_fee_rp")
-    private Double opdConsultationFeeRp;
-
-    @Column(name = "opd_consultation_period")
-    private Double opdConsultationPeriod;
-
-    @Column(name = "daycare_ind")
-    private Double daycareInd;
-
-    @Column(name = "opd_consultation_fee_staff")
-    private Double opdConsultationFeeStaff;
-
-    @Column(name = "offday_remarks")
-    private Double offdayRemarks;
-
-    @Column(name = "doctor_signature")
-    private Double doctorSignature;
-
-    @Column(name = "qualification")
-    private Double qualification;
-
-    @Column(name = "remarks")
-    private String remarks;
-
-    @Column(name = "ss_no")
-    private String ssNo;
-
-    @Column(name = "fax_no")
-    private String faxNo;
-
-    @Column(name = "pe_care_of_addr")
-    private String peCareOfAddress;
-
-
-    @Column(name = "referral_not_teken")
-    private String referralNotTaken;
-
-    @Column(name = "act_ipd_consultation_fee")
-    private Double actIpdConsultationFee;
-
-    @Column(name = "disc_aloewd")
-    private Integer dueAllowed;
-
-    @Column(name = "doc_com_ind")
-    private Integer docComInd;
-
-    @Column(name = "doc_com_pct")
-    private Double docComPct;
-
-    @Column(name = "doc_lic_no")
-    private String docLicenceNo;
-
-    */
 
   @OneToMany(mappedBy = "employee", fetch = FetchType.LAZY)
   private List<EmployeeRole> employeeRoleList;

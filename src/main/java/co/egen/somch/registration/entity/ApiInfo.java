@@ -25,11 +25,13 @@ public class ApiInfo {
     @Id
     private String id;
 
+    @Column(name = "method")
     private String method;
 
+    @Column(name = "uri")
     private String uri;
 
-    @Column
+    @Column(name = "module_enum_key")
     @Enumerated(EnumType.STRING)
     private ModuleEnum moduleEnumKey;
 

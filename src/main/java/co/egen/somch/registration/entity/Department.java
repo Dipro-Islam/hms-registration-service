@@ -31,18 +31,37 @@ public class Department extends Auditable {
   @Column(name = "department_head")
   private String departmentHead;
 
+  @Column(name = "opd")
   private Boolean opd;
+  
+  @Column(name = "ipd")
   private Boolean ipd;
+
+  @Column(name = "dental")
   private Boolean dental;
+
+  @Column(name = "eye")
   private Boolean eye;
+
+  @Column(name = "emergency")
   private Boolean emergency;
+
+  @Column(name = "therapy")
   private Boolean therapy;
 
+  @Column(name = "radiology")
   private Boolean radiology;
+
+  @Column(name = "pathology")
   private Boolean pathology;
+
+  @Column(name = "laboratory")
   private Boolean laboratory;
+
+  @Column(name = "blood_bank")
   private Boolean bloodBank;
 
+  @Column(name = "default_flag")
   private Boolean defaultFlag;
 
   @OneToMany(mappedBy = "department", fetch = FetchType.LAZY)

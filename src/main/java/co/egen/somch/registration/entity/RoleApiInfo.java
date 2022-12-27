@@ -24,17 +24,17 @@ public class RoleApiInfo extends Auditable {
     private String id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "roleId")
+    @JoinColumn(name = "role_id")
     private Role role;
 
-    @Column(name = "roleId", insertable = false, updatable = false)
+    @Column(name = "role_id", insertable = false, updatable = false)
     private String roleId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "apiInfoId")
+    @JoinColumn(name = "api_info_id")
     private ApiInfo apiInfo;
 
-    @Column(name = "apiInfoId", insertable = false, updatable = false)
+    @Column(name = "api_info_id", insertable = false, updatable = false)
     private String apiInfoId;
 
 }

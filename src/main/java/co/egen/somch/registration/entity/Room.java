@@ -47,11 +47,7 @@ public class Room extends Auditable {
   
   @Column(name = "building_name")
   private String buildingName;//lookup detail
-    
-   /* @OneToMany(mappedBy = "room",fetch = FetchType.LAZY)
-    private List<DoctorRoomLog> doctorRoomLogList;*/
 
-  
   @OneToMany(mappedBy = "room", fetch = FetchType.LAZY)
   private List<DepartmentRoom> departmentRoomList;
   

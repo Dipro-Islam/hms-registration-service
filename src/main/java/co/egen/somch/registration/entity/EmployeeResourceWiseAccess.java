@@ -27,21 +27,30 @@ public class EmployeeResourceWiseAccess extends Auditable {
 	@GenericGenerator(name = "uuid", strategy = "uuid2")
 	private String id;
 
+	@Column(name = "employee_id")
 	private String employeeId;
 
+	@Column(name = "resource_id")
 	private String resourceId;
 
+	@Column(name = "resource_name")
 	private String resourceName;
 
+	@Column(name = "resource_enum_key")
 	@Enumerated(EnumType.STRING)
 	private ResourceEnum resourceEnumKey;
+
+	@Column(name = "resource_enum_value")
 	private String resourceEnumValue;
 
+	@Column(name = "resource_wise_access_enum_key")
 	@Enumerated(EnumType.STRING)
 	private ResourceWiseAccessEnum resourceWiseAccessEnumKey;
 
+	@Column(name = "resource_wise_access_enum_value")
 	private String resourceWiseAccessEnumValue;
 
+	@Column(name = "is_default")
 	private Boolean isDefault;
 
 }
