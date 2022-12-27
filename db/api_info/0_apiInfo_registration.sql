@@ -1,4 +1,4 @@
-INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
+INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/registration/api-info/search', 'post', '/api/v1/registration/api-info/search', 'Registration'),
 ('post_/api/v1/registration/api-info/search/by-role-api-info', 'post', '/api/v1/registration/api-info/search/by-role-api-info', 'Registration'),
 

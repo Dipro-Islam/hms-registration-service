@@ -1,5 +1,5 @@
 
-INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
+INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/billing/lookup-detail/byEnumKeyList', 'post', '/api/v1/billing/lookup-detail/byEnumKeyList', 'Billing'),
 
 ('post_/api/v1/billing/privilege-patient-type', 'post', '/api/v1/billing/privilege-patient-type', 'Billing'),

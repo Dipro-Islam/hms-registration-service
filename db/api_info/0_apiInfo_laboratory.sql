@@ -1,6 +1,6 @@
 
 
-INSERT INTO reg_api_info (id, method, uri, moduleEnumKey) VALUES
+INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/lis/analyzer-attribute-aligning', 'post', '/api/v1/lis/analyzer-attribute-aligning', 'Laboratory'),
 ('put_/api/v1/lis/analyzer-attribute-aligning', 'put', '/api/v1/lis/analyzer-attribute-aligning', 'Laboratory'),
 ('delete_/api/v1/lis/analyzer-attribute-aligning', 'delete', '/api/v1/lis/analyzer-attribute-aligning', 'Laboratory'),
