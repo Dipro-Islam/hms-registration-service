@@ -12,7 +12,7 @@ import javax.persistence.*;
 @Table(name = "reg_employee_resource_wise_access",
 		uniqueConstraints = {
 				@UniqueConstraint(name = "uk_reg_employee_resource_wise_access_employeeId_resourceenumkey_resourceId_resourceWiseAccessEnumKey",
-						columnNames = {"employeeId", "resourceenumkey", "resourceId", "resourceWiseAccessEnumKey"})
+						columnNames = {"employee_id", "resource_enum_key", "resource_id", "resource_wise_access_enum_key"})
 		})
 @Setter
 @Getter

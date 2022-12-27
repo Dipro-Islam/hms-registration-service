@@ -10,7 +10,7 @@ import java.util.List;
 @Entity
 @Table(name = "reg_employee_role",
   uniqueConstraints = {
-    @UniqueConstraint(name = "uk_reg_employee_role_employeeId_roleId", columnNames = {"employeeId", "roleId"})
+    @UniqueConstraint(name = "uk_reg_employee_role_employeeId_roleId", columnNames = {"employee_id", "role_id"})
   })
 @Setter
 @Getter
