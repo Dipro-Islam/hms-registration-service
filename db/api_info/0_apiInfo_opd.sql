@@ -24,9 +24,13 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/opd/favorite-investigation/search', 'post', '/api/v1/opd/favorite-investigation/search', 'OPD'),
 ('delete_/api/v1/opd/favorite-investigation', 'delete', '/api/v1/opd/favorite-investigation/search', 'OPD'),
 
-('post_/api/v1/opd/favorite-medication', 'post', '/api/v1/opd/favorite-medication', 'OPD'),
-('delete_/api/v1/opd/favorite-medication', 'delete', '/api/v1/opd/favorite-medication', 'OPD'),
-('post_/api/v1/opd/favorite-medication/search', 'post', '/api/v1/opd/favorite-medication/search', 'OPD'),
+('post_/api/v1/opd/favorite-therapy', 'post', '/api/v1/opd/favorite-therapy', 'OPD'),
+('delete_/api/v1/opd/favorite-therapy', 'delete', '/api/v1/opd/favorite-therapy', 'OPD'),
+('post_/api/v1/opd/favorite-therapy/search', 'delete', '/api/v1/opd/favorite-therapy/search', 'OPD'),
+
+('post_/api/v1/opd/favorite-treatment', 'post', '/api/v1/opd/favorite-treatment', 'OPD'),
+('delete_/api/v1/opd/favorite-treatment', 'delete', '/api/v1/opd/favorite-treatment', 'OPD'),
+('post_/api/v1/opd/favorite-treatment/search', 'post', '/api/v1/opd/favorite-treatment/search', 'OPD'),
 
 ('get_/api/v1/opd/lookup-enum', 'get', '/api/v1/opd/lookup-enum', 'OPD'),
 
