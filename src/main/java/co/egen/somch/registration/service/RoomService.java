@@ -65,7 +65,7 @@ public class RoomService {
     room.setName(roomWithDepartmentDto.getName());
     room.setDescription(roomWithDepartmentDto.getDescription());
     room.setCapacity(roomWithDepartmentDto.getCapacity());
-    room.setSize(roomWithDepartmentDto.getSize());
+    room.setRoomSize(roomWithDepartmentDto.getRoomSize());
     room.setFloorId(roomWithDepartmentDto.getFloorId());
     room.setFloorName(roomWithDepartmentDto.getFloorName());
     room.setBuildingId(roomWithDepartmentDto.getBuildingId());
