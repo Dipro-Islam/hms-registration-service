@@ -110,6 +110,41 @@ public class EmployeeService {
     return employeeWithPasswordDto;
   }
 
+  public EmployeeDto updateEmployeeProfile(String id, EmployeeWithPasswordDto employeeWithPasswordDto) {
+
+    Employee employee = entityValidationService.validateEmployee(id);
+
+    if (isUsernameExists(employeeWithPasswordDto) && !employee.getUsername().equals(employeeWithPasswordDto.getUsername())) {
+      throw new IllegalArgumentException(String.format("Username already exist!"));
+    }
+    if (isEmployeeNcIdExists(employeeWithPasswordDto) && !employee.getEmployeeNcId().equals(employeeWithPasswordDto.getEmployeeNcId())) {
+      throw new IllegalArgumentException(String.format("Employee NC ID already exist!"));
+    }
+
+    if (StringUtils.isNotEmpty(employeeWithPasswordDto.getPassword())
+        && StringUtils.isNotEmpty(employeeWithPasswordDto.getConfirmPassword())) {
+      // password has to be minimum 1 character upper , minimum 1 character lower and minimum 6 digit
+      if (!isValidPassword(employeeWithPasswordDto.getPassword())) {
+        throw new IllegalArgumentException("Password policy violation error !!!");
+      }
+      employeeWithPasswordDto.setPassword(passwordEncoder.encode(employeeWithPasswordDto.getPassword()));
+    } else {
+      employeeWithPasswordDto.setPassword(employee.getPassword());
+    }
+
+    BeanUtils.copyProperties(employeeWithPasswordDto, employee);
+
+    employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
+    if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
+      employee.setSpecialityList(lookupDetailService
+          .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
+    }
+    employeeRepository.save(employee);
+
+    BeanUtils.copyProperties(employee, employeeWithPasswordDto);
+    return employeeWithPasswordDto;
+  }
+
   public void disableEmployee(String id) {
     Employee employee = entityValidationService.validateEmployee(id);
     employee.setEnabled(false);
