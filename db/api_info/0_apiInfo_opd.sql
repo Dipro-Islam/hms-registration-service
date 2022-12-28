@@ -6,12 +6,21 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/opd/appointment/search/currentEmployee', 'post', '/api/v1/opd/appointment/search/currentEmployee', 'OPD'),
 ('get_/api/v1/opd/appointment/appointmentRoomSummery/department', 'get', '/api/v1/opd/appointment/appointmentRoomSummery/department', 'OPD'),
 
+
 ('post_/api/v1/opd/appointment/download-department-serial-slip', 'post', '/api/v1/opd/appointment/download-department-serial-slip', 'OPD'),
 ('post_/api/v1/opd/appointment/download-ticket-appointment-slip', 'post', '/api/v1/opd/appointment/download-ticket-appointment-slip', 'OPD'),
 ('post_/api/v1/opd/appointment/download-emergency-department-serial-slip', 'post', '/api/v1/opd/appointment/download-emergency-department-serial-slip', 'OPD'),
 ('post_/api/v1/opd/appointment/download-ticket-appointment-slip-privileged', 'post', '/api/v1/opd/appointment/download-ticket-appointment-slip-privileged', 'OPD'),
 
 ('post_/api/v1/opd/appointment-queue/search', 'post', '/api/v1/opd/appointment-queue/search', 'OPD'),
+
+('get_/api/v1/opd/prescription-report/print-general-prescription', 'get', '/api/v1/opd/prescription-report/print-general-prescription', 'OPD'),
+('get_/api/v1/opd/prescription-report/print-emergency-prescription', 'get', '/api/v1/opd/prescription-report/print-emergency-prescription', 'OPD'),
+('get_/api/v1/opd/prescription-report/print-eye-prescription', 'get', '/api/v1/opd/prescription-report/print-eye-prescription', 'OPD'),
+('get_/api/v1/opd/prescription-report/print-eye-prescription/spectacles', 'get', '/api/v1/opd/prescription-report/print-eye-prescription/spectacles', 'OPD'),
+('get_/api/v1/opd/prescription-report/print-dental-prescription', 'get', '/api/v1/opd/prescription-report/print-dental-prescription', 'OPD'),
+('get_/api/v1/opd/prescription-report/print-therapy-prescription', 'get', '/api/v1/opd/prescription-report/print-therapy-prescription', 'OPD'),
+
 
 ('post_/api/v1/opd/appointment-report/generate-ticket-appointment-detail-report', 'post', '/api/v1/opd/appointment-report/generate-ticket-appointment-detail-report', 'OPD'),
 ('post_/api/v1/opd/appointment-report/generate-ticket-collection-summary-report', 'post', '/api/v1/opd/appointment-report/generate-ticket-collection-summary-report', 'OPD'),
