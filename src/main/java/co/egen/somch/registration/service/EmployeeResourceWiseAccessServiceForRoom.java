@@ -68,7 +68,7 @@ public class EmployeeResourceWiseAccessServiceForRoom {
                         qRoom.name,
                         qRoom.description,
                         qRoom.capacity,
-                        qRoom.size,
+                        qRoom.roomSize,
                         qRoom.floorName,
                         qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
                         qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
@@ -120,7 +120,7 @@ public class EmployeeResourceWiseAccessServiceForRoom {
                         qRoom.name,
                         qRoom.description,
                         qRoom.capacity,
-                        qRoom.size,
+                        qRoom.roomSize,
                         qRoom.floorName,
                         qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
                         qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue
@@ -175,7 +175,7 @@ public class EmployeeResourceWiseAccessServiceForRoom {
                         qRoom.name,
                         qRoom.description,
                         qRoom.capacity,
-                        qRoom.size,
+                        qRoom.roomSize,
                         qRoom.floorName,
                         qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
                         qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))

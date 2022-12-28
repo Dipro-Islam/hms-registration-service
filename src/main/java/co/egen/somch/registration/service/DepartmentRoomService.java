@@ -127,7 +127,7 @@ public class DepartmentRoomService {
     List<DepartmentRoomProjection> departmentRoomProjectionList = query
       .select(new QDepartmentRoomProjection(dr.id, d.id, d.name,
         d.opd, d.ipd, d.dental, d.eye, d.emergency,d.therapy, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
-        r.id, r.name, r.description, r.capacity, r.size, r.floorName))
+        r.id, r.name, r.description, r.capacity, r.roomSize, r.floorName))
       .fetch();
     return new PageImpl<>(departmentRoomProjectionList, pageable, query.fetchCount());
   }
@@ -147,7 +147,7 @@ public class DepartmentRoomService {
       .orderBy(dr.createdBy.desc())
       .select(new QDepartmentRoomProjection(dr.id, d.id, d.name ,
         d.opd, d.ipd, d.dental, d.eye, d.emergency,d.therapy, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
-        r.id,r.name, r.description, r.capacity, r.size, r.floorName))
+        r.id,r.name, r.description, r.capacity, r.roomSize, r.floorName))
       .fetch();
     return new PageImpl<>(departmentRoomProjectionList);
   }
@@ -172,7 +172,7 @@ public class DepartmentRoomService {
       )
       .select(new QDepartmentRoomProjection(dr.id, d.id, d.name,
         d.opd, d.ipd, d.dental, d.eye, d.emergency,d.therapy, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
-        r.id, r.name, r.description, r.capacity, r.size, r.floorName))
+        r.id, r.name, r.description, r.capacity, r.roomSize, r.floorName))
       .fetch();
   }
 
@@ -190,7 +190,7 @@ public class DepartmentRoomService {
       .where( dr.enabled.eq(true).and(dr.departmentId.eq(departmentId))  )
       .select(new QDepartmentRoomProjection(dr.id, d.id, d.name,
         d.opd, d.ipd, d.dental, d.eye, d.emergency, d.therapy, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
-        r.id,r.name, r.description, r.capacity, r.size, r.floorName))
+        r.id,r.name, r.description, r.capacity, r.roomSize, r.floorName))
       .fetch();
   }
 
