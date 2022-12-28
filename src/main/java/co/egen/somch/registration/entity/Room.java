@@ -33,8 +33,8 @@ public class Room extends Auditable {
   @Column(name = "capacity")
   private Integer capacity;
   
-  @Column(name = "size")
-  private String size;
+  @Column(name = "room_size")
+  private String roomSize;
   
   @Column(name = "floor_id")
   private String floorId; //lookup detail
