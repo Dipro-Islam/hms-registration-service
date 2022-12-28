@@ -111,6 +111,26 @@ public class EmployeeController extends BadRequestHandler {
         }
     }
 
+    @PutMapping("/profile")
+    public ResponseEntity<ApiResponse<EmployeeDto>> updateEmployeeProfile(
+        @RequestParam("id") String id,
+        @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
+        try {
+            return responseFactory.updateResponse("employee profile updated successfully",
+                employeeService.updateEmployeeProfile(id, employeeWithPasswordDto));
+        } catch (NotFoundException e) {
+            log.warn("{}", e.getMessage());
+            return responseFactory.notFound(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            log.error("{}", e.getMessage());
+            return responseFactory.badRequest(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            log.error("Error in employee update {}", e.getMessage());
+            return responseFactory.errorResponse("Error");
+        }
+    }
+
 
     /*@PostMapping("/setup/employee-profile-image")
     public ResponseEntity<?> employeeProfileImageSave(
