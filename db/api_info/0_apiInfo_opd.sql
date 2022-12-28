@@ -71,6 +71,11 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/opd/prescription-procedure/search', 'post', '/api/v1/opd/prescription-procedure/search', 'OPD'),
 
 ('get_/api/v1/opd/prescription-report/print-general-prescription', 'get', '/api/v1/opd/prescription-report/print-general-prescription', 'OPD'),
+('get_/api/v1/opd/prescription-report/print-emergency-prescription', 'get', '/api/v1/opd/prescription-report/print-emergency-prescription', 'OPD'),
+('get_/api/v1/opd/prescription-report/print-eye-prescription', 'get', '/api/v1/opd/prescription-report/print-eye-prescription', 'OPD'),
+('get_/api/v1/opd/prescription-report/print-eye-prescription/spectacles', 'get', '/api/v1/opd/prescription-report/print-eye-prescription/spectacles', 'OPD'),
+('get_/api/v1/opd/prescription-report/print-dental-prescription', 'get', '/api/v1/opd/prescription-report/print-dental-prescription', 'OPD'),
+('get_/api/v1/opd/prescription-report/print-therapy-prescription', 'get', '/api/v1/opd/prescription-report/print-therapy-prescription', 'OPD'),
 
 ('post_/api/v1/opd/prescription-template', 'post', '/api/v1/opd/prescription-template', 'OPD'),
 ('put_/api/v1/opd/prescription-template', 'put', '/api/v1/opd/prescription-template', 'OPD'),
