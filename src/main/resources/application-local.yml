@@ -50,6 +50,12 @@ spring:
     serialization:
       FAIL_ON_EMPTY_BEANS: false
 
+  zipkin:
+    base-url: http://localhost:9071/
+  sleuth:
+    sampler:
+      probability: 1.0
+
 logging:
   level:
     org:
@@ -83,3 +89,5 @@ feign:
         connectTimeout: 15000
         readTimeout: 15000
         loggerLevel: basic
+
+
