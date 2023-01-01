@@ -6,7 +6,6 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/opd/appointment/search/currentEmployee', 'post', '/api/v1/opd/appointment/search/currentEmployee', 'OPD'),
 ('get_/api/v1/opd/appointment/appointmentRoomSummery/department', 'get', '/api/v1/opd/appointment/appointmentRoomSummery/department', 'OPD'),
 
-
 ('post_/api/v1/opd/appointment/download-department-serial-slip', 'post', '/api/v1/opd/appointment/download-department-serial-slip', 'OPD'),
 ('post_/api/v1/opd/appointment/download-ticket-appointment-slip', 'post', '/api/v1/opd/appointment/download-ticket-appointment-slip', 'OPD'),
 ('post_/api/v1/opd/appointment/download-emergency-department-serial-slip', 'post', '/api/v1/opd/appointment/download-emergency-department-serial-slip', 'OPD'),
@@ -63,6 +62,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/opd/prescription/search-with-dental-clinical-finding', 'post', '/api/v1/opd/prescription/search-with-dental-clinical-finding', 'OPD'),
 ('post_/api/v1/opd/prescription/search-with-dental-treatment-plan', 'post', '/api/v1/opd/prescription/search-with-dental-treatment-plan', 'OPD'),
 
+('post_/api/v1/opd/prescription-dental-treatment-plan/search', 'post', '/api/v1/opd/prescription-dental-treatment-plan/search', 'OPD'),
 ('post_/api/v1/opd/prescription-diagnosis/search', 'post', '/api/v1/opd/prescription-diagnosis/search', 'OPD'),
 
 ('post_/api/v1/opd/prescription-investigation/search', 'post', '/api/v1/opd/prescription-investigation/search', 'OPD'),
@@ -71,14 +71,12 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 
 ('post_/api/v1/opd/prescription-procedure/search', 'post', '/api/v1/opd/prescription-procedure/search', 'OPD'),
 
-
 ('get_/api/v1/opd/prescription-report/print-general-prescription', 'get', '/api/v1/opd/prescription-report/print-general-prescription', 'OPD'),
 ('get_/api/v1/opd/prescription-report/print-emergency-prescription', 'get', '/api/v1/opd/prescription-report/print-emergency-prescription', 'OPD'),
 ('get_/api/v1/opd/prescription-report/print-eye-prescription', 'get', '/api/v1/opd/prescription-report/print-eye-prescription', 'OPD'),
 ('get_/api/v1/opd/prescription-report/print-eye-prescription/spectacles', 'get', '/api/v1/opd/prescription-report/print-eye-prescription/spectacles', 'OPD'),
 ('get_/api/v1/opd/prescription-report/print-dental-prescription', 'get', '/api/v1/opd/prescription-report/print-dental-prescription', 'OPD'),
 ('get_/api/v1/opd/prescription-report/print-therapy-prescription', 'get', '/api/v1/opd/prescription-report/print-therapy-prescription', 'OPD'),
-
 
 ('post_/api/v1/opd/prescription-template', 'post', '/api/v1/opd/prescription-template', 'OPD'),
 ('put_/api/v1/opd/prescription-template', 'put', '/api/v1/opd/prescription-template', 'OPD'),

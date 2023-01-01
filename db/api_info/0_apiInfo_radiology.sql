@@ -1,5 +1,3 @@
-
-
 INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/ris/patient-test/save-billing-invoice', 'post', '/api/v1/ris/patient-test/save-billing-invoice', 'Radiology'),
 ('post_/api/v1/ris/patient-test/get-billing-invoice', 'post', '/api/v1/ris/patient-test/get-billing-invoice', 'Radiology'),
@@ -43,19 +41,19 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 
 ('post_/api/v1/ris/test-integral-request/save', 'post', '/api/v1/ris/test-integral-request/save', 'Radiology'),
 
-('post_/api/v1/ris/test-item/save', 'post', '/api/v1/ris/test-item/save', 'Radiology'),
-('put_/api/v1/ris/test-item/update', 'put', '/api/v1/ris/test-item/update', 'Radiology'),
-('delete_/api/v1/ris/test-item/delete', 'delete', '/api/v1/ris/test-item/delete', 'Radiology'),
-('post_/api/v1/ris/test-item/get', 'post', '/api/v1/ris/test-item/get', 'Radiology'),
-('get_/api/v1/ris/test-item/get', 'get', '/api/v1/ris/test-item/get', 'Radiology'),
-('post_/api/v1/ris/test-item/get-by-ids-for-billing', 'post', '/api/v1/ris/test-item/get-by-ids-for-billing', 'Radiology'),
-('post_/api/v1/ris/test-item/get-by-name-for-billing', 'post', '/api/v1/ris/test-item/get-by-name-for-billing', 'Radiology'),
-('post_/api/v1/ris/test-item/get-by-name-for-prescription', 'post', '/api/v1/ris/test-item/get-by-name-for-prescription', 'Radiology'),
-('post_/api/v1/ris/test-item/get-test', 'post', '/api/v1/ris/test-item/get-test', 'Radiology'),
-('get_/api/v1/ris/test-item/get-test', 'get', '/api/v1/ris/test-item/get-test', 'Radiology'),
-('post_/api/v1/ris/test-item/get-by-department-for-billing', 'post', '/api/v1/ris/test-item/get-by-department-for-billing', 'Radiology'),
-('post_/api/v1/ris/test-item/search', 'post', '/api/v1/ris/test-item/search', 'Radiology'),
-('post_/api/v1/ris/test-item/get-by-investigation-ids-and-prescription-nc-id', 'post', '/api/v1/ris/test-item/get-by-investigation-ids-and-prescription-nc-id', 'Radiology'),
+('post_/api/v1/ris/test/save', 'post', '/api/v1/ris/test/save', 'Radiology'),
+('put_/api/v1/ris/test/update', 'put', '/api/v1/ris/test/update', 'Radiology'),
+('delete_/api/v1/ris/test/delete', 'delete', '/api/v1/ris/test/delete', 'Radiology'),
+('post_/api/v1/ris/test/get', 'post', '/api/v1/ris/test/get', 'Radiology'),
+('get_/api/v1/ris/test/get', 'get', '/api/v1/ris/test/get', 'Radiology'),
+('post_/api/v1/ris/test/get-by-ids-for-billing', 'post', '/api/v1/ris/test/get-by-ids-for-billing', 'Radiology'),
+('post_/api/v1/ris/test/get-by-name-for-billing', 'post', '/api/v1/ris/test/get-by-name-for-billing', 'Radiology'),
+('post_/api/v1/ris/test/get-by-name-for-prescription', 'post', '/api/v1/ris/test/get-by-name-for-prescription', 'Radiology'),
+('post_/api/v1/ris/test/get-test', 'post', '/api/v1/ris/test/get-test', 'Radiology'),
+('get_/api/v1/ris/test/get-test', 'get', '/api/v1/ris/test/get-test', 'Radiology'),
+('post_/api/v1/ris/test/get-by-department-for-billing', 'post', '/api/v1/ris/test/get-by-department-for-billing', 'Radiology'),
+('post_/api/v1/ris/test/search', 'post', '/api/v1/ris/test/search', 'Radiology'),
+('post_/api/v1/ris/test/get-by-investigation-ids-and-prescription-nc-id', 'post', '/api/v1/ris/test/get-by-investigation-ids-and-prescription-nc-id', 'Radiology'),
 
 ('post_/api/v1/ris/test-reporting/get-patient-test', 'post', '/api/v1/ris/test-reporting/get-patient-test', 'Radiology'),
 ('get_/api/v1/ris/test-reporting/get-patient-test', 'get', '/api/v1/ris/test-reporting/get-patient-test', 'Radiology'),
