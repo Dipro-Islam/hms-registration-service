@@ -53,6 +53,10 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('delete_/api/v1/registration/employee-role', 'delete', '/api/v1/registration/employee-role', 'Registration'),
 ('post_/api/v1/registration/employee-role/search/with-employee-and-role', 'post', '/api/v1/registration/employee-role/search/with-employee-and-role', 'Registration'),
 
+('post_/api/v1/registration/file-upload-download/prescription-file-upload', 'post', '/api/v1/registration/file-upload-download/prescription-file-upload', 'Registration'),
+('post_/api/v1/registration/file-upload-download/employee-signature-upload', 'post', '/api/v1/registration/file-upload-download/employee-signature-upload', 'Registration'),
+('get_/api/v1/registration/file-upload-download/download', 'get', '/api/v1/registration/file-upload-download/download', 'Registration'),
+
 ('post_/api/v1/registration/forget-password', 'post', '/api/v1/registration/forget-password', 'Registration'),
 ('post_/api/v1/registration/forget-password/code-verify', 'post', '/api/v1/registration/forget-password/code-verify', 'Registration'),
 ('post_/api/v1/registration/forget-password/reset-password', 'post', '/api/v1/registration/forget-password/reset-password', 'Registration'),

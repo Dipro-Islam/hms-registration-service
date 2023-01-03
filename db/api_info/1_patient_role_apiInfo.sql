@@ -34,3 +34,4 @@ INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,e
 INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('34','get_/api/v1/opd/prescription-report/print-eye-prescription/spectacles','a3a31711-58f7-4bdf-a870-a5d17b7b962b',now(),'0',true);
 INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('35','get_/api/v1/opd/prescription-report/print-dental-prescription','a3a31711-58f7-4bdf-a870-a5d17b7b962b',now(),'0',true);
 INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('36','get_/api/v1/opd/prescription-report/print-therapy-prescription','a3a31711-58f7-4bdf-a870-a5d17b7b962b',now(),'0',true);
+INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('37','get_/api/v1/registration/employee','a3a31711-58f7-4bdf-a870-a5d17b7b962b',now(),'0',true);
