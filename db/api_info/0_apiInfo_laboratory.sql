@@ -1,5 +1,3 @@
-
-
 INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/lis/analyzer-attribute-aligning', 'post', '/api/v1/lis/analyzer-attribute-aligning', 'Laboratory'),
 ('put_/api/v1/lis/analyzer-attribute-aligning', 'put', '/api/v1/lis/analyzer-attribute-aligning', 'Laboratory'),
@@ -38,6 +36,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('put_/api/v1/lis/microbiology-result', 'put', '/api/v1/lis/microbiology-result', 'Laboratory'),
 ('get_/api/v1/lis/microbiology-result/by-patient-test-detail', 'get', '/api/v1/lis/microbiology-result/by-patient-test-detail', 'Laboratory'),
 
+('post_/api/v1/lis/patient-test/with-detail-by-invoice', 'post', '/api/v1/lis/patient-test/with-detail-by-invoice', 'Laboratory'),
 ('post_/api/v1/lis/patient-test', 'post', '/api/v1/lis/patient-test', 'Laboratory'),
 ('put_/api/v1/lis/patient-test', 'put', '/api/v1/lis/patient-test', 'Laboratory'),
 ('delete_/api/v1/lis/patient-test', 'delete', '/api/v1/lis/patient-test', 'Laboratory'),
