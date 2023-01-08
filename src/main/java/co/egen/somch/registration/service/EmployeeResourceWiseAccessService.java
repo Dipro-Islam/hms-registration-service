@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.billing_service.DiscountAuthorityDto;
 import co.egen.somch.common.dto.pharmacy_service.StoreDto;
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.registration.dto.projection.EmployeeResourceWiseAccessProjection;
 import co.egen.somch.registration.dto.projection.QEmployeeResourceWiseAccessProjection;
@@ -314,7 +315,7 @@ public class EmployeeResourceWiseAccessService {
   public EmployeeResourceWiseAccessDto storeAccessSave(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
 
     if (entityValidationService.validateDuplicateResourceWiseAccess(employeeResourceWiseAccessDto)) {
-      throw new IllegalArgumentException("Store access already given !!!!");
+      throw new UserInformException("Store access already given !!!!");
     }
 
     EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
@@ -344,7 +345,7 @@ public class EmployeeResourceWiseAccessService {
                                                                  employeeResourceWiseAccessDto) {
 
     if (isDuplicateAuthorityTransferExists(employeeResourceWiseAccessDto)) {
-      throw new IllegalArgumentException(String
+      throw new UserInformException(String
           .format("Duplicate authority transfer exists for employeeId: [%s], resourceenumkey: [%s], resourceId: [%s], resourceWiseAccessEnumKey: [%s]",
               employeeResourceWiseAccessDto.getEmployeeId(),
               employeeResourceWiseAccessDto.getResourceEnumKey(),

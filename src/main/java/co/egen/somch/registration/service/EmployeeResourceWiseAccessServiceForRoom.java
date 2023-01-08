@@ -3,10 +3,10 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
-import co.egen.somch.registration.controller.request_dto.RoomAccessSearchDto;
-import co.egen.somch.registration.entity.DepartmentRoom;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
-import co.egen.somch.registration.dto.projection.*;
+import co.egen.somch.registration.controller.request_dto.RoomAccessSearchDto;
+import co.egen.somch.registration.dto.projection.EmployeeRoomProjection;
+import co.egen.somch.registration.dto.projection.QEmployeeRoomProjection;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.EmployeeResourceWiseAccessRepository;
 import com.querydsl.core.BooleanBuilder;
@@ -14,13 +14,13 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Service;
 import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.util.List;
-import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service

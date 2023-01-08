@@ -1,7 +1,6 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
-import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.EmployeeListByResourceListSearchDto;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
@@ -21,7 +20,6 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
-import java.util.ArrayList;
 import java.util.List;
 
 @Service

@@ -4,8 +4,8 @@ import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.EmployeeListByResourceListSearchDto;
-import co.egen.somch.registration.entity.DepartmentRoom;
-import co.egen.somch.registration.dto.projection.*;
+import co.egen.somch.registration.dto.projection.EmployeeDepartmentProjection;
+import co.egen.somch.registration.dto.projection.QEmployeeDepartmentProjection;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.EmployeeResourceWiseAccessRepository;
 import co.egen.somch.registration.service.predicate.EmployeeResourceWiseAccessPredicateService;
@@ -14,8 +14,10 @@ import com.querydsl.jpa.JPAExpressions;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.util.ArrayList;
@@ -32,7 +34,6 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
   private final EntityManager entityManager;
   private final EmployeeResourceWiseAccessRepository employeeResourceWiseAccessRepository;
 
-
   public Page<EmployeeDepartmentProjection> getDepartmentListByCurrentEmployee() {
     return searchEmployeeDepartmentProjectionPage(List.of(currentEmployeeProvider.getCurrentEmployee().getId()), List.of());
   }
@@ -46,16 +47,16 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
 
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
     query.from(qEmployeeResourceWiseAccess)
-            .leftJoin(qRoom)
-            .on(qEmployeeResourceWiseAccess.resourceId.eq(qRoom.id));
+      .leftJoin(qRoom)
+      .on(qEmployeeResourceWiseAccess.resourceId.eq(qRoom.id));
 
     List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
-            .select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId,
-                    qEmployee.emailPersonal, qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName,
-                    qEmployee.lastName, qEmployee.fatherName, qEmployee.motherName, qDepartment.id, qDepartment.name,
-                    qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
-                    qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
-            .fetch();
+      .select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId,
+        qEmployee.emailPersonal, qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName,
+        qEmployee.lastName, qEmployee.fatherName, qEmployee.motherName, qDepartment.id, qDepartment.name,
+        qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
+        qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
+      .fetch();
 
     return new PageImpl<>(employeeDepartmentProjectionList);
   }
@@ -71,14 +72,15 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
 
     final JPAQuery<EmployeeResourceWiseAccess> query = new JPAQuery<>(entityManager);
     query.from(qEmployeeResourceWiseAccess)
-            .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
-            .leftJoin(qDepartment).on(qEmployeeResourceWiseAccess.resourceId.eq(qDepartment.id))
-            .where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
-                    .and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.DEPARTMENT))
-                    .and(qEmployeeResourceWiseAccess.enabled.eq(true))
-                    .and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
-            );
-    List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = new ArrayList<>(query.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
+      .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+      .leftJoin(qDepartment).on(qEmployeeResourceWiseAccess.resourceId.eq(qDepartment.id))
+      .where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
+        .and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.DEPARTMENT))
+        .and(qEmployeeResourceWiseAccess.enabled.eq(true))
+        .and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
+      );
+    List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = new ArrayList<>(query.select(
+      new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
         qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
         qEmployee.motherName, qDepartment.id, qDepartment.name, qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
         qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
@@ -93,41 +95,46 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
           .from(qEmployeeResourceWiseAccessSub)
           .where(qEmployeeResourceWiseAccessSub.employeeId.eq(currentEmployeeId)
             .and(qEmployeeResourceWiseAccessSub.resourceEnumKey.eq(ResourceEnum.EMPLOYEE))
-              .and(qEmployeeResourceWiseAccessSub.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
+            .and(qEmployeeResourceWiseAccessSub.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
             .and(qEmployeeResourceWiseAccess.enabled.eq(true))))
         .and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.DEPARTMENT))
         .and(qEmployeeResourceWiseAccess.enabled.eq(true))
         .and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
       );
-    employeeDepartmentProjectionList.addAll(queryAuthTrans.select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
+    employeeDepartmentProjectionList.addAll(queryAuthTrans.select(new QEmployeeDepartmentProjection(
+        qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
         qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
         qEmployee.motherName, qDepartment.id, qDepartment.name, qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
         qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
       .fetch());
 
-    return employeeDepartmentProjectionList.stream().sorted(Comparator.comparing(EmployeeDepartmentProjection::getDepartmentName)).collect(Collectors.toList());
+    if(CollectionUtils.isEmpty(employeeDepartmentProjectionList)){
+      return List.of();
+    }
+    return employeeDepartmentProjectionList.stream()
+      .sorted(Comparator.comparing(EmployeeDepartmentProjection::getDepartmentName,Comparator.nullsFirst(Comparator.naturalOrder())))
+      .collect(Collectors.toList());
 
   }
 
-  public Page<EmployeeDepartmentProjection> employeeListByDepartmentList(EmployeeListByResourceListSearchDto employeeListByResourceListSearchDto) {
-
+  public Page<EmployeeDepartmentProjection> employeeListByDepartmentList(
+    EmployeeListByResourceListSearchDto employeeListByResourceListSearchDto) {
     Predicate predicate= EmployeeResourceWiseAccessPredicateService.searchEmployeeList(employeeListByResourceListSearchDto);
-
     final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
     final QEmployee qEmployee = QEmployee.employee;
     final QDepartment qDepartment = QDepartment.department;
 
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
     query.from(qEmployeeResourceWiseAccess)
-            .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id)).fetchJoin()
-            .leftJoin(qDepartment).on(qEmployeeResourceWiseAccess.resourceId.eq(qDepartment.id))
-            .where(predicate);
+      .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id)).fetchJoin()
+      .leftJoin(qDepartment).on(qEmployeeResourceWiseAccess.resourceId.eq(qDepartment.id))
+      .where(predicate);
     List<EmployeeDepartmentProjection> employeeDepartmentProjectionList = query
-            .select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
-                    qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
-                    qEmployee.motherName, qDepartment.id, qDepartment.name, qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
-                    qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
-            .fetch();
+      .select(new QEmployeeDepartmentProjection(qEmployeeResourceWiseAccess.id, qEmployee.id, qEmployee.employeeNcId, qEmployee.emailPersonal,
+        qEmployee.contactNumber, qEmployee.fullName, qEmployee.firstName, qEmployee.lastName, qEmployee.fatherName,
+        qEmployee.motherName, qDepartment.id, qDepartment.name, qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
+        qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue, qEmployeeResourceWiseAccess.isDefault))
+      .fetch();
 
     return new PageImpl<>(employeeDepartmentProjectionList);
   }

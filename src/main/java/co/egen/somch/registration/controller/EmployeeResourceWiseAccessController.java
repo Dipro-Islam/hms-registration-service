@@ -38,282 +38,144 @@ public class EmployeeResourceWiseAccessController extends BadRequestHandler {
   @PostMapping("/save")
   public ResponseEntity<ApiResponse<Object>> save(
     @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-    try {
-      if (employeeResourceWiseAccessService.save(employeeResourceWiseAccessDto)) {
-        if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessDto.getId())) {
-          return responseFactory.saveResponse("Update Successfully");
-        } else {
-          return responseFactory.saveResponse("Save Successfully");
-        }
+    if (employeeResourceWiseAccessService.save(employeeResourceWiseAccessDto)) {
+      if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessDto.getId())) {
+        return responseFactory.saveResponse("Update Successfully");
       } else {
-        return responseFactory.errorResponse("Duplicate cannot be saved");
+        return responseFactory.saveResponse("Save Successfully");
       }
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in employeeResourceAccess {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
+    } else {
+      return responseFactory.errorResponse("Duplicate cannot be saved");
     }
   }
 
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessDto>>> searchEmployeeResourceAccessPage(
     @RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
-    try {
-      if (Objects.nonNull(employeeResourceWiseAccessSearchDto.getPage())) {
-        return responseFactory.getResponse(
-          employeeResourceWiseAccessService.searchEmployeeResourceWiseAccessPage(employeeResourceWiseAccessSearchDto));
-      } else {
-        return responseFactory.getResponse(
-          employeeResourceWiseAccessService.searchEmployeeResourceWiseAccessList(employeeResourceWiseAccessSearchDto));
-      }
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in searchDepartment {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
+    if (Objects.nonNull(employeeResourceWiseAccessSearchDto.getPage())) {
+      return responseFactory.getResponse(
+        employeeResourceWiseAccessService.searchEmployeeResourceWiseAccessPage(employeeResourceWiseAccessSearchDto));
+    } else {
+      return responseFactory.getResponse(
+        employeeResourceWiseAccessService.searchEmployeeResourceWiseAccessList(employeeResourceWiseAccessSearchDto));
     }
   }
 
   @PostMapping("/store-access-save")
   public ResponseEntity<ApiResponse<Object>> storeAccessSave(
     @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-    try {
-      return responseFactory.saveResponse("save successfully",
-        employeeResourceWiseAccessService.storeAccessSave(employeeResourceWiseAccessDto));
-    } catch (IllegalArgumentException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.errorResponse(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in EmployeeResourceWiseAccessController::storeAccessSave {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
+    return responseFactory.saveResponse("save successfully",
+      employeeResourceWiseAccessService.storeAccessSave(employeeResourceWiseAccessDto));
   }
 
   @PutMapping("/store-access-update")
   public ResponseEntity<ApiResponse<Object>> storeAccessUpdate(
     @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-    try {
-      return responseFactory.updateResponse("update successfully",
-        employeeResourceWiseAccessService.storeAccessUpdate(employeeResourceWiseAccessDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in EmployeeResourceWiseAccessController::storeAccessUpdate {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
+    return responseFactory.updateResponse("update successfully",
+      employeeResourceWiseAccessService.storeAccessUpdate(employeeResourceWiseAccessDto));
   }
 
   @PostMapping("/search-by-resource")
   public ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessProjection>>> searchResourceWiseAccess(
     @RequestBody EmployeeResourceWiseAccessSearchDto searchDto) {
-    try {
-      return responseFactory.getResponse(
-        employeeResourceWiseAccessService.resourceWiseAccessPage(searchDto));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in EmployeeResourceWiseAccessController::searchResourceWiseAccess {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
+    return responseFactory.getResponse(
+      employeeResourceWiseAccessService.resourceWiseAccessPage(searchDto));
   }
 
   @GetMapping("/branchListByCurrentEmployee")
   public ResponseEntity<ApiResponse<Page<EmployeeBranchProjection>>> branchListByCurrentEmployee() {
-    try {
-      return responseFactory.getResponse(employeeResourceWiseAccessServiceForBranch.branchListByCurrentEmployee());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in searchBranch {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
+    return responseFactory.getResponse(employeeResourceWiseAccessServiceForBranch.branchListByCurrentEmployee());
   }
 
   @GetMapping("/employeeListByBranchList")
   public ResponseEntity<ApiResponse<Page<EmployeeBranchProjection>>> employeeListByBranchList(List<String> branchList) {
-    try {
-      return responseFactory.getResponse(
-        employeeResourceWiseAccessServiceForBranch.employeeListByBranchList(branchList));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in searchBranch {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
+    return responseFactory.getResponse(
+      employeeResourceWiseAccessServiceForBranch.employeeListByBranchList(branchList));
   }
 
   @PostMapping("/departmentListByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> departmentListByCurrentEmployee(
     @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
-    try {
-      return responseFactory.getResponse(
-        employeeResourceWiseAccessServiceForDepartment.departmentListByCurrentEmployee(resourceWiseAccessEnumList));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in searchDepartment {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
+    return responseFactory.getResponse(
+      employeeResourceWiseAccessServiceForDepartment.departmentListByCurrentEmployee(resourceWiseAccessEnumList));
   }
 
   @PostMapping("/employeeListByDepartmentList")
   public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> employeeListByDepartmentList(
     @RequestBody EmployeeListByResourceListSearchDto employeeListByResourceListSearchDto) {
-    try {
-      return responseFactory.getResponse(
-        employeeResourceWiseAccessServiceForDepartment.employeeListByDepartmentList(employeeListByResourceListSearchDto));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in searchDepartment {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
+    return responseFactory.getResponse(
+      employeeResourceWiseAccessServiceForDepartment.employeeListByDepartmentList(employeeListByResourceListSearchDto));
   }
 
   @PostMapping("/roomListByCurrentEmployeeAndDepartment")
   public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployeeAndDepartment(
     @RequestBody RoomAccessSearchDto roomAccessSearchDto) {
-    try {
       return responseFactory.getResponse(
         employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployeeAndDepartment(roomAccessSearchDto));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in searchRoom {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
-
-
 
   @PostMapping("/roomListByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployee(
     @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
-    try {
       return responseFactory.getResponse(
         employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployee(resourceWiseAccessEnumList));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in searchRoom {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @PostMapping("/employee-wise-room")
   public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> getEmployeeWiseRoom(
-    @RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto
-  ) {
-    try {
+    @RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
       return responseFactory.getResponse(
         employeeResourceWiseAccessServiceForRoom.getEmployeeWiseRoom(employeeResourceWiseAccessSearchDto));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in searchRoom {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
-
 
   @PostMapping("/employeeListByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<EmployeeWiseEmployeeProjection>>> employeeListByCurrentEmployee(
     @RequestBody EmployeeListByResourceListSearchDto employeeListByResourceListSearchDto) {
-    try {
       return responseFactory.getResponse(
         employeeResourceWiseAccessServiceForEmployee.employeeListByCurrentEmployee(employeeListByResourceListSearchDto));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in searchRoom {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @PostMapping("/employee-wise-employee")
   public ResponseEntity<ApiResponse<Page<EmployeeWiseEmployeeProjection>>> getEmployeeWiseEmployee(
-    @RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto
-  ) {
-    try {
+    @RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
       return responseFactory.getResponse(
         employeeResourceWiseAccessServiceForEmployee.employeeListByEmployeeList(employeeResourceWiseAccessSearchDto));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in employee-wise-employee {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @PostMapping("/storeListByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<EmployeeStoreProjection>>> storeListByCurrentEmployee(
     @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
-    try {
       return responseFactory.getResponse(
         employeeResourceWiseAccessServiceForStore.storeListByCurrentEmployee(resourceWiseAccessEnumList));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in searchStore {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @PostMapping("/employee-wise-store")
   public ResponseEntity<ApiResponse<Page<EmployeeStoreProjection>>> getEmployeeWiseStore(
-    @RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto
-  ) {
-    try {
+    @RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
       return responseFactory.getResponse(
         employeeResourceWiseAccessServiceForStore.getEmployeeWiseStore(employeeResourceWiseAccessSearchDto));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in employee-wise-store {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
-
 
   @PostMapping("/authority-transfer-save")
   public ResponseEntity<ApiResponse<EmployeeResourceWiseAccessDto>> authorityTransferSave(
     @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-    try {
       employeeResourceWiseAccessService.authorityTransferSave(employeeResourceWiseAccessDto);
       return responseFactory.saveResponse("save successfully");
-    } catch (IllegalArgumentException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.errorResponse(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in EmployeeResourceWiseAccessController::authorityTransferSave {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
-
 
   @PutMapping("/authority-transfer-update")
   public ResponseEntity<ApiResponse<EmployeeResourceWiseAccessDto>> authorityTransferUpdate(
     @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-    try {
       employeeResourceWiseAccessService.authorityTransferUpdate(employeeResourceWiseAccessDto);
       return responseFactory.saveResponse("save successfully");
-    } catch (IllegalArgumentException e) {
-      log.warn("{}", e.getMessage());
-      return responseFactory.errorResponse("Already Authority Transferred !!!");
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in EmployeeResourceWiseAccessController::authorityTransferSave {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @GetMapping("/id")
   public ResponseEntity<ApiResponse<EmployeeResourceWiseAccessDto>> getResourceWiseAccessInfoById(
-      @RequestParam String id) {
-    try {
+    @RequestParam String id) {
       EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto =
-          employeeResourceWiseAccessService.getResourceWiseAccessInfo(id);
+        employeeResourceWiseAccessService.getResourceWiseAccessInfo(id);
       return responseFactory.getResponse(employeeResourceWiseAccessDto);
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in EmployeeResourceWiseAccessController::getResourceWiseAccessInfoById {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
-
 
 }

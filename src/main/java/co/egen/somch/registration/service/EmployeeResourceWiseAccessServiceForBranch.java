@@ -2,14 +2,18 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
+import co.egen.somch.registration.dto.projection.EmployeeBranchProjection;
+import co.egen.somch.registration.dto.projection.QEmployeeBranchProjection;
 import co.egen.somch.registration.entity.DepartmentRoom;
-import co.egen.somch.registration.dto.projection.*;
-import co.egen.somch.registration.entity.*;
+import co.egen.somch.registration.entity.QBranch;
+import co.egen.somch.registration.entity.QEmployee;
+import co.egen.somch.registration.entity.QEmployeeResourceWiseAccess;
 import co.egen.somch.registration.repository.EmployeeResourceWiseAccessRepository;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
