@@ -27,7 +27,7 @@ public class PatientAccountController {
     public ResponseEntity<ApiResponse<PatientAccountDto>> save(
       @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
             return responseFactory.saveResponse("patient account save success",
-              patientAccountService.savePatient(patientAccountRequestDto));
+              patientAccountService.saveAndUpdatePatient(patientAccountRequestDto));
     }
 
     @GetMapping()

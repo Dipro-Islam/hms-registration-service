@@ -53,32 +53,31 @@ public class PatientAccountService {
   private final OtpConfiguration otpConfiguration;
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
 
+
   @Transactional
-  public PatientAccountDto savePatient(PatientAccountRequestDto patientAccountRequestDto) {
+  public PatientAccountDto saveAndUpdatePatient(PatientAccountRequestDto patientAccountRequestDto) {
     PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
     validateMobileNumber(patientAccountDto);
-
     Predicate predicate = patientAccountWithMobilePredicateSearch(patientAccountDto);
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
     final JPAQuery<PatientAccount> queryAcc = new JPAQuery<>(entityManager);
-    PatientAccount savedPatientAccount = queryAcc.from(qPatientAccount)
+    PatientAccount patientAccountT = queryAcc.from(qPatientAccount)
       .where(predicate)
       .fetchFirst();
-
-    if (!Objects.isNull(savedPatientAccount)) {
+    if (!Objects.isNull(patientAccountT)) {
       PatientAccount patientAccount = mapPatient(new PatientAccount(), patientAccountRequestDto);
-      patientAccount.setId(savedPatientAccount.getId());
+      patientAccount.setId(patientAccountT.getId());
       String encodedPassword = passwordEncoder.encode(patientAccountRequestDto.getPassword());
       patientAccount.setPassword(encodedPassword);
-
-      savedPatientAccount = patientAccountRepository.save(patientAccount);
+      patientAccount.setOtpVerified(true);
+      patientAccountT = patientAccountRepository.save(patientAccount);
     } else {
       PatientAccount patientAccount = mapPatient(new PatientAccount(), patientAccountRequestDto);
       String encodedPassword = passwordEncoder.encode(patientAccountRequestDto.getPassword());
       patientAccount.setPassword(encodedPassword);
-      savedPatientAccount = patientAccountRepository.save(patientAccount);
+      patientAccount.setOtpVerified(true);
+      patientAccountT = patientAccountRepository.save(patientAccount);
     }
-
     Predicate regPredicate = getPatientRegInfoSearchPredicateByPhoneAndEmail(PatientRegistrationSearchDto.builder()
       .phone(patientAccountDto.getMobile())
       .email(patientAccountDto.getEmail())
@@ -92,12 +91,8 @@ public class PatientAccountService {
     PatientRegInfoDto savedPatientRegInfoDto = new PatientRegInfoDto();
     if (Objects.nonNull(patientRegInfo)) {
       savedPatientRegInfoDto = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
-//      patientRegInfoDto.setPatientAccountId(savedPatientAccount.getId());
-//      savedPatientRegInfoDto = patientRegInfoService.updateRegistration(patientRegInfoDto, savedPatientAccount);
-    } /*else {
-      savedPatientRegInfoDto = createPatientRegInfoDto(patientAccountDto, savedPatientAccount, savedPatientRegInfoDto);
-    }*/
-    return preparePatientAccountDto(savedPatientAccount, savedPatientRegInfoDto);
+    }
+    return preparePatientAccountDto(patientAccountT, savedPatientRegInfoDto);
   }
 
   public Boolean isPatientAccountExist(PatientAccountDto patientAccountDto) {
@@ -130,6 +125,21 @@ public class PatientAccountService {
     }
     return true;
   }
+
+  private void sendOTPInAccount(String mobile, RegistrationTypeEnum registrationTypeEnumKey, PatientAccount patientAccount) {
+    String otp = generateOTP();
+    LocalDateTime now = LocalDateTime.now();
+    LocalDateTime otpExpire = now.plusMinutes(otpConfiguration.getExpirationTime());
+    patientAccount.setMobile(mobile);
+    patientAccount.setOtp(otp);
+    patientAccount.setOtpExpireTime(otpExpire);
+    patientAccount.setOtpVerified(false);
+    patientAccount.setRegistrationTypeEnumKey(registrationTypeEnumKey);
+    patientAccount.setCreatedBy("anonymous");
+    patientAccountRepository.save(patientAccount);
+    smsService.sendSms(mobile, otp, otpExpire.getMinute() - now.getMinute());
+  }
+
 
   @Transactional
   public Boolean verifyOTP(PatientAccountDto patientAccountDto) {
@@ -226,20 +236,7 @@ public class PatientAccountService {
     }
   }
 
-  private void sendOTPInAccount(String mobile, RegistrationTypeEnum registrationTypeEnumKey, PatientAccount patientAccount) {
-    String otp = generateOTP();
-    LocalDateTime now = LocalDateTime.now();
-    LocalDateTime otpExpire = now.plusMinutes(otpConfiguration.getExpirationTime());
-    patientAccount.setMobile(mobile);
-    patientAccount.setOtp(otp);
-    patientAccount.setOtpExpireTime(otpExpire);
-    patientAccount.setOtpVerified(false);
-    patientAccount.setRegistrationTypeEnumKey(registrationTypeEnumKey);
-    patientAccount.setCreatedBy("anonymous");
 
-    patientAccountRepository.save(patientAccount);
-    smsService.sendSms(mobile, otp, otpExpire.getMinute() - now.getMinute());
-  }
 
   private void addPatientRegInfoIdsInPatientAccountDto(PatientAccountDto responsePatientAccountDto) {
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
