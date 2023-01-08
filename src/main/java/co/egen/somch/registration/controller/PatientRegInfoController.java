@@ -30,214 +30,110 @@ import java.util.UUID;
 @Slf4j
 @AllArgsConstructor
 public class PatientRegInfoController {
-  
+
   private final PatientRegInfoService patientRegInfoService;
   private final ApiResponseEntityFactory responseFactory;
-  
-  @PostMapping()
-  public ResponseEntity<ApiResponse<PatientRegInfoDto>> save(
-      @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
-    try {
-      return responseFactory.saveResponse("patient registration successful",
-                                          patientRegInfoService.savePatientRegInfo(patientRegInfoDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in save patient registration {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
-  }
 
+  @PostMapping()
+  public ResponseEntity<ApiResponse<PatientRegInfoDto>> save(@Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
+      return responseFactory.saveResponse("patient registration successful",
+        patientRegInfoService.savePatientRegInfo(patientRegInfoDto));
+  }
 
   @PutMapping()
-  public ResponseEntity<ApiResponse<PatientRegInfoDto>> update(
-      @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
-    try {
-      //patientRegInfoService.updateRegistration(id, patientRegInfoDto);
-      return responseFactory.updateResponse(
-          "updated successfully",
-          patientRegInfoService.updateRegistration(patientRegInfoDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in update patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
-  }
+  public ResponseEntity<ApiResponse<PatientRegInfoDto>> update(@Valid @RequestBody PatientRegInfoDto patientRegInfoDto){
+      return responseFactory.updateResponse("updated successfully",
+        patientRegInfoService.updateRegistration(patientRegInfoDto));
 
+  }
 
   @PutMapping("/privilege-status")
   public ResponseEntity<ApiResponse<PrivilegeStatusRequest>> privilegeStatus(
-      @RequestParam String patientId,
-      @Valid @RequestBody PrivilegeStatusRequest privilegeStatusRequest) {
-    try {
+    @RequestParam String patientId,
+    @Valid @RequestBody PrivilegeStatusRequest privilegeStatusRequest) {
       return responseFactory.updateResponse("updated successfully",
-          patientRegInfoService.privilegeStatus(patientId, privilegeStatusRequest));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in update patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
+        patientRegInfoService.privilegeStatus(patientId, privilegeStatusRequest));
   }
-  
+
   @DeleteMapping()
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> delete(@RequestParam("id") String id) {
-    try {
-      patientRegInfoService.disablePatientRegInfo(id);
-      return responseFactory.deleteResponse();
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in Lookup {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
+    patientRegInfoService.disablePatientRegInfo(id);
+    return responseFactory.deleteResponse();
   }
-  
+
   @GetMapping()
-  public ResponseEntity<ApiResponse<PatientRegInfoDto>> getRegistrationById(
-    @RequestParam("id") String id) {
-    try {
-      return responseFactory.getResponse(patientRegInfoService.getPatientRegInfoById(id));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound();
-    } catch (Exception e) {
-      log.error("Error in patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
+  public ResponseEntity<ApiResponse<PatientRegInfoDto>> getRegistrationById(@RequestParam("id") String id) {
+    return responseFactory.getResponse(patientRegInfoService.getPatientRegInfoById(id));
   }
 
   @PostMapping("/findOne")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> getOnePatientRegInfo(
     @RequestBody PatientRegistrationSearchDto searchDto) {
-    try {
-      return responseFactory.getResponse(patientRegInfoService.getOnePatientRegInfo(searchDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound();
-    } catch (Exception e) {
-      log.error("Error in patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
-  }
-  
-  @PostMapping("/search")
-  public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistration(
-      @RequestBody PatientRegistrationSearchDto searchDto) {
-    try {
-      if (Objects.nonNull(searchDto.getPage())) {
-        return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfo(searchDto));
-      } else {
-        return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoList(searchDto));
-      }
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
+    return responseFactory.getResponse(patientRegInfoService.getOnePatientRegInfo(searchDto));
   }
 
+  @PostMapping("/search")
+  public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistration(
+    @RequestBody PatientRegistrationSearchDto searchDto) {
+    if (Objects.nonNull(searchDto.getPage())) {
+      return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfo(searchDto));
+    } else {
+      return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoList(searchDto));
+    }
+  }
 
   @PostMapping("/search-with-account")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccount(
     @RequestBody PatientRegistrationSearchDto searchDto) {
-    try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoWithAccount(searchDto));
       } else {
         return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountList(searchDto));
       }
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
   }
 
   @PostMapping("/search-with-account-doc")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccountAndDoc(
     @RequestBody PatientRegistrationSearchDto searchDto) {
-    try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoWithAccountAndDoc(searchDto));
       } else {
         return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountAndDocList(searchDto));
       }
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
   }
 
   @PostMapping("/search-with-doc")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithDoc(
     @RequestBody PatientRegistrationSearchDto searchDto) {
-    try {
       if (Objects.nonNull(searchDto.getPage())) {
         return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoWithDoc(searchDto));
       } else {
         return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithDocList(searchDto));
       }
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
-  }
-  
-  @GetMapping("/registrationTypeList")
-  public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumList() {
-    try {
-      return responseFactory.getResponse(patientRegInfoService.getRegistrationTypeEnumList());
-    } catch (Exception e) {
-      log.error("Error in registrationTypeList enum {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
-  
+  @GetMapping("/registrationTypeList")
+  public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumList() {
+      return responseFactory.getResponse(patientRegInfoService.getRegistrationTypeEnumList());
+  }
+
   @GetMapping("/patientRelationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientRelationTypeEnumList() {
-    try {
       return responseFactory.getResponse(patientRegInfoService.getPatientRelationTypeEnumList());
-    } catch (Exception e) {
-      log.error("Error in patientRelationTypeList enum {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @GetMapping("/patientTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientTypeEnumList() {
-    try {
       return responseFactory.getResponse(patientRegInfoService.getPatientTypeEnumList());
-    } catch (Exception e) {
-      log.error("Error in PatientTypeEnumList enum {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @PostMapping("/emergency-registered-patient-list")
   public ResponseEntity<?> printEmergencyRegisteredPatientList(@RequestBody PatientRegistrationSearchDto searchDto) {
-    try {
       String fileName = UUID.randomUUID().toString().concat(".pdf");
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_PDF);
       headers.setContentDispositionFormData("filename", fileName);
-
       return ResponseEntity.status(HttpStatus.OK).headers(headers)
-          .body(patientRegInfoService.printEmergencyRegisteredPatientList(searchDto));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in PatientRegInfoController::printEmergencyRegisteredPatientList [{}]", e.getMessage());
-      return responseFactory.errorResponse();
-    }
+        .body(patientRegInfoService.printEmergencyRegisteredPatientList(searchDto));
   }
 }

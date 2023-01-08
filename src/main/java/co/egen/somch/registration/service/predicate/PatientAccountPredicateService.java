@@ -27,20 +27,6 @@ public class PatientAccountPredicateService {
     return builder;
   }
 
-  public static Predicate patientAccountWithMobileAndEmailPredicateSearch(PatientAccountDto searchDto) {
-    BooleanBuilder builder = new BooleanBuilder();
-
-    if (!StringUtils.isEmpty(searchDto.getMobile())) {
-      builder.and(account.mobile.eq(searchDto.getMobile()));
-    }
-    if (!StringUtils.isEmpty(searchDto.getEmail())) {
-      builder.and(account.email.eq(searchDto.getEmail()));
-    }
-
-    builder.and(account.enabled.eq(true));
-    return builder;
-  }
-
   public static Predicate patientAccountWithMobilePredicateSearch(PatientAccountDto searchDto) {
     BooleanBuilder builder = new BooleanBuilder();
 

@@ -8,14 +8,16 @@ import co.egen.somch.common.enums.file_service.FileCategoryEnum;
 import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
-import co.egen.somch.registration.controller.request_dto.*;
+import co.egen.somch.registration.controller.request_dto.PatientRegInfoReportDto;
+import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
+import co.egen.somch.registration.controller.request_dto.PatientRelationshipRequestDto;
+import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.dto.report.EmergencyPatientRegInfoReportDto;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.enums.ReportResourceEnum;
@@ -38,8 +40,6 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -58,11 +58,7 @@ import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfo;
-import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDto;
-import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDtoWithAccount;
-import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDtoWithAccountAndDoc;
-import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.mapPatientRegInfoDtoWithDoc;
+import static co.egen.somch.registration.service.transform.PatientRegInfoTransformService.*;
 
 @Service
 @Slf4j
@@ -172,7 +168,7 @@ public class PatientRegInfoService {
   public PatientRegInfoDto updateRegistrationByPatient(PatientRegInfoDto patientRegInfoDto) {
     if(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey() == PatientRelationTypeEnum.SELF
       && checkSelfPatientRelationTypeExist(patientRegInfoDto)){
-      throw new NotFoundException("Can not have more than one self");
+      throw new UserInformException("Can not have more than one self");
     }
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegInfoDto.getId());
     PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
@@ -305,8 +301,8 @@ public class PatientRegInfoService {
   }
 
   public byte[] getPatientProfileImage(String registrationId) {
-    PatientRegInfo patientRegInfo = patientRegInfoRepository.findById(registrationId)
-      .orElseThrow(() -> new NotFoundException(
+    patientRegInfoRepository.findById(registrationId)
+      .orElseThrow(() -> new UserInformException(
         String.format("PatientRegInfo not found with id [%s]", registrationId)));
     return fileService.getFile("patientRegInfo.get()");
   }
@@ -316,8 +312,8 @@ public class PatientRegInfoService {
   }
 
   public byte[] getRegistrationDoc(String registrationId) {
-    PatientRegInfo patientRegInfo = patientRegInfoRepository.findById(registrationId)
-      .orElseThrow(() -> new NotFoundException(
+    patientRegInfoRepository.findById(registrationId)
+      .orElseThrow(() -> new UserInformException(
         String.format("PatientRegInfo not found with id [%s]", registrationId)));
     return fileService.getFile("patientRegInfo.get()");
   }
@@ -326,7 +322,7 @@ public class PatientRegInfoService {
   public void disablePatientRegInfo(String id) {
     Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findById(id);
     if (registrationOptional.isEmpty()) {
-      throw new NotFoundException(String.format("PatientRegInfo not found with id [%s]", id));
+      throw new UserInformException(String.format("PatientRegInfo not found with id [%s]", id));
     }
     registrationOptional.ifPresent(registration -> {
       registration.setEnabled(false);
@@ -365,7 +361,7 @@ public class PatientRegInfoService {
 
   public PatientRegInfoDto getOnePatientRegInfo(PatientRegistrationSearchDto searchDto) {
     if (StringUtils.isEmpty(searchDto.getPatientRegId()) && StringUtils.isEmpty(searchDto.getId())) {
-      throw new NotFoundException("PatientAccount Registration not found.");
+      throw new UserInformException("PatientAccount Registration not found.");
     }
     Predicate predicate = PatientRegInfoPredicateService.getPatientRegInfoSearchPredicateByIdOrPatientRegId(searchDto);
 
@@ -379,7 +375,7 @@ public class PatientRegInfoService {
       .fetchFirst();
 
     if (patientRegInfo == null) {
-      throw new NotFoundException("PatientAccount Registration not found.");
+      throw new UserInformException("PatientAccount Registration not found.");
     }
 
     return mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
@@ -743,7 +739,7 @@ public class PatientRegInfoService {
     return mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
   }
 
-  public byte[] printEmergencyRegisteredPatientList(PatientRegistrationSearchDto searchDto) throws JRException {
+  public byte[] printEmergencyRegisteredPatientList(PatientRegistrationSearchDto searchDto)  {
 
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/emergency_patient_list_report.jrxml");
 
@@ -759,13 +755,16 @@ public class PatientRegInfoService {
         .sorted(Comparator.comparing(EmergencyPatientRegInfoReportDto::getRegistrationDate)
           .thenComparing(EmergencyPatientRegInfoReportDto::getPatientCategory))
         .collect(Collectors.toList());
+    JasperPrint jasperPrint = null;
+    try {
+      jasperPrint = JasperFillManager.fillReport(JasperCompileManager
+              .compileReport(reportFile), params, !CollectionUtils.isEmpty(emergencyPatientRegInfoReportDtoList) ?
+          new JRBeanCollectionDataSource(emergencyPatientRegInfoReportDtoList) : new JREmptyDataSource());
+      return JasperExportManager.exportReportToPdf(jasperPrint);
+    } catch (JRException e) {
+      throw new UserInformException("Jasper report exception");
+    }
 
-
-    JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
-            .compileReport(reportFile), params, !CollectionUtils.isEmpty(emergencyPatientRegInfoReportDtoList) ?
-        new JRBeanCollectionDataSource(emergencyPatientRegInfoReportDtoList) : new JREmptyDataSource());
-
-    return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
 }

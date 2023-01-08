@@ -26,17 +26,8 @@ public class PatientAccountController {
     @PostMapping()
     public ResponseEntity<ApiResponse<PatientAccountDto>> save(
       @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
-        try {
             return responseFactory.saveResponse("patient account save success",
               patientAccountService.savePatient(patientAccountRequestDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in patient account save {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
     }
 
     @GetMapping()
@@ -45,8 +36,8 @@ public class PatientAccountController {
     }
 
     @PostMapping("/is-exist")
-    public ResponseEntity<ApiResponse<Boolean>> isPatientAccount(@Valid @RequestBody PatientAccountDto patientAccountDto) {
-        if(patientAccountService.isPatientAccount(patientAccountDto)) {
+    public ResponseEntity<ApiResponse<Boolean>> isPatientAccountExist(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+        if(patientAccountService.isPatientAccountExist(patientAccountDto)) {
             return responseFactory.getResponse(true);
         } else {
             return responseFactory.notFound("patient account does not exist");
@@ -60,7 +51,6 @@ public class PatientAccountController {
         } else {
             return responseFactory.notFound("send OTP unsuccessfully");
         }
-
     }
 
     @PostMapping("/verify-otp")
@@ -77,13 +67,11 @@ public class PatientAccountController {
       @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
         return responseFactory.updateResponse("reset password successful", patientAccountService
           .forgetPasswordUpdate(patientAccountRequestDto));
-
     }
 
     @PostMapping("/update-password")
     public ResponseEntity<ApiResponse<PatientAccountDto>> updatePassword(
       @Valid @RequestBody PatientAccountRequestDto patientAccountRequestDto) {
-
         return responseFactory.updateResponse("update password successful", patientAccountService
           .updatePassword(patientAccountRequestDto));
     }

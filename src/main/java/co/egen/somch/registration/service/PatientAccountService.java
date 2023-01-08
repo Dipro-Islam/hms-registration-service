@@ -1,9 +1,11 @@
 package co.egen.somch.registration.service;
 
-import co.egen.somch.common.dto.registration_service.*;
+import co.egen.somch.common.dto.registration_service.PatientAccountDto;
+import co.egen.somch.common.dto.registration_service.PatientAccountRequestDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
-import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
 import co.egen.somch.registration.config.app_config.OtpConfiguration;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
@@ -12,20 +14,23 @@ import co.egen.somch.registration.entity.PatientRegInfo;
 import co.egen.somch.registration.entity.QPatientAccount;
 import co.egen.somch.registration.entity.QPatientRegInfo;
 import co.egen.somch.registration.repository.PatientAccountRepository;
+import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Random;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 import static co.egen.somch.common.utill.DateUtility.getStringFromDate;
 import static co.egen.somch.registration.service.predicate.PatientAccountPredicateService.*;
@@ -95,10 +100,21 @@ public class PatientAccountService {
     return preparePatientAccountDto(savedPatientAccount, savedPatientRegInfoDto);
   }
 
-
-
-  public Boolean isPatientAccount(PatientAccountDto patientAccountDto) {
-    PatientAccount patientAccount = getPatientAccountBySearchParam(patientAccountDto);
+  public Boolean isPatientAccountExist(PatientAccountDto patientAccountDto) {
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
+    BooleanBuilder builder = new BooleanBuilder();
+    if (!StringUtils.isEmpty(patientAccountDto.getMobile())) {
+      builder.and(qPatientAccount.mobile.eq(patientAccountDto.getMobile()));
+    }
+    if (!StringUtils.isEmpty(patientAccountDto.getEmail())) {
+      builder.and(qPatientAccount.email.eq(patientAccountDto.getEmail()));
+    }
+    builder.and(qPatientAccount.enabled.eq(true));
+    builder.and(qPatientAccount.otpVerified.eq(true));
+    PatientAccount patientAccount = query.from(qPatientAccount)
+      .where( builder)
+      .fetchFirst();
     return Objects.nonNull(patientAccount);
   }
 
@@ -145,7 +161,7 @@ public class PatientAccountService {
       addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
       return responsePatientAccountDto;
     }
-    throw new NotFoundException("data not found");
+    throw new UserInformException("data not found");
   }
 
   private PatientAccountDto preparePatientAccountDto(PatientAccount savedPatientAccount, PatientRegInfoDto savedPatientRegInfoDto) {
@@ -196,14 +212,7 @@ public class PatientAccountService {
       .fetchFirst();
   }
 
-  private PatientAccount getPatientAccountBySearchParam(PatientAccountDto patientAccountDto) {
-    Predicate predicate = patientAccountWithMobileAndEmailPredicateSearch(patientAccountDto);
-    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
-    final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
-    return query.from(qPatientAccount)
-      .where(predicate)
-      .fetchFirst();
-  }
+
 
   private String generateOTP() {
     Random random = new Random();
@@ -213,7 +222,7 @@ public class PatientAccountService {
   private void validateMobileNumber(PatientAccountDto patientAccountDto) {
     Matcher matcher = pattern.matcher(patientAccountDto.getMobile());
     if (!matcher.matches()) {
-      throw new NotFoundException("Invalid mobile number");
+      throw new UserInformException("Invalid mobile number");
     }
   }
 
@@ -268,7 +277,7 @@ public class PatientAccountService {
       addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
       return responsePatientAccountDto;
     }
-    throw new NotFoundException("Please verify OTP or OTP is already expired");
+    throw new UserInformException("Please verify OTP or OTP is already expired");
   }
 
   //update password of current patient account
@@ -293,7 +302,7 @@ public class PatientAccountService {
       addPatientRegInfoIdsInPatientAccountDto(responsePatientAccountDto);
       return responsePatientAccountDto;
     }
-    throw new NotFoundException("data not found");
+    throw new UserInformException("data not found");
   }
 
 }
