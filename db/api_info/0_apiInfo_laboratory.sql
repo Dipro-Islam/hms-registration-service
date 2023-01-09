@@ -43,6 +43,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('get_/api/v1/lis/patient-test', 'get', '/api/v1/lis/patient-test', 'Laboratory'),
 ('get_/api/v1/lis/patient-test/by-test-detail-id', 'get', '/api/v1/lis/patient-test/by-test-detail-id', 'Laboratory'),
 ('post_/api/v1/lis/patient-test/search-patient-test', 'post', '/api/v1/lis/patient-test/search-patient-test', 'Laboratory'),
+('get_/api/v1/lis/patient-test/attribute-list-by-reportncid', 'get', '/api/v1/lis/patient-test/attribute-list-by-reportncid', 'Laboratory'),
 
 ('post_/api/v1/lis/patient-test-detail', 'post', '/api/v1/lis/patient-test-detail', 'Laboratory'),
 ('put_/api/v1/lis/patient-test-detail', 'put', '/api/v1/lis/patient-test-detail', 'Laboratory'),

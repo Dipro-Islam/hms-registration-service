@@ -26,7 +26,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('get/api/v1/billing/investigation-discount', 'get', '/api/v1/billing/investigation-discount', 'Billing'),
 ('post_/api/v1/billing/investigation-discount/search', 'post', '/api/v1/billing/investigation-discount/search', 'Billing'),
 
-('post_/api/v1/billing/invoice/radiology"', 'post', '/api/v1/billing/invoice/radiology"', 'Billing'),
+('post_/api/v1/billing/invoice/radiology', 'post', '/api/v1/billing/invoice/radiology', 'Billing'),
 ('post_/api/v1/billing/invoice/laboratory', 'post', '/api/v1/billing/invoice/laboratory', 'Billing'),
 ('post_/api/v1/billing/invoice/pathology', 'post', '/api/v1/billing/invoice/pathology', 'Billing'),
 ('post_/api/v1/billing/invoice/blood-bank', 'post', '/api/v1/billing/invoice/blood-bank', 'Billing'),
