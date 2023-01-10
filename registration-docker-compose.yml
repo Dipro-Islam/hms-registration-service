@@ -10,7 +10,7 @@ services:
       - '9014:9014'
     environment:
       - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=dev"
-
+      - TZ = "Asia/Dhaka"
 
   registration-service-qa-1:
     image: shaiful365/registration-service-0.0.1
@@ -20,7 +20,8 @@ services:
     ports:
       - '9014:9014'
     environment:
-      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=qa"
+      - JAVA_TOOL_OPTIONS = "-Dspring.profiles.active=qa"
+      - TZ = "Asia/Dhaka"
 
 
   registration-service-stage-1:
