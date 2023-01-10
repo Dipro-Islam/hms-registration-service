@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDateTime;
+
 @RestController
 @RequestMapping
 @Slf4j
@@ -32,7 +34,8 @@ public class ApiTestController {
 
     @PostMapping("/test-with-out-auth")
     public ResponseEntity<ApiResponse<String>> testWithoutAuth() {
-        return responseFactory.getResponse("test success with profile "+ profileName);
+        return responseFactory.getResponse("test success with profile "+ profileName + " with time "
+          + LocalDateTime.now());
     }
 
     @PostMapping("/test-with-auth")
