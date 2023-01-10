@@ -9,7 +9,7 @@ services:
     ports :
       - '9014:9014'
     environment:
-      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=qa"
+      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=dev"
       TZ: "Asia/Dhaka"
 
   registration-service-qa-1:
