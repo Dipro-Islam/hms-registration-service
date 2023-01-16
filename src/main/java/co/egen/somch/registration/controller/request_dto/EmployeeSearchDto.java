@@ -18,6 +18,7 @@ public class EmployeeSearchDto {
     private String employeeTypeEnumKey;
     private String employeeTypeEnumValue;
     private String employeeNcId;
+    private String username;
     private String name;
     private String contactNumber;
     private List<String> employeeNcIdList;
