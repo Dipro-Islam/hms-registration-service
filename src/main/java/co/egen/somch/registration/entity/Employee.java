@@ -155,7 +155,8 @@ public class Employee extends Auditable {
   
   @Column(name = "tin_no")
   private String tinNo;
-  
+
+  @Column(name = "driving_licence_no")
   private String drivingLicenceNo;
   
   @Column(name = "passport_no")
