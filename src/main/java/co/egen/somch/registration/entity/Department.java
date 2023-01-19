@@ -22,7 +22,7 @@ public class Department extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @Column(name = "name",nullable = false)
+  @Column(name = "name",nullable = false, unique = true)
   private String name;
 
   @Column(name = "report_header")

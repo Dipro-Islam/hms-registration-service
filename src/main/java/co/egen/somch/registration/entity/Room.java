@@ -24,7 +24,7 @@ public class Room extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
   
-  @Column(name = "name")
+  @Column(name = "name", unique = true)
   private String name;
   
   @Column(name = "description")
