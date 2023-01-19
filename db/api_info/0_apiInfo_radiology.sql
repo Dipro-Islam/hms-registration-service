@@ -1,6 +1,7 @@
 INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/ris/patient-test/save-billing-invoice', 'post', '/api/v1/ris/patient-test/save-billing-invoice', 'Radiology'),
 ('post_/api/v1/ris/patient-test/get-billing-invoice', 'post', '/api/v1/ris/patient-test/get-billing-invoice', 'Radiology'),
+('post_/api/v1/ris/patient-test/patient-test-detail-for-ehr', 'post', '/api/v1/ris/patient-test/patient-test-detail-for-ehr', 'Radiology'),
 
 ('post_/api/v1/ris/report/show-detail', 'post', '/api/v1/ris/report/show-detail', 'Radiology'),
 ('post_/api/v1/ris/report/show-summary', 'post', '/api/v1/ris/report/show-summary', 'Radiology'),

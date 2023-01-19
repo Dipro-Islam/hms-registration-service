@@ -54,6 +54,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/lis/patient-test-detail/list-search-radiology', 'post', '/api/v1/lis/patient-test-detail/list-search-radiology', 'Laboratory'),
 ('post_/api/v1/lis/patient-test-detail/generate-test-sample-barcode', 'post', '/api/v1/lis/patient-test-detail/generate-test-sample-barcode', 'Laboratory'),
 ('put_/api/v1/lis/patient-test-detail/update-print', 'put', '/api/v1/lis/patient-test-detail/update-print', 'Laboratory'),
+('post_/api/v1/lis/patient-test-detail/patient-test-detail-for-ehr', 'post', '/api/v1/lis/patient-test-detail/patient-test-detail-for-ehr', 'Laboratory'),
 
 ('post_/api/v1/lis/patient-test-result', 'post', '/api/v1/lis/patient-test-result', 'Laboratory'),
 ('put_/api/v1/lis/patient-test-result', 'put', '/api/v1/lis/patient-test-result', 'Laboratory'),

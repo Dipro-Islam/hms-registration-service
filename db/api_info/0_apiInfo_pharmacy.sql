@@ -86,7 +86,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('delete_/api/v1/pharmacy/medicine-delivery-detail', 'delete', '/api/v1/pharmacy/medicine-delivery-detail', 'Pharmacy'),
 ('post_/api/v1/pharmacy/medicine-delivery-detail/search', 'post', '/api/v1/pharmacy/medicine-delivery-detail/search', 'Pharmacy'),
 ('post_/api/v1/pharmacy/medicine-delivery-detail/with-medicine-delivery/search', 'post', '/api/v1/pharmacy/medicine-delivery-detail/with-medicine-delivery/search', 'Pharmacy'),
-('get_/api/v1/pharmacy/medicine-delivery-detail/delivery-id', 'post', '/api/v1/pharmacy/medicine-delivery-detail/delivery-id', 'Pharmacy'),
+('get_/api/v1/pharmacy/medicine-delivery-detail/delivery-id', 'get', '/api/v1/pharmacy/medicine-delivery-detail/delivery-id', 'Pharmacy'),
 
 
 ('post_/api/v1/pharmacy/medicine-delivery-detail-partial', 'post', '/api/v1/pharmacy/medicine-delivery-detail-partial', 'Pharmacy'),
