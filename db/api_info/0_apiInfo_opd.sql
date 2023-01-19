@@ -104,6 +104,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/opd/ticket/download-emergency-registration-ticket', 'post', '/api/v1/opd/appointment/download-emergency-registration-ticket', 'OPD'),
 
 ('post_/api/v1/opd/ehr/search', 'post', '/api/v1/opd/ehr/search', 'OPD'),
+('post_/api/v1/opd/ehr/search/by-patient', 'post', '/api/v1/opd/ehr/search/by-patient', 'OPD'),
 ('post_/api/v1/opd/ehr/patient-timeline', 'post', '/api/v1/opd/ehr/patient-timeline', 'OPD')
 ;
 

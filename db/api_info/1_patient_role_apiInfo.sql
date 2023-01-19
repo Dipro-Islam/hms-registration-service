@@ -36,3 +36,4 @@ INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,e
 INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('36','get_/api/v1/opd/prescription-report/print-therapy-prescription','patient',now(),'0',true);
 INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('37','get_/api/v1/registration/employee','patient',now(),'0',true);
 INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('38','post_/api/v1/opd/prescription/findOne/by-patient','patient',now(),'0',true);
+INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('39','get_/api/v1/pharmacy/medicine-delivery-detail/delivery-id','patient',now(),'0',true);
