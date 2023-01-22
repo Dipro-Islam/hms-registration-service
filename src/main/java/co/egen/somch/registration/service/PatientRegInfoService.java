@@ -18,6 +18,7 @@ import co.egen.somch.registration.controller.request_dto.PatientRegInfoReportDto
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.controller.request_dto.PatientRelationshipRequestDto;
 import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
+import co.egen.somch.registration.dto.projection.EmployeeDepartmentProjection;
 import co.egen.somch.registration.dto.report.EmergencyPatientRegInfoReportDto;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.enums.ReportResourceEnum;
@@ -752,7 +753,7 @@ public class PatientRegInfoService {
 
     List<EmergencyPatientRegInfoReportDto> emergencyPatientRegInfoReportDtoList =
       PatientRegInfoTransformService.toEmergencyPatientRegInfoReportDtoList(patientRegInfoList).stream()
-        .sorted(Comparator.comparing(EmergencyPatientRegInfoReportDto::getRegistrationDate)
+        .sorted(Comparator.comparing(EmergencyPatientRegInfoReportDto::getRegistrationDate,Comparator.nullsFirst(Comparator.naturalOrder()))
           .thenComparing(EmergencyPatientRegInfoReportDto::getPatientCategory))
         .collect(Collectors.toList());
     JasperPrint jasperPrint = null;
