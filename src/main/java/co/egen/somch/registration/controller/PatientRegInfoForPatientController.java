@@ -54,19 +54,9 @@ public class PatientRegInfoForPatientController extends BadRequestHandler {
   @PutMapping("/by-patient")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> updateRegistrationByPatient(
           @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
-    try {
-      //patientRegInfoService.updateRegistration(id, patientRegInfoDto);
       return responseFactory.updateResponse(
               "updated successfully",
               patientRegInfoService.updateRegistrationByPatient(patientRegInfoDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in update patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
   }
 
   @PutMapping("/update-relationship/by-patient")
