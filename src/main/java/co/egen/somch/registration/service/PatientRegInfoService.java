@@ -204,14 +204,15 @@ public class PatientRegInfoService {
 
   @Transactional
   public Boolean updateRelationshipByPatient(  List<PatientRelationshipRequestDto> patientRelationshipRequestDtoList) {
-
     if(Objects.nonNull(this.currentPatientAccountProvider.getCurrentPatientAccount())){
       for(PatientRelationshipRequestDto patientRelationshipRequestDto : patientRelationshipRequestDtoList){
-        PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRelationshipRequestDto.getPatientRegInfoId());
-        patientRegInfo.setPatientRelationTypeEnumKey(patientRelationshipRequestDto.getPatientRelationTypeEnumKey());
-        patientRegInfo.setPatientRelationTypeEnumValue(patientRelationshipRequestDto.getPatientRelationTypeEnumValue());
-        patientRegInfo.setPatientAccount(new PatientAccount(this.currentPatientAccountProvider.getCurrentPatientAccount().getId()));
-        this.patientRegInfoRepository.save(patientRegInfo);
+        if(Objects.nonNull(patientRelationshipRequestDto.getPatientRelationTypeEnumKey())){
+          PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRelationshipRequestDto.getPatientRegInfoId());
+          patientRegInfo.setPatientRelationTypeEnumKey(patientRelationshipRequestDto.getPatientRelationTypeEnumKey());
+          patientRegInfo.setPatientRelationTypeEnumValue(patientRelationshipRequestDto.getPatientRelationTypeEnumValue());
+          patientRegInfo.setPatientAccount(new PatientAccount(this.currentPatientAccountProvider.getCurrentPatientAccount().getId()));
+          this.patientRegInfoRepository.save(patientRegInfo);
+        }
       }
       return true;
     }

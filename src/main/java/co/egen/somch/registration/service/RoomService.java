@@ -43,6 +43,7 @@ public class RoomService {
   private final DepartmentRoomService departmentRoomService;
 
   public RoomWithDepartmentDto saveRoom(RoomWithDepartmentDto roomWithDepartmentDto) {
+
     Room room = RoomTransformService.mapRoomFromRoomWithDepartmentDto(new Room(), roomWithDepartmentDto);
     var savedRoom = roomRepository.save(room);
 

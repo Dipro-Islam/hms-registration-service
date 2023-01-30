@@ -29,33 +29,16 @@ public class RoomController {
     @PostMapping()
     public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> save(
       @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
-        try {
             return responseFactory.saveResponse(
               "room save success", roomService.saveRoom(roomWithDepartmentDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in room save {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
     }
     
     @PutMapping()
     public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> updateRoom(
         @RequestParam("id") String id,
         @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
-        try {
             return responseFactory.updateResponse("Successfully Updated",
                                                   roomService.updateRoom(id, roomWithDepartmentDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in room update {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
     }
     
     @DeleteMapping()

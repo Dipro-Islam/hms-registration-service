@@ -31,7 +31,7 @@ public class PatientAccount extends Auditable {
 	@Column(name = "email")
 	private String email;
 
-	@Column(name = "mobile")
+	@Column(name = "mobile" ,unique = true)
 	private String mobile;
 	
 	@Column(name = "password")
