@@ -749,17 +749,22 @@ public class PatientRegInfoService {
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("startDate", searchDto.getStartDate());
     params.put("endDate", searchDto.getEndDate());
+    params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+
 
     List<PatientRegInfo> patientRegInfoList = patientRegInfoQueryService.getPatientRegInfoList(searchDto);
 
     List<EmergencyPatientRegInfoReportDto> emergencyPatientRegInfoReportDtoList =
       PatientRegInfoTransformService.toEmergencyPatientRegInfoReportDtoList(patientRegInfoList).stream()
+          .map(itm-> {
+            itm.setStatus(getStatus(itm));
+            return itm;
+          })
         .sorted(Comparator.comparing(EmergencyPatientRegInfoReportDto::getRegistrationDate,Comparator.nullsFirst(Comparator.naturalOrder()))
           .thenComparing(EmergencyPatientRegInfoReportDto::getPatientCategory))
         .collect(Collectors.toList());
-    JasperPrint jasperPrint = null;
     try {
-      jasperPrint = JasperFillManager.fillReport(JasperCompileManager
+      JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
               .compileReport(reportFile), params, !CollectionUtils.isEmpty(emergencyPatientRegInfoReportDtoList) ?
           new JRBeanCollectionDataSource(emergencyPatientRegInfoReportDtoList) : new JREmptyDataSource());
       return JasperExportManager.exportReportToPdf(jasperPrint);
@@ -767,6 +772,23 @@ public class PatientRegInfoService {
       throw new UserInformException("Jasper report exception");
     }
 
+  }
+
+  public static String getStatus(EmergencyPatientRegInfoReportDto patientRegInfo) {
+    if(patientRegInfo.getPatientTypeEnumKey().equals(PatientTypeEnum.GENERAL)) {
+      return "Approved";
+    }
+    if(!patientRegInfo.getPatientTypeEnumKey().equals(PatientTypeEnum.GENERAL)
+        && Objects.nonNull(patientRegInfo.getPrivilegedPatientApproved())
+        && patientRegInfo.getPrivilegedPatientApproved()) {
+      return "Approved";
+    }
+    if(!patientRegInfo.getPatientTypeEnumKey().equals(PatientTypeEnum.GENERAL)
+        && Objects.nonNull(patientRegInfo.getPrivilegedPatientApproved())
+        && !patientRegInfo.getPrivilegedPatientApproved()) {
+      return "Rejected";
+    }
+    return "Approved";
   }
 
 }
