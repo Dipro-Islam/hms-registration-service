@@ -39,16 +39,8 @@ public class PatientRegInfoForPatientController extends BadRequestHandler {
   @PostMapping("/by-patient")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> saveRegistrationByPatientAccount(
           @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
-    try {
       return responseFactory.saveResponse("patient registration successful",
               patientRegInfoService.savePatientRegInfoByPatientAccount(patientRegInfoDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in save patient registration {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @PutMapping("/by-patient")
