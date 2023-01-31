@@ -18,6 +18,7 @@ import java.util.function.Function;
 @RequiredArgsConstructor
 public class ReportResourceService {
 
+    public static final String DD_MM_YYYY_HH_MM_A = "dd/MM/yyyy hh:mm a";
     private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
     private Map<ReportResourceEnum, BufferedImage> cashResource = new HashMap<>();
 
@@ -42,7 +43,11 @@ public class ReportResourceService {
     }
 
     public String getIssueDate() {
-        return DateUtility.getStringFromDateTime(LocalDateTime.now(), "dd MMM yyyy hh:mm a");
+        return DateUtility.getStringFromDateTime(LocalDateTime.now(), DD_MM_YYYY_HH_MM_A);
+    }
+
+    public String getCurrentDateTime() {
+        return DateUtility.getStringFromDateTime(LocalDateTime.now(), DD_MM_YYYY_HH_MM_A);
     }
 
 
