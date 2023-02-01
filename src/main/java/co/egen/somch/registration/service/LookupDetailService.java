@@ -1,6 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.LookupDetailDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
 import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
 import co.egen.somch.registration.entity.*;
@@ -11,15 +12,13 @@ import co.egen.somch.registration.service.transform.LookupDetailTransformService
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
-import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
+import org.springframework.util.ObjectUtils;
 
 import javax.persistence.EntityManager;
 import javax.transaction.Transactional;
@@ -41,9 +40,20 @@ public class LookupDetailService {
   private final EntityValidationService entityValidationService;
 
   public LookupDetailDto save(LookupDetailDto lookupDetailDto) {
-    LookupDetail lookupDetail = LookupDetailTransformService.mapLookupDetail(new LookupDetail(), lookupDetailDto);
-    LookupDetail savedLookupDetail = lookupDetailRepository.save(lookupDetail);
-    return LookupDetailTransformService.mapLookupDetailDto(savedLookupDetail, new LookupDetailDto());
+    final QLookupDetail qLookupDetail = QLookupDetail.lookupDetail;
+    final JPAQuery<LookupDetail> query = new JPAQuery<>(entityManager);
+    LookupDetail existingLookupDetail = query.from(qLookupDetail)
+            .where(qLookupDetail.name.equalsIgnoreCase(lookupDetailDto.getName()))
+            .fetchFirst();
+    if (ObjectUtils.isEmpty(existingLookupDetail)){
+      LookupDetail lookupDetail = LookupDetailTransformService.mapLookupDetail(new LookupDetail(), lookupDetailDto);
+      LookupDetail savedLookupDetail = lookupDetailRepository.save(lookupDetail);
+      return LookupDetailTransformService.mapLookupDetailDto(savedLookupDetail, new LookupDetailDto());
+    }
+    else{
+      throw new UserInformException(String.format("Lookup name already exist!"));
+    }
+
   }
 
   public LookupDetailDto update(String id, LookupDetailDto lookupDetailDto) {

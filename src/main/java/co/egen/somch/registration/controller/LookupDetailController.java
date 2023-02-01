@@ -1,6 +1,7 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.registration_service.LookupDetailDto;
+import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
@@ -20,25 +21,16 @@ import java.util.Objects;
 @RequestMapping(path = "/lookup-detail", produces = {"application/json"})
 @Slf4j
 @AllArgsConstructor
-public class LookupDetailController {
+public class LookupDetailController extends BadRequestHandler {
     
     private final LookupDetailService lookupDetailService;
     private final ApiResponseEntityFactory responseFactory;
     
     @PostMapping()
     public ResponseEntity<ApiResponse<LookupDetailDto>> save(@RequestBody LookupDetailDto lookupDetailDto) {
-        try {
-            return responseFactory.saveResponse(
+        return responseFactory.saveResponse(
                 "Lookup detail save success",
                 lookupDetailService.save(lookupDetailDto));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in department {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
     }
     
     @PutMapping()
