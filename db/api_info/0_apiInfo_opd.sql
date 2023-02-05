@@ -55,7 +55,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 
 ('post_/api/v1/opd/prescription', 'post', '/api/v1/opd/prescription', 'OPD'),
 ('put_/api/v1/opd/prescription/update', 'put', '/api/v1/opd/prescription/update', 'OPD'),
-('delete_/api/v1/opd/prescription', 'delete', '/api/v1/opd/prescription/update', 'OPD'),
+('delete_/api/v1/opd/prescription', 'delete', '/api/v1/opd/prescription', 'OPD'),
 ('post_/api/v1/opd/prescription/search', 'post', '/api/v1/opd/prescription/search', 'OPD'),
 ('post_/api/v1/opd/prescription/findOne', 'post', '/api/v1/opd/prescription/findOne', 'OPD'),
 ('post_/api/v1/opd/prescription/findOne/by-patient', 'post', '/api/v1/opd/prescription/findOne/by-patient', 'OPD'),
