@@ -206,6 +206,13 @@ public class PatientRegInfoService {
 
     @Transactional
     public Boolean updateRelationshipByPatient(List<PatientRelationshipRequestDto> patientRelationshipRequestDtoList) {
+        patientRelationshipRequestDtoList.forEach(e-> {
+            if (Objects.equals(e.getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
+                    && checkSelfPatientRelationTypeExist(e.getPhoneNumber())) {
+                throw new UserInformException("Can not have more than one self");
+            }
+        });
+
         if (Objects.nonNull(this.currentPatientAccountProvider.getCurrentPatientAccount())) {
             for (PatientRelationshipRequestDto patientRelationshipRequestDto : patientRelationshipRequestDtoList) {
                 if (Objects.nonNull(patientRelationshipRequestDto.getPatientRelationTypeEnumKey())) {
