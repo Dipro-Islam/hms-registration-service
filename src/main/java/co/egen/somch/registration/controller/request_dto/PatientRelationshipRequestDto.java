@@ -17,6 +17,7 @@ import javax.persistence.Enumerated;
 @Accessors(chain = true)
 public class PatientRelationshipRequestDto {
 
+    private String patientAccountId;
     private String patientRegInfoId;
     private String phoneNumber;
     @Enumerated(EnumType.STRING)
