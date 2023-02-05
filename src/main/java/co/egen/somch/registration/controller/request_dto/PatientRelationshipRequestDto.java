@@ -18,7 +18,7 @@ import javax.persistence.Enumerated;
 public class PatientRelationshipRequestDto {
 
     private String patientRegInfoId;
-
+    private String phoneNumber;
     @Enumerated(EnumType.STRING)
     private PatientRelationTypeEnum patientRelationTypeEnumKey;
 
