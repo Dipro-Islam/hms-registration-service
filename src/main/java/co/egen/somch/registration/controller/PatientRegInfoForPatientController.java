@@ -46,15 +46,13 @@ public class PatientRegInfoForPatientController extends BadRequestHandler {
   @PutMapping("/by-patient")
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> updateRegistrationByPatient(
           @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
-      return responseFactory.updateResponse(
-              "updated successfully",
+      return responseFactory.updateResponse("updated successfully",
               patientRegInfoService.updateRegistrationByPatient(patientRegInfoDto));
   }
 
   @PutMapping("/update-relationship/by-patient")
   public ResponseEntity<ApiResponse<Boolean>> updateRelationshipByPatient(
           @Valid @RequestBody List<PatientRelationshipRequestDto> patientRelationshipRequestDtoList) {
-
     return responseFactory.updateResponse( "updated successfully",
             patientRegInfoService.updateRelationshipByPatient(patientRelationshipRequestDtoList));
   }
