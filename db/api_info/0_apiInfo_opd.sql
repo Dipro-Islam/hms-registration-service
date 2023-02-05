@@ -22,7 +22,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 
 ('post_/api/v1/opd/favorite-investigation', 'post', '/api/v1/opd/favorite-investigation', 'OPD'),
 ('post_/api/v1/opd/favorite-investigation/search', 'post', '/api/v1/opd/favorite-investigation/search', 'OPD'),
-('delete_/api/v1/opd/favorite-investigation', 'delete', '/api/v1/opd/favorite-investigation/search', 'OPD'),
+('delete_/api/v1/opd/favorite-investigation', 'delete', '/api/v1/opd/favorite-investigation', 'OPD'),
 
 ('post_/api/v1/opd/favorite-therapy', 'post', '/api/v1/opd/favorite-therapy', 'OPD'),
 ('delete_/api/v1/opd/favorite-therapy', 'delete', '/api/v1/opd/favorite-therapy', 'OPD'),
