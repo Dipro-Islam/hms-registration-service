@@ -170,7 +170,7 @@ public class PatientRegInfoService {
     @Transactional
     public PatientRegInfoDto updateRegistrationByPatient(PatientRegInfoDto patientRegInfoDto) {
         if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
-                && checkSelfPatientRelationTypeExist(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())) {
+                && checkSelfPatientRelationTypeExistByPatientAccountId(patientRegInfoDto.getPatientAccountId())) {
             throw new UserInformException("Can not have more than one self");
         }
         PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegInfoDto.getId());
@@ -206,13 +206,18 @@ public class PatientRegInfoService {
 
     @Transactional
     public Boolean updateRelationshipByPatient(List<PatientRelationshipRequestDto> patientRelationshipRequestDtoList) {
-        patientRelationshipRequestDtoList.forEach(e-> {
-            if (Objects.equals(e.getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
-                    && checkSelfPatientRelationTypeExist(e.getPhoneNumber())) {
-                throw new UserInformException("Can not have more than one self");
-            }
-        });
-
+        var phoneNumberList = patientRelationshipRequestDtoList.parallelStream()
+                .map(PatientRelationshipRequestDto::getPatientAccountId)
+                .collect(Collectors.toList());
+        final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+        final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+        var patientRegInfoList = query.from(qPatientRegInfo)
+                .where(qPatientRegInfo.phoneNumber.in(phoneNumberList)
+                        .and(qPatientRegInfo.patientRelationTypeEnumKey.eq(PatientRelationTypeEnum.SELF))
+                ).fetch();
+        if (!CollectionUtils.isEmpty(patientRegInfoList)) {
+            throw new UserInformException("Can not have more than one self");
+        }
         if (Objects.nonNull(this.currentPatientAccountProvider.getCurrentPatientAccount())) {
             for (PatientRelationshipRequestDto patientRelationshipRequestDto : patientRelationshipRequestDtoList) {
                 if (Objects.nonNull(patientRelationshipRequestDto.getPatientRelationTypeEnumKey())) {
@@ -233,6 +238,16 @@ public class PatientRegInfoService {
         final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
         var patientRegInfoList = query.from(qPatientRegInfo)
                 .where(qPatientRegInfo.phoneNumber.eq(phoneNumber)
+                        .and(qPatientRegInfo.patientRelationTypeEnumKey.eq(PatientRelationTypeEnum.SELF))
+                ).fetch();
+        return !CollectionUtils.isEmpty(patientRegInfoList);
+    }
+
+    private boolean checkSelfPatientRelationTypeExistByPatientAccountId(String patientAccountId) {
+        final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+        final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+        var patientRegInfoList = query.from(qPatientRegInfo)
+                .where(qPatientRegInfo.patientAccountId.eq(patientAccountId)
                         .and(qPatientRegInfo.patientRelationTypeEnumKey.eq(PatientRelationTypeEnum.SELF))
                 ).fetch();
         return !CollectionUtils.isEmpty(patientRegInfoList);
