@@ -169,8 +169,9 @@ public class PatientRegInfoService {
 
     @Transactional
     public PatientRegInfoDto updateRegistrationByPatient(PatientRegInfoDto patientRegInfoDto) {
+
         if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
-                && checkSelfPatientRelationTypeExistByPatientAccountId(patientRegInfoDto.getPatientAccountId())) {
+                && checkSelfPatientRelationTypeExistByPatientAccountId(currentPatientAccountProvider.getCurrentPatientAccount().getId())) {
             throw new UserInformException("Can not have more than one self");
         }
         PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegInfoDto.getId());
