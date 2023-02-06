@@ -207,7 +207,7 @@ public class PatientRegInfoService {
     @Transactional
     public Boolean updateRelationshipByPatient(List<PatientRelationshipRequestDto> patientRelationshipRequestDtoList) {
         var phoneNumberList = patientRelationshipRequestDtoList.parallelStream()
-                .map(PatientRelationshipRequestDto::getPatientAccountId)
+                .map(PatientRelationshipRequestDto::getPhoneNumber)
                 .collect(Collectors.toList());
         final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
         final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
