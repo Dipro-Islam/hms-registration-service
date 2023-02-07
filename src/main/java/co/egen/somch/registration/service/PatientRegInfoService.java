@@ -78,7 +78,7 @@ public class PatientRegInfoService {
     private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
     @Transactional
-    public PatientRegInfoDto savePatientRegInfo(PatientRegInfoDto patientRegInfoDto) {
+    public PatientRegInfoDto savePatientRegInfoByEmployee(PatientRegInfoDto patientRegInfoDto) {
         synchronized (this) {
             patientRegInfoDto.setEnabled(true);
             patientRegInfoDto.getPatientRegInfoBasicDto().setPatientRegId(this.patientRegIdGenerator());
@@ -134,7 +134,7 @@ public class PatientRegInfoService {
     }
 
     @Transactional
-    public PatientRegInfoDto updateRegistration(PatientRegInfoDto patientRegInfoDto) {
+    public PatientRegInfoDto updateRegistrationByEmployee(PatientRegInfoDto patientRegInfoDto) {
         if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
                 && checkSelfPatientRelationTypeExist(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())) {
             throw new UserInformException("Can not have more than one self");
