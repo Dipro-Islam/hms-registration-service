@@ -31,6 +31,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('put_/api/v1/ris/test-appointment/cancel-booking', 'put', '/api/v1/ris/test-appointment/cancel-booking', 'Radiology'),
 ('get_/api/v1/ris/test-appointment/serial-slip-print', 'get', '/api/v1/ris/test-appointment/serial-slip-print', 'Radiology'),
 ('post_/api/v1/ris/test-appointment/get-appointment-list', 'post', '/api/v1/ris/test-appointment/get-appointment-list', 'Radiology'),
+('post_/api/v1/ris/test-appointment/get-patient-test-with-detail', 'post', '/api/v1/ris/test-appointment/get-patient-test-with-detail', 'Radiology'),
 
 ('post_/api/v1/ris/test-image-taken/get-patient-test', 'post', '/api/v1/ris/test-image-taken/get-patient-test', 'Radiology'),
 ('put_/api/v1/ris/test-image-taken/confirm', 'put', '/api/v1/ris/test-image-taken/confirm', 'Radiology'),
