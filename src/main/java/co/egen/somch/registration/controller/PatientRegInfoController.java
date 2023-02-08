@@ -35,15 +35,17 @@ public class PatientRegInfoController {
   private final ApiResponseEntityFactory responseFactory;
 
   @PostMapping()
-  public ResponseEntity<ApiResponse<PatientRegInfoDto>> save(@Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
+  public ResponseEntity<ApiResponse<PatientRegInfoDto>> savePatientRegInfoByEmployee(
+          @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
       return responseFactory.saveResponse("patient registration successful",
-        patientRegInfoService.savePatientRegInfo(patientRegInfoDto));
+        patientRegInfoService.savePatientRegInfoByEmployee(patientRegInfoDto));
   }
 
   @PutMapping()
-  public ResponseEntity<ApiResponse<PatientRegInfoDto>> update(@Valid @RequestBody PatientRegInfoDto patientRegInfoDto){
+  public ResponseEntity<ApiResponse<PatientRegInfoDto>> updateRegistrationByEmployee(
+          @Valid @RequestBody PatientRegInfoDto patientRegInfoDto){
       return responseFactory.updateResponse("updated successfully",
-        patientRegInfoService.updateRegistration(patientRegInfoDto));
+        patientRegInfoService.updateRegistrationByEmployee(patientRegInfoDto));
 
   }
 
