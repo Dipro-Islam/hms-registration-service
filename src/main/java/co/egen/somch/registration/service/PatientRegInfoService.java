@@ -207,18 +207,27 @@ public class PatientRegInfoService {
 
     @Transactional
     public Boolean updateRelationshipByPatient(List<PatientRelationshipRequestDto> patientRelationshipRequestDtoList) {
-        var phoneNumberList = patientRelationshipRequestDtoList.parallelStream()
-                .map(PatientRelationshipRequestDto::getPhoneNumber)
+
+        // patientRelationshipRequestDtoList selft ache ki na?
+        var patientRelationshipRequestDtoListForSelf = patientRelationshipRequestDtoList.parallelStream()
+                .filter(e->e.getPatientRelationTypeEnumKey()==PatientRelationTypeEnum.SELF)
                 .collect(Collectors.toList());
-        final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
-        final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
-        var patientRegInfoList = query.from(qPatientRegInfo)
-                .where(qPatientRegInfo.phoneNumber.in(phoneNumberList)
-                        .and(qPatientRegInfo.patientRelationTypeEnumKey.eq(PatientRelationTypeEnum.SELF))
-                ).fetch();
-        if (!CollectionUtils.isEmpty(patientRegInfoList)) {
-            throw new UserInformException("Can not have more than one self");
+        if(!CollectionUtils.isEmpty(patientRelationshipRequestDtoListForSelf)){
+            var phoneNumberList = patientRelationshipRequestDtoList.parallelStream()
+                    .map(PatientRelationshipRequestDto::getPhoneNumber)
+                    .collect(Collectors.toList());
+            final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+            final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
+            var patientRegInfoList = query.from(qPatientRegInfo)
+                    .where(qPatientRegInfo.phoneNumber.in(phoneNumberList)
+                            .and(qPatientRegInfo.patientRelationTypeEnumKey.eq(PatientRelationTypeEnum.SELF))
+                    ).fetch();
+            if (!CollectionUtils.isEmpty(patientRegInfoList)) {
+                throw new UserInformException("Can not have more than one self");
+            }
         }
+        // jodi thake tahole db te dekhen self ache kina
+        // jodi db teo self thake tahole error
         if (Objects.nonNull(this.currentPatientAccountProvider.getCurrentPatientAccount())) {
             for (PatientRelationshipRequestDto patientRelationshipRequestDto : patientRelationshipRequestDtoList) {
                 if (Objects.nonNull(patientRelationshipRequestDto.getPatientRelationTypeEnumKey())) {
