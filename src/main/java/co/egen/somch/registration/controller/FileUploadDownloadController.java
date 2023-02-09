@@ -58,6 +58,21 @@ public class FileUploadDownloadController extends BadRequestHandler {
     }
   }
 
+  @PostMapping("/invoice-refund-document-upload")
+  public ResponseEntity<ApiResponse<FileInfoDto>> invoiceRefundDocumentUpload(
+    @RequestPart(value = "file") MultipartFile file
+  ) {
+    try {
+      ResponseEntity<ApiResponse<FileInfoDto>> t= fileUploadDownloadService.upload(file,FileCategoryEnum.BILLING_CANCEL_REFUND_ITEM_FILE.toString());
+      t.getBody().getData().setFileRootPath(null);
+      t.getBody().getData().setFileRelativePath(null);
+      return t;
+    } catch (Exception e) {
+      log.error("Error in patient registration {}", e.getMessage());
+      return responseFactory.errorResponse();
+    }
+  }
+
   @GetMapping(value = "/download", produces = "application/octet-stream")
   public ResponseEntity<?> download( @RequestParam( "fileId") String fileId) {
     try {
