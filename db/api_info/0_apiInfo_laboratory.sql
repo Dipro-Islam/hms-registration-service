@@ -133,6 +133,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('delete_/api/v1/lis/test-item-setup', 'delete', '/api/v1/lis/test-item-setup', 'Laboratory'),
 ('post_/api/v1/lis/test-item-setup/search-test-item-for-prescription', 'post', '/api/v1/lis/test-item-setup/search-test-item-for-prescription', 'Laboratory'),
 ('post_/api/v1/lis/test-item-setup/search-by-prescription', 'post', '/api/v1/lis/test-item-setup/search-by-prescription', 'Laboratory'),
+('post_/api/v1/lis/test-item-setup/test-detail-for-billing', 'post', '/api/v1/lis/test-item-setup/test-detail-for-billing', 'Laboratory'),
 
 ('post_/api/v1/lis/test-reference-value', 'post', '/api/v1/lis/test-reference-value', 'Laboratory'),
 ('put_/api/v1/lis/test-reference-value', 'put', '/api/v1/lis/test-reference-value', 'Laboratory'),
