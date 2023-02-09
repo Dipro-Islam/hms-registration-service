@@ -72,6 +72,9 @@ public class FileUploadDownloadService {
     if(Objects.equals(fileCategory,FileCategoryEnum.PatientPrescriptionRelatedFile.toString())){
       return fileService.fileUpload(file, FileCategoryEnum.PatientPrescriptionRelatedFile.toString());
     }
+    else if(Objects.equals(fileCategory,FileCategoryEnum.BILLING_CANCEL_REFUND_ITEM_FILE.toString())){
+      return fileService.fileUpload(file, FileCategoryEnum.BILLING_CANCEL_REFUND_ITEM_FILE.toString());
+    }
     throw new UserInformException("file category is unknown");
 
   }
