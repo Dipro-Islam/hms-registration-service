@@ -55,6 +55,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 
 ('post_/api/v1/registration/file-upload-download/prescription-file-upload', 'post', '/api/v1/registration/file-upload-download/prescription-file-upload', 'Registration'),
 ('post_/api/v1/registration/file-upload-download/employee-signature-upload', 'post', '/api/v1/registration/file-upload-download/employee-signature-upload', 'Registration'),
+('post_/api/v1/registration/file-upload-download/invoice-refund-document-upload', 'post', '/api/v1/registration/file-upload-download/invoice-refund-document-upload', 'Registration'),
 ('get_/api/v1/registration/file-upload-download/download', 'get', '/api/v1/registration/file-upload-download/download', 'Registration'),
 
 ('post_/api/v1/registration/forget-password', 'post', '/api/v1/registration/forget-password', 'Registration'),
