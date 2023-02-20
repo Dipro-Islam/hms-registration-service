@@ -2,7 +2,7 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.DepartmentRoomDto;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
-import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.controller.request_dto.DepartmentRoomSearchDto;
 import co.egen.somch.registration.dto.projection.DepartmentRoomProjection;
 import co.egen.somch.registration.dto.projection.QDepartmentRoomProjection;
@@ -11,27 +11,21 @@ import co.egen.somch.registration.repository.DepartmentRoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.DepartmentRoomPredicateService;
 import co.egen.somch.registration.service.transform.DepartmentRoomTransformService;
-import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
 
 import javax.persistence.EntityManager;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
-import static co.egen.somch.registration.service.predicate.EmployeePredicateService.getEmployeeSearchPredicate;
 
 @Service
 @Slf4j
@@ -56,7 +50,7 @@ public class DepartmentRoomService {
   public DepartmentRoomDto update(String id, DepartmentRoomDto departmentRoomDto) {
     Optional<DepartmentRoom> departmentRoomOptional = departmentRoomRepository.findById(id);
     if (departmentRoomOptional.isEmpty()) {
-      throw new NotFoundException(String.format("DepartmentRoom not found with id [%s]", id));
+      throw new UserInformException(String.format("DepartmentRoom not found with id [%s]", id));
     }
     var ref = new Object() {
       DepartmentRoom updatedDepartmentRoom;
@@ -74,7 +68,7 @@ public class DepartmentRoomService {
   public void disableDepartmentRoom(String id) {
     Optional<DepartmentRoom> departmentRoomOptional = departmentRoomRepository.findById(id);
     if (departmentRoomOptional.isEmpty()) {
-      throw new NotFoundException(String.format("DepartmentRoom not found with id [%s]", id));
+      throw new UserInformException(String.format("DepartmentRoom not found with id [%s]", id));
     }
     departmentRoomOptional.ifPresent(departmentRoom -> {
       departmentRoom.setEnabled(false);
@@ -85,7 +79,7 @@ public class DepartmentRoomService {
   public void enableDepartmentRoom(String id) {
     Optional<DepartmentRoom> departmentRoomOptional = departmentRoomRepository.findById(id);
     if (departmentRoomOptional.isEmpty()) {
-      throw new NotFoundException(String.format("DepartmentRoom not found with id [%s]", id));
+      throw new UserInformException(String.format("DepartmentRoom not found with id [%s]", id));
     }
     departmentRoomOptional.ifPresent(departmentRoom -> {
       departmentRoom.setEnabled(true);
@@ -110,11 +104,8 @@ public class DepartmentRoomService {
     final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
     final QRoom r = QRoom.room;
     final QDepartment d = QDepartment.department;
-
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
-
     Predicate predicate = DepartmentRoomPredicateService.getDepartmentRoomSearchPredicate(departmentRoomSearchDto);
-
     Pageable pageable = PageRequest.of(departmentRoomSearchDto.getPage(), departmentRoomSearchDto.getSize());
     query.from(dr)
       .leftJoin(dr.department, d)

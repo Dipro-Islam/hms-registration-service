@@ -1,31 +1,23 @@
 package co.egen.somch.registration.service;
 
-import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.utill.MultiCollectionUtil;
-import co.egen.somch.common.utill.SingleCollectionUtil;
 import co.egen.somch.registration.controller.request_dto.RoleApiInfoSearchDto;
-import co.egen.somch.registration.controller.request_dto.RoleSearchDto;
 import co.egen.somch.registration.dto.acl.RoleApiInfoDto;
-import co.egen.somch.registration.dto.acl.RoleDto;
-import co.egen.somch.registration.entity.ApiInfo;
 import co.egen.somch.registration.entity.QRoleApiInfo;
-import co.egen.somch.registration.entity.Role;
 import co.egen.somch.registration.entity.RoleApiInfo;
 import co.egen.somch.registration.repository.RoleApiInfoRepository;
-import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.RoleApiInfoPredicateService;
 import co.egen.somch.registration.service.transform.RoleApiInfoTransformService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.modelmapper.ModelMapper;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -73,7 +65,7 @@ public class RoleApiInfoService {
   public void disableRoleApiInfo(String id) {
     Optional<RoleApiInfo> roleApiInfoOptional = roleApiInfoRepository.findById(id);
     if (roleApiInfoOptional.isEmpty()) {
-      throw new NotFoundException(String.format("RoleApiInfo not found with id [%s]", id));
+      throw new UserInformException(String.format("RoleApiInfo not found with id [%s]", id));
     }
     roleApiInfoOptional.ifPresent(roleApiInfo -> {
       roleApiInfo.setEnabled(false);

@@ -2,7 +2,6 @@ package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.LookupDetailRelationDto;
 import co.egen.somch.common.exception.BadRequestHandler;
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.LookupDetailRelationSearchDto;
@@ -20,65 +19,39 @@ import java.util.Objects;
 @RequiredArgsConstructor
 @Slf4j
 public class LookupDetailRelationController extends BadRequestHandler {
+
   private final ApiResponseEntityFactory responseFactory;
   private final LookupDetailRelationService lookupDetailRelationService;
 
   @PostMapping()
   public ResponseEntity<ApiResponse<LookupDetailRelationDto>> save(
     @RequestBody LookupDetailRelationDto lookupDetailRelationDto) {
-    try {
       return responseFactory.saveResponse( "Lookup detail relation save success",
         lookupDetailRelationService.save(lookupDetailRelationDto));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in LookupDetailRelationController::saveLookupDetailRelation {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @PutMapping()
   public ResponseEntity<ApiResponse<LookupDetailRelationDto>> update(
     @RequestBody LookupDetailRelationDto lookupDetailRelationDto) {
-    try {
       return responseFactory.updateResponse("Lookup detail relation updated successfully",
         lookupDetailRelationService.update(lookupDetailRelationDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in LookupDetailRelationController::updateLookupDetailRelation {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @DeleteMapping()
   public ResponseEntity<ApiResponse<Object>> disable(@RequestParam("id") String id) {
-    try {
       lookupDetailRelationService.disable(id);
       return responseFactory.deleteResponse();
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("Error in LookupDetailRelationController::deleteLookupDetailRelation {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<LookupDetailRelationDto>>> search(
     @RequestBody LookupDetailRelationSearchDto lookupDetailRelationSearchDto) {
-    try {
       if (Objects.nonNull(lookupDetailRelationSearchDto.getPage())) {
         return responseFactory.getResponse(
           lookupDetailRelationService.searchPage(lookupDetailRelationSearchDto));
       } else {
         return responseFactory.getResponse(lookupDetailRelationService.searchList(lookupDetailRelationSearchDto));
       }
-    } catch (Exception e) {
-      log.error("Error in LookupDetailRelationController::searchLookupDetailRelation {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
 

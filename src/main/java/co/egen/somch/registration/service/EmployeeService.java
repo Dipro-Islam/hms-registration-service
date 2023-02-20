@@ -4,7 +4,7 @@ import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.EmployeeWithPasswordDto;
 import co.egen.somch.common.dto.registration_service.EnumDto;
 import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
-import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.controller.request_dto.ForgetPasswordResetRequest;
 import co.egen.somch.registration.controller.request_dto.PasswordResetRequest;
@@ -67,7 +67,7 @@ public class EmployeeService {
 
     if (Objects.nonNull(employeeWithPasswordDto.getSpecialityList())) {
       employee.setSpecialityList(lookupDetailService
-          .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
+        .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
     }
     employee.setPassword(passwordEncoder.encode(employee.getPassword()));
     employeeRepository.save(employee);
@@ -87,7 +87,7 @@ public class EmployeeService {
     }
 
     if (StringUtils.isNotEmpty(employeeWithPasswordDto.getPassword())
-        && StringUtils.isNotEmpty(employeeWithPasswordDto.getConfirmPassword())) {
+      && StringUtils.isNotEmpty(employeeWithPasswordDto.getConfirmPassword())) {
       // password has to be minimum 1 character upper , minimum 1 character lower and minimum 6 digit
       if (!isValidPassword(employeeWithPasswordDto.getPassword())) {
         throw new IllegalArgumentException("Password policy violation error !!!");
@@ -102,7 +102,7 @@ public class EmployeeService {
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
       employee.setSpecialityList(lookupDetailService
-          .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
+        .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
     }
     employeeRepository.save(employee);
 
@@ -122,7 +122,7 @@ public class EmployeeService {
     }
 
     if (StringUtils.isNotEmpty(employeeWithPasswordDto.getPassword())
-        && StringUtils.isNotEmpty(employeeWithPasswordDto.getConfirmPassword())) {
+      && StringUtils.isNotEmpty(employeeWithPasswordDto.getConfirmPassword())) {
       // password has to be minimum 1 character upper , minimum 1 character lower and minimum 6 digit
       if (!isValidPassword(employeeWithPasswordDto.getPassword())) {
         throw new IllegalArgumentException("Password policy violation error !!!");
@@ -137,7 +137,7 @@ public class EmployeeService {
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
       employee.setSpecialityList(lookupDetailService
-          .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
+        .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
     }
     employeeRepository.save(employee);
 
@@ -157,7 +157,7 @@ public class EmployeeService {
     BeanUtils.copyProperties(employee, employeeDto);
     if (StringUtils.isNotEmpty(employee.getSpecialityList())) {
       employeeDto.setSpecialityList(lookupDetailService
-          .getLookupDetailDtoListFromString(employee.getSpecialityList()));
+        .getLookupDetailDtoListFromString(employee.getSpecialityList()));
     }
     return employeeDto;
   }
@@ -168,18 +168,18 @@ public class EmployeeService {
     final QEmployee qEmployee = QEmployee.employee;
     final JPAQuery<Employee> query = new JPAQuery<>(entityManager);
     query.from(qEmployee)
-        .orderBy(qEmployee.createdDate.desc())
-        .where(predicate)
-        .limit(pageable.getPageSize())
-        .offset(pageable.getOffset());
+      .orderBy(qEmployee.createdDate.desc())
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset());
     List<Employee> employeeList = query.fetch();
 
     List<EmployeeDto> employeeDtoList = employeeList.stream()
-        .map(employee -> {
-          var employeeDto = new EmployeeDto();
-          BeanUtils.copyProperties(employee, employeeDto);
-          return employeeDto;
-        }).collect(Collectors.toList());
+      .map(employee -> {
+        var employeeDto = new EmployeeDto();
+        BeanUtils.copyProperties(employee, employeeDto);
+        return employeeDto;
+      }).collect(Collectors.toList());
     return new PageImpl<>(employeeDtoList, pageable, query.fetchCount());
   }
 
@@ -188,27 +188,27 @@ public class EmployeeService {
     final QEmployee qEmployee = QEmployee.employee;
     final JPAQuery<Employee> query = new JPAQuery<>(entityManager);
     List<Employee> employeeList = query.from(qEmployee)
-        .where(predicate)
-        .orderBy(qEmployee.createdDate.desc())
-        .fetch();
+      .where(predicate)
+      .orderBy(qEmployee.createdDate.desc())
+      .fetch();
     List<EmployeeDto> employeeDtoList = employeeList.stream()
-        .filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
-        .map(employee -> {
-          var employeeDto = new EmployeeDto();
-          BeanUtils.copyProperties(employee, employeeDto);
-          return employeeDto;
-        }).collect(Collectors.toList());
+      .filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
+      .map(employee -> {
+        var employeeDto = new EmployeeDto();
+        BeanUtils.copyProperties(employee, employeeDto);
+        return employeeDto;
+      }).collect(Collectors.toList());
     return new PageImpl<>(employeeDtoList);
   }
 
 
   public List<EnumDto> getEmployeeTypeEnumList() {
     return EmployeeTypeEnum.getEnumListWithKeyAndValue().stream()
-        .map(le -> new EnumDto()
-            .setEnumKey(le.getValue0())
-            .setEnumValue(le.getValue1())
-        )
-        .collect(Collectors.toList());
+      .map(le -> new EnumDto()
+        .setEnumKey(le.getValue0())
+        .setEnumValue(le.getValue1())
+      )
+      .collect(Collectors.toList());
   }
 
 
@@ -231,7 +231,7 @@ public class EmployeeService {
 
     if (!passwordResetRequest.getNewPassword().equals(passwordResetRequest.getNewPasswordConfirm())) {
       throw new IllegalArgumentException(String
-          .format("New password and Re-type password don't match for user [%s]", employeeEmail));
+        .format("New password and Re-type password don't match for user [%s]", employeeEmail));
     }
 
     log.info("Password reset for user {}", employeeEmail);
@@ -241,15 +241,15 @@ public class EmployeeService {
     var email = request.getEmail();
     var code = request.getCode();
     employeeRepository.findByEmailOfficialAndForgetPasswordCode(email, code)
-        .orElseThrow(() -> new NotFoundException(String
-            .format("Employee not found with email [%s] and code [%s]", email, code)));
+      .orElseThrow(() -> new UserInformException(String
+        .format("Employee not found with email [%s] and code [%s]", email, code)));
     return Boolean.TRUE;
   }
 
   public String getRandomString(String email) {
     var passwordCode = RandomStringUtils.random(6, Boolean.FALSE, Boolean.TRUE);
     if (employeeRepository.findByEmailOfficialAndForgetPasswordCode(email, passwordCode)
-        .isPresent()) {
+      .isPresent()) {
       getRandomString(email);
     }
     return passwordCode;
@@ -273,7 +273,7 @@ public class EmployeeService {
     public byte[] employeeProfileImageGet(String employeeId) {
         Optional<Employee> employeeOptional = employeeRepository.findById(employeeId);
         if(!employeeOptional.isPresent()) {
-            throw new NotFoundException(String.format("Employee not found"));
+            throw new UserInformException(String.format("Employee not found"));
         }
         return resourceBucketService.getFile(employeeOptional.get().getProfileImageFileId(),
                                              ResourceCategoryConstant.EmployeeProfilePicture);
@@ -281,7 +281,7 @@ public class EmployeeService {
     public byte[] employeeSignatureImageGet(String employeeId) {
         Optional<Employee> employeeOptional = employeeRepository.findById(employeeId);
         if(!employeeOptional.isPresent()) {
-            throw new NotFoundException(String.format("Employee not found"));
+            throw new UserInformException(String.format("Employee not found"));
         }
         return resourceBucketService.getFile(employeeOptional.get().getSignatureFileId(),
                                              ResourceCategoryConstant.EmployeeSignature);
@@ -298,26 +298,26 @@ public class EmployeeService {
 
   public static boolean isValidPassword(String password) {
     return password.length() >= 6 && isUpperCharacterExists(password)
-        && isLowerCharacterExists(password)
-        && !isSpaceCharacterExists(password);
+      && isLowerCharacterExists(password)
+      && !isSpaceCharacterExists(password);
   }
 
   public static boolean isUpperCharacterExists(String password) {
     return IntStream.range(0, password.length())
-        .filter(itm -> Character.isUpperCase(password.charAt(itm)))
-        .findFirst().isPresent();
+      .filter(itm -> Character.isUpperCase(password.charAt(itm)))
+      .findFirst().isPresent();
   }
 
   public static boolean isLowerCharacterExists(String password) {
     return IntStream.rangeClosed(0, password.length())
-        .filter(itm -> !Character.isUpperCase(password.charAt(itm)))
-        .findFirst().isPresent();
+      .filter(itm -> !Character.isUpperCase(password.charAt(itm)))
+      .findFirst().isPresent();
   }
 
   public static boolean isSpaceCharacterExists(String password) {
     return IntStream.range(0, password.length())
-        .filter(itm -> Character.isSpaceChar(password.charAt(itm)))
-        .findFirst().isPresent();
+      .filter(itm -> Character.isSpaceChar(password.charAt(itm)))
+      .findFirst().isPresent();
   }
 
 }

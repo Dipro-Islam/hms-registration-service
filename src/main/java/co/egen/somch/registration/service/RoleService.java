@@ -1,6 +1,6 @@
 package co.egen.somch.registration.service;
 
-import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.RoleSearchDto;
 import co.egen.somch.registration.dto.acl.RoleDto;
@@ -50,7 +50,7 @@ public class RoleService {
   public void disableRole(String id) {
     Optional<Role> roleOptional = roleRepository.findById(id);
     if (roleOptional.isEmpty()) {
-      throw new NotFoundException(String.format("Role not found with id [%s]", id));
+      throw new UserInformException(String.format("Role not found with id [%s]", id));
     }
     roleOptional.ifPresent(role -> {
       role.setEnabled(false);
@@ -96,11 +96,11 @@ public class RoleService {
     final JPAQuery<EmployeeRole> query = new JPAQuery<>(entityManager);
 
     List<EmployeeRole> employeeRoleList = query.from(qEmployeeRole)
-      .leftJoin(qEmployeeRole.role,qRole).fetchJoin()
+      .leftJoin(qEmployeeRole.role, qRole).fetchJoin()
       .where(qEmployeeRole.employeeId.eq(currentEmployeeProvider.getCurrentEmployee().getId()))
       .fetch();
 
-    var roleList= employeeRoleList.parallelStream().map(e-> e.getRole()).collect(Collectors.toList());
+    var roleList = employeeRoleList.parallelStream().map(e -> e.getRole()).collect(Collectors.toList());
 
     List<RoleDto> roleDtoList = roleList.parallelStream()
       .map(RoleTransformService::toRoleDto)

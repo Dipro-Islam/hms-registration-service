@@ -1,31 +1,21 @@
 package co.egen.somch.registration.controller;
 
-import co.egen.somch.common.dto.file_service.FileInfoDto;
 import co.egen.somch.common.dto.registration_service.EnumDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.BadRequestHandler;
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.controller.request_dto.PatientRegInfoAccountUpdateDto;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.controller.request_dto.PatientRelationshipRequestDto;
-import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.service.PatientRegInfoService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
 import javax.validation.Valid;
 import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
 
 @RestController
 @RequestMapping(path = "/patient-reg-info")

@@ -4,7 +4,6 @@ import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.EmployeeWithPasswordDto;
 import co.egen.somch.common.dto.registration_service.EnumDto;
 import co.egen.somch.common.exception.BadRequestHandler;
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
@@ -25,112 +24,59 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class EmployeeController extends BadRequestHandler {
 
-    private final EmployeeService employeeService;
-    private final ApiResponseEntityFactory responseFactory;
+  private final EmployeeService employeeService;
+  private final ApiResponseEntityFactory responseFactory;
 
-    @PostMapping()
-    public ResponseEntity<ApiResponse<EmployeeDto>> save(
-      @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
+  @PostMapping()
+  public ResponseEntity<ApiResponse<EmployeeDto>> save(
+    @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
 
-            return responseFactory.saveResponse("employee save success",
-              employeeService.saveEmployee(employeeWithPasswordDto));
+    return responseFactory.saveResponse("employee save success",
+      employeeService.saveEmployee(employeeWithPasswordDto));
 
+  }
+
+  @PutMapping()
+  public ResponseEntity<ApiResponse<EmployeeDto>> update(
+    @RequestParam("id") String id,
+    @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
+    return responseFactory.updateResponse("employee updated success",
+      employeeService.updateEmployee(id, employeeWithPasswordDto));
+  }
+
+  @DeleteMapping()
+  public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
+    employeeService.disableEmployee(id);
+    return responseFactory.deleteResponse();
+  }
+
+  @GetMapping()
+  public ResponseEntity<ApiResponse<EmployeeDto>> getById(@RequestParam("id") String id) {
+    return responseFactory.getResponse(employeeService.getEmployeeById(id));
+  }
+
+  @PostMapping("/search")
+  public ResponseEntity<ApiResponse<Page<EmployeeDto>>> getAllEmployee(
+    @RequestBody EmployeeSearchDto employeeSearchDto) {
+    if (Objects.nonNull(employeeSearchDto.getPage())) {
+      return responseFactory.getResponse(employeeService.getAllEmployeePage(employeeSearchDto));
+    } else {
+      return responseFactory.getResponse(employeeService.getAllEmployeeList(employeeSearchDto));
     }
+  }
 
-    @PutMapping()
-    public ResponseEntity<ApiResponse<EmployeeDto>> update(
-      @RequestParam("id") String id,
-      @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
-        try {
-            return responseFactory.updateResponse("employee updated success",
-              employeeService.updateEmployee(id, employeeWithPasswordDto));
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (IllegalArgumentException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.badRequest(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in employee update {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
+  @GetMapping("/employeeTypeList")
+  public ResponseEntity<ApiResponse<List<EnumDto>>> getEmployeeTypeEnumList() {
+    return responseFactory.getResponse(employeeService.getEmployeeTypeEnumList());
+  }
 
-    @DeleteMapping()
-    public ResponseEntity<ApiResponse<Object>> delete(
-      @RequestParam("id") String id) {
-        try {
-            employeeService.disableEmployee(id);
-            return responseFactory.deleteResponse();
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in employee delete {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
-    @GetMapping()
-    public ResponseEntity<ApiResponse<EmployeeDto>> getById( @RequestParam("id") String id) {
-        try {
-            return responseFactory.getResponse(employeeService.getEmployeeById(id));
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in getting employee info by id {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
-    @PostMapping("/search")
-    public ResponseEntity<ApiResponse<Page<EmployeeDto>>> getAllEmployee(
-      @RequestBody EmployeeSearchDto employeeSearchDto) {
-        try {
-            if(Objects.nonNull(employeeSearchDto.getPage())) {
-                return responseFactory.getResponse(employeeService.getAllEmployeePage(employeeSearchDto));
-            } else {
-                return responseFactory.getResponse(employeeService.getAllEmployeeList(employeeSearchDto));
-            }
-        } catch (Exception e) {
-            log.error("Error in getting active Employee list {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
-    @GetMapping("/employeeTypeList")
-    public ResponseEntity<ApiResponse<List<EnumDto>>> getEmployeeTypeEnumList() {
-        try {
-            return responseFactory.getResponse(employeeService.getEmployeeTypeEnumList());
-        } catch (Exception e) {
-            log.error("Error in EmployeeTypeEnumList enum {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
-    @PutMapping("/profile")
-    public ResponseEntity<ApiResponse<EmployeeDto>> updateEmployeeProfile(
-        @RequestParam("id") String id,
-        @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
-        try {
-            return responseFactory.updateResponse("employee profile updated successfully",
-                employeeService.updateEmployeeProfile(id, employeeWithPasswordDto));
-        } catch (NotFoundException e) {
-            log.warn("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (IllegalArgumentException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.badRequest(e.getMessage());
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in employee update {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-
+  @PutMapping("/profile")
+  public ResponseEntity<ApiResponse<EmployeeDto>> updateEmployeeProfile(
+    @RequestParam("id") String id,
+    @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
+    return responseFactory.updateResponse("employee profile updated successfully",
+      employeeService.updateEmployeeProfile(id, employeeWithPasswordDto));
+  }
 
     /*@PostMapping("/setup/employee-profile-image")
     public ResponseEntity<?> employeeProfileImageSave(

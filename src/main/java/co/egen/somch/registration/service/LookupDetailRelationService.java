@@ -2,14 +2,11 @@ package co.egen.somch.registration.service;
 
 
 import co.egen.somch.common.dto.LookupDetailRelationDto;
-import co.egen.somch.common.dto.LookupEnumRelationEnumDto;
-import co.egen.somch.common.enums.LookupEnumRelationEnum;
-import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.controller.request_dto.LookupDetailRelationSearchDto;
 import co.egen.somch.registration.entity.LookupDetailRelation;
 import co.egen.somch.registration.entity.QLookupDetailRelation;
 import co.egen.somch.registration.repository.LookupDetailRelationRepository;
-import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.enums.LookupDetailRelationSortKey;
 import co.egen.somch.registration.service.predicate.LookupDetailRelationPredicateService;
 import co.egen.somch.registration.service.transform.LookupDetailRelationTransform;
@@ -18,7 +15,10 @@ import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import org.springframework.beans.BeanUtils;
-import org.springframework.data.domain.*;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.support.Querydsl;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -66,7 +66,7 @@ public class LookupDetailRelationService {
   public LookupDetailRelation validateLookupDetailRelation(String id) {
     Objects.requireNonNull(id);
     return lookupDetailRelationRepository.findById(id)
-      .orElseThrow(() -> new NotFoundException(String.format("LookupDetailRelation not found with id: [%s]", id)));
+      .orElseThrow(() -> new UserInformException(String.format("LookupDetailRelation not found with id: [%s]", id)));
   }
 
   public Page<LookupDetailRelationDto> searchPage(LookupDetailRelationSearchDto searchDto) {

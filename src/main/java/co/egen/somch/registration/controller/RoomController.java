@@ -1,7 +1,6 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.registration_service.RoomDto;
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
@@ -22,93 +21,63 @@ import java.util.Objects;
 @Slf4j
 @RequiredArgsConstructor
 public class RoomController {
-    
-    private final RoomService roomService;
-    private final ApiResponseEntityFactory responseFactory;
-    
-    @PostMapping()
-    public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> save(
-      @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
-            return responseFactory.saveResponse(
-              "room save success", roomService.saveRoom(roomWithDepartmentDto));
-    }
-    
-    @PutMapping()
-    public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> updateRoom(
-        @RequestParam("id") String id,
-        @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
-            return responseFactory.updateResponse("Successfully Updated",
-                                                  roomService.updateRoom(id, roomWithDepartmentDto));
-    }
-    
-    @DeleteMapping()
-    public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
-        try {
-            roomService.disableRoom(id);
-            return responseFactory.deleteResponse();
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in room delete {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-    
-    @GetMapping()
-    public ResponseEntity<ApiResponse<RoomDto>> getById(@RequestParam("id") String id) {
-        try {
-            return responseFactory.getResponse(roomService.getRoomById(id));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in getting room info by id {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-    
-    @PostMapping("/search")
-    public ResponseEntity<ApiResponse<Page<RoomDto>>> getAllRoom(@RequestBody RoomSearchDto roomSearchDto) {
-        try {
-            if(Objects.nonNull(roomSearchDto.getPage())) {
-                return responseFactory.getResponse(roomService.getAllRoomPage(roomSearchDto));
-            } else {
-                return responseFactory.getResponse(roomService.getAllRoomList(roomSearchDto));
-            }
-        } catch (Exception e) {
-            log.error("Error in getting active room list {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-    
-    @PostMapping("/searchWithDepartment")
-    public ResponseEntity<ApiResponse<Page<RoomWithDepartmentDto>>> searchWithDepartment(
-      @RequestBody RoomSearchDto roomSearchDto) {
-        try {
-            if(Objects.nonNull(roomSearchDto.getPage())) {
-                return responseFactory.getResponse(roomService.getAllRoomWithDepartmentPage(roomSearchDto));
-            } else {
-                return responseFactory.getResponse(roomService.getAllRoomWithDepartmentList(roomSearchDto));
-            }
-        } catch (Exception e) {
-            log.error("Error in getting active room list {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
-    }
-    
-    @GetMapping("/department")
-    public ResponseEntity<ApiResponse<List<RoomDto>>> getRoomListByDepartmentId(@RequestParam String departmentId) {
-        try {
-            return responseFactory.getResponse(roomService.getAllRoomByDepartmentId(departmentId));
-        } catch (NotFoundException e) {
-            log.error("{}", e.getMessage());
-            return responseFactory.notFound(e.getMessage());
-        } catch (Exception e) {
-            log.error("Error in getting room info by departmentId {}", e.getMessage());
-            return responseFactory.errorResponse("Error");
-        }
+
+  private final RoomService roomService;
+  private final ApiResponseEntityFactory responseFactory;
+
+  @PostMapping()
+  public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> save(
+    @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
+    return responseFactory.saveResponse(
+      "room save success", roomService.saveRoom(roomWithDepartmentDto));
+  }
+
+  @PutMapping()
+  public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> updateRoom(
+    @RequestParam("id") String id,
+    @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
+    return responseFactory.updateResponse("Successfully Updated",
+      roomService.updateRoom(id, roomWithDepartmentDto));
+  }
+
+  @DeleteMapping()
+  public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
+      roomService.disableRoom(id);
+      return responseFactory.deleteResponse();
+  }
+
+  @GetMapping()
+  public ResponseEntity<ApiResponse<RoomDto>> getById(@RequestParam("id") String id) {
+    return responseFactory.getResponse(roomService.getRoomById(id));
+
+  }
+
+  @PostMapping("/search")
+  public ResponseEntity<ApiResponse<Page<RoomDto>>> getAllRoom(@RequestBody RoomSearchDto roomSearchDto) {
+    if (Objects.nonNull(roomSearchDto.getPage())) {
+      return responseFactory.getResponse(roomService.getAllRoomPage(roomSearchDto));
+    } else {
+      return responseFactory.getResponse(roomService.getAllRoomList(roomSearchDto));
     }
 
-    
+  }
+
+  @PostMapping("/searchWithDepartment")
+  public ResponseEntity<ApiResponse<Page<RoomWithDepartmentDto>>> searchWithDepartment(
+    @RequestBody RoomSearchDto roomSearchDto) {
+    if (Objects.nonNull(roomSearchDto.getPage())) {
+      return responseFactory.getResponse(roomService.getAllRoomWithDepartmentPage(roomSearchDto));
+    } else {
+      return responseFactory.getResponse(roomService.getAllRoomWithDepartmentList(roomSearchDto));
+    }
+
+  }
+
+  @GetMapping("/department")
+  public ResponseEntity<ApiResponse<List<RoomDto>>> getRoomListByDepartmentId(@RequestParam String departmentId) {
+    return responseFactory.getResponse(roomService.getAllRoomByDepartmentId(departmentId));
+
+  }
+
+
 }

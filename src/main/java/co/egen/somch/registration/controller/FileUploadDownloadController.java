@@ -3,21 +3,16 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.dto.file_service.FileInfoDto;
 import co.egen.somch.common.enums.file_service.FileCategoryEnum;
 import co.egen.somch.common.exception.BadRequestHandler;
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.service.FileUploadDownloadService;
-import co.egen.somch.registration.service.PatientRegInfoService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.util.UUID;
 
 @RestController
 @RequestMapping(path = "/file-upload-download")

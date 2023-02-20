@@ -1,6 +1,5 @@
 package co.egen.somch.registration.controller;
 
-import co.egen.somch.common.exception.NotFoundException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.AppointmentQueueDisplayRoomRequestDto;
@@ -23,37 +22,22 @@ import java.util.List;
 @Slf4j
 @RequiredArgsConstructor
 public class AppointmentQueueDisplayRoomController {
+
   private final ApiResponseEntityFactory responseFactory;
   private final AppointmentQueueDisplayRoomService appointmentQueueDisplayRoomService;
 
   @PostMapping()
   public ResponseEntity<ApiResponse<Boolean>> save(
     @Valid @RequestBody AppointmentQueueDisplayRoomRequestDto appointmentQueueDisplayRoomRequestDto) {
-    try {
-      return responseFactory.saveResponse( "department save success",
-          appointmentQueueDisplayRoomService.saveAppointmentQueueDisplayRoom(appointmentQueueDisplayRoomRequestDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in department {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
+    return responseFactory.saveResponse("department save success",
+      appointmentQueueDisplayRoomService.saveAppointmentQueueDisplayRoom(appointmentQueueDisplayRoomRequestDto));
   }
 
   @PostMapping("/getQueueDisplayWithDepartment")
   public ResponseEntity<ApiResponse<List<AppointmentQueueDisplayRoomProjection>>> getQueueDisplayWithDepartment(
-      @RequestBody AppointmentQueueDisplayRoomRequestSearchDto searchDto) {
-    try {
-      return responseFactory.getResponse(appointmentQueueDisplayRoomService.getDisplayRoomWithDepartment(searchDto));
-    } catch (NotFoundException e) {
-      log.error("{}", e.getMessage());
-      return responseFactory.notFound(e.getMessage());
-    } catch (Exception e) {
-      log.error("", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
+    @RequestBody AppointmentQueueDisplayRoomRequestSearchDto searchDto) {
+    return responseFactory.getResponse(appointmentQueueDisplayRoomService.getDisplayRoomWithDepartment(searchDto));
+
   }
 
 }

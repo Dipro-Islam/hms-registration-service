@@ -1,7 +1,7 @@
 package co.egen.somch.registration.service;
 
 
-import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
 import co.egen.somch.registration.controller.request_dto.RoomWithDepartmentDto;
 import co.egen.somch.common.dto.registration_service.*;
@@ -112,7 +112,7 @@ public class RoomService {
   public void disableRoom(String id) {
     Optional<Room> roomOptional = roomRepository.findById(id);
     if (roomOptional.isEmpty()) {
-      throw new NotFoundException(String.format("Room not found with id [%s]", id));
+      throw new UserInformException(String.format("Room not found with id [%s]", id));
     }
     roomOptional.ifPresent(room -> {
       room.setEnabled(false);
@@ -123,7 +123,7 @@ public class RoomService {
 
   public RoomDto getRoomById(String id) {
     Room room = roomRepository.findById(id).orElseThrow(
-      () -> new NotFoundException(String.format("Room not found with id [%s]", id)));
+      () -> new UserInformException(String.format("Room not found with id [%s]", id)));
     return RoomTransformService.mapRoomDto(room, new RoomDto());
   }
 

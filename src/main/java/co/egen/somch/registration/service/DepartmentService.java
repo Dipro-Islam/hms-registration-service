@@ -1,7 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.DepartmentDto;
-import co.egen.somch.common.exception.NotFoundException;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.QDepartment;
@@ -47,7 +47,7 @@ public class DepartmentService {
     public void disableDepartment(String id) {
         Optional<Department> departmentOptional = departmentRepository.findById(id);
         if (departmentOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Department not found with id [%s]", id));
+            throw new UserInformException(String.format("Department not found with id [%s]", id));
         }
         departmentOptional.ifPresent(department -> {
             department.setEnabled(false);
@@ -58,7 +58,7 @@ public class DepartmentService {
     public DepartmentDto getDepartmentById(String id) {
         Optional<Department> departmentOptional = departmentRepository.findById(id);
         if (departmentOptional.isEmpty()) {
-            throw new NotFoundException(String.format("Department not found with id [%s]", id));
+            throw new UserInformException(String.format("Department not found with id [%s]", id));
         }
         return departmentOptional.map(d -> DepartmentTransformService.toDepartmentDto(d))
             .orElse(new DepartmentDto());
