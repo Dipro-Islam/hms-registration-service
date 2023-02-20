@@ -57,7 +57,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/lis/patient-test-detail/patient-test-detail-for-ehr', 'post', '/api/v1/lis/patient-test-detail/patient-test-detail-for-ehr', 'Laboratory'),
 ('post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item', 'post', '/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item', 'Laboratory'),
 ('post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection', 'post', 'post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection', 'Laboratory'),
-('post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection-and-sample-container', 'post', 'post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection-and-sample-container', 'Laboratory'),
+('post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection-and-sample-container', 'post', '/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection-and-sample-container', 'Laboratory'),
 
 ('post_/api/v1/lis/patient-test-result', 'post', '/api/v1/lis/patient-test-result', 'Laboratory'),
 ('put_/api/v1/lis/patient-test-result', 'put', '/api/v1/lis/patient-test-result', 'Laboratory'),
