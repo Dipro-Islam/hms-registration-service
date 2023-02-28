@@ -39,6 +39,9 @@ INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,e
 INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('39','post_/api/v1/opd/ehr/search/by-patient','patient',now(),'0',true);
 INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('40','post_/api/v1/ris/patient-test/patient-test-detail-for-ehr','patient',now(),'0',true);
 INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('41','post_/api/v1/lis/patient-test-detail/patient-test-detail-for-ehr','patient',now(),'0',true);
+INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('42','post_/api/v1/opd/lookup-detail/byEnumKeyList','patient',now(),'0',true);
+INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('43','post_/api/v1/opd/ticket/save/by-patient','patient',now(),'0',true);
+INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('44','post_/api/v1/opd/ticket/on-pay/by-patient','patient',now(),'0',true);
 
 
 

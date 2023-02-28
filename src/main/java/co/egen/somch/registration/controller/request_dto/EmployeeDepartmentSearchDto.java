@@ -11,6 +11,7 @@ import lombok.experimental.Accessors;
 @Builder
 @Accessors(chain = true)
 public class EmployeeDepartmentSearchDto {
+
 	private Boolean clinical;
 	private Boolean dental;
 	private Boolean medical;

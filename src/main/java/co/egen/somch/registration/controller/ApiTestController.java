@@ -1,12 +1,16 @@
 package co.egen.somch.registration.controller;
 
+import co.egen.somch.common.dto.registration_service.DepartmentDto;
+import co.egen.somch.common.dto.registration_service.DepartmentRoomDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.registration.exception.UnknownException;
+import co.egen.somch.registration.service.ApiTestService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -29,6 +33,21 @@ public class ApiTestController {
   @Value("${profilename}")
   private String profileName;
 
+  @Autowired
+  private ApiTestService apiTestService;
+
+  @PostMapping("/test1")
+  public ResponseEntity<ApiResponse<Page<DepartmentDto>>> test1() {
+    return responseFactory.getResponse(this.apiTestService.test1());
+  }
+
+
+  @PostMapping("/test2")
+  public ResponseEntity<ApiResponse<Page<DepartmentRoomDto>>> test2() {
+    return responseFactory.getResponse(this.apiTestService.test2());
+  }
+
+
   @PostMapping("/test-with-out-auth")
   public ResponseEntity<ApiResponse<String>> testWithoutAuth() {
     return responseFactory.getResponse("test success with profile " + profileName + " with time "
@@ -41,19 +60,6 @@ public class ApiTestController {
     System.out.println(currentEmployeeProvider.getCurrentEmployee().getFullName());
     System.out.println(currentEmployeeProvider.getCurrentEmployee().getUsername());
     return responseFactory.getResponse("test success");
-  }
-
-  @PostMapping("/test1")
-  public ResponseEntity<ApiResponse<String>> test1() {
-
-    return responseFactory.getResponse("success test1");
-  }
-
-  @PostMapping("/test2")
-  public ResponseEntity<ApiResponse<String>> test2() {
-
-    throw new UnknownException();
-    //return responseFactory.getResponse("success");
   }
 
     /*@GetMapping("/test2/{id}")

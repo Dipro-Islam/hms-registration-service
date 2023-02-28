@@ -10,35 +10,37 @@ import java.util.List;
 @Service
 public class PermissionServiceImpl implements PermissionService {
 
-  public List<String> getAllAccessRoleList(){
-    return List.of("system-admin"  );
+  public List<String> getAllAccessRoleList() {
+    return List.of("system-admin");
   }
 
-  public List<ApiInfoDto> getPermitAllUriList(){
-    List<ApiInfoDto> permitAllApiInfoDtoList= List.of(
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/index.html"),
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/swagger-ui.css"),
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/swagger-ui-bundle.js"),
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/swagger-ui-standalone-preset.js"),
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/index.css"),
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/swagger-initializer.js"),
-      new ApiInfoDto("get","/api/v1/registration/v3/api-docs/swagger-config"),
-      new ApiInfoDto("get","/api/v1/registration/swagger-ui/favicon-32x32.png"),
-      new ApiInfoDto("get","/api/v1/registration/v3/api-docs"),
+  public List<ApiInfoDto> getPermitAllUriList() {
+    List<ApiInfoDto> permitAllApiInfoDtoList = List.of(
+      new ApiInfoDto("get", "/api/v1/registration/swagger-ui/index.html"),
+      new ApiInfoDto("get", "/api/v1/registration/swagger-ui/swagger-ui.css"),
+      new ApiInfoDto("get", "/api/v1/registration/swagger-ui/swagger-ui-bundle.js"),
+      new ApiInfoDto("get", "/api/v1/registration/swagger-ui/swagger-ui-standalone-preset.js"),
+      new ApiInfoDto("get", "/api/v1/registration/swagger-ui/index.css"),
+      new ApiInfoDto("get", "/api/v1/registration/swagger-ui/swagger-initializer.js"),
+      new ApiInfoDto("get", "/api/v1/registration/v3/api-docs/swagger-config"),
+      new ApiInfoDto("get", "/api/v1/registration/swagger-ui/favicon-32x32.png"),
+      new ApiInfoDto("get", "/api/v1/registration/v3/api-docs"),
 
-      new ApiInfoDto("post","/api/v1/registration/test-with-out-auth"),
-      new ApiInfoDto("post","/api/v1/registration/patient-account/is-exist"),
-      new ApiInfoDto("post","/api/v1/registration/patient-account/send-otp"),
-      new ApiInfoDto("post","/api/v1/registration/patient-account/verify-otp"),
-      new ApiInfoDto("post","/api/v1/registration/patient-account"),
-      new ApiInfoDto("post","/api/v1/registration/patient-account/forget-password-update")
+      new ApiInfoDto("post", "/api/v1/registration/test1"),
+      new ApiInfoDto("post", "/api/v1/registration/test2"),
+      new ApiInfoDto("post", "/api/v1/registration/test-with-out-auth"),
+      new ApiInfoDto("post", "/api/v1/registration/patient-account/is-exist"),
+      new ApiInfoDto("post", "/api/v1/registration/patient-account/send-otp"),
+      new ApiInfoDto("post", "/api/v1/registration/patient-account/verify-otp"),
+      new ApiInfoDto("post", "/api/v1/registration/patient-account"),
+      new ApiInfoDto("post", "/api/v1/registration/patient-account/forget-password-update")
     );
     return permitAllApiInfoDtoList;
   }
 
-  public List<ApiInfoDto> getAuthenticateOnlyUriList(){
-    List<ApiInfoDto> permitAllApiInfoDtoList= List.of(
-      new ApiInfoDto("post","/api/v1/registration/role/current-employee-role")
+  public List<ApiInfoDto> getAuthenticateOnlyUriList() {
+    List<ApiInfoDto> permitAllApiInfoDtoList = List.of(
+      new ApiInfoDto("post", "/api/v1/registration/role/current-employee-role")
     );
 
     return permitAllApiInfoDtoList;
