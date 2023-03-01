@@ -1,6 +1,7 @@
 package co.egen.somch.registration.controller.request_dto;
 
 
+import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
 
@@ -14,7 +15,7 @@ public class EmployeeDepartmentSearchDto {
 
 	private String employeeId;
 	private String employeeName;
-
+	private EmployeeTypeEnum employeeTypeEnumKey;
 	private String departmentId;
 	private String departmentName;
 
