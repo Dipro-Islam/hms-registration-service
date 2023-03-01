@@ -3,6 +3,7 @@ package co.egen.somch.registration.service.transform;
 import co.egen.somch.common.dto.opd_service.PrescriptionTreatmentDto;
 import co.egen.somch.common.dto.registration_service.DepartmentDto;
 import co.egen.somch.registration.entity.Department;
+import co.egen.somch.registration.entity.EmployeeDepartment;
 
 import java.util.List;
 import java.util.Objects;
@@ -66,6 +67,11 @@ public class DepartmentTransformService {
 
     public static List<Department> toDepartmentList(List<DepartmentDto> departmentDtoList) {
         return departmentDtoList.parallelStream().map(DepartmentTransformService::toDepartment).collect(Collectors.toList());
+    }
+
+    public static List<String> toDepartmentIdList(List<EmployeeDepartment> list) {
+        return list.stream().map(itm-> itm.getDepartmentId())
+            .collect(Collectors.toList());
     }
 
 

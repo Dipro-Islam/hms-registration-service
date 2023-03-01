@@ -11,8 +11,10 @@ import co.egen.somch.registration.controller.request_dto.PasswordResetRequest;
 import co.egen.somch.registration.controller.request_dto.VerifyForgetPasswordRequest;
 import co.egen.somch.registration.entity.Employee;
 import co.egen.somch.registration.entity.QEmployee;
+import co.egen.somch.registration.repository.EmployeeDepartmentRepository;
 import co.egen.somch.registration.repository.EmployeeRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
+import co.egen.somch.registration.service.transform.DepartmentTransformService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +29,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.time.LocalDateTime;
@@ -47,7 +50,10 @@ public class EmployeeService {
   private final EntityValidationService entityValidationService;
   private final LookupDetailService lookupDetailService;
   private final PasswordEncoder passwordEncoder;
+  private final EmployeeDepartmentService employeeDepartmentService;
+  private final EmployeeDepartmentRepository employeeDepartmentRepository;
 
+  @Transactional
   public EmployeeDto saveEmployee(EmployeeWithPasswordDto employeeWithPasswordDto) {
     var employee = new Employee();
 
@@ -72,9 +78,13 @@ public class EmployeeService {
     employee.setPassword(passwordEncoder.encode(employee.getPassword()));
     employeeRepository.save(employee);
     BeanUtils.copyProperties(employee, employeeWithPasswordDto);
+    if(CollectionUtils.isNotEmpty(employeeWithPasswordDto.getDepartmentIdList())) {
+      employeeDepartmentService.saveAll(employee, employeeWithPasswordDto.getDepartmentIdList());
+    }
     return employeeWithPasswordDto;
   }
 
+  @Transactional
   public EmployeeDto updateEmployee(String id, EmployeeWithPasswordDto employeeWithPasswordDto) {
 
     Employee employee = entityValidationService.validateEmployee(id);
@@ -105,8 +115,11 @@ public class EmployeeService {
         .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
     }
     employeeRepository.save(employee);
-
     BeanUtils.copyProperties(employee, employeeWithPasswordDto);
+    if(CollectionUtils.isNotEmpty(employeeWithPasswordDto.getDepartmentIdList())) {
+      employeeDepartmentRepository.deleteAll(employeeDepartmentRepository.findAllByEmployeeId(employee.getId()));
+      employeeDepartmentService.saveAll(employee, employeeWithPasswordDto.getDepartmentIdList());
+    }
     return employeeWithPasswordDto;
   }
 
@@ -159,6 +172,7 @@ public class EmployeeService {
       employeeDto.setSpecialityList(lookupDetailService
         .getLookupDetailDtoListFromString(employee.getSpecialityList()));
     }
+    employeeDto.setDepartmentIdList(DepartmentTransformService.toDepartmentIdList(employeeDepartmentRepository.findAllByEmployeeId(employee.getId())));
     return employeeDto;
   }
 
