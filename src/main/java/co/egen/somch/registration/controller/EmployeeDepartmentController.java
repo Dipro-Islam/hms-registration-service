@@ -1,9 +1,11 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDepartmentDto;
+import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeDepartmentSearchDto;
+import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.service.EmployeeDepartmentService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -34,7 +36,7 @@ public class EmployeeDepartmentController {
       return responseFactory.deleteResponse("employee role removed successfully" );
   }
 
-  @PostMapping("/search/with-employee-and-role")
+/*  @PostMapping("/search/with-employee-and-role")
   public ResponseEntity<ApiResponse<Page<EmployeeDepartmentDto>>> searchWithEmployeeAndDepartment(
     @RequestBody EmployeeDepartmentSearchDto employeeDepartmentSearchDto) {
     try {
@@ -46,7 +48,14 @@ public class EmployeeDepartmentController {
       log.error("Error in getting active Employee list {}", e.getMessage());
       return responseFactory.errorResponse("Error");
     }
+  }*/
+
+  @PostMapping("/search/with-employee-and-department")
+  public ResponseEntity<ApiResponse<Page<EmployeeDepartmentDto>>> searchWithEmployeeAndDepartment(
+    @RequestBody EmployeeDepartmentSearchDto employeeDepartmentSearchDto) {
+      return responseFactory.getResponse(employeeDepartmentService.search(employeeDepartmentSearchDto));
   }
+
 
 
 }

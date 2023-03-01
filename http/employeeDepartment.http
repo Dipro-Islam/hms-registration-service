@@ -64,3 +64,16 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ####
+
+
+###
+POST http://localhost:9014/api/v1/registration/employee-department/search/with-employee-and-department
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "departmentId": "48fa1738-f9d6-4d5f-975f-aebae6a10971",
+  "employeeTypeEnumKey": "DOCTOR",
+  "size": 500,
+  "page": 0
+}
