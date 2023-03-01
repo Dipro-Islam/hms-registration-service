@@ -35,3 +35,4 @@ build/
 ### OS File ###
 .DS_Store
 
+.attach_pid*
