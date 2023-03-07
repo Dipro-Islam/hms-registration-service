@@ -96,6 +96,7 @@ public class PatientRegInfoTransformService {
     patientRegInfoContactDto.setPermanentAddress(patientRegInfo.getPermanentAddress());
 
     PatientRegInfoEmergencyContactDto patientRegInfoEmergencyContactDto = new PatientRegInfoEmergencyContactDto();
+    patientRegInfoEmergencyContactDto.setSameAsCo(patientRegInfo.getSameAsCo());
     patientRegInfoEmergencyContactDto.setContactName(patientRegInfo.getEmergencyContractName());
     patientRegInfoEmergencyContactDto.setPhoneNumber(patientRegInfo.getEmergencyContractPhoneNumber());
     patientRegInfoEmergencyContactDto.setEmergencyContractRelationshipEnumKey(patientRegInfo.getEmergencyContractRelationshipEnumKey());
@@ -216,6 +217,7 @@ public class PatientRegInfoTransformService {
       patientRegInfo.setPermanentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentAddress());
     }
     if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoEmergencyContactDto())) {
+      patientRegInfo.setSameAsCo(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getSameAsCo());
       patientRegInfo.setEmergencyContractName(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getContactName());
       patientRegInfo.setEmergencyContractPhoneNumber(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getPhoneNumber());
       patientRegInfo.setEmergencyContractRelationshipEnumKey(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getEmergencyContractRelationshipEnumKey());
