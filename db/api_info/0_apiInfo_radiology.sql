@@ -9,6 +9,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/ris/report-delivery/get-test-report', 'post', '/api/v1/ris/report-delivery/get-test-report', 'Radiology'),
 ('put_/api/v1/ris/report-delivery/confirm-auto', 'put', '/api/v1/ris/report-delivery/confirm-auto', 'Radiology'),
 ('put_/api/v1/ris/report-delivery/confirm', 'put', '/api/v1/ris/report-delivery/confirm', 'Radiology'),
+('put_/api/v1/ris/report-delivery/update-report-status', 'put', '/api/v1/ris/report-delivery/update-report-status', 'Radiology'),
 
 ('post_/api/v1/ris/report-print/get-patient-test', 'post', '/api/v1/ris/report-print/get-patient-test', 'Radiology'),
 ('get_/api/v1/ris/report-print/print', 'get', '/api/v1/ris/report-print/print', 'Radiology'),

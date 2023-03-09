@@ -62,6 +62,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/opd/prescription/search-with-eye', 'post', '/api/v1/opd/prescription/search-with-eye', 'OPD'),
 ('post_/api/v1/opd/prescription/search-with-dental-clinical-finding', 'post', '/api/v1/opd/prescription/search-with-dental-clinical-finding', 'OPD'),
 ('post_/api/v1/opd/prescription/search-with-dental-treatment-plan', 'post', '/api/v1/opd/prescription/search-with-dental-treatment-plan', 'OPD'),
+('post_/api/v1/opd/prescription/search-with-prescription-treatment', 'post', '/api/v1/opd/prescription/search-with-prescription-treatment', 'OPD'),
 
 ('post_/api/v1/opd/prescription-dental-treatment-plan/search', 'post', '/api/v1/opd/prescription-dental-treatment-plan/search', 'OPD'),
 ('post_/api/v1/opd/prescription-diagnosis/search', 'post', '/api/v1/opd/prescription-diagnosis/search', 'OPD'),
