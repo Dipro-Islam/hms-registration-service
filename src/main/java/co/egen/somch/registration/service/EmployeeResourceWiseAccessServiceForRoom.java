@@ -145,7 +145,9 @@ public class EmployeeResourceWiseAccessServiceForRoom {
                 .leftJoin(qDepartmentRoom.room, qRoom).fetchJoin()
                 .where(qDepartment.id.in(roomAccessSearchDto.getDepartmentIdList()))
                 .fetch();
-        var departmentRoomMap = departmentRoomList.stream().collect(Collectors.toMap(departmentRoom -> departmentRoom.getRoomId(), departmentRoom -> departmentRoom));
+        var roomIdList = departmentRoomList.parallelStream()
+          .map(e-> e.getRoomId())
+          .toList();
 
         final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
         query.from(qEmployeeResourceWiseAccess)
@@ -179,6 +181,8 @@ public class EmployeeResourceWiseAccessServiceForRoom {
                         qRoom.floorName,
                         qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
                         qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
-                .fetch().stream().filter(employeeRoomProjection -> departmentRoomMap.containsKey(employeeRoomProjection.getRoomId())).collect(Collectors.toList());
+                .fetch().stream()
+          .filter(employeeRoomProjection -> roomIdList.contains(employeeRoomProjection.getRoomId()))
+          .collect(Collectors.toList());
     }
 }
