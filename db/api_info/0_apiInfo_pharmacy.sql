@@ -125,6 +125,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/pharmacy/pharmacy-report/print-store-wise-reconciliation-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-store-wise-reconciliation-report', 'Pharmacy'),
 ('post_/api/v1/pharmacy/pharmacy-report/print-store-wise-monthly-demand-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-store-wise-monthly-demand-report', 'Pharmacy'),
 ('post_/api/v1/pharmacy/pharmacy-report/print-medicine-stock-ledger-summary', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-stock-ledger-summary', 'Pharmacy'),
+('post_/api/v1/pharmacy/pharmacy-report/print-category-wise-medicine-delivery-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-category-wise-medicine-delivery-report', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/stock-delivery-policy-setup', 'post', '/api/v1/pharmacy/stock-delivery-policy-setup', 'Pharmacy'),
 
