@@ -25,19 +25,20 @@ public class FileUploadDownloadService {
   private final FileService fileService;
 
 
-  public ResponseEntity<ApiResponse<FileInfoDto>> upload(MultipartFile file,String fileCategory) {
-    if(Objects.equals(fileCategory,FileCategoryEnum.PatientPrescriptionRelatedFile.toString())){
+  public ResponseEntity<ApiResponse<FileInfoDto>> upload(MultipartFile file, String fileCategory) {
+    if (Objects.equals(fileCategory, FileCategoryEnum.PatientPrescriptionRelatedFile.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.PatientPrescriptionRelatedFile.toString());
     }
-    else if(Objects.equals(fileCategory,FileCategoryEnum.BILLING_CANCEL_REFUND_ITEM_FILE.toString())){
+    else if (Objects.equals(fileCategory, FileCategoryEnum.BILLING_CANCEL_REFUND_ITEM_FILE.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.BILLING_CANCEL_REFUND_ITEM_FILE.toString());
     }
-    throw new UserInformException("file category is unknown");
-
+    else if (Objects.equals(fileCategory, FileCategoryEnum.EmployeeProfilePicture.toString())) {
+      return fileService.fileUpload(file, FileCategoryEnum.EmployeeProfilePicture.toString());
+    }
+    throw new UserInformException("File category is unknown");
   }
 
   public byte[] download(String fileId) {
-
     return fileService.getFile(fileId);
   }
 

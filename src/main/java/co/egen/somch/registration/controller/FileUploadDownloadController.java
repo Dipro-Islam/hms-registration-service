@@ -19,7 +19,7 @@ import org.springframework.web.multipart.MultipartFile;
 @Slf4j
 @AllArgsConstructor
 public class FileUploadDownloadController extends BadRequestHandler {
-  
+
   private final FileUploadDownloadService fileUploadDownloadService;
   private final ApiResponseEntityFactory responseFactory;
 
@@ -28,7 +28,7 @@ public class FileUploadDownloadController extends BadRequestHandler {
     @RequestPart(value = "file") MultipartFile file
   ) {
     try {
-      ResponseEntity<ApiResponse<FileInfoDto>> t= fileUploadDownloadService.upload(file,FileCategoryEnum.PatientPrescriptionRelatedFile.toString());
+      ResponseEntity<ApiResponse<FileInfoDto>> t = fileUploadDownloadService.upload(file, FileCategoryEnum.PatientPrescriptionRelatedFile.toString());
       t.getBody().getData().setFileRootPath(null);
       t.getBody().getData().setFileRelativePath(null);
       return t;
@@ -43,7 +43,7 @@ public class FileUploadDownloadController extends BadRequestHandler {
     @RequestPart(value = "file") MultipartFile file
   ) {
     try {
-      ResponseEntity<ApiResponse<FileInfoDto>> t= fileUploadDownloadService.upload(file,FileCategoryEnum.EmployeeSignature.toString());
+      ResponseEntity<ApiResponse<FileInfoDto>> t = fileUploadDownloadService.upload(file, FileCategoryEnum.EmployeeSignature.toString());
       t.getBody().getData().setFileRootPath(null);
       t.getBody().getData().setFileRelativePath(null);
       return t;
@@ -58,7 +58,7 @@ public class FileUploadDownloadController extends BadRequestHandler {
     @RequestPart(value = "file") MultipartFile file
   ) {
     try {
-      ResponseEntity<ApiResponse<FileInfoDto>> t= fileUploadDownloadService.upload(file,FileCategoryEnum.BILLING_CANCEL_REFUND_ITEM_FILE.toString());
+      ResponseEntity<ApiResponse<FileInfoDto>> t = fileUploadDownloadService.upload(file, FileCategoryEnum.BILLING_CANCEL_REFUND_ITEM_FILE.toString());
       t.getBody().getData().setFileRootPath(null);
       t.getBody().getData().setFileRelativePath(null);
       return t;
@@ -69,21 +69,45 @@ public class FileUploadDownloadController extends BadRequestHandler {
   }
 
   @GetMapping(value = "/download", produces = "application/octet-stream")
-  public ResponseEntity<?> download( @RequestParam( "fileId") String fileId) {
+  public ResponseEntity<?> download(@RequestParam("fileId") String fileId) {
     try {
       final HttpHeaders headers = new HttpHeaders();
       headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=profile.jpg");
       headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.CONTENT_DISPOSITION);
       byte[] file = this.fileUploadDownloadService.download(fileId);
       return ResponseEntity.ok()
-          .headers(headers)
-          .contentLength(file.length)
-          .contentType(MediaType.APPLICATION_OCTET_STREAM)
-          .body(file);
+        .headers(headers)
+        .contentLength(file.length)
+        .contentType(MediaType.APPLICATION_OCTET_STREAM)
+        .body(file);
     } catch (Exception e) {
       e.printStackTrace();
       return responseFactory.errorResponse();
     }
+  }
+
+
+  @PostMapping("/employee-profile-image-upload")
+  public ResponseEntity<ApiResponse<FileInfoDto>> employeeProfileImageUpload(
+    @RequestPart(value = "file") MultipartFile file
+  ) {
+    ResponseEntity<ApiResponse<FileInfoDto>> t = fileUploadDownloadService.upload(file, FileCategoryEnum.EmployeeProfilePicture.toString());
+    t.getBody().getData().setFileRootPath(null);
+    t.getBody().getData().setFileRelativePath(null);
+    return t;
+  }
+
+  @GetMapping(value = "/employee-profile-image-download", produces = "application/octet-stream")
+  public ResponseEntity<?> employeeProfileImageDownload(@RequestParam("fileId") String fileId) {
+    final HttpHeaders headers = new HttpHeaders();
+    headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=profile.jpg");
+    headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.CONTENT_DISPOSITION);
+    byte[] file = this.fileUploadDownloadService.download(fileId);
+    return ResponseEntity.ok()
+      .headers(headers)
+      .contentLength(file.length)
+      .contentType(MediaType.APPLICATION_OCTET_STREAM)
+      .body(file);
   }
 
 }

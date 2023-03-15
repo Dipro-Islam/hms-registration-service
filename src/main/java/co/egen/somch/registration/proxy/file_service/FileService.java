@@ -16,25 +16,20 @@ import org.springframework.web.multipart.MultipartFile;
 @Slf4j
 @RequiredArgsConstructor
 public class FileService {
-	
-	private final FileServiceProxy fileServiceProxy;
-	
-	public ResponseEntity<ApiResponse<FileInfoDto>> fileUpload(MultipartFile file, String fileCategoryEnumKey) {
-		ObjectMapper objectMapper = new ObjectMapper();
-		try {
-			String fileInfoRequestDtoStr = objectMapper.writeValueAsString(new FileInfoRequestDto(fileCategoryEnumKey));
-			return fileServiceProxy.fileUpload(file, fileInfoRequestDtoStr);
-		} catch (JsonProcessingException e) {
-			throw new RuntimeException("unexpected error");
-		}
-	}
-	
-	public byte[] getFile(String fileId) {
-		try {
-			return fileServiceProxy.fileDownload(fileId);
-		} catch (Exception e) {
-			log.error("Cannot connect to file server !!!");
-			return new byte[0];
-		}
-	}
+
+  private final FileServiceProxy fileServiceProxy;
+
+  public ResponseEntity<ApiResponse<FileInfoDto>> fileUpload(MultipartFile file, String fileCategoryEnumKey) {
+    ObjectMapper objectMapper = new ObjectMapper();
+    try {
+      String fileInfoRequestDtoStr = objectMapper.writeValueAsString(new FileInfoRequestDto(fileCategoryEnumKey));
+      return fileServiceProxy.fileUpload(file, fileInfoRequestDtoStr);
+    } catch (JsonProcessingException e) {
+      throw new RuntimeException("JsonProcessingException");
+    }
+  }
+
+  public byte[] getFile(String fileId) {
+    return fileServiceProxy.fileDownload(fileId);
+  }
 }
