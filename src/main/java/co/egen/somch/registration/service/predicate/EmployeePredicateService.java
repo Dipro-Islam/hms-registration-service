@@ -44,7 +44,7 @@ public class EmployeePredicateService {
       builder.and(qEmployee.username.eq(searchDto.getUsername()));
     }
     if (!StringUtils.isEmpty(searchDto.getName())) {
-      builder.or(qEmployee.fullName.containsIgnoreCase(searchDto.getName())
+      builder.and(qEmployee.fullName.containsIgnoreCase(searchDto.getName())
         .or(qEmployee.firstName.containsIgnoreCase(searchDto.getName()))
         .or(qEmployee.lastName.containsIgnoreCase(searchDto.getName()))
       );
@@ -72,7 +72,10 @@ public class EmployeePredicateService {
       orBuilder.or(qEmployee.employeeNcId.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.username.containsIgnoreCase(searchTerm));
       orBuilder.or(qEmployee.fullName.containsIgnoreCase(searchTerm));
-      orBuilder.or(qEmployee.emailOfficial.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.firstName.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.lastName.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.contactNumber.containsIgnoreCase(searchTerm));
+      orBuilder.or(qEmployee.employeeTypeEnumValue.containsIgnoreCase(searchTerm));
       builder.and(orBuilder);
     }
 
