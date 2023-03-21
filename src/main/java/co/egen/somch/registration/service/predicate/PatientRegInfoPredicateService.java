@@ -7,6 +7,7 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.Objects;
@@ -45,13 +46,13 @@ public class PatientRegInfoPredicateService {
             builder.and(qPatientRegInfo.nationalId.containsIgnoreCase(searchDto.getNid()));
         }
         if (!StringUtils.isEmpty(searchDto.getDob())) {
-            builder.and(qPatientRegInfo.dob.stringValue().containsIgnoreCase(searchDto.getDob()));
+            builder.and(qPatientRegInfo.dob.eq(LocalDate.parse(searchDto.getDob())));
         }
         if (Objects.nonNull(searchDto.getRegistrationTypeEnumKey())) {
             builder.and(qPatientRegInfo.registrationTypeEnumKey.stringValue().containsIgnoreCase(searchDto.getRegistrationTypeEnumKey().name()));
         }
         if (Objects.nonNull(searchDto.getPatientTypeEnumKey())) {
-            builder.and(qPatientRegInfo.patientTypeEnumKey.stringValue().containsIgnoreCase(searchDto.getPatientTypeEnumKey().name()));
+            builder.and(qPatientRegInfo.patientTypeEnumKey.eq(searchDto.getPatientTypeEnumKey()));
         }
         if (null != searchDto.getPatientRegIdList() && !searchDto.getPatientRegIdList().isEmpty()) {
             builder.and(qPatientRegInfo.patientRegId.in(searchDto.getPatientRegIdList()));
