@@ -10,6 +10,7 @@ import org.apache.commons.lang3.StringUtils;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -71,7 +72,7 @@ public class PatientRegInfoPredicateService {
 
         BooleanBuilder orBuilder = new BooleanBuilder();
         if (!StringUtils.isEmpty(searchDto.getSearchTerm())) {
-            String searchTerm = searchDto.getSearchTerm();
+            String searchTerm = searchDto.getSearchTerm().trim();
             orBuilder.or(qPatientRegInfo.registrationDate.stringValue().containsIgnoreCase(searchTerm));
             orBuilder.or(qPatientRegInfo.patientRegId.containsIgnoreCase(searchTerm));
             orBuilder.or(qPatientRegInfo.patientName.containsIgnoreCase(searchTerm));
@@ -79,7 +80,12 @@ public class PatientRegInfoPredicateService {
             orBuilder.or(qPatientRegInfo.bloodGroupName.likeIgnoreCase(searchTerm));
             orBuilder.or(qPatientRegInfo.nationalId.containsIgnoreCase(searchTerm));
             orBuilder.or(qPatientRegInfo.genderName.likeIgnoreCase(searchTerm));
-            orBuilder.or(qPatientRegInfo.dob.stringValue().containsIgnoreCase(searchTerm));
+            if(isGivenStringValidDate(searchTerm)) {
+                orBuilder.or(qPatientRegInfo.dob.eq(LocalDate
+                    .parse(getDateString(searchTerm), DateTimeFormatter.ofPattern("dd/MM/yyyy"))));
+            } else {
+                orBuilder.or(qPatientRegInfo.dob.stringValue().containsIgnoreCase(searchTerm));
+            }
             orBuilder.or(qPatientRegInfo.registrationTypeEnumKey.stringValue().containsIgnoreCase(searchTerm));
             orBuilder.or(qPatientRegInfo.registrationTypeEnumValue.containsIgnoreCase(searchTerm));
             orBuilder.or(qPatientRegInfo.patientTypeEnumKey.stringValue().containsIgnoreCase(searchTerm));
@@ -87,6 +93,23 @@ public class PatientRegInfoPredicateService {
             orBuilder.or(qPatientRegInfo.govtIdType.containsIgnoreCase(searchTerm));
         }
         return builder.and(orBuilder);
+    }
+
+    public static boolean isGivenStringValidDate(String dateStr) {
+        // 12/02/2023
+        String regex = "^(0?[1-9]|[12]\\d|3[01])/(0?[1-9]|1[0-2])/(\\d{4})$";
+        return dateStr.matches(regex);
+    }
+
+    public static String getDateString(String dateStr) {
+        String var1 [] = dateStr.split("/");
+        return new StringBuilder()
+            .append(StringUtils.leftPad(var1[0],2, "0"))
+            .append("/")
+            .append(StringUtils.leftPad(var1[1],2, "0"))
+            .append("/")
+            .append(var1[2])
+            .toString();
     }
 
 
