@@ -59,6 +59,8 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection', 'post', 'post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection', 'Laboratory'),
 ('post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection-and-sample-container', 'post', '/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection-and-sample-container', 'Laboratory'),
 
+('put_/api/v1/lis/patient-test-result-detail/update-report-status-patient-test-detail-id', 'put', '/api/v1/lis/patient-test-result-detail/update-report-status-patient-test-detail-id', 'Laboratory'),
+
 ('post_/api/v1/lis/patient-test-result', 'post', '/api/v1/lis/patient-test-result', 'Laboratory'),
 ('put_/api/v1/lis/patient-test-result', 'put', '/api/v1/lis/patient-test-result', 'Laboratory'),
 ('delete_/api/v1/lis/patient-test-result', 'delete', '/api/v1/lis/patient-test-result', 'Laboratory'),
@@ -82,6 +84,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 
 ('get_/api/v1/lis/report-entry/get-report-detail', 'get', '/api/v1/lis/report-entry/get-report-detail', 'Laboratory'),
 ('put_/api/v1/lis/report-entry/save-report-detail', 'put', '/api/v1/lis/report-entry/save-report-detail', 'Laboratory'),
+('put_/api/v1/lis/report-entry/save-patient-test-detail', 'put', '/api/v1/lis/report-entry/save-patient-test-detail', 'Laboratory'),
 
 ('get_/api/v1/lis/report-print/print', 'get', '/api/v1/lis/report-print/print', 'Laboratory'),
 

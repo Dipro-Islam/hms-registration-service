@@ -23,17 +23,13 @@ public class DepartmentRoomPredicateService {
   private static final QDepartment qDepartment = QDepartment.department;
 
   public static Predicate getDepartmentRoomSearchPredicate(DepartmentRoomSearchDto departmentRoomSearchDto) {
-
-
     BooleanBuilder whereCondition = new BooleanBuilder();
-
     if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getDepartmentIdList())) {
       whereCondition.and(qDepartmentRoom.departmentId.in(departmentRoomSearchDto.getDepartmentIdList()));
     }
     if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getRoomIdList())) {
       whereCondition.or(qDepartmentRoom.roomId.in(departmentRoomSearchDto.getRoomIdList()));
     }
-
     if (!StringUtils.isEmpty(departmentRoomSearchDto.getSearchTerm())) {
       whereCondition.or(qDepartmentRoom.departmentId.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
       whereCondition.or(qDepartmentRoom.department.name.eq(departmentRoomSearchDto.getSearchTerm()));
@@ -41,19 +37,15 @@ public class DepartmentRoomPredicateService {
       whereCondition.or(qDepartmentRoom.room.name.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
       whereCondition.or(qDepartmentRoom.room.floorName.containsIgnoreCase(departmentRoomSearchDto.getSearchTerm()));
     }
-
     if (!Objects.isNull(departmentRoomSearchDto.getEnabled())) {
       whereCondition.and(qDepartmentRoom.enabled.eq(departmentRoomSearchDto.getEnabled()));
     }
-
     if (!Objects.isNull(departmentRoomSearchDto.getRoomEnabled())) {
       whereCondition.and(qDepartmentRoom.room.enabled.eq(departmentRoomSearchDto.getRoomEnabled()));
     }
-
     if (!Objects.isNull(departmentRoomSearchDto.getDepartmentEnabled())) {
       whereCondition.and(qDepartmentRoom.department.enabled.eq(departmentRoomSearchDto.getDepartmentEnabled()));
     }
-
     if (!CollectionUtils.isEmpty(departmentRoomSearchDto.getDepartmentTypeList())) {
       if(departmentRoomSearchDto.getDepartmentTypeList().contains("opd")){
         whereCondition.and(qDepartmentRoom.department.opd.eq(true));
@@ -80,9 +72,9 @@ public class DepartmentRoomPredicateService {
         whereCondition.and(qDepartmentRoom.department.laboratory.eq(true));
       }
     }
-   ;
     return whereCondition;
-
   }
+
+
 
 }

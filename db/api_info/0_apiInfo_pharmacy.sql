@@ -96,6 +96,8 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/pharmacy/medicine-delivery-detail-partial/search', 'post', '/api/v1/pharmacy/medicine-delivery-detail-partial/search', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/medicine-delivery-policy-setup', 'post', '/api/v1/pharmacy/medicine-delivery-policy-setup', 'Pharmacy'),
+('put_/api/v1/pharmacy/medicine-delivery-policy-setup', 'put', '/api/v1/pharmacy/medicine-delivery-policy-setup', 'Pharmacy'),
+('post_/api/v1/pharmacy/medicine-delivery-policy-setup/search', 'post', '/api/v1/pharmacy/medicine-delivery-policy-setup/search', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/inventory-lookup-detail', 'post', '/api/v1/pharmacy/inventory-lookup-detail', 'Pharmacy'),
 ('get_/api/v1/pharmacy/inventory-lookup-detail', 'get', '/api/v1/pharmacy/inventory-lookup-detail', 'Pharmacy'),
@@ -128,6 +130,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/pharmacy/pharmacy-report/print-category-wise-medicine-delivery-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-category-wise-medicine-delivery-report', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/stock-delivery-policy-setup', 'post', '/api/v1/pharmacy/stock-delivery-policy-setup', 'Pharmacy'),
+('post_/api/v1/pharmacy/stock-detail/search', 'post', '/api/v1/pharmacy/stock-detail/search', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/stock-reconciliation', 'post', '/api/v1/pharmacy/stock-reconciliation', 'Pharmacy'),
 ('put_/api/v1/pharmacy/stock-reconciliation/submit', 'put', '/api/v1/pharmacy/stock-reconciliation/submit', 'Pharmacy'),

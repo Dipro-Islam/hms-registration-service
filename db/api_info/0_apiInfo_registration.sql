@@ -28,6 +28,8 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/registration/employee/search', 'post', '/api/v1/registration/employee/search', 'Registration'),
 ('get_/api/v1/registration/employee/employeeTypeList', 'get', '/api/v1/registration/employee/employeeTypeList', 'Registration'),
 
+('post_/api/v1/registration/employee-department/search/with-employee-and-department', 'post', '/api/v1/registration/employee-department/search/with-employee-and-department', 'Registration'),
+
 ('post_/api/v1/registration/employee-resource-wise-access/save', 'post', '/api/v1/registration/employee-resource-wise-access/save', 'Registration'),
 ('post_/api/v1/registration/employee-resource-wise-access/search', 'post', '/api/v1/registration/employee-resource-wise-access/search', 'Registration'),
 ('post_/api/v1/registration/employee-resource-wise-access/store-access-save', 'post', '/api/v1/registration/employee-resource-wise-access/store-access-save', 'Registration'),

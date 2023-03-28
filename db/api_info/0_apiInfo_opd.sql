@@ -99,6 +99,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/opd/ticket', 'post', '/api/v1/opd/ticket', 'OPD'),
 ('post_/api/v1/opd/ticket/save/by-patient', 'post', '/api/v1/opd/ticket/save/by-patient', 'OPD'),
 ('post_/api/v1/opd/ticket/on-pay/by-patient', 'post', '/api/v1/opd/ticket/on-pay/by-patient', 'OPD'),
+('put_/api/v1/opd/ticket/on-pay/by-patient', 'post', '/api/v1/opd/ticket/on-pay/by-patient', 'OPD'),
 ('put_/api/v1/opd/ticket', 'put', '/api/v1/opd/ticket', 'OPD'),
 ('post_/api/v1/opd/ticket/search', 'post', '/api/v1/opd/ticket/search', 'OPD'),
 ('post_/api/v1/opd/ticket/patient/search', 'post', '/api/v1/opd/ticket/patient/search', 'OPD'),

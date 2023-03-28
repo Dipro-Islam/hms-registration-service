@@ -1,5 +1,6 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.registration.controller.request_dto.EmployeeRoleWithEmployeeAndRoleSearchDto;
 import co.egen.somch.registration.dto.acl.EmployeeRoleDto;
@@ -36,29 +37,39 @@ public class EmployeeRoleService {
   private final CurrentEmployeeProvider currentEmployeeProvider;
 
   public EmployeeRoleDto save(EmployeeRoleDto employeeRoleDto) {
-    Optional<Role> roleOptional= this.roleRepository.findById(employeeRoleDto.getRoleDto().getId());
-    if(roleOptional.isEmpty()){
-      throw new RuntimeException("Role not found");
+
+    final QEmployeeRole qEmployeeRole = QEmployeeRole.employeeRole;
+    final JPAQuery<EmployeeRole> query = new JPAQuery<>(entityManager);
+    var employeeRoleT = query
+      .from(qEmployeeRole)
+      .where(qEmployeeRole.employeeId.eq(employeeRoleDto.getEmployeeDto().getId())
+        .and(qEmployeeRole.roleId.eq(employeeRoleDto.getRoleDto().getId())))
+      .fetchFirst();
+    if(Objects.nonNull(employeeRoleT)){
+      throw new UserInformException("Employee already has this Role");
     }
-    if(Objects.equals(roleOptional.get().getName(), "system-admin")){
-      throw new RuntimeException("can not save user with role system admin");
+    Optional<Role> roleOptional = this.roleRepository.findById(employeeRoleDto.getRoleDto().getId());
+    if (roleOptional.isEmpty()) {
+      throw new UserInformException("Role not found");
+    }
+    if (Objects.equals(roleOptional.get().getName(), "system-admin")) {
+      throw new UserInformException("can not save user with role system admin");
     }
     var employeeRole = EmployeeRoleTransformService.toEmployeeRole(employeeRoleDto);
     var savedEmployeeRole = employeeRoleRepository.save(employeeRole);
     return EmployeeRoleTransformService.toEmployeeRoleDto(savedEmployeeRole);
   }
 
-   public EmployeeRoleDto saveEmployeeWithSystemAdminRole(EmployeeRoleDto employeeRoleDto) {
-     OAuth2Authentication oAuth2Authentication=(OAuth2Authentication) SecurityContextHolder.getContext().getAuthentication();
-     UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = (UsernamePasswordAuthenticationToken)oAuth2Authentication.getUserAuthentication();
-    if(usernamePasswordAuthenticationToken.getAuthorities().parallelStream().noneMatch(e-> Objects.equals(e.getAuthority(),"super-admin"))){
-      throw new RuntimeException("you are not super admin so can not save Employee With SystemAdmin Role");
+  public EmployeeRoleDto saveEmployeeWithSystemAdminRole(EmployeeRoleDto employeeRoleDto) {
+    OAuth2Authentication oAuth2Authentication = (OAuth2Authentication) SecurityContextHolder.getContext().getAuthentication();
+    UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = (UsernamePasswordAuthenticationToken) oAuth2Authentication.getUserAuthentication();
+    if (usernamePasswordAuthenticationToken.getAuthorities().parallelStream().noneMatch(e -> Objects.equals(e.getAuthority(), "super-admin"))) {
+      throw new UserInformException("you are not super admin so can not save Employee With SystemAdmin Role");
     }
     var employeeRole = EmployeeRoleTransformService.toEmployeeRole(employeeRoleDto);
     var savedEmployeeRole = employeeRoleRepository.save(employeeRole);
     return EmployeeRoleTransformService.toEmployeeRoleDto(savedEmployeeRole);
   }
-
 
 
   public Page<EmployeeRoleDto> searchWithEmployeeAndRole(EmployeeRoleWithEmployeeAndRoleSearchDto employeeRoleWithEmployeeAndRoleSearchDto) {
@@ -73,8 +84,8 @@ public class EmployeeRoleService {
 
     var employeeRoleList = query
       .from(qEmployeeRole)
-      .leftJoin(qEmployeeRole.employee,qEmployee).fetchJoin()
-      .leftJoin(qEmployeeRole.role,qRole).fetchJoin()
+      .leftJoin(qEmployeeRole.employee, qEmployee).fetchJoin()
+      .leftJoin(qEmployeeRole.role, qRole).fetchJoin()
       .where(predicate)
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())

@@ -7,51 +7,72 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
+import javax.persistence.Column;
+
 @Getter
 @Setter
 @Accessors(chain = true)
 @NoArgsConstructor
 public class EmployeeDepartmentProjection {
 
-    private String employeeResourceAccessId;
+  private String employeeResourceAccessId;
 
-    private String employeeId;
-    private String employeeNcId;
-    private String emailPersonal;
-    private String contactNumber;
-    private String fullName;
-    private String firstName;
-    private String lastName;
-    private String fatherName;
-    private String motherName;
+  private String employeeId;
+  private String employeeNcId;
+  private String emailPersonal;
+  private String contactNumber;
+  private String fullName;
+  private String firstName;
+  private String lastName;
+  private String fatherName;
+  private String motherName;
 
-    private String departmentId;
-    private String departmentName;
+  private String departmentId;
+  private String departmentName;
 
-    private String resourceWiseAccessEnumKey;
-    private String resourceWiseAccessEnumValue;
-    private Boolean isDefault;
+  private Boolean opd;
+  private Boolean ipd;
+  private Boolean dental;
+  private Boolean eye;
+  private Boolean emergency;
+  private Boolean therapy;
+  private Boolean radiology;
+  private Boolean pathology;
+  private Boolean laboratory;
+  private Boolean bloodBank;
+  private Boolean defaultFlag;  // from department entity
 
-    @QueryProjection
-    public EmployeeDepartmentProjection(String employeeResourceAccessId, String employeeId, String employeeNcId, String emailPersonal,
-                                        String contactNumber, String fullName, String firstName, String lastName, String fatherName,
-                                        String motherName, String departmentId, String departmentName,
-                                        String resourceWiseAccessEnumKey, String resourceWiseAccessEnumValue,
-                                        Boolean isDefault) {
-        this.employeeResourceAccessId = employeeResourceAccessId;
-        this.employeeId = employeeId;
-        this.employeeNcId = employeeNcId;
-        this.emailPersonal = emailPersonal;
-        this.contactNumber = contactNumber;
-        this.fullName = fullName;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.fatherName = fatherName;
-        this.motherName = motherName;
-        this.departmentId = departmentId;
-        this.departmentName = departmentName;
-        this.resourceWiseAccessEnumKey = resourceWiseAccessEnumKey;
-        this.resourceWiseAccessEnumValue = resourceWiseAccessEnumValue;
-        this.isDefault = isDefault;
-    }
+  private String resourceWiseAccessEnumKey;
+  private String resourceWiseAccessEnumValue;
+  private Boolean isDefault;
+
+  @QueryProjection
+  public EmployeeDepartmentProjection(String employeeResourceAccessId, String employeeId, String employeeNcId, String emailPersonal, String contactNumber, String fullName, String firstName, String lastName, String fatherName, String motherName, String departmentId, String departmentName, Boolean opd, Boolean ipd, Boolean dental, Boolean eye, Boolean emergency, Boolean therapy, Boolean radiology, Boolean pathology, Boolean laboratory, Boolean bloodBank, Boolean defaultFlag, String resourceWiseAccessEnumKey, String resourceWiseAccessEnumValue, Boolean isDefault) {
+    this.employeeResourceAccessId = employeeResourceAccessId;
+    this.employeeId = employeeId;
+    this.employeeNcId = employeeNcId;
+    this.emailPersonal = emailPersonal;
+    this.contactNumber = contactNumber;
+    this.fullName = fullName;
+    this.firstName = firstName;
+    this.lastName = lastName;
+    this.fatherName = fatherName;
+    this.motherName = motherName;
+    this.departmentId = departmentId;
+    this.departmentName = departmentName;
+    this.opd = opd;
+    this.ipd = ipd;
+    this.dental = dental;
+    this.eye = eye;
+    this.emergency = emergency;
+    this.therapy = therapy;
+    this.radiology = radiology;
+    this.pathology = pathology;
+    this.laboratory = laboratory;
+    this.bloodBank = bloodBank;
+    this.defaultFlag = defaultFlag;
+    this.resourceWiseAccessEnumKey = resourceWiseAccessEnumKey;
+    this.resourceWiseAccessEnumValue = resourceWiseAccessEnumValue;
+    this.isDefault = isDefault;
+  }
 }

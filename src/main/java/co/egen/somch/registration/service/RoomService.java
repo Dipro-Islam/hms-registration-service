@@ -12,10 +12,12 @@ import co.egen.somch.registration.repository.RoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.RoomPredicateService;
 import co.egen.somch.registration.service.transform.RoomTransformService;
+import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections.CollectionUtils;
 import org.hibernate.annotations.QueryHints;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
@@ -71,6 +73,7 @@ public class RoomService {
     room.setFloorName(roomWithDepartmentDto.getFloorName());
     room.setBuildingId(roomWithDepartmentDto.getBuildingId());
     room.setBuildingName(roomWithDepartmentDto.getBuildingName());
+    room.setEnabled(roomWithDepartmentDto.getEnabled());
     var updatedRoom = roomRepository.save(room);
     var roomDto = RoomTransformService.mapRoomDto(updatedRoom, new RoomDto());
 
@@ -95,13 +98,13 @@ public class RoomService {
         }
       });
 
-    var delList = departmentRoomList.stream()
+    var departmentRoomListT = departmentRoomList.stream()
       .filter(
         dr -> !departmentList.stream().anyMatch(dpt -> Objects.equals(dr.getDepartmentId(), dpt.getId())) && dr.getEnabled()
       )
       .collect(Collectors.toList());
 
-    delList.forEach(
+    departmentRoomListT.forEach(
       dr -> {
         departmentRoomService.disableDepartmentRoom(dr.getId());
       });
@@ -159,56 +162,40 @@ public class RoomService {
   }
 
   public Page<RoomWithDepartmentDto> getAllRoomWithDepartmentPage(RoomSearchDto roomSearchDto) {
-    Predicate predicate = RoomPredicateService.roomPredicateSearch(roomSearchDto);
+
+    //todo department_room lj dept  lj room apply predicate get result
+    // get first 10 room_id from result
+    // then get those room
     Pageable pageable = PageRequest.of(roomSearchDto.getPage(), roomSearchDto.getSize());
+    BooleanBuilder bb = RoomPredicateService.getAllRoomWithDepartmentListPredicate(roomSearchDto);
 
-    final QRoom r = QRoom.room;
-    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
-    final QDepartment d = QDepartment.department;
-    final JPAQuery<Room> queryRoom = new JPAQuery<>(entityManager);
-    final JPAQuery<DepartmentRoom> queryDepartmentRoom = new JPAQuery<>(entityManager);
+    final QRoom qRoom = QRoom.room;
+    final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
+    final QDepartment qDepartment = QDepartment.department;
+    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
 
-    var roomList = queryRoom.from(r)
-      .where(predicate)
-      .limit(pageable.getPageSize())
-      .offset(pageable.getOffset())
-      .orderBy(r.createdDate.asc())
-      .fetch();
-    var roomIdList = roomList.stream()
-      .map(room -> room.getId())
-      .collect(Collectors.toList());
-    var departmentRoomList = queryDepartmentRoom.from(dr)
-      .leftJoin(dr.department, d).fetchJoin()
-      .where(dr.roomId.in(roomIdList)
-        .and(dr.enabled.eq(true)))
-      .fetch();
-    var roomWithDepartmentList = roomList.stream()
-      .map(room -> {
-        var tempList = departmentRoomList.stream()
-          .filter(departmentRoom -> Objects.equals(departmentRoom.getRoomId(), room.getId()))
-          .collect(Collectors.toList());
-        room.setDepartmentRoomList(tempList);
-        return room;
-      }).collect(Collectors.toList());
-    
-    var resultList = roomWithDepartmentList.stream()
-      .map(room -> this.prepareRoomWithDepartmentDto(room))
+    bb.and(qDepartmentRoom.enabled.eq(true));
+
+    var departmentRoomList = query.from(qDepartmentRoom)
+      .leftJoin(qDepartmentRoom.department, qDepartment).fetchJoin()
+      .leftJoin(qDepartmentRoom.room, qRoom).fetchJoin()
+      .where(bb).fetch();
+
+
+    var roomWithDepartmentDtoList = departmentRoomList.parallelStream()
+      .map(dr -> {
+          var rwd = new RoomWithDepartmentDto();
+          BeanUtils.copyProperties(dr.getRoom(), rwd);
+          return rwd;
+        }
+      )
+      .limit(10)
       .collect(Collectors.toList());
 
-    return new PageImpl<>(resultList, pageable, queryRoom.fetchCount());
-
-  }
+    return new PageImpl<>(roomWithDepartmentDtoList, pageable, roomWithDepartmentDtoList.size());
 
 
-  public Page<RoomWithDepartmentDto> getAllRoomWithDepartmentList(RoomSearchDto roomSearchDto) {
-    Predicate predicate = RoomPredicateService.roomPredicateSearch(roomSearchDto);
-
-    final QRoom r = QRoom.room;
-    final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
-    final QDepartment d = QDepartment.department;
-    final JPAQuery<Room> query = new JPAQuery<>(entityManager);
-
-    var roomList = query.from(r)
+    /*var roomList = query.from(r)
       .distinct().setHint(QueryHints.PASS_DISTINCT_THROUGH, false)
       .leftJoin(r.departmentRoomList, dr).fetchJoin()
       .leftJoin(dr.department, d).fetchJoin()
@@ -221,25 +208,52 @@ public class RoomService {
 
     var resultList = roomList.stream()
       .map(room -> this.prepareRoomWithDepartmentDto(room))
-      .collect(Collectors.toList());
-    return new PageImpl<>(resultList);
+      .collect(Collectors.toList());*/
+
+    /*Predicate predicate = RoomPredicateService.roomPredicateSearch(roomSearchDto);
+    Pageable pageable = PageRequest.of(roomSearchDto.getPage(), roomSearchDto.getSize());
+
+    final QRoom qRoom = QRoom.room;
+    final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
+    final QDepartment qDepartment = QDepartment.department;
+    final JPAQuery<Room> queryRoom = new JPAQuery<>(entityManager);
+    final JPAQuery<DepartmentRoom> queryDepartmentRoom = new JPAQuery<>(entityManager);
+
+    var roomList = queryRoom.from(qRoom)
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .orderBy(qRoom.createdDate.asc())
+      .fetch();
+    var roomIdList = roomList.parallelStream().map(Room::getId).toList();
+
+    BooleanBuilder bb = new BooleanBuilder();
+    bb.and(qDepartmentRoom.roomId.in(roomIdList));
+    bb.and(qDepartmentRoom.enabled.eq(true));
+    if (CollectionUtils.isNotEmpty(roomSearchDto.getDepartmentIdList())) {
+      bb.and(qDepartmentRoom.departmentId.in(roomSearchDto.getDepartmentIdList()));
+    }
+    var departmentRoomList = queryDepartmentRoom.from(qDepartmentRoom)
+      .leftJoin(qDepartmentRoom.department, qDepartment).fetchJoin()
+      .where(bb)
+      .fetch();
+
+    var roomWithDepartmentList = roomList.parallelStream()
+      .map(room -> {
+        var departmentRoomListTemp = departmentRoomList.parallelStream()
+          .filter(departmentRoom -> Objects.equals(departmentRoom.getRoomId(), room.getId())).toList();
+        room.setDepartmentRoomList(departmentRoomListTemp);
+        return room;
+      }).toList();
+
+    var roomWithDepartmentDtoList = roomWithDepartmentList.parallelStream()
+      .map(this::prepareRoomWithDepartmentDto)
+      .toList();
+
+
+*/
   }
 
-
-  private RoomWithDepartmentDto prepareRoomWithDepartmentDto(Room room) {
-    var roomWithDepartmentDto = new RoomWithDepartmentDto();
-    BeanUtils.copyProperties(room, roomWithDepartmentDto);
-
-    var departmentList = room.getDepartmentRoomList().stream()
-      .map(dr -> {
-        var departmentDto = new DepartmentDto();
-        BeanUtils.copyProperties(dr.getDepartment(), departmentDto);
-        return departmentDto;
-      }).collect(Collectors.toList());
-
-    roomWithDepartmentDto.setDepartmentList(departmentList);
-    return roomWithDepartmentDto;
-  }
 
   public List<RoomDto> getAllRoomByDepartmentId(String departmentId) {
     entityValidationService.validateDepartment(departmentId);

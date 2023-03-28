@@ -437,7 +437,7 @@ public class EmployeeResourceWiseAccessService {
       case STORE: {
         StoreDto storeDto = pharmacySupport.search(StoreSearchDto.builder().id(employeeResourceWiseAccessDto.getResourceId()).build()).stream()
             .findFirst()
-            .orElseThrow(() -> new IllegalArgumentException(String
+            .orElseThrow(() -> new UserInformException(String
                 .format("Store not found with id [%s]", employeeResourceWiseAccessDto.getResourceId())));
         employeeResourceWiseAccessDto.setResourceName(storeDto.getStoreName());
         break;
