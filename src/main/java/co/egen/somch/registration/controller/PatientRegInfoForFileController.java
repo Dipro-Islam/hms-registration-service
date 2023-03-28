@@ -6,6 +6,7 @@ import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.service.PatientRegInfoService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import net.sf.jasperreports.engine.JRException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -13,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.UUID;
 
 @RestController
@@ -100,7 +102,7 @@ public class PatientRegInfoForFileController {
   }
 
   @GetMapping("/download-id-card-laser")
-  public ResponseEntity<?> getPatientIdCardLedger(@RequestParam(name = "patientId") String patientId) {
+  public ResponseEntity<?> getPatientIdCardLedger(@RequestParam(name = "patientId") String patientId) throws JRException, IOException {
 
     String fileName = UUID.randomUUID().toString().concat(".pdf");
     HttpHeaders headers = new HttpHeaders();
