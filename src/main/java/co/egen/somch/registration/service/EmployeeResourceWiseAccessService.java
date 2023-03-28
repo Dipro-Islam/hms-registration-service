@@ -54,7 +54,7 @@ public class EmployeeResourceWiseAccessService {
       return false;
     } else {
       EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
-          .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
+        .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
       employeeResourceWiseAccess.setEnabled(employeeResourceWiseAccessDto.getEnabled());
       employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
       return true;
@@ -65,11 +65,11 @@ public class EmployeeResourceWiseAccessService {
   public Page<EmployeeResourceWiseAccessDto> searchEmployeeResourceWiseAccessPage(EmployeeResourceWiseAccessSearchDto employeeResourceAccessSearchDto) {
     Predicate predicate = EmployeeResourceWiseAccessPredicateService.employeeResourceAccessSearch(employeeResourceAccessSearchDto);
     Pageable pageable = PageRequest.of(employeeResourceAccessSearchDto.getPage(), employeeResourceAccessSearchDto.getSize(),
-        Sort.by("createdDate").descending());
+      Sort.by("createdDate").descending());
     Page<EmployeeResourceWiseAccess> employeeResourceAccessPage = employeeResourceWiseAccessRepository.findAll(predicate, pageable);
     List<EmployeeResourceWiseAccessDto> employeeResourceAccessList = employeeResourceAccessPage.getContent().stream()
-        .map(EmployeeResourceWiseAccessTransformService::mapEmployeeResourceWiseAccessDto)
-        .collect(Collectors.toList());
+      .map(EmployeeResourceWiseAccessTransformService::mapEmployeeResourceWiseAccessDto)
+      .collect(Collectors.toList());
     setResourceName(employeeResourceAccessList);
     return new PageImpl<>(employeeResourceAccessList, pageable, employeeResourceAccessPage.getTotalElements());
   }
@@ -85,37 +85,37 @@ public class EmployeeResourceWiseAccessService {
     List<String> discountIdList = getResourceIdListByResourceEnum(employeeResourceAccessList, ResourceEnum.DISCOUNT);
 
     CompletableFuture<List<Branch>> branchFuture = CompletableFuture
-        .supplyAsync(() -> branchRepository.findAllByIdInAndEnabledTrue(branchIdList));
+      .supplyAsync(() -> branchRepository.findAllByIdInAndEnabledTrue(branchIdList));
     CompletableFuture<List<Department>> departmentFuture = CompletableFuture
-        .supplyAsync(() -> departmentRepository.findAllByIdInAndEnabledTrue(departmentIdList));
+      .supplyAsync(() -> departmentRepository.findAllByIdInAndEnabledTrue(departmentIdList));
     CompletableFuture<List<Room>> roomFuture = CompletableFuture
-        .supplyAsync(() -> roomRepository.findAllByIdInAndEnabledTrue(roomIdList));
+      .supplyAsync(() -> roomRepository.findAllByIdInAndEnabledTrue(roomIdList));
     CompletableFuture<List<StoreDto>> storeFuture = CompletableFuture
-        .supplyAsync(() -> pharmacySupport
-            .search(StoreSearchDto.builder().idList(storeIdList).build()));
+      .supplyAsync(() -> pharmacySupport
+        .search(StoreSearchDto.builder().idList(storeIdList).build()));
     CompletableFuture<List<Employee>> employeeFuture = CompletableFuture
-        .supplyAsync(() -> employeeRepository.findAllByIdInAndEnabledTrue(employeeIdList));
+      .supplyAsync(() -> employeeRepository.findAllByIdInAndEnabledTrue(employeeIdList));
     CompletableFuture<List<DiscountAuthorityDto>> discountFuture = CompletableFuture
-        .supplyAsync(() -> billingSupport
-            .searchDiscountAuthority(DiscountAuthoritySearchDto.builder().idList(discountIdList).build()));
+      .supplyAsync(() -> billingSupport
+        .searchDiscountAuthority(DiscountAuthoritySearchDto.builder().idList(discountIdList).build()));
 
-    CompletableFuture.allOf(branchFuture, departmentFuture, roomFuture,storeFuture,employeeFuture, discountFuture).join();
+    CompletableFuture.allOf(branchFuture, departmentFuture, roomFuture, storeFuture, employeeFuture, discountFuture).join();
 
     try {
       Map<String, String> branchNameMap = branchFuture.get().stream()
-          .collect(Collectors.toMap(itm-> itm.getId(), itm-> itm.getName()));
-      Map<String,String> departmentNameMap = departmentFuture.get().stream()
-          .collect(Collectors.toMap(itm-> itm.getId(), itm-> itm.getName()));
-      Map<String,String> roomMap = roomFuture.get().stream()
-          .collect(Collectors.toMap(itm-> itm.getId(), itm-> itm.getName()));
-      Map<String,String> storeMap = storeFuture.get().stream()
-          .collect(Collectors.toMap(itm-> itm.getId(), itm-> itm.getStoreName()));
-      Map<String,String> employeeMap = employeeFuture.get().stream()
-          .collect(Collectors.toMap(itm-> itm.getId(), itm-> itm.getFullName()));
-      Map<String,String> discountMap = discountFuture.get().stream()
-              .collect(Collectors.toMap(itm-> itm.getId(), itm-> itm.getDiscountAuthorityName()));
+        .collect(Collectors.toMap(itm -> itm.getId(), itm -> itm.getName()));
+      Map<String, String> departmentNameMap = departmentFuture.get().stream()
+        .collect(Collectors.toMap(itm -> itm.getId(), itm -> itm.getName()));
+      Map<String, String> roomMap = roomFuture.get().stream()
+        .collect(Collectors.toMap(itm -> itm.getId(), itm -> itm.getName()));
+      Map<String, String> storeMap = storeFuture.get().stream()
+        .collect(Collectors.toMap(itm -> itm.getId(), itm -> itm.getStoreName()));
+      Map<String, String> employeeMap = employeeFuture.get().stream()
+        .collect(Collectors.toMap(itm -> itm.getId(), itm -> itm.getFullName()));
+      Map<String, String> discountMap = discountFuture.get().stream()
+        .collect(Collectors.toMap(itm -> itm.getId(), itm -> itm.getDiscountAuthorityName()));
 
-      employeeResourceAccessList.parallelStream().forEachOrdered(employeeResourceWiseAccessDto-> {
+      employeeResourceAccessList.parallelStream().forEachOrdered(employeeResourceWiseAccessDto -> {
         switch (employeeResourceWiseAccessDto.getResourceEnumKey()) {
           case BRANCH: {
             employeeResourceWiseAccessDto.setResourceName(branchNameMap.get(employeeResourceWiseAccessDto.getResourceId()));
@@ -157,8 +157,8 @@ public class EmployeeResourceWiseAccessService {
 
   public List<String> getResourceIdListByResourceEnum(List<EmployeeResourceWiseAccessDto> accessList, ResourceEnum resourceEnum) {
     return accessList.stream()
-        .filter(itm-> itm.getResourceEnumKey().equals(resourceEnum))
-        .map(itm-> itm.getResourceId()).collect(Collectors.toList());
+      .filter(itm -> itm.getResourceEnumKey().equals(resourceEnum))
+      .map(itm -> itm.getResourceId()).collect(Collectors.toList());
   }
 
   //todo get all getResourceName by list
@@ -166,10 +166,10 @@ public class EmployeeResourceWiseAccessService {
     Predicate predicate = EmployeeResourceWiseAccessPredicateService.employeeResourceAccessSearch(employeeResourceAccessSearchDto);
     Iterable<EmployeeResourceWiseAccess> employeeResourceWiseAccessIterable = employeeResourceWiseAccessRepository.findAll(predicate);
     List<EmployeeResourceWiseAccessDto> employeeResourceWiseAccessDtoList = StreamSupport
-        .stream(employeeResourceWiseAccessIterable.spliterator(), true)
-        .collect(Collectors.toList()).stream()
-        .map(EmployeeResourceWiseAccessTransformService::mapEmployeeResourceWiseAccessDto)
-        .map(this::getResourceName).collect(Collectors.toList());
+      .stream(employeeResourceWiseAccessIterable.spliterator(), true)
+      .collect(Collectors.toList()).stream()
+      .map(EmployeeResourceWiseAccessTransformService::mapEmployeeResourceWiseAccessDto)
+      .map(this::getResourceName).collect(Collectors.toList());
     return new PageImpl<>(employeeResourceWiseAccessDtoList);
   }
 
@@ -177,7 +177,7 @@ public class EmployeeResourceWiseAccessService {
   public Page<EmployeeResourceWiseAccessProjection> resourceWiseAccessPage(EmployeeResourceWiseAccessSearchDto searchDto) {
     Predicate predicate = EmployeeResourceWiseAccessPredicateService.resourceWiseAccessSearch(searchDto);
     Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize(),
-        Sort.by("createdDate").descending());
+      Sort.by("createdDate").descending());
 
     final JPAQuery<EmployeeResourceWiseAccess> query = new JPAQuery<>(entityManager);
     final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
@@ -187,125 +187,149 @@ public class EmployeeResourceWiseAccessService {
     if (searchDto.getResourceEnumKey().equals(ResourceEnum.BRANCH)) {
       final QBranch qBranch = QBranch.branch;
       query.from(qEmployeeResourceWiseAccess)
-          .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
-          .leftJoin(qBranch).on(qEmployeeResourceWiseAccess.resourceId.eq(qBranch.id))
-          .where(predicate)
-          .orderBy()
-          .limit(pageable.getPageSize())
-          .offset(pageable.getOffset());
-      projectionList = query.select(new QEmployeeResourceWiseAccessProjection(qEmployeeResourceWiseAccess.id,
-              qEmployee.id, qEmployee.fullName, qEmployeeResourceWiseAccess.resourceEnumValue,
-              qBranch.id, qBranch.name,
-              qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey,
-              qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
-              qEmployeeResourceWiseAccess.isDefault, qEmployeeResourceWiseAccess.enabled))
-          .fetch();
+        .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+        .leftJoin(qBranch).on(qEmployeeResourceWiseAccess.resourceId.eq(qBranch.id))
+        .where(predicate)
+        .orderBy()
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset());
+      projectionList = query.select(new QEmployeeResourceWiseAccessProjection(
+          qEmployeeResourceWiseAccess.id,
+          qEmployee.id,
+          qEmployee.fullName,
+          qEmployee.username,
+          qEmployee.employeeNcId,
+          qEmployee.fullName,
+          qEmployee.emailOfficial,
+          qEmployeeResourceWiseAccess.resourceEnumKey,
+          qEmployeeResourceWiseAccess.resourceEnumValue,
+          qBranch.id,
+          qBranch.name,
+          qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey,
+          qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
+          qEmployeeResourceWiseAccess.isDefault,
+          qEmployeeResourceWiseAccess.enabled))
+        .fetch();
     } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.DEPARTMENT)) {
       final QDepartment qDepartment = QDepartment.department;
       query.from(qEmployeeResourceWiseAccess)
-          .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
-          .leftJoin(qDepartment).on(qEmployeeResourceWiseAccess.resourceId.eq(qDepartment.id))
-          .where(predicate)
-          .orderBy()
-          .limit(pageable.getPageSize())
-          .offset(pageable.getOffset());
+        .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+        .leftJoin(qDepartment).on(qEmployeeResourceWiseAccess.resourceId.eq(qDepartment.id))
+        .where(predicate)
+        .orderBy()
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset());
       projectionList = query.select(new QEmployeeResourceWiseAccessProjection(
-              qEmployeeResourceWiseAccess.id,
-              qEmployee.id, qEmployee.fullName,
-              qEmployeeResourceWiseAccess.resourceEnumValue,
-              qDepartment.id, qDepartment.name,
-              qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey,
-              qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
-              qEmployeeResourceWiseAccess.isDefault,
-              qEmployeeResourceWiseAccess.enabled))
-          .fetch();
+          qEmployeeResourceWiseAccess.id,
+          qEmployee.id,
+          qEmployee.fullName,
+          qEmployee.username,
+          qEmployee.employeeNcId,
+          qEmployee.fullName,
+          qEmployee.emailOfficial,
+          qEmployeeResourceWiseAccess.resourceEnumKey,
+          qEmployeeResourceWiseAccess.resourceEnumValue,
+          qDepartment.id,
+          qDepartment.name,
+          qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey,
+          qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
+          qEmployeeResourceWiseAccess.isDefault,
+          qEmployeeResourceWiseAccess.enabled))
+        .fetch();
     } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.ROOM)) {
       final QRoom qRoom = QRoom.room;
       query.from(qEmployeeResourceWiseAccess)
-          .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
-          .leftJoin(qRoom).on(qEmployeeResourceWiseAccess.resourceId.eq(qRoom.id))
-          .where(predicate)
-          .orderBy()
-          .limit(pageable.getPageSize())
-          .offset(pageable.getOffset());
+        .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+        .leftJoin(qRoom).on(qEmployeeResourceWiseAccess.resourceId.eq(qRoom.id))
+        .where(predicate)
+        .orderBy()
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset());
       projectionList = query.select(new QEmployeeResourceWiseAccessProjection(
-              qEmployeeResourceWiseAccess.id,
-              qEmployee.id, qEmployee.fullName,
-              qEmployeeResourceWiseAccess.resourceEnumValue,
-              qRoom.id, qRoom.name,
-              qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey,
-              qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
-              qEmployeeResourceWiseAccess.isDefault,
-              qEmployeeResourceWiseAccess.enabled))
-          .fetch();
+          qEmployeeResourceWiseAccess.id,
+          qEmployee.id,
+          qEmployee.fullName,
+          qEmployee.username,
+          qEmployee.employeeNcId,
+          qEmployee.fullName,
+          qEmployee.emailOfficial,
+          qEmployeeResourceWiseAccess.resourceEnumKey,
+          qEmployeeResourceWiseAccess.resourceEnumValue,
+          qRoom.id,
+          qRoom.name,
+          qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey,
+          qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
+          qEmployeeResourceWiseAccess.isDefault,
+          qEmployeeResourceWiseAccess.enabled))
+        .fetch();
     } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.STORE)) {
       List<EmployeeResourceWiseAccess> employeeResourceWiseAccessList = query.from(qEmployeeResourceWiseAccess)
-          .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
-          .where(predicate)
-          .orderBy()
-          .limit(pageable.getPageSize())
-          .offset(pageable.getOffset())
-          .fetch();
+        .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+        .where(predicate)
+        .orderBy()
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset())
+        .fetch();
 
       List<String> storeIds = employeeResourceWiseAccessList.stream()
-          .map(itm -> itm.getResourceId()).collect(Collectors.toList());
+        .map(itm -> itm.getResourceId()).collect(Collectors.toList());
       Map<String, String> storeDotMap = pharmacySupport.search(StoreSearchDto.builder()
-              .idList(storeIds).build()).stream()
-          .collect(Collectors.toMap(itm -> itm.getId(), itm -> itm.getStoreName()));
+          .idList(storeIds).build()).stream()
+        .collect(Collectors.toMap(itm -> itm.getId(), itm -> itm.getStoreName()));
 
       projectionList = employeeResourceWiseAccessList.stream()
-          .map(itm -> {
-            var employeeResourceWiseAccessProjection = new EmployeeResourceWiseAccessProjection();
-            BeanUtils.copyProperties(itm, employeeResourceWiseAccessProjection);
-            employeeRepository.findById(itm.getEmployeeId()).ifPresent(employee -> {
-              employeeResourceWiseAccessProjection.setEmployeeName(employee.getFullName());
-            });
-            employeeResourceWiseAccessProjection.setResourceName(storeDotMap
-                .containsKey(itm.getResourceId()) ? storeDotMap.get(itm.getResourceId()) : null);
+        .map(itm -> {
+          var employeeResourceWiseAccessProjection = new EmployeeResourceWiseAccessProjection();
+          BeanUtils.copyProperties(itm, employeeResourceWiseAccessProjection);
+          employeeRepository.findById(itm.getEmployeeId()).ifPresent(employee -> {
+            employeeResourceWiseAccessProjection.setEmployeeName(employee.getFullName());
+          });
+          employeeResourceWiseAccessProjection.setResourceName(storeDotMap
+            .containsKey(itm.getResourceId()) ? storeDotMap.get(itm.getResourceId()) : null);
 
-            return employeeResourceWiseAccessProjection;
-          }).collect(Collectors.toList());
+          return employeeResourceWiseAccessProjection;
+        }).collect(Collectors.toList());
     } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.DISCOUNT)) {
       List<EmployeeResourceWiseAccess> employeeResourceWiseAccessList = query.from(qEmployeeResourceWiseAccess)
-          .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
-          .where(predicate)
-          .orderBy()
-          .limit(pageable.getPageSize())
-          .offset(pageable.getOffset())
-          .fetch();
+        .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+        .where(predicate)
+        .orderBy()
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset())
+        .fetch();
       projectionList = employeeResourceWiseAccessList.stream()
-          .map(itm -> {
-            var employeeResourceWiseAccessProjection = new EmployeeResourceWiseAccessProjection();
-            BeanUtils.copyProperties(itm, employeeResourceWiseAccessProjection);
-            employeeRepository.findById(itm.getEmployeeId()).ifPresent(employee -> {
-              employeeResourceWiseAccessProjection.setEmployeeName(employee.getFullName());
-            });
-            return employeeResourceWiseAccessProjection;
-          }).collect(Collectors.toList());
+        .map(itm -> {
+          var employeeResourceWiseAccessProjection = new EmployeeResourceWiseAccessProjection();
+          BeanUtils.copyProperties(itm, employeeResourceWiseAccessProjection);
+          employeeRepository.findById(itm.getEmployeeId()).ifPresent(employee -> {
+            employeeResourceWiseAccessProjection.setEmployeeName(employee.getFullName());
+          });
+          return employeeResourceWiseAccessProjection;
+        }).collect(Collectors.toList());
     } else if (searchDto.getResourceEnumKey().equals(ResourceEnum.EMPLOYEE)) {
 
       List<EmployeeResourceWiseAccess> employeeResourceWiseAccessList = query.from(qEmployeeResourceWiseAccess)
-          .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id)).fetchJoin()
-          .where(predicate)
-          .orderBy()
-          .limit(pageable.getPageSize())
-          .offset(pageable.getOffset())
-          .fetch();
+        .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id)).fetchJoin()
+        .where(predicate)
+        .orderBy()
+        .limit(pageable.getPageSize())
+        .offset(pageable.getOffset())
+        .fetch();
 
       projectionList = employeeResourceWiseAccessList.stream()
-          .map(itm -> {
-            var employeeResourceWiseAccessProjection = new EmployeeResourceWiseAccessProjection();
-            BeanUtils.copyProperties(itm, employeeResourceWiseAccessProjection);
-            employeeRepository.findById(itm.getEmployeeId()).ifPresent(employee -> {
-              employeeResourceWiseAccessProjection.setEmployeeName(employee.getFullName());
+        .map(itm -> {
+          var employeeResourceWiseAccessProjection = new EmployeeResourceWiseAccessProjection();
+          BeanUtils.copyProperties(itm, employeeResourceWiseAccessProjection);
+          employeeRepository.findById(itm.getEmployeeId()).ifPresent(employee -> {
+            employeeResourceWiseAccessProjection.setEmployeeName(employee.getFullName());
+          });
+          employeeResourceWiseAccessRepository.findById(itm.getResourceId()).ifPresent(rwa -> {
+            employeeRepository.findById(rwa.getEmployeeId()).ifPresent(employee -> {
+              employeeResourceWiseAccessProjection.setResourceName(employee.getFullName());
             });
-            employeeResourceWiseAccessRepository.findById(itm.getResourceId()).ifPresent(rwa -> {
-              employeeRepository.findById(rwa.getEmployeeId()).ifPresent(employee -> {
-                employeeResourceWiseAccessProjection.setResourceName(employee.getFullName());
-              });
-            });
-            return employeeResourceWiseAccessProjection;
-          }).collect(Collectors.toList());
+          });
+          return employeeResourceWiseAccessProjection;
+        }).collect(Collectors.toList());
     }
 
     return new PageImpl<>(projectionList, pageable, query.fetchCount());
@@ -319,7 +343,7 @@ public class EmployeeResourceWiseAccessService {
     }
 
     EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
-        .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
+      .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
     employeeResourceWiseAccess.setEnabled(employeeResourceWiseAccessDto.getEnabled());
     employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
 
@@ -330,7 +354,7 @@ public class EmployeeResourceWiseAccessService {
   public EmployeeResourceWiseAccessDto storeAccessUpdate(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
 
     EmployeeResourceWiseAccess employeeResourceWiseAccess = entityValidationService
-        .validateEmployeeResourceWiseAccess(employeeResourceWiseAccessDto.getId());
+      .validateEmployeeResourceWiseAccess(employeeResourceWiseAccessDto.getId());
 
     BeanUtils.copyProperties(employeeResourceWiseAccessDto, employeeResourceWiseAccess);
 
@@ -342,26 +366,26 @@ public class EmployeeResourceWiseAccessService {
   }
 
   public EmployeeResourceWiseAccessDto authorityTransferSave(EmployeeResourceWiseAccessDto
-                                                                 employeeResourceWiseAccessDto) {
+                                                               employeeResourceWiseAccessDto) {
 
     if (isDuplicateAuthorityTransferExists(employeeResourceWiseAccessDto)) {
       throw new UserInformException(String
-          .format("Duplicate authority transfer exists for employeeId: [%s], resourceenumkey: [%s], resourceId: [%s], resourceWiseAccessEnumKey: [%s]",
-              employeeResourceWiseAccessDto.getEmployeeId(),
-              employeeResourceWiseAccessDto.getResourceEnumKey(),
-              employeeResourceWiseAccessDto.getResourceId(),
-              employeeResourceWiseAccessDto.getResourceWiseAccessEnumKey()));
+        .format("Duplicate authority transfer exists for employeeId: [%s], resourceenumkey: [%s], resourceId: [%s], resourceWiseAccessEnumKey: [%s]",
+          employeeResourceWiseAccessDto.getEmployeeId(),
+          employeeResourceWiseAccessDto.getResourceEnumKey(),
+          employeeResourceWiseAccessDto.getResourceId(),
+          employeeResourceWiseAccessDto.getResourceWiseAccessEnumKey()));
     }
 
     EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
-        .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
+      .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
     employeeResourceWiseAccessRepository.findById(employeeResourceWiseAccessDto.getResourceId())
-        .ifPresent(itm -> {
-          employeeResourceWiseAccess.setResourceEnumKey(ResourceEnum.EMPLOYEE);
-          employeeResourceWiseAccess.setResourceEnumValue(ResourceEnum.EMPLOYEE.getValue());
-          employeeResourceWiseAccess.setResourceWiseAccessEnumKey(itm.getResourceWiseAccessEnumKey());
-          employeeResourceWiseAccess.setResourceWiseAccessEnumValue(itm.getResourceWiseAccessEnumValue());
-        });
+      .ifPresent(itm -> {
+        employeeResourceWiseAccess.setResourceEnumKey(ResourceEnum.EMPLOYEE);
+        employeeResourceWiseAccess.setResourceEnumValue(ResourceEnum.EMPLOYEE.getValue());
+        employeeResourceWiseAccess.setResourceWiseAccessEnumKey(itm.getResourceWiseAccessEnumKey());
+        employeeResourceWiseAccess.setResourceWiseAccessEnumValue(itm.getResourceWiseAccessEnumValue());
+      });
     employeeResourceWiseAccess.setEnabled(employeeResourceWiseAccessDto.getEnabled());
     employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
 
@@ -371,16 +395,16 @@ public class EmployeeResourceWiseAccessService {
   public EmployeeResourceWiseAccessDto authorityTransferUpdate(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
 
     EmployeeResourceWiseAccess employeeResourceWiseAccess = entityValidationService
-        .validateEmployeeResourceWiseAccess(employeeResourceWiseAccessDto.getId());
+      .validateEmployeeResourceWiseAccess(employeeResourceWiseAccessDto.getId());
     BeanUtils.copyProperties(employeeResourceWiseAccessDto, employeeResourceWiseAccess);
 
     employeeResourceWiseAccessRepository.findById(employeeResourceWiseAccessDto.getResourceId())
-        .ifPresent(itm -> {
-          employeeResourceWiseAccess.setResourceEnumKey(ResourceEnum.EMPLOYEE);
-          employeeResourceWiseAccess.setResourceEnumValue(ResourceEnum.EMPLOYEE.getValue());
-          employeeResourceWiseAccess.setResourceWiseAccessEnumKey(itm.getResourceWiseAccessEnumKey());
-          employeeResourceWiseAccess.setResourceWiseAccessEnumValue(itm.getResourceWiseAccessEnumValue());
-        });
+      .ifPresent(itm -> {
+        employeeResourceWiseAccess.setResourceEnumKey(ResourceEnum.EMPLOYEE);
+        employeeResourceWiseAccess.setResourceEnumValue(ResourceEnum.EMPLOYEE.getValue());
+        employeeResourceWiseAccess.setResourceWiseAccessEnumKey(itm.getResourceWiseAccessEnumKey());
+        employeeResourceWiseAccess.setResourceWiseAccessEnumValue(itm.getResourceWiseAccessEnumValue());
+      });
 
     employeeResourceWiseAccess.setEnabled(employeeResourceWiseAccessDto.getEnabled());
     employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
@@ -395,12 +419,12 @@ public class EmployeeResourceWiseAccessService {
     var employeeResourceWiseAccessDto = new EmployeeResourceWiseAccessDto();
 
     EmployeeResourceWiseAccess employeeResourceWiseAccess = entityValidationService
-        .validateEmployeeResourceWiseAccess(id);
+      .validateEmployeeResourceWiseAccess(id);
     BeanUtils.copyProperties(employeeResourceWiseAccess, employeeResourceWiseAccessDto);
     Employee employee = entityValidationService.validateEmployee(employeeResourceWiseAccess.getEmployeeId());
     employeeResourceWiseAccessDto.setEmployeeName(employee.getFullName());
     employeeResourceWiseAccessDto.setResourceName(this
-        .getResourceName(employeeResourceWiseAccessDto).getResourceName());
+      .getResourceName(employeeResourceWiseAccessDto).getResourceName());
 
     return employeeResourceWiseAccessDto;
 
@@ -436,16 +460,16 @@ public class EmployeeResourceWiseAccessService {
       }
       case STORE: {
         StoreDto storeDto = pharmacySupport.search(StoreSearchDto.builder().id(employeeResourceWiseAccessDto.getResourceId()).build()).stream()
-            .findFirst()
-            .orElseThrow(() -> new UserInformException(String
-                .format("Store not found with id [%s]", employeeResourceWiseAccessDto.getResourceId())));
+          .findFirst()
+          .orElseThrow(() -> new UserInformException(String
+            .format("Store not found with id [%s]", employeeResourceWiseAccessDto.getResourceId())));
         employeeResourceWiseAccessDto.setResourceName(storeDto.getStoreName());
         break;
       }
       case DISCOUNT: {
         DiscountAuthorityDto discountAuthorityDto = billingSupport
-            .searchDiscountAuthority(DiscountAuthoritySearchDto.builder().id(employeeResourceWiseAccessDto.getResourceId()).build())
-                .stream().findFirst().orElseThrow();
+          .searchDiscountAuthority(DiscountAuthoritySearchDto.builder().id(employeeResourceWiseAccessDto.getResourceId()).build())
+          .stream().findFirst().orElseThrow();
         employeeResourceWiseAccessDto.setResourceName(discountAuthorityDto.getDiscountAuthorityName());
         break;
       }
@@ -459,7 +483,7 @@ public class EmployeeResourceWiseAccessService {
   public boolean isDuplicateAuthorityTransferExists(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
 
     Predicate predicate = EmployeeResourceWiseAccessPredicateService
-        .duplicateAuthorityTransfer(employeeResourceWiseAccessDto);
+      .duplicateAuthorityTransfer(employeeResourceWiseAccessDto);
 
     return employeeResourceWiseAccessRepository.exists(predicate);
 
