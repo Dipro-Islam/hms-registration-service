@@ -607,11 +607,14 @@ public class PatientRegInfoService {
   }
 
 
-  public byte[] generatePatientIdCardLedger(String patientId) {
-    try {
-      InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card_ledger_bn.jrxml");
-      PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientId);
-      var params = new HashMap<String, Object>();
+  public byte[] generatePatientIdCardLedger(String patientId) throws JRException, IOException {
+
+    InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card_ledger_bn.jrxml");
+    PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientId);
+    var params = new HashMap<String, Object>();
+
+
+    if(Objects.nonNull(patientRegInfo.getProfileImageFileId())){
       byte[] patientImage = fileService.getFile(patientRegInfo.getProfileImageFileId());
       params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO_SM));
       if (patientImage.length != 0) {
@@ -621,29 +624,29 @@ public class PatientRegInfoService {
         System.out.println("patientImage.length == 0");
         params.put("patientImage", ImageIO.read(functionInputStream.apply("/reports/images/avaterImage.jpg")));
       }
-      params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
-      params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
-      params.put("frontImage", reportResourceService.getResource(ReportResourceEnum.FRONT_IMAGE));
-      params.put("backImage", reportResourceService.getResource(ReportResourceEnum.BACK_IMAGE));
-      params.put("bccLogo", reportResourceService.getResource(ReportResourceEnum.BCC_LOGO));
-      params.put("sustLogo", reportResourceService.getResource(ReportResourceEnum.SUST_LOGO));
-      params.put("issueDate", reportResourceService.getIssueDate());
-      var patientRegInfoReportDto = PatientRegInfoReportDto.builder()
-        .patientRegId(patientRegInfo.getPatientRegId())
-        .patientName(patientRegInfo.getPatientName())
-        .bloodGroupName(patientRegInfo.getBloodGroupName())
-        .genderName(patientRegInfo.getGenderName())
-        .dob(patientRegInfo.getDob() != null ? DateUtility.getStringFromDate(patientRegInfo.getDob(), "dd/MM/yyyy") : "")
-        .build();
-      JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
-          .compileReport(reportFile), params,
-        new JRBeanCollectionDataSource(Collections.singleton(patientRegInfoReportDto)));
-
-      return JasperExportManager.exportReportToPdf(jasperPrint);
-    } catch (Exception e) {
-      log.error("Error in printing patient id card {}", e.getMessage());
+    }else{
+      params.put("patientImage", ImageIO.read(functionInputStream.apply("/reports/images/avaterImage.jpg")));
     }
-    return new byte[0];
+
+    params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
+    params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
+    params.put("frontImage", reportResourceService.getResource(ReportResourceEnum.FRONT_IMAGE));
+    params.put("backImage", reportResourceService.getResource(ReportResourceEnum.BACK_IMAGE));
+    params.put("bccLogo", reportResourceService.getResource(ReportResourceEnum.BCC_LOGO));
+    params.put("sustLogo", reportResourceService.getResource(ReportResourceEnum.SUST_LOGO));
+    params.put("issueDate", reportResourceService.getIssueDate());
+    var patientRegInfoReportDto = PatientRegInfoReportDto.builder()
+      .patientRegId(patientRegInfo.getPatientRegId())
+      .patientName(patientRegInfo.getPatientName())
+      .bloodGroupName(patientRegInfo.getBloodGroupName())
+      .genderName(patientRegInfo.getGenderName())
+      .dob(patientRegInfo.getDob() != null ? DateUtility.getStringFromDate(patientRegInfo.getDob(), "dd/MM/yyyy") : "")
+      .build();
+    JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
+        .compileReport(reportFile), params,
+      new JRBeanCollectionDataSource(Collections.singleton(patientRegInfoReportDto)));
+
+    return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
   public List<EnumDto> getRegistrationTypeEnumList() {
