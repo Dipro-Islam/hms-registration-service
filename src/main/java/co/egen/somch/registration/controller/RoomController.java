@@ -1,5 +1,6 @@
 package co.egen.somch.registration.controller;
 
+import co.egen.somch.common.dto.registration_service.DepartmentRoomDto;
 import co.egen.somch.common.dto.registration_service.RoomDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
@@ -64,10 +65,10 @@ public class RoomController {
   }
 
   @PostMapping("/searchWithDepartment")
-  public ResponseEntity<ApiResponse<Page<RoomWithDepartmentDto>>> searchWithDepartment(
+  public ResponseEntity<ApiResponse<Page<DepartmentRoomDto>>> searchWithDepartment(
     @RequestBody RoomSearchDto roomSearchDto) {
     if (Objects.nonNull(roomSearchDto.getPage())) {
-      return responseFactory.getResponse(roomService.getAllRoomWithDepartmentPage(roomSearchDto));
+      return responseFactory.getResponse(roomService.getDepartmentRoomDtoPage(roomSearchDto));
     }
     throw new UserInformException("No page number");
 

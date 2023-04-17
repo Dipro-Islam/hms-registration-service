@@ -32,25 +32,24 @@ public class PatientRegInfoController {
 
   @PostMapping()
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> savePatientRegInfoByEmployee(
-          @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
-      return responseFactory.saveResponse("patient registration successful",
-        patientRegInfoService.savePatientRegInfoByEmployee(patientRegInfoDto));
+    @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
+    return responseFactory.saveResponse("patient registration successful",
+      patientRegInfoService.savePatientRegInfoByEmployee(patientRegInfoDto));
   }
 
   @PutMapping()
   public ResponseEntity<ApiResponse<PatientRegInfoDto>> updateRegistrationByEmployee(
-          @Valid @RequestBody PatientRegInfoDto patientRegInfoDto){
-      return responseFactory.updateResponse("updated successfully",
-        patientRegInfoService.updateRegistrationByEmployee(patientRegInfoDto));
-
+    @Valid @RequestBody PatientRegInfoDto patientRegInfoDto) {
+    return responseFactory.updateResponse("updated successfully",
+      patientRegInfoService.updateRegistrationByEmployee(patientRegInfoDto));
   }
 
   @PutMapping("/privilege-status")
   public ResponseEntity<ApiResponse<PrivilegeStatusRequest>> privilegeStatus(
     @RequestParam String patientId,
     @Valid @RequestBody PrivilegeStatusRequest privilegeStatusRequest) {
-      return responseFactory.updateResponse("updated successfully",
-        patientRegInfoService.privilegeStatus(patientId, privilegeStatusRequest));
+    return responseFactory.updateResponse("updated successfully",
+      patientRegInfoService.privilegeStatus(patientId, privilegeStatusRequest));
   }
 
   @DeleteMapping()
@@ -83,55 +82,55 @@ public class PatientRegInfoController {
   @PostMapping("/search-with-account")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccount(
     @RequestBody PatientRegistrationSearchDto searchDto) {
-      if (Objects.nonNull(searchDto.getPage())) {
-        return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoWithAccount(searchDto));
-      } else {
-        return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountList(searchDto));
-      }
+    if (Objects.nonNull(searchDto.getPage())) {
+      return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoWithAccount(searchDto));
+    } else {
+      return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountList(searchDto));
+    }
   }
 
   @PostMapping("/search-with-account-doc")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccountAndDoc(
     @RequestBody PatientRegistrationSearchDto searchDto) {
-      if (Objects.nonNull(searchDto.getPage())) {
-        return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoWithAccountAndDoc(searchDto));
-      } else {
-        return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountAndDocList(searchDto));
-      }
+    if (Objects.nonNull(searchDto.getPage())) {
+      return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoWithAccountAndDoc(searchDto));
+    } else {
+      return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountAndDocList(searchDto));
+    }
   }
 
   @PostMapping("/search-with-doc")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithDoc(
     @RequestBody PatientRegistrationSearchDto searchDto) {
-      if (Objects.nonNull(searchDto.getPage())) {
-        return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoWithDoc(searchDto));
-      } else {
-        return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithDocList(searchDto));
-      }
+    if (Objects.nonNull(searchDto.getPage())) {
+      return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoWithDoc(searchDto));
+    } else {
+      return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithDocList(searchDto));
+    }
   }
 
   @GetMapping("/registrationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumList() {
-      return responseFactory.getResponse(patientRegInfoService.getRegistrationTypeEnumList());
+    return responseFactory.getResponse(patientRegInfoService.getRegistrationTypeEnumList());
   }
 
   @GetMapping("/patientRelationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientRelationTypeEnumList() {
-      return responseFactory.getResponse(patientRegInfoService.getPatientRelationTypeEnumList());
+    return responseFactory.getResponse(patientRegInfoService.getPatientRelationTypeEnumList());
   }
 
   @GetMapping("/patientTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientTypeEnumList() {
-      return responseFactory.getResponse(patientRegInfoService.getPatientTypeEnumList());
+    return responseFactory.getResponse(patientRegInfoService.getPatientTypeEnumList());
   }
 
   @PostMapping("/emergency-registered-patient-list")
   public ResponseEntity<?> printEmergencyRegisteredPatientList(@RequestBody PatientRegistrationSearchDto searchDto) {
-      String fileName = UUID.randomUUID().toString().concat(".pdf");
-      HttpHeaders headers = new HttpHeaders();
-      headers.setContentType(MediaType.APPLICATION_PDF);
-      headers.setContentDispositionFormData("filename", fileName);
-      return ResponseEntity.status(HttpStatus.OK).headers(headers)
-        .body(patientRegInfoService.printEmergencyRegisteredPatientList(searchDto));
+    String fileName = UUID.randomUUID().toString().concat(".pdf");
+    HttpHeaders headers = new HttpHeaders();
+    headers.setContentType(MediaType.APPLICATION_PDF);
+    headers.setContentDispositionFormData("filename", fileName);
+    return ResponseEntity.status(HttpStatus.OK).headers(headers)
+      .body(patientRegInfoService.printEmergencyRegisteredPatientList(searchDto));
   }
 }

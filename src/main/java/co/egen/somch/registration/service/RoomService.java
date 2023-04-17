@@ -2,6 +2,7 @@ package co.egen.somch.registration.service;
 
 
 import co.egen.somch.common.exception.UserInformException;
+import co.egen.somch.common.utill.TransformUtil;
 import co.egen.somch.registration.controller.request_dto.RoomSearchDto;
 import co.egen.somch.registration.controller.request_dto.RoomWithDepartmentDto;
 import co.egen.somch.common.dto.registration_service.*;
@@ -161,97 +162,34 @@ public class RoomService {
     return new PageImpl<>(resultList);
   }
 
-  public Page<RoomWithDepartmentDto> getAllRoomWithDepartmentPage(RoomSearchDto roomSearchDto) {
-
-    //todo department_room lj dept  lj room apply predicate get result
-    // get first 10 room_id from result
-    // then get those room
+  public Page<DepartmentRoomDto> getDepartmentRoomDtoPage(RoomSearchDto roomSearchDto) {
     Pageable pageable = PageRequest.of(roomSearchDto.getPage(), roomSearchDto.getSize());
     BooleanBuilder bb = RoomPredicateService.getAllRoomWithDepartmentListPredicate(roomSearchDto);
-
     final QRoom qRoom = QRoom.room;
     final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
     final QDepartment qDepartment = QDepartment.department;
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
-
     bb.and(qDepartmentRoom.enabled.eq(true));
 
-    var departmentRoomList = query.from(qDepartmentRoom)
+    var q = query.from(qDepartmentRoom)
       .leftJoin(qDepartmentRoom.department, qDepartment).fetchJoin()
       .leftJoin(qDepartmentRoom.room, qRoom).fetchJoin()
-      .where(bb).fetch();
-
-
-    var roomWithDepartmentDtoList = departmentRoomList.parallelStream()
-      .map(dr -> {
-          var rwd = new RoomWithDepartmentDto();
-          BeanUtils.copyProperties(dr.getRoom(), rwd);
-          return rwd;
-        }
-      )
-      .limit(10)
-      .collect(Collectors.toList());
-
-    return new PageImpl<>(roomWithDepartmentDtoList, pageable, roomWithDepartmentDtoList.size());
-
-
-    /*var roomList = query.from(r)
-      .distinct().setHint(QueryHints.PASS_DISTINCT_THROUGH, false)
-      .leftJoin(r.departmentRoomList, dr).fetchJoin()
-      .leftJoin(dr.department, d).fetchJoin()
-      .where(predicate)
-      .where(dr.enabled.eq(true)
-        .or(dr.enabled.isNull())
-      )
-      .orderBy(r.createdDate.asc())
-      .fetch();
-
-    var resultList = roomList.stream()
-      .map(room -> this.prepareRoomWithDepartmentDto(room))
-      .collect(Collectors.toList());*/
-
-    /*Predicate predicate = RoomPredicateService.roomPredicateSearch(roomSearchDto);
-    Pageable pageable = PageRequest.of(roomSearchDto.getPage(), roomSearchDto.getSize());
-
-    final QRoom qRoom = QRoom.room;
-    final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
-    final QDepartment qDepartment = QDepartment.department;
-    final JPAQuery<Room> queryRoom = new JPAQuery<>(entityManager);
-    final JPAQuery<DepartmentRoom> queryDepartmentRoom = new JPAQuery<>(entityManager);
-
-    var roomList = queryRoom.from(qRoom)
-      .where(predicate)
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
-      .orderBy(qRoom.createdDate.asc())
-      .fetch();
-    var roomIdList = roomList.parallelStream().map(Room::getId).toList();
+      .where(bb);
+    var departmentRoomList = q.fetch();
+    var departmentRoomDroList = departmentRoomList.parallelStream()
+      .map(departmentRoom -> {
+        var departmentRoomDto = TransformUtil.copyProp(departmentRoom, DepartmentRoomDto.class);
+        var roomDto = TransformUtil.copyProp(departmentRoom.getRoom(), RoomDto.class);
+        var departmentDto = TransformUtil.copyProp(departmentRoom.getDepartment(), DepartmentDto.class);
+        departmentRoomDto.setRoom(roomDto);
+        departmentRoomDto.setDepartment(departmentDto);
+        return departmentRoomDto;
+      })
+      .collect(Collectors.toList());
+    return new PageImpl<>(departmentRoomDroList, pageable, q.fetchCount());
 
-    BooleanBuilder bb = new BooleanBuilder();
-    bb.and(qDepartmentRoom.roomId.in(roomIdList));
-    bb.and(qDepartmentRoom.enabled.eq(true));
-    if (CollectionUtils.isNotEmpty(roomSearchDto.getDepartmentIdList())) {
-      bb.and(qDepartmentRoom.departmentId.in(roomSearchDto.getDepartmentIdList()));
-    }
-    var departmentRoomList = queryDepartmentRoom.from(qDepartmentRoom)
-      .leftJoin(qDepartmentRoom.department, qDepartment).fetchJoin()
-      .where(bb)
-      .fetch();
-
-    var roomWithDepartmentList = roomList.parallelStream()
-      .map(room -> {
-        var departmentRoomListTemp = departmentRoomList.parallelStream()
-          .filter(departmentRoom -> Objects.equals(departmentRoom.getRoomId(), room.getId())).toList();
-        room.setDepartmentRoomList(departmentRoomListTemp);
-        return room;
-      }).toList();
-
-    var roomWithDepartmentDtoList = roomWithDepartmentList.parallelStream()
-      .map(this::prepareRoomWithDepartmentDto)
-      .toList();
-
-
-*/
   }
 
 

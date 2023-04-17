@@ -75,6 +75,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/pharmacy/stock/item-stock-approve', 'post', '/api/v1/pharmacy/stock/item-stock-approve', 'Pharmacy'),
 ('post_/api/v1/pharmacy/stock/store-item-stock', 'post', '/api/v1/pharmacy/stock/store-item-stock', 'Pharmacy'),
 ('post_/api/v1/pharmacy/stock/search-stock', 'post', '/api/v1/pharmacy/stock/search-stock', 'Pharmacy'),
+('post_/api/v1/pharmacy/stock/reorder-expire-check', 'post', '/api/v1/pharmacy/stock/reorder-expire-check', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/medicine-delivery/save/with-medicine-delivery-dto', 'post', '/api/v1/pharmacy/medicine-delivery/save/with-medicine-delivery-dto', 'Pharmacy'),
 ('post_/api/v1/pharmacy/medicine-delivery/update/with-medicine-delivery-dto', 'post', '/api/v1/pharmacy/medicine-delivery/update/with-medicine-delivery-dto', 'Pharmacy'),
