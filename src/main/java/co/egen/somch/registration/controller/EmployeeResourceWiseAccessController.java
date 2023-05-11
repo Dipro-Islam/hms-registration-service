@@ -3,6 +3,7 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.BadRequestHandler;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.EmployeeListByResourceListSearchDto;
@@ -44,7 +45,7 @@ public class EmployeeResourceWiseAccessController extends BadRequestHandler {
         return responseFactory.saveResponse("Save Successfully");
       }
     } else {
-      return responseFactory.errorResponse("Duplicate cannot be saved");
+      throw new UserInformException("Duplicate cannot be saved");
     }
   }
 

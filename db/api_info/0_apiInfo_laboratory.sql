@@ -1,4 +1,6 @@
 INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
+('post_/api/v1/lis/lookup-detail/byEnumKeyList', 'post', '/api/v1/lis/lookup-detail/byEnumKeyList', 'Laboratory'),
+
 ('post_/api/v1/lis/analyzer-attribute-aligning', 'post', '/api/v1/lis/analyzer-attribute-aligning', 'Laboratory'),
 ('put_/api/v1/lis/analyzer-attribute-aligning', 'put', '/api/v1/lis/analyzer-attribute-aligning', 'Laboratory'),
 ('delete_/api/v1/lis/analyzer-attribute-aligning', 'delete', '/api/v1/lis/analyzer-attribute-aligning', 'Laboratory'),
@@ -78,7 +80,6 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/lis/patient-test-result-detail/update-report-status', 'post', '/api/v1/lis/patient-test-result-detail/update-report-status', 'Laboratory'),
 ('post_/api/v1/lis/patient-test-result-detail/save-entry', 'post', '/api/v1/lis/patient-test-result-detail/save-entry', 'Laboratory'),
 ('post_/api/v1/lis/patient-test-result-detail/update-report-status-patient-test-detail-id', 'post', '/api/v1/lis/patient-test-result-detail/update-report-status-patient-test-detail-id', 'Laboratory'),
-
 
 ('put_/api/v1/lis/patient-test/cancel-patient-test-details', 'put', '/api/v1/lis/patient-test/cancel-patient-test-details', 'Laboratory'),
 
