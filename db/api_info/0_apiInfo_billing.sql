@@ -61,6 +61,9 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/billing/invoice-report/hospital-collection-summary', 'post', '/api/v1/billing/invoice-report/hospital-collection-summary', 'Billing'),
 ('post_/api/v1/billing/invoice-report/hospital-collection-detail', 'post', '/api/v1/billing/invoice-report/hospital-collection-detail', 'Billing'),
 ('post_/api/v1/billing/invoice-report/refund-detail', 'post', '/api/v1/billing/invoice-report/refund-detail', 'Billing'),
+('post_/api/v1/billing/invoice-report/investigation-list-with-price', 'post', '/api/v1/billing/invoice-report/investigation-list-with-price', 'Billing'),
+('post_/api/v1/billing/invoice-report/department-wise-collection-report-summary', 'post', '/api/v1/billing/invoice-report/department-wise-collection-report-summary', 'Billing'),
+('post_/api/v1/billing/invoice-report/department-wise-collection-report-detail', 'post', '/api/v1/billing/invoice-report/department-wise-collection-report-detail', 'Billing'),
 
 ('post_/api/v1/billing/laboratory-support/billing/test-item/by-name', 'post', '/api/v1/billing/laboratory-support/billing/test-item/by-name', 'Billing'),
 ('post_/api/v1/billing/laboratory-support/billing/test-item/by-id-list', 'post', '/api/v1/billing/laboratory-support/billing/test-item/by-id-list', 'Billing'),
