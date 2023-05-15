@@ -17,6 +17,9 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/opd/appointment-report/generate-ticket-collection-summary-report', 'post', '/api/v1/opd/appointment-report/generate-ticket-collection-summary-report', 'OPD'),
 ('post_/api/v1/opd/appointment-report/generate-ticket-appointment-summary-report', 'post', '/api/v1/opd/appointment-report/generate-ticket-appointment-summary-report', 'OPD'),
 ('post_/api/v1/opd/appointment-report/generate-ticket-collection-detail-report', 'post', '/api/v1/opd/appointment-report/generate-ticket-collection-detail-report', 'OPD'),
+('post_/api/v1/opd/appointment-report/print-emergency-department-patient-appointment-summary-report', 'post', '/api/v1/opd/appointment-report/print-emergency-department-patient-appointment-summary-report', 'OPD'),
+('post_/api/v1/opd/appointment-report/print-emergency-department-patient-appointment-detail-report', 'post', '/api/v1/opd/appointment-report/print-emergency-department-patient-appointment-detail-report', 'OPD'),
+('post_/api/v1/opd/appointment-report/print-emergency-ticket-collection-detail-report', 'post', '/api/v1/opd/appointment-report/print-emergency-ticket-collection-detail-report', 'OPD'),
 
 ('post_/api/v1/opd/doctor-desk', 'post', '/api/v1/opd/doctor-desk', 'OPD'),
 
@@ -90,6 +93,8 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/opd/prescription-treatment/search', 'post', '/api/v1/opd/prescription-treatment/search', 'OPD'),
 
 ('post_/api/v1/opd/prescription-vital/search', 'post', '/api/v1/opd/prescription-vital/search', 'OPD'),
+
+('post_/api/v1/opd/prescription-report/generate-emergency-prescription-list-report', 'post', '/api/v1/opd/prescription-report/generate-emergency-prescription-list-report', 'OPD'),
 
 ('post_/api/v1/opd/referred-patient/search', 'post', '/api/v1/opd/referred-patient/search', 'OPD'),
 ('post_/api/v1/opd/referred-patient/search/currentEmployee', 'post', '/api/v1/opd/referred-patient/search/currentEmployee', 'OPD'),

@@ -120,6 +120,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('get_/api/v1/registration/patient-reg-info/download-id-card', 'get', '/api/v1/registration/patient-reg-info/download-id-card', 'Registration'),
 ('get_/api/v1/registration/patient-reg-info/download-id-card-laser', 'get', '/api/v1/registration/patient-reg-info/download-id-card-laser', 'Registration'),
 ('put_/api/v1/registration/patient-reg-info/update-patient-reg-info-account', 'put', '/api/v1/registration/patient-reg-info/update-patient-reg-info-account', 'Registration'),
+('post_/api/v1/registration/patient-reg-info/emergency-registered-patient-list', 'post', '/api/v1/registration/patient-reg-info/emergency-registered-patient-list', 'Registration'),
 
 ('post_/api/v1/registration/role-api-info/save/list', 'post', '/api/v1/registration/role-api-info/save/list', 'Registration'),
 ('post_/api/v1/registration/role-api-info', 'post', '/api/v1/registration/role-api-info', 'Registration'),
