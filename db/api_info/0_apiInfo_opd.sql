@@ -110,7 +110,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/opd/ticket/patient/search', 'post', '/api/v1/opd/ticket/patient/search', 'OPD'),
 ('post_/api/v1/opd/ticket/download-registration-ticket', 'post', '/api/v1/opd/ticket/download-registration-ticket', 'OPD'),
 ('post_/api/v1/opd/ticket/generate-emergency-ticket-collection-summary-report', 'post', '/api/v1/opd/appointment/generate-emergency-ticket-collection-summary-report', 'OPD'),
-('post_/api/v1/opd/ticket/download-emergency-registration-ticket', 'post', '/api/v1/opd/appointment/download-emergency-registration-ticket', 'OPD'),
+('post_/api/v1/opd/ticket/download-emergency-registration-ticket', 'post', '/api/v1/opd/ticket/download-emergency-registration-ticket', 'OPD'),
 ('put_/api/v1/opd/ticket/on-retry/by-patient', 'put', '/api/v1/opd/ticket/on-retry/by-patient', 'OPD'),
 
 ('post_/api/v1/opd/ehr/search', 'post', '/api/v1/opd/ehr/search', 'OPD'),
