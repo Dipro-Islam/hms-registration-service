@@ -1,5 +1,6 @@
 package co.egen.somch.registration.service.predicate;
 
+import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.QPatientRegInfo;
 import co.egen.somch.registration.service.enums.PatientCategoryEnum;
@@ -66,6 +67,18 @@ public class PatientRegInfoPredicateService {
         }
         if(Optional.ofNullable(searchDto.getIsJhonDoe()).isPresent()) {
             builder.and(qPatientRegInfo.isJhonDoe.eq(searchDto.getIsJhonDoe()));
+        }
+        if(StringUtils.isNotEmpty(searchDto.getPatientRegistrationStatus())
+            && searchDto.getPatientRegistrationStatus().equalsIgnoreCase("pending")) {
+            builder.and(qPatientRegInfo.privilegedPatientApproved.isNull());
+        }
+        if(StringUtils.isNotEmpty(searchDto.getPatientRegistrationStatus())
+            && searchDto.getPatientRegistrationStatus().equalsIgnoreCase("approved")) {
+            builder.and(qPatientRegInfo.privilegedPatientApproved.eq(Boolean.TRUE));
+        }
+        if(StringUtils.isNotEmpty(searchDto.getPatientRegistrationStatus())
+            && searchDto.getPatientRegistrationStatus().equalsIgnoreCase("rejected")) {
+            builder.and(qPatientRegInfo.privilegedPatientApproved.eq(Boolean.FALSE));
         }
 
         //builder.and(qPatientRegInfo.enabled.eq(true));
