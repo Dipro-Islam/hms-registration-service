@@ -37,6 +37,7 @@ public class PatientRegistrationSearchDto {
   private List<PatientTypeEnum> patientTypeEnumKeyList;
 
   private List<PatientTypeEnum> privilegePatientTypeList;
+  private String patientRegistrationStatus;
 
   private Integer page;
   private Integer size = 10;
