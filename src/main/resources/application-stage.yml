@@ -3,9 +3,9 @@ profilename: stage
 eureka:
   client:
     serviceUrl:
-      defaultZone: http://192.168.10.119:9011/eureka
+      defaultZone: http://192.168.100.10:9011/eureka
   instance:
-    hostname: 192.168.10.119
+    hostname: 192.168.100.10
     instance-id: ${spring.application.name}:${server.port}
     preferIpAddress: false
 
@@ -13,7 +13,7 @@ security:
   oauth2:
     resource:
       jwk:
-        key-set-uri: http://192.168.10.119:9009/api/v1/authentication/oauth2/jwk
+        key-set-uri: http://192.168.100.10:9009/api/v1/authentication/oauth2/jwk
 
 spring:
   datasource:
@@ -23,13 +23,13 @@ spring:
       maximum-pool-size: 100
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://192.168.10.119:5432/somch_registration_stage
+    url: jdbc:postgresql://192.168.100.10:5432/somch_registration_stage
     name: somch_registration_stage
     username: somch_stage_user
     password: somch_stage_user
   cloud:
     config:
-      uri: http://192.168.10.119:9014
+      uri: http://192.168.100.10:9014
   jpa:
     hibernate:
       naming:
