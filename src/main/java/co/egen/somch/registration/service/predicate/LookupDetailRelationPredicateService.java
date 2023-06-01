@@ -6,6 +6,7 @@ import co.egen.somch.registration.controller.request_dto.LookupDetailRelationSea
 import co.egen.somch.registration.entity.QLookupDetailRelation;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
 
 import java.util.List;
@@ -45,7 +46,21 @@ public class LookupDetailRelationPredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getLookupDetailName2List())) {
       builder.and(qLookupDetailRelation.lookupDetailName2.in(searchDto.getLookupDetailName2List()));
     }
-    builder.and(qLookupDetailRelation.enabled.eq(Boolean.TRUE));
-    return builder;
+
+    if(StringUtils.isNotEmpty(searchDto.getSearchTerm())) {
+      var searchTerm = searchDto.getSearchTerm().trim();
+      BooleanBuilder orBuilder = new BooleanBuilder();
+      orBuilder.or(qLookupDetailRelation.lookupEnumRelationEnumKey.stringValue().containsIgnoreCase(searchTerm));
+      orBuilder.or(qLookupDetailRelation.moduleEnumKey1.stringValue().containsIgnoreCase(searchTerm));
+      orBuilder.or(qLookupDetailRelation.lookupEnumValue1.containsIgnoreCase(searchTerm));
+      orBuilder.or(qLookupDetailRelation.lookupDetailId1.containsIgnoreCase(searchTerm));
+      orBuilder.or(qLookupDetailRelation.lookupDetailName1.containsIgnoreCase(searchTerm));
+      orBuilder.or(qLookupDetailRelation.moduleEnumKey2.stringValue().containsIgnoreCase(searchTerm));
+      orBuilder.or(qLookupDetailRelation.lookupEnumValue2.containsIgnoreCase(searchTerm));
+      orBuilder.or(qLookupDetailRelation.lookupDetailId2.containsIgnoreCase(searchTerm));
+      orBuilder.or(qLookupDetailRelation.lookupDetailName2.containsIgnoreCase(searchTerm));
+      builder.and(orBuilder);
+    }
+    return builder.and(qLookupDetailRelation.enabled.eq(Boolean.TRUE));
   }
 }
