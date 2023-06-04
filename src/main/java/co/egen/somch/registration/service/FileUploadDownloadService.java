@@ -24,7 +24,6 @@ public class FileUploadDownloadService {
   private final PatientRegInfoRepository patientRegInfoRepository;
   private final FileService fileService;
 
-
   public ResponseEntity<ApiResponse<FileInfoDto>> upload(MultipartFile file, String fileCategory) {
     if (Objects.equals(fileCategory, FileCategoryEnum.PatientPrescriptionRelatedFile.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.PatientPrescriptionRelatedFile.toString());
@@ -35,12 +34,14 @@ public class FileUploadDownloadService {
     else if (Objects.equals(fileCategory, FileCategoryEnum.EmployeeProfilePicture.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.EmployeeProfilePicture.toString());
     }
+    else if (Objects.equals(fileCategory, FileCategoryEnum.PatientPoliceCaseFile.toString())) {
+      return fileService.fileUpload(file, FileCategoryEnum.PatientPoliceCaseFile.toString());
+    }
     throw new UserInformException("File category is unknown");
   }
 
   public byte[] download(String fileId) {
     return fileService.getFile(fileId);
   }
-
 
 }

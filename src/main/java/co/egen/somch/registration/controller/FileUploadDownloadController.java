@@ -27,45 +27,40 @@ public class FileUploadDownloadController extends BadRequestHandler {
   public ResponseEntity<ApiResponse<FileInfoDto>> prescriptionFileUpload(
     @RequestPart(value = "file") MultipartFile file
   ) {
-    try {
       ResponseEntity<ApiResponse<FileInfoDto>> t = fileUploadDownloadService.upload(file, FileCategoryEnum.PatientPrescriptionRelatedFile.toString());
       t.getBody().getData().setFileRootPath(null);
       t.getBody().getData().setFileRelativePath(null);
       return t;
-    } catch (Exception e) {
-      log.error("Error in patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
   }
 
   @PostMapping("/employee-signature-upload")
   public ResponseEntity<ApiResponse<FileInfoDto>> employeeSignatureUpload(
     @RequestPart(value = "file") MultipartFile file
   ) {
-    try {
       ResponseEntity<ApiResponse<FileInfoDto>> t = fileUploadDownloadService.upload(file, FileCategoryEnum.EmployeeSignature.toString());
       t.getBody().getData().setFileRootPath(null);
       t.getBody().getData().setFileRelativePath(null);
       return t;
-    } catch (Exception e) {
-      log.error("Error in patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
   }
 
   @PostMapping("/invoice-refund-document-upload")
   public ResponseEntity<ApiResponse<FileInfoDto>> invoiceRefundDocumentUpload(
     @RequestPart(value = "file") MultipartFile file
   ) {
-    try {
       ResponseEntity<ApiResponse<FileInfoDto>> t = fileUploadDownloadService.upload(file, FileCategoryEnum.BILLING_CANCEL_REFUND_ITEM_FILE.toString());
       t.getBody().getData().setFileRootPath(null);
       t.getBody().getData().setFileRelativePath(null);
       return t;
-    } catch (Exception e) {
-      log.error("Error in patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
+  }
+
+  @PostMapping("/patient-police-case-file-upload")
+  public ResponseEntity<ApiResponse<FileInfoDto>> patientPoliceCaseFileUpload(
+    @RequestPart(value = "file") MultipartFile file
+  ) {
+      ResponseEntity<ApiResponse<FileInfoDto>> t = fileUploadDownloadService.upload(file, FileCategoryEnum.PatientPoliceCaseFile.toString());
+      t.getBody().getData().setFileRootPath(null);
+      t.getBody().getData().setFileRelativePath(null);
+      return t;
   }
 
   @GetMapping(value = "/download", produces = "application/octet-stream")
