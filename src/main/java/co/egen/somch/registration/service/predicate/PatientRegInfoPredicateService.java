@@ -80,6 +80,9 @@ public class PatientRegInfoPredicateService {
             && searchDto.getPatientRegistrationStatus().equalsIgnoreCase("rejected")) {
             builder.and(qPatientRegInfo.privilegedPatientApproved.eq(Boolean.FALSE));
         }
+        if(StringUtils.isNotEmpty(searchDto.getPatientRegistrationStatus())) {
+            builder.and(qPatientRegInfo.patientTypeEnumKey.ne(PatientTypeEnum.GENERAL));
+        }
 
         //builder.and(qPatientRegInfo.enabled.eq(true));
 
