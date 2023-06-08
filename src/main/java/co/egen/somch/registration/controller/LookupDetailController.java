@@ -58,7 +58,7 @@ public class LookupDetailController extends BadRequestHandler {
     return responseFactory.getResponse(
       lookupDetailService.getAllLookupDetailPageByEnumKeyList(lookupDetailSearchDto));
   }
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<LookupDetailDto>>> searchLookupDetailPage(
     @RequestBody LookupDetailSearchDto lookupDetailSearchDto) {

@@ -53,7 +53,7 @@ public class DepartmentController {
     departmentService.disableDepartment(id);
     return responseFactory.deleteResponse();
   }
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<DepartmentDto>>> searchDepartment(
     @RequestBody DepartmentSearchDto departmentSearchDto) {
@@ -63,7 +63,7 @@ public class DepartmentController {
       return responseFactory.getResponse(departmentService.getAllDepartmentPage(departmentSearchDto));
     }
   }
-
+  // ###use_pagination
   @PostMapping("/patient/search")
   public ResponseEntity<ApiResponse<Page<DepartmentDto>>> searchDepartmentForPatient(
     @RequestBody DepartmentSearchDto departmentSearchDto) {

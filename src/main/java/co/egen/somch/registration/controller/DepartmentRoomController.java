@@ -33,7 +33,7 @@ public class DepartmentRoomController {
 
     return responseFactory.saveResponse("Department room save success", savedDepartmentRoomDto);
   }
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<DepartmentRoomProjection>>> getAllDepartmentRoom(
     @RequestBody DepartmentRoomSearchDto departmentRoomSearchDto) {

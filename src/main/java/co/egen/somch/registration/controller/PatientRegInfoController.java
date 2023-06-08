@@ -68,7 +68,7 @@ public class PatientRegInfoController {
     @RequestBody PatientRegistrationSearchDto searchDto) {
     return responseFactory.getResponse(patientRegInfoService.getOnePatientRegInfo(searchDto));
   }
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistration(
     @RequestBody PatientRegistrationSearchDto searchDto) {
@@ -78,7 +78,7 @@ public class PatientRegInfoController {
       return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoList(searchDto));
     }
   }
-
+  // ###use_pagination
   @PostMapping("/search-with-account")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccount(
     @RequestBody PatientRegistrationSearchDto searchDto) {
@@ -88,7 +88,7 @@ public class PatientRegInfoController {
       return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountList(searchDto));
     }
   }
-
+  // ###use_pagination
   @PostMapping("/search-with-account-doc")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccountAndDoc(
     @RequestBody PatientRegistrationSearchDto searchDto) {
@@ -98,7 +98,7 @@ public class PatientRegInfoController {
       return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountAndDocList(searchDto));
     }
   }
-
+  // ###use_pagination
   @PostMapping("/search-with-doc")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithDoc(
     @RequestBody PatientRegistrationSearchDto searchDto) {

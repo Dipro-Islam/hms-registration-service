@@ -53,7 +53,7 @@ public class RoomController {
     return responseFactory.getResponse(roomService.getRoomById(id));
 
   }
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<RoomDto>>> getAllRoom(@RequestBody RoomSearchDto roomSearchDto) {
     if (Objects.nonNull(roomSearchDto.getPage())) {
