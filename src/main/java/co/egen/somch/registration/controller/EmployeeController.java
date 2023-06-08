@@ -65,6 +65,7 @@ public class EmployeeController extends BadRequestHandler {
     }
   }
 
+  // ###use_pagination
   @GetMapping("/employeeTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getEmployeeTypeEnumList() {
     return responseFactory.getResponse(employeeService.getEmployeeTypeEnumList());

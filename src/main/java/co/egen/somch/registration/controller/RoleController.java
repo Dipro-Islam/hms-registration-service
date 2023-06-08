@@ -50,7 +50,7 @@ public class RoleController {
     @RequestBody RoleSearchDto roleSearchDto) {
       return responseFactory.getResponse(roleService.searchRole(roleSearchDto));
   }
-
+    // ###use_pagination
   @PostMapping("/current-employee-role")
   public ResponseEntity<ApiResponse<List<RoleDto>>> currentEmployeeRole(
     @RequestBody RoleSearchDto roleSearchDto) {

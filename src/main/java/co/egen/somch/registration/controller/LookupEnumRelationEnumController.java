@@ -22,7 +22,7 @@ public class LookupEnumRelationEnumController {
 
   private final LookupEnumRelationEnumService lookupEnumRelationEnumService;
   private final ApiResponseEntityFactory responseFactory;
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<List<LookupEnumRelationEnumDto>>> search() {
     try {

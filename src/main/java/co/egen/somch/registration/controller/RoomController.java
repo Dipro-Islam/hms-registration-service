@@ -73,7 +73,7 @@ public class RoomController {
     throw new UserInformException("No page number");
 
   }
-
+  // ###use_pagination
   @GetMapping("/department")
   public ResponseEntity<ApiResponse<List<RoomDto>>> getRoomListByDepartmentId(@RequestParam String departmentId) {
     return responseFactory.getResponse(roomService.getAllRoomByDepartmentId(departmentId));

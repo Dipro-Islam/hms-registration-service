@@ -108,17 +108,17 @@ public class PatientRegInfoController {
       return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithDocList(searchDto));
     }
   }
-
+  // ###use_pagination
   @GetMapping("/registrationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumList() {
     return responseFactory.getResponse(patientRegInfoService.getRegistrationTypeEnumList());
   }
-
+  // ###use_pagination
   @GetMapping("/patientRelationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientRelationTypeEnumList() {
     return responseFactory.getResponse(patientRegInfoService.getPatientRelationTypeEnumList());
   }
-
+  // ###use_pagination
   @GetMapping("/patientTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientTypeEnumList() {
     return responseFactory.getResponse(patientRegInfoService.getPatientTypeEnumList());

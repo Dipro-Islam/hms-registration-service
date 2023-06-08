@@ -41,6 +41,7 @@ public class BranchController {
     return responseFactory.deleteResponse();
   }
 
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<BranchDto>>> searchBranch(@RequestBody BranchSearchDto searchDto) {
     if (Objects.nonNull(searchDto.getPage())) {

@@ -92,7 +92,7 @@ public class EmployeeResourceWiseAccessController extends BadRequestHandler {
     return responseFactory.getResponse(
       employeeResourceWiseAccessServiceForBranch.employeeListByBranchList(branchList));
   }
-
+  // ###use_pagination
   @PostMapping("/departmentListByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> departmentListByCurrentEmployee(
     @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
@@ -107,13 +107,14 @@ public class EmployeeResourceWiseAccessController extends BadRequestHandler {
       employeeResourceWiseAccessServiceForDepartment.employeeListByDepartmentList(employeeListByResourceListSearchDto));
   }
 
+  // ###use_pagination
   @PostMapping("/roomListByCurrentEmployeeAndDepartment")
   public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployeeAndDepartment(
     @RequestBody RoomAccessSearchDto roomAccessSearchDto) {
       return responseFactory.getResponse(
         employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployeeAndDepartment(roomAccessSearchDto));
   }
-
+  // ###use_pagination
   @PostMapping("/roomListByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployee(
     @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
@@ -127,7 +128,7 @@ public class EmployeeResourceWiseAccessController extends BadRequestHandler {
       return responseFactory.getResponse(
         employeeResourceWiseAccessServiceForRoom.getEmployeeWiseRoom(employeeResourceWiseAccessSearchDto));
   }
-
+  // ###use_pagination
   @PostMapping("/employeeListByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<EmployeeWiseEmployeeProjection>>> employeeListByCurrentEmployee(
     @RequestBody EmployeeListByResourceListSearchDto employeeListByResourceListSearchDto) {
@@ -141,7 +142,7 @@ public class EmployeeResourceWiseAccessController extends BadRequestHandler {
       return responseFactory.getResponse(
         employeeResourceWiseAccessServiceForEmployee.employeeListByEmployeeList(employeeResourceWiseAccessSearchDto));
   }
-
+  // ###use_pagination
   @PostMapping("/storeListByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<EmployeeStoreProjection>>> storeListByCurrentEmployee(
     @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
