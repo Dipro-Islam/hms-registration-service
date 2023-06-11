@@ -92,6 +92,16 @@ public class FileUploadDownloadController extends BadRequestHandler {
     return t;
   }
 
+  @PostMapping("/patient-death-registration-nid-file-upload")
+  public ResponseEntity<ApiResponse<FileInfoDto>> patientDeathRegistrationNidFileUpload(
+    @RequestPart(value = "file") MultipartFile file
+  ) {
+    ResponseEntity<ApiResponse<FileInfoDto>> t = fileUploadDownloadService.upload(file, FileCategoryEnum.PatientDeathRegistrationNidFile.toString());
+    t.getBody().getData().setFileRootPath(null);
+    t.getBody().getData().setFileRelativePath(null);
+    return t;
+  }
+
   @GetMapping(value = "/employee-profile-image-download", produces = "application/octet-stream")
   public ResponseEntity<?> employeeProfileImageDownload(@RequestParam("fileId") String fileId) {
     final HttpHeaders headers = new HttpHeaders();
