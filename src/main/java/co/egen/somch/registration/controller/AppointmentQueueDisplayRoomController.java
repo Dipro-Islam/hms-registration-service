@@ -33,6 +33,7 @@ public class AppointmentQueueDisplayRoomController {
       appointmentQueueDisplayRoomService.saveAppointmentQueueDisplayRoom(appointmentQueueDisplayRoomRequestDto));
   }
 
+  // ###use_pagination
   @PostMapping("/getQueueDisplayWithDepartment")
   public ResponseEntity<ApiResponse<List<AppointmentQueueDisplayRoomProjection>>> getQueueDisplayWithDepartment(
     @RequestBody AppointmentQueueDisplayRoomRequestSearchDto searchDto) {

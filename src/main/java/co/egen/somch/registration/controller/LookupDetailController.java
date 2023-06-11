@@ -44,21 +44,21 @@ public class LookupDetailController extends BadRequestHandler {
     lookupDetailService.disable(id);
     return responseFactory.deleteResponse();
   }
-
+  // ###use_pagination
   @PostMapping("/byEnumKeyList")
   public ResponseEntity<ApiResponse<List<LookupDetailByLookupEnumResponse<LookupDetailDto>>>>
   searchLookupDetailByEnumKeyList(@RequestBody LookupDetailSearchDto lookupDetailSearchDto) {
     return responseFactory.getResponse(
       lookupDetailService.getAllLookupDetailPageByEnumKeyList(lookupDetailSearchDto));
   }
-
+  // ###use_pagination
   @PostMapping("/patient/byEnumKeyList")
   public ResponseEntity<ApiResponse<List<LookupDetailByLookupEnumResponse<LookupDetailDto>>>>
   searchLookupDetailByEnumKeyListForPatient(@RequestBody LookupDetailSearchDto lookupDetailSearchDto) {
     return responseFactory.getResponse(
       lookupDetailService.getAllLookupDetailPageByEnumKeyList(lookupDetailSearchDto));
   }
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<LookupDetailDto>>> searchLookupDetailPage(
     @RequestBody LookupDetailSearchDto lookupDetailSearchDto) {

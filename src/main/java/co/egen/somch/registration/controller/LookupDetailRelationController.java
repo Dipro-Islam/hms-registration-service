@@ -42,7 +42,7 @@ public class LookupDetailRelationController extends BadRequestHandler {
       lookupDetailRelationService.disable(id);
       return responseFactory.deleteResponse();
   }
-
+    // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<LookupDetailRelationDto>>> search(
     @RequestBody LookupDetailRelationSearchDto lookupDetailRelationSearchDto) {

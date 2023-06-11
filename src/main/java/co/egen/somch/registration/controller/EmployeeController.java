@@ -54,7 +54,7 @@ public class EmployeeController extends BadRequestHandler {
   public ResponseEntity<ApiResponse<EmployeeDto>> getById(@RequestParam("id") String id) {
     return responseFactory.getResponse(employeeService.getEmployeeById(id));
   }
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<EmployeeDto>>> getAllEmployee(
     @RequestBody EmployeeSearchDto employeeSearchDto) {
@@ -65,6 +65,7 @@ public class EmployeeController extends BadRequestHandler {
     }
   }
 
+  // ###use_pagination
   @GetMapping("/employeeTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getEmployeeTypeEnumList() {
     return responseFactory.getResponse(employeeService.getEmployeeTypeEnumList());

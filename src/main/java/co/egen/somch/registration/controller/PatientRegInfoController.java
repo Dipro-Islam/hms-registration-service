@@ -68,7 +68,7 @@ public class PatientRegInfoController {
     @RequestBody PatientRegistrationSearchDto searchDto) {
     return responseFactory.getResponse(patientRegInfoService.getOnePatientRegInfo(searchDto));
   }
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistration(
     @RequestBody PatientRegistrationSearchDto searchDto) {
@@ -78,7 +78,7 @@ public class PatientRegInfoController {
       return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoList(searchDto));
     }
   }
-
+  // ###use_pagination
   @PostMapping("/search-with-account")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccount(
     @RequestBody PatientRegistrationSearchDto searchDto) {
@@ -88,7 +88,7 @@ public class PatientRegInfoController {
       return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountList(searchDto));
     }
   }
-
+  // ###use_pagination
   @PostMapping("/search-with-account-doc")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccountAndDoc(
     @RequestBody PatientRegistrationSearchDto searchDto) {
@@ -98,7 +98,7 @@ public class PatientRegInfoController {
       return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountAndDocList(searchDto));
     }
   }
-
+  // ###use_pagination
   @PostMapping("/search-with-doc")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithDoc(
     @RequestBody PatientRegistrationSearchDto searchDto) {
@@ -108,17 +108,17 @@ public class PatientRegInfoController {
       return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithDocList(searchDto));
     }
   }
-
+  // ###use_pagination
   @GetMapping("/registrationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumList() {
     return responseFactory.getResponse(patientRegInfoService.getRegistrationTypeEnumList());
   }
-
+  // ###use_pagination
   @GetMapping("/patientRelationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientRelationTypeEnumList() {
     return responseFactory.getResponse(patientRegInfoService.getPatientRelationTypeEnumList());
   }
-
+  // ###use_pagination
   @GetMapping("/patientTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientTypeEnumList() {
     return responseFactory.getResponse(patientRegInfoService.getPatientTypeEnumList());

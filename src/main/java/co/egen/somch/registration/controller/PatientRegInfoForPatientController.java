@@ -59,7 +59,7 @@ public class PatientRegInfoForPatientController extends BadRequestHandler {
     }
   }
 
-
+  // ###use_pagination
   @GetMapping("/patient/registrationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumListForPatient() {
     try {
@@ -70,7 +70,7 @@ public class PatientRegInfoForPatientController extends BadRequestHandler {
     }
   }
 
-
+  // ###use_pagination
   @GetMapping("/patient/patientRelationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientRelationTypeEnumListForPatient() {
     try {
@@ -80,7 +80,7 @@ public class PatientRegInfoForPatientController extends BadRequestHandler {
       return responseFactory.errorResponse("Error");
     }
   }
-
+  // ###use_pagination
   @GetMapping("/patient/patientTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientTypeEnumListForPatient() {
     try {

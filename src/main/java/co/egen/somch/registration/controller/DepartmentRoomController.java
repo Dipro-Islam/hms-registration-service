@@ -33,7 +33,7 @@ public class DepartmentRoomController {
 
     return responseFactory.saveResponse("Department room save success", savedDepartmentRoomDto);
   }
-
+  // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<DepartmentRoomProjection>>> getAllDepartmentRoom(
     @RequestBody DepartmentRoomSearchDto departmentRoomSearchDto) {
@@ -44,12 +44,13 @@ public class DepartmentRoomController {
     }
   }
 
-
+  // ###use_pagination
   @GetMapping("/getByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<DepartmentRoomProjection>>> getAllDepartmentRoomByEmployeeId() {
     return responseFactory.getResponse(departmentRoomService.getByCurrentEmployeeId());
   }
 
+  // ###use_pagination
   @GetMapping(value = {"/department"})
   public ResponseEntity<ApiResponse<List<DepartmentRoomProjection>>> getAllByDepartmentId(
     @RequestParam String departmentId) {
