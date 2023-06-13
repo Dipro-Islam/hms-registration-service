@@ -61,6 +61,12 @@ public class Department extends Auditable {
   @Column(name = "blood_bank")
   private Boolean bloodBank;
 
+  @Column(name = "ot")
+  private Boolean ot;
+
+  @Column(name = "icu")
+  private Boolean icu;
+
   @Column(name = "default_flag")
   private Boolean defaultFlag;
 

@@ -40,6 +40,10 @@ public class EmployeeDepartmentProjection {
   private Boolean pathology;
   private Boolean laboratory;
   private Boolean bloodBank;
+  private Boolean ot;
+  private Boolean icu;
+
+
   private Boolean defaultFlag;  // from department entity
 
   private String resourceWiseAccessEnumKey;
@@ -47,7 +51,8 @@ public class EmployeeDepartmentProjection {
   private Boolean isDefault;
 
   @QueryProjection
-  public EmployeeDepartmentProjection(String employeeResourceAccessId, String employeeId, String employeeNcId, String emailPersonal, String contactNumber, String fullName, String firstName, String lastName, String fatherName, String motherName, String departmentId, String departmentName, Boolean opd, Boolean ipd, Boolean dental, Boolean eye, Boolean emergency, Boolean therapy, Boolean radiology, Boolean pathology, Boolean laboratory, Boolean bloodBank, Boolean defaultFlag, String resourceWiseAccessEnumKey, String resourceWiseAccessEnumValue, Boolean isDefault) {
+
+  public EmployeeDepartmentProjection(String employeeResourceAccessId, String employeeId, String employeeNcId, String emailPersonal, String contactNumber, String fullName, String firstName, String lastName, String fatherName, String motherName, String departmentId, String departmentName, Boolean opd, Boolean ipd, Boolean dental, Boolean eye, Boolean emergency, Boolean therapy, Boolean radiology, Boolean pathology, Boolean laboratory, Boolean bloodBank, Boolean ot, Boolean icu, Boolean defaultFlag, String resourceWiseAccessEnumKey, String resourceWiseAccessEnumValue, Boolean isDefault) {
     this.employeeResourceAccessId = employeeResourceAccessId;
     this.employeeId = employeeId;
     this.employeeNcId = employeeNcId;
@@ -70,6 +75,8 @@ public class EmployeeDepartmentProjection {
     this.pathology = pathology;
     this.laboratory = laboratory;
     this.bloodBank = bloodBank;
+    this.ot = ot;
+    this.icu = icu;
     this.defaultFlag = defaultFlag;
     this.resourceWiseAccessEnumKey = resourceWiseAccessEnumKey;
     this.resourceWiseAccessEnumValue = resourceWiseAccessEnumValue;

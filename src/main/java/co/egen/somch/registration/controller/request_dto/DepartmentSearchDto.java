@@ -28,6 +28,8 @@ public class DepartmentSearchDto {
   private Boolean pathology;
   private Boolean laboratory;
   private Boolean bloodBank;
+  private Boolean ot;
+  private Boolean icu;
 
   private Boolean opdOr;
   private Boolean ipdOr;
@@ -40,6 +42,8 @@ public class DepartmentSearchDto {
   private Boolean pathologyOr;
   private Boolean laboratoryOr;
   private Boolean bloodBankOr;
+  private Boolean otOr;
+  private Boolean icuOr;
 
   private Boolean defaultFlag;
 

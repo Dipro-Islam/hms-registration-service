@@ -56,8 +56,12 @@ public class DepartmentPredicateService {
     if (Objects.nonNull(departmentSearchDto.getBloodBank())) {
       builder.and(dept.bloodBank.eq(departmentSearchDto.getBloodBank()));
     }
-
-
+    if (Objects.nonNull(departmentSearchDto.getOt())) {
+      builder.and(dept.ot.eq(departmentSearchDto.getOt()));
+    }
+    if (Objects.nonNull(departmentSearchDto.getIcu())) {
+      builder.and(dept.icu.eq(departmentSearchDto.getIcu()));
+    }
 
     if (Objects.nonNull(departmentSearchDto.getOpdOr())) {
       builder.or(dept.opd.eq(departmentSearchDto.getOpdOr()));
@@ -89,9 +93,12 @@ public class DepartmentPredicateService {
     if (Objects.nonNull(departmentSearchDto.getBloodBankOr())) {
       builder.or(dept.bloodBank.eq(departmentSearchDto.getBloodBankOr()));
     }
-
-
-
+    if (Objects.nonNull(departmentSearchDto.getOtOr())) {
+      builder.or(dept.ot.eq(departmentSearchDto.getOtOr()));
+    }
+    if (Objects.nonNull(departmentSearchDto.getIcuOr())) {
+      builder.or(dept.icu.eq(departmentSearchDto.getIcuOr()));
+    }
 
     if (Objects.nonNull(departmentSearchDto.getDefaultFlag())) {
       builder.and(dept.defaultFlag.eq(departmentSearchDto.getDefaultFlag()));

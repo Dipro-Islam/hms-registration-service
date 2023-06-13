@@ -53,6 +53,7 @@ public class DepartmentController {
     departmentService.disableDepartment(id);
     return responseFactory.deleteResponse();
   }
+
   // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<DepartmentDto>>> searchDepartment(
