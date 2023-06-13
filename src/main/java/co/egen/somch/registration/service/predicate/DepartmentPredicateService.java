@@ -40,6 +40,10 @@ public class DepartmentPredicateService {
       builder.and(dept.eye.eq(departmentSearchDto.getEye()));
     }
 
+    if (Objects.nonNull(departmentSearchDto.getEmergency())) {
+      builder.and(dept.emergency.eq(departmentSearchDto.getEmergency()));
+    }
+
     if (Objects.nonNull(departmentSearchDto.getRadiology())) {
       builder.and(dept.radiology.eq(departmentSearchDto.getRadiology()));
     }
@@ -52,6 +56,43 @@ public class DepartmentPredicateService {
     if (Objects.nonNull(departmentSearchDto.getBloodBank())) {
       builder.and(dept.bloodBank.eq(departmentSearchDto.getBloodBank()));
     }
+
+
+
+    if (Objects.nonNull(departmentSearchDto.getOpdOr())) {
+      builder.or(dept.opd.eq(departmentSearchDto.getOpdOr()));
+    }
+    if (Objects.nonNull(departmentSearchDto.getIpdOr())) {
+      builder.or(dept.ipd.eq(departmentSearchDto.getIpdOr()));
+    }
+
+    if (Objects.nonNull(departmentSearchDto.getDentalOr())) {
+      builder.or(dept.dental.eq(departmentSearchDto.getDentalOr()));
+    }
+    if (Objects.nonNull(departmentSearchDto.getEyeOr())) {
+      builder.or(dept.eye.eq(departmentSearchDto.getEyeOr()));
+    }
+
+    if (Objects.nonNull(departmentSearchDto.getEmergencyOr())) {
+      builder.or(dept.emergency.eq(departmentSearchDto.getEmergencyOr()));
+    }
+
+    if (Objects.nonNull(departmentSearchDto.getRadiologyOr())) {
+      builder.or(dept.radiology.eq(departmentSearchDto.getRadiologyOr()));
+    }
+    if (Objects.nonNull(departmentSearchDto.getPathologyOr())) {
+      builder.or(dept.pathology.eq(departmentSearchDto.getPathologyOr()));
+    }
+    if (Objects.nonNull(departmentSearchDto.getLaboratoryOr())) {
+      builder.or(dept.laboratory.eq(departmentSearchDto.getLaboratoryOr()));
+    }
+    if (Objects.nonNull(departmentSearchDto.getBloodBankOr())) {
+      builder.or(dept.bloodBank.eq(departmentSearchDto.getBloodBankOr()));
+    }
+
+
+
+
     if (Objects.nonNull(departmentSearchDto.getDefaultFlag())) {
       builder.and(dept.defaultFlag.eq(departmentSearchDto.getDefaultFlag()));
     }

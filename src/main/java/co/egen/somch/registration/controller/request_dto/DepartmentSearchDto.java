@@ -29,6 +29,18 @@ public class DepartmentSearchDto {
   private Boolean laboratory;
   private Boolean bloodBank;
 
+  private Boolean opdOr;
+  private Boolean ipdOr;
+  private Boolean dentalOr;
+  private Boolean eyeOr;
+  private Boolean emergencyOr;
+  private Boolean therapyOr;
+
+  private Boolean radiologyOr;
+  private Boolean pathologyOr;
+  private Boolean laboratoryOr;
+  private Boolean bloodBankOr;
+
   private Boolean defaultFlag;
 
   private String searchTerm;
