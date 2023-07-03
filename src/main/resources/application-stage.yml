@@ -3,7 +3,7 @@ profilename: stage
 eureka:
   client:
     serviceUrl:
-      defaultZone: http://192.168.100.10:9011/eureka
+      defaultZone: http://shaiful:stage123@192.168.100.10:9011/eureka
   instance:
     hostname: 192.168.100.10
     instance-id: ${spring.application.name}:${server.port}
