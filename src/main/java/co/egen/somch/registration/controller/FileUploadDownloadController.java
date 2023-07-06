@@ -63,6 +63,16 @@ public class FileUploadDownloadController extends BadRequestHandler {
       return t;
   }
 
+  @PostMapping("/patient-icu-concent-file")
+  public ResponseEntity<ApiResponse<FileInfoDto>> patientIcuConsentFile(
+    @RequestPart(value = "file") MultipartFile file
+  ) {
+      ResponseEntity<ApiResponse<FileInfoDto>> t = fileUploadDownloadService.upload(file, FileCategoryEnum.PatientIcuConsentFile.toString());
+      t.getBody().getData().setFileRootPath(null);
+      t.getBody().getData().setFileRelativePath(null);
+      return t;
+  }
+
   @GetMapping(value = "/download", produces = "application/octet-stream")
   public ResponseEntity<?> download(@RequestParam("fileId") String fileId) {
     try {
