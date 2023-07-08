@@ -63,7 +63,7 @@ public class FileUploadDownloadController extends BadRequestHandler {
       return t;
   }
 
-  @PostMapping("/patient-icu-concent-file")
+  @PostMapping("/patient-icu-consent-file")
   public ResponseEntity<ApiResponse<FileInfoDto>> patientIcuConsentFile(
     @RequestPart(value = "file") MultipartFile file
   ) {
