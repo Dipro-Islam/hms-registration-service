@@ -53,4 +53,7 @@ public class EmployeeResourceWiseAccess extends Auditable {
 	@Column(name = "is_default")
 	private Boolean isDefault;
 
+	public EmployeeResourceWiseAccess(String id) {
+		this.id = id;
+	}
 }

@@ -4,6 +4,8 @@ import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessD
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.registration.entity.EmployeeResourceWiseAccess;
 
+import java.util.Objects;
+
 public class EmployeeResourceWiseAccessTransformService {
 
   public static EmployeeResourceWiseAccessDto mapEmployeeResourceWiseAccessDto(EmployeeResourceWiseAccess employeeResourceWiseAccess) {
@@ -25,8 +27,10 @@ public class EmployeeResourceWiseAccessTransformService {
       .setResourceId(employeeResourceAccessDto.getResourceId())
       .setResourceEnumKey(employeeResourceAccessDto.getResourceEnumKey())
       .setResourceEnumValue(employeeResourceAccessDto.getResourceEnumKey().getValue())
-      .setResourceWiseAccessEnumKey(employeeResourceAccessDto.getResourceWiseAccessEnumKey())
-      .setResourceWiseAccessEnumValue(employeeResourceAccessDto.getResourceWiseAccessEnumKey().getValue())
+      .setResourceWiseAccessEnumKey(Objects.nonNull(employeeResourceAccessDto.getResourceWiseAccessEnumKey()) ?
+        employeeResourceAccessDto.getResourceWiseAccessEnumKey() : null)
+      .setResourceWiseAccessEnumValue(Objects.nonNull(employeeResourceAccessDto.getResourceWiseAccessEnumKey()) ?
+        employeeResourceAccessDto.getResourceWiseAccessEnumKey().getValue() : null)
       .setIsDefault(employeeResourceAccessDto.getIsDefault());
   }
 }

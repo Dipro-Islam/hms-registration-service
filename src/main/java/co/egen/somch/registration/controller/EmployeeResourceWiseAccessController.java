@@ -38,16 +38,24 @@ public class EmployeeResourceWiseAccessController extends BadRequestHandler {
   @PostMapping("/save")
   public ResponseEntity<ApiResponse<Object>> save(
     @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-    if (employeeResourceWiseAccessService.save(employeeResourceWiseAccessDto)) {
-      if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessDto.getId())) {
-        return responseFactory.saveResponse("Update Successfully");
-      } else {
-        return responseFactory.saveResponse("Save Successfully");
-      }
-    } else {
-      throw new UserInformException("Duplicate cannot be saved");
-    }
+    employeeResourceWiseAccessService.save(employeeResourceWiseAccessDto);
+    return responseFactory.saveResponse("Save Successfully");
   }
+
+  @PutMapping("/update")
+  public ResponseEntity<ApiResponse<Object>> update(
+    @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    employeeResourceWiseAccessService.update(employeeResourceWiseAccessDto);
+    return responseFactory.saveResponse("Update Successfully");
+  }
+
+  @PutMapping("/update-default")
+  public ResponseEntity<ApiResponse<Object>> updateDefault(
+    @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    employeeResourceWiseAccessService.updateDefault(employeeResourceWiseAccessDto);
+    return responseFactory.saveResponse("Default Updated Successfully");
+  }
+
   // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessDto>>> searchEmployeeResourceAccessPage(
@@ -81,17 +89,20 @@ public class EmployeeResourceWiseAccessController extends BadRequestHandler {
     return responseFactory.getResponse(
       employeeResourceWiseAccessService.resourceWiseAccessPage(searchDto));
   }
+
   // ###use_pagination
   @GetMapping("/branchListByCurrentEmployee")
   public ResponseEntity<ApiResponse<Page<EmployeeBranchProjection>>> branchListByCurrentEmployee() {
     return responseFactory.getResponse(employeeResourceWiseAccessServiceForBranch.branchListByCurrentEmployee());
   }
+
   // ###use_pagination
   @GetMapping("/employeeListByBranchList")
   public ResponseEntity<ApiResponse<Page<EmployeeBranchProjection>>> employeeListByBranchList(List<String> branchList) {
     return responseFactory.getResponse(
       employeeResourceWiseAccessServiceForBranch.employeeListByBranchList(branchList));
   }
+
   // ###use_pagination
   @PostMapping("/departmentListByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<EmployeeDepartmentProjection>>> departmentListByCurrentEmployee(
@@ -99,6 +110,7 @@ public class EmployeeResourceWiseAccessController extends BadRequestHandler {
     return responseFactory.getResponse(
       employeeResourceWiseAccessServiceForDepartment.departmentListByCurrentEmployee(resourceWiseAccessEnumList));
   }
+
   // ###use_pagination
   @PostMapping("/employeeListByDepartmentList")
   public ResponseEntity<ApiResponse<Page<EmployeeDepartmentProjection>>> employeeListByDepartmentList(
@@ -111,72 +123,78 @@ public class EmployeeResourceWiseAccessController extends BadRequestHandler {
   @PostMapping("/roomListByCurrentEmployeeAndDepartment")
   public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployeeAndDepartment(
     @RequestBody RoomAccessSearchDto roomAccessSearchDto) {
-      return responseFactory.getResponse(
-        employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployeeAndDepartment(roomAccessSearchDto));
+    return responseFactory.getResponse(
+      employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployeeAndDepartment(roomAccessSearchDto));
   }
+
   // ###use_pagination
   @PostMapping("/roomListByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<EmployeeRoomProjection>>> roomListByCurrentEmployee(
     @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
-      return responseFactory.getResponse(
-        employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployee(resourceWiseAccessEnumList));
+    return responseFactory.getResponse(
+      employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployee(resourceWiseAccessEnumList));
   }
+
   // ###use_pagination
   @PostMapping("/employee-wise-room")
   public ResponseEntity<ApiResponse<Page<EmployeeRoomProjection>>> getEmployeeWiseRoom(
     @RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
-      return responseFactory.getResponse(
-        employeeResourceWiseAccessServiceForRoom.getEmployeeWiseRoom(employeeResourceWiseAccessSearchDto));
+    return responseFactory.getResponse(
+      employeeResourceWiseAccessServiceForRoom.getEmployeeWiseRoom(employeeResourceWiseAccessSearchDto));
   }
+
   // ###use_pagination
   @PostMapping("/employeeListByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<EmployeeWiseEmployeeProjection>>> employeeListByCurrentEmployee(
     @RequestBody EmployeeListByResourceListSearchDto employeeListByResourceListSearchDto) {
-      return responseFactory.getResponse(
-        employeeResourceWiseAccessServiceForEmployee.employeeListByCurrentEmployee(employeeListByResourceListSearchDto));
+    return responseFactory.getResponse(
+      employeeResourceWiseAccessServiceForEmployee.employeeListByCurrentEmployee(employeeListByResourceListSearchDto));
   }
+
   // ###use_pagination
   @PostMapping("/employee-wise-employee")
   public ResponseEntity<ApiResponse<Page<EmployeeWiseEmployeeProjection>>> getEmployeeWiseEmployee(
     @RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
-      return responseFactory.getResponse(
-        employeeResourceWiseAccessServiceForEmployee.employeeListByEmployeeList(employeeResourceWiseAccessSearchDto));
+    return responseFactory.getResponse(
+      employeeResourceWiseAccessServiceForEmployee.employeeListByEmployeeList(employeeResourceWiseAccessSearchDto));
   }
+
   // ###use_pagination
   @PostMapping("/storeListByCurrentEmployee")
   public ResponseEntity<ApiResponse<List<EmployeeStoreProjection>>> storeListByCurrentEmployee(
     @RequestBody List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
-      return responseFactory.getResponse(
-        employeeResourceWiseAccessServiceForStore.storeListByCurrentEmployee(resourceWiseAccessEnumList));
+    return responseFactory.getResponse(
+      employeeResourceWiseAccessServiceForStore.storeListByCurrentEmployee(resourceWiseAccessEnumList));
   }
+
   // ###use_pagination
   @PostMapping("/employee-wise-store")
   public ResponseEntity<ApiResponse<Page<EmployeeStoreProjection>>> getEmployeeWiseStore(
     @RequestBody EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
-      return responseFactory.getResponse(
-        employeeResourceWiseAccessServiceForStore.getEmployeeWiseStore(employeeResourceWiseAccessSearchDto));
+    return responseFactory.getResponse(
+      employeeResourceWiseAccessServiceForStore.getEmployeeWiseStore(employeeResourceWiseAccessSearchDto));
   }
 
   @PostMapping("/authority-transfer-save")
   public ResponseEntity<ApiResponse<EmployeeResourceWiseAccessDto>> authorityTransferSave(
     @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-      employeeResourceWiseAccessService.authorityTransferSave(employeeResourceWiseAccessDto);
-      return responseFactory.saveResponse("save successfully");
+    employeeResourceWiseAccessService.authorityTransferSave(employeeResourceWiseAccessDto);
+    return responseFactory.saveResponse("save successfully");
   }
 
   @PutMapping("/authority-transfer-update")
   public ResponseEntity<ApiResponse<EmployeeResourceWiseAccessDto>> authorityTransferUpdate(
     @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-      employeeResourceWiseAccessService.authorityTransferUpdate(employeeResourceWiseAccessDto);
-      return responseFactory.saveResponse("save successfully");
+    employeeResourceWiseAccessService.authorityTransferUpdate(employeeResourceWiseAccessDto);
+    return responseFactory.saveResponse("save successfully");
   }
 
   @GetMapping("/id")
   public ResponseEntity<ApiResponse<EmployeeResourceWiseAccessDto>> getResourceWiseAccessInfoById(
     @RequestParam String id) {
-      EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto =
-        employeeResourceWiseAccessService.getResourceWiseAccessInfo(id);
-      return responseFactory.getResponse(employeeResourceWiseAccessDto);
+    EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto =
+      employeeResourceWiseAccessService.getResourceWiseAccessInfo(id);
+    return responseFactory.getResponse(employeeResourceWiseAccessDto);
   }
 
 }

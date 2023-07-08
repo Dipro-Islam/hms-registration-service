@@ -24,6 +24,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.util.ArrayList;
@@ -49,16 +50,73 @@ public class EmployeeResourceWiseAccessService {
   private final PharmacySupport pharmacySupport;
   private final BillingSupport billingSupport;
 
-  public Boolean save(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-    if (entityValidationService.validateDuplicateResourceWiseAccess(employeeResourceWiseAccessDto)) {
-      return false;
+  @Transactional
+  public EmployeeResourceWiseAccessDto save(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    if (entityValidationService.validateDuplicateResourceWiseAccessForSave(employeeResourceWiseAccessDto)) {
+      throw new UserInformException("Duplicate cannot be saved");
     } else {
-      EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
-        .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
-      employeeResourceWiseAccess.setEnabled(employeeResourceWiseAccessDto.getEnabled());
-      employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
-      return true;
+      employeeResourceWiseAccessDto.getResourceWiseAccessEnumDtoList().forEach(e -> {
+        EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
+          .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
+        employeeResourceWiseAccess.setEnabled(e.getEnabledForEmployeeResourceWiseAccessDto());
+        employeeResourceWiseAccess.setResourceWiseAccessEnumKey(e.getResourceWiseAccessEnumKey());
+        employeeResourceWiseAccess.setResourceWiseAccessEnumValue(e.getResourceWiseAccessEnumValue());
+        employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
+      });
+      return employeeResourceWiseAccessDto;
     }
+  }
+
+  @Transactional
+  public EmployeeResourceWiseAccessDto update(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+
+    List<EmployeeResourceWiseAccess> employeeResourceWiseAccessListForSave = new ArrayList<>();
+    List<EmployeeResourceWiseAccess> employeeResourceWiseAccessListForDelete = new ArrayList<>();
+
+    //todo save korar age check koro already dept wise access ache kina
+
+    employeeResourceWiseAccessDto.getResourceWiseAccessEnumDtoList().forEach(e -> {
+      if (!e.getEmployeeResourceWiseAccessDtoId().startsWith("Temp###")
+        && e.getEnabledForEmployeeResourceWiseAccessDto().equals(false)) {
+        employeeResourceWiseAccessListForDelete.add(new EmployeeResourceWiseAccess(e.getEmployeeResourceWiseAccessDtoId()));
+      }
+      if (e.getEmployeeResourceWiseAccessDtoId().startsWith("Temp###")
+        && e.getEnabledForEmployeeResourceWiseAccessDto().equals(true)) {
+        employeeResourceWiseAccessListForSave.add(
+          new EmployeeResourceWiseAccess()
+            .setId(e.getEmployeeResourceWiseAccessDtoId())
+            .setEmployeeId(employeeResourceWiseAccessDto.getEmployeeId())
+            .setResourceId(employeeResourceWiseAccessDto.getResourceId())
+            .setResourceEnumKey(employeeResourceWiseAccessDto.getResourceEnumKey())
+            .setResourceEnumValue(employeeResourceWiseAccessDto.getResourceEnumValue())
+            .setResourceWiseAccessEnumKey(e.getResourceWiseAccessEnumKey())
+            .setResourceWiseAccessEnumValue(e.getResourceWiseAccessEnumValue())
+            .setIsDefault(false)
+        );
+      }
+    });
+
+   /* employeeResourceWiseAccessListForSave.forEach(e2 -> System.out.println(
+      e2.getId() + e2.getEmployeeId() + e2.getResourceId() + e2.getResourceEnumKey()
+        + e2.getResourceWiseAccessEnumKey() + e2.getIsDefault()));
+    System.out.println("********************");
+    employeeResourceWiseAccessListForDelete.forEach(e2 -> System.out.println(
+      e2.getId() + e2.getEmployeeId() + e2.getResourceId() + e2.getResourceEnumKey()
+        + e2.getResourceWiseAccessEnumKey() + e2.getIsDefault()));*/
+    employeeResourceWiseAccessRepository.saveAll(employeeResourceWiseAccessListForSave);
+    employeeResourceWiseAccessRepository.deleteAll(employeeResourceWiseAccessListForDelete);
+    return employeeResourceWiseAccessDto;
+
+  }
+
+  @Transactional
+  public EmployeeResourceWiseAccessDto updateDefault(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    var t = employeeResourceWiseAccessRepository
+      .findById(employeeResourceWiseAccessDto.getId())
+      .orElseThrow(() -> new UserInformException("Not found"));
+    t.setIsDefault(employeeResourceWiseAccessDto.getIsDefault());
+    employeeResourceWiseAccessRepository.save(t);
+    return employeeResourceWiseAccessDto;
   }
 
   //todo get all getResourceName by list

@@ -11,6 +11,7 @@ import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class EmployeeResourceWiseAccessPredicateService {
 
@@ -81,6 +82,10 @@ public class EmployeeResourceWiseAccessPredicateService {
     if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessDto.getResourceWiseAccessEnumKey())) {
       bb.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(employeeResourceWiseAccessDto.getResourceWiseAccessEnumKey()));
     }
+    if (CollectionUtils.isNotEmpty(employeeResourceWiseAccessDto.getResourceWiseAccessEnumDtoList())) {
+      bb.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessDto.getResourceWiseAccessEnumDtoList()
+        .stream().map(e -> e.getResourceWiseAccessEnumKey()).collect(Collectors.toList())));
+    }
 
     return bb;
 
@@ -117,16 +122,16 @@ public class EmployeeResourceWiseAccessPredicateService {
 
     BooleanBuilder builder = new BooleanBuilder();
 
-    if(StringUtils.isNotEmpty(accessDto.getEmployeeId())) {
+    if (StringUtils.isNotEmpty(accessDto.getEmployeeId())) {
       builder.and(qEmployeeResourceWiseAccess.employeeId.eq(accessDto.getEmployeeId()));
     }
-    if(Objects.nonNull(accessDto.getResourceEnumKey())) {
+    if (Objects.nonNull(accessDto.getResourceEnumKey())) {
       builder.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(accessDto.getResourceEnumKey()));
     }
-    if(StringUtils.isNotEmpty(accessDto.getResourceId())) {
+    if (StringUtils.isNotEmpty(accessDto.getResourceId())) {
       builder.and(qEmployeeResourceWiseAccess.resourceId.eq(accessDto.getResourceId()));
     }
-    if(Objects.nonNull(accessDto.getResourceWiseAccessEnumKey())) {
+    if (Objects.nonNull(accessDto.getResourceWiseAccessEnumKey())) {
       builder.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(accessDto.getResourceWiseAccessEnumKey()));
     }
     return builder;
