@@ -1,28 +1,39 @@
 package co.egen.somch.registration.service.common;
 
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
+import co.egen.somch.common.dto.registration_service.ResourceWiseAccessEnumDto;
 import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.*;
 import co.egen.somch.registration.service.predicate.EmployeeResourceWiseAccessPredicateService;
+import co.egen.somch.registration.service.transform.DepartmentTransformService;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
+import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import javax.persistence.EntityManager;
 import java.util.Objects;
 import java.util.stream.Collectors;
+
+import static co.egen.somch.registration.service.predicate.DepartmentPredicateService.departmentSearch;
 
 @Service
 @Slf4j
 @RequiredArgsConstructor
 public class EntityValidationService {
 
+  private final EntityManager entityManager;
   private final RoomRepository roomRepository;
   private final PatientAccountRepository patientAccountRepository;
   private final DepartmentRepository departmentRepository;
@@ -98,39 +109,6 @@ public class EntityValidationService {
   public Boolean validateDuplicateResourceWiseAccess(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     Predicate predicate = EmployeeResourceWiseAccessPredicateService.searchDuplicate(employeeResourceWiseAccessDto);
     return employeeResourceWiseAccessRepository.exists(predicate);
-  }
-
-  public Boolean validateDuplicateResourceWiseAccessForSave(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-
-    BooleanBuilder bb = new BooleanBuilder();
-    QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
-    if (StringUtils.isNotEmpty(employeeResourceWiseAccessDto.getEmployeeId())) {
-      bb.and(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessDto.getEmployeeId()));
-    }
-    if (StringUtils.isNotEmpty(employeeResourceWiseAccessDto.getResourceId())) {
-      bb.and(qEmployeeResourceWiseAccess.resourceId.eq(employeeResourceWiseAccessDto.getResourceId()));
-    }
-    if (CollectionUtils.isNotEmpty(employeeResourceWiseAccessDto.getResourceWiseAccessEnumDtoList())) {
-      bb.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessDto.getResourceWiseAccessEnumDtoList()
-        .stream().map(e -> e.getResourceWiseAccessEnumKey()).collect(Collectors.toList())));
-    }
-    return employeeResourceWiseAccessRepository.exists(bb);
-  }
-
-  public Boolean validateDuplicateResourceWiseAccessForUpdate(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-    BooleanBuilder bb = new BooleanBuilder();
-    QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
-    if (StringUtils.isNotEmpty(employeeResourceWiseAccessDto.getEmployeeId())) {
-      bb.and(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessDto.getEmployeeId()));
-    }
-    if (StringUtils.isNotEmpty(employeeResourceWiseAccessDto.getResourceId())) {
-      bb.and(qEmployeeResourceWiseAccess.resourceId.eq(employeeResourceWiseAccessDto.getResourceId()));
-    }
-    if (CollectionUtils.isNotEmpty(employeeResourceWiseAccessDto.getResourceWiseAccessEnumDtoList())) {
-      bb.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessDto.getResourceWiseAccessEnumDtoList()
-        .stream().map(e -> e.getResourceWiseAccessEnumKey()).collect(Collectors.toList())));
-    }
-    return employeeResourceWiseAccessRepository.exists(bb);
   }
 
   public EmployeeResourceWiseAccess validateEmployeeResourceWiseAccess(String id) {

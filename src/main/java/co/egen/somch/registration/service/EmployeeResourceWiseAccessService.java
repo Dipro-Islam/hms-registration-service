@@ -3,6 +3,7 @@ package co.egen.somch.registration.service;
 import co.egen.somch.common.dto.billing_service.DiscountAuthorityDto;
 import co.egen.somch.common.dto.pharmacy_service.StoreDto;
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
+import co.egen.somch.common.dto.registration_service.ResourceWiseAccessEnumDto;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
@@ -17,10 +18,13 @@ import co.egen.somch.registration.repository.*;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.EmployeeResourceWiseAccessPredicateService;
 import co.egen.somch.registration.service.transform.EmployeeResourceWiseAccessTransformService;
+import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
@@ -52,19 +56,51 @@ public class EmployeeResourceWiseAccessService {
 
   @Transactional
   public EmployeeResourceWiseAccessDto save(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-    if (entityValidationService.validateDuplicateResourceWiseAccessForSave(employeeResourceWiseAccessDto)) {
-      throw new UserInformException("Duplicate cannot be saved");
-    } else {
-      employeeResourceWiseAccessDto.getResourceWiseAccessEnumDtoList().forEach(e -> {
-        EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
-          .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
-        employeeResourceWiseAccess.setEnabled(e.getEnabledForEmployeeResourceWiseAccessDto());
-        employeeResourceWiseAccess.setResourceWiseAccessEnumKey(e.getResourceWiseAccessEnumKey());
-        employeeResourceWiseAccess.setResourceWiseAccessEnumValue(e.getResourceWiseAccessEnumValue());
-        employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
-      });
-      return employeeResourceWiseAccessDto;
+    if (isDuplicateAccessForSave(employeeResourceWiseAccessDto)) {
+      throw new UserInformException("Duplicate access found");
     }
+    if (isDuplicateDefaultForSave(employeeResourceWiseAccessDto)) {
+      throw new UserInformException("Default Duplicate found");
+    }
+    employeeResourceWiseAccessDto.getResourceWiseAccessEnumDtoList().forEach(e -> {
+      EmployeeResourceWiseAccess employeeResourceWiseAccess = EmployeeResourceWiseAccessTransformService
+        .mapEmployeeResourceWiseAccess(employeeResourceWiseAccessDto);
+      employeeResourceWiseAccess.setEnabled(e.getEnabledForEmployeeResourceWiseAccessDto());
+      employeeResourceWiseAccess.setResourceWiseAccessEnumKey(e.getResourceWiseAccessEnumKey());
+      employeeResourceWiseAccess.setResourceWiseAccessEnumValue(e.getResourceWiseAccessEnumValue());
+      employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
+    });
+    return employeeResourceWiseAccessDto;
+  }
+
+  public Boolean isDuplicateAccessForSave(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
+    final JPAQuery<EmployeeResourceWiseAccess> query = new JPAQuery<>(entityManager);
+    var employeeResourceWiseAccessListFromDb = query.from(qEmployeeResourceWiseAccess)
+      .where(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessDto.getEmployeeId())
+        .and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(employeeResourceWiseAccessDto.getResourceEnumKey()))
+      ).fetch();
+    for (ResourceWiseAccessEnumDto resourceWiseAccessEnumDto : employeeResourceWiseAccessDto.getResourceWiseAccessEnumDtoList()) {
+      for (EmployeeResourceWiseAccess employeeResourceWiseAccessFromDb : employeeResourceWiseAccessListFromDb) {
+
+        if (resourceWiseAccessEnumDto.getResourceWiseAccessEnumKey().equals(employeeResourceWiseAccessFromDb.getResourceWiseAccessEnumKey())
+          && employeeResourceWiseAccessFromDb.getResourceId().equals(employeeResourceWiseAccessDto.getResourceId())) {
+          return true;
+        }
+
+      }
+    }
+    return false;
+  }
+
+  public Boolean isDuplicateDefaultForSave(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    /*QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
+    final JPAQuery<EmployeeResourceWiseAccess> query = new JPAQuery<>(entityManager);
+    var employeeResourceWiseAccessList = query.from(qEmployeeResourceWiseAccess)
+      .where(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessDto.getEmployeeId())
+        .and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(employeeResourceWiseAccessDto.getResourceEnumKey()))
+      ).fetch();*/
+    return false;
   }
 
   @Transactional
@@ -96,6 +132,13 @@ public class EmployeeResourceWiseAccessService {
       }
     });
 
+    if (isDuplicateAccessForUpdate(employeeResourceWiseAccessDto, employeeResourceWiseAccessListForSave)) {
+      throw new UserInformException("Duplicate access found");
+    }
+    if (isDuplicateDefaultForUpdate(employeeResourceWiseAccessDto)) {
+      throw new UserInformException("Default Duplicate found");
+    }
+
    /* employeeResourceWiseAccessListForSave.forEach(e2 -> System.out.println(
       e2.getId() + e2.getEmployeeId() + e2.getResourceId() + e2.getResourceEnumKey()
         + e2.getResourceWiseAccessEnumKey() + e2.getIsDefault()));
@@ -109,6 +152,43 @@ public class EmployeeResourceWiseAccessService {
 
   }
 
+
+  public Boolean isDuplicateAccessForUpdate(
+    EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto,
+    List<EmployeeResourceWiseAccess> employeeResourceWiseAccessListForSave) {
+
+    QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
+    final JPAQuery<EmployeeResourceWiseAccess> query = new JPAQuery<>(entityManager);
+    var employeeResourceWiseAccessListFromDb = query.from(qEmployeeResourceWiseAccess)
+      .where(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessDto.getEmployeeId())
+        .and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(employeeResourceWiseAccessDto.getResourceEnumKey()))
+      ).fetch();
+    for (EmployeeResourceWiseAccess employeeResourceWiseAccess : employeeResourceWiseAccessListForSave) {
+      for (EmployeeResourceWiseAccess employeeResourceWiseAccessFromDb : employeeResourceWiseAccessListFromDb) {
+
+        if (employeeResourceWiseAccessFromDb.getResourceWiseAccessEnumKey().equals(employeeResourceWiseAccess.getResourceWiseAccessEnumKey())
+          && employeeResourceWiseAccessFromDb.getResourceId().equals(employeeResourceWiseAccessDto.getResourceId())) {
+          return true;
+        }
+
+      }
+    }
+    return false;
+
+  }
+
+  public Boolean isDuplicateDefaultForUpdate(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    /*QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
+    final JPAQuery<EmployeeResourceWiseAccess> query = new JPAQuery<>(entityManager);
+    var employeeResourceWiseAccessList = query.from(qEmployeeResourceWiseAccess)
+      .where(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessDto.getEmployeeId())
+        .and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(employeeResourceWiseAccessDto.getResourceEnumKey()))
+      ).fetch();*/
+
+    return false;
+  }
+
+
   @Transactional
   public EmployeeResourceWiseAccessDto updateDefault(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     var t = employeeResourceWiseAccessRepository
@@ -118,6 +198,7 @@ public class EmployeeResourceWiseAccessService {
     employeeResourceWiseAccessRepository.save(t);
     return employeeResourceWiseAccessDto;
   }
+
 
   //todo get all getResourceName by list
   public Page<EmployeeResourceWiseAccessDto> searchEmployeeResourceWiseAccessPage(EmployeeResourceWiseAccessSearchDto employeeResourceAccessSearchDto) {
