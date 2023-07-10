@@ -25,6 +25,7 @@ public class EmployeeResourceWiseAccessTransformService {
       .setId(employeeResourceAccessDto.getId())
       .setEmployeeId(employeeResourceAccessDto.getEmployeeId())
       .setResourceId(employeeResourceAccessDto.getResourceId())
+      .setResourceName(employeeResourceAccessDto.getResourceName())
       .setResourceEnumKey(employeeResourceAccessDto.getResourceEnumKey())
       .setResourceEnumValue(employeeResourceAccessDto.getResourceEnumKey().getValue())
       .setResourceWiseAccessEnumKey(Objects.nonNull(employeeResourceAccessDto.getResourceWiseAccessEnumKey()) ?
