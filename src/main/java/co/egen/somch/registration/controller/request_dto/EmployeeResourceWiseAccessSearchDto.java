@@ -22,6 +22,7 @@ public class EmployeeResourceWiseAccessSearchDto {
 	private List<String> employeeIdList;
 
 	private String resourceId;
+	private String resourceNameIgnoreCase;
 	private List<String> resourceIdList;
 
 	@Enumerated(EnumType.STRING)

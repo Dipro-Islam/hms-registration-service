@@ -52,6 +52,10 @@ public class EmployeeResourceWiseAccessPredicateService {
     if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceId())) {
       builder.and(qEmployeeResourceWiseAccess.resourceId.eq(employeeResourceWiseAccessSearchDto.getResourceId()));
     }
+    if (StringUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceNameIgnoreCase())) {
+      builder.and(qEmployeeResourceWiseAccess.resourceName.containsIgnoreCase(
+        employeeResourceWiseAccessSearchDto.getResourceNameIgnoreCase()));
+    }
     if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey())) {
       builder.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey()));
     }

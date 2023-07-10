@@ -30,6 +30,7 @@ public class EmployeeStoreProjection {
   private EmployeeTypeEnum employeeTypeEnumKey;
 
 	private String storeId;
+	private String storeName;
 
 	private String resourceWiseAccessEnumKey;
 	private String resourceWiseAccessEnumValue;
@@ -49,6 +50,7 @@ public class EmployeeStoreProjection {
                                  String motherName,
 																 EmployeeTypeEnum employeeTypeEnumKey,
 																 String storeId,
+																 String storeName,
                                  String resourceWiseAccessEnumKey,
 																 String resourceWiseAccessEnumValue,
 																 Boolean isDefault) {
@@ -64,6 +66,7 @@ public class EmployeeStoreProjection {
 		this.motherName = motherName;
 		this.employeeTypeEnumKey = employeeTypeEnumKey;
 		this.storeId = storeId;
+		this.storeName = storeName;
 		this.resourceWiseAccessEnumKey = resourceWiseAccessEnumKey;
 		this.resourceWiseAccessEnumValue = resourceWiseAccessEnumValue;
 		this.isDefault = isDefault;

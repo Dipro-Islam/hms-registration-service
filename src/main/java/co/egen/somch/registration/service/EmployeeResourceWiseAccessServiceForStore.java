@@ -62,6 +62,7 @@ public class EmployeeResourceWiseAccessServiceForStore {
 						qEmployee.motherName,
 						qEmployee.employeeTypeEnumKey,
 						qEmployeeResourceWiseAccess.resourceId,
+						qEmployeeResourceWiseAccess.resourceName,
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
 						qEmployeeResourceWiseAccess.isDefault))
@@ -112,6 +113,7 @@ public class EmployeeResourceWiseAccessServiceForStore {
 						qEmployee.motherName,
 						qEmployee.employeeTypeEnumKey,
 						qEmployeeResourceWiseAccess.resourceId,
+						qEmployeeResourceWiseAccess.resourceName,
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
 						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
 						qEmployeeResourceWiseAccess.isDefault
