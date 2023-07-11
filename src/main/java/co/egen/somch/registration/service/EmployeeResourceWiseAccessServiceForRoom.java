@@ -147,7 +147,7 @@ public class EmployeeResourceWiseAccessServiceForRoom {
                 .fetch();
         var roomIdList = departmentRoomList.parallelStream()
           .map(e-> e.getRoomId())
-          .toList();
+          .collect(Collectors.toList());
 
         final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
         query.from(qEmployeeResourceWiseAccess)
