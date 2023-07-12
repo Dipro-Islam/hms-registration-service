@@ -43,6 +43,9 @@ public class FileUploadDownloadService {
     else if (Objects.equals(fileCategory, FileCategoryEnum.PatientIcuConsentFile.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.PatientIcuConsentFile.toString());
     }
+    else if (Objects.equals(fileCategory, FileCategoryEnum.OpdBillCollectionFile.toString())) {
+      return fileService.fileUpload(file, FileCategoryEnum.OpdBillCollectionFile.toString());
+    }
     throw new UserInformException("File category is unknown");
   }
 

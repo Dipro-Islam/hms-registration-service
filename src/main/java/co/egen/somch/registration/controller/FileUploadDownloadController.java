@@ -73,6 +73,16 @@ public class FileUploadDownloadController extends BadRequestHandler {
       return t;
   }
 
+  @PostMapping("/opd-bill-collection-file")
+  public ResponseEntity<ApiResponse<FileInfoDto>> opdBillCollectionFile(
+    @RequestPart(value = "file") MultipartFile file
+  ) {
+      ResponseEntity<ApiResponse<FileInfoDto>> t = fileUploadDownloadService.upload(file, FileCategoryEnum.OpdBillCollectionFile.toString());
+      t.getBody().getData().setFileRootPath(null);
+      t.getBody().getData().setFileRelativePath(null);
+      return t;
+  }
+
   @GetMapping(value = "/download", produces = "application/octet-stream")
   public ResponseEntity<?> download(@RequestParam("fileId") String fileId) {
     try {
