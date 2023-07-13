@@ -3,9 +3,9 @@ profilename: dev
 eureka:
   client:
     serviceUrl:
-      defaultZone: http://shaiful:dev123@116.68.206.158:9011/eureka
+      defaultZone: http://shaiful:dev123@192.168.10.84:9011/eureka
   instance:
-    hostname: 116.68.206.158
+    hostname: 192.168.10.84
     instance-id: ${spring.application.name}:${server.port}
     preferIpAddress: false
 
@@ -13,7 +13,7 @@ security:
   oauth2:
     resource:
       jwk:
-        key-set-uri: http://116.68.206.158:9009/api/v1/authentication/oauth2/jwk
+        key-set-uri: http://192.168.10.84:9009/api/v1/authentication/oauth2/jwk
 
 spring:
   datasource:
@@ -23,14 +23,14 @@ spring:
       maximum-pool-size: 100
       idle-timeout: 10000
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://116.68.206.158:9041/somch_registration_dev
-    # jdbc:postgresql://116.68.206.158:9041/somch_registration_dev?user=somch_dev_user&password=somch_dev_user
+    url: jdbc:postgresql://192.168.10.84:5432/somch_registration_dev
+    # jdbc:postgresql://192.168.10.84:5432/somch_registration_dev?user=somch_dev_user&password=somch_dev_user
     name: somch_registration_dev
     username: somch_dev_user
     password: somch_dev_user
   cloud:
     config:
-      uri: http://116.68.206.158:9014
+      uri: http://192.168.10.84:9014
   jpa:
     hibernate:
       naming:
@@ -53,7 +53,7 @@ spring:
       FAIL_ON_EMPTY_BEANS: false
 
   zipkin:
-    base-url: http://116.68.206.158:9071/
+    base-url: http://192.168.10.84:9071/
   sleuth:
     sampler:
       probability: 1.0
