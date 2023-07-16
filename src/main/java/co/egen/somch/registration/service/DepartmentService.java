@@ -25,75 +25,92 @@ import static co.egen.somch.registration.service.predicate.DepartmentPredicateSe
 @RequiredArgsConstructor
 public class DepartmentService {
 
-    private final EntityManager entityManager;
-    private final DepartmentRepository departmentRepository;
-    private final EntityValidationService entityValidationService;
+  private final EntityManager entityManager;
+  private final DepartmentRepository departmentRepository;
+  private final EntityValidationService entityValidationService;
 
-    public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
-        System.out.println(departmentDto);
-        Department department = DepartmentTransformService.toDepartment(departmentDto);
-        Department savedDepartment = departmentRepository.save(department);
-        return DepartmentTransformService.toDepartmentDto(savedDepartment);
+  public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
+
+    final QDepartment qDepartment = QDepartment.department;
+    final JPAQuery<Department> query = new JPAQuery<>(entityManager);
+    var departmentList = query.from(qDepartment)
+      .where(qDepartment.name.equalsIgnoreCase(departmentDto.getName()))
+      .fetch();
+    if (departmentList.size() > 0) {
+      throw new UserInformException("Department name already exist");
+    }
+    Department department = DepartmentTransformService.toDepartment(departmentDto);
+    Department savedDepartment = departmentRepository.save(department);
+    return DepartmentTransformService.toDepartmentDto(savedDepartment);
+  }
+
+  public DepartmentDto updateDepartment(String id, DepartmentDto departmentDto) {
+    final QDepartment qDepartment = QDepartment.department;
+    final JPAQuery<Department> query = new JPAQuery<>(entityManager);
+    var departmentList = query.from(qDepartment)
+      .where(qDepartment.name.equalsIgnoreCase(departmentDto.getName())
+        .and(qDepartment.id.ne(departmentDto.getId())))
+      .fetch();
+    if (departmentList.size() > 0) {
+      throw new UserInformException("Department name already exist");
     }
 
-    //todo check
-    public DepartmentDto updateDepartment(String id, DepartmentDto departmentDto) {
-        Department department = entityValidationService.validateDepartment(id);
-        var d =DepartmentTransformService.toDepartment(departmentDto);
-        var d2 = departmentRepository.save(d);
-        return DepartmentTransformService.toDepartmentDto(d2);
+    Department department = entityValidationService.validateDepartment(id);
+    var d = DepartmentTransformService.toDepartment(departmentDto);
+    var d2 = departmentRepository.save(d);
+    return DepartmentTransformService.toDepartmentDto(d2);
+  }
+
+  public void disableDepartment(String id) {
+    Optional<Department> departmentOptional = departmentRepository.findById(id);
+    if (departmentOptional.isEmpty()) {
+      throw new UserInformException(String.format("Department not found with id [%s]", id));
     }
+    departmentOptional.ifPresent(department -> {
+      department.setEnabled(false);
+      departmentRepository.save(department);
+    });
+  }
 
-    public void disableDepartment(String id) {
-        Optional<Department> departmentOptional = departmentRepository.findById(id);
-        if (departmentOptional.isEmpty()) {
-            throw new UserInformException(String.format("Department not found with id [%s]", id));
-        }
-        departmentOptional.ifPresent(department -> {
-            department.setEnabled(false);
-            departmentRepository.save(department);
-        });
+  public DepartmentDto getDepartmentById(String id) {
+    Optional<Department> departmentOptional = departmentRepository.findById(id);
+    if (departmentOptional.isEmpty()) {
+      throw new UserInformException(String.format("Department not found with id [%s]", id));
     }
+    return departmentOptional.map(d -> DepartmentTransformService.toDepartmentDto(d))
+      .orElse(new DepartmentDto());
+  }
 
-    public DepartmentDto getDepartmentById(String id) {
-        Optional<Department> departmentOptional = departmentRepository.findById(id);
-        if (departmentOptional.isEmpty()) {
-            throw new UserInformException(String.format("Department not found with id [%s]", id));
-        }
-        return departmentOptional.map(d -> DepartmentTransformService.toDepartmentDto(d))
-            .orElse(new DepartmentDto());
-    }
+  public Page<DepartmentDto> searchDepartment(DepartmentSearchDto departmentSearchDto) {
 
-    public Page<DepartmentDto> searchDepartment(DepartmentSearchDto departmentSearchDto) {
+    final QDepartment dept = QDepartment.department;
+    final JPAQuery<Department> query = new JPAQuery<>(entityManager);
 
-        final QDepartment dept = QDepartment.department;
-        final JPAQuery<Department> query = new JPAQuery<>(entityManager);
+    Predicate predicate = departmentSearch(departmentSearchDto);
+    Pageable pageable = PageRequest.of(departmentSearchDto.getPage(), departmentSearchDto.getSize(),
+      Sort.by("createdDate").descending());
 
-        Predicate predicate = departmentSearch(departmentSearchDto);
-        Pageable pageable = PageRequest.of(departmentSearchDto.getPage(), departmentSearchDto.getSize(),
-            Sort.by("createdDate").descending());
+    var departmentList = query.from(dept)
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset())
+      .orderBy(dept.createdDate.desc())
+      .fetch();
+    return new PageImpl<>(DepartmentTransformService.toDepartmentDtoList(departmentList),
+      pageable, query.fetchCount());
+  }
 
-        var departmentList = query.from(dept)
-            .where(predicate)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset())
-            .orderBy(dept.createdDate.desc())
-            .fetch();
-        return new PageImpl<>(DepartmentTransformService.toDepartmentDtoList(departmentList),
-          pageable, query.fetchCount());
-    }
+  public Page<DepartmentDto> getAllDepartmentPage(DepartmentSearchDto departmentSearchDto) {
+    Predicate predicate = departmentSearch(departmentSearchDto);
 
-    public Page<DepartmentDto> getAllDepartmentPage(DepartmentSearchDto departmentSearchDto) {
-        Predicate predicate = departmentSearch(departmentSearchDto);
+    final QDepartment dept = QDepartment.department;
+    final JPAQuery<Department> query = new JPAQuery<>(entityManager);
+    var departmentList = query.from(dept)
+      .where(predicate)
+      .orderBy(dept.createdDate.desc())
+      .fetch();
 
-        final QDepartment dept = QDepartment.department;
-        final JPAQuery<Department> query = new JPAQuery<>(entityManager);
-        var departmentList = query.from(dept)
-          .where(predicate)
-          .orderBy(dept.createdDate.desc())
-          .fetch();
-
-        return new PageImpl<>(DepartmentTransformService.toDepartmentDtoList(departmentList));
-    }
+    return new PageImpl<>(DepartmentTransformService.toDepartmentDtoList(departmentList));
+  }
 
 }

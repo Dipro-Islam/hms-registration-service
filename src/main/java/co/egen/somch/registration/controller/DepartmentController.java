@@ -33,8 +33,7 @@ public class DepartmentController {
       responseCode = "200", description = "Successfully retrieved list"),
     @io.swagger.v3.oas.annotations.responses.ApiResponse(
       responseCode = "401", description = "You are not authorized to view the resource")
-  }
-  )
+  })
   @PostMapping()
   public ResponseEntity<ApiResponse<DepartmentDto>> save(@Valid @RequestBody DepartmentDto departmentDto) {
     return responseFactory.saveResponse("save success", departmentService.saveDepartment(departmentDto));
