@@ -24,7 +24,7 @@ public class AppointmentQueueDisplayDoctor extends Auditable{
 	@Column(name = "doctor_id")
 	private String doctorId;
 
-	@Column(name = "doctor_id")
+	@Column(name = "doctor_name")
 	private String doctorName;
 
 	@Column(name = "computer_ip")
