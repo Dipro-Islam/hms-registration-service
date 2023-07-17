@@ -12,7 +12,7 @@ security:
   oauth2:
     resource:
       jwk:
-        key-set-uri: http://192.168.10.84:9009/api/v1/authentication/oauth2/jwk
+        key-set-uri: http://116.68.206.158:9009/api/v1/authentication/oauth2/jwk
 
 spring:
   datasource:
