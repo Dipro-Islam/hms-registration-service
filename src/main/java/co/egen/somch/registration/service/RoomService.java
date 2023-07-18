@@ -9,6 +9,7 @@ import co.egen.somch.common.dto.registration_service.*;
 
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
+import co.egen.somch.registration.repository.DepartmentRoomRepository;
 import co.egen.somch.registration.repository.RoomRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.RoomPredicateService;
@@ -44,26 +45,25 @@ public class RoomService {
   private final RoomRepository roomRepository;
   private final EntityValidationService entityValidationService;
   private final DepartmentRoomService departmentRoomService;
+  private final DepartmentRoomRepository departmentRoomRepository;
 
-  public RoomWithDepartmentDto saveRoom(RoomWithDepartmentDto roomWithDepartmentDto) {
-
-    Room room = RoomTransformService.mapRoomFromRoomWithDepartmentDto(new Room(), roomWithDepartmentDto);
+  public Boolean saveRoom(List<DepartmentRoomDto> departmentRoomDtoList) {
+    var room = TransformUtil.copyProp(departmentRoomDtoList.get(0).getRoomDto(), Room.class);
     var savedRoom = roomRepository.save(room);
-
-    var roomDto = RoomTransformService.mapRoomDto(savedRoom, new RoomDto());
-    var departmentList = roomWithDepartmentDto.getDepartmentList();
-
-    if (null != departmentList && !departmentList.isEmpty()) {
-      for (DepartmentDto departmentDto : departmentList) {
-        departmentRoomService.save(DepartmentRoomDto.builder()
-          .department(departmentDto).room(roomDto).build());
-      }
-    }
-    roomWithDepartmentDto.setId(savedRoom.getId());
-    return roomWithDepartmentDto;
+    var departmentRoomList = departmentRoomDtoList.stream().map(departmentRoomDto -> {
+      var dr = TransformUtil.copyProp(departmentRoomDto, DepartmentRoom.class);
+      dr.setDepartment(new Department(departmentRoomDto.getDepartmentId()));
+      dr.setRoom(savedRoom);
+      return dr;
+    }).collect(Collectors.toList());
+    departmentRoomRepository.saveAll(departmentRoomList);
+    return true;
   }
 
   public RoomWithDepartmentDto updateRoom(String id, RoomWithDepartmentDto roomWithDepartmentDto) {
+
+    //isMatch(roomWithDepartmentDto);
+
     Room room = entityValidationService.validateRoom(id);
 
     room.setName(roomWithDepartmentDto.getName());
@@ -81,13 +81,11 @@ public class RoomService {
     var departmentList = roomWithDepartmentDto.getDepartmentList();
     var departmentRoomList = departmentRoomService.findAllDisabledAndNondisabledByRoomId(id);
 
-    var saveList = departmentList.stream()
-      .filter(
-        dpt -> !departmentRoomList.stream().anyMatch(dr -> Objects.equals(dr.getDepartmentId(), dpt.getId()) && dr.getEnabled())
-      )
-      .collect(Collectors.toList());
+    var departmentDtoSaveList = departmentList.stream().filter(
+      department -> !departmentRoomList.stream().anyMatch(dr -> Objects.equals(dr.getDepartmentId(), department.getId()) && dr.getEnabled())
+    ).collect(Collectors.toList());
 
-    saveList.forEach(
+    departmentDtoSaveList.forEach(
       dpt -> {
         var departmentRoom = departmentRoomList.stream()
           .filter(dr -> Objects.equals(dr.getDepartmentId(), dpt.getId()))
@@ -95,7 +93,7 @@ public class RoomService {
         if (departmentRoom.isPresent()) {
           departmentRoomService.enableDepartmentRoom(departmentRoom.get().getId());
         } else {
-          departmentRoomService.save(DepartmentRoomDto.builder().department(dpt).room(roomDto).build());
+          //departmentRoomService.save(DepartmentRoomDto.builder().department(dpt).room(roomDto).build());
         }
       });
 
@@ -112,6 +110,7 @@ public class RoomService {
 
     return roomWithDepartmentDto;
   }
+
 
   public void disableRoom(String id) {
     Optional<Room> roomOptional = roomRepository.findById(id);
@@ -176,6 +175,7 @@ public class RoomService {
       .leftJoin(qDepartmentRoom.room, qRoom).fetchJoin()
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
+      .orderBy(qDepartmentRoom.createdDate.desc())
       .where(bb);
     var departmentRoomList = q.fetch();
     var departmentRoomDroList = departmentRoomList.parallelStream()
@@ -183,8 +183,8 @@ public class RoomService {
         var departmentRoomDto = TransformUtil.copyProp(departmentRoom, DepartmentRoomDto.class);
         var roomDto = TransformUtil.copyProp(departmentRoom.getRoom(), RoomDto.class);
         var departmentDto = TransformUtil.copyProp(departmentRoom.getDepartment(), DepartmentDto.class);
-        departmentRoomDto.setRoom(roomDto);
-        departmentRoomDto.setDepartment(departmentDto);
+        departmentRoomDto.setRoomDto(roomDto);
+        departmentRoomDto.setDepartmentDto(departmentDto);
         return departmentRoomDto;
       })
       .collect(Collectors.toList());

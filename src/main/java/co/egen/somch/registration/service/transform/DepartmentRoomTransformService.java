@@ -19,9 +19,9 @@ public class DepartmentRoomTransformService {
 	public static DepartmentRoom mapDepartmentRoom(DepartmentRoom departmentRoom, DepartmentRoomDto departmentRoomDto){
 		return departmentRoom
 				.setId(departmentRoomDto.getId())
-				.setRoom(new Room(departmentRoomDto.getRoom().getId()))
-				.setRoomId(departmentRoomDto.getRoom().getId())
-				.setDepartment(new Department(departmentRoomDto.getDepartment().getId()))
-				.setDepartmentId(departmentRoomDto.getDepartment().getId());
+				.setRoom(new Room(departmentRoomDto.getRoomDto().getId()))
+				.setRoomId(departmentRoomDto.getRoomDto().getId())
+				.setDepartment(new Department(departmentRoomDto.getDepartmentDto().getId()))
+				.setDepartmentId(departmentRoomDto.getDepartmentDto().getId());
 	}
 }

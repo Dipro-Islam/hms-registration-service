@@ -28,10 +28,10 @@ public class RoomController {
   private final ApiResponseEntityFactory responseFactory;
 
   @PostMapping()
-  public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> save(
-    @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
+  public ResponseEntity<ApiResponse<Boolean>> save(
+    @Valid @RequestBody List<DepartmentRoomDto> departmentRoomDtoList) {
     return responseFactory.saveResponse(
-      "room save success", roomService.saveRoom(roomWithDepartmentDto));
+      "room save success", roomService.saveRoom(departmentRoomDtoList));
   }
 
   @PutMapping()

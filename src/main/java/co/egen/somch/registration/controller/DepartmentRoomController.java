@@ -28,7 +28,7 @@ public class DepartmentRoomController {
   @PostMapping()
   public ResponseEntity<ApiResponse<DepartmentRoomDto>> save(@Valid @RequestBody DepartmentRoomDto departmentRoomDto) {
     log.info("Saving user room info with user id [{}] and room id [{}]",
-      departmentRoomDto.getDepartment().getId(), departmentRoomDto.getRoom().getId());
+      departmentRoomDto.getDepartmentDto().getId(), departmentRoomDto.getRoomDto().getId());
     DepartmentRoomDto savedDepartmentRoomDto = departmentRoomService.save(departmentRoomDto);
 
     return responseFactory.saveResponse("Department room save success", savedDepartmentRoomDto);

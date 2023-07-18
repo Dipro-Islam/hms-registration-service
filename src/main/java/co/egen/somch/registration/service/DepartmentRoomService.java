@@ -39,8 +39,8 @@ public class DepartmentRoomService {
   private final EntityValidationService entityValidationService;
 
   public DepartmentRoomDto save(DepartmentRoomDto departmentRoomDto) {
-    entityValidationService.validateDepartment(departmentRoomDto.getDepartment().getId());
-    entityValidationService.validateRoom(departmentRoomDto.getRoom().getId());
+    entityValidationService.validateDepartment(departmentRoomDto.getDepartmentDto().getId());
+    entityValidationService.validateRoom(departmentRoomDto.getRoomDto().getId());
 
     DepartmentRoom departmentRoom = DepartmentRoomTransformService.mapDepartmentRoom(new DepartmentRoom(), departmentRoomDto);
     DepartmentRoom savedDepartmentRoom = departmentRoomRepository.save(departmentRoom);
@@ -55,8 +55,8 @@ public class DepartmentRoomService {
     var ref = new Object() {
       DepartmentRoom updatedDepartmentRoom;
     };
-    Department department = entityValidationService.validateDepartment(departmentRoomDto.getDepartment().getId());
-    Room room = entityValidationService.validateRoom(departmentRoomDto.getRoom().getId());
+    Department department = entityValidationService.validateDepartment(departmentRoomDto.getDepartmentDto().getId());
+    Room room = entityValidationService.validateRoom(departmentRoomDto.getRoomDto().getId());
     departmentRoomOptional.ifPresent(departmentRoom -> {
       departmentRoom.setDepartment(department);
       departmentRoom.setRoom(room);
