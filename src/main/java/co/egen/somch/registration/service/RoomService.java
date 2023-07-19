@@ -47,7 +47,24 @@ public class RoomService {
   private final DepartmentRoomService departmentRoomService;
   private final DepartmentRoomRepository departmentRoomRepository;
 
+
   public Boolean saveRoom(List<DepartmentRoomDto> departmentRoomDtoList) {
+
+    var departmentIdList = departmentRoomDtoList.stream().map(e -> e.getDepartmentDto().getId()).collect(Collectors.toList());
+
+    final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
+    final QRoom qRoom = QRoom.room;
+    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+    var departmentRoomListFromDb = query.from(qDepartmentRoom)
+      .leftJoin(qDepartmentRoom.room, qRoom).fetchJoin()
+      .where(qDepartmentRoom.department.id.in(departmentIdList)).fetch();
+
+    var t = departmentRoomListFromDb.stream().anyMatch(drDb ->
+      departmentRoomDtoList.stream().anyMatch(drDto ->
+        drDb.getDepartmentId().equals(drDto.getDepartmentDto().getId()) &&
+          drDb.getRoom().getName().equalsIgnoreCase(drDto.getRoomDto().getName())));
+    if (t) throw new UserInformException("Room name already exist in one of the departments");
+
     var room = TransformUtil.copyProp(departmentRoomDtoList.get(0).getRoomDto(), Room.class);
     var savedRoom = roomRepository.save(room);
     var departmentRoomList = departmentRoomDtoList.stream().map(departmentRoomDto -> {
@@ -60,55 +77,28 @@ public class RoomService {
     return true;
   }
 
-  public RoomWithDepartmentDto updateRoom(String id, RoomWithDepartmentDto roomWithDepartmentDto) {
+  public Boolean updateRoom(List<DepartmentRoomDto> departmentRoomDtoList) {
 
-    //isMatch(roomWithDepartmentDto);
-
-    Room room = entityValidationService.validateRoom(id);
-
-    room.setName(roomWithDepartmentDto.getName());
-    room.setDescription(roomWithDepartmentDto.getDescription());
-    room.setCapacity(roomWithDepartmentDto.getCapacity());
-    room.setRoomSize(roomWithDepartmentDto.getRoomSize());
-    room.setFloorId(roomWithDepartmentDto.getFloorId());
-    room.setFloorName(roomWithDepartmentDto.getFloorName());
-    room.setBuildingId(roomWithDepartmentDto.getBuildingId());
-    room.setBuildingName(roomWithDepartmentDto.getBuildingName());
-    room.setEnabled(roomWithDepartmentDto.getEnabled());
-    var updatedRoom = roomRepository.save(room);
-    var roomDto = RoomTransformService.mapRoomDto(updatedRoom, new RoomDto());
-
-    var departmentList = roomWithDepartmentDto.getDepartmentList();
-    var departmentRoomList = departmentRoomService.findAllDisabledAndNondisabledByRoomId(id);
-
-    var departmentDtoSaveList = departmentList.stream().filter(
-      department -> !departmentRoomList.stream().anyMatch(dr -> Objects.equals(dr.getDepartmentId(), department.getId()) && dr.getEnabled())
-    ).collect(Collectors.toList());
-
-    departmentDtoSaveList.forEach(
-      dpt -> {
-        var departmentRoom = departmentRoomList.stream()
-          .filter(dr -> Objects.equals(dr.getDepartmentId(), dpt.getId()))
-          .findFirst();
-        if (departmentRoom.isPresent()) {
-          departmentRoomService.enableDepartmentRoom(departmentRoom.get().getId());
-        } else {
-          //departmentRoomService.save(DepartmentRoomDto.builder().department(dpt).room(roomDto).build());
-        }
-      });
-
-    var departmentRoomListT = departmentRoomList.stream()
-      .filter(
-        dr -> !departmentList.stream().anyMatch(dpt -> Objects.equals(dr.getDepartmentId(), dpt.getId())) && dr.getEnabled()
-      )
+    var departmentIdList = departmentRoomDtoList.stream().map(e -> e.getDepartmentDto().getId())
       .collect(Collectors.toList());
 
-    departmentRoomListT.forEach(
-      dr -> {
-        departmentRoomService.disableDepartmentRoom(dr.getId());
-      });
+    final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
+    final QRoom qRoom = QRoom.room;
+    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+    var departmentRoomListFromDb = query.from(qDepartmentRoom)
+      .leftJoin(qDepartmentRoom.room, qRoom).fetchJoin()
+      .where(qDepartmentRoom.department.id.in(departmentIdList)).fetch();
 
-    return roomWithDepartmentDto;
+    /*var t = departmentRoomListFromDb.stream().anyMatch(drDb ->
+      departmentRoomDtoList.stream().anyMatch(drDto ->
+        drDb.getDepartmentId().equals(drDto.getDepartmentDto().getId()) &&
+          drDb.getRoom().getName().equalsIgnoreCase(drDto.getRoomDto().getName())));
+    if (t) throw new UserInformException("Room name already exist in one of the departments");*/
+
+    var room = TransformUtil.copyProp(departmentRoomDtoList.get(0).getRoomDto(), Room.class);
+    var updatedRoom = roomRepository.save(room);
+
+    return true;
   }
 
 

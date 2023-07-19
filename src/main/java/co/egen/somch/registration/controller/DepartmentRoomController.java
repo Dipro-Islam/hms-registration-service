@@ -1,6 +1,7 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.registration_service.DepartmentRoomDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.DepartmentRoomSearchDto;
@@ -33,16 +34,17 @@ public class DepartmentRoomController {
 
     return responseFactory.saveResponse("Department room save success", savedDepartmentRoomDto);
   }
-  // ###use_pagination
+
   @PostMapping("/search")
-  public ResponseEntity<ApiResponse<Page<DepartmentRoomProjection>>> getAllDepartmentRoom(
+  public ResponseEntity<ApiResponse<Page<DepartmentRoomDto>>> getAllDepartmentRoom(
     @RequestBody DepartmentRoomSearchDto departmentRoomSearchDto) {
     if (Objects.nonNull(departmentRoomSearchDto.getPage())) {
       return responseFactory.getResponse(departmentRoomService.getAllDepartmentRoomPage(departmentRoomSearchDto));
-    } else {
-      return responseFactory.getResponse(departmentRoomService.getAllDepartmentRoomList(departmentRoomSearchDto));
     }
+    throw new UserInformException("No page");
   }
+
+
 
   // ###use_pagination
   @GetMapping("/getByCurrentEmployee")

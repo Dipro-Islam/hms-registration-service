@@ -13,6 +13,8 @@ import java.util.List;
 @Accessors(chain = true)
 public class DepartmentRoomSearchDto {
 
+	private String id;
+
 	private List<String> departmentIdList;
 	private List<String> roomIdList;
 

@@ -29,23 +29,22 @@ public class RoomController {
 
   @PostMapping()
   public ResponseEntity<ApiResponse<Boolean>> save(
-    @Valid @RequestBody List<DepartmentRoomDto> departmentRoomDtoList) {
+    @RequestBody List<DepartmentRoomDto> departmentRoomDtoList) {
     return responseFactory.saveResponse(
-      "room save success", roomService.saveRoom(departmentRoomDtoList));
+      "Room save success", roomService.saveRoom(departmentRoomDtoList));
   }
 
   @PutMapping()
-  public ResponseEntity<ApiResponse<RoomWithDepartmentDto>> updateRoom(
-    @RequestParam("id") String id,
-    @Valid @RequestBody RoomWithDepartmentDto roomWithDepartmentDto) {
-    return responseFactory.updateResponse("Successfully Updated",
-      roomService.updateRoom(id, roomWithDepartmentDto));
+  public ResponseEntity<ApiResponse<Boolean>> updateRoom(
+    @RequestBody List<DepartmentRoomDto> departmentRoomDtoList) {
+    return responseFactory.updateResponse("Room Successfully Updated",
+      roomService.updateRoom(departmentRoomDtoList));
   }
 
   @DeleteMapping()
   public ResponseEntity<ApiResponse<Object>> delete(@RequestParam("id") String id) {
-      roomService.disableRoom(id);
-      return responseFactory.deleteResponse();
+    roomService.disableRoom(id);
+    return responseFactory.deleteResponse();
   }
 
   @GetMapping()
@@ -53,6 +52,7 @@ public class RoomController {
     return responseFactory.getResponse(roomService.getRoomById(id));
 
   }
+
   // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<RoomDto>>> getAllRoom(@RequestBody RoomSearchDto roomSearchDto) {
@@ -61,7 +61,6 @@ public class RoomController {
     } else {
       return responseFactory.getResponse(roomService.getAllRoomList(roomSearchDto));
     }
-
   }
 
   @PostMapping("/searchWithDepartment")
@@ -73,6 +72,7 @@ public class RoomController {
     throw new UserInformException("No page number");
 
   }
+
   // ###use_pagination
   @GetMapping("/department")
   public ResponseEntity<ApiResponse<List<RoomDto>>> getRoomListByDepartmentId(@RequestParam String departmentId) {
