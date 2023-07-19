@@ -35,16 +35,25 @@ public class DepartmentRoomController {
     return responseFactory.saveResponse("Department room save success", savedDepartmentRoomDto);
   }
 
-  @PostMapping("/search")
-  public ResponseEntity<ApiResponse<Page<DepartmentRoomDto>>> getAllDepartmentRoom(
+  @PostMapping("/search-with-department-room")
+  public ResponseEntity<ApiResponse<Page<DepartmentRoomDto>>> searchWithDepartmentRoom(
     @RequestBody DepartmentRoomSearchDto departmentRoomSearchDto) {
     if (Objects.nonNull(departmentRoomSearchDto.getPage())) {
-      return responseFactory.getResponse(departmentRoomService.getAllDepartmentRoomPage(departmentRoomSearchDto));
+      return responseFactory.getResponse(departmentRoomService.searchWithDepartmentRoom(departmentRoomSearchDto));
     }
     throw new UserInformException("No page");
   }
 
-
+  // ###use_pagination
+  @PostMapping("/search")
+  public ResponseEntity<ApiResponse<Page<DepartmentRoomProjection>>> getAllDepartmentRoom(
+    @RequestBody DepartmentRoomSearchDto departmentRoomSearchDto) {
+    if (Objects.nonNull(departmentRoomSearchDto.getPage())) {
+      return responseFactory.getResponse(departmentRoomService.getAllDepartmentRoomPage(departmentRoomSearchDto));
+    } else {
+      return responseFactory.getResponse(departmentRoomService.getAllDepartmentRoomList(departmentRoomSearchDto));
+    }
+  }
 
   // ###use_pagination
   @GetMapping("/getByCurrentEmployee")
