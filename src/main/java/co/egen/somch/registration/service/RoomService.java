@@ -27,6 +27,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.EntityManager;
 import java.util.List;
@@ -47,7 +48,7 @@ public class RoomService {
   private final DepartmentRoomService departmentRoomService;
   private final DepartmentRoomRepository departmentRoomRepository;
 
-
+  @Transactional
   public Boolean saveRoom(List<DepartmentRoomDto> departmentRoomDtoList) {
 
     var departmentIdList = departmentRoomDtoList.stream().map(e -> e.getDepartmentDto().getId()).collect(Collectors.toList());
@@ -77,6 +78,7 @@ public class RoomService {
     return true;
   }
 
+  @Transactional
   public Boolean updateRoom(List<DepartmentRoomDto> departmentRoomDtoList) {
 
     var departmentIdList = departmentRoomDtoList.stream().map(e -> e.getDepartmentDto().getId())
@@ -97,7 +99,20 @@ public class RoomService {
 
     var room = TransformUtil.copyProp(departmentRoomDtoList.get(0).getRoomDto(), Room.class);
     var updatedRoom = roomRepository.save(room);
-
+    var departmentRoomListForSave = departmentRoomDtoList.stream()
+      .filter(e -> e.getId().startsWith("Temp###"))
+      .map(departmentRoomDto -> {
+        var dr = TransformUtil.copyProp(departmentRoomDto, DepartmentRoom.class);
+        dr.setDepartment(new Department(departmentRoomDto.getDepartmentId()));
+        dr.setRoom(updatedRoom);
+        return dr;
+      }).collect(Collectors.toList());
+    var departmentRoomListForDelete = departmentRoomDtoList.stream()
+      .filter(e -> !e.getId().startsWith("Temp###") && e.getEnabled().equals(false))
+      .map(departmentRoomDto -> TransformUtil.copyProp(departmentRoomDto, DepartmentRoom.class))
+      .collect(Collectors.toList());
+    departmentRoomRepository.saveAll(departmentRoomListForSave);
+    departmentRoomRepository.deleteAll(departmentRoomListForDelete);
     return true;
   }
 
