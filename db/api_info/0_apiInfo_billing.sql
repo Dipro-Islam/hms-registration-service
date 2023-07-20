@@ -73,6 +73,26 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/billing/radiology-support/billing/test-item/by-name', 'post', '/api/v1/billing/radiology-support/billing/test-item/by-name', 'Billing'),
 ('post_/api/v1/billing/radiology-support/billing/test-item/by-id-list', 'post', '/api/v1/billing/radiology-support/billing/test-item/by-id-list', 'Billing'),
 
-('get_/api/v1/billing/registration-support/patient-reg-info/search', 'get', '/api/v1/billing/registration-support/patient-reg-info/search', 'Billing');
+('get_/api/v1/billing/registration-support/patient-reg-info/search', 'get', '/api/v1/billing/registration-support/patient-reg-info/search', 'Billing'),
 
 
+('post_/api/v1/billing/ipd-invoice/advance-collection', 'post', '/api/v1/billing/ipd-invoice/advance-collection', 'Billing'),
+('post_/api/v1/billing/ipd-invoice/search-advance-collection', 'post', '/api/v1/billing/ipd-invoice/search-advance-collection', 'Billing'),
+('post_/api/v1/billing/ipd-invoice/prepare-invoice-with-discount', 'post', '/api/v1/billing/ipd-invoice/prepare-invoice-with-discount', 'Billing'),
+('post_/api/v1/billing/ipd-invoice/add-manual-invoice-detail', 'post', '/api/v1/billing/ipd-invoice/add-manual-invoice-detail', 'Billing'),
+('post_/api/v1/billing/ipd-invoice/radiology', 'post', '/api/v1/billing/ipd-invoice/radiology', 'Billing'),
+('post_/api/v1/billing/ipd-invoice/laboratory', 'post', '/api/v1/billing/ipd-invoice/laboratory', 'Billing'),
+('post_/api/v1/billing/ipd-invoice/pathology', 'post', '/api/v1/billing/ipd-invoice/pathology', 'Billing'),
+('post_/api/v1/billing/ipd-invoice/blood-bank', 'post', '/api/v1/billing/ipd-invoice/blood-bank', 'Billing'),
+('post_/api/v1/billing/ipd-invoice/cancel-invoice', 'post', '/api/v1/billing/ipd-invoice/cancel-invoice', 'Billing'),
+('post_/api/v1/billing/ipd-invoice/search', 'post', '/api/v1/billing/ipd-invoice/search', 'Billing'),
+('post_/api/v1/billing/ipd-invoice/bill-settlement-info', 'post', '/api/v1/billing/ipd-invoice/bill-settlement-info', 'Billing'),
+('post_/api/v1/billing/ipd-invoice/bill-settlement', 'post', '/api/v1/billing/ipd-invoice/bill-settlement', 'Billing'),
+
+('post_/api/v1/billing/invoice/prepare-invoice-with-discount', 'post', '/api/v1/billing/invoice/prepare-invoice-with-discount', 'Billing'),
+('post_/api/v1/billing/invoice/get-invoice-detail-list-with-discount', 'post', '/api/v1/billing/invoice/get-invoice-detail-list-with-discount', 'Billing'),
+
+('post_/api/v1/billing/given-investigation-discount', 'post', '/api/v1/billing/given-investigation-discount', 'Billing'),
+('post_/api/v1/billing/given-investigation-discount/search', 'post', '/api/v1/billing/given-investigation-discount/search', 'Billing'),
+('post_/api/v1/billing/given-investigation-discount/invoice-given-investigation-discount', 'post', '/api/v1/billing/given-investigation-discount/invoice-given-investigation-discount', 'Billing'),
+('post_/api/v1/billing/given-investigation-discount/apply-discount-policy', 'post', '/api/v1/billing/given-investigation-discount/apply-discount-policy', 'Billing');
