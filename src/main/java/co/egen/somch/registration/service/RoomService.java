@@ -99,7 +99,7 @@ public class RoomService {
 
     var room = TransformUtil.copyProp(departmentRoomDtoList.get(0).getRoomDto(), Room.class);
     var updatedRoom = roomRepository.save(room);
-    var departmentRoomListForSave = departmentRoomDtoList.stream()
+    List<DepartmentRoom> departmentRoomListForSave = departmentRoomDtoList.stream()
       .filter(e -> e.getId().startsWith("Temp###"))
       .map(departmentRoomDto -> {
         var dr = TransformUtil.copyProp(departmentRoomDto, DepartmentRoom.class);
@@ -111,8 +111,10 @@ public class RoomService {
       .filter(e -> !e.getId().startsWith("Temp###") && e.getEnabled().equals(false))
       .map(departmentRoomDto -> TransformUtil.copyProp(departmentRoomDto, DepartmentRoom.class))
       .collect(Collectors.toList());
-    departmentRoomRepository.saveAll(departmentRoomListForSave);
-    departmentRoomRepository.deleteAll(departmentRoomListForDelete);
+
+    //if (true) throw new UserInformException("");
+     departmentRoomRepository.saveAll(departmentRoomListForSave);
+     departmentRoomRepository.deleteAll(departmentRoomListForDelete);
     return true;
   }
 

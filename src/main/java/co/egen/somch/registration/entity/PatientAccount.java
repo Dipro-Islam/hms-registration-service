@@ -38,21 +38,29 @@ public class PatientAccount extends Auditable {
 	private String password;
 
 	@Column(name = "otp")
-	private String otp;
-
-	@Column(name = "otp_no")
-	private int otpNo;
-
-	@Column(name = "os_type")
-	private OSTypeEnum osType;
+	private String otp;  //create account otp
 
 	@Column(name = "otp_expire_time")
 	@DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
 	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
-	private LocalDateTime otpExpireTime;
+	private LocalDateTime otpExpireTime; //create account otp
 
 	@Column(name = "otp_verified")
-	private Boolean otpVerified;
+	private Boolean otpVerified; //create account otp
+
+	@Column(name = "forget_password_otp")
+	private String forgetPasswordOtp;
+
+	@Column(name = "forget_password_otp_expire_time")
+	@DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
+	@JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+	private LocalDateTime forgetPasswordOtpExpireTime;
+
+	@Column(name = "forget_password_otp_verified")
+	private Boolean forgetPasswordOtpVerified;
+
+	@Column(name = "os_type")
+	private OSTypeEnum osType;
 
 	@Column(name = "registration_type_enum_key", nullable = false)
 	@Enumerated(EnumType.STRING)
