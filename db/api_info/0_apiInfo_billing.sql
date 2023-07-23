@@ -95,4 +95,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/billing/given-investigation-discount', 'post', '/api/v1/billing/given-investigation-discount', 'Billing'),
 ('post_/api/v1/billing/given-investigation-discount/search', 'post', '/api/v1/billing/given-investigation-discount/search', 'Billing'),
 ('post_/api/v1/billing/given-investigation-discount/invoice-given-investigation-discount', 'post', '/api/v1/billing/given-investigation-discount/invoice-given-investigation-discount', 'Billing'),
-('post_/api/v1/billing/given-investigation-discount/apply-discount-policy', 'post', '/api/v1/billing/given-investigation-discount/apply-discount-policy', 'Billing');
+('post_/api/v1/billing/given-investigation-discount/apply-discount-policy', 'post', '/api/v1/billing/given-investigation-discount/apply-discount-policy', 'Billing'),
+
+('post_/api/v1/registration/file-upload-download/opd-bill-collection-file', 'post', '/api/v1/registration/file-upload-download/opd-bill-collection-file', 'Billing');
+
