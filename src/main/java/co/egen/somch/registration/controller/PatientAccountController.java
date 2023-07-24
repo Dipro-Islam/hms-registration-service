@@ -51,9 +51,27 @@ public class PatientAccountController {
         }
     }
 
+    @PostMapping("/send-forget-password-otp")
+    public ResponseEntity<ApiResponse<Boolean>> sendForgetPasswordOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+        if(patientAccountService.sendForgetPasswordOTP(patientAccountDto)) {
+            return responseFactory.getResponse(true, "send OTP successfully");
+        } else {
+            return responseFactory.notFound("send OTP unsuccessfully");
+        }
+    }
+
     @PostMapping("/verify-otp")
     public ResponseEntity<ApiResponse<Boolean>> verifyOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
         if(patientAccountService.verifyOTP(patientAccountDto)) {
+            return responseFactory.getResponse( true, "verify OTP successfully");
+        } else {
+            return responseFactory.notFound("verify OTP unsuccessfully");
+        }
+    }
+
+    @PostMapping("/verify-forget-password-otp")
+    public ResponseEntity<ApiResponse<Boolean>> verifyForgetPasswordOTP(@Valid @RequestBody PatientAccountDto patientAccountDto) {
+        if(patientAccountService.verifyForgetPasswordOTP(patientAccountDto)) {
             return responseFactory.getResponse( true, "verify OTP successfully");
         } else {
             return responseFactory.notFound("verify OTP unsuccessfully");

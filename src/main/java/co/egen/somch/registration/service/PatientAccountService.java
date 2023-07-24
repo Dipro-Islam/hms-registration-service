@@ -57,7 +57,7 @@ public class PatientAccountService {
   @Transactional
   public PatientAccountDto saveAndUpdatePatient(PatientAccountRequestDto patientAccountRequestDto) {
     PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
-    validateMobileNumber(patientAccountDto);
+    validateMobileNumber(patientAccountDto.getMobile());
     Predicate predicate = patientAccountWithMobilePredicateSearch(patientAccountDto);
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
     final JPAQuery<PatientAccount> queryAcc = new JPAQuery<>(entityManager);
@@ -108,14 +108,14 @@ public class PatientAccountService {
     builder.and(qPatientAccount.enabled.eq(true));
     builder.and(qPatientAccount.otpVerified.eq(true));
     PatientAccount patientAccount = query.from(qPatientAccount)
-      .where( builder)
+      .where(builder)
       .fetchFirst();
     return Objects.nonNull(patientAccount);
   }
 
   @Transactional
   public Boolean sendOTP(PatientAccountDto patientAccountDto) {
-    validateMobileNumber(patientAccountDto);
+    validateMobileNumber(patientAccountDto.getMobile());
     PatientAccount patientAccount = getPatientAccountByMobile(patientAccountDto);
     if (Objects.nonNull(patientAccount)) {
       sendOTPInAccount(patientAccountDto.getMobile(), patientAccountDto.getRegistrationTypeEnumKey(), patientAccount);
@@ -123,6 +123,31 @@ public class PatientAccountService {
       sendOTPInAccount(patientAccountDto.getMobile(), patientAccountDto.getRegistrationTypeEnumKey(), PatientAccount.builder()
         .build());
     }
+    return true;
+  }
+
+  @Transactional
+  public Boolean sendForgetPasswordOTP(PatientAccountDto patientAccountDto) {
+    validateMobileNumber(patientAccountDto.getMobile());
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
+    PatientAccount patientAccount = query.from(qPatientAccount)
+      .where(qPatientAccount.mobile.eq(patientAccountDto.getMobile())
+        .and(qPatientAccount.enabled.eq(true))
+        .and(qPatientAccount.otpVerified.eq(true)))
+      .fetchFirst();
+    if (Objects.isNull(patientAccount)) {
+      throw new UserInformException("No account with ths mobile number");
+    }
+    String otp = generateOTP();
+    LocalDateTime now = LocalDateTime.now();
+    LocalDateTime otpExpire = now.plusMinutes(otpConfiguration.getExpirationTime());
+
+    patientAccount.setForgetPasswordOtp(otp);
+    patientAccount.setForgetPasswordOtpExpireTime(otpExpire);
+    patientAccount.setForgetPasswordOtpVerified(false);
+    patientAccountRepository.save(patientAccount);
+    smsService.sendSms(patientAccount.getMobile(), otp, otpExpire.getMinute() - now.getMinute());
     return true;
   }
 
@@ -140,10 +165,24 @@ public class PatientAccountService {
     smsService.sendSms(mobile, otp, otpExpire.getMinute() - now.getMinute());
   }
 
+  private void sendForgetPasswordOTPInAccount(String mobile, RegistrationTypeEnum registrationTypeEnumKey, PatientAccount patientAccount) {
+    String otp = generateOTP();
+    LocalDateTime now = LocalDateTime.now();
+    LocalDateTime otpExpire = now.plusMinutes(otpConfiguration.getExpirationTime());
+    patientAccount.setMobile(mobile);
+    patientAccount.setOtp(otp);
+    patientAccount.setOtpExpireTime(otpExpire);
+    patientAccount.setOtpVerified(false);
+    patientAccount.setRegistrationTypeEnumKey(registrationTypeEnumKey);
+    patientAccount.setCreatedBy("anonymous");
+    patientAccountRepository.save(patientAccount);
+    smsService.sendSms(mobile, otp, otpExpire.getMinute() - now.getMinute());
+  }
+
 
   @Transactional
   public Boolean verifyOTP(PatientAccountDto patientAccountDto) {
-    validateMobileNumber(patientAccountDto);
+    validateMobileNumber(patientAccountDto.getMobile());
     Predicate predicate = patientAccountWithMobileAndOTPPredicateSearch(patientAccountDto);
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
     final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
@@ -160,6 +199,24 @@ public class PatientAccountService {
     return false;
   }
 
+  @Transactional
+  public Boolean verifyForgetPasswordOTP(PatientAccountDto patientAccountDto) {
+    validateMobileNumber(patientAccountDto.getMobile());
+    final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
+    final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
+    PatientAccount patientAccount = query.from(qPatientAccount)
+      .where(qPatientAccount.forgetPasswordOtpExpireTime.after(LocalDateTime.now())
+        .and(qPatientAccount.forgetPasswordOtp.eq(patientAccountDto.getForgetPasswordOtp()))
+        .and(qPatientAccount.mobile.eq(patientAccountDto.getMobile()))
+        .and(qPatientAccount.otpVerified.eq(true)))
+      .fetchFirst();
+    if (Objects.nonNull(patientAccount)) {
+      patientAccount.setOtpVerified(true);
+      patientAccountRepository.save(patientAccount);
+      return true;
+    }
+    return false;
+  }
 
 
   public PatientAccountDto getPatientAccountById(String id) {
@@ -223,19 +280,17 @@ public class PatientAccountService {
   }
 
 
-
   private String generateOTP() {
     Random random = new Random();
     return String.format("%06d", random.nextInt(1000000));
   }
 
-  private void validateMobileNumber(PatientAccountDto patientAccountDto) {
-    Matcher matcher = pattern.matcher(patientAccountDto.getMobile());
+  private void validateMobileNumber(String mobile) {
+    Matcher matcher = pattern.matcher(mobile);
     if (!matcher.matches()) {
       throw new UserInformException("Invalid mobile number");
     }
   }
-
 
 
   private void addPatientRegInfoIdsInPatientAccountDto(PatientAccountDto responsePatientAccountDto) {
@@ -256,16 +311,16 @@ public class PatientAccountService {
   }
 
   public PatientAccountDto forgetPasswordUpdate(PatientAccountRequestDto patientAccountRequestDto) {
-    PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
-    validateMobileNumber(patientAccountDto);
-    Predicate predicate = patientAccountWithMobileAndOTPPredicateSearch(patientAccountDto);
+    validateMobileNumber(patientAccountRequestDto.getMobile());
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
     final JPAQuery<PatientAccount> query = new JPAQuery<>(entityManager);
+
     PatientAccount patientAccount = query.from(qPatientAccount)
-      .where(qPatientAccount.otpExpireTime.after(LocalDateTime.now())
+      .where(qPatientAccount.forgetPasswordOtpExpireTime.after(LocalDateTime.now())
         .and(qPatientAccount.otpVerified.eq(true))
-        .and(predicate))
+        .and(qPatientAccount.mobile.eq(patientAccountRequestDto.getMobile())))
       .fetchFirst();
+
     if (Objects.nonNull(patientAccount)) {
       String encodedPassword = passwordEncoder.encode(patientAccountRequestDto.getNewPassword());
       patientAccount.setPassword(encodedPassword);
