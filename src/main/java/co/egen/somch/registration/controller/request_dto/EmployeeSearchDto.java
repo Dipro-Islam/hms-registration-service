@@ -19,6 +19,7 @@ public class EmployeeSearchDto {
     private String employeeTypeEnumValue;
     private String employeeNcId;
     private String username;
+    private String usernameCic;
     private String name;
     private String contactNumber;
     private List<String> employeeNcIdList;

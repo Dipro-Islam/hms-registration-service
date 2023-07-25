@@ -43,6 +43,9 @@ public class EmployeePredicateService {
     if (!StringUtils.isEmpty(searchDto.getUsername())) {
       builder.and(qEmployee.username.eq(searchDto.getUsername()));
     }
+    if (!StringUtils.isEmpty(searchDto.getUsernameCic())) {
+      builder.and(qEmployee.username.containsIgnoreCase(searchDto.getUsernameCic()));
+    }
     if (!StringUtils.isEmpty(searchDto.getName())) {
       builder.and(qEmployee.fullName.containsIgnoreCase(searchDto.getName())
         .or(qEmployee.firstName.containsIgnoreCase(searchDto.getName()))
