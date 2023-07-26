@@ -2,6 +2,7 @@ package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.registration_service.EnumDto;
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
+import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
@@ -25,7 +26,7 @@ import java.util.UUID;
 @RequestMapping(path = "/patient-reg-info")
 @Slf4j
 @AllArgsConstructor
-public class PatientRegInfoController {
+public class PatientRegInfoController extends BadRequestHandler {
 
   private final PatientRegInfoService patientRegInfoService;
   private final ApiResponseEntityFactory responseFactory;
@@ -68,6 +69,7 @@ public class PatientRegInfoController {
     @RequestBody PatientRegistrationSearchDto searchDto) {
     return responseFactory.getResponse(patientRegInfoService.getOnePatientRegInfo(searchDto));
   }
+
   // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistration(
@@ -78,6 +80,7 @@ public class PatientRegInfoController {
       return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoList(searchDto));
     }
   }
+
   // ###use_pagination
   @PostMapping("/search-with-account")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccount(
@@ -88,6 +91,7 @@ public class PatientRegInfoController {
       return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountList(searchDto));
     }
   }
+
   // ###use_pagination
   @PostMapping("/search-with-account-doc")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithAccountAndDoc(
@@ -98,6 +102,7 @@ public class PatientRegInfoController {
       return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithAccountAndDocList(searchDto));
     }
   }
+
   // ###use_pagination
   @PostMapping("/search-with-doc")
   public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationWithDoc(
@@ -108,16 +113,19 @@ public class PatientRegInfoController {
       return responseFactory.getResponse(patientRegInfoService.getAllPatientRegInfoWithDocList(searchDto));
     }
   }
+
   // ###use_pagination
   @GetMapping("/registrationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumList() {
     return responseFactory.getResponse(patientRegInfoService.getRegistrationTypeEnumList());
   }
+
   // ###use_pagination
   @GetMapping("/patientRelationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientRelationTypeEnumList() {
     return responseFactory.getResponse(patientRegInfoService.getPatientRelationTypeEnumList());
   }
+
   // ###use_pagination
   @GetMapping("/patientTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientTypeEnumList() {
