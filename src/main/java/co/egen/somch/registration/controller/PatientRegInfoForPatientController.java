@@ -48,47 +48,24 @@ public class PatientRegInfoForPatientController extends BadRequestHandler {
   }
 
   @PostMapping("/patient/search")
-  public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationForPatient(
-          @RequestBody PatientRegistrationSearchDto searchDto) {
-    try {
-      return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoForPatient(searchDto));
-    } catch (Exception e) {
-      e.printStackTrace();
-      log.error("Error in patient registration {}", e.getMessage());
-      return responseFactory.errorResponse();
-    }
+  public ResponseEntity<ApiResponse<Page<PatientRegInfoDto>>> searchRegistrationForPatient() {
+      return responseFactory.getResponse(patientRegInfoService.searchPatientRegInfoForPatient());
+
   }
 
-  // ###use_pagination
   @GetMapping("/patient/registrationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getRegistrationTypeEnumListForPatient() {
-    try {
       return responseFactory.getResponse(patientRegInfoService.getRegistrationTypeEnumList());
-    } catch (Exception e) {
-      log.error("Error in registrationTypeList enum {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
-  // ###use_pagination
   @GetMapping("/patient/patientRelationTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientRelationTypeEnumListForPatient() {
-    try {
       return responseFactory.getResponse(patientRegInfoService.getPatientRelationTypeEnumList());
-    } catch (Exception e) {
-      log.error("Error in patientRelationTypeList enum {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
-  // ###use_pagination
+
   @GetMapping("/patient/patientTypeList")
   public ResponseEntity<ApiResponse<List<EnumDto>>> getPatientTypeEnumListForPatient() {
-    try {
       return responseFactory.getResponse(patientRegInfoService.getPatientTypeEnumList());
-    } catch (Exception e) {
-      log.error("Error in PatientTypeEnumList enum {}", e.getMessage());
-      return responseFactory.errorResponse("Error");
-    }
   }
 
 }
