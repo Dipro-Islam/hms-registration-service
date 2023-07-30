@@ -1,6 +1,7 @@
 package co.egen.somch.registration.service.predicate;
 
 import co.egen.somch.common.enums.registration_service.PatientTypeEnum;
+import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.QPatientRegInfo;
 import co.egen.somch.registration.service.enums.PatientCategoryEnum;
@@ -167,6 +168,8 @@ public class PatientRegInfoPredicateService {
         if(Objects.nonNull(searchDto.getPatientCategory()) && searchDto.getPatientCategory().equals(PatientCategoryEnum.JOHN_DOE)) {
             builder.and(qPatientRegInfo.isJhonDoe.eq(Boolean.TRUE));
         }
+
+        builder.and(qPatientRegInfo.registrationTypeEnumKey.eq(RegistrationTypeEnum.EMERGENCY));
 
         return builder;
     }

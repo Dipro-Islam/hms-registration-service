@@ -669,12 +669,15 @@ public class PatientRegInfoService {
   }
 
   public byte[] printEmergencyRegisteredPatientList(PatientRegistrationSearchDto searchDto) {
+
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/emergency_patient_list_report.jrxml");
     var params = new HashMap<String, Object>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
-    params.put("startDate", searchDto.getStartDate());
-    params.put("endDate", searchDto.getEndDate());
+    params.put("startDate", DateUtility.formatDate(searchDto.getStartDate()));
+    params.put("endDate", DateUtility.formatDate(searchDto.getEndDate()));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+
+
     List<PatientRegInfo> patientRegInfoList = patientRegInfoQueryService.getPatientRegInfoList(searchDto);
     List<EmergencyPatientRegInfoReportDto> emergencyPatientRegInfoReportDtoList =
       PatientRegInfoTransformService.toEmergencyPatientRegInfoReportDtoList(patientRegInfoList).stream()
