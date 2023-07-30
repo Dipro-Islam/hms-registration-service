@@ -2,8 +2,8 @@
 <!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="emergency_patient_list_report" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="25896c4f-572d-4c54-8311-484076856461">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<parameter name="startDate" class="java.time.LocalDate"/>
-	<parameter name="endDate" class="java.time.LocalDate"/>
+	<parameter name="startDate" class="java.lang.String"/>
+	<parameter name="endDate" class="java.lang.String"/>
 	<parameter name="preparedBy" class="java.lang.String"/>
 	<parameter name="somchLogo" class="java.awt.Image"/>
 	<parameter name="printFormattedDateTime" class="java.lang.String"/>
@@ -27,7 +27,7 @@
 		<groupHeader>
 			<band height="22">
 				<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
-					<reportElement x="68" y="0" width="100" height="20" uuid="07b362ec-d624-498f-b049-47230293e844">
+					<reportElement x="68" y="0" width="112" height="20" uuid="07b362ec-d624-498f-b049-47230293e844">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -156,7 +156,7 @@
 					<text><![CDATA[:]]></text>
 				</staticText>
 				<textField evaluationTime="Group" evaluationGroup="categoryGroup" isBlankWhenNull="true">
-					<reportElement x="516" y="1" width="32" height="20" uuid="80ae22c3-a55d-42ac-ac50-25270d34d564">
+					<reportElement x="516" y="1" width="38" height="20" uuid="80ae22c3-a55d-42ac-ac50-25270d34d564">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -227,7 +227,7 @@
 				<text><![CDATA[Medical Road, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640247]]></text>
 			</staticText>
 			<line>
-				<reportElement x="210" y="98" width="140" height="1" uuid="9a0b9de2-8050-4f76-9fba-857a12529699">
+				<reportElement x="193" y="98" width="180" height="1" uuid="9a0b9de2-8050-4f76-9fba-857a12529699">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 			</line>
@@ -243,7 +243,7 @@
 				<imageExpression><![CDATA[$P{somchLogo}]]></imageExpression>
 			</image>
 			<staticText>
-				<reportElement x="335" y="108" width="35" height="14" uuid="4109d93d-fd3c-4056-a406-9e187242e791">
+				<reportElement x="365" y="108" width="35" height="14" uuid="4109d93d-fd3c-4056-a406-9e187242e791">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right">
@@ -261,25 +261,7 @@
 				<text><![CDATA[Mob:01716114516 Email: magomch@hospi.dghs.gov.bd]]></text>
 			</staticText>
 			<textField pattern="dd/MM/yyyy">
-				<reportElement x="453" y="108" width="80" height="14" uuid="39bca816-44ba-4013-9e13-852d472029fc">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Left">
-					<font isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{endDate}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement x="434" y="108" width="15" height="14" uuid="a6e8138c-dd70-43c7-9651-43ec5bc4dc6a">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Left">
-					<font isBold="true"/>
-				</textElement>
-				<text><![CDATA[To]]></text>
-			</staticText>
-			<textField pattern="dd/MM/yyyy">
-				<reportElement x="370" y="108" width="63" height="14" uuid="e0c8111e-e002-4c96-9a63-9cb5b530b430">
+				<reportElement x="400" y="108" width="155" height="14" uuid="e0c8111e-e002-4c96-9a63-9cb5b530b430">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -287,7 +269,7 @@
 					<font isBold="true"/>
 					<paragraph leftIndent="5"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{startDate}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{startDate} +" To "+$P{endDate}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="118" y="1" width="422" height="18" uuid="8de07dbc-aeea-4ee4-8012-6ce28699c07f"/>
