@@ -14,7 +14,11 @@ import co.egen.somch.registration.entity.QEmployee;
 import co.egen.somch.registration.repository.EmployeeDepartmentRepository;
 import co.egen.somch.registration.repository.EmployeeRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
+import co.egen.somch.registration.service.query.EmployeeQueryService;
 import co.egen.somch.registration.service.transform.DepartmentTransformService;
+import co.egen.somch.registration.service.transform.EmployeeTransform;
+import co.egen.somch.registration.service.validator.EmployeeDepartmentValidatorService;
+import co.egen.somch.registration.service.validator.EmployeeValidatorService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
@@ -36,7 +40,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import static co.egen.somch.registration.service.predicate.EmployeePredicateService.getEmployeeSearchPredicate;
 
@@ -52,22 +55,18 @@ public class EmployeeService {
   private final PasswordEncoder passwordEncoder;
   private final EmployeeDepartmentService employeeDepartmentService;
   private final EmployeeDepartmentRepository employeeDepartmentRepository;
+  private final EmployeeDepartmentValidatorService employeeDepartmentValidatorService;
+  private final EmployeeQueryService employeeQueryService;
+  private final EmployeeValidatorService employeeValidatorService;
 
   @Transactional
   public EmployeeDto saveEmployee(EmployeeWithPasswordDto employeeWithPasswordDto) {
-    var employee = new Employee();
 
-    if (isUsernameExists(employeeWithPasswordDto)) {
-      throw new IllegalArgumentException(String.format("Username already exist!"));
-    }
-    if (isEmployeeNcIdExists(employeeWithPasswordDto)) {
-      throw new IllegalArgumentException(String.format("Employee NC ID already exist!"));
-    }
-    // password has to be minimum 1 character upper , minimum 1 character lower and minimum 6 digit
-    if (!isValidPassword(employeeWithPasswordDto.getPassword())) {
-      throw new IllegalArgumentException("Password policy violation error !!!");
-    }
-    BeanUtils.copyProperties(employeeWithPasswordDto, employee);
+    employeeValidatorService.ifFoundByUsernameThrow(employeeWithPasswordDto.getUsername());
+    employeeValidatorService.ifFoundByEmployeeNcIdThrow(employeeWithPasswordDto.getEmployeeNcId());
+    employeeValidatorService.ifInvalidPasswordThrow(employeeWithPasswordDto);
+
+    Employee employee = EmployeeTransform.toEmployee(employeeWithPasswordDto);
     employee.setPassword(employeeWithPasswordDto.getPassword());
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
 
@@ -75,33 +74,29 @@ public class EmployeeService {
       employee.setSpecialityList(lookupDetailService
         .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
     }
+
     employee.setPassword(passwordEncoder.encode(employee.getPassword()));
+
     employeeRepository.save(employee);
-    BeanUtils.copyProperties(employee, employeeWithPasswordDto);
+
     if(CollectionUtils.isNotEmpty(employeeWithPasswordDto.getDepartmentIdList())) {
       employeeDepartmentService.saveAll(employee, employeeWithPasswordDto.getDepartmentIdList());
     }
-    return employeeWithPasswordDto;
+    return EmployeeTransform.toEmployeeDto(employee);
   }
 
   @Transactional
   public EmployeeDto updateEmployee(String id, EmployeeWithPasswordDto employeeWithPasswordDto) {
 
-    Employee employee = entityValidationService.validateEmployee(id);
+    Employee employee = employeeQueryService.getEmployeeById(id);
 
-    if (isUsernameExists(employeeWithPasswordDto) && !employee.getUsername().equals(employeeWithPasswordDto.getUsername())) {
-      throw new IllegalArgumentException(String.format("Username already exist!"));
-    }
-    if (isEmployeeNcIdExists(employeeWithPasswordDto) && !employee.getEmployeeNcId().equals(employeeWithPasswordDto.getEmployeeNcId())) {
-      throw new IllegalArgumentException(String.format("Employee NC ID already exist!"));
-    }
+    employeeValidatorService.ifDuplicateUsernameFoundThrow(employeeWithPasswordDto, employee);
+    employeeValidatorService.ifDuplicateEmployeeNcIdFoundThrow(employeeWithPasswordDto, employee);
 
     if (StringUtils.isNotEmpty(employeeWithPasswordDto.getPassword())
       && StringUtils.isNotEmpty(employeeWithPasswordDto.getConfirmPassword())) {
       // password has to be minimum 1 character upper , minimum 1 character lower and minimum 6 digit
-      if (!isValidPassword(employeeWithPasswordDto.getPassword())) {
-        throw new IllegalArgumentException("Password policy violation error !!!");
-      }
+      employeeValidatorService.ifInvalidPasswordThrow(employeeWithPasswordDto);
       employeeWithPasswordDto.setPassword(passwordEncoder.encode(employeeWithPasswordDto.getPassword()));
     } else {
       employeeWithPasswordDto.setPassword(employee.getPassword());
@@ -110,36 +105,34 @@ public class EmployeeService {
     BeanUtils.copyProperties(employeeWithPasswordDto, employee);
 
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
+
+    if(CollectionUtils.isNotEmpty(employeeWithPasswordDto.getDepartmentIdList())) {
+      employeeDepartmentRepository.deleteAll(employee.getEmployeeDepartmentList());
+      employeeDepartmentRepository.saveAll(employeeDepartmentValidatorService
+          .validateAndReturnEmployeeDepartmentList(employeeWithPasswordDto.getDepartmentIdList(), employee));
+    }
+
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
       employee.setSpecialityList(lookupDetailService
         .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
     }
+
     employeeRepository.save(employee);
-    BeanUtils.copyProperties(employee, employeeWithPasswordDto);
-    if(CollectionUtils.isNotEmpty(employeeWithPasswordDto.getDepartmentIdList())) {
-      employeeDepartmentRepository.deleteAll(employeeDepartmentRepository.findAllByEmployeeId(employee.getId()));
-      employeeDepartmentService.saveAll(employee, employeeWithPasswordDto.getDepartmentIdList());
-    }
-    return employeeWithPasswordDto;
+
+    return EmployeeTransform.toEmployeeDto(employee);
   }
 
   public EmployeeDto updateEmployeeProfile(String id, EmployeeWithPasswordDto employeeWithPasswordDto) {
 
     Employee employee = entityValidationService.validateEmployee(id);
 
-    if (isUsernameExists(employeeWithPasswordDto) && !employee.getUsername().equals(employeeWithPasswordDto.getUsername())) {
-      throw new IllegalArgumentException(String.format("Username already exist!"));
-    }
-    if (isEmployeeNcIdExists(employeeWithPasswordDto) && !employee.getEmployeeNcId().equals(employeeWithPasswordDto.getEmployeeNcId())) {
-      throw new IllegalArgumentException(String.format("Employee NC ID already exist!"));
-    }
+    employeeValidatorService.ifDuplicateUsernameFoundThrow(employeeWithPasswordDto, employee);
+    employeeValidatorService.ifDuplicateEmployeeNcIdFoundThrow(employeeWithPasswordDto, employee);
 
     if (StringUtils.isNotEmpty(employeeWithPasswordDto.getPassword())
       && StringUtils.isNotEmpty(employeeWithPasswordDto.getConfirmPassword())) {
       // password has to be minimum 1 character upper , minimum 1 character lower and minimum 6 digit
-      if (!isValidPassword(employeeWithPasswordDto.getPassword())) {
-        throw new IllegalArgumentException("Password policy violation error !!!");
-      }
+      employeeValidatorService.ifInvalidPasswordThrow(employeeWithPasswordDto);
       employeeWithPasswordDto.setPassword(passwordEncoder.encode(employeeWithPasswordDto.getPassword()));
     } else {
       employeeWithPasswordDto.setPassword(employee.getPassword());
@@ -177,6 +170,7 @@ public class EmployeeService {
   }
 
   public Page<EmployeeDto> getAllEmployeePage(EmployeeSearchDto employeeSearchDto) {
+
     Predicate predicate = getEmployeeSearchPredicate(employeeSearchDto);
     Pageable pageable = PageRequest.of(employeeSearchDto.getPage(), employeeSearchDto.getSize());
     final QEmployee qEmployee = QEmployee.employee;
@@ -301,37 +295,5 @@ public class EmployeeService {
                                              ResourceCategoryConstant.EmployeeSignature);
     }*/
 
-
-  public boolean isUsernameExists(EmployeeDto employeeDto) {
-    return employeeRepository.findByUsername(employeeDto.getUsername()).isPresent();
-  }
-
-  public boolean isEmployeeNcIdExists(EmployeeDto employeeDto) {
-    return employeeRepository.findByEmployeeNcId(employeeDto.getEmployeeNcId()).isPresent();
-  }
-
-  public static boolean isValidPassword(String password) {
-    return password.length() >= 6 && isUpperCharacterExists(password)
-      && isLowerCharacterExists(password)
-      && !isSpaceCharacterExists(password);
-  }
-
-  public static boolean isUpperCharacterExists(String password) {
-    return IntStream.range(0, password.length())
-      .filter(itm -> Character.isUpperCase(password.charAt(itm)))
-      .findFirst().isPresent();
-  }
-
-  public static boolean isLowerCharacterExists(String password) {
-    return IntStream.rangeClosed(0, password.length())
-      .filter(itm -> !Character.isUpperCase(password.charAt(itm)))
-      .findFirst().isPresent();
-  }
-
-  public static boolean isSpaceCharacterExists(String password) {
-    return IntStream.range(0, password.length())
-      .filter(itm -> Character.isSpaceChar(password.charAt(itm)))
-      .findFirst().isPresent();
-  }
 
 }

@@ -45,6 +45,7 @@ public class EmployeeDepartmentService {
   public EmployeeDepartmentDto saveAll(Employee employee, List<String> departmentIdList) {
 
     List<Department> departmentList = departmentIdList.stream()
+        .distinct()
       .map(itm -> departmentRepository.findById(itm)
         .orElseThrow(() -> new UserInformException(String
           .format("Department not found with id [%s]", itm))))
