@@ -56,6 +56,13 @@ public class EmployeeResourceWiseAccessController extends BadRequestHandler {
     return responseFactory.saveResponse("Default Updated Successfully");
   }
 
+  @PostMapping("/delete")
+  public ResponseEntity<ApiResponse<Boolean>> delete(
+    @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    employeeResourceWiseAccessService.delete(employeeResourceWiseAccessDto);
+    return responseFactory.saveResponse("Deleted Successfully",true);
+  }
+
   // ###use_pagination
   @PostMapping("/search")
   public ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessDto>>> searchEmployeeResourceAccessPage(

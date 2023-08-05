@@ -199,6 +199,14 @@ public class EmployeeResourceWiseAccessService {
     return employeeResourceWiseAccessDto;
   }
 
+  @Transactional
+  public EmployeeResourceWiseAccessDto delete(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+    var t = employeeResourceWiseAccessRepository
+      .findById(employeeResourceWiseAccessDto.getId()).orElseThrow(() -> new UserInformException("Not found"));
+    employeeResourceWiseAccessRepository.delete(t);
+    return employeeResourceWiseAccessDto;
+  }
+
 
   //todo get all getResourceName by list
   public Page<EmployeeResourceWiseAccessDto> searchEmployeeResourceWiseAccessPage(EmployeeResourceWiseAccessSearchDto employeeResourceAccessSearchDto) {
