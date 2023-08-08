@@ -44,6 +44,8 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/billing/invoice/apply-rediscount', 'post', '/api/v1/billing/invoice/apply-rediscount', 'Billing'),
 ('post_/api/v1/billing/invoice/apply-discount-policy', 'post', '/api/v1/billing/invoice/apply-discount-policy', 'Billing'),
 
+('post_/api/v1/billing/invoice/prepare-invoice-with-discount', 'post', '/api/v1/billing/invoice/prepare-invoice-with-discount', 'Billing'),
+
 ('post_/api/v1/billing/invoice-detail/cancel-and-refund-items', 'post', '/api/v1/billing/invoice-detail/cancel-and-refund-items', 'Billing'),
 ('post_/api/v1/billing/invoice-detail/performed-items', 'post', '/api/v1/billing/invoice-detail/performed-items', 'Billing'),
 ('post_/api/v1/billing/invoice-detail/search/billed/items', 'post', '/api/v1/billing/invoice-detail/search/billed/items', 'Billing'),
