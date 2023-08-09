@@ -32,6 +32,9 @@ public class DepartmentTransformService {
           .setLaboratory(department.getLaboratory())
           .setBloodBank(department.getBloodBank())
 
+          .setOt(department.getOt())
+          .setIcu(department.getIcu())
+
           .setDefaultFlag(department.getDefaultFlag())
           .setEnabled(department.getEnabled());
     }
@@ -54,6 +57,9 @@ public class DepartmentTransformService {
           .pathology(departmentDto.getPathology())
           .laboratory(departmentDto.getLaboratory())
           .bloodBank(departmentDto.getBloodBank())
+
+          .ot(departmentDto.getOt())
+          .icu(departmentDto.getIcu())
           .defaultFlag(departmentDto.getDefaultFlag())
           .build() ;
         department.setEnabled(departmentDto.getEnabled());
