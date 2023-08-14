@@ -227,7 +227,7 @@
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center" verticalAlignment="Top">
-						<font size="10" isBold="true"/>
+						<font fontName="Nikosh" size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{patientName}]]></textFieldExpression>
 				</textField>
