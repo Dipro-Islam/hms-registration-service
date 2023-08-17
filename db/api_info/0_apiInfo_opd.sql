@@ -114,6 +114,9 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/opd/ticket/download-emergency-registration-ticket', 'post', '/api/v1/opd/ticket/download-emergency-registration-ticket', 'OPD'),
 ('put_/api/v1/opd/ticket/on-retry/by-patient', 'put', '/api/v1/opd/ticket/on-retry/by-patient', 'OPD'),
 
+('post_/api/v1/opd/ticket/save-from-walkin-for-general', 'post', '/api/v1/opd/ticket/save-from-walkin-for-general', 'OPD'),
+('post_/api/v1/opd/ticket/save-from-walkin-for-privilege', 'post', '/api/v1/opd/ticket/save-from-walkin-for-privilege', 'OPD'),
+
 ('post_/api/v1/opd/ehr/search', 'post', '/api/v1/opd/ehr/search', 'OPD'),
 ('post_/api/v1/opd/ehr/search/by-patient', 'post', '/api/v1/opd/ehr/search/by-patient', 'OPD'),
 ('post_/api/v1/opd/ehr/patient-timeline', 'post', '/api/v1/opd/ehr/patient-timeline', 'OPD')
