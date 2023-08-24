@@ -15,6 +15,7 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -89,6 +90,9 @@ public class EmployeeResourceWiseAccessServiceForStore {
 
 		if (!CollectionUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceIdList())) {
 			whereCondition.and(qEmployeeResourceWiseAccess.resourceId.in(employeeResourceWiseAccessSearchDto.getResourceIdList()));
+		}
+		if(ObjectUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey())) {
+			whereCondition.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey()));
 		}
 		if (!CollectionUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList())) {
 			whereCondition.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList()));
