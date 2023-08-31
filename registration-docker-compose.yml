@@ -32,7 +32,8 @@ services:
     ports:
       - '9014:9014'
     environment:
-      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=stage"
+      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=stage"
+      TZ: "Asia/Dhaka"
 
 
   registration-service-prod-1:
@@ -43,7 +44,8 @@ services:
     ports:
       - '9014:9014'
     environment:
-      - JAVA_TOOL_OPTIONS= "-Dspring.profiles.active=prod"
+      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=prod"
+      TZ: "Asia/Dhaka"
 #    extra_hosts:
 #      - "employee-hsms.somch.gov.bd:192.168.200.17"
 #      - "patient-hsms.somch.gov.bd:192.168.200.16"
