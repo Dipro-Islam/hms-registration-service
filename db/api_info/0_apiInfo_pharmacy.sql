@@ -14,6 +14,13 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/pharmacy/demand/sub-store-wise-cumulative-demand-list', 'post', '/api/v1/pharmacy/demand/sub-store-wise-cumulative-demand-list', 'Pharmacy'),
 ('post_/api/v1/pharmacy/demand/sub-store-wise-demand-detail-list', 'post', '/api/v1/pharmacy/demand/sub-store-wise-demand-detail-list', 'Pharmacy'),
 ('post_/api/v1/pharmacy/demand/central-approve-demand', 'post', '/api/v1/pharmacy/demand/central-approve-demand', 'Pharmacy'),
+('post_/api/v1/pharmacy/demand/search-page', 'post', '/api/v1/pharmacy/demand/search-page', 'Pharmacy'),
+('post_/api/v1/pharmacy/demand/store/sub-store-demand-approve', 'post', '/api/v1/pharmacy/demand/store/sub-store-demand-approve', 'Pharmacy'),
+('post_/api/v1/pharmacy/demand/store/sub-store-wise-cumulative-demand-list', 'post', '/api/v1/pharmacy/demand/store/sub-store-wise-cumulative-demand-list', 'Pharmacy'),
+('post_/api/v1/pharmacy/demand/store/demand', 'post', '/api/v1/pharmacy/demand/store/demand', 'Pharmacy'),
+('post_/api/v1/pharmacy/demand/store/search-page', 'post', '/api/v1/pharmacy/demand/store/search-page', 'Pharmacy'),
+('post_/api/v1/pharmacy/demand/store/central-approve-demand', 'post', '/api/v1/pharmacy/demand/store/central-approve-demand', 'Pharmacy'),
+('post_/api/v1/pharmacy/demand/store/central-store-demand', 'post', '/api/v1/pharmacy/demand/store/central-store-demand', 'Pharmacy'),
 
 ('get_/api/v1/pharmacy/department-store/department', 'get', '/api/v1/pharmacy/department-store/department', 'Pharmacy'),
 ('post_/api/v1/pharmacy/department-store', 'post', '/api/v1/pharmacy/department-store', 'Pharmacy'),
@@ -39,6 +46,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/pharmacy/inventory-item/search-by-item', 'post', '/api/v1/pharmacy/inventory-item/search-by-item', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/item-issue', 'post', '/api/v1/pharmacy/item-issue', 'Pharmacy'),
+('post_/api/v1/pharmacy/item-issue/store', 'post', '/api/v1/pharmacy/item-issue/store', 'Pharmacy'),
 ('post_/api/v1/pharmacy/item-issue/search', 'post', '/api/v1/pharmacy/item-issue/search', 'Pharmacy'),
 
 ('get_/api/v1/pharmacy/item-issue-detail/item-issue', 'get', '/api/v1/pharmacy/item-issue-detail/item-issue', 'Pharmacy'),
@@ -50,6 +58,11 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-update', 'post', '/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-update', 'Pharmacy'),
 ('post_/api/v1/pharmacy/item-receive/sub-store-item-receive', 'post', '/api/v1/pharmacy/item-receive/sub-store-item-receive', 'Pharmacy'),
 ('post_/api/v1/pharmacy/item-receive/challan-list', 'post', '/api/v1/pharmacy/item-receive/challan-list', 'Pharmacy'),
+('post_/api/v1/pharmacy/item-receive/store/opening-stock', 'post', '/api/v1/pharmacy/item-receive/store/opening-stock', 'Pharmacy'),
+('post_/api/v1/pharmacy/item-receive/store/opening-stock-approve', 'post', '/api/v1/pharmacy/item-receive/store/opening-stock-approve', 'Pharmacy'),
+('post_/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive', 'post', '/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive', 'Pharmacy'),
+('post_/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive-update', 'post', '/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive-update', 'Pharmacy'),
+('post_/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive-approve', 'post', '/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive-approve', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/item-requisition', 'post', '/api/v1/pharmacy/item-requisition', 'Pharmacy'),
 ('get_/api/v1/pharmacy/item-requisition', 'get', '/api/v1/pharmacy/item-requisition', 'Pharmacy'),
@@ -60,12 +73,17 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('put_/api/v1/pharmacy/item-requisition/received/id', 'put', '/api/v1/pharmacy/item-requisition/received/id', 'Pharmacy'),
 ('post_/api/v1/pharmacy/item-requisition/search', 'post', '/api/v1/pharmacy/item-requisition/search', 'Pharmacy'),
 ('get_/api/v1/pharmacy/item-requisition/issued-detail', 'get', '/api/v1/pharmacy/item-requisition/issued-detail', 'Pharmacy'),
+('post_/api/v1/pharmacy/item-requisition/store', 'post', '/api/v1/pharmacy/item-requisition/store', 'Pharmacy'),
+('post_/api/v1/pharmacy/item-requisition/store/submit', 'post', '/api/v1/pharmacy/item-requisition/store/submit', 'Pharmacy'),
+('post_/api/v1/pharmacy/item-requisition/store/approve', 'post', '/api/v1/pharmacy/item-requisition/store/approve', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/item-requisition-template', 'post', '/api/v1/pharmacy/item-requisition-template', 'Pharmacy'),
 ('get_/api/v1/pharmacy/item-requisition-template/id', 'get', '/api/v1/pharmacy/item-requisition-template/id', 'Pharmacy'),
 ('put_/api/v1/pharmacy/item-requisition-template/id', 'put', '/api/v1/pharmacy/item-requisition-template/id', 'Pharmacy'),
 ('delete_/api/v1/pharmacy/item-requisition-template/id', 'delete', '/api/v1/pharmacy/item-requisition-template/id', 'Pharmacy'),
 ('get_/api/v1/pharmacy/item-requisition-template/user-template', 'get', '/api/v1/pharmacy/item-requisition-template/user-template', 'Pharmacy'),
+('post_/api/v1/pharmacy/item-requisition-template/user-template-search', 'post', '/api/v1/pharmacy/item-requisition-template/user-template-search', 'Pharmacy'),
+('post_/api/v1/pharmacy/item-requisition-template/store', 'post', '/api/v1/pharmacy/item-requisition-template/store', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/stock/save-stock', 'post', '/api/v1/pharmacy/stock/save-stock', 'Pharmacy'),
 ('post_/api/v1/pharmacy/stock/item-stock-master-list', 'post', '/api/v1/pharmacy/stock/item-stock-master-list', 'Pharmacy'),
@@ -129,11 +147,13 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/pharmacy/pharmacy-report/print-store-wise-monthly-demand-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-store-wise-monthly-demand-report', 'Pharmacy'),
 ('post_/api/v1/pharmacy/pharmacy-report/print-medicine-stock-ledger-summary', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-stock-ledger-summary', 'Pharmacy'),
 ('post_/api/v1/pharmacy/pharmacy-report/print-category-wise-medicine-delivery-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-category-wise-medicine-delivery-report', 'Pharmacy'),
+('post_/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/stock-delivery-policy-setup', 'post', '/api/v1/pharmacy/stock-delivery-policy-setup', 'Pharmacy'),
 ('post_/api/v1/pharmacy/stock-detail/search', 'post', '/api/v1/pharmacy/stock-detail/search', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/stock-reconciliation', 'post', '/api/v1/pharmacy/stock-reconciliation', 'Pharmacy'),
+('post_/api/v1/pharmacy/stock-reconciliation/store', 'post', '/api/v1/pharmacy/stock-reconciliation/store', 'Pharmacy'),
 ('put_/api/v1/pharmacy/stock-reconciliation/submit', 'put', '/api/v1/pharmacy/stock-reconciliation/submit', 'Pharmacy'),
 ('post_/api/v1/pharmacy/stock-reconciliation/search', 'post', '/api/v1/pharmacy/stock-reconciliation/search', 'Pharmacy'),
 ('get_/api/v1/pharmacy/stock-reconciliation-detail/reconciliation-id', 'get', '/api/v1/pharmacy/stock-reconciliation-detail/reconciliation-id', 'Pharmacy'),
