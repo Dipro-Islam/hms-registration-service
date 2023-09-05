@@ -77,11 +77,8 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/billing/ipd-invoice/prepare-ambulance-invoice', 'post', '/api/v1/billing/ipd-invoice/prepare-ambulance-invoice', 'Billing'),
 ('post_/api/v1/billing/ipd-invoice/payment-ambulance-invoice', 'post', '/api/v1/billing/ipd-invoice/payment-ambulance-invoice', 'Billing'),
 ('post_/api/v1/billing/ipd-invoice/cancel-invoice-by-requisition', 'post', '/api/v1/billing/ipd-invoice/cancel-invoice-by-requisition', 'Billing'),
-
-
-
-
-
+('post_/api/v1/billing/ipd-invoice/prepare-paying-bed-invoice', 'post', '/api/v1/billing/ipd-invoice/prepare-paying-bed-invoice', 'Billing'),
+('post_/api/v1/billing/ipd-invoice/paying-bed', 'post', '/api/v1/billing/ipd-invoice/paying-bed', 'Billing'),
 
 ('post_/api/v1/billing/invoice/radiology', 'post', '/api/v1/billing/invoice/radiology', 'Billing'),
 ('post_/api/v1/billing/invoice/laboratory', 'post', '/api/v1/billing/invoice/laboratory', 'Billing'),
