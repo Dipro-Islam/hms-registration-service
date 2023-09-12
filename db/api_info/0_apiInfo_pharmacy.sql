@@ -224,6 +224,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('post_/api/v1/pharmacy/pharmacy-report/print-category-wise-medicine-delivery-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-category-wise-medicine-delivery-report', 'Pharmacy'),
 ('post_/api/v1/pharmacy/pharmacy-report/department-wise-medicine-delivery-report', 'post', '/api/v1/pharmacy/pharmacy-report/department-wise-medicine-delivery-report', 'Pharmacy'),
 ('post_/api/v1/pharmacy/pharmacy-report/supplier-wise-stock-report', 'post', '/api/v1/pharmacy/pharmacy-report/supplier-wise-stock-report', 'Pharmacy'),
+('get_/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'get', '/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'Pharmacy'),
 
 ('post_/api/v1/pharmacy/stock-delivery-policy-setup', 'post', '/api/v1/pharmacy/stock-delivery-policy-setup', 'Pharmacy'),
 
