@@ -126,7 +126,7 @@ INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
 ('put_/api/v1/pharmacy/item-requisition/store', 'put', '/api/v1/pharmacy/item-requisition/store', 'Pharmacy'),
 ('put_/api/v1/pharmacy/item-requisition/linen', 'put', '/api/v1/pharmacy/item-requisition/linen', 'Pharmacy'),
 ('post_/api/v1/pharmacy/item-requisition/cssd-sterilization', 'post', '/api/v1/pharmacy/item-requisition/cssd-sterilization', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition/cssd/item-requisition', 'post', '/api/v1/pharmacy/item-requisition/cssd/item-requisition', 'Pharmacy'),
+('post_/api/v1/pharmacy/item-requisition/cssd', 'post', '/api/v1/pharmacy/item-requisition/cssd/item-requisition', 'Pharmacy'),
 ('put_/api/v1/pharmacy/item-requisition/cssd/submit', 'put', '/api/v1/pharmacy/item-requisition/cssd/submit', 'Pharmacy'),
 ('put_/api/v1/pharmacy/item-requisition/cssd/approve', 'put', '/api/v1/pharmacy/item-requisition/cssd/approve', 'Pharmacy'),
 ('put_/api/v1/pharmacy/item-requisition/cssd', 'put', '/api/v1/pharmacy/item-requisition/cssd', 'Pharmacy'),
