@@ -6,9 +6,15 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-@ConfigurationProperties(prefix = "otp")
+@ConfigurationProperties(prefix = "app")
 @Getter
 @Setter
-public class OtpConfiguration {
-  private int expirationTime;
+public class AppConfiguration {
+
+  private int clientAppVersion;
+  private int otpExpirationTime;
+
+  private String androidAppLocation;
+  private String iosAppLocation;
+
 }

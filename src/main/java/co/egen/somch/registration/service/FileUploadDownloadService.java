@@ -49,9 +49,6 @@ public class FileUploadDownloadService {
     else if (Objects.equals(fileCategory, FileCategoryEnum.DeathDeclarationFile.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.DeathDeclarationFile.toString());
     }
-    else if (Objects.equals(fileCategory, FileCategoryEnum.DocumentRecordFile.toString())) {
-      return fileService.fileUpload(file, FileCategoryEnum.DocumentRecordFile.toString());
-    }
     throw new UserInformException("File category is unknown");
   }
 

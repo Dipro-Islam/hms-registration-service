@@ -1,0 +1,4 @@
+POST http://localhost:9014/api/v1/registration/client-app-version?clientAppVersion=7
+Content-Type: application/json
+
+{}

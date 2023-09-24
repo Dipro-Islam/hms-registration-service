@@ -7,7 +7,7 @@ import co.egen.somch.common.enums.registration_service.PatientRelationTypeEnum;
 import co.egen.somch.common.enums.registration_service.RegistrationTypeEnum;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
-import co.egen.somch.registration.config.app_config.OtpConfiguration;
+import co.egen.somch.registration.config.app_config.AppConfiguration;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.entity.PatientAccount;
 import co.egen.somch.registration.entity.PatientRegInfo;
@@ -50,7 +50,7 @@ public class PatientAccountService {
   private final PasswordEncoder passwordEncoder;
   private final Pattern pattern = Pattern.compile("^(?:\\+88)?(01[3-9]\\d{8})");
   private final SmsService smsService;
-  private final OtpConfiguration otpConfiguration;
+  private final AppConfiguration appConfiguration;
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
 
 
@@ -141,7 +141,7 @@ public class PatientAccountService {
     }
     String otp = generateOTP();
     LocalDateTime now = LocalDateTime.now();
-    LocalDateTime otpExpire = now.plusMinutes(otpConfiguration.getExpirationTime());
+    LocalDateTime otpExpire = now.plusMinutes(appConfiguration.getOtpExpirationTime());
 
     patientAccount.setForgetPasswordOtp(otp);
     patientAccount.setForgetPasswordOtpExpireTime(otpExpire);
@@ -154,7 +154,7 @@ public class PatientAccountService {
   private void sendOTPInAccount(String mobile, RegistrationTypeEnum registrationTypeEnumKey, PatientAccount patientAccount) {
     String otp = generateOTP();
     LocalDateTime now = LocalDateTime.now();
-    LocalDateTime otpExpire = now.plusMinutes(otpConfiguration.getExpirationTime());
+    LocalDateTime otpExpire = now.plusMinutes(appConfiguration.getOtpExpirationTime());
     patientAccount.setMobile(mobile);
     patientAccount.setOtp(otp);
     patientAccount.setOtpExpireTime(otpExpire);
@@ -168,7 +168,7 @@ public class PatientAccountService {
   private void sendForgetPasswordOTPInAccount(String mobile, RegistrationTypeEnum registrationTypeEnumKey, PatientAccount patientAccount) {
     String otp = generateOTP();
     LocalDateTime now = LocalDateTime.now();
-    LocalDateTime otpExpire = now.plusMinutes(otpConfiguration.getExpirationTime());
+    LocalDateTime otpExpire = now.plusMinutes(appConfiguration.getOtpExpirationTime());
     patientAccount.setMobile(mobile);
     patientAccount.setOtp(otp);
     patientAccount.setOtpExpireTime(otpExpire);
