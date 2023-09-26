@@ -1,249 +1,245 @@
-INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
-('post_/api/v1/pharmacy/company', 'post', '/api/v1/pharmacy/company', 'Pharmacy'),
-('put_/api/v1/pharmacy/company', 'put', '/api/v1/pharmacy/company', 'Pharmacy'),
-('post_/api/v1/pharmacy/company/search', 'post', '/api/v1/pharmacy/company/search', 'Pharmacy'),
 
-('post_/api/v1/pharmacy/demand/save-demand', 'post', '/api/v1/pharmacy/demand/save-demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/store/demand', 'post', '/api/v1/pharmacy/demand/store/demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/linen/demand', 'post', '/api/v1/pharmacy/demand/linen/demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/sub-store-demand-master-list', 'post', '/api/v1/pharmacy/demand/sub-store-demand-master-list', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/store/sub-store-demand-master-list', 'post', '/api/v1/pharmacy/demand/store/sub-store-demand-master-list', 'Pharmacy'),
-('get_/api/v1/pharmacy/demand/demand-detail-list', 'get', '/api/v1/pharmacy/demand/demand-detail-list', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/update-demand', 'post', '/api/v1/pharmacy/demand/update-demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/search-by-demand', 'post', '/api/v1/pharmacy/demand/search-by-demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/save-yearly-sub-store-demand', 'post', '/api/v1/pharmacy/demand/save-yearly-sub-store-demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/update-sub-store-demand', 'post', '/api/v1/pharmacy/demand/update-sub-store-demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/sub-store-demand-approve', 'post', '/api/v1/pharmacy/demand/sub-store-demand-approve', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/sub-store-wise-cumulative-demand-list', 'post', '/api/v1/pharmacy/demand/sub-store-wise-cumulative-demand-list', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/store/sub-store-wise-cumulative-demand-list', 'post', '/api/v1/pharmacy/demand/store/sub-store-wise-cumulative-demand-list', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/sub-store-wise-demand-detail-list', 'post', '/api/v1/pharmacy/demand/sub-store-wise-demand-detail-list', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/central-approve-demand', 'post', '/api/v1/pharmacy/demand/central-approve-demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/store/central-approve-demand', 'post', '/api/v1/pharmacy/demand/store/central-approve-demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/linen/central-approve-demand', 'post', '/api/v1/pharmacy/demand/linen/central-approve-demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/save-central-yearly-demand', 'post', '/api/v1/pharmacy/demand/save-central-yearly-demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/store/central-store-demand', 'post', '/api/v1/pharmacy/demand/store/central-store-demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/linen/central-store-demand', 'post', '/api/v1/pharmacy/demand/linen/central-store-demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/search-page', 'post', '/api/v1/pharmacy/demand/search-page', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/store/search-page', 'post', '/api/v1/pharmacy/demand/store/search-page', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/store/sub-store-yearly-demand', 'post', '/api/v1/pharmacy/demand/store/sub-store-yearly-demand', 'Pharmacy'),
-('put_/api/v1/pharmacy/demand/store/sub-store-yearly-demand', 'put', '/api/v1/pharmacy/demand/store/sub-store-yearly-demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/store/sub-store-demand-approve', 'post', '/api/v1/pharmacy/demand/store/sub-store-demand-approve', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/linen/sub-store-yearly-demand', 'post', '/api/v1/pharmacy/demand/linen/sub-store-yearly-demand', 'Pharmacy'),
-('put_/api/v1/pharmacy/demand/linen/sub-store-yearly-demand', 'put', '/api/v1/pharmacy/demand/linen/sub-store-yearly-demand', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/linen/sub-store-demand-approve', 'post', '/api/v1/pharmacy/demand/linen/sub-store-demand-approve', 'Pharmacy'),
-('post_/api/v1/pharmacy/demand/search', 'post', '/api/v1/pharmacy/demand/search', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/company', 'post', '/api/v1/pharmacy/company', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/company', 'put', '/api/v1/pharmacy/company', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/company/search', 'post', '/api/v1/pharmacy/company/search', 'Pharmacy');
 
-('get_/api/v1/pharmacy/department-store/department', 'get', '/api/v1/pharmacy/department-store/department', 'Pharmacy'),
-('post_/api/v1/pharmacy/department-store', 'post', '/api/v1/pharmacy/department-store', 'Pharmacy'),
-('put_/api/v1/pharmacy/department-store/id', 'put', '/api/v1/pharmacy/department-store/id', 'Pharmacy'),
-('post_/api/v1/pharmacy/department-store/search', 'post', '/api/v1/pharmacy/department-store/search', 'Pharmacy'),
-('delete_/api/v1/pharmacy/department-store/id', 'delete', '/api/v1/pharmacy/department-store/id', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/save-demand', 'post', '/api/v1/pharmacy/demand/save-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/store/demand', 'post', '/api/v1/pharmacy/demand/store/demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/linen/demand', 'post', '/api/v1/pharmacy/demand/linen/demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/sub-store-demand-master-list', 'post', '/api/v1/pharmacy/demand/sub-store-demand-master-list', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/store/sub-store-demand-master-list', 'post', '/api/v1/pharmacy/demand/store/sub-store-demand-master-list', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/demand/demand-detail-list', 'get', '/api/v1/pharmacy/demand/demand-detail-list', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/update-demand', 'post', '/api/v1/pharmacy/demand/update-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/search-by-demand', 'post', '/api/v1/pharmacy/demand/search-by-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/save-yearly-sub-store-demand', 'post', '/api/v1/pharmacy/demand/save-yearly-sub-store-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/update-sub-store-demand', 'post', '/api/v1/pharmacy/demand/update-sub-store-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/sub-store-demand-approve', 'post', '/api/v1/pharmacy/demand/sub-store-demand-approve', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/sub-store-wise-cumulative-demand-list', 'post', '/api/v1/pharmacy/demand/sub-store-wise-cumulative-demand-list', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/store/sub-store-wise-cumulative-demand-list', 'post', '/api/v1/pharmacy/demand/store/sub-store-wise-cumulative-demand-list', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/sub-store-wise-demand-detail-list', 'post', '/api/v1/pharmacy/demand/sub-store-wise-demand-detail-list', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/central-approve-demand', 'post', '/api/v1/pharmacy/demand/central-approve-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/store/central-approve-demand', 'post', '/api/v1/pharmacy/demand/store/central-approve-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/linen/central-approve-demand', 'post', '/api/v1/pharmacy/demand/linen/central-approve-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/save-central-yearly-demand', 'post', '/api/v1/pharmacy/demand/save-central-yearly-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/store/central-store-demand', 'post', '/api/v1/pharmacy/demand/store/central-store-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/linen/central-store-demand', 'post', '/api/v1/pharmacy/demand/linen/central-store-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/search-page', 'post', '/api/v1/pharmacy/demand/search-page', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/store/search-page', 'post', '/api/v1/pharmacy/demand/store/search-page', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/store/sub-store-yearly-demand', 'post', '/api/v1/pharmacy/demand/store/sub-store-yearly-demand', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/demand/store/sub-store-yearly-demand', 'put', '/api/v1/pharmacy/demand/store/sub-store-yearly-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/store/sub-store-demand-approve', 'post', '/api/v1/pharmacy/demand/store/sub-store-demand-approve', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/linen/sub-store-yearly-demand', 'post', '/api/v1/pharmacy/demand/linen/sub-store-yearly-demand', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/demand/linen/sub-store-yearly-demand', 'put', '/api/v1/pharmacy/demand/linen/sub-store-yearly-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/linen/sub-store-demand-approve', 'post', '/api/v1/pharmacy/demand/linen/sub-store-demand-approve', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/demand/search', 'post', '/api/v1/pharmacy/demand/search', 'Pharmacy');
 
-('post_/api/v1/pharmacy/fiscal-year', 'post', '/api/v1/pharmacy/fiscal-year', 'Pharmacy'),
-('put_/api/v1/pharmacy/fiscal-year', 'put', '/api/v1/pharmacy/fiscal-year', 'Pharmacy'),
-('delete_/api/v1/pharmacy/fiscal-year/id', 'delete', '/api/v1/pharmacy/fiscal-year/id', 'Pharmacy'),
-('get_/api/v1/pharmacy/fiscal-year/current-fiscal-year', 'get', '/api/v1/pharmacy/fiscal-year/current-fiscal-year', 'Pharmacy'),
-('post_/api/v1/pharmacy/fiscal-year/current-year', 'post', '/api/v1/pharmacy/fiscal-year/current-year', 'Pharmacy'),
-('post_/api/v1/pharmacy/fiscal-year/search', 'post', '/api/v1/pharmacy/fiscal-year/search', 'Pharmacy'),
+call insert_reg_api_info('get_/api/v1/pharmacy/department-store/department', 'get', '/api/v1/pharmacy/department-store/department', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/department-store', 'post', '/api/v1/pharmacy/department-store', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/department-store/id', 'put', '/api/v1/pharmacy/department-store/id', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/department-store/search', 'post', '/api/v1/pharmacy/department-store/search', 'Pharmacy');
+call insert_reg_api_info('delete_/api/v1/pharmacy/department-store/id', 'delete', '/api/v1/pharmacy/department-store/id', 'Pharmacy');
 
-('post_/api/v1/pharmacy/inventory-item', 'post', '/api/v1/pharmacy/inventory-item', 'Pharmacy'),
-('put_/api/v1/pharmacy/inventory-item', 'put', '/api/v1/pharmacy/inventory-item', 'Pharmacy'),
-('get_/api/v1/pharmacy/inventory-item/id', 'get', '/api/v1/pharmacy/inventory-item/id', 'Pharmacy'),
-('delete_/api/v1/pharmacy/inventory-item/id', 'delete', '/api/v1/pharmacy/inventory-item/id', 'Pharmacy'),
-('post_/api/v1/pharmacy/inventory-item/item-wise-batch', 'post', '/api/v1/pharmacy/inventory-item/item-wise-batch', 'Pharmacy'),
-('post_/api/v1/pharmacy/inventory-item/search', 'post', '/api/v1/pharmacy/inventory-item/search', 'Pharmacy'),
-('post_/api/v1/pharmacy/inventory-item/search-for-prescription', 'post', '/api/v1/pharmacy/inventory-item/search-for-prescription', 'Pharmacy'),
-('post_/api/v1/pharmacy/inventory-item/search-with-stock', 'post', '/api/v1/pharmacy/inventory-item/search-with-stock', 'Pharmacy'),
-('post_/api/v1/pharmacy/inventory-item/search-by-item', 'post', '/api/v1/pharmacy/inventory-item/search-by-item', 'Pharmacy'),
-/*('post_/api/v1/pharmacy/inventory-item/global-search', 'post', '/api/v1/pharmacy/inventory-item/global-search', 'Pharmacy'),*/
+call insert_reg_api_info('post_/api/v1/pharmacy/fiscal-year', 'post', '/api/v1/pharmacy/fiscal-year', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/fiscal-year', 'put', '/api/v1/pharmacy/fiscal-year', 'Pharmacy');
+call insert_reg_api_info('delete_/api/v1/pharmacy/fiscal-year/id', 'delete', '/api/v1/pharmacy/fiscal-year/id', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/fiscal-year/current-fiscal-year', 'get', '/api/v1/pharmacy/fiscal-year/current-fiscal-year', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/fiscal-year/current-year', 'post', '/api/v1/pharmacy/fiscal-year/current-year', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/fiscal-year/search', 'post', '/api/v1/pharmacy/fiscal-year/search', 'Pharmacy');
 
-('post_/api/v1/pharmacy/item-consumption/medicine', 'post', '/api/v1/pharmacy/item-consumption/medicine', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-consumption/search', 'post', '/api/v1/pharmacy/item-consumption/search', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-consumption/approve-or-reject', 'post', '/api/v1/pharmacy/item-consumption/approve-or-reject', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-consumption/other', 'post', '/api/v1/pharmacy/item-consumption/other', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/inventory-item', 'post', '/api/v1/pharmacy/inventory-item', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/inventory-item', 'put', '/api/v1/pharmacy/inventory-item', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/inventory-item/id', 'get', '/api/v1/pharmacy/inventory-item/id', 'Pharmacy');
+call insert_reg_api_info('delete_/api/v1/pharmacy/inventory-item/id', 'delete', '/api/v1/pharmacy/inventory-item/id', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/inventory-item/item-wise-batch', 'post', '/api/v1/pharmacy/inventory-item/item-wise-batch', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/inventory-item/search', 'post', '/api/v1/pharmacy/inventory-item/search', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/inventory-item/search-for-prescription', 'post', '/api/v1/pharmacy/inventory-item/search-for-prescription', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/inventory-item/search-with-stock', 'post', '/api/v1/pharmacy/inventory-item/search-with-stock', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/inventory-item/search-by-item', 'post', '/api/v1/pharmacy/inventory-item/search-by-item', 'Pharmacy');
+/*call insert_reg_api_info('post_/api/v1/pharmacy/inventory-item/global-search', 'post', '/api/v1/pharmacy/inventory-item/global-search', 'Pharmacy');*/
 
-('post_/api/v1/pharmacy/item-consumption-detail/search', 'post', '/api/v1/pharmacy/item-consumption-detail/search', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/item-consumption/medicine', 'post', '/api/v1/pharmacy/item-consumption/medicine', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-consumption/search', 'post', '/api/v1/pharmacy/item-consumption/search', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-consumption/approve-or-reject', 'post', '/api/v1/pharmacy/item-consumption/approve-or-reject', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-consumption/other', 'post', '/api/v1/pharmacy/item-consumption/other', 'Pharmacy');
 
-('post_/api/v1/pharmacy/item-consumption-detail-template/search', 'post', '/api/v1/pharmacy/item-consumption-detail-template/search', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/item-consumption-detail/search', 'post', '/api/v1/pharmacy/item-consumption-detail/search', 'Pharmacy');
 
-('post_/api/v1/pharmacy/item-consumption-template', 'post', '/api/v1/pharmacy/item-consumption-template', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-consumption-template/search', 'post', '/api/v1/pharmacy/item-consumption-template/search', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/item-consumption-detail-template/search', 'post', '/api/v1/pharmacy/item-consumption-detail-template/search', 'Pharmacy');
 
-('post_/api/v1/pharmacy/item-issue', 'post', '/api/v1/pharmacy/item-issue', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-issue/search', 'post', '/api/v1/pharmacy/item-issue/search', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-issue/store', 'post', '/api/v1/pharmacy/item-issue/store', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-issue/cssd', 'post', '/api/v1/pharmacy/item-issue/cssd', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-issue/linen', 'post', '/api/v1/pharmacy/item-issue/linen', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/item-consumption-template', 'post', '/api/v1/pharmacy/item-consumption-template', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-consumption-template/search', 'post', '/api/v1/pharmacy/item-consumption-template/search', 'Pharmacy');
 
-('get_/api/v1/pharmacy/item-issue-detail/item-issue', 'get', '/api/v1/pharmacy/item-issue-detail/item-issue', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/item-issue', 'post', '/api/v1/pharmacy/item-issue', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-issue/search', 'post', '/api/v1/pharmacy/item-issue/search', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-issue/store', 'post', '/api/v1/pharmacy/item-issue/store', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-issue/cssd', 'post', '/api/v1/pharmacy/item-issue/cssd', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-issue/linen', 'post', '/api/v1/pharmacy/item-issue/linen', 'Pharmacy');
 
-('post_/api/v1/pharmacy/item-receive/central-pharmacy-item-receive', 'post', '/api/v1/pharmacy/item-receive/central-pharmacy-item-receive', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/store/central-item-receive', 'post', '/api/v1/pharmacy/item-receive/store/central-item-receive', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/linen/central-item-receive', 'post', '/api/v1/pharmacy/item-receive/linen/central-item-receive', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-master-list', 'post', '/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-master-list', 'Pharmacy'),
-('get_/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-detail-list', 'get', '/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-detail-list', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-approve', 'post', '/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-approve', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive-approve', 'post', '/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive-approve', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/linen/central-item-receive-approve', 'post', '/api/v1/pharmacy/item-receive/linen/central-item-receive-approve', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-update', 'post', '/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-update', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive-update', 'post', '/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive-update', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/sub-store-item-receive', 'post', '/api/v1/pharmacy/item-receive/sub-store-item-receive', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/store/sub-store-item-receive', 'post', '/api/v1/pharmacy/item-receive/store/sub-store-item-receive', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/linen/sub-store-item-receive', 'post', '/api/v1/pharmacy/item-receive/linen/sub-store-item-receive', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/cssd/sub-store-item-receive', 'post', '/api/v1/pharmacy/item-receive/cssd/sub-store-item-receive', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/challan-list', 'post', '/api/v1/pharmacy/item-receive/challan-list', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/store/opening-stock', 'post', '/api/v1/pharmacy/item-receive/store/opening-stock', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/linen/opening-stock', 'post', '/api/v1/pharmacy/item-receive/linen/opening-stock', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/store/opening-stock-approve', 'post', '/api/v1/pharmacy/item-receive/store/opening-stock-approve', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/linen/opening-stock-approve', 'post', '/api/v1/pharmacy/item-receive/linen/opening-stock-approve', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/cssd/opening-stock', 'post', '/api/v1/pharmacy/item-receive/cssd/opening-stock', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/cssd/opening-stock-approve', 'post', '/api/v1/pharmacy/item-receive/cssd/opening-stock-approve', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-receive/search', 'post', '/api/v1/pharmacy/item-receive/search', 'Pharmacy'),
-/*('post_/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive', 'post', '/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive', 'Pharmacy'),*/
+call insert_reg_api_info('get_/api/v1/pharmacy/item-issue-detail/item-issue', 'get', '/api/v1/pharmacy/item-issue-detail/item-issue', 'Pharmacy');
 
-('post_/api/v1/pharmacy/item-requisition', 'post', '/api/v1/pharmacy/item-requisition', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition', 'put', '/api/v1/pharmacy/item-requisition', 'Pharmacy'),
-('get_/api/v1/pharmacy/item-requisition', 'get', '/api/v1/pharmacy/item-requisition', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition/ipd', 'post', '/api/v1/pharmacy/item-requisition/ipd', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/ipd', 'put', '/api/v1/pharmacy/item-requisition/ipd', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition/ipd/general-store', 'post', '/api/v1/pharmacy/item-requisition/ipd/general-store', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/ipd/general-store', 'put', '/api/v1/pharmacy/item-requisition/ipd/general-store', 'Pharmacy'),
-('delete_/api/v1/pharmacy/item-requisition/id', 'delete', '/api/v1/pharmacy/item-requisition/id', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/submit', 'put', '/api/v1/pharmacy/item-requisition/submit', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/store/submit', 'put', '/api/v1/pharmacy/item-requisition/store/submit', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/linen/submit', 'put', '/api/v1/pharmacy/item-requisition/store/linen', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/approve', 'put', '/api/v1/pharmacy/item-requisition/approve', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/store/approve', 'put', '/api/v1/pharmacy/item-requisition/store/approve', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/linen/approve', 'put', '/api/v1/pharmacy/item-requisition/linen/approve', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/cssd/approve/receive-and-sterilize', 'put', '/api/v1/pharmacy/item-requisition/cssd/approve/receive-and-sterilize', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/received/id', 'put', '/api/v1/pharmacy/item-requisition/received/id', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/laundry/received', 'put', '/api/v1/pharmacy/item-requisition/laundry/received', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/laundry/condemn-received', 'put', '/api/v1/pharmacy/item-requisition/laundry/condemn-received', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition/search', 'post', '/api/v1/pharmacy/item-requisition/search', 'Pharmacy'),
-('get_/api/v1/pharmacy/item-requisition/issued-detail', 'get', '/api/v1/pharmacy/item-requisition/issued-detail', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition/store', 'post', '/api/v1/pharmacy/item-requisition/store', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition/linen', 'post', '/api/v1/pharmacy/item-requisition/linen', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/store', 'put', '/api/v1/pharmacy/item-requisition/store', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/linen', 'put', '/api/v1/pharmacy/item-requisition/linen', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition/cssd-sterilization', 'post', '/api/v1/pharmacy/item-requisition/cssd-sterilization', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition/cssd', 'post', '/api/v1/pharmacy/item-requisition/cssd/item-requisition', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/cssd/submit', 'put', '/api/v1/pharmacy/item-requisition/cssd/submit', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/cssd/approve', 'put', '/api/v1/pharmacy/item-requisition/cssd/approve', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/cssd', 'put', '/api/v1/pharmacy/item-requisition/cssd', 'Pharmacy'),
-('get_/api/v1/pharmacy/item-requisition/store/print-item-requisition-slip', 'get', '/api/v1/pharmacy/item-requisition/store/print-item-requisition-slip', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/cssd/sterilized-item-receive', 'put', '/api/v1/pharmacy/item-requisition/cssd/sterilized-item-receive', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition/laundry/item-requisition', 'post', '/api/v1/pharmacy/item-requisition/laundry/item-requisition', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/laundry/update', 'put', '/api/v1/pharmacy/item-requisition/laundry/update', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/laundry/submit', 'put', '/api/v1/pharmacy/item-requisition/laundry/submit', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/laundry/approve', 'put', '/api/v1/pharmacy/item-requisition/laundry/approve', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition/laundry/condemn-requisition', 'post', '/api/v1/pharmacy/item-requisition/laundry/condemn-requisition', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/laundry/condemn-update', 'put', '/api/v1/pharmacy/item-requisition/laundry/condemn-update', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/laundry/condemn-submit', 'put', '/api/v1/pharmacy/item-requisition/laundry/condemn-submit', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition/laundry/condemn-approve', 'put', '/api/v1/pharmacy/item-requisition/laundry/condemn-approve', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/central-pharmacy-item-receive', 'post', '/api/v1/pharmacy/item-receive/central-pharmacy-item-receive', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/store/central-item-receive', 'post', '/api/v1/pharmacy/item-receive/store/central-item-receive', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/linen/central-item-receive', 'post', '/api/v1/pharmacy/item-receive/linen/central-item-receive', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-master-list', 'post', '/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-master-list', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-detail-list', 'get', '/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-detail-list', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-approve', 'post', '/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-approve', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive-approve', 'post', '/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive-approve', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/linen/central-item-receive-approve', 'post', '/api/v1/pharmacy/item-receive/linen/central-item-receive-approve', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-update', 'post', '/api/v1/pharmacy/item-receive/central-pharmacy-item-receive-update', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive-update', 'post', '/api/v1/pharmacy/item-receive/store/central-pharmacy-item-receive-update', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/sub-store-item-receive', 'post', '/api/v1/pharmacy/item-receive/sub-store-item-receive', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/store/sub-store-item-receive', 'post', '/api/v1/pharmacy/item-receive/store/sub-store-item-receive', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/linen/sub-store-item-receive', 'post', '/api/v1/pharmacy/item-receive/linen/sub-store-item-receive', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/cssd/sub-store-item-receive', 'post', '/api/v1/pharmacy/item-receive/cssd/sub-store-item-receive', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/challan-list', 'post', '/api/v1/pharmacy/item-receive/challan-list', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/store/opening-stock', 'post', '/api/v1/pharmacy/item-receive/store/opening-stock', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/linen/opening-stock', 'post', '/api/v1/pharmacy/item-receive/linen/opening-stock', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/store/opening-stock-approve', 'post', '/api/v1/pharmacy/item-receive/store/opening-stock-approve', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/linen/opening-stock-approve', 'post', '/api/v1/pharmacy/item-receive/linen/opening-stock-approve', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/cssd/opening-stock', 'post', '/api/v1/pharmacy/item-receive/cssd/opening-stock', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/cssd/opening-stock-approve', 'post', '/api/v1/pharmacy/item-receive/cssd/opening-stock-approve', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/search', 'post', '/api/v1/pharmacy/item-receive/search', 'Pharmacy');
 
-('post_/api/v1/pharmacy/item-requisition-template', 'post', '/api/v1/pharmacy/item-requisition-template', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition-template/ipd', 'post', '/api/v1/pharmacy/item-requisition-template/ipd', 'Pharmacy'),
-('delete_/api/v1/pharmacy/item-requisition-template/ipd', 'delete', '/api/v1/pharmacy/item-requisition-template/ipd', 'Pharmacy'),
-('get_/api/v1/pharmacy/item-requisition-template/id', 'get', '/api/v1/pharmacy/item-requisition-template/id', 'Pharmacy'),
-('put_/api/v1/pharmacy/item-requisition-template/id', 'put', '/api/v1/pharmacy/item-requisition-template/id', 'Pharmacy'),
-('delete_/api/v1/pharmacy/item-requisition-template/id', 'delete', '/api/v1/pharmacy/item-requisition-template/id', 'Pharmacy'),
-('get_/api/v1/pharmacy/item-requisition-template/user-template', 'get', '/api/v1/pharmacy/item-requisition-template/user-template', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition-template/user-template-search', 'post', '/api/v1/pharmacy/item-requisition-template/user-template-search', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition-template/store', 'post', '/api/v1/pharmacy/item-requisition-template/store', 'Pharmacy'),
-('delete_/api/v1/pharmacy/item-requisition-template/store', 'delete', '/api/v1/pharmacy/item-requisition-template/store', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition-template/cssd', 'post', '/api/v1/pharmacy/item-requisition-template/cssd', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition-template/linen', 'post', '/api/v1/pharmacy/item-requisition-template/linen', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition-template/laundry/item-requisition-template', 'post', '/api/v1/pharmacy/item-requisition-template/laundry/item-requisition-template', 'Pharmacy'),
-('post_/api/v1/pharmacy/item-requisition-template/laundry/condemn-requisition-template', 'post', '/api/v1/pharmacy/item-requisition-template/laundry/condemn-requisition-template', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition', 'post', '/api/v1/pharmacy/item-requisition', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition', 'put', '/api/v1/pharmacy/item-requisition', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/item-requisition', 'get', '/api/v1/pharmacy/item-requisition', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition/ipd', 'post', '/api/v1/pharmacy/item-requisition/ipd', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/ipd', 'put', '/api/v1/pharmacy/item-requisition/ipd', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition/ipd/general-store', 'post', '/api/v1/pharmacy/item-requisition/ipd/general-store', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/ipd/general-store', 'put', '/api/v1/pharmacy/item-requisition/ipd/general-store', 'Pharmacy');
+call insert_reg_api_info('delete_/api/v1/pharmacy/item-requisition/id', 'delete', '/api/v1/pharmacy/item-requisition/id', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/submit', 'put', '/api/v1/pharmacy/item-requisition/submit', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/store/submit', 'put', '/api/v1/pharmacy/item-requisition/store/submit', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/linen/submit', 'put', '/api/v1/pharmacy/item-requisition/store/linen', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/approve', 'put', '/api/v1/pharmacy/item-requisition/approve', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/store/approve', 'put', '/api/v1/pharmacy/item-requisition/store/approve', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/linen/approve', 'put', '/api/v1/pharmacy/item-requisition/linen/approve', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/cssd/approve/receive-and-sterilize', 'put', '/api/v1/pharmacy/item-requisition/cssd/approve/receive-and-sterilize', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/received/id', 'put', '/api/v1/pharmacy/item-requisition/received/id', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/laundry/received', 'put', '/api/v1/pharmacy/item-requisition/laundry/received', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/laundry/condemn-received', 'put', '/api/v1/pharmacy/item-requisition/laundry/condemn-received', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition/search', 'post', '/api/v1/pharmacy/item-requisition/search', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/item-requisition/issued-detail', 'get', '/api/v1/pharmacy/item-requisition/issued-detail', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition/store', 'post', '/api/v1/pharmacy/item-requisition/store', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition/linen', 'post', '/api/v1/pharmacy/item-requisition/linen', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/store', 'put', '/api/v1/pharmacy/item-requisition/store', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/linen', 'put', '/api/v1/pharmacy/item-requisition/linen', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition/cssd-sterilization', 'post', '/api/v1/pharmacy/item-requisition/cssd-sterilization', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition/cssd', 'post', '/api/v1/pharmacy/item-requisition/cssd/item-requisition', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/cssd/submit', 'put', '/api/v1/pharmacy/item-requisition/cssd/submit', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/cssd/approve', 'put', '/api/v1/pharmacy/item-requisition/cssd/approve', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/cssd', 'put', '/api/v1/pharmacy/item-requisition/cssd', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/item-requisition/store/print-item-requisition-slip', 'get', '/api/v1/pharmacy/item-requisition/store/print-item-requisition-slip', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/cssd/sterilized-item-receive', 'put', '/api/v1/pharmacy/item-requisition/cssd/sterilized-item-receive', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition/laundry/item-requisition', 'post', '/api/v1/pharmacy/item-requisition/laundry/item-requisition', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/laundry/update', 'put', '/api/v1/pharmacy/item-requisition/laundry/update', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/laundry/submit', 'put', '/api/v1/pharmacy/item-requisition/laundry/submit', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/laundry/approve', 'put', '/api/v1/pharmacy/item-requisition/laundry/approve', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition/laundry/condemn-requisition', 'post', '/api/v1/pharmacy/item-requisition/laundry/condemn-requisition', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/laundry/condemn-update', 'put', '/api/v1/pharmacy/item-requisition/laundry/condemn-update', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/laundry/condemn-submit', 'put', '/api/v1/pharmacy/item-requisition/laundry/condemn-submit', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/laundry/condemn-approve', 'put', '/api/v1/pharmacy/item-requisition/laundry/condemn-approve', 'Pharmacy');
 
-('post_/api/v1/pharmacy/stock/save-stock', 'post', '/api/v1/pharmacy/stock/save-stock', 'Pharmacy'),
-('post_/api/v1/pharmacy/stock/item-stock-master-list', 'post', '/api/v1/pharmacy/stock/item-stock-master-list', 'Pharmacy'),
-('post_/api/v1/pharmacy/stock/item-stock-detail-list', 'post', '/api/v1/pharmacy/stock/item-stock-detail-list', 'Pharmacy'),
-('post_/api/v1/pharmacy/stock/item-stock-approve-list', 'post', '/api/v1/pharmacy/stock/item-stock-approve-list', 'Pharmacy'),
-('get_/api/v1/pharmacy/stock/item-stock-detail-list-by-receive-id', 'get', '/api/v1/pharmacy/stock/item-stock-detail-list-by-receive-id', 'Pharmacy'),
-('post_/api/v1/pharmacy/stock/item-stock-approve', 'post', '/api/v1/pharmacy/stock/item-stock-approve', 'Pharmacy'),
-('post_/api/v1/pharmacy/stock/store-item-stock', 'post', '/api/v1/pharmacy/stock/store-item-stock', 'Pharmacy'),
-('post_/api/v1/pharmacy/stock/search-stock', 'post', '/api/v1/pharmacy/stock/search-stock', 'Pharmacy'),
-('post_/api/v1/pharmacy/stock/decrease-stock', 'post', '/api/v1/pharmacy/stock/decrease-stock', 'Pharmacy'),
-('post_/api/v1/pharmacy/stock/reorder-expire-check', 'post', '/api/v1/pharmacy/stock/reorder-expire-check', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition-template', 'post', '/api/v1/pharmacy/item-requisition-template', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition-template/ipd', 'post', '/api/v1/pharmacy/item-requisition-template/ipd', 'Pharmacy');
+call insert_reg_api_info('delete_/api/v1/pharmacy/item-requisition-template/ipd', 'delete', '/api/v1/pharmacy/item-requisition-template/ipd', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/item-requisition-template/id', 'get', '/api/v1/pharmacy/item-requisition-template/id', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition-template/id', 'put', '/api/v1/pharmacy/item-requisition-template/id', 'Pharmacy');
+call insert_reg_api_info('delete_/api/v1/pharmacy/item-requisition-template/id', 'delete', '/api/v1/pharmacy/item-requisition-template/id', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/item-requisition-template/user-template', 'get', '/api/v1/pharmacy/item-requisition-template/user-template', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition-template/user-template-search', 'post', '/api/v1/pharmacy/item-requisition-template/user-template-search', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition-template/store', 'post', '/api/v1/pharmacy/item-requisition-template/store', 'Pharmacy');
+call insert_reg_api_info('delete_/api/v1/pharmacy/item-requisition-template/store', 'delete', '/api/v1/pharmacy/item-requisition-template/store', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition-template/cssd', 'post', '/api/v1/pharmacy/item-requisition-template/cssd', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition-template/linen', 'post', '/api/v1/pharmacy/item-requisition-template/linen', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition-template/laundry/item-requisition-template', 'post', '/api/v1/pharmacy/item-requisition-template/laundry/item-requisition-template', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition-template/laundry/condemn-requisition-template', 'post', '/api/v1/pharmacy/item-requisition-template/laundry/condemn-requisition-template', 'Pharmacy');
 
-('post_/api/v1/pharmacy/stock-detail/search', 'post', '/api/v1/pharmacy/stock-detail/search', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/stock/save-stock', 'post', '/api/v1/pharmacy/stock/save-stock', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/stock/item-stock-master-list', 'post', '/api/v1/pharmacy/stock/item-stock-master-list', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/stock/item-stock-detail-list', 'post', '/api/v1/pharmacy/stock/item-stock-detail-list', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/stock/item-stock-approve-list', 'post', '/api/v1/pharmacy/stock/item-stock-approve-list', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/stock/item-stock-detail-list-by-receive-id', 'get', '/api/v1/pharmacy/stock/item-stock-detail-list-by-receive-id', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/stock/item-stock-approve', 'post', '/api/v1/pharmacy/stock/item-stock-approve', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/stock/store-item-stock', 'post', '/api/v1/pharmacy/stock/store-item-stock', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/stock/search-stock', 'post', '/api/v1/pharmacy/stock/search-stock', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/stock/decrease-stock', 'post', '/api/v1/pharmacy/stock/decrease-stock', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/stock/reorder-expire-check', 'post', '/api/v1/pharmacy/stock/reorder-expire-check', 'Pharmacy');
 
-('post_/api/v1/pharmacy/medicine-delivery/save/with-medicine-delivery-dto', 'post', '/api/v1/pharmacy/medicine-delivery/save/with-medicine-delivery-dto', 'Pharmacy'),
-('post_/api/v1/pharmacy/medicine-delivery/update/with-medicine-delivery-dto', 'post', '/api/v1/pharmacy/medicine-delivery/update/with-medicine-delivery-dto', 'Pharmacy'),
-('put_/api/v1/pharmacy/medicine-delivery', 'put', '/api/v1/pharmacy/medicine-delivery', 'Pharmacy'),
-('delete_/api/v1/pharmacy/medicine-delivery', 'delete', '/api/v1/pharmacy/medicine-delivery', 'Pharmacy'),
-('post_/api/v1/pharmacy/medicine-delivery/search', 'post', '/api/v1/pharmacy/medicine-delivery/search', 'Pharmacy'),
-('post_/api/v1/pharmacy/medicine-delivery/with-medicine-delivery-detail-list/search', 'post', '/api/v1/pharmacy/medicine-delivery/with-medicine-delivery-detail-list/search', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/stock-detail/search', 'post', '/api/v1/pharmacy/stock-detail/search', 'Pharmacy');
 
-('post_/api/v1/pharmacy/medicine-delivery-detail', 'post', '/api/v1/pharmacy/medicine-delivery-detail', 'Pharmacy'),
-('delete_/api/v1/pharmacy/medicine-delivery-detail', 'delete', '/api/v1/pharmacy/medicine-delivery-detail', 'Pharmacy'),
-('post_/api/v1/pharmacy/medicine-delivery-detail/search', 'post', '/api/v1/pharmacy/medicine-delivery-detail/search', 'Pharmacy'),
-('post_/api/v1/pharmacy/medicine-delivery-detail/with-medicine-delivery/search', 'post', '/api/v1/pharmacy/medicine-delivery-detail/with-medicine-delivery/search', 'Pharmacy'),
-('get_/api/v1/pharmacy/medicine-delivery-detail/delivery-id', 'get', '/api/v1/pharmacy/medicine-delivery-detail/delivery-id', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery/save/with-medicine-delivery-dto', 'post', '/api/v1/pharmacy/medicine-delivery/save/with-medicine-delivery-dto', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery/update/with-medicine-delivery-dto', 'post', '/api/v1/pharmacy/medicine-delivery/update/with-medicine-delivery-dto', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/medicine-delivery', 'put', '/api/v1/pharmacy/medicine-delivery', 'Pharmacy');
+call insert_reg_api_info('delete_/api/v1/pharmacy/medicine-delivery', 'delete', '/api/v1/pharmacy/medicine-delivery', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery/search', 'post', '/api/v1/pharmacy/medicine-delivery/search', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery/with-medicine-delivery-detail-list/search', 'post', '/api/v1/pharmacy/medicine-delivery/with-medicine-delivery-detail-list/search', 'Pharmacy');
 
-/*('post_/api/v1/pharmacy/medicine-delivery-detail-partial', 'post', '/api/v1/pharmacy/medicine-delivery-detail-partial', 'Pharmacy'),
-('put_/api/v1/pharmacy/medicine-delivery-detail-partial', 'put', '/api/v1/pharmacy/medicine-delivery-detail-partial', 'Pharmacy'),*/
-('delete_/api/v1/pharmacy/medicine-delivery-detail-partial', 'delete', '/api/v1/pharmacy/medicine-delivery-detail-partial', 'Pharmacy'),
-('post_/api/v1/pharmacy/medicine-delivery-detail-partial/search', 'post', '/api/v1/pharmacy/medicine-delivery-detail-partial/search', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery-detail', 'post', '/api/v1/pharmacy/medicine-delivery-detail', 'Pharmacy');
+call insert_reg_api_info('delete_/api/v1/pharmacy/medicine-delivery-detail', 'delete', '/api/v1/pharmacy/medicine-delivery-detail', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery-detail/search', 'post', '/api/v1/pharmacy/medicine-delivery-detail/search', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery-detail/with-medicine-delivery/search', 'post', '/api/v1/pharmacy/medicine-delivery-detail/with-medicine-delivery/search', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/medicine-delivery-detail/delivery-id', 'get', '/api/v1/pharmacy/medicine-delivery-detail/delivery-id', 'Pharmacy');
 
-('post_/api/v1/pharmacy/medicine-delivery-policy-setup', 'post', '/api/v1/pharmacy/medicine-delivery-policy-setup', 'Pharmacy'),
-('put_/api/v1/pharmacy/medicine-delivery-policy-setup', 'put', '/api/v1/pharmacy/medicine-delivery-policy-setup', 'Pharmacy'),
-('post_/api/v1/pharmacy/medicine-delivery-policy-setup/search', 'post', '/api/v1/pharmacy/medicine-delivery-policy-setup/search', 'Pharmacy'),
-('post_/api/v1/pharmacy/medicine-delivery-policy-setup/search-item-policy-not-setup', 'post', '/api/v1/pharmacy/medicine-delivery-policy-setup/search-item-policy-not-setup', 'Pharmacy'),
+call insert_reg_api_info('delete_/api/v1/pharmacy/medicine-delivery-detail-partial', 'delete', '/api/v1/pharmacy/medicine-delivery-detail-partial', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery-detail-partial/search', 'post', '/api/v1/pharmacy/medicine-delivery-detail-partial/search', 'Pharmacy');
 
-('post_/api/v1/pharmacy/inventory-lookup-detail', 'post', '/api/v1/pharmacy/inventory-lookup-detail', 'Pharmacy'),
-('get_/api/v1/pharmacy/inventory-lookup-detail', 'get', '/api/v1/pharmacy/inventory-lookup-detail', 'Pharmacy'),
-('put_/api/v1/pharmacy/inventory-lookup-detail', 'put', '/api/v1/pharmacy/inventory-lookup-detail', 'Pharmacy'),
-('delete_/api/v1/pharmacy/inventory-lookup-detail', 'delete', '/api/v1/pharmacy/inventory-lookup-detail', 'Pharmacy'),
-('post_/api/v1/pharmacy/inventory-lookup-detail/search', 'post', '/api/v1/pharmacy/inventory-lookup-detail/search', 'Pharmacy'),
-('post_/api/v1/pharmacy/inventory-lookup-detail/byEnumKeyList', 'post', '/api/v1/pharmacy/inventory-lookup-detail/byEnumKeyList', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery-policy-setup', 'post', '/api/v1/pharmacy/medicine-delivery-policy-setup', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/medicine-delivery-policy-setup', 'put', '/api/v1/pharmacy/medicine-delivery-policy-setup', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery-policy-setup/search', 'post', '/api/v1/pharmacy/medicine-delivery-policy-setup/search', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery-policy-setup/search-item-policy-not-setup', 'post', '/api/v1/pharmacy/medicine-delivery-policy-setup/search-item-policy-not-setup', 'Pharmacy');
 
-('get_/api/v1/pharmacy/pharmacy-lookup-enum/pack-type', 'get', '/api/v1/pharmacy/pharmacy-lookup-enum/pack-type','Pharmacy'),
-('get_/api/v1/pharmacy/pharmacy-lookup-enum/lookup-enum', 'get', '/api/v1/pharmacy/pharmacy-lookup-enum/lookup-enum','Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/inventory-lookup-detail', 'post', '/api/v1/pharmacy/inventory-lookup-detail', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/inventory-lookup-detail', 'get', '/api/v1/pharmacy/inventory-lookup-detail', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/inventory-lookup-detail', 'put', '/api/v1/pharmacy/inventory-lookup-detail', 'Pharmacy');
+call insert_reg_api_info('delete_/api/v1/pharmacy/inventory-lookup-detail', 'delete', '/api/v1/pharmacy/inventory-lookup-detail', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/inventory-lookup-detail/search', 'post', '/api/v1/pharmacy/inventory-lookup-detail/search', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/inventory-lookup-detail/byEnumKeyList', 'post', '/api/v1/pharmacy/inventory-lookup-detail/byEnumKeyList', 'Pharmacy');
 
-('get_/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-slip/prescriptionId', 'get', '/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-slip/prescriptionId','Pharmacy'),
-('get_/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip', 'get', '/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip','Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'Pharmacy'),
-('get_/api/v1/pharmacy/pharmacy-report/opening-balance-report', 'get', '/api/v1/pharmacy/pharmacy-report/opening-balance-report','Pharmacy'),
-('get_/api/v1/pharmacy/pharmacy-report/reconciliation-workList-report', 'get', '/api/v1/pharmacy/pharmacy-report/reconciliation-workList-report','Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-report','Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-medicine-expired-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-expired-report','Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-medicine-issue-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-issue-report','Pharmacy'),
-('get_/api/v1/pharmacy/pharmacy-report/print-medicine-issue-slip/id', 'get', '/api/v1/pharmacy/pharmacy-report/print-medicine-issue-slip/id','Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-summary', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-summary','Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-detail', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-detail','Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-opening-balance-challan', 'post', '/api/v1/pharmacy/pharmacy-report/print-opening-balance-challan','Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-monthly-receive-stock-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-monthly-receive-stock-report', 'Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-medicine-batch-wise-stock', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-batch-wise-stock', 'Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-medicine-stock-ledger-detail', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-stock-ledger-detail', 'Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-item-wise-current-stock', 'post', '/api/v1/pharmacy/pharmacy-report/print-item-wise-current-stock', 'Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-store-wise-reconciliation-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-store-wise-reconciliation-report', 'Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-store-wise-monthly-demand-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-store-wise-monthly-demand-report', 'Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-medicine-stock-ledger-summary', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-stock-ledger-summary', 'Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/print-category-wise-medicine-delivery-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-category-wise-medicine-delivery-report', 'Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/department-wise-medicine-delivery-report', 'post', '/api/v1/pharmacy/pharmacy-report/department-wise-medicine-delivery-report', 'Pharmacy'),
-('post_/api/v1/pharmacy/pharmacy-report/supplier-wise-stock-report', 'post', '/api/v1/pharmacy/pharmacy-report/supplier-wise-stock-report', 'Pharmacy'),
-('get_/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'get', '/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'Pharmacy'),
+call insert_reg_api_info('get_/api/v1/pharmacy/pharmacy-lookup-enum/pack-type', 'get', '/api/v1/pharmacy/pharmacy-lookup-enum/pack-type','Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/pharmacy-lookup-enum/lookup-enum', 'get', '/api/v1/pharmacy/pharmacy-lookup-enum/lookup-enum','Pharmacy');
 
-('post_/api/v1/pharmacy/stock-delivery-policy-setup', 'post', '/api/v1/pharmacy/stock-delivery-policy-setup', 'Pharmacy'),
+call insert_reg_api_info('get_/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-slip/prescriptionId', 'get', '/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-slip/prescriptionId','Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip', 'get', '/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip','Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/pharmacy-report/opening-balance-report', 'get', '/api/v1/pharmacy/pharmacy-report/opening-balance-report','Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/pharmacy-report/reconciliation-workList-report', 'get', '/api/v1/pharmacy/pharmacy-report/reconciliation-workList-report','Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-report','Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-medicine-expired-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-expired-report','Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-medicine-issue-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-issue-report','Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/pharmacy-report/print-medicine-issue-slip/id', 'get', '/api/v1/pharmacy/pharmacy-report/print-medicine-issue-slip/id','Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-summary', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-summary','Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-detail', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-detail','Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-opening-balance-challan', 'post', '/api/v1/pharmacy/pharmacy-report/print-opening-balance-challan','Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-monthly-receive-stock-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-monthly-receive-stock-report', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-medicine-batch-wise-stock', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-batch-wise-stock', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-medicine-stock-ledger-detail', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-stock-ledger-detail', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-item-wise-current-stock', 'post', '/api/v1/pharmacy/pharmacy-report/print-item-wise-current-stock', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-store-wise-reconciliation-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-store-wise-reconciliation-report', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-store-wise-monthly-demand-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-store-wise-monthly-demand-report', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-medicine-stock-ledger-summary', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-stock-ledger-summary', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-category-wise-medicine-delivery-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-category-wise-medicine-delivery-report', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/department-wise-medicine-delivery-report', 'post', '/api/v1/pharmacy/pharmacy-report/department-wise-medicine-delivery-report', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/supplier-wise-stock-report', 'post', '/api/v1/pharmacy/pharmacy-report/supplier-wise-stock-report', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'get', '/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'Pharmacy');
 
-('post_/api/v1/pharmacy/stock-reconciliation', 'post', '/api/v1/pharmacy/stock-reconciliation', 'Pharmacy'),
-('post_/api/v1/pharmacy/stock-reconciliation/store', 'post', '/api/v1/pharmacy/stock-reconciliation/store', 'Pharmacy'),
-('post_/api/v1/pharmacy/stock-reconciliation/linen', 'post', '/api/v1/pharmacy/stock-reconciliation/linen', 'Pharmacy'),
-('put_/api/v1/pharmacy/stock-reconciliation/submit', 'put', '/api/v1/pharmacy/stock-reconciliation/submit', 'Pharmacy'),
-('put_/api/v1/pharmacy/stock-reconciliation/store/approve', 'put', '/api/v1/pharmacy/stock-reconciliation/store/approve', 'Pharmacy'),
-('put_/api/v1/pharmacy/stock-reconciliation/linen/approve', 'put', '/api/v1/pharmacy/stock-reconciliation/linen/approve', 'Pharmacy'),
-('post_/api/v1/pharmacy/stock-reconciliation/search', 'post', '/api/v1/pharmacy/stock-reconciliation/search', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/stock-delivery-policy-setup', 'post', '/api/v1/pharmacy/stock-delivery-policy-setup', 'Pharmacy');
 
-('get_/api/v1/pharmacy/stock-reconciliation-detail/reconciliation-id', 'get', '/api/v1/pharmacy/stock-reconciliation-detail/reconciliation-id', 'Pharmacy'),
+call insert_reg_api_info('post_/api/v1/pharmacy/stock-reconciliation', 'post', '/api/v1/pharmacy/stock-reconciliation', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/stock-reconciliation/store', 'post', '/api/v1/pharmacy/stock-reconciliation/store', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/stock-reconciliation/linen', 'post', '/api/v1/pharmacy/stock-reconciliation/linen', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/stock-reconciliation/submit', 'put', '/api/v1/pharmacy/stock-reconciliation/submit', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/stock-reconciliation/store/approve', 'put', '/api/v1/pharmacy/stock-reconciliation/store/approve', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/stock-reconciliation/linen/approve', 'put', '/api/v1/pharmacy/stock-reconciliation/linen/approve', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/stock-reconciliation/search', 'post', '/api/v1/pharmacy/stock-reconciliation/search', 'Pharmacy');
 
-('post_/api/v1/pharmacy/store', 'post', '/api/v1/pharmacy/store', 'Pharmacy'),
-('put_/api/v1/pharmacy/store', 'put', '/api/v1/pharmacy/store', 'Pharmacy'),
-('delete_/api/v1/pharmacy/store', 'delete', '/api/v1/pharmacy/store', 'Pharmacy'),
-('post_/api/v1/pharmacy/store/search', 'post', '/api/v1/pharmacy/store/search', 'Pharmacy'),
-('post_/api/v1/pharmacy/store/search-list', 'post', '/api/v1/pharmacy/store/search-list', 'Pharmacy'),
-('post_/api/v1/pharmacy/store/current-employee-store-list', 'post', '/api/v1/pharmacy/store/current-employee-store-list', 'Pharmacy'),
+call insert_reg_api_info('get_/api/v1/pharmacy/stock-reconciliation-detail/reconciliation-id', 'get', '/api/v1/pharmacy/stock-reconciliation-detail/reconciliation-id', 'Pharmacy');
 
-('get_/api/v1/pharmacy/store-report/print-store-item-issue-slip', 'get', '/api/v1/pharmacy/store-report/print-store-item-issue-slip', 'Pharmacy')
-;
+call insert_reg_api_info('post_/api/v1/pharmacy/store', 'post', '/api/v1/pharmacy/store', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/store', 'put', '/api/v1/pharmacy/store', 'Pharmacy');
+call insert_reg_api_info('delete_/api/v1/pharmacy/store', 'delete', '/api/v1/pharmacy/store', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/store/search', 'post', '/api/v1/pharmacy/store/search', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/store/search-list', 'post', '/api/v1/pharmacy/store/search-list', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/store/current-employee-store-list', 'post', '/api/v1/pharmacy/store/current-employee-store-list', 'Pharmacy');
+
+call insert_reg_api_info('get_/api/v1/pharmacy/store-report/print-store-item-issue-slip', 'get', '/api/v1/pharmacy/store-report/print-store-item-issue-slip', 'Pharmacy');

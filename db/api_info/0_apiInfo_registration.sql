@@ -1,178 +1,168 @@
-INSERT INTO reg_api_info (id, method, uri, module_enum_key) VALUES
-('post_/api/v1/registration/api-info/search', 'post', '/api/v1/registration/api-info/search', 'Registration'),
-('post_/api/v1/registration/api-info/search/by-role-api-info', 'post', '/api/v1/registration/api-info/search/by-role-api-info', 'Registration'),
-('post_/api/v1/registration/api-info/save-list', 'post', '/api/v1/registration/api-info/save-list', 'Registration'),
 
-('post_/api/v1/registration/queue-display-doctor', 'post', '/api/v1/registration/queue-display-doctor', 'Registration'),
-('put_/api/v1/registration/queue-display-doctor', 'put', '/api/v1/registration/queue-display-doctor', 'Registration'),
-('post_/api/v1/registration/queue-display-doctor/search', 'post', '/api/v1/registration/queue-display-doctor/search', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/api-info/search', 'post', '/api/v1/registration/api-info/search', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/api-info/search/by-role-api-info', 'post', '/api/v1/registration/api-info/search/by-role-api-info', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/api-info/save-list', 'post', '/api/v1/registration/api-info/save-list', 'Registration');
 
-('post_/api/v1/registration/queue-display-room', 'post', '/api/v1/registration/queue-display-room', 'Registration'),
-('post_/api/v1/registration/queue-display-room/getQueueDisplayWithDepartment', 'post', '/api/v1/registration/queue-display-room/getQueueDisplayWithDepartment', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/queue-display-doctor', 'post', '/api/v1/registration/queue-display-doctor', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/queue-display-doctor', 'put', '/api/v1/registration/queue-display-doctor', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/queue-display-doctor/search', 'post', '/api/v1/registration/queue-display-doctor/search', 'Registration');
 
-('post_/api/v1/registration/branch', 'post', '/api/v1/registration/branch', 'Registration'),
-('put_/api/v1/registration/branch', 'put', '/api/v1/registration/branch', 'Registration'),
-('delete_/api/v1/registration/branch', 'delete', '/api/v1/registration/branch', 'Registration'),
-('post_/api/v1/registration/branch/search', 'post', '/api/v1/registration/branch/search', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/queue-display-room', 'post', '/api/v1/registration/queue-display-room', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/queue-display-room/getQueueDisplayWithDepartment', 'post', '/api/v1/registration/queue-display-room/getQueueDisplayWithDepartment', 'Registration');
 
-('post_/api/v1/registration/department', 'post', '/api/v1/registration/department', 'Registration'),
-('put_/api/v1/registration/department', 'put', '/api/v1/registration/department', 'Registration'),
-('delete_/api/v1/registration/department', 'delete', '/api/v1/registration/department', 'Registration'),
-('post_/api/v1/registration/department/search', 'post', '/api/v1/registration/department/search', 'Registration'),
-('post_/api/v1/registration/department/patient/search', 'post', '/api/v1/registration/department/patient/search', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/branch', 'post', '/api/v1/registration/branch', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/branch', 'put', '/api/v1/registration/branch', 'Registration');
+call insert_reg_api_info('delete_/api/v1/registration/branch', 'delete', '/api/v1/registration/branch', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/branch/search', 'post', '/api/v1/registration/branch/search', 'Registration');
 
-('post_/api/v1/registration/department-room', 'post', '/api/v1/registration/department-room', 'Registration'),
-('post_/api/v1/registration/department-room/search-with-department-room', 'post', '/api/v1/registration/department-room/search-with-department-room', 'Registration'),
-('post_/api/v1/registration/department-room/search', 'post', '/api/v1/registration/department-room/search', 'Registration'),
-('get_/api/v1/registration/department-room/getByCurrentEmployee', 'get', '/api/v1/registration/department-room/getByCurrentEmployee', 'Registration'),
-('get_/api/v1/registration/department-room/department', 'get', '/api/v1/registration/department-room/department', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/department', 'post', '/api/v1/registration/department', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/department', 'put', '/api/v1/registration/department', 'Registration');
+call insert_reg_api_info('delete_/api/v1/registration/department', 'delete', '/api/v1/registration/department', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/department/search', 'post', '/api/v1/registration/department/search', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/department/patient/search', 'post', '/api/v1/registration/department/patient/search', 'Registration');
 
-('post_/api/v1/registration/employee', 'post', '/api/v1/registration/employee', 'Registration'),
-('put_/api/v1/registration/employee', 'put', '/api/v1/registration/employee', 'Registration'),
-('delete_/api/v1/registration/employee', 'delete', '/api/v1/registration/employee', 'Registration'),
-('get_/api/v1/registration/employee', 'get', '/api/v1/registration/employee', 'Registration'),
-('post_/api/v1/registration/employee/search', 'post', '/api/v1/registration/employee/search', 'Registration'),
-('get_/api/v1/registration/employee/employeeTypeList', 'get', '/api/v1/registration/employee/employeeTypeList', 'Registration'),
-('put_/api/v1/registration/employee/profile', 'put', '/api/v1/registration/employee/profile', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/department-room', 'post', '/api/v1/registration/department-room', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/department-room/search-with-department-room', 'post', '/api/v1/registration/department-room/search-with-department-room', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/department-room/search', 'post', '/api/v1/registration/department-room/search', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/department-room/getByCurrentEmployee', 'get', '/api/v1/registration/department-room/getByCurrentEmployee', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/department-room/department', 'get', '/api/v1/registration/department-room/department', 'Registration');
 
-('post_/api/v1/registration/employee-department', 'post', '/api/v1/registration/employee-department', 'Registration'),
-('delete_/api/v1/registration/employee-department', 'delete', '/api/v1/registration/employee-department', 'Registration'),
-('post_/api/v1/registration/employee-department/search/with-employee-and-department', 'post', '/api/v1/registration/employee-department/search/with-employee-and-department', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/employee', 'post', '/api/v1/registration/employee', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/employee', 'put', '/api/v1/registration/employee', 'Registration');
+call insert_reg_api_info('delete_/api/v1/registration/employee', 'delete', '/api/v1/registration/employee', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/employee', 'get', '/api/v1/registration/employee', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee/search', 'post', '/api/v1/registration/employee/search', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/employee/employeeTypeList', 'get', '/api/v1/registration/employee/employeeTypeList', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/employee/profile', 'put', '/api/v1/registration/employee/profile', 'Registration');
 
-('post_/api/v1/registration/employee-resource-wise-access/save', 'post', '/api/v1/registration/employee-resource-wise-access/save', 'Registration'),
-('put_/api/v1/registration/employee-resource-wise-access/update', 'put', '/api/v1/registration/employee-resource-wise-access/update', 'Registration'),
-('put_/api/v1/registration/employee-resource-wise-access/update-default', 'put', '/api/v1/registration/employee-resource-wise-access/update-default', 'Registration'),
-('post_/api/v1/registration/employee-resource-wise-access/delete', 'post', '/api/v1/registration/employee-resource-wise-access/delete', 'Registration'),
-('post_/api/v1/registration/employee-resource-wise-access/search', 'post', '/api/v1/registration/employee-resource-wise-access/search', 'Registration'),
--- ('post_/api/v1/registration/employee-resource-wise-access/store-access-save', 'post', '/api/v1/registration/employee-resource-wise-access/store-access-save', 'Registration'),
--- ('put_/api/v1/registration/employee-resource-wise-access/store-access-update', 'put', '/api/v1/registration/employee-resource-wise-access/store-access-update', 'Registration'),
-('post_/api/v1/registration/employee-resource-wise-access/search-by-resource', 'post', '/api/v1/registration/employee-resource-wise-access/search-by-resource', 'Registration'),
-('get_/api/v1/registration/employee-resource-wise-access/branchListByCurrentEmployee', 'get', '/api/v1/registration/employee-resource-wise-access/branchListByCurrentEmployee', 'Registration'),
-('get_/api/v1/registration/employee-resource-wise-access/employeeListByBranchList', 'get', '/api/v1/registration/employee-resource-wise-access/employeeListByBranchList', 'Registration'),
-('post_/api/v1/registration/employee-resource-wise-access/departmentListByCurrentEmployee', 'post', '/api/v1/registration/employee-resource-wise-access/departmentListByCurrentEmployee', 'Registration'),
-('post_/api/v1/registration/employee-resource-wise-access/employeeListByDepartmentList', 'post', '/api/v1/registration/employee-resource-wise-access/employeeListByDepartmentList', 'Registration'),
-('post_/api/v1/registration/employee-resource-wise-access/roomListByCurrentEmployeeAndDepartment', 'post', '/api/v1/registration/employee-resource-wise-access/roomListByCurrentEmployeeAndDepartment', 'Registration'),
-('post_/api/v1/registration/employee-resource-wise-access/roomListByCurrentEmployee', 'post', '/api/v1/registration/employee-resource-wise-access/roomListByCurrentEmployee', 'Registration'),
-('post_/api/v1/registration/employee-resource-wise-access/employee-wise-room', 'post', '/api/v1/registration/employee-resource-wise-access/employee-wise-room', 'Registration'),
-('post_/api/v1/registration/employee-resource-wise-access/employeeListByCurrentEmployee', 'post', '/api/v1/registration/employee-resource-wise-access/employeeListByCurrentEmployee', 'Registration'),
-('post_/api/v1/registration/employee-resource-wise-access/employee-wise-employee', 'post', '/api/v1/registration/employee-resource-wise-access/employee-wise-employee', 'Registration'),
-('post_/api/v1/registration/employee-resource-wise-access/storeListByCurrentEmployee', 'post', '/api/v1/registration/employee-resource-wise-access/storeListByCurrentEmployee', 'Registration'),
-('post_/api/v1/registration/employee-resource-wise-access/employee-wise-store', 'post', '/api/v1/registration/employee-resource-wise-access/employee-wise-store', 'Registration'),
-('post_/api/v1/registration/employee-resource-wise-access/authority-transfer-save', 'post', '/api/v1/registration/employee-resource-wise-access/authority-transfer-save', 'Registration'),
-('put_/api/v1/registration/employee-resource-wise-access/authority-transfer-update', 'put', '/api/v1/registration/employee-resource-wise-access/authority-transfer-update', 'Registration'),
-('get_/api/v1/registration/employee-resource-wise-access/id', 'get', '/api/v1/registration/employee-resource-wise-access/id', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/employee-department', 'post', '/api/v1/registration/employee-department', 'Registration');
+call insert_reg_api_info('delete_/api/v1/registration/employee-department', 'delete', '/api/v1/registration/employee-department', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-department/search/with-employee-and-department', 'post', '/api/v1/registration/employee-department/search/with-employee-and-department', 'Registration');
 
-('post_/api/v1/registration/employee-role', 'post', '/api/v1/registration/employee-role', 'Registration'),
-('post_/api/v1/registration/employee-role/saveEmployeeWithSystemAdminRole', 'post', '/api/v1/registration/employee-role/saveEmployeeWithSystemAdminRole', 'Registration'),
-('delete_/api/v1/registration/employee-role', 'delete', '/api/v1/registration/employee-role', 'Registration'),
-('post_/api/v1/registration/employee-role/search/with-employee-and-role', 'post', '/api/v1/registration/employee-role/search/with-employee-and-role', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/save', 'post', '/api/v1/registration/employee-resource-wise-access/save', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/employee-resource-wise-access/update', 'put', '/api/v1/registration/employee-resource-wise-access/update', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/employee-resource-wise-access/update-default', 'put', '/api/v1/registration/employee-resource-wise-access/update-default', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/delete', 'post', '/api/v1/registration/employee-resource-wise-access/delete', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/search', 'post', '/api/v1/registration/employee-resource-wise-access/search', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/search-by-resource', 'post', '/api/v1/registration/employee-resource-wise-access/search-by-resource', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/employee-resource-wise-access/branchListByCurrentEmployee', 'get', '/api/v1/registration/employee-resource-wise-access/branchListByCurrentEmployee', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/employee-resource-wise-access/employeeListByBranchList', 'get', '/api/v1/registration/employee-resource-wise-access/employeeListByBranchList', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/departmentListByCurrentEmployee', 'post', '/api/v1/registration/employee-resource-wise-access/departmentListByCurrentEmployee', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/employeeListByDepartmentList', 'post', '/api/v1/registration/employee-resource-wise-access/employeeListByDepartmentList', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/roomListByCurrentEmployeeAndDepartment', 'post', '/api/v1/registration/employee-resource-wise-access/roomListByCurrentEmployeeAndDepartment', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/roomListByCurrentEmployee', 'post', '/api/v1/registration/employee-resource-wise-access/roomListByCurrentEmployee', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/employee-wise-room', 'post', '/api/v1/registration/employee-resource-wise-access/employee-wise-room', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/employeeListByCurrentEmployee', 'post', '/api/v1/registration/employee-resource-wise-access/employeeListByCurrentEmployee', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/employee-wise-employee', 'post', '/api/v1/registration/employee-resource-wise-access/employee-wise-employee', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/storeListByCurrentEmployee', 'post', '/api/v1/registration/employee-resource-wise-access/storeListByCurrentEmployee', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/employee-wise-store', 'post', '/api/v1/registration/employee-resource-wise-access/employee-wise-store', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-resource-wise-access/authority-transfer-save', 'post', '/api/v1/registration/employee-resource-wise-access/authority-transfer-save', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/employee-resource-wise-access/authority-transfer-update', 'put', '/api/v1/registration/employee-resource-wise-access/authority-transfer-update', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/employee-resource-wise-access/id', 'get', '/api/v1/registration/employee-resource-wise-access/id', 'Registration');
 
-('post_/api/v1/registration/file-upload-download/prescription-file-upload', 'post', '/api/v1/registration/file-upload-download/prescription-file-upload', 'Registration'),
-('post_/api/v1/registration/file-upload-download/employee-signature-upload', 'post', '/api/v1/registration/file-upload-download/employee-signature-upload', 'Registration'),
-('post_/api/v1/registration/file-upload-download/invoice-refund-document-upload', 'post', '/api/v1/registration/file-upload-download/invoice-refund-document-upload', 'Registration'),
-('post_/api/v1/registration/file-upload-download/patient-police-case-file-upload', 'post', '/api/v1/registration/file-upload-download/patient-police-case-file-upload', 'Registration'),
-('post_/api/v1/registration/file-upload-download/patient-icu-consent-file', 'post', '/api/v1/registration/file-upload-download/patient-icu-consent-file', 'Registration'),
-('post_/api/v1/registration/file-upload-download/opd-bill-collection-file', 'post', '/api/v1/registration/file-upload-download/opd-bill-collection-file', 'Registration'),
-('get_/api/v1/registration/file-upload-download/download', 'get', '/api/v1/registration/file-upload-download/download', 'Registration'),
-('post_/api/v1/registration/file-upload-download/employee-profile-image-upload', 'post', '/api/v1/registration/file-upload-download/employee-profile-image-upload', 'Registration'),
-('post_/api/v1/registration/file-upload-download/patient-death-registration-nid-file-upload', 'post', '/api/v1/registration/file-upload-download/patient-death-registration-nid-file-upload', 'Registration'),
-('post_/api/v1/registration/file-upload-download/out-sample-file-upload', 'post', '/api/v1/registration/file-upload-download/out-sample-file-upload', 'Registration'),
-('post_/api/v1/registration/file-upload-download/death-declaration-file-upload', 'post', '/api/v1/registration/file-upload-download/death-declaration-file-upload', 'Registration'),
-('get_/api/v1/registration/file-upload-download/employee-profile-image-download', 'get', '/api/v1/registration/file-upload-download/death-declaration-file-upload', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/employee-role', 'post', '/api/v1/registration/employee-role', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-role/saveEmployeeWithSystemAdminRole', 'post', '/api/v1/registration/employee-role/saveEmployeeWithSystemAdminRole', 'Registration');
+call insert_reg_api_info('delete_/api/v1/registration/employee-role', 'delete', '/api/v1/registration/employee-role', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/employee-role/search/with-employee-and-role', 'post', '/api/v1/registration/employee-role/search/with-employee-and-role', 'Registration');
 
-('post_/api/v1/registration/forget-password', 'post', '/api/v1/registration/forget-password', 'Registration'),
-('post_/api/v1/registration/forget-password/code-verify', 'post', '/api/v1/registration/forget-password/code-verify', 'Registration'),
-('post_/api/v1/registration/forget-password/reset-password', 'post', '/api/v1/registration/forget-password/reset-password', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/file-upload-download/prescription-file-upload', 'post', '/api/v1/registration/file-upload-download/prescription-file-upload', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/file-upload-download/employee-signature-upload', 'post', '/api/v1/registration/file-upload-download/employee-signature-upload', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/file-upload-download/invoice-refund-document-upload', 'post', '/api/v1/registration/file-upload-download/invoice-refund-document-upload', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/file-upload-download/patient-police-case-file-upload', 'post', '/api/v1/registration/file-upload-download/patient-police-case-file-upload', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/file-upload-download/patient-icu-consent-file', 'post', '/api/v1/registration/file-upload-download/patient-icu-consent-file', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/file-upload-download/opd-bill-collection-file', 'post', '/api/v1/registration/file-upload-download/opd-bill-collection-file', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/file-upload-download/download', 'get', '/api/v1/registration/file-upload-download/download', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/file-upload-download/employee-profile-image-upload', 'post', '/api/v1/registration/file-upload-download/employee-profile-image-upload', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/file-upload-download/patient-death-registration-nid-file-upload', 'post', '/api/v1/registration/file-upload-download/patient-death-registration-nid-file-upload', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/file-upload-download/out-sample-file-upload', 'post', '/api/v1/registration/file-upload-download/out-sample-file-upload', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/file-upload-download/death-declaration-file-upload', 'post', '/api/v1/registration/file-upload-download/death-declaration-file-upload', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/file-upload-download/employee-profile-image-download', 'get', '/api/v1/registration/file-upload-download/death-declaration-file-upload', 'Registration');
 
-('post_/api/v1/registration/lookup-detail', 'post', '/api/v1/registration/lookup-detail', 'Registration'),
-('put_/api/v1/registration/lookup-detail', 'put', '/api/v1/registration/lookup-detail', 'Registration'),
-('delete_/api/v1/registration/lookup-detail', 'delete', '/api/v1/registration/lookup-detail', 'Registration'),
-('post_/api/v1/registration/lookup-detail/byEnumKeyList', 'post', '/api/v1/registration/lookup-detail/byEnumKeyList', 'Registration'),
-('post_/api/v1/registration/lookup-detail/patient/byEnumKeyList', 'post', '/api/v1/registration/lookup-detail/patient/byEnumKeyList', 'Registration'),
-('post_/api/v1/registration/lookup-detail/search', 'post', '/api/v1/registration/lookup-detail/search', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/forget-password', 'post', '/api/v1/registration/forget-password', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/forget-password/code-verify', 'post', '/api/v1/registration/forget-password/code-verify', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/forget-password/reset-password', 'post', '/api/v1/registration/forget-password/reset-password', 'Registration');
 
-('post_/api/v1/registration/lookup-detail-relation', 'post', '/api/v1/registration/lookup-detail-relation', 'Registration'),
-('put_/api/v1/registration/lookup-detail-relation', 'put', '/api/v1/registration/lookup-detail-relation', 'Registration'),
-('delete_/api/v1/registration/lookup-detail-relation', 'delete', '/api/v1/registration/lookup-detail-relation', 'Registration'),
-('post_/api/v1/registration/lookup-detail-relation/search', 'post', '/api/v1/registration/lookup-detail-relation/search', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/lookup-detail', 'post', '/api/v1/registration/lookup-detail', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/lookup-detail', 'put', '/api/v1/registration/lookup-detail', 'Registration');
+call insert_reg_api_info('delete_/api/v1/registration/lookup-detail', 'delete', '/api/v1/registration/lookup-detail', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/lookup-detail/byEnumKeyList', 'post', '/api/v1/registration/lookup-detail/byEnumKeyList', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/lookup-detail/patient/byEnumKeyList', 'post', '/api/v1/registration/lookup-detail/patient/byEnumKeyList', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/lookup-detail/search', 'post', '/api/v1/registration/lookup-detail/search', 'Registration');
 
-('get_/api/v1/registration/lookup-enum', 'get', '/api/v1/registration/lookup-enum', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/lookup-detail-relation', 'post', '/api/v1/registration/lookup-detail-relation', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/lookup-detail-relation', 'put', '/api/v1/registration/lookup-detail-relation', 'Registration');
+call insert_reg_api_info('delete_/api/v1/registration/lookup-detail-relation', 'delete', '/api/v1/registration/lookup-detail-relation', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/lookup-detail-relation/search', 'post', '/api/v1/registration/lookup-detail-relation/search', 'Registration');
 
-('post_/api/v1/registration/lookup-enum-relation-enum/search', 'post', '/api/v1/registration/lookup-enum-relation-enum/search', 'Registration'),
+call insert_reg_api_info('get_/api/v1/registration/lookup-enum', 'get', '/api/v1/registration/lookup-enum', 'Registration');
 
-('post_/api/v1/registration/patient-account', 'post', '/api/v1/registration/patient-account', 'Registration'),
-('get/api/v1/registration/patient-account', 'get', '/api/v1/registration/patient-account', 'Registration'),
--- ('post_/api/v1/registration/patient-account/login', 'post', '/api/v1/registration/patient-account/login', 'Registration'),
-('post_/api/v1/registration/patient-account/is-exist', 'post', '/api/v1/registration/patient-account/is-exist', 'Registration'),
-('post_/api/v1/registration/patient-account/send-otp', 'post', '/api/v1/registration/patient-account/send-otp', 'Registration'),
-('post_/api/v1/registration/patient-account/send-forget-password-otp', 'post', '/api/v1/registration/patient-account/send-forget-password-otp', 'Registration'),
-('post_/api/v1/registration/patient-account/verify-otp', 'post', '/api/v1/registration/patient-account/verify-otp', 'Registration'),
-('post_/api/v1/registration/patient-account/verify-forget-password-otp', 'post', '/api/v1/registration/patient-account/verify-forget-password-otp', 'Registration'),
--- ('get_/api/v1/registration/patient-account/search-patient-reg-info', 'get', '/api/v1/registration/patient-account/search-patient-reg-info', 'Registration'),
-('post_/api/v1/registration/patient-account/forget-password-update', 'post', '/api/v1/registration/patient-account/forget-password-update', 'Registration'),
-('post_/api/v1/registration/patient-account/update-password', 'post', '/api/v1/registration/patient-account/update-password', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/lookup-enum-relation-enum/search', 'post', '/api/v1/registration/lookup-enum-relation-enum/search', 'Registration');
 
-('delete_/api/v1/registration/patient-reg-doc', 'delete', '/api/v1/registration/patient-reg-doc', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/patient-account', 'post', '/api/v1/registration/patient-account', 'Registration');
+call insert_reg_api_info('get/api/v1/registration/patient-account', 'get', '/api/v1/registration/patient-account', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-account/is-exist', 'post', '/api/v1/registration/patient-account/is-exist', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-account/send-otp', 'post', '/api/v1/registration/patient-account/send-otp', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-account/send-forget-password-otp', 'post', '/api/v1/registration/patient-account/send-forget-password-otp', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-account/verify-otp', 'post', '/api/v1/registration/patient-account/verify-otp', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-account/verify-forget-password-otp', 'post', '/api/v1/registration/patient-account/verify-forget-password-otp', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-account/forget-password-update', 'post', '/api/v1/registration/patient-account/forget-password-update', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-account/update-password', 'post', '/api/v1/registration/patient-account/update-password', 'Registration');
 
-('post_/api/v1/registration/patient-reg-info', 'post', '/api/v1/registration/patient-reg-info', 'Registration'),
-('put_/api/v1/registration/patient-reg-info', 'put', '/api/v1/registration/patient-reg-info', 'Registration'),
-('put_/api/v1/registration/patient-reg-info/privilege-status', 'put', '/api/v1/registration/patient-reg-info/privilege-status', 'Registration'),
-('delete_/api/v1/registration/patient-reg-info', 'delete', '/api/v1/registration/patient-reg-info', 'Registration'),
+call insert_reg_api_info('delete_/api/v1/registration/patient-reg-doc', 'delete', '/api/v1/registration/patient-reg-doc', 'Registration');
 
--- ('put_/api/v1/registration/patient-reg-info/update-relationship/by-patient', 'put', '/api/v1/registration/patient-reg-info/update-relationship/by-patient', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info', 'post', '/api/v1/registration/patient-reg-info', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/patient-reg-info', 'put', '/api/v1/registration/patient-reg-info', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/patient-reg-info/privilege-status', 'put', '/api/v1/registration/patient-reg-info/privilege-status', 'Registration');
+call insert_reg_api_info('delete_/api/v1/registration/patient-reg-info', 'delete', '/api/v1/registration/patient-reg-info', 'Registration');
 
+call insert_reg_api_info('get_/api/v1/registration/patient-reg-info', 'get', '/api/v1/registration/patient-reg-info', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info/findOne', 'post', '/api/v1/registration/patient-reg-info/findOne', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info/search', 'post', '/api/v1/registration/patient-reg-info/search', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info/patient/search', 'post', '/api/v1/registration/patient-reg-info/patient/search', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info/search-with-account', 'post', '/api/v1/registration/patient-reg-info/search-with-account', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info/search-with-account-doc', 'post', '/api/v1/registration/patient-reg-info/search-with-account-doc', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info/search-with-doc', 'post', '/api/v1/registration/patient-reg-info/search-with-doc', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/patient-reg-info/registrationTypeList', 'get', '/api/v1/registration/patient-reg-info/registrationTypeList', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/patient-reg-info/patient/registrationTypeList', 'get', '/api/v1/registration/patient-reg-info/patient/registrationTypeList', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/patient-reg-info/patientRelationTypeList', 'get', '/api/v1/registration/patient-reg-info/patientRelationTypeList', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/patient-reg-info/patient/patientRelationTypeList', 'get', '/api/v1/registration/patient-reg-info/patient/patientRelationTypeList', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/patient-reg-info/patientTypeList', 'get', '/api/v1/registration/patient-reg-info/patientTypeList', 'Registration');
 
-('get_/api/v1/registration/patient-reg-info', 'get', '/api/v1/registration/patient-reg-info', 'Registration'),
-('post_/api/v1/registration/patient-reg-info/findOne', 'post', '/api/v1/registration/patient-reg-info/findOne', 'Registration'),
-('post_/api/v1/registration/patient-reg-info/search', 'post', '/api/v1/registration/patient-reg-info/search', 'Registration'),
-('post_/api/v1/registration/patient-reg-info/patient/search', 'post', '/api/v1/registration/patient-reg-info/patient/search', 'Registration'),
-('post_/api/v1/registration/patient-reg-info/search-with-account', 'post', '/api/v1/registration/patient-reg-info/search-with-account', 'Registration'),
-('post_/api/v1/registration/patient-reg-info/search-with-account-doc', 'post', '/api/v1/registration/patient-reg-info/search-with-account-doc', 'Registration'),
-('post_/api/v1/registration/patient-reg-info/search-with-doc', 'post', '/api/v1/registration/patient-reg-info/search-with-doc', 'Registration'),
-('get_/api/v1/registration/patient-reg-info/registrationTypeList', 'get', '/api/v1/registration/patient-reg-info/registrationTypeList', 'Registration'),
-('get_/api/v1/registration/patient-reg-info/patient/registrationTypeList', 'get', '/api/v1/registration/patient-reg-info/patient/registrationTypeList', 'Registration'),
-('get_/api/v1/registration/patient-reg-info/patientRelationTypeList', 'get', '/api/v1/registration/patient-reg-info/patientRelationTypeList', 'Registration'),
-('get_/api/v1/registration/patient-reg-info/patient/patientRelationTypeList', 'get', '/api/v1/registration/patient-reg-info/patient/patientRelationTypeList', 'Registration'),
-('get_/api/v1/registration/patient-reg-info/patientTypeList', 'get', '/api/v1/registration/patient-reg-info/patientTypeList', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info/profile-image', 'post', '/api/v1/registration/patient-reg-info/profile-image', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/patient-reg-info/profile-image', 'get', '/api/v1/registration/patient-reg-info/profile-image', 'Registration');
 
--- ('get_/api/v1/registration/patient-reg-info/patient/patientTypeList', 'get', '/api/v1/registration/patient-reg-info/patient/patientTypeList', 'Registration'),
-('post_/api/v1/registration/patient-reg-info/profile-image', 'post', '/api/v1/registration/patient-reg-info/profile-image', 'Registration'),
-('get_/api/v1/registration/patient-reg-info/profile-image', 'get', '/api/v1/registration/patient-reg-info/profile-image', 'Registration'),
-
-('post_/api/v1/registration/patient-reg-info/registration-doc', 'post', '/api/v1/registration/patient-reg-info/registration-doc', 'Registration'),
-('get_/api/v1/registration/patient-reg-info/registration-doc', 'get', '/api/v1/registration/patient-reg-info/registration-doc', 'Registration'),
-('get_/api/v1/registration/patient-reg-info/download-id-card', 'get', '/api/v1/registration/patient-reg-info/download-id-card', 'Registration'),
-('get_/api/v1/registration/patient-reg-info/download-id-card-laser', 'get', '/api/v1/registration/patient-reg-info/download-id-card-laser', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info/registration-doc', 'post', '/api/v1/registration/patient-reg-info/registration-doc', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/patient-reg-info/registration-doc', 'get', '/api/v1/registration/patient-reg-info/registration-doc', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/patient-reg-info/download-id-card', 'get', '/api/v1/registration/patient-reg-info/download-id-card', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/patient-reg-info/download-id-card-laser', 'get', '/api/v1/registration/patient-reg-info/download-id-card-laser', 'Registration');
 
 
-('post_/api/v1/registration/patient-reg-info/by-patient', 'post', '/api/v1/registration/patient-reg-info/by-patient', 'Registration'),
-('put_/api/v1/registration/patient-reg-info/by-patient', 'put', '/api/v1/registration/patient-reg-info/by-patient', 'Registration'),
-('put_/api/v1/registration/patient-reg-info/update-relationship/by-patient', 'put', '/api/v1/registration/patient-reg-info/update-relationship/by-patient', 'Registration'),
-('post_/api/v1/registration/patient-reg-info/by-patient/search', 'post', '/api/v1/registration/patient-reg-info/by-patient/search', 'Registration'),
-('get_/api/v1/registration/patient-reg-info/by-patient/registrationTypeList', 'get', '/api/v1/registration/patient-reg-info/by-patient/registrationTypeList', 'Registration'),
-('get_/api/v1/registration/patient-reg-info/by-patient/patientRelationTypeList', 'get', '/api/v1/registration/patient-reg-info/by-patient/patientRelationTypeList', 'Registration'),
-('get_/api/v1/registration/patient-reg-info/by-patient/patientTypeList', 'get', '/api/v1/registration/patient-reg-info/by-patient/patientTypeList', 'Registration'),
-('post_/api/v1/registration/patient-reg-info/emergency-registered-patient-list', 'post', '/api/v1/registration/patient-reg-info/emergency-registered-patient-list', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info/by-patient', 'post', '/api/v1/registration/patient-reg-info/by-patient', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/patient-reg-info/by-patient', 'put', '/api/v1/registration/patient-reg-info/by-patient', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/patient-reg-info/update-relationship/by-patient', 'put', '/api/v1/registration/patient-reg-info/update-relationship/by-patient', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info/by-patient/search', 'post', '/api/v1/registration/patient-reg-info/by-patient/search', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/patient-reg-info/by-patient/registrationTypeList', 'get', '/api/v1/registration/patient-reg-info/by-patient/registrationTypeList', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/patient-reg-info/by-patient/patientRelationTypeList', 'get', '/api/v1/registration/patient-reg-info/by-patient/patientRelationTypeList', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/patient-reg-info/by-patient/patientTypeList', 'get', '/api/v1/registration/patient-reg-info/by-patient/patientTypeList', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info/emergency-registered-patient-list', 'post', '/api/v1/registration/patient-reg-info/emergency-registered-patient-list', 'Registration');
 
--- ('put_/api/v1/registration/patient-reg-info/update-patient-reg-info-account', 'put', '/api/v1/registration/patient-reg-info/update-patient-reg-info-account', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/role-api-info/save/list', 'post', '/api/v1/registration/role-api-info/save/list', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/role-api-info', 'post', '/api/v1/registration/role-api-info', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/role-api-info', 'put', '/api/v1/registration/role-api-info', 'Registration');
+call insert_reg_api_info('delete_/api/v1/registration/role-api-info', 'delete', '/api/v1/registration/role-api-info', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/role-api-info/search', 'post', '/api/v1/registration/role-api-info/search', 'Registration');
 
-('post_/api/v1/registration/role-api-info/save/list', 'post', '/api/v1/registration/role-api-info/save/list', 'Registration'),
-('post_/api/v1/registration/role-api-info', 'post', '/api/v1/registration/role-api-info', 'Registration'),
-('put_/api/v1/registration/role-api-info', 'put', '/api/v1/registration/role-api-info', 'Registration'),
-('delete_/api/v1/registration/role-api-info', 'delete', '/api/v1/registration/role-api-info', 'Registration'),
-('post_/api/v1/registration/role-api-info/search', 'post', '/api/v1/registration/role-api-info/search', 'Registration'),
+call insert_reg_api_info('post_/api/v1/registration/role', 'post', '/api/v1/registration/role', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/role', 'put', '/api/v1/registration/role', 'Registration');
+call insert_reg_api_info('delete_/api/v1/registration/role', 'delete', '/api/v1/registration/role', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/role/search', 'post', '/api/v1/registration/role/search', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/role/current-employee-role', 'post', '/api/v1/registration/role/current-employee-role', 'Registration');
 
-('post_/api/v1/registration/role', 'post', '/api/v1/registration/role', 'Registration'),
-('put_/api/v1/registration/role', 'put', '/api/v1/registration/role', 'Registration'),
-('delete_/api/v1/registration/role', 'delete', '/api/v1/registration/role', 'Registration'),
-('post_/api/v1/registration/role/search', 'post', '/api/v1/registration/role/search', 'Registration'),
-('post_/api/v1/registration/role/current-employee-role', 'post', '/api/v1/registration/role/current-employee-role', 'Registration'),
-
-('post_/api/v1/registration/room', 'post', '/api/v1/registration/room', 'Registration'),
-('put_/api/v1/registration/room', 'put', '/api/v1/registration/room', 'Registration'),
-('delete_/api/v1/registration/room', 'delete', '/api/v1/registration/room', 'Registration'),
-('get_/api/v1/registration/room', 'get', '/api/v1/registration/room', 'Registration'),
-('post_/api/v1/registration/room/search', 'post', '/api/v1/registration/room/search', 'Registration'),
-('post_/api/v1/registration/room/searchWithDepartment', 'post', '/api/v1/registration/room/searchWithDepartment', 'Registration'),
-('get_/api/v1/registration/room/department', 'get', '/api/v1/registration/room/department', 'Registration')
+call insert_reg_api_info('post_/api/v1/registration/room', 'post', '/api/v1/registration/room', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/room', 'put', '/api/v1/registration/room', 'Registration');
+call insert_reg_api_info('delete_/api/v1/registration/room', 'delete', '/api/v1/registration/room', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/room', 'get', '/api/v1/registration/room', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/room/search', 'post', '/api/v1/registration/room/search', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/room/searchWithDepartment', 'post', '/api/v1/registration/room/searchWithDepartment', 'Registration');
+call insert_reg_api_info('get_/api/v1/registration/room/department', 'get', '/api/v1/registration/room/department', 'Registration')
 ;
