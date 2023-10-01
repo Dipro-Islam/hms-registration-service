@@ -21,6 +21,6 @@ springdoc:
 app:
   resource_file_location: 'C:/workspace/somch/registration-service/src/main/resources'
   client_app_version: 3
-  otp_expire_time: 5   # in minutes
+  otp_expiration_time: 5   # in minutes
   android_app_location: 'https://play.google.com/store/apps/details?id=com.quran.labs.androidquran&hl=en&gl=US'
   ios_app_location: 'https://apps.apple.com/us/app/alquran/id314099174'

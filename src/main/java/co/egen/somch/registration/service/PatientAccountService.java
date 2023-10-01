@@ -165,21 +165,6 @@ public class PatientAccountService {
     smsService.sendSms(mobile, otp, otpExpire.getMinute() - now.getMinute());
   }
 
-  private void sendForgetPasswordOTPInAccount(String mobile, RegistrationTypeEnum registrationTypeEnumKey, PatientAccount patientAccount) {
-    String otp = generateOTP();
-    LocalDateTime now = LocalDateTime.now();
-    LocalDateTime otpExpire = now.plusMinutes(appConfiguration.getOtpExpirationTime());
-    patientAccount.setMobile(mobile);
-    patientAccount.setOtp(otp);
-    patientAccount.setOtpExpireTime(otpExpire);
-    patientAccount.setOtpVerified(false);
-    patientAccount.setRegistrationTypeEnumKey(registrationTypeEnumKey);
-    patientAccount.setCreatedBy("anonymous");
-    patientAccountRepository.save(patientAccount);
-    smsService.sendSms(mobile, otp, otpExpire.getMinute() - now.getMinute());
-  }
-
-
   @Transactional
   public Boolean verifyOTP(PatientAccountDto patientAccountDto) {
     validateMobileNumber(patientAccountDto.getMobile());
