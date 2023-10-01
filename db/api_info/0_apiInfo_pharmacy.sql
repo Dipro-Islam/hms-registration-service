@@ -243,3 +243,12 @@ call insert_reg_api_info('post_/api/v1/pharmacy/store/search-list', 'post', '/ap
 call insert_reg_api_info('post_/api/v1/pharmacy/store/current-employee-store-list', 'post', '/api/v1/pharmacy/store/current-employee-store-list', 'Pharmacy');
 
 call insert_reg_api_info('get_/api/v1/pharmacy/store-report/print-store-item-issue-slip', 'get', '/api/v1/pharmacy/store-report/print-store-item-issue-slip', 'Pharmacy');
+
+
+call insert_reg_api_info('post_/api/v1/pharmacy/purchase-order/get-purchase-order-by-demand', 'post', '/api/v1/pharmacy/purchase-order/get-purchase-order-by-demand', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/purchase-order', 'post', '/api/v1/pharmacy/purchase-order', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/purchase-order/approve', 'put', '/api/v1/pharmacy/purchase-order/approve', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/purchase-order/search', 'post', '/api/v1/pharmacy/purchase-order/search', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/purchase-order/search-by-purchase-order-no', 'get', '/api/v1/pharmacy/purchase-order/search-by-purchase-order-no', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/purchase-order/get-purchase-order-by-id', 'post', '/api/v1/pharmacy/purchase-order/get-purchase-order-by-id', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/purchase-order/purchase-order-receive-detail', 'get', '/api/v1/pharmacy/purchase-order/purchase-order-receive-detail', 'Pharmacy');
