@@ -5,6 +5,7 @@ import co.egen.somch.common.dto.pharmacy_service.StoreDto;
 import co.egen.somch.common.dto.registration_service.EmployeeResourceWiseAccessDto;
 import co.egen.somch.common.dto.registration_service.ResourceWiseAccessEnumDto;
 import co.egen.somch.common.enums.registration_service.ResourceEnum;
+import co.egen.somch.common.enums.registration_service.ResourceWiseAccessEnum;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.controller.request_dto.EmployeeResourceWiseAccessSearchDto;
 import co.egen.somch.registration.dto.projection.EmployeeResourceWiseAccessProjection;
@@ -498,18 +499,37 @@ public class EmployeeResourceWiseAccessService {
     return employeeResourceWiseAccessDto;
   }
 
-  public EmployeeResourceWiseAccessDto storeAccessUpdate(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
+  public EmployeeResourceWiseAccessDto storeAccessUpdate(EmployeeResourceWiseAccessDto accessDto) {
 
-    EmployeeResourceWiseAccess employeeResourceWiseAccess = entityValidationService
-      .validateEmployeeResourceWiseAccess(employeeResourceWiseAccessDto.getId());
+    List<EmployeeResourceWiseAccess> accessList = employeeResourceWiseAccessRepository
+        .findAllByEmployeeIdAndResourceEnumKeyAndResourceIdAndEnabledTrue
+            (accessDto.getEmployeeId(), ResourceEnum.STORE, accessDto.getResourceId());
 
-    BeanUtils.copyProperties(employeeResourceWiseAccessDto, employeeResourceWiseAccess);
+    Map<ResourceWiseAccessEnum, EmployeeResourceWiseAccess> accessMap = accessList.stream()
+        .collect(Collectors.toMap(EmployeeResourceWiseAccess::getResourceWiseAccessEnumKey, itm-> itm));
 
-    employeeResourceWiseAccess.setEnabled(employeeResourceWiseAccessDto.getEnabled());
-    employeeResourceWiseAccessRepository.save(employeeResourceWiseAccess);
+    List<ResourceWiseAccessEnum> newAcessEnumList = accessDto.getResourceWiseAccessEnumDtoList()
+        .stream()
+        .map(ResourceWiseAccessEnumDto::getResourceWiseAccessEnumKey)
+        .filter(resourceWiseAccessEnumKey -> !accessMap.containsKey(resourceWiseAccessEnumKey))
+        .collect(Collectors.toList());
 
-    BeanUtils.copyProperties(employeeResourceWiseAccess, employeeResourceWiseAccessDto);
-    return employeeResourceWiseAccessDto;
+    Map<ResourceWiseAccessEnum, ResourceWiseAccessEnum> accessDtoMap = accessDto.getResourceWiseAccessEnumDtoList()
+        .stream()
+        .collect(Collectors.toMap(ResourceWiseAccessEnumDto::getResourceWiseAccessEnumKey,
+            ResourceWiseAccessEnumDto::getResourceWiseAccessEnumKey));
+
+    List<EmployeeResourceWiseAccess> unselectedAccessList = accessList.stream()
+        .filter(itm-> !accessDtoMap.containsKey(itm.getResourceWiseAccessEnumKey()))
+        .collect(Collectors.toList());
+
+    List<EmployeeResourceWiseAccess>  newAccessList = EmployeeResourceWiseAccessTransformService
+        .toEmployeeResourceWiseAccessList(accessDto, newAcessEnumList);
+
+    employeeResourceWiseAccessRepository.saveAll(newAccessList);
+    employeeResourceWiseAccessRepository.deleteAll(unselectedAccessList);
+
+    return accessDto;
   }
 
   public EmployeeResourceWiseAccessDto authorityTransferSave(EmployeeResourceWiseAccessDto

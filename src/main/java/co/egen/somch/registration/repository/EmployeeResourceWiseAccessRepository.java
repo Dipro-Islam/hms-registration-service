@@ -25,4 +25,8 @@ public interface EmployeeResourceWiseAccessRepository extends JpaRepository<Empl
 			String employeeId, ResourceEnum resourceEnumKey
 	);
 
+	List<EmployeeResourceWiseAccess> findAllByEmployeeIdAndResourceEnumKeyAndResourceIdAndEnabledTrue(
+			String employeeId, ResourceEnum resourceEnumKey, String resourceId
+	);
+
 }
