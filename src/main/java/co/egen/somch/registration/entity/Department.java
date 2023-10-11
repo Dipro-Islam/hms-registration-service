@@ -67,6 +67,15 @@ public class Department extends Auditable {
   @Column(name = "icu")
   private Boolean icu;
 
+  @Column(name = "gynecology")
+  private Boolean gynecology;
+
+  @Column(name = "telemedicine")
+  private Boolean telemedicine;
+
+  @Column(name = "other")
+  private Boolean other;
+
   @Column(name = "default_flag")
   private Boolean defaultFlag;
 
