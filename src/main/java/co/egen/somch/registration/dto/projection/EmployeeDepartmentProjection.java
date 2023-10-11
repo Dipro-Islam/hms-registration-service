@@ -43,6 +43,10 @@ public class EmployeeDepartmentProjection {
   private Boolean ot;
   private Boolean icu;
 
+  private Boolean gynecology;
+  private Boolean telemedicine;
+  private Boolean other;
+
 
   private Boolean defaultFlag;  // from department entity
 
@@ -52,7 +56,7 @@ public class EmployeeDepartmentProjection {
 
   @QueryProjection
 
-  public EmployeeDepartmentProjection(String employeeResourceAccessId, String employeeId, String employeeNcId, String emailPersonal, String contactNumber, String fullName, String firstName, String lastName, String fatherName, String motherName, String departmentId, String departmentName, Boolean opd, Boolean ipd, Boolean dental, Boolean eye, Boolean emergency, Boolean therapy, Boolean radiology, Boolean pathology, Boolean laboratory, Boolean bloodBank, Boolean ot, Boolean icu, Boolean defaultFlag, String resourceWiseAccessEnumKey, String resourceWiseAccessEnumValue, Boolean isDefault) {
+  public EmployeeDepartmentProjection(String employeeResourceAccessId, String employeeId, String employeeNcId, String emailPersonal, String contactNumber, String fullName, String firstName, String lastName, String fatherName, String motherName, String departmentId, String departmentName, Boolean opd, Boolean ipd, Boolean dental, Boolean eye, Boolean emergency, Boolean therapy, Boolean radiology, Boolean pathology, Boolean laboratory, Boolean bloodBank, Boolean ot, Boolean icu, Boolean gynecology, Boolean telemedicine, Boolean other, Boolean defaultFlag, String resourceWiseAccessEnumKey, String resourceWiseAccessEnumValue, Boolean isDefault) {
     this.employeeResourceAccessId = employeeResourceAccessId;
     this.employeeId = employeeId;
     this.employeeNcId = employeeNcId;
@@ -77,6 +81,9 @@ public class EmployeeDepartmentProjection {
     this.bloodBank = bloodBank;
     this.ot = ot;
     this.icu = icu;
+    this.gynecology = gynecology;
+    this.telemedicine = telemedicine;
+    this.other = other;
     this.defaultFlag = defaultFlag;
     this.resourceWiseAccessEnumKey = resourceWiseAccessEnumKey;
     this.resourceWiseAccessEnumValue = resourceWiseAccessEnumValue;
