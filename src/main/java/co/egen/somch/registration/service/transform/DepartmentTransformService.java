@@ -5,6 +5,7 @@ import co.egen.somch.common.dto.registration_service.DepartmentDto;
 import co.egen.somch.registration.entity.Department;
 import co.egen.somch.registration.entity.EmployeeDepartment;
 
+import javax.persistence.Column;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -35,6 +36,10 @@ public class DepartmentTransformService {
           .setOt(department.getOt())
           .setIcu(department.getIcu())
 
+          .setGynecology(department.getGynecology())
+          .setTelemedicine(department.getTelemedicine())
+          .setOther(department.getOther())
+
           .setDefaultFlag(department.getDefaultFlag())
           .setEnabled(department.getEnabled());
     }
@@ -60,6 +65,11 @@ public class DepartmentTransformService {
 
           .ot(departmentDto.getOt())
           .icu(departmentDto.getIcu())
+
+          .gynecology(departmentDto.getGynecology())
+          .telemedicine(departmentDto.getTelemedicine())
+          .other(departmentDto.getOther())
+
           .defaultFlag(departmentDto.getDefaultFlag())
           .build() ;
         department.setEnabled(departmentDto.getEnabled());
