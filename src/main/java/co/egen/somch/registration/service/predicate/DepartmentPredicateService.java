@@ -63,6 +63,17 @@ public class DepartmentPredicateService {
       builder.and(dept.icu.eq(departmentSearchDto.getIcu()));
     }
 
+    if (Objects.nonNull(departmentSearchDto.getGynecology())) {
+      builder.and(dept.gynecology.eq(departmentSearchDto.getGynecology()));
+    }
+    if (Objects.nonNull(departmentSearchDto.getTelemedicine())) {
+      builder.and(dept.telemedicine.eq(departmentSearchDto.getTelemedicine()));
+    }
+    if (Objects.nonNull(departmentSearchDto.getOther())) {
+      builder.and(dept.other.eq(departmentSearchDto.getOther()));
+    }
+
+
     if (Objects.nonNull(departmentSearchDto.getOpdOr())) {
       builder.or(dept.opd.eq(departmentSearchDto.getOpdOr()));
     }
@@ -98,6 +109,15 @@ public class DepartmentPredicateService {
     }
     if (Objects.nonNull(departmentSearchDto.getIcuOr())) {
       builder.or(dept.icu.eq(departmentSearchDto.getIcuOr()));
+    }
+    if (Objects.nonNull(departmentSearchDto.getGynecologyOr())) {
+      builder.or(dept.gynecology.eq(departmentSearchDto.getGynecologyOr()));
+    }
+    if (Objects.nonNull(departmentSearchDto.getTelemedicineOr())) {
+      builder.or(dept.telemedicine.eq(departmentSearchDto.getTelemedicineOr()));
+    }
+    if (Objects.nonNull(departmentSearchDto.getOtherOr())) {
+      builder.or(dept.other.eq(departmentSearchDto.getOtherOr()));
     }
 
     if (Objects.nonNull(departmentSearchDto.getDefaultFlag())) {

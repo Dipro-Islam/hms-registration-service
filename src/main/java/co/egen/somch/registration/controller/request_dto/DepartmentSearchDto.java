@@ -4,6 +4,7 @@ package co.egen.somch.registration.controller.request_dto;
 import lombok.*;
 import lombok.experimental.Accessors;
 
+import javax.persistence.Column;
 import java.util.List;
 
 @Setter
@@ -30,6 +31,9 @@ public class DepartmentSearchDto {
   private Boolean bloodBank;
   private Boolean ot;
   private Boolean icu;
+  private Boolean gynecology;
+  private Boolean telemedicine;
+  private Boolean other;
 
   private Boolean opdOr;
   private Boolean ipdOr;
@@ -44,6 +48,9 @@ public class DepartmentSearchDto {
   private Boolean bloodBankOr;
   private Boolean otOr;
   private Boolean icuOr;
+  private Boolean gynecologyOr;
+  private Boolean telemedicineOr;
+  private Boolean otherOr;
 
   private Boolean defaultFlag;
 
