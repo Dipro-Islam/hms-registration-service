@@ -1,6 +1,6 @@
 package co.egen.somch.registration.service.predicate;
 
-import co.egen.somch.registration.controller.request_dto.DepartmentSearchDto;
+import co.egen.somch.common.dto.registration_service.DepartmentSearchDto;
 import co.egen.somch.registration.entity.QDepartment;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
