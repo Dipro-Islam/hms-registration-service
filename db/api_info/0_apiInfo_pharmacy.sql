@@ -70,6 +70,7 @@ call insert_reg_api_info('post_/api/v1/pharmacy/item-consumption-template', 'pos
 call insert_reg_api_info('post_/api/v1/pharmacy/item-consumption-template/search', 'post', '/api/v1/pharmacy/item-consumption-template/search', 'Pharmacy');
 
 call insert_reg_api_info('post_/api/v1/pharmacy/item-issue', 'post', '/api/v1/pharmacy/item-issue', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/item-issue/requisition-issue-detail', 'post', '/api/v1/pharmacy/item-issue/requisition-issue-detail', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/item-issue/search', 'post', '/api/v1/pharmacy/item-issue/search', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/item-issue/store', 'post', '/api/v1/pharmacy/item-issue/store', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/item-issue/cssd', 'post', '/api/v1/pharmacy/item-issue/cssd', 'Pharmacy');
