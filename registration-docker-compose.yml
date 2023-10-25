@@ -51,6 +51,19 @@ services:
 #      - "patient-hsms.somch.gov.bd:192.168.200.16"
 
 
+  registration-service-demo-1:
+    image: shaiful365/registration-service-0.0.1
+    container_name: registration-service-demo-1
+    profiles:
+      - "demo"
+    ports:
+      - '9014:9014'
+    environment:
+      JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=demo"
+      TZ: "Asia/Dhaka"
+
+
+
 # sudo docker-compose -f docker-compose.yml --profile dev up -d
 # sudo docker-compose -f docker-compose.yml --profile qa up -d
 
