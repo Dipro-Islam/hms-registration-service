@@ -81,14 +81,14 @@ public class EmployeeResourceWiseAccessController extends BadRequestHandler {
     @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     return responseFactory.saveResponse("save successfully",
       employeeResourceWiseAccessService.storeAccessSave(employeeResourceWiseAccessDto));
-  }
+  } */
 
   @PutMapping("/store-access-update")
-  public ResponseEntity<ApiResponse<Object>> storeAccessUpdate(
+  public ResponseEntity<ApiResponse<EmployeeResourceWiseAccessDto>> storeAccessUpdate(
     @RequestBody EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     return responseFactory.updateResponse("update successfully",
       employeeResourceWiseAccessService.storeAccessUpdate(employeeResourceWiseAccessDto));
-  }*/
+  }
 
   @PostMapping("/search-by-resource")
   public ResponseEntity<ApiResponse<Page<EmployeeResourceWiseAccessProjection>>> searchResourceWiseAccess(
