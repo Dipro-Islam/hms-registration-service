@@ -42,8 +42,8 @@ public class ReportResourceService {
         return cashResource.get(resourceEnum);
     }
 
-    public String getIssueDate() {
-        return DateUtility.getStringFromDateTime(LocalDateTime.now(), DD_MM_YYYY_HH_MM_A);
+    public String getFormattedDate(LocalDateTime localDateTime) {
+        return DateUtility.getStringFromDateTime(localDateTime, DD_MM_YYYY_HH_MM_A);
     }
 
     public String getCurrentDateTime() {
