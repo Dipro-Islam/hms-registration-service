@@ -613,7 +613,7 @@ public class PatientRegInfoService {
     params.put("backImage", reportResourceService.getResource(ReportResourceEnum.BACK_IMAGE));
     params.put("bccLogo", reportResourceService.getResource(ReportResourceEnum.BCC_LOGO));
     params.put("sustLogo", reportResourceService.getResource(ReportResourceEnum.SUST_LOGO));
-    params.put("issueDate", reportResourceService.getIssueDate());
+    params.put("issueDate", DateUtility.getStringFromDateTime(patientRegInfo.getCreatedDate(), "dd/MM/yyyy hh:mm a"));
     var patientRegInfoReportDto = PatientRegInfoReportDto.builder()
       .patientRegId(patientRegInfo.getPatientRegId())
       .patientName(patientRegInfo.getPatientName())
