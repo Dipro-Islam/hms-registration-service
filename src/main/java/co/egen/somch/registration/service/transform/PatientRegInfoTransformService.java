@@ -112,6 +112,9 @@ public class PatientRegInfoTransformService {
         .setPatientRegInfoContactDto(patientRegInfoContactDto)
         .setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto)
         .setEnabled(patientRegInfo.getEnabled())
+        .setPatientAccountId(patientRegInfo.getPatientAccountId())
+        .setCreatedDate(patientRegInfo.getCreatedDate())
+        .setLastModifiedDate(patientRegInfo.getLastModifiedDate())
         .setPatientAccountId(patientRegInfo.getPatientAccountId());
   }
 

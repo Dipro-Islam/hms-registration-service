@@ -4,7 +4,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "name": "dep 6"
+  "name": "test dept 2",
+  "enabled": true
 }
 
 ### Get department
