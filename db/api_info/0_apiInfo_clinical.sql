@@ -1,4 +1,7 @@
 
+call insert_reg_api_info('post_/api/v1/clinical/admission-with-requisition', 'post', '/api/v1/clinical/admission-with-requisition', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/admission-with-requisition', 'put', '/api/v1/clinical/admission-with-requisition', 'Clinical');
+
 call insert_reg_api_info('post_/api/v1/clinical/admission-disease', 'post', '/api/v1/clinical/admission-disease', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/admission-disease/search', 'post', '/api/v1/clinical/admission-disease/search', 'Clinical');
 
