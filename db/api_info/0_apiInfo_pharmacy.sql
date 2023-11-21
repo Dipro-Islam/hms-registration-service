@@ -111,6 +111,7 @@ call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition/ipd/general-sto
 call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/ipd/general-store', 'put', '/api/v1/pharmacy/item-requisition/ipd/general-store', 'Pharmacy');
 call insert_reg_api_info('delete_/api/v1/pharmacy/item-requisition/id', 'delete', '/api/v1/pharmacy/item-requisition/id', 'Pharmacy');
 call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/submit', 'put', '/api/v1/pharmacy/item-requisition/submit', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/ipd/submit', 'put', '/api/v1/pharmacy/item-requisition/ipd/submit', 'Pharmacy');
 call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/store/submit', 'put', '/api/v1/pharmacy/item-requisition/store/submit', 'Pharmacy');
 call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/linen/submit', 'put', '/api/v1/pharmacy/item-requisition/store/linen', 'Pharmacy');
 call insert_reg_api_info('put_/api/v1/pharmacy/item-requisition/approve', 'put', '/api/v1/pharmacy/item-requisition/approve', 'Pharmacy');
