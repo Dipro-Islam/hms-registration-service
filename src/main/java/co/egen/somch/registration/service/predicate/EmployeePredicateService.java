@@ -9,7 +9,9 @@ import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class EmployeePredicateService {
 
@@ -33,6 +35,10 @@ public class EmployeePredicateService {
           )
         );
       }
+    }
+    if (!CollectionUtils.isEmpty(searchDto.getEmployeeTypeEnumKeyList())) {
+      List<EmployeeTypeEnum> t = searchDto.getEmployeeTypeEnumKeyList().stream().map(EmployeeTypeEnum::valueOf).collect(Collectors.toList());
+      builder.and(qEmployee.employeeTypeEnumKey.in(t));
     }
     if (!StringUtils.isEmpty(searchDto.getEmployeeTypeEnumValue())) {
       builder.and(qEmployee.employeeTypeEnumValue.equalsIgnoreCase(searchDto.getEmployeeTypeEnumValue().toLowerCase()));

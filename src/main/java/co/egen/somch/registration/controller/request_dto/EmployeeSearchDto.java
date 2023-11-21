@@ -15,6 +15,7 @@ import java.util.List;
 public class EmployeeSearchDto {
     private String id;
     private List<String> idList;
+    private List<String> employeeTypeEnumKeyList;
     private String employeeTypeEnumKey;
     private String employeeTypeEnumValue;
     private String employeeNcId;

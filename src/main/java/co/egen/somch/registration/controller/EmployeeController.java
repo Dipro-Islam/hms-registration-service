@@ -30,10 +30,8 @@ public class EmployeeController extends BadRequestHandler {
   @PostMapping()
   public ResponseEntity<ApiResponse<EmployeeDto>> save(
     @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
-
     return responseFactory.saveResponse("employee save success",
       employeeService.saveEmployee(employeeWithPasswordDto));
-
   }
 
   @PutMapping()
@@ -79,61 +77,4 @@ public class EmployeeController extends BadRequestHandler {
       employeeService.updateEmployeeProfile(id, employeeWithPasswordDto));
   }
 
-    /*@PostMapping("/setup/employee-profile-image")
-    public ResponseEntity<?> employeeProfileImageSave(
-        @RequestPart(value = "file") MultipartFile file) {
-        try {
-            return responseFactory.getResponse(employeeService.employeeProfileImageSave(file));
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-    }*/
-    
-    /*@PostMapping("/setup/employee-signature")
-    public ResponseEntity<?> employeeSignatureSave(
-        @RequestPart(value = "file") MultipartFile file) {
-        try {
-            return responseFactory.getResponse(employeeService.employeeSignatureSave(file));
-        } catch (Exception e) {
-            e.printStackTrace();
-            log.error("Error in patient registration {}", e.getMessage());
-            return responseFactory.errorResponse("Error", e);
-        }
-    }*/
-    
-   /* @GetMapping(value ="/setup/employee-profile-image",produces = "application/octet-stream")
-    public ResponseEntity<?> employeeProfileImageGet(@RequestParam String employeeId) {
-        try {
-            final HttpHeaders headers = new HttpHeaders();
-            headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=profile.jpg");
-            headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.CONTENT_DISPOSITION);
-            byte[] file = this.employeeService.employeeProfileImageGet(employeeId);
-            return ResponseEntity.ok()
-                .headers(headers)
-                .contentLength(file.length)
-                .contentType(MediaType.APPLICATION_OCTET_STREAM)
-                .body(file);
-        }catch (RuntimeException re){
-            return responseFactory.errorResponse(re.getMessage(), re);
-        }
-    }*/
-    
-    /*@GetMapping(value ="/setup/employee-signature-image",produces = "application/octet-stream")
-    public ResponseEntity<?> employeeSignatureImageGet(@RequestParam String employeeId) {
-        try {
-            final HttpHeaders headers = new HttpHeaders();
-            headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=profile.jpg");
-            headers.add(HttpHeaders.ACCESS_CONTROL_EXPOSE_HEADERS, HttpHeaders.CONTENT_DISPOSITION);
-            byte[] file = this.employeeService.employeeSignatureImageGet(employeeId);
-            return ResponseEntity.ok()
-                .headers(headers)
-                .contentLength(file.length)
-                .contentType(MediaType.APPLICATION_OCTET_STREAM)
-                .body(file);
-        }catch (RuntimeException re){
-            return responseFactory.errorResponse(re.getMessage(), re);
-        }
-    }*/
 }
