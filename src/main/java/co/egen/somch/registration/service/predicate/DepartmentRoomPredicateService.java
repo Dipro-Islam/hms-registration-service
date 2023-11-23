@@ -69,6 +69,9 @@ public class DepartmentRoomPredicateService {
       if (departmentRoomSearchDto.getDepartmentTypeList().contains("laboratory")) {
         bb.and(qDepartmentRoom.department.laboratory.eq(true));
       }
+      if (departmentRoomSearchDto.getDepartmentTypeList().contains("telemedicine")) {
+        bb.and(qDepartmentRoom.department.telemedicine.eq(true));
+      }
     }
     return bb;
   }
