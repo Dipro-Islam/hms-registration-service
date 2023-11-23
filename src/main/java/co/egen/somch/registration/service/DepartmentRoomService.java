@@ -150,7 +150,22 @@ public class DepartmentRoomService {
 
     List<DepartmentRoomProjection> departmentRoomProjectionList = query
       .select(new QDepartmentRoomProjection(dr.id, d.id, d.name,
-        d.opd, d.ipd, d.dental, d.eye, d.emergency, d.therapy, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
+        d.opd,
+        d.ipd,
+        d.dental,
+        d.eye,
+        d.emergency,
+        d.therapy,
+        d.radiology,
+        d.pathology,
+        d.laboratory,
+        d.bloodBank,
+        d.ot,
+        d.icu,
+        d.gynecology,
+        d.telemedicine,
+        d.other,
+        d.defaultFlag,
         r.id, r.name, r.description, r.capacity, r.roomSize, r.floorName))
       .fetch();
     return new PageImpl<>(departmentRoomProjectionList, pageable, query.fetchCount());
@@ -169,8 +184,26 @@ public class DepartmentRoomService {
       .leftJoin(dr.room, r)
       .where(predicate)
       .orderBy(dr.createdBy.desc())
-      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name,
-        d.opd, d.ipd, d.dental, d.eye, d.emergency, d.therapy, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
+      .select(new QDepartmentRoomProjection(
+        dr.id,
+        d.id,
+        d.name,
+        d.opd,
+        d.ipd,
+        d.dental,
+        d.eye,
+        d.emergency,
+        d.therapy,
+        d.radiology,
+        d.pathology,
+        d.laboratory,
+        d.bloodBank,
+        d.ot,
+        d.icu,
+        d.gynecology,
+        d.telemedicine,
+        d.other,
+        d.defaultFlag,
         r.id, r.name, r.description, r.capacity, r.roomSize, r.floorName))
       .fetch();
     return new PageImpl<>(departmentRoomProjectionList);
@@ -195,8 +228,25 @@ public class DepartmentRoomService {
         dr.enabled.eq(true)
           .and(dr.roomId.in(roomIdList))
       )
-      .select(new QDepartmentRoomProjection(dr.id, d.id, d.name,
-        d.opd, d.ipd, d.dental, d.eye, d.emergency, d.therapy, d.radiology, d.pathology, d.laboratory, d.defaultFlag,
+      .select(new QDepartmentRoomProjection(dr.id,
+        d.id,
+        d.name,
+        d.opd,
+        d.ipd,
+        d.dental,
+        d.eye,
+        d.emergency,
+        d.therapy,
+        d.radiology,
+        d.pathology,
+        d.laboratory,
+        d.bloodBank,
+        d.ot,
+        d.icu,
+        d.gynecology,
+        d.telemedicine,
+        d.other,
+        d.defaultFlag,
         r.id, r.name, r.description, r.capacity, r.roomSize, r.floorName))
       .fetch();
   }
@@ -216,9 +266,25 @@ public class DepartmentRoomService {
         .and(qRoom.enabled.eq(true))
         .and(qDepartment.enabled.eq(true))
         .and(qDepartmentRoom.departmentId.eq(departmentId)))
-      .select(new QDepartmentRoomProjection(qDepartmentRoom.id, qDepartment.id, qDepartment.name,
-        qDepartment.opd, qDepartment.ipd, qDepartment.dental, qDepartment.eye, qDepartment.emergency, qDepartment.therapy,
-        qDepartment.radiology, qDepartment.pathology, qDepartment.laboratory, qDepartment.defaultFlag,
+      .select(new QDepartmentRoomProjection(qDepartmentRoom.id,
+        qDepartment.id,
+        qDepartment.name,
+        qDepartment.opd,
+        qDepartment.ipd,
+        qDepartment.dental,
+        qDepartment.eye,
+        qDepartment.emergency,
+        qDepartment.therapy,
+        qDepartment.radiology,
+        qDepartment.pathology,
+        qDepartment.laboratory,
+        qDepartment.bloodBank,
+        qDepartment.ot,
+        qDepartment.icu,
+        qDepartment.gynecology,
+        qDepartment.telemedicine,
+        qDepartment.other,
+        qDepartment.defaultFlag,
         qRoom.id, qRoom.name, qRoom.description, qRoom.capacity, qRoom.roomSize, qRoom.floorName))
       .fetch();
   }

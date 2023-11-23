@@ -27,9 +27,15 @@ public class DepartmentRoomProjection {
 	private Boolean radiology;
 	private Boolean pathology;
 	private Boolean laboratory;
+	private Boolean bloodBank;
+	private Boolean ot;
+	private Boolean icu;
+	private Boolean gynecology;
+
+	private Boolean telemedicine;
+	private Boolean other;
 
 	private Boolean defaultFlag;
-
 
 	private String roomId;
 	private String roomName;
@@ -39,11 +45,11 @@ public class DepartmentRoomProjection {
 	private String floorName;
 
 	@QueryProjection
-	public DepartmentRoomProjection(String id, String departmentId, String departmentName,
-																	Boolean opd, Boolean ipd, Boolean dental, Boolean eye, Boolean emergency,Boolean therapy,
-																	Boolean radiology, Boolean pathology, Boolean laboratory, Boolean defaultFlag,
-																	String roomId, String roomName, String description, Integer capacity,
-																	String size, String floorName) {
+	public DepartmentRoomProjection(String id, String departmentId, String departmentName, Boolean opd, Boolean ipd, Boolean dental,
+																	Boolean eye, Boolean emergency, Boolean therapy, Boolean radiology, Boolean pathology, Boolean laboratory,
+																	Boolean bloodBank, Boolean ot, Boolean icu, Boolean gynecology, Boolean telemedicine, Boolean other,
+																	Boolean defaultFlag,
+																	String roomId, String roomName, String description, Integer capacity, String size, String floorName) {
 		this.id = id;
 		this.departmentId = departmentId;
 		this.departmentName = departmentName;
@@ -56,6 +62,12 @@ public class DepartmentRoomProjection {
 		this.radiology = radiology;
 		this.pathology = pathology;
 		this.laboratory = laboratory;
+		this.bloodBank = bloodBank;
+		this.ot = ot;
+		this.icu = icu;
+		this.gynecology = gynecology;
+		this.telemedicine = telemedicine;
+		this.other = other;
 		this.defaultFlag = defaultFlag;
 		this.roomId = roomId;
 		this.roomName = roomName;
@@ -64,6 +76,4 @@ public class DepartmentRoomProjection {
 		this.size = size;
 		this.floorName = floorName;
 	}
-
-
 }
