@@ -21,7 +21,7 @@ import java.util.List;
 @NoArgsConstructor
 @Accessors(chain = true)
 public class Employee extends Auditable {
-  
+
   @Id
   @GeneratedValue(generator = "uuid")
   @GenericGenerator(name = "uuid", strategy = "uuid2")
@@ -152,6 +152,9 @@ public class Employee extends Auditable {
   
   @Column(name = "degree4")
   private String degree4;
+
+  @Column(name = "national_id")
+  private String nationalId;
   
   @Column(name = "tin_no")
   private String tinNo;
@@ -265,6 +268,9 @@ public class Employee extends Auditable {
 
   @Column(name = "specialities", length = 5000)
   private String specialityList;
+
+  @Column(name = "educations", length = 5000)
+  private String educationList;
 
   public Employee(String id) {
     this.id = id;

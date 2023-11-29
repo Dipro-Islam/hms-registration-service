@@ -70,9 +70,13 @@ public class EmployeeService {
     employee.setPassword(employeeWithPasswordDto.getPassword());
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
 
-    if (Objects.nonNull(employeeWithPasswordDto.getSpecialityList())) {
+    if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
       employee.setSpecialityList(lookupDetailService
         .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
+    }
+    if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getEducationList())) {
+      employee.setEducationList(employeeValidatorService
+          .getEmployeeEducationDtoListAsString(employeeWithPasswordDto.getEducationList()));
     }
 
     employee.setPassword(passwordEncoder.encode(employee.getPassword()));
@@ -115,6 +119,10 @@ public class EmployeeService {
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
       employee.setSpecialityList(lookupDetailService
         .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
+    }
+    if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getEducationList())) {
+      employee.setEducationList(employeeValidatorService
+          .getEmployeeEducationDtoListAsString(employeeWithPasswordDto.getEducationList()));
     }
 
     employeeRepository.save(employee);
@@ -164,6 +172,10 @@ public class EmployeeService {
     if (StringUtils.isNotEmpty(employee.getSpecialityList())) {
       employeeDto.setSpecialityList(lookupDetailService
         .getLookupDetailDtoListFromString(employee.getSpecialityList()));
+    }
+    if (StringUtils.isNotEmpty(employee.getEducationList())) {
+      employeeDto.setEducationList(employeeValidatorService
+          .getEmployeeEducationDtoListFromString(employee.getEducationList()));
     }
     employeeDto.setDepartmentIdList(DepartmentTransformService.toDepartmentIdList(employeeDepartmentRepository.findAllByEmployeeId(employee.getId())));
     return employeeDto;

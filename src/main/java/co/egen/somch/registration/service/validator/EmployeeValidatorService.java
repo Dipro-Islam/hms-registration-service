@@ -1,18 +1,29 @@
 package co.egen.somch.registration.service.validator;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
+import co.egen.somch.common.dto.registration_service.EmployeeEducationDto;
 import co.egen.somch.common.dto.registration_service.EmployeeWithPasswordDto;
+import co.egen.somch.common.dto.registration_service.LookupDetailDto;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.entity.Employee;
 import co.egen.somch.registration.repository.EmployeeRepository;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.ObjectWriter;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class EmployeeValidatorService {
 
   private final EmployeeRepository employeeRepository;
@@ -104,6 +115,29 @@ public class EmployeeValidatorService {
     return IntStream.range(0, password.length())
         .filter(itm -> Character.isSpaceChar(password.charAt(itm)))
         .findFirst().isPresent();
+  }
+
+  public String getEmployeeEducationDtoListAsString(List<EmployeeEducationDto> educationDtoList) {
+    ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
+    try {
+      var itemList = new ArrayList<String>();
+      for (var product : educationDtoList) {
+        itemList.add(ow.writeValueAsString(product));
+      }
+      return itemList.stream().collect(Collectors.joining(",", "[", "]"));
+    } catch (JsonProcessingException e) {
+      log.error("Error in EmployeeEducationDto conversion !!!");
+      throw new RuntimeException(e.getMessage());
+    }
+  }
+
+  public List<EmployeeEducationDto> getEmployeeEducationDtoListFromString(String str) {
+    try {
+      return Arrays.asList(new ObjectMapper().readValue(str, EmployeeEducationDto[].class));
+    } catch (JsonProcessingException e) {
+      log.error("Error in EmployeeEducationDto dto conversion from string !!!");
+      throw new RuntimeException(e.getMessage());
+    }
   }
 
 
