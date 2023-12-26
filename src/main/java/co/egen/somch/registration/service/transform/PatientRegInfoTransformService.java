@@ -30,13 +30,13 @@ import static co.egen.somch.registration.service.transform.PatientTransformServi
 public class PatientRegInfoTransformService {
 
   public static PatientRegInfoDto mapPatientRegInfoDto(
-      PatientRegInfo patientRegInfo, PatientRegInfoDto patientRegInfoDto) {
+    PatientRegInfo patientRegInfo, PatientRegInfoDto patientRegInfoDto) {
 
     PatientRegInfoBasicDto patientRegInfoBasicDto = new PatientRegInfoBasicDto();
     patientRegInfoBasicDto.setPatientRegId(patientRegInfo.getPatientRegId());
     patientRegInfoBasicDto.setPatientName(patientRegInfo.getPatientName());
     patientRegInfoBasicDto.setDob(patientRegInfo.getDob() == null ? null :
-        DateUtility.getStringFromDate(patientRegInfo.getDob(), "yyyy-MM-dd"));
+      DateUtility.getStringFromDate(patientRegInfo.getDob(), "yyyy-MM-dd"));
     patientRegInfoBasicDto.setGenderId(patientRegInfo.getGenderId());
     patientRegInfoBasicDto.setGenderName(patientRegInfo.getGenderName());
     patientRegInfoBasicDto.setBloodGroupId(patientRegInfo.getBloodGroupId());
@@ -44,6 +44,8 @@ public class PatientRegInfoTransformService {
     patientRegInfoBasicDto.setMaritalStatusId(patientRegInfo.getMaritalStatusId());
     patientRegInfoBasicDto.setMaritalStatusName(patientRegInfo.getMaritalStatusName());
     patientRegInfoBasicDto.setNationalId(patientRegInfo.getNationalId());
+    patientRegInfoBasicDto.setPassportNumber(patientRegInfo.getPassportNumber());
+    patientRegInfoBasicDto.setBirthCertificateNumber(patientRegInfo.getBirthCertificateNumber());
     patientRegInfoBasicDto.setGovtIdType(patientRegInfo.getGovtIdType());
     patientRegInfoBasicDto.setRegistrationDate(patientRegInfo.getRegistrationDate());
     patientRegInfoBasicDto.setProfileImageFileId(patientRegInfo.getProfileImageFileId());
@@ -105,17 +107,17 @@ public class PatientRegInfoTransformService {
 
 
     return patientRegInfoDto
-        .setId(patientRegInfo.getId())
-        .setPatientRegInfoBasicDto(patientRegInfoBasicDto)
-        .setPatientRegInfoOtherDto(patientRegInfoOtherDto)
-        .setPatientRegInfoCoDto(patientRegInfoCoDto)
-        .setPatientRegInfoContactDto(patientRegInfoContactDto)
-        .setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto)
-        .setEnabled(patientRegInfo.getEnabled())
-        .setPatientAccountId(patientRegInfo.getPatientAccountId())
-        .setCreatedDate(patientRegInfo.getCreatedDate())
-        .setLastModifiedDate(patientRegInfo.getLastModifiedDate())
-        .setPatientAccountId(patientRegInfo.getPatientAccountId());
+      .setId(patientRegInfo.getId())
+      .setPatientRegInfoBasicDto(patientRegInfoBasicDto)
+      .setPatientRegInfoOtherDto(patientRegInfoOtherDto)
+      .setPatientRegInfoCoDto(patientRegInfoCoDto)
+      .setPatientRegInfoContactDto(patientRegInfoContactDto)
+      .setPatientRegInfoEmergencyContactDto(patientRegInfoEmergencyContactDto)
+      .setEnabled(patientRegInfo.getEnabled())
+      .setPatientAccountId(patientRegInfo.getPatientAccountId())
+      .setCreatedDate(patientRegInfo.getCreatedDate())
+      .setLastModifiedDate(patientRegInfo.getLastModifiedDate())
+      .setPatientAccountId(patientRegInfo.getPatientAccountId());
   }
 
   public static PatientRegInfoDto mapPatientRegInfoDtoWithAccount(
@@ -169,7 +171,7 @@ public class PatientRegInfoTransformService {
       patientRegInfo.setRegistrationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumKey());
       patientRegInfo.setRegistrationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getRegistrationTypeEnumKey().getValue());
       patientRegInfo.setPatientRelationTypeEnumKey(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey());
-      if(Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey())) {
+      if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey())) {
         patientRegInfo.setPatientRelationTypeEnumValue(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey().getValue());
       }
       patientRegInfo.setPrivilegedPatientApproved(patientRegInfoDto.getPatientRegInfoBasicDto().getPrivilegedPatientApproved());
@@ -191,7 +193,7 @@ public class PatientRegInfoTransformService {
       patientRegInfo.setCoName(patientRegInfoDto.getPatientRegInfoCoDto().getCoName());
       patientRegInfo.setCoRelationshipEnumKey(patientRegInfoDto.getPatientRegInfoCoDto().getCoRelationshipEnumKey());
       patientRegInfo.setCoRelationshipEnumValue(patientRegInfoDto.getPatientRegInfoCoDto().getCoRelationshipEnumKey() != null ?
-          patientRegInfoDto.getPatientRegInfoCoDto().getCoRelationshipEnumKey().getValue() : null);
+        patientRegInfoDto.getPatientRegInfoCoDto().getCoRelationshipEnumKey().getValue() : null);
       patientRegInfo.setCoPhoneNumber(patientRegInfoDto.getPatientRegInfoCoDto().getCoPhoneNumber());
     }
 
@@ -225,14 +227,14 @@ public class PatientRegInfoTransformService {
       patientRegInfo.setEmergencyContractPhoneNumber(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getPhoneNumber());
       patientRegInfo.setEmergencyContractRelationshipEnumKey(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getEmergencyContractRelationshipEnumKey());
       patientRegInfo.setEmergencyContractRelationshipEnumValue(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getEmergencyContractRelationshipEnumKey() != null ?
-          patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getEmergencyContractRelationshipEnumKey().getValue() : null);
+        patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getEmergencyContractRelationshipEnumKey().getValue() : null);
       patientRegInfo.setEmergencyContractAddress(patientRegInfoDto.getPatientRegInfoEmergencyContactDto().getAddress());
     }
 
     return patientRegInfo;
   }
 
-  private static PatientRegDocDto mapPatientRegDocDto(PatientRegDoc patientRegDoc){
+  private static PatientRegDocDto mapPatientRegDocDto(PatientRegDoc patientRegDoc) {
     PatientRegDocDto patientRegDocDto = new PatientRegDocDto();
     patientRegDocDto.setId(patientRegDoc.getId());
     patientRegDocDto.setPatientRegInfoId(patientRegDoc.getPatientRegInfoId());
@@ -243,7 +245,7 @@ public class PatientRegInfoTransformService {
 
   private static PatientAccountDto mapPatientAccountToPatientAccountDto(PatientRegInfo patientRegInfo) {
     PatientAccountDto patientAccountDto = new PatientAccountDto();
-    if(Objects.nonNull(patientRegInfo.getPatientAccount()) && Objects.nonNull(patientRegInfo.getPatientAccount().getId())){
+    if (Objects.nonNull(patientRegInfo.getPatientAccount()) && Objects.nonNull(patientRegInfo.getPatientAccount().getId())) {
       mapPatientDto(patientRegInfo.getPatientAccount(), patientAccountDto);
     }
     return patientAccountDto;
@@ -251,26 +253,26 @@ public class PatientRegInfoTransformService {
 
   public static EmergencyPatientRegInfoReportDto toEmergencyPatientRegInfoReportDto(PatientRegInfo patientRegInfo) {
     return EmergencyPatientRegInfoReportDto.builder()
-        .registrationDate(patientRegInfo.getRegistrationDate().toLocalDate())
-        .registrationFormattedDate(DateUtility
-            .getStringFromDateTime(patientRegInfo.getRegistrationDate(), "dd/MM/yyyy"))
-        .patientCategory(Objects.nonNull(patientRegInfo.getIsJhonDoe())
-            ? patientRegInfo.getIsJhonDoe() ? PatientCategoryEnum.JOHN_DOE.getValue() : PatientCategoryEnum.IDENTIFIED.getValue() : "")
-        .patientTypeEnumKey(patientRegInfo.getPatientTypeEnumKey())
-        .patientRegId(patientRegInfo.getPatientRegId())
-        .patientName(patientRegInfo.getPatientName())
-        .genderName(patientRegInfo.getGenderName())
-        .phoneNumber(patientRegInfo.getPhoneNumber())
-        .age(getAge(getDate(patientRegInfo.getDob().toString()), today(), AGE_SHORT_FORMATTER))
-        .patientType(patientRegInfo.getPatientTypeEnumValue())
-        .privilegedPatientApproved(patientRegInfo.getPrivilegedPatientApproved())
-        .build();
+      .registrationDate(patientRegInfo.getRegistrationDate().toLocalDate())
+      .registrationFormattedDate(DateUtility
+        .getStringFromDateTime(patientRegInfo.getRegistrationDate(), "dd/MM/yyyy"))
+      .patientCategory(Objects.nonNull(patientRegInfo.getIsJhonDoe())
+        ? patientRegInfo.getIsJhonDoe() ? PatientCategoryEnum.JOHN_DOE.getValue() : PatientCategoryEnum.IDENTIFIED.getValue() : "")
+      .patientTypeEnumKey(patientRegInfo.getPatientTypeEnumKey())
+      .patientRegId(patientRegInfo.getPatientRegId())
+      .patientName(patientRegInfo.getPatientName())
+      .genderName(patientRegInfo.getGenderName())
+      .phoneNumber(patientRegInfo.getPhoneNumber())
+      .age(getAge(getDate(patientRegInfo.getDob().toString()), today(), AGE_SHORT_FORMATTER))
+      .patientType(patientRegInfo.getPatientTypeEnumValue())
+      .privilegedPatientApproved(patientRegInfo.getPrivilegedPatientApproved())
+      .build();
   }
 
 
   public static List<EmergencyPatientRegInfoReportDto> toEmergencyPatientRegInfoReportDtoList(List<PatientRegInfo> patientRegInfoList) {
     return patientRegInfoList.stream()
-        .map(itm -> toEmergencyPatientRegInfoReportDto(itm))
-        .collect(Collectors.toList());
+      .map(itm -> toEmergencyPatientRegInfoReportDto(itm))
+      .collect(Collectors.toList());
   }
 }
