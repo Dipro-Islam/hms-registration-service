@@ -123,6 +123,9 @@ public class PatientRegInfo extends Auditable {
   @Column(name = "co_phone_number")
   private String coPhoneNumber;
 
+  @Column(name = "co_address")
+  private String coAddress;
+
   @Column(name = "phone_number")
   private String phoneNumber;
 
