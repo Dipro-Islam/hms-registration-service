@@ -50,10 +50,10 @@ services:
     deploy:
       resources:
         limits:
-          cpus: "16"
+          cpus: "8"
           memory: 16G
         reservations:
-          cpus: "16"
+          cpus: "8"
           memory: 16G
 #    extra_hosts:
 #      - "employee-hsms.somch.gov.bd:192.168.200.17"
