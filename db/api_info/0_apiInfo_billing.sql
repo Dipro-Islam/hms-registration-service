@@ -34,6 +34,9 @@ call insert_reg_api_info('post_/api/v1/billing/discount-authority/search-list', 
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
 call insert_reg_api_info('get_/api/v1/billing/discount-type', 'get', '/api/v1/billing/discount-type', 'Billing');
 
+call insert_reg_api_info('post_/api/v1/billing/fee-setup', 'post', '/api/v1/billing/fee-setup', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/fee-setup/search', 'post', '/api/v1/billing/fee-setup/search', 'Billing');
+
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
 call insert_reg_api_info('post_/api/v1/billing/investigation-discount', 'post', '/api/v1/billing/investigation-discount', 'Billing');
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');

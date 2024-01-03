@@ -84,6 +84,7 @@ call insert_reg_api_info('post_/api/v1/lis/patient-test-result-detail/update-tes
 call insert_reg_api_info('post_/api/v1/lis/patient-test-result-detail/update-report-status', 'post', '/api/v1/lis/patient-test-result-detail/update-report-status', 'Laboratory');
 call insert_reg_api_info('put_/api/v1/lis/patient-test-result-detail/update-report-status-patient-test-detail-id', 'put', '/api/v1/lis/patient-test-result-detail/update-report-status-patient-test-detail-id', 'Laboratory');
 call insert_reg_api_info('post_/api/v1/lis/patient-test-result-detail/save-entry', 'post', '/api/v1/lis/patient-test-result-detail/save-entry', 'Laboratory');
+call insert_reg_api_info('post_/api/v1/lis/patient-test-result/generate-laboratory-pathology-bloodbank-report-by-patient-test-detail-id', 'post', '/api/v1/lis/patient-test-result/generate-laboratory-pathology-bloodbank-report-by-patient-test-detail-id', 'Laboratory');
 
 call insert_reg_api_info('get_/api/v1/lis/report-entry/get-report-detail', 'get', '/api/v1/lis/report-entry/get-report-detail', 'Laboratory');
 call insert_reg_api_info('put_/api/v1/lis/report-entry/save-report-detail', 'put', '/api/v1/lis/report-entry/save-report-detail', 'Laboratory');
