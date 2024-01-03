@@ -48,5 +48,6 @@ INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,e
 INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('48','post_/api/v1/lis/patient-test-detail/list-search','patient',now(),'0',true);
 INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('49','post_/api/v1/lis/patient-test-result/generate-pathology-hematology-report-by-patient-test-detail-id','patient',now(),'0',true);
 INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('50','get_/api/v1/lis/report-print/print','patient',now(),'0',true);
+INSERT INTO reg_role_api_info (id, api_info_id, role_id, created_at,created_by,enabled) VALUES('51','post_/api/v1/billing/fee-setup/search','patient',now(),'0',true);
 
 
