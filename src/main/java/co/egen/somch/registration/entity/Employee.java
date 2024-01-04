@@ -29,12 +29,18 @@ public class Employee extends Auditable {
 
   @Column(name = "employee_nc_id")
   private String employeeNcId;
+
+  @Column(name = "dghs_id")
+  private Integer dghsId;
   
   @Column(name = "username")
   private String username;
 
   @Column(name = "password")
   private String password;
+
+  @Column(name = "url")
+  private String url;
 
   @Column(name = "email_personal")
   private String emailPersonal;
@@ -213,8 +219,7 @@ public class Employee extends Auditable {
   
   @Column(name = "present_upazila")
   private String presentAddressUpazila;
-  
-  
+
   @Column(name = "permanent_address_1")
   private String permanentAddress1;
 
@@ -271,6 +276,78 @@ public class Employee extends Auditable {
 
   @Column(name = "educations", length = 5000)
   private String educationList;
+
+  @Column(name = "organization_reference")
+  private String organizationReference;
+
+  @Column(name = "organization_display")
+  private String organizationDisplay;
+
+  @Column(name = "organization_code")
+  private String organizationCode;
+
+  @Column(name = "organization_latitude")
+  private Double organizationLatitude;
+
+  @Column(name = "organization_longitude")
+  private Double organizationLongitude;
+
+  @Column(name = "organization_division_id")
+  private Double organizationDivisionId;
+
+  @Column(name = "organization_division_name")
+  private Double organizationDivisionName;
+
+  @Column(name = "organization_district_id")
+  private Double organizationDistrictId;
+
+  @Column(name = "organization_district_name")
+  private Double organizationDistrictName;
+
+  @Column(name = "organization_upazila_id")
+  private Double organizationUpazilaId;
+
+  @Column(name = "organization_upazila_name")
+  private Double organizationUpazilaName;
+
+  @Column(name = "address")
+  private String address;
+
+  @Column(name = "freedomFighter")
+  private String freedomFighter;
+
+  @Column(name = "qualification")
+  private String qualification;
+
+  @Column(name = "tribial")
+  private String tribial;
+
+  @Column(name = "category")
+  private String category;
+
+  @Column(name = "discipline")
+  private String discipline;
+
+  @Column(name = "department")
+  private String department;
+
+  @Column(name = "attendanceid")
+  private String attendanceid;
+
+  @Column(name = "professional_discipline")
+  private String professionalDiscipline;
+
+  @Column(name = "designation_bd_professional_category")
+  private String designationBdProfessionalCategory;
+
+  @Column(name = "designation_discipline")
+  private String designationDiscipline;
+
+  @Column(name = "machineid")
+  private String machineid;
+
+  @Column(name = "active")
+  private Integer active;
 
   public Employee(String id) {
     this.id = id;
