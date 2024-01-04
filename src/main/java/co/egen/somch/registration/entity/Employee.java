@@ -39,8 +39,8 @@ public class Employee extends Auditable {
   @Column(name = "password")
   private String password;
 
-  @Column(name = "url")
-  private String url;
+  @Column(name = "dghs_url")
+  private String dghsUrl;
 
   @Column(name = "email_personal")
   private String emailPersonal;
@@ -310,8 +310,8 @@ public class Employee extends Auditable {
   @Column(name = "organization_upazila_name")
   private Double organizationUpazilaName;
 
-  @Column(name = "address")
-  private String address;
+  @Column(name = "dghs_address")
+  private String dghsAddress;
 
   @Column(name = "freedomFighter")
   private String freedomFighter;
@@ -346,8 +346,8 @@ public class Employee extends Auditable {
   @Column(name = "machineid")
   private String machineid;
 
-  @Column(name = "active")
-  private Integer active;
+  @Column(name = "dghs_active")
+  private Integer dghsActive;
 
   public Employee(String id) {
     this.id = id;
