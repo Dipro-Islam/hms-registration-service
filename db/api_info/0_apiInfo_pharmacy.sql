@@ -101,6 +101,7 @@ call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/linen/opening-stock
 call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/cssd/opening-stock', 'post', '/api/v1/pharmacy/item-receive/cssd/opening-stock', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/cssd/opening-stock-approve', 'post', '/api/v1/pharmacy/item-receive/cssd/opening-stock-approve', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/search', 'post', '/api/v1/pharmacy/item-receive/search', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/item-receive/id', 'get', '/api/v1/pharmacy/item-receive/id', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/search-billing', 'post', '/api/v1/pharmacy/item-receive/search-billing', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/item-receive/id', 'post', '/api/v1/pharmacy/item-receive/id', 'Pharmacy');
 
