@@ -6,6 +6,7 @@ import co.egen.somch.common.dto.registration_service.EnumDto;
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.api.dghs_hrm.DghsEmployee;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.service.EmployeeService;
 import lombok.RequiredArgsConstructor;
@@ -75,6 +76,11 @@ public class EmployeeController extends BadRequestHandler {
     @Valid @RequestBody EmployeeWithPasswordDto employeeWithPasswordDto) {
     return responseFactory.updateResponse("employee profile updated successfully",
       employeeService.updateEmployeeProfile(id, employeeWithPasswordDto));
+  }
+
+  @GetMapping("/dghs")
+  public ResponseEntity<ApiResponse<EmployeeDto>> getDghsEmployeeById(@RequestParam("id") String id) {
+    return responseFactory.getResponse(employeeService.getDghsEmployeeById(id));
   }
 
 }

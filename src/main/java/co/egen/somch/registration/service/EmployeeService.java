@@ -5,6 +5,8 @@ import co.egen.somch.common.dto.registration_service.EmployeeWithPasswordDto;
 import co.egen.somch.common.dto.registration_service.EnumDto;
 import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import co.egen.somch.common.exception.UserInformException;
+import co.egen.somch.registration.api.dghs_hrm.DghsApiService;
+import co.egen.somch.registration.api.dghs_hrm.DghsEmployee;
 import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.controller.request_dto.ForgetPasswordResetRequest;
 import co.egen.somch.registration.controller.request_dto.PasswordResetRequest;
@@ -58,6 +60,7 @@ public class EmployeeService {
   private final EmployeeDepartmentValidatorService employeeDepartmentValidatorService;
   private final EmployeeQueryService employeeQueryService;
   private final EmployeeValidatorService employeeValidatorService;
+  private final DghsApiService dghsApiService;
 
   @Transactional
   public EmployeeDto saveEmployee(EmployeeWithPasswordDto employeeWithPasswordDto) {
@@ -306,6 +309,14 @@ public class EmployeeService {
         return resourceBucketService.getFile(employeeOptional.get().getSignatureFileId(),
                                              ResourceCategoryConstant.EmployeeSignature);
     }*/
+
+  public EmployeeDto getDghsEmployeeById(String id) {
+
+    DghsEmployee dghsEmployee = dghsApiService.getDghsEmployeeById(id);
+    Employee employee = EmployeeTransform.toEmployee(dghsEmployee);
+    employeeRepository.save(employee);
+    return EmployeeTransform.toEmployeeDto(employee);
+  }
 
 
 }

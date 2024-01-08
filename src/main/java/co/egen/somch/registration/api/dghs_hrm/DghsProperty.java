@@ -1,0 +1,26 @@
+package co.egen.somch.registration.api.dghs_hrm;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+@JsonIgnoreProperties(ignoreUnknown = true)
+public class DghsProperty {
+
+  private String maritalStatus;
+  private String freedomFighter;
+  private String tribial;
+  private String qualification;
+  private String category;
+  private String discipline;
+  private String department;
+  private String attendanceid;
+  private String professionalDiscipline;
+  private String designation;
+  private String designationBdProfessionalCategory;
+  private String designationDiscipline;
+  private String machineid;
+
+}

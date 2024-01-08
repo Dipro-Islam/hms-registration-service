@@ -199,4 +199,8 @@ Authorization: Bearer {{access_token}}
 {
   "searchTerm": ""
 }
-####
+
+### EmployeeController::getDghsEmployeeById
+GET http://localhost:9014/api/v1/registration/employee/dghs?id=1420
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
