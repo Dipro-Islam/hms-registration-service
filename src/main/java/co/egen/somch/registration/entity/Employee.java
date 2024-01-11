@@ -2,6 +2,7 @@ package co.egen.somch.registration.entity;
 
 import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import io.swagger.models.auth.In;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -287,28 +288,28 @@ public class Employee extends Auditable {
   private String organizationCode;
 
   @Column(name = "organization_latitude")
-  private Double organizationLatitude;
+  private String organizationLatitude;
 
   @Column(name = "organization_longitude")
-  private Double organizationLongitude;
+  private String organizationLongitude;
 
   @Column(name = "organization_division_id")
-  private Double organizationDivisionId;
+  private Integer organizationDivisionId;
 
   @Column(name = "organization_division_name")
-  private Double organizationDivisionName;
+  private String organizationDivisionName;
 
   @Column(name = "organization_district_id")
-  private Double organizationDistrictId;
+  private Integer organizationDistrictId;
 
   @Column(name = "organization_district_name")
-  private Double organizationDistrictName;
+  private String organizationDistrictName;
 
   @Column(name = "organization_upazila_id")
-  private Double organizationUpazilaId;
+  private Integer organizationUpazilaId;
 
   @Column(name = "organization_upazila_name")
-  private Double organizationUpazilaName;
+  private String organizationUpazilaName;
 
   @Column(name = "dghs_address")
   private String dghsAddress;

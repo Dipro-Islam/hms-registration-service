@@ -199,4 +199,3 @@ Authorization: Bearer {{access_token}}
 {
   "searchTerm": ""
 }
-####

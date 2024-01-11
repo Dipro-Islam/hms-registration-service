@@ -24,3 +24,8 @@ app:
   otp_expiration_time: 5   # in minutes
   android_app_location: 'https://play.google.com/store/apps/details?id=com.quran.labs.androidquran&hl=en&gl=US'
   ios_app_location: 'https://apps.apple.com/us/app/alquran/id314099174'
+
+
+dghs:
+  api:
+    hrm: https://hrm.dghs.gov.bd/api
