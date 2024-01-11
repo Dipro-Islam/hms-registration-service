@@ -227,6 +227,15 @@ public class PatientRegInfo extends Auditable {
   @OneToMany(mappedBy = "patientRegInfo", fetch = FetchType.LAZY)
   private List<PatientRegDoc> patientRegDocList;
 
+  @Column(name = "nid_verified")
+  private Boolean nidVerified;
+
+  @Column(name = "brn_verified")
+  private Boolean brnVerified;
+
+  @Column(name = "verifyToken")
+  private Boolean verifyToken;
+
   public PatientRegInfo(String id) {
     this.id = id;
   }

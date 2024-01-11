@@ -1,14 +1,12 @@
 ### run with local profile
 mvn spring-boot:run -P local
 
+mvn spring-boot:run -Xns:10m -P local
+mvn spring-boot:run -Drun.jvmArguments="-Xmx256m" -Drun.profiles=local
+mvn spring-boot:run -Drun.jvmArguments="-Xmx256m" -P local
+
 mvn spring-boot:run -Dspring-boot.run.jvmArguments="-Xms2048m -Xmx4096m"
 mvn spring-boot:run -Dspring-boot.run.jvmArguments="-XX:+UseSerialGC -Xss1024k -XX:MaxRAM=128m"
-
-{"heapSize":2147483648,"heapMaxSize":4294967296,"heapFreeSize":xxxxxxxxxx}
-
-java -XX:+PrintFlagsFinal -version | grep HeapSize
-java -XX:+PrintFlagsFinal -version | grep ThreadStackSize
-
 
 
 # deploy

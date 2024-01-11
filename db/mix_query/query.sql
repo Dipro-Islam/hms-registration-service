@@ -20,6 +20,8 @@ or lower(rr.name) like lower('%OPD ALL%')
 or lower(rr.name) like lower('%Prescription%')
 or lower(rr.name) like lower('%Emergency Prescription%')
 or lower(rr.name) like lower('%Pathology User%');
+or lower(rr.name) like lower('%System admin%');
+or lower(rr.name) like lower('%patientr%');
 */
 
 /*

@@ -1,0 +1,22 @@
+###
+POST https://proxy.mcishr.dghs.gov.bd/verify-and-get-data
+Content-Type: application/json
+email: magosmanimedhos@gmail.com
+X-Auth-Token: 70e93bcc-9a09-4c0a-93e6-b11b4afc4074
+client-id: 187073
+
+{
+  "performer":"0f3ea8ea-a38a-433f-8cdc-c4d77efa04a8",
+  "nidOrBrn":"99999999999999999",
+  "type":"brn",
+  "name":"name",
+  "dob":"9999-99-99"
+}
+
+###
+POST http://localhost:9009/api/v1/registration/patient-reg-info-for-nid-verify
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+}

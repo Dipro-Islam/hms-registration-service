@@ -73,7 +73,7 @@ call insert_reg_api_info('post_/api/v1/registration/file-upload-download/patient
 call insert_reg_api_info('post_/api/v1/registration/file-upload-download/opd-bill-collection-file', 'post', '/api/v1/registration/file-upload-download/opd-bill-collection-file', 'Registration');
 call insert_reg_api_info('get_/api/v1/registration/file-upload-download/download', 'get', '/api/v1/registration/file-upload-download/download', 'Registration');
 call insert_reg_api_info('post_/api/v1/registration/file-upload-download/employee-profile-image-upload', 'post', '/api/v1/registration/file-upload-download/employee-profile-image-upload', 'Registration');
-call insert_reg_api_info('post_/api/v1/registration/file-upload-download/patient-death-registration-nid-file-upload', 'post', '/api/v1/registration/file-upload-download/patient-death-registration-nid-file-upload', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/file-upload-download/patient-death-registration-nid_verify-file-upload', 'post', '/api/v1/registration/file-upload-download/patient-death-registration-nid_verify-file-upload', 'Registration');
 call insert_reg_api_info('post_/api/v1/registration/file-upload-download/out-sample-file-upload', 'post', '/api/v1/registration/file-upload-download/out-sample-file-upload', 'Registration');
 call insert_reg_api_info('post_/api/v1/registration/file-upload-download/death-declaration-file-upload', 'post', '/api/v1/registration/file-upload-download/death-declaration-file-upload', 'Registration');
 call insert_reg_api_info('get_/api/v1/registration/file-upload-download/employee-profile-image-download', 'get', '/api/v1/registration/file-upload-download/death-declaration-file-upload', 'Registration');
