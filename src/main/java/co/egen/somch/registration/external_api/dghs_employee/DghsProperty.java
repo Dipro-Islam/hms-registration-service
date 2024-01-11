@@ -1,4 +1,4 @@
-package co.egen.somch.registration.api.dghs_hrm;
+package co.egen.somch.registration.external_api.dghs_employee;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;

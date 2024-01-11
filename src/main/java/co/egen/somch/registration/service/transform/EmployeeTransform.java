@@ -2,8 +2,7 @@ package co.egen.somch.registration.service.transform;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.EmployeeWithPasswordDto;
-import co.egen.somch.registration.api.dghs_hrm.DghsEmployee;
-import co.egen.somch.registration.api.dghs_hrm.DghsIdentifier;
+import co.egen.somch.registration.external_api.dghs_employee.DghsEmployee;
 import co.egen.somch.registration.entity.Employee;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ObjectUtils;
