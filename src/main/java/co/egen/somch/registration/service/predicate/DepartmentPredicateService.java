@@ -142,6 +142,10 @@ public class DepartmentPredicateService {
       builder.or(dept.pathology.eq(departmentSearchDto.getOnlyLaboratory()));
       builder.or(dept.bloodBank.eq(departmentSearchDto.getOnlyLaboratory()));
     }
+
+    if(Objects.nonNull(departmentSearchDto.getNameContain())){
+      builder.and(dept.name.containsIgnoreCase(departmentSearchDto.getNameContain()));
+    }
     return builder;
   }
 }
