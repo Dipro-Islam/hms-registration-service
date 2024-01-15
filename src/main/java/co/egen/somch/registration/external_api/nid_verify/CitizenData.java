@@ -16,7 +16,7 @@ public class CitizenData {
   private String bin_BRN;
   private String citizen_nid;
   private String dob;
-  private String gender;
+  private Integer gender;
   private String presentHouseholdNoText;
 
   private PermanentHouseholdNo permanentHouseholdNo;

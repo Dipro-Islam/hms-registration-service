@@ -30,6 +30,7 @@ import co.egen.somch.registration.service.predicate.PatientRegInfoPredicateServi
 import co.egen.somch.registration.service.query.PatientRegInfoQueryService;
 import co.egen.somch.registration.service.transform.PatientRegDocTransformService;
 import co.egen.somch.registration.service.transform.PatientRegInfoTransformService;
+import co.egen.somch.registration.service.validator.PatientRegInfoValidatorService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.core.types.dsl.PathBuilderFactory;
 import com.querydsl.jpa.impl.JPAQuery;
@@ -74,6 +75,7 @@ public class PatientRegInfoService {
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
   private final PatientRegInfoQueryService patientRegInfoQueryService;
+  private final PatientRegInfoValidatorService patientRegInfoValidatorService;
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
   @Transactional
@@ -102,6 +104,9 @@ public class PatientRegInfoService {
 
   @Transactional
   public PatientRegInfoDto savePatientRegInfoByPatientAccount(PatientRegInfoDto patientRegInfoDto) {
+
+    this.patientRegInfoValidatorService.savePatientRegInfoByPatientAccountValidation(patientRegInfoDto);
+
     if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
       && checkSelfPatientRelationTypeExist(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())) {
       throw new UserInformException("Can not have more than one self");
@@ -110,7 +115,7 @@ public class PatientRegInfoService {
       patientRegInfoDto.setEnabled(true);
       patientRegInfoDto.getPatientRegInfoBasicDto().setPatientRegId(this.patientRegIdGenerator());
       patientRegInfoDto.getPatientRegInfoBasicDto().setRegistrationDate(LocalDateTime.now());
-      PatientRegInfo patientRegInfo = mapPatientRegInfo(new PatientRegInfo(), patientRegInfoDto);
+      PatientRegInfo patientRegInfo = mapPatientRegInfoByPatient(new PatientRegInfo(), patientRegInfoDto);
       if (Objects.nonNull(currentPatientAccountProvider.getCurrentPatientAccount()) &&
         Objects.nonNull(currentPatientAccountProvider.getCurrentPatientAccount().getId())) {
         patientRegInfo.setPatientAccount(new PatientAccount(currentPatientAccountProvider.getCurrentPatientAccount().getId()));
@@ -134,14 +139,17 @@ public class PatientRegInfoService {
 
   @Transactional
   public PatientRegInfoDto updateRegistrationByEmployee(PatientRegInfoDto patientRegInfoDto) {
+
+    this.patientRegInfoValidatorService.updateRegistrationByEmployeeValidation(patientRegInfoDto);
+
     if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
       && checkSelfPatientRelationTypeExist(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())) {
       throw new UserInformException("Can not have more than one self");
     }
-    PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegInfoDto.getId());
-    PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfo(patientRegInfo, patientRegInfoDto);
-    newPatientRegInfo.setPatientRegId(patientRegInfo.getPatientRegId());
-    newPatientRegInfo.setRegistrationDate(patientRegInfo.getRegistrationDate());
+    PatientRegInfo patientRegInfoFromDb = entityValidationService.validatePatientRegInfo(patientRegInfoDto.getId());
+    PatientRegInfo newPatientRegInfo = PatientRegInfoTransformService.mapPatientRegInfoByPatient(patientRegInfoFromDb, patientRegInfoDto);
+    newPatientRegInfo.setPatientRegId(patientRegInfoFromDb.getPatientRegId());
+    newPatientRegInfo.setRegistrationDate(patientRegInfoFromDb.getRegistrationDate());
     PatientRegInfo updatedPatientRegInfo = patientRegInfoRepository.save(newPatientRegInfo);
     this.deletePatientRegDocThoseAreNotInDtoList(patientRegInfoDto.getId(), patientRegInfoDto.getPatientRegDocDtoList());
     List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
@@ -161,7 +169,7 @@ public class PatientRegInfoService {
         }
       }
     }
-    var t3 = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
+    var t3 = mapPatientRegInfoDto(patientRegInfoFromDb, new PatientRegInfoDto());
     t3.setPatientRegDocDtoList(patientRegDocDtoList);
     return t3;
   }
@@ -171,7 +179,7 @@ public class PatientRegInfoService {
 
     if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
       && checkSelfPatientRelationTypeExistByPatientAccountId(
-        currentPatientAccountProvider.getCurrentPatientAccount().getId(),patientRegInfoDto.getId())) {
+      currentPatientAccountProvider.getCurrentPatientAccount().getId(), patientRegInfoDto.getId())) {
       throw new UserInformException("Can not have more than one self");
     }
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientRegInfoDto.getId());
@@ -207,8 +215,8 @@ public class PatientRegInfoService {
 
   @Transactional
   public Boolean updateRelationshipByPatient(List<PatientRelationshipRequestDto> patientRelationshipRequestDtoList) {
-    if(patientRelationshipRequestDtoList.stream().filter(e -> e.getPatientRelationTypeEnumKey()
-      .equals(PatientRelationTypeEnum.SELF)).count() > 1){
+    if (patientRelationshipRequestDtoList.stream().filter(e -> e.getPatientRelationTypeEnumKey()
+      .equals(PatientRelationTypeEnum.SELF)).count() > 1) {
       throw new UserInformException("Can not have more than one self");
     }
 
@@ -237,7 +245,7 @@ public class PatientRegInfoService {
     return !CollectionUtils.isEmpty(patientRegInfoList);
   }
 
-  private boolean checkSelfPatientRelationTypeExistByPatientAccountId(String patientAccountId,String patientRegInfoId) {
+  private boolean checkSelfPatientRelationTypeExistByPatientAccountId(String patientAccountId, String patientRegInfoId) {
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
     var patientRegInfoList = query.from(qPatientRegInfo)
@@ -593,7 +601,7 @@ public class PatientRegInfoService {
     var params = new HashMap<String, Object>();
 
 
-    if(Objects.nonNull(patientRegInfo.getProfileImageFileId())){
+    if (Objects.nonNull(patientRegInfo.getProfileImageFileId())) {
       byte[] patientImage = fileService.getFile(patientRegInfo.getProfileImageFileId());
       params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO_SM));
       if (patientImage.length != 0) {
@@ -603,7 +611,7 @@ public class PatientRegInfoService {
         System.out.println("patientImage.length == 0");
         params.put("patientImage", ImageIO.read(functionInputStream.apply("/reports/images/avaterImage.jpg")));
       }
-    }else{
+    } else {
       params.put("patientImage", ImageIO.read(functionInputStream.apply("/reports/images/avaterImage.jpg")));
     }
 

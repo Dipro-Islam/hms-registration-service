@@ -2,20 +2,26 @@ package co.egen.somch.registration.controller;
 
 import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.BadRequestHandler;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.external_api.nid_verify.NidCredentialDto;
-import co.egen.somch.registration.external_api.nid_verify.NidOrBrnInfoRequest;
-import co.egen.somch.registration.external_api.nid_verify.NidRequest;
-import co.egen.somch.registration.external_api.nid_verify.NidResponse;
+import co.egen.somch.registration.external_api.nid_verify.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.exolab.castor.types.DateTime;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
+
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @RestController
 @RequestMapping(path = "/patient-reg-info-for-nid-verify")
@@ -26,26 +32,71 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
   private final ApiResponseEntityFactory responseFactory;
   private final RestTemplate restTemplate;
   public String dghsAccessToken;
+  public LocalDateTime dghsAccessTokenAt;
 
   @PostMapping()
-  public ResponseEntity<ApiResponse<PatientRegInfoDto>> patientRegInfoForNidVerify(
+  public ResponseEntity<ApiResponse<NidResponseForEmployeeAndPatient>> patientRegInfoForNidVerify(
     @RequestBody NidOrBrnInfoRequest nidOrBrnInfoRequest) {
 
-    HttpHeaders headers2 = new HttpHeaders();
-    headers2.add("client-id", "187073");
-    headers2.add("X-Auth-Token", "447f4fafeabe538f914d82f21b4c4a6c685e99504c7ba6f897c1f0411383d9fe");
+    if (Objects.isNull(nidOrBrnInfoRequest.getType())) {
+      throw new UserInformException("type can not be null");
+    }
+    if (!(Objects.equals(nidOrBrnInfoRequest.getType(), "nid")
+      || Objects.equals(nidOrBrnInfoRequest.getType(), "brn"))) {
+      throw new UserInformException("type must be brn or nid");
+    }
+    if (Objects.isNull(nidOrBrnInfoRequest.getDob())) {
+      throw new UserInformException("Have to send Date of birth");
+    }
 
-    NidCredentialDto patientNidVerifyDto2 = new NidCredentialDto();
-    patientNidVerifyDto2.setEmail("magosmanimedhos@gmail.com");
-    patientNidVerifyDto2.setPassword("0$Ma!n^@231");
-    HttpEntity<NidCredentialDto> entity2 = new HttpEntity<>(patientNidVerifyDto2, headers2);
+    if (!Pattern.compile("^\\d{4}-\\d{2}-\\d{2}$").matcher(nidOrBrnInfoRequest.getDob()).matches()) {
+      throw new UserInformException("Date of birth must be YYYY-MM-DD format");
+    }
+    if (Objects.equals(nidOrBrnInfoRequest.getType(), "nid")) {
+      /*Pattern pattern = Pattern.compile("^([0-9]{10})$|^([(0-9)]{13})$|^([(0-9)]{17})$", Pattern.CASE_INSENSITIVE);
+      Matcher matcher = pattern.matcher(nidOrBrnInfoRequest.getDob());
+      if(!matcher.find()) {
+        throw new UserInformException("Nid must 10 or 13 or 17 digit");
+      }*/
+      if (!(Pattern.compile("^([0-9]{10})$|^([(0-9)]{13})$|^([(0-9)]{17})$").matcher(nidOrBrnInfoRequest.getNidOrBrn()).matches())) {
+        throw new UserInformException("Nid must 10 or 13 or 17 digit");
+      }
+      /*if ((Pattern.compile("^([0-9]{10})$").matcher(nidOrBrnInfoRequest.getDob()).matches()) ||
+        (Pattern.compile("^([0-9]{13})$").matcher(nidOrBrnInfoRequest.getDob()).matches()) ||
+        (Pattern.compile("^([0-9]{17})$").matcher(nidOrBrnInfoRequest.getDob()).matches())) {
+      } else {
+        throw new UserInformException("Nid must 10 or 13 or 17 digit");
+      }*/
+    }
+    if (Objects.equals(nidOrBrnInfoRequest.getType(), "brn")) {
+      if (!(Pattern.compile("^([0-9]{17})$").matcher(nidOrBrnInfoRequest.getNidOrBrn()).matches())) {
+        throw new UserInformException("Brn must 17 digit");
+      }
+    }
+    if (Objects.nonNull(dghsAccessTokenAt)) {
+      System.out.println(dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS));
+    }
+    if (Objects.isNull(dghsAccessToken) || (Objects.nonNull(dghsAccessTokenAt)
+      && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 100)) {
+      HttpHeaders headers2 = new HttpHeaders();
+      headers2.add("client-id", "187073");
+      headers2.add("X-Auth-Token", "447f4fafeabe538f914d82f21b4c4a6c685e99504c7ba6f897c1f0411383d9fe");
 
-    ResponseEntity<NidCredentialDto> response2 = restTemplate
-      .exchange("https://hris-training.mohfw.gov.bd/api/1.0/sso/signin", HttpMethod.POST, entity2, NidCredentialDto.class);
+      NidCredentialDto patientNidVerifyDto2 = new NidCredentialDto();
+      patientNidVerifyDto2.setEmail("magosmanimedhos@gmail.com");
+      patientNidVerifyDto2.setPassword("0$Ma!n^@231");
+      HttpEntity<NidCredentialDto> entity2 = new HttpEntity<>(patientNidVerifyDto2, headers2);
 
-    System.out.println(response2.getStatusCode());
-    System.out.println(response2.getBody().getAccess_token());
-    this.dghsAccessToken = response2.getBody().getAccess_token();
+      ResponseEntity<NidCredentialDto> response2 = restTemplate
+        .exchange("https://hris-training.mohfw.gov.bd/api/1.0/sso/signin", HttpMethod.POST, entity2, NidCredentialDto.class);
+
+      System.out.println(response2.getStatusCode());
+      System.out.println(response2.getBody().getAccess_token());
+      this.dghsAccessToken = response2.getBody().getAccess_token();
+      this.dghsAccessTokenAt = LocalDateTime.now();
+    } else {
+      System.out.println("Not calling DGHS Auth API");
+    }
 
     HttpHeaders headers3 = new HttpHeaders();
     headers3.add("Content-Type", "application/json");
@@ -61,13 +112,41 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
     nidRequest.setDob(nidOrBrnInfoRequest.getDob());
     HttpEntity<NidRequest> entity3 = new HttpEntity<>(nidRequest, headers3);
 
-    ResponseEntity<NidResponse> response3 = restTemplate
-      .exchange("https://proxy.mcishr.dghs.gov.bd/verify-and-get-data", HttpMethod.POST, entity3, NidResponse.class);
+    try {
+      ResponseEntity<NidResponse> response3 = restTemplate
+        .exchange("https://proxy.mcishr.dghs.gov.bd/verify-and-get-data", HttpMethod.POST, entity3, NidResponse.class);
+      System.out.println(response3.getStatusCode());
+      System.out.println(response3.getBody().getCitizenData().getFullName_English());
+      if (response3.getStatusCodeValue() == 200) {
+        NidResponseForEmployeeAndPatient response4 = new NidResponseForEmployeeAndPatient();
+        response4.setVerifyToken(response3.getBody().getVerifyToken());
+        response4.setMobile(response3.getBody().getCitizenData().getMobile());
 
-    System.out.println(response3.getStatusCode());
-    System.out.println(response3.getBody().getCitizenData().getFullName_English());
+        if (Objects.nonNull(response3.getBody().getCitizenData().getFullName_English()) &&
+          !response3.getBody().getCitizenData().getFullName_English().equals("")) {
+          response4.setFullName(response3.getBody().getCitizenData().getFullName_English());
+        } else {
+          response4.setFullName(response3.getBody().getCitizenData().getFullName_Bangla());
+        }
+        response4.setBinBrn(response3.getBody().getCitizenData().getBin_BRN());
+        response4.setCitizenNid(response3.getBody().getCitizenData().getCitizen_nid());
+        response4.setDob(response3.getBody().getCitizenData().getDob());
+        response4.setGenderCode(response3.getBody().getCitizenData().getGender());
 
-    return responseFactory.saveResponse("nid_verify verified", null);
+        response4.setMotherNameBangla(response3.getBody().getCitizenData().getMotherName_Bangla());
+        response4.setMotherNameEnglish(response3.getBody().getCitizenData().getMotherName_English());
+        response4.setFatherNameBangla(response3.getBody().getCitizenData().getFatherName_Bangla());
+        response4.setFatherNameEnglish(response3.getBody().getCitizenData().getFatherName_English());
+
+        return responseFactory.saveResponse("Nid/Brn verified", response4);
+      } else {
+        System.out.println("Nid/Brn NOT verified 1");
+        throw new UserInformException("Nid/Brn NOT verified");
+      }
+    }catch (RuntimeException e ){
+      System.out.println("Nid/Brn NOT verified 2");
+      throw new UserInformException("Nid/Brn NOT verified");
+    }
   }
 
 }

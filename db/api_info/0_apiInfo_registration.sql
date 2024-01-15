@@ -110,6 +110,7 @@ call insert_reg_api_info('post_/api/v1/registration/patient-account/update-passw
 
 call insert_reg_api_info('delete_/api/v1/registration/patient-reg-doc', 'delete', '/api/v1/registration/patient-reg-doc', 'Registration');
 
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info-for-nid-verify', 'post', '/api/v1/registration/patient-reg-info-for-nid-verify', 'Registration');
 call insert_reg_api_info('post_/api/v1/registration/patient-reg-info', 'post', '/api/v1/registration/patient-reg-info', 'Registration');
 call insert_reg_api_info('put_/api/v1/registration/patient-reg-info', 'put', '/api/v1/registration/patient-reg-info', 'Registration');
 call insert_reg_api_info('put_/api/v1/registration/patient-reg-info/privilege-status', 'put', '/api/v1/registration/patient-reg-info/privilege-status', 'Registration');
