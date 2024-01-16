@@ -14,19 +14,20 @@ public class NidResponseForEmployeeAndPatient {
   private String verifyToken;
 
   private String mobile;
-  private String fullName;
+  private String patientNameFromNidBrn;
 
-  private String binBrn;
-  private String citizenNid;
+  private String fullNameEnglishFromNidBrn;
+  private String fullNameBanglaFromNidBrn;
+
+  private String binBrnFromNidBrn;
+  private String citizenNidFromNidBrn;
   private String dob;
   private Integer genderCode;
 
-  private String motherNameEnglish;
-  private String motherNameBangla;
+  private String motherNameEnglishFromNidBrn;
+  private String motherNameBanglaFromNidBrn;
 
-  private String fatherNameEnglish;
-  private String fatherNameBangla;
-
-
+  private String fatherNameEnglishFromNidBrn;
+  private String fatherNameBanglaFromNidBrn;
 
 }

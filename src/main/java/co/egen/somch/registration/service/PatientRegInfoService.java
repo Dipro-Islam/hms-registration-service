@@ -120,6 +120,9 @@ public class PatientRegInfoService {
         Objects.nonNull(currentPatientAccountProvider.getCurrentPatientAccount().getId())) {
         patientRegInfo.setPatientAccount(new PatientAccount(currentPatientAccountProvider.getCurrentPatientAccount().getId()));
       }
+      patientRegInfo.setPrivilegedPatientApproved(false);
+      patientRegInfo.setApproveReason(null);
+      patientRegInfo.setRejectReason(null);
       PatientRegInfo savedPatientRegInfo = patientRegInfoRepository.save(patientRegInfo);
       List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
       if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {

@@ -238,21 +238,26 @@ public class PatientRegInfo extends Auditable {
   @Column(name = "verify_token")
   private Boolean verifyToken;
 
-  @Column(name = "bin_brn")
-  private String binBrn;
-  @Column(name = "citizen_nid")
-  private String citizenNid;
+  @Column(name = "bin_brn_from_nid_brn")
+  private String binBrnFromNidBrn;
+
+  @Column(name = "citizen_nid_from_nid_brn")
+  private String citizenNidFromNidBrn;
+
+  @Column(name = "full_name_english_from_nid_brn")
+  private String fullNameEnglishFromNidBrn;
+  @Column(name = "full_name_bangla_from_nid_brn")
+  private String fullNameBanglaFromNidBrn;
 
   @Column(name = "mother_name_english")
-  private String motherNameEnglish;
+  private String motherNameEnglishFromNidBrn;
   @Column(name = "mother_name_bangla")
-  private String motherNameBangla;
+  private String motherNameBanglaFromNidBrn;
 
-  @Column(name = "father_name_english")
-  private String fatherNameEnglish;
-  @Column(name = "father_name_bangla")
-  private String fatherNameBangla;
-
+  @Column(name = "fatherNameEnglishFromNidBrn")
+  private String fatherNameEnglishFromNidBrn;
+  @Column(name = "fatherNameBanglaFromNidBrn")
+  private String fatherNameBanglaFromNidBrn;
 
   public PatientRegInfo(String id) {
     this.id = id;

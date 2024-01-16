@@ -53,20 +53,9 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
       throw new UserInformException("Date of birth must be YYYY-MM-DD format");
     }
     if (Objects.equals(nidOrBrnInfoRequest.getType(), "nid")) {
-      /*Pattern pattern = Pattern.compile("^([0-9]{10})$|^([(0-9)]{13})$|^([(0-9)]{17})$", Pattern.CASE_INSENSITIVE);
-      Matcher matcher = pattern.matcher(nidOrBrnInfoRequest.getDob());
-      if(!matcher.find()) {
-        throw new UserInformException("Nid must 10 or 13 or 17 digit");
-      }*/
       if (!(Pattern.compile("^([0-9]{10})$|^([(0-9)]{13})$|^([(0-9)]{17})$").matcher(nidOrBrnInfoRequest.getNidOrBrn()).matches())) {
         throw new UserInformException("Nid must 10 or 13 or 17 digit");
       }
-      /*if ((Pattern.compile("^([0-9]{10})$").matcher(nidOrBrnInfoRequest.getDob()).matches()) ||
-        (Pattern.compile("^([0-9]{13})$").matcher(nidOrBrnInfoRequest.getDob()).matches()) ||
-        (Pattern.compile("^([0-9]{17})$").matcher(nidOrBrnInfoRequest.getDob()).matches())) {
-      } else {
-        throw new UserInformException("Nid must 10 or 13 or 17 digit");
-      }*/
     }
     if (Objects.equals(nidOrBrnInfoRequest.getType(), "brn")) {
       if (!(Pattern.compile("^([0-9]{17})$").matcher(nidOrBrnInfoRequest.getNidOrBrn()).matches())) {
@@ -124,19 +113,22 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
 
         if (Objects.nonNull(response3.getBody().getCitizenData().getFullName_English()) &&
           !response3.getBody().getCitizenData().getFullName_English().equals("")) {
-          response4.setFullName(response3.getBody().getCitizenData().getFullName_English());
+          response4.setPatientNameFromNidBrn(response3.getBody().getCitizenData().getFullName_English());
         } else {
-          response4.setFullName(response3.getBody().getCitizenData().getFullName_Bangla());
+          response4.setPatientNameFromNidBrn(response3.getBody().getCitizenData().getFullName_Bangla());
         }
-        response4.setBinBrn(response3.getBody().getCitizenData().getBin_BRN());
-        response4.setCitizenNid(response3.getBody().getCitizenData().getCitizen_nid());
+        response4.setFullNameBanglaFromNidBrn(response3.getBody().getCitizenData().getFullName_Bangla());
+        response4.setFullNameEnglishFromNidBrn(response3.getBody().getCitizenData().getFullName_English());
+
+        response4.setBinBrnFromNidBrn(response3.getBody().getCitizenData().getBin_BRN());
+        response4.setCitizenNidFromNidBrn(response3.getBody().getCitizenData().getCitizen_nid());
         response4.setDob(response3.getBody().getCitizenData().getDob());
         response4.setGenderCode(response3.getBody().getCitizenData().getGender());
 
-        response4.setMotherNameBangla(response3.getBody().getCitizenData().getMotherName_Bangla());
-        response4.setMotherNameEnglish(response3.getBody().getCitizenData().getMotherName_English());
-        response4.setFatherNameBangla(response3.getBody().getCitizenData().getFatherName_Bangla());
-        response4.setFatherNameEnglish(response3.getBody().getCitizenData().getFatherName_English());
+        response4.setMotherNameBanglaFromNidBrn(response3.getBody().getCitizenData().getMotherName_Bangla());
+        response4.setMotherNameEnglishFromNidBrn(response3.getBody().getCitizenData().getMotherName_English());
+        response4.setFatherNameBanglaFromNidBrn(response3.getBody().getCitizenData().getFatherName_Bangla());
+        response4.setFatherNameEnglishFromNidBrn(response3.getBody().getCitizenData().getFatherName_English());
 
         return responseFactory.saveResponse("Nid/Brn verified", response4);
       } else {
@@ -144,6 +136,7 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
         throw new UserInformException("Nid/Brn NOT verified");
       }
     }catch (RuntimeException e ){
+      //e.printStackTrace();
       System.out.println("Nid/Brn NOT verified 2");
       throw new UserInformException("Nid/Brn NOT verified");
     }

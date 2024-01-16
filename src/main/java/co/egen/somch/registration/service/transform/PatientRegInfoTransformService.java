@@ -117,7 +117,19 @@ public class PatientRegInfoTransformService {
       .setPatientAccountId(patientRegInfo.getPatientAccountId())
       .setCreatedDate(patientRegInfo.getCreatedDate())
       .setLastModifiedDate(patientRegInfo.getLastModifiedDate())
-      .setPatientAccountId(patientRegInfo.getPatientAccountId());
+      .setPatientAccountId(patientRegInfo.getPatientAccountId())
+      .setNidVerified(patientRegInfoDto.getNidVerified())
+      .setBrnVerified(patientRegInfoDto.getBrnVerified())
+      .setFullNameEnglishFromNidBrn(patientRegInfoDto.getFullNameEnglishFromNidBrn())
+      .setFullNameBanglaFromNidBrn(patientRegInfoDto.getFullNameBanglaFromNidBrn())
+      .setBinBrnFromNidBrn(patientRegInfoDto.getBinBrnFromNidBrn())
+      .setCitizenNidFromNidBrn(patientRegInfoDto.getCitizenNidFromNidBrn())
+      .setMotherNameBanglaFromNidBrn(patientRegInfoDto.getMotherNameBanglaFromNidBrn())
+      .setMotherNameEnglishFromNidBrn(patientRegInfoDto.getMotherNameEnglishFromNidBrn())
+      .setFatherNameBanglaFromNidBrn(patientRegInfoDto.getFatherNameBanglaFromNidBrn())
+      .setFatherNameEnglishFromNidBrn(patientRegInfoDto.getFatherNameEnglishFromNidBrn());
+
+
   }
 
   public static PatientRegInfoDto mapPatientRegInfoDtoWithAccount(
@@ -237,6 +249,18 @@ public class PatientRegInfoTransformService {
 
   public static PatientRegInfo mapPatientRegInfoByPatient(PatientRegInfo patientRegInfoFromDb, PatientRegInfoDto patientRegInfoDto) {
     patientRegInfoFromDb.setId(patientRegInfoDto.getId());
+
+    patientRegInfoFromDb.setNidVerified(patientRegInfoDto.getNidVerified());
+    patientRegInfoFromDb.setBrnVerified(patientRegInfoDto.getBrnVerified());
+    patientRegInfoFromDb.setFullNameEnglishFromNidBrn(patientRegInfoDto.getFullNameEnglishFromNidBrn());
+    patientRegInfoFromDb.setFullNameBanglaFromNidBrn(patientRegInfoDto.getFullNameBanglaFromNidBrn());
+    patientRegInfoFromDb.setBinBrnFromNidBrn(patientRegInfoDto.getBinBrnFromNidBrn());
+    patientRegInfoFromDb.setCitizenNidFromNidBrn(patientRegInfoDto.getCitizenNidFromNidBrn());
+    patientRegInfoFromDb.setMotherNameBanglaFromNidBrn(patientRegInfoDto.getMotherNameBanglaFromNidBrn());
+    patientRegInfoFromDb.setMotherNameEnglishFromNidBrn(patientRegInfoDto.getMotherNameEnglishFromNidBrn());
+    patientRegInfoFromDb.setFatherNameBanglaFromNidBrn(patientRegInfoDto.getFatherNameBanglaFromNidBrn());
+    patientRegInfoFromDb.setFatherNameEnglishFromNidBrn(patientRegInfoDto.getFatherNameEnglishFromNidBrn());
+
     if (Objects.nonNull(patientRegInfoDto.getPatientAccountId())) {
       patientRegInfoFromDb.setPatientAccount(new PatientAccount(patientRegInfoDto.getPatientAccountId()));
     }
