@@ -1,0 +1,21 @@
+
+
+### RegistrationDashboardController::getTotalRegistration
+POST http://localhost:9009/api/v1/registration/registration-dashboard/total-registration
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "startDate": "2024-01-01",
+  "endDate": "2024-01-31"
+}
+
+### RegistrationDashboardController::getPatientTypeWiseTotalRegistration
+POST http://localhost:9009/api/v1/registration/registration-dashboard/patient-type/total-registration
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "startDate": "2024-01-01",
+  "endDate": "2024-01-31"
+}
