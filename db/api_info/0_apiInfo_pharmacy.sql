@@ -227,6 +227,7 @@ call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-category-w
 call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/department-wise-medicine-delivery-report', 'post', '/api/v1/pharmacy/pharmacy-report/department-wise-medicine-delivery-report', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/supplier-wise-stock-report', 'post', '/api/v1/pharmacy/pharmacy-report/supplier-wise-stock-report', 'Pharmacy');
 call insert_reg_api_info('get_/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'get', '/api/v1/pharmacy/pharmacy-report/print-medicine-requisition-slip/general-store', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-inventory-item-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-inventory-item-report', 'Pharmacy');
 
 call insert_reg_api_info('post_/api/v1/pharmacy/stock-delivery-policy-setup', 'post', '/api/v1/pharmacy/stock-delivery-policy-setup', 'Pharmacy');
 
