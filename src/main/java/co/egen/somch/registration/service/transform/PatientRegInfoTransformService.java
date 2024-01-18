@@ -118,16 +118,16 @@ public class PatientRegInfoTransformService {
       .setCreatedDate(patientRegInfo.getCreatedDate())
       .setLastModifiedDate(patientRegInfo.getLastModifiedDate())
       .setPatientAccountId(patientRegInfo.getPatientAccountId())
-      .setNidVerified(patientRegInfoDto.getNidVerified())
-      .setBrnVerified(patientRegInfoDto.getBrnVerified())
-      .setFullNameEnglishFromNidBrn(patientRegInfoDto.getFullNameEnglishFromNidBrn())
-      .setFullNameBanglaFromNidBrn(patientRegInfoDto.getFullNameBanglaFromNidBrn())
-      .setBinBrnFromNidBrn(patientRegInfoDto.getBinBrnFromNidBrn())
-      .setCitizenNidFromNidBrn(patientRegInfoDto.getCitizenNidFromNidBrn())
-      .setMotherNameBanglaFromNidBrn(patientRegInfoDto.getMotherNameBanglaFromNidBrn())
-      .setMotherNameEnglishFromNidBrn(patientRegInfoDto.getMotherNameEnglishFromNidBrn())
-      .setFatherNameBanglaFromNidBrn(patientRegInfoDto.getFatherNameBanglaFromNidBrn())
-      .setFatherNameEnglishFromNidBrn(patientRegInfoDto.getFatherNameEnglishFromNidBrn());
+      .setNidVerified(patientRegInfo.getNidVerified())
+      .setBrnVerified(patientRegInfo.getBrnVerified())
+      .setFullNameEnglishFromNidBrn(patientRegInfo.getFullNameEnglishFromNidBrn())
+      .setFullNameBanglaFromNidBrn(patientRegInfo.getFullNameBanglaFromNidBrn())
+      .setBinBrnFromNidBrn(patientRegInfo.getBinBrnFromNidBrn())
+      .setCitizenNidFromNidBrn(patientRegInfo.getCitizenNidFromNidBrn())
+      .setMotherNameBanglaFromNidBrn(patientRegInfo.getMotherNameBanglaFromNidBrn())
+      .setMotherNameEnglishFromNidBrn(patientRegInfo.getMotherNameEnglishFromNidBrn())
+      .setFatherNameBanglaFromNidBrn(patientRegInfo.getFatherNameBanglaFromNidBrn())
+      .setFatherNameEnglishFromNidBrn(patientRegInfo.getFatherNameEnglishFromNidBrn());
 
 
   }
@@ -161,6 +161,17 @@ public class PatientRegInfoTransformService {
   public static PatientRegInfo mapPatientRegInfo(PatientRegInfo patientRegInfo, PatientRegInfoDto patientRegInfoDto) {
 
     patientRegInfo.setId(patientRegInfoDto.getId());
+    patientRegInfo.setNidVerified(patientRegInfoDto.getNidVerified());
+    patientRegInfo.setBrnVerified(patientRegInfoDto.getBrnVerified());
+    patientRegInfo.setFullNameEnglishFromNidBrn(patientRegInfoDto.getFullNameEnglishFromNidBrn());
+    patientRegInfo.setFullNameBanglaFromNidBrn(patientRegInfoDto.getFullNameBanglaFromNidBrn());
+    patientRegInfo.setBinBrnFromNidBrn(patientRegInfoDto.getBinBrnFromNidBrn());
+    patientRegInfo.setCitizenNidFromNidBrn(patientRegInfoDto.getCitizenNidFromNidBrn());
+    patientRegInfo.setMotherNameBanglaFromNidBrn(patientRegInfoDto.getMotherNameBanglaFromNidBrn());
+    patientRegInfo.setMotherNameEnglishFromNidBrn(patientRegInfoDto.getMotherNameEnglishFromNidBrn());
+    patientRegInfo.setFatherNameBanglaFromNidBrn(patientRegInfoDto.getFatherNameBanglaFromNidBrn());
+    patientRegInfo.setFatherNameEnglishFromNidBrn(patientRegInfoDto.getFatherNameEnglishFromNidBrn());
+
     if (Objects.nonNull(patientRegInfoDto.getPatientAccountId())) {
       patientRegInfo.setPatientAccount(new PatientAccount(patientRegInfoDto.getPatientAccountId()));
     }

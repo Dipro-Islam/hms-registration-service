@@ -359,7 +359,7 @@ public class PatientRegInfoService {
       .where(qPatientRegInfo.id.eq(id))
       .fetchFirst();
     if (Objects.isNull(patientRegInfo)) {
-      throw new RuntimeException("PatientRegInfo not found by id");
+      throw new UserInformException("PatientRegInfo not found by id");
     }
     PatientRegInfoDto patientRegInfoDto = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
 

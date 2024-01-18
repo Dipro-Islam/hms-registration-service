@@ -254,9 +254,9 @@ public class PatientRegInfo extends Auditable {
   @Column(name = "mother_name_bangla")
   private String motherNameBanglaFromNidBrn;
 
-  @Column(name = "fatherNameEnglishFromNidBrn")
+  @Column(name = "father_name_english_from_nid_brn")
   private String fatherNameEnglishFromNidBrn;
-  @Column(name = "fatherNameBanglaFromNidBrn")
+  @Column(name = "father_name_bangla_from_nid_brn")
   private String fatherNameBanglaFromNidBrn;
 
   public PatientRegInfo(String id) {
