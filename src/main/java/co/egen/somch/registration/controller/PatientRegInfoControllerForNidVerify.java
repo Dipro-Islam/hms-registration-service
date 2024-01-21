@@ -133,12 +133,16 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
         return responseFactory.saveResponse("Nid/Brn verified", response4);
       } else {
         System.out.println("Nid/Brn NOT verified 1");
-        throw new UserInformException("Nid/Brn NOT verified");
+        throw new UserInformException("Nid/Brn with Date of Birth is NOT verified");
       }
-    }catch (RuntimeException e ){
+    }catch (HttpClientErrorException.NotFound nf ){
       //e.printStackTrace();
       System.out.println("Nid/Brn NOT verified 2");
-      throw new UserInformException("Nid/Brn NOT verified");
+      throw new UserInformException("Nid/Brn with Date of Birth is NOT verified");
+    }catch (RuntimeException e ){
+      //e.printStackTrace();
+      System.out.println("Nid/Brn NOT verified 3");
+      throw new UserInformException("Could not verify Nid/Brn");
     }
   }
 
