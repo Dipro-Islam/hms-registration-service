@@ -64,7 +64,40 @@ public class PatientRegInfoValidatorService {
   }
 
   public Boolean patientRegInfoValidationOnSaveByPatient(PatientRegInfoDto patientRegInfoDto) {
-
+    NidOrBrnInfoRequest nidOrBrnInfoRequest = new NidOrBrnInfoRequest();
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto())
+      && Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGovtIdType())
+      && Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId())
+      && patientRegInfoDto.getPatientRegInfoBasicDto().getGovtIdType().equals("nationalIdType")) {
+      nidOrBrnInfoRequest.setType("nid");
+      nidOrBrnInfoRequest.setNidOrBrn(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId());
+      this.isNidOrBrnValidOnSave(nidOrBrnInfoRequest);
+    }
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto())
+      && Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGovtIdType())
+      && Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getBirthCertificateNumber())
+      && patientRegInfoDto.getPatientRegInfoBasicDto().getGovtIdType().equals("birthCertificateType")) {
+      nidOrBrnInfoRequest.setType("brn");
+      nidOrBrnInfoRequest.setNidOrBrn(patientRegInfoDto.getPatientRegInfoBasicDto().getBirthCertificateNumber());
+      this.isNidOrBrnValidOnSave(nidOrBrnInfoRequest);
+    }
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto())
+      || Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())) {
+      throw new UserInformException("Name can not be null");
+    }
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto())
+      || Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
+      || Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())) {
+      throw new UserInformException("Gender id or name can not be null");
+    }
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto())
+      || Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())) {
+      throw new UserInformException("Phone number can not be null");
+    }
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto())
+      || Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())) {
+      throw new UserInformException("Date of birth can not be null");
+    }
     return true;
   }
 
@@ -109,11 +142,40 @@ public class PatientRegInfoValidatorService {
 
   public Boolean patientRegInfoValidationOnUpdateByPatient(PatientRegInfoDto patientRegInfoDto) {
 
+    NidOrBrnInfoRequest nidOrBrnInfoRequest = new NidOrBrnInfoRequest();
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto())
+      && Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGovtIdType())
+      && Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId())
+      && patientRegInfoDto.getPatientRegInfoBasicDto().getGovtIdType().equals("nationalIdType")) {
+      nidOrBrnInfoRequest.setType("nid");
+      nidOrBrnInfoRequest.setNidOrBrn(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId());
+      this.isNidOrBrnValidOnUpdate(nidOrBrnInfoRequest,patientRegInfoDto.getId());
+    }
+    if (Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto())
+      && Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGovtIdType())
+      && Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getBirthCertificateNumber())
+      && patientRegInfoDto.getPatientRegInfoBasicDto().getGovtIdType().equals("birthCertificateType")) {
+      nidOrBrnInfoRequest.setType("brn");
+      nidOrBrnInfoRequest.setNidOrBrn(patientRegInfoDto.getPatientRegInfoBasicDto().getBirthCertificateNumber());
+      this.isNidOrBrnValidOnUpdate(nidOrBrnInfoRequest,patientRegInfoDto.getId());
+    }
     if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto())
       || Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())) {
       throw new UserInformException("Name can not be null");
     }
-
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto())
+      || Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderId())
+      || Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())) {
+      throw new UserInformException("Gender id or name can not be null");
+    }
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto())
+      || Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())) {
+      throw new UserInformException("Phone number can not be null");
+    }
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto())
+      || Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())) {
+      throw new UserInformException("Date of birth can not be null");
+    }
     return true;
   }
 
