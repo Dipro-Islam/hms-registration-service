@@ -16,7 +16,7 @@ import java.util.List;
 
 @Entity
 @Table(name = "reg_patient_reg_info", uniqueConstraints = {
-        @UniqueConstraint(name = "uk_reg_patient_reg_info_patient_reg_id", columnNames = "patient_reg_id")
+        @UniqueConstraint(name = "uk_reg_patient_reg_info_patient_reg_id",  columnNames = "patient_reg_id")
 })
 @Setter
 @Getter
@@ -66,7 +66,7 @@ public class PatientRegInfo extends Auditable {
   private String maritalStatusName;//lookup detail
 
   @Column(name = "govt_id_type", length = 120)
-  private String govtIdType;
+  private String govtIdType;  // nationalIdType, birthCertificateType, passportNumberType, noIdType
 
   @Column(name = "patient_Type_Enum_Key", nullable = false)
   @Enumerated(EnumType.STRING)

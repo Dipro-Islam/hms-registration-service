@@ -1,15 +1,17 @@
 package co.egen.somch.registration.controller;
 
-import co.egen.somch.common.dto.registration_service.PatientRegInfoDto;
 import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.registration.external_api.nid_verify.*;
+import co.egen.somch.registration.service.validator.PatientRegInfoValidatorService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.exolab.castor.types.DateTime;
-import org.springframework.http.*;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,7 +22,6 @@ import org.springframework.web.client.RestTemplate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.Objects;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 @RestController
@@ -31,6 +32,7 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
 
   private final ApiResponseEntityFactory responseFactory;
   private final RestTemplate restTemplate;
+  private final PatientRegInfoValidatorService patientRegInfoValidatorService;
   public String dghsAccessToken;
   public LocalDateTime dghsAccessTokenAt;
 
@@ -62,6 +64,7 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
         throw new UserInformException("Brn must 17 digit");
       }
     }
+    this.patientRegInfoValidatorService.isNidOrBrnValidOnSave(nidOrBrnInfoRequest);
     if (Objects.nonNull(dghsAccessTokenAt)) {
       System.out.println(dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS));
     }
@@ -135,11 +138,11 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
         System.out.println("Nid/Brn NOT verified 1");
         throw new UserInformException("Nid/Brn with Date of Birth is NOT verified");
       }
-    }catch (HttpClientErrorException.NotFound nf ){
+    } catch (HttpClientErrorException.NotFound nf) {
       //e.printStackTrace();
       System.out.println("Nid/Brn NOT verified 2");
       throw new UserInformException("Nid/Brn with Date of Birth is NOT verified");
-    }catch (RuntimeException e ){
+    } catch (RuntimeException e) {
       //e.printStackTrace();
       System.out.println("Nid/Brn NOT verified 3");
       throw new UserInformException("Could not verify Nid/Brn");

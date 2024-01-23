@@ -21,6 +21,7 @@ import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.dto.report.EmergencyPatientRegInfoReportDto;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.enums.ReportResourceEnum;
+import co.egen.somch.registration.external_api.nid_verify.NidOrBrnInfoRequest;
 import co.egen.somch.registration.proxy.file_service.FileService;
 import co.egen.somch.registration.repository.PatientRegDocRepository;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
@@ -80,6 +81,8 @@ public class PatientRegInfoService {
 
   @Transactional
   public PatientRegInfoDto savePatientRegInfoByEmployee(PatientRegInfoDto patientRegInfoDto) {
+
+    this.patientRegInfoValidatorService.patientRegInfoValidationOnSaveByEmployee(patientRegInfoDto);
     synchronized (this) {
       patientRegInfoDto.setEnabled(true);
       patientRegInfoDto.getPatientRegInfoBasicDto().setPatientRegId(this.patientRegIdGenerator());
@@ -105,7 +108,7 @@ public class PatientRegInfoService {
   @Transactional
   public PatientRegInfoDto savePatientRegInfoByPatientAccount(PatientRegInfoDto patientRegInfoDto) {
 
-    this.patientRegInfoValidatorService.savePatientRegInfoByPatientAccountValidation(patientRegInfoDto);
+    this.patientRegInfoValidatorService.patientRegInfoValidationOnSaveByPatient(patientRegInfoDto);
 
     if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
       && checkSelfPatientRelationTypeExist(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())) {
@@ -143,7 +146,7 @@ public class PatientRegInfoService {
   @Transactional
   public PatientRegInfoDto updateRegistrationByEmployee(PatientRegInfoDto patientRegInfoDto) {
 
-    this.patientRegInfoValidatorService.updateRegistrationByEmployeeValidation(patientRegInfoDto);
+    this.patientRegInfoValidatorService.patientRegInfoValidationOnUpdateByEmployee(patientRegInfoDto);
 
     if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
       && checkSelfPatientRelationTypeExist(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())) {
@@ -179,6 +182,8 @@ public class PatientRegInfoService {
 
   @Transactional
   public PatientRegInfoDto updateRegistrationByPatient(PatientRegInfoDto patientRegInfoDto) {
+
+    this.patientRegInfoValidatorService.patientRegInfoValidationOnUpdateByPatient(patientRegInfoDto);
 
     if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
       && checkSelfPatientRelationTypeExistByPatientAccountId(
