@@ -223,8 +223,10 @@ public class PatientRegInfoService {
 
   @Transactional
   public Boolean updateRelationshipByPatient(List<PatientRelationshipRequestDto> patientRelationshipRequestDtoList) {
-    if (patientRelationshipRequestDtoList.stream().filter(e -> e.getPatientRelationTypeEnumKey()
-      .equals(PatientRelationTypeEnum.SELF)).count() > 1) {
+
+    if (patientRelationshipRequestDtoList.stream().filter(e ->
+      Objects.nonNull(e.getPatientRelationTypeEnumKey()) &&
+      e.getPatientRelationTypeEnumKey().equals(PatientRelationTypeEnum.SELF)).count() > 1) {
       throw new UserInformException("Can not have more than one self");
     }
 
