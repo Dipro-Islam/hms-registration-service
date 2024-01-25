@@ -170,20 +170,20 @@
 					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Nikosh" size="12"/>
 					</textElement>
-					<text><![CDATA[এই কার্ডটি পাওয়া গেলে অনুগ্রহ করে সিলেট এমএজি ওসমানী মেডিকেল কলেজ হাসপাতাল প্রশাসনিক কার্যালয়ে  জমা দিন।]]></text>
+					<text><![CDATA[এই কার্ডটি পাওয়া গেলে অনুগ্রহ করে সিলেট এমএজি ওসমানী মেডিকেল কলেজ হাসপাতালের প্রশাসনিক কার্যালয়ে  জমা দিন।]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="207" y="109" width="170" height="20" uuid="6f2c1d86-a461-411e-b5b5-d19a849f482a">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<reportElement x="207" y="109" width="170" height="30" uuid="6f2c1d86-a461-411e-b5b5-d19a849f482a">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
-					<textElement textAlignment="Center">
+					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font fontName="Nikosh" size="11"/>
 					</textElement>
-					<text><![CDATA[ঠিকানা: মেডিকেল কলেজ রোড, সিলেট]]></text>
+					<text><![CDATA[ঠিকানা: মেডিকেল রোড, কাজলশাহ, সিলেট ]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="220" y="135" width="60" height="20" uuid="629400d4-e132-4724-9c9f-2b4bc8dc6f5e">
+					<reportElement x="199" y="147" width="60" height="20" uuid="629400d4-e132-4724-9c9f-2b4bc8dc6f5e">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -193,7 +193,7 @@
 					<text><![CDATA[যোগাযোগ:]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="207" y="175" width="170" height="20" uuid="d0bbf18b-d331-4895-9831-f9fe7b4f3598">
+					<reportElement x="207" y="186" width="170" height="20" uuid="d0bbf18b-d331-4895-9831-f9fe7b4f3598">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -203,16 +203,17 @@
 					<text><![CDATA[ইস্যুর তারিখ:]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="281" y="135" width="90" height="20" uuid="3b446d59-8708-4c37-9ad8-71edf332ab53">
+					<reportElement x="260" y="147" width="115" height="20" uuid="3b446d59-8708-4c37-9ad8-71edf332ab53">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement verticalAlignment="Middle">
 						<font size="10"/>
 					</textElement>
-					<text><![CDATA[01821-713667]]></text>
+					<text><![CDATA[PABX: 02997700931-5]]></text>
 				</staticText>
 				<textField>
-					<reportElement x="207" y="195" width="170" height="20" uuid="eff6941f-57a0-4248-ae7b-c68267f4f0d0">
+					<reportElement x="207" y="206" width="170" height="20" uuid="eff6941f-57a0-4248-ae7b-c68267f4f0d0">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center">
