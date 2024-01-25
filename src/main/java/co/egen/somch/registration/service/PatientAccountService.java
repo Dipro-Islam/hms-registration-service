@@ -147,7 +147,7 @@ public class PatientAccountService {
     patientAccount.setForgetPasswordOtpExpireTime(otpExpire);
     patientAccount.setForgetPasswordOtpVerified(false);
     patientAccountRepository.save(patientAccount);
-    smsService.sendSms(patientAccount.getMobile(), otp, otpExpire.getMinute() - now.getMinute());
+    smsService.sendSms(patientAccount.getMobile(), otp, appConfiguration.getOtpExpirationTime());
     return true;
   }
 
@@ -162,7 +162,7 @@ public class PatientAccountService {
     patientAccount.setRegistrationTypeEnumKey(registrationTypeEnumKey);
     patientAccount.setCreatedBy("anonymous");
     patientAccountRepository.save(patientAccount);
-    smsService.sendSms(mobile, otp, otpExpire.getMinute() - now.getMinute());
+    smsService.sendSms(mobile, otp, appConfiguration.getOtpExpirationTime());
   }
 
   @Transactional
