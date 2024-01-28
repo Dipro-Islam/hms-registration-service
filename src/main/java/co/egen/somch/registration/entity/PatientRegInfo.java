@@ -259,6 +259,9 @@ public class PatientRegInfo extends Auditable {
   @Column(name = "father_name_bangla_from_nid_brn")
   private String fatherNameBanglaFromNidBrn;
 
+  @Column(name = "verify_token_from_nid_brn")
+  private String verifyTokenFromNidBrn;
+
   public PatientRegInfo(String id) {
     this.id = id;
   }
