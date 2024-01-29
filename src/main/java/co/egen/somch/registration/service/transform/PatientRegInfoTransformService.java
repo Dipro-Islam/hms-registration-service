@@ -127,8 +127,8 @@ public class PatientRegInfoTransformService {
       .setMotherNameBanglaFromNidBrn(patientRegInfo.getMotherNameBanglaFromNidBrn())
       .setMotherNameEnglishFromNidBrn(patientRegInfo.getMotherNameEnglishFromNidBrn())
       .setFatherNameBanglaFromNidBrn(patientRegInfo.getFatherNameBanglaFromNidBrn())
-      .setFatherNameEnglishFromNidBrn(patientRegInfo.getFatherNameEnglishFromNidBrn());
-
+      .setFatherNameEnglishFromNidBrn(patientRegInfo.getFatherNameEnglishFromNidBrn())
+      .setVerifyTokenFromNidBrn(patientRegInfo.getVerifyTokenFromNidBrn());
 
   }
 
@@ -171,6 +171,7 @@ public class PatientRegInfoTransformService {
     patientRegInfo.setMotherNameEnglishFromNidBrn(patientRegInfoDto.getMotherNameEnglishFromNidBrn());
     patientRegInfo.setFatherNameBanglaFromNidBrn(patientRegInfoDto.getFatherNameBanglaFromNidBrn());
     patientRegInfo.setFatherNameEnglishFromNidBrn(patientRegInfoDto.getFatherNameEnglishFromNidBrn());
+    patientRegInfo.setVerifyTokenFromNidBrn(patientRegInfoDto.getVerifyTokenFromNidBrn());
 
     if (Objects.nonNull(patientRegInfoDto.getPatientAccountId())) {
       patientRegInfo.setPatientAccount(new PatientAccount(patientRegInfoDto.getPatientAccountId()));
@@ -271,6 +272,7 @@ public class PatientRegInfoTransformService {
     patientRegInfoFromDb.setMotherNameEnglishFromNidBrn(patientRegInfoDto.getMotherNameEnglishFromNidBrn());
     patientRegInfoFromDb.setFatherNameBanglaFromNidBrn(patientRegInfoDto.getFatherNameBanglaFromNidBrn());
     patientRegInfoFromDb.setFatherNameEnglishFromNidBrn(patientRegInfoDto.getFatherNameEnglishFromNidBrn());
+    patientRegInfoFromDb.setVerifyTokenFromNidBrn(patientRegInfoDto.getVerifyTokenFromNidBrn());
 
     if (Objects.nonNull(patientRegInfoDto.getPatientAccountId())) {
       patientRegInfoFromDb.setPatientAccount(new PatientAccount(patientRegInfoDto.getPatientAccountId()));
