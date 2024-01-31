@@ -24,6 +24,7 @@ public class DghsEmployeeApiService {
       String url = String.format("%s/1.0/providers/%s.json", env.getProperty("dghs.api.hrm"), id);
       return new RestTemplate().exchange(url, HttpMethod.GET, new HttpEntity<>(this.getAuthHeader()), DghsEmployee.class).getBody();
     } catch (Exception e) {
+      e.printStackTrace();
       throw new RuntimeException("Error in DghsApiService::getDghsEmployeeById !!!");
     }
   }

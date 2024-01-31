@@ -1,7 +1,7 @@
 
 
 ### DghsEmployeeController::getDghsEmployeeById
-GET http://localhost:9014/api/v1/registration/dghs-employee/id?id=1420
+GET http://localhost:9014/api/v1/registration/dghs-employee/id?id=122160
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
