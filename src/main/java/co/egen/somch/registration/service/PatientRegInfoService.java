@@ -227,9 +227,24 @@ public class PatientRegInfoService {
     if (patientRelationshipRequestDtoList.stream().filter(e ->
       Objects.nonNull(e.getPatientRelationTypeEnumKey()) &&
       e.getPatientRelationTypeEnumKey().equals(PatientRelationTypeEnum.SELF)).count() > 1) {
-      throw new UserInformException("Can not have more than one self");
+      throw new UserInformException("Already have one Self,Can not have more than one Self");
     }
 
+    final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
+    List<PatientRegInfo> patientRegInfoListFromDb = new JPAQuery<PatientRegInfo>(entityManager)
+      .from(qPatientRegInfo)
+      .where(qPatientRegInfo.patientAccountId.eq(this.currentPatientAccountProvider.getCurrentPatientAccount().getId()))
+      .fetch();
+
+    boolean hasSelfInPatientRegInfoFromDbByCurrentPatientAccountId = patientRegInfoListFromDb.stream().filter(e->  Objects.nonNull(e.getPatientRelationTypeEnumKey())
+      && Objects.equals(e.getPatientRelationTypeEnumKey(),PatientRelationTypeEnum.SELF)).count() > 0;
+
+    //if patientRelationshipRequestDtoList has a self and in patientRegInfoList by current patientAccountInfo has a self then error
+    if (hasSelfInPatientRegInfoFromDbByCurrentPatientAccountId && patientRelationshipRequestDtoList.stream().filter(e ->
+      Objects.nonNull(e.getPatientRelationTypeEnumKey()) &&
+        e.getPatientRelationTypeEnumKey().equals(PatientRelationTypeEnum.SELF)).count() > 0) {
+      throw new UserInformException("Already have one Self,Can not have more than one Self");
+    }
     if (Objects.nonNull(this.currentPatientAccountProvider.getCurrentPatientAccount())) {
       for (PatientRelationshipRequestDto patientRelationshipRequestDto : patientRelationshipRequestDtoList) {
         if (Objects.nonNull(patientRelationshipRequestDto.getPatientRelationTypeEnumKey())) {
