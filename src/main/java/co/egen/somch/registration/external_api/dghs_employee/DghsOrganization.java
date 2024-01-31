@@ -12,9 +12,10 @@ public class DghsOrganization {
 
   private String reference;
   private String display;
+  private Integer id;
   private String code;
-  private String latitude;
-  private String longitude;
+  private Double latitude;
+  private Double longitude;
   @JsonProperty("division_id")
   private Integer divisionId;
   @JsonProperty("division_name")

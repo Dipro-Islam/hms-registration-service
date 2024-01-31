@@ -38,15 +38,17 @@ public class EmployeeTransform {
     employee.setFullName(dghsEmployee.getName());
     employee.setDghsUrl(dghsEmployee.getUrl());
     employee.setDghsId(dghsEmployee.getId());
+    employee.setDghsCode(dghsEmployee.getCode());
+    employee.setDghsCode(dghsEmployee.getCode());
     employee.setDghsActive(dghsEmployee.getActive());
-    employee.setDob(dghsEmployee.getBirthDate());
+    employee.setDob(dghsEmployee.getBirthDate().toLocalDate());
     employee.setGenderName(dghsEmployee.getGender());
     Optional.ofNullable(dghsEmployee.getOrganization()).ifPresent(organization -> {
       employee.setOrganizationReference(organization.getReference());
       employee.setOrganizationDisplay(organization.getDisplay());
       employee.setOrganizationCode(organization.getCode());
-      employee.setOrganizationLatitude(organization.getLatitude());
-      employee.setOrganizationLongitude(organization.getLongitude());
+      employee.setOrganizationLatitude(String.valueOf(organization.getLatitude()));
+      employee.setOrganizationLongitude(String.valueOf(organization.getLongitude()));
       employee.setOrganizationDivisionId(organization.getDivisionId());
       employee.setOrganizationDivisionName(organization.getDivisionName());
       employee.setOrganizationDistrictId(organization.getDistrictId());
@@ -79,7 +81,7 @@ public class EmployeeTransform {
     }
     if(ObjectUtils.isNotEmpty(dghsEmployee.getProperties())) {
       employee.setMaritalStatus(dghsEmployee.getProperties().getMaritalStatus());
-      employee.setFreedomFighter(dghsEmployee.getProperties().getFreedomFighter());
+      employee.setFreedomFighter(String.valueOf(dghsEmployee.getProperties().getFreedomFighter()));
       employee.setTribial(dghsEmployee.getProperties().getTribial());
       employee.setQualification(dghsEmployee.getProperties().getQualification());
       employee.setCategory(dghsEmployee.getProperties().getCategory());
@@ -90,7 +92,7 @@ public class EmployeeTransform {
       employee.setDesignation(dghsEmployee.getProperties().getDesignation());
       employee.setDesignationBdProfessionalCategory(dghsEmployee.getProperties().getDesignationBdProfessionalCategory());
       employee.setDesignationDiscipline(dghsEmployee.getProperties().getDesignationDiscipline());
-      employee.setMachineid(dghsEmployee.getProperties().getMachineid());
+//      employee.setMachineid(String.valueOf(dghsEmployee.getProperties().getMachineid()));
     }
 
 

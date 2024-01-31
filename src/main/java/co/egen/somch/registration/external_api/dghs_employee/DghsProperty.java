@@ -4,13 +4,15 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class DghsProperty {
 
   private String maritalStatus;
-  private String freedomFighter;
+  private Integer freedomFighter;
   private String tribial;
   private String qualification;
   private String category;
@@ -21,6 +23,7 @@ public class DghsProperty {
   private String designation;
   private String designationBdProfessionalCategory;
   private String designationDiscipline;
-  private String machineid;
+//  private List<String> machineid;
+//  private List<String> additionalroledetails;
 
 }

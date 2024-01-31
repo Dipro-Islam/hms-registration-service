@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
@@ -16,8 +17,9 @@ public class DghsEmployee {
   private String name;
   private String url;
   private Integer id;
+  private String code;
   private Integer active;
-  private LocalDate birthDate;
+  private LocalDateTime birthDate;
   @JsonProperty("profile_pic_path")
   private String profilePicPath;
   private String gender;

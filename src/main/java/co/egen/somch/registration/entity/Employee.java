@@ -31,6 +31,9 @@ public class Employee extends Auditable {
   @Column(name = "employee_nc_id")
   private String employeeNcId;
 
+  @Column(name = "dghs_code")
+  private String dghsCode;
+
   @Column(name = "dghs_id")
   private Integer dghsId;
   
