@@ -1,4 +1,14 @@
 
+call insert_reg_api_info('post_/api/v1/registration/registration-dashboard/total-registration', 'post', '/api/v1/registration/registration-dashboard/total-registration', 'Registration');
+call insert_reg_api_info('post_/api/v1/registration/registration-dashboard/patient-type/total-registration', 'post', '/api/v1/registration/registration-dashboard/patient-type/total-registration', 'Registration');
+call insert_reg_api_info('post_/api/v1/opd/ticket-dashboard/total-ticket', 'post', '/api/v1/opd/ticket-dashboard/total-ticket', 'Registration');
+call insert_reg_api_info('post_/api/v1/opd/ticket-dashboard/department/total-ticket', 'post', '/api/v1/opd/ticket-dashboard/department/total-ticket', 'Registration');
+call insert_reg_api_info('post_/api/v1/opd/appointment-dashboard/total-appointment', 'post', '/api/v1/opd/appointment-dashboard/total-appointment', 'Registration');
+call insert_reg_api_info('post_/api/v1/opd/appointment-dashboard/department/total-appointment', 'post', '/api/v1/opd/appointment-dashboard/department/total-appointment', 'Registration');
+call insert_reg_api_info('post_/api/v1/opd/prescription-dashboard/total-prescription', 'post', '/api/v1/opd/prescription-dashboard/total-prescription', 'Registration');
+call insert_reg_api_info('post_/api/v1/opd/prescription-dashboard/doctor/total-prescription', 'post', '/api/v1/opd/prescription-dashboard/doctor/total-prescription', 'Registration');
+call insert_reg_api_info('post_/api/v1/opd/prescription-dashboard/department/total-prescription', 'post', '/api/v1/opd/prescription-dashboard/department/total-prescription', 'Registration');
+
 call insert_reg_api_info('post_/api/v1/registration/api-info/search', 'post', '/api/v1/registration/api-info/search', 'Registration');
 call insert_reg_api_info('post_/api/v1/registration/api-info/search/by-role-api-info', 'post', '/api/v1/registration/api-info/search/by-role-api-info', 'Registration');
 call insert_reg_api_info('post_/api/v1/registration/api-info/save-list', 'post', '/api/v1/registration/api-info/save-list', 'Registration');

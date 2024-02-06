@@ -1,4 +1,6 @@
 
+call insert_reg_api_info('post_/api/v1/billing/invoice-report/total-income', 'post', '/api/v1/billing/invoice-report/total-income', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/invoice-report/department-wise-total-income', 'post', '/api/v1/billing/invoice-report/department-wise-total-income', 'Billing');
 
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
 call insert_reg_api_info('post_/api/v1/billing/privilege-patient-type', 'post', '/api/v1/billing/privilege-patient-type', 'Billing');
