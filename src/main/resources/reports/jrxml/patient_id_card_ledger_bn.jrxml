@@ -45,19 +45,6 @@
 				<reportElement positionType="Float" x="14" y="161" width="378" height="266" uuid="0cea4ee6-802c-46b4-b8f4-dc7984bdd2aa">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<image hAlign="Center" vAlign="Middle">
-					<reportElement x="329" y="248" width="40" height="15" uuid="021f683f-86b9-4cbe-9345-e36a0d82880e">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<imageExpression><![CDATA[$P{marsLogo}]]></imageExpression>
-				</image>
-				<image hAlign="Center" vAlign="Middle">
-					<reportElement x="267" y="247" width="60" height="15" uuid="ba18b6b4-3ca6-4deb-abd1-7a12c811b10d">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<imageExpression><![CDATA[$P{eGenerationLogo}]]></imageExpression>
-				</image>
 				<image>
 					<reportElement positionType="Float" x="0" y="1" width="40" height="40" uuid="98cdc6cf-d61c-4433-b2ea-5dbfba077aff">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -283,16 +270,6 @@
 						<pen lineWidth="1.0" lineStyle="Dashed" lineColor="#827C7C"/>
 					</graphicElement>
 				</rectangle>
-				<staticText>
-					<reportElement x="216" y="249" width="50" height="10" uuid="58f7aea2-7ea3-4475-80d2-b8b9387f8f00">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Right">
-						<font fontName="Nikosh" size="8"/>
-					</textElement>
-					<text><![CDATA[নির্মাণে :]]></text>
-				</staticText>
 				<image>
 					<reportElement positionType="Float" x="60" y="63" width="60" height="50" uuid="2f3a0c41-d788-4e3b-9815-608b21be0c29">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
