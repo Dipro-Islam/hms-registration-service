@@ -5,6 +5,8 @@ import co.egen.somch.common.enums.registration_service.EmployeeTypeEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
 
+import java.util.List;
+
 @Setter
 @Getter
 @NoArgsConstructor
@@ -18,8 +20,7 @@ public class EmployeeDepartmentSearchDto {
 	private EmployeeTypeEnum employeeTypeEnumKey;
 	private String departmentId;
 	private String departmentName;
-
-
+	private List<String> employeeIdList;
 
 	private Integer page;
 	private Integer size = 10;
