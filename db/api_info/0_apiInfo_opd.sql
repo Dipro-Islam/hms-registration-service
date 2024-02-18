@@ -100,6 +100,7 @@ call insert_reg_api_info('put_/api/v1/opd/prescription-template', 'put', '/api/v
 call insert_reg_api_info('delete_/api/v1/opd/prescription-template', 'delete', '/api/v1/opd/prescription-template', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/prescription-template/search', 'post', '/api/v1/opd/prescription-template/search', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/prescription-template/findOne', 'post', '/api/v1/opd/prescription-template/findOne', 'OPD');
+call insert_reg_api_info('post_/api/v1/opd/prescription-template/delete', 'post', '/api/v1/opd/prescription-template/delete', 'OPD');
 
 call insert_reg_api_info('post_/api/v1/opd/prescription-therapy/search', 'post', '/api/v1/opd/prescription-therapy/search', 'OPD');
 
