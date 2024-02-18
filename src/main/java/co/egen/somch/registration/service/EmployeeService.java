@@ -132,9 +132,10 @@ public class EmployeeService {
     return EmployeeTransform.toEmployeeDto(employee);
   }
 
+  @Transactional
   public EmployeeDto updateEmployeeProfile(String id, EmployeeWithPasswordDto employeeWithPasswordDto) {
 
-    Employee employee = entityValidationService.validateEmployee(id);
+    Employee employee = employeeQueryService.getEmployeeById(id);
 
     employeeValidatorService.ifDuplicateUsernameFoundThrow(employeeWithPasswordDto, employee);
     employeeValidatorService.ifDuplicateEmployeeNcIdFoundThrow(employeeWithPasswordDto, employee);
@@ -151,6 +152,15 @@ public class EmployeeService {
     BeanUtils.copyProperties(employeeWithPasswordDto, employee);
 
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
+    if(CollectionUtils.isNotEmpty(employeeWithPasswordDto.getDepartmentIdList())) {
+      employeeDepartmentRepository.deleteAll(employee.getEmployeeDepartmentList());
+      employeeDepartmentRepository.saveAll(employeeDepartmentValidatorService
+          .validateAndReturnEmployeeDepartmentList(employeeWithPasswordDto.getDepartmentIdList(), employee));
+    } else {
+      if(CollectionUtils.isNotEmpty(employee.getEmployeeDepartmentList())) {
+        employeeDepartmentRepository.deleteAll(employee.getEmployeeDepartmentList());
+      }
+    }
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
       employee.setSpecialityList(lookupDetailService
         .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
