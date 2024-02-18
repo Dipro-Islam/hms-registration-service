@@ -2,8 +2,12 @@ package co.egen.somch.registration.security_config;
 
 
 import co.egen.somch.common.dto.registration_service.ApiInfoDto;
+import co.egen.somch.common.model.ApiResponseEntityFactory;
 import co.egen.somch.common.security_config.PermissionService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.List;
 
@@ -36,7 +40,10 @@ public class PermissionServiceImpl implements PermissionService {
       new ApiInfoDto("post", "/api/v1/registration/patient-account/forget-password-update"),
       new ApiInfoDto("post", "/api/v1/registration/patient-account/send-forget-password-otp"),
       new ApiInfoDto("post", "/api/v1/registration/patient-account/verify-forget-password-otp"),
-      new ApiInfoDto("post", "/api/v1/registration/client-app-version")
+      new ApiInfoDto("post", "/api/v1/registration/client-app-version"),
+
+      new ApiInfoDto("post", "/api/v1/registration/mobile-app-version/get-latest-mobile-app-number")
+
     );
     return permitAllApiInfoDtoList;
   }

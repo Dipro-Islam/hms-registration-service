@@ -16,5 +16,6 @@ public class AppConfiguration {
 
   private String androidAppLocation;
   private String iosAppLocation;
+  private int mobileAppLatestVersionNumber;
 
 }

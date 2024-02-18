@@ -1,0 +1,8 @@
+
+###
+POST http://localhost:9009/api/v1/registration/mobile-app-version/get-latest-mobile-app-number
+Content-Type: application/json
+
+{
+}
+####

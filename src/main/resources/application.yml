@@ -24,6 +24,7 @@ app:
   otp_expiration_time: 5   # in minutes
   android_app_location: 'https://play.google.com/store/apps/details?id=com.quran.labs.androidquran&hl=en&gl=US'
   ios_app_location: 'https://apps.apple.com/us/app/alquran/id314099174'
+  mobile_app_latest_version_number: 3
 
 
 dghs:
