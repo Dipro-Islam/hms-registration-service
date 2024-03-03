@@ -41,7 +41,6 @@ public class PermissionServiceImpl implements PermissionService {
       new ApiInfoDto("post", "/api/v1/registration/patient-account/send-forget-password-otp"),
       new ApiInfoDto("post", "/api/v1/registration/patient-account/verify-forget-password-otp"),
       new ApiInfoDto("post", "/api/v1/registration/client-app-version"),
-      new ApiInfoDto("post", "/api/v1/registration/department/search"),
 
       new ApiInfoDto("post", "/api/v1/registration/mobile-app-version/get-latest-mobile-app-number")
 
@@ -58,6 +57,7 @@ public class PermissionServiceImpl implements PermissionService {
         new ApiInfoDto("get", "/api/v1/registration/employee/employeeTypeList"),
         new ApiInfoDto("post", "/api/v1/registration/role/current-employee-role"),
         new ApiInfoDto("post", "/api/v1/registration/lookup-detail/byEnumKeyList"),
+        new ApiInfoDto("post", "/api/v1/registration/department/search"),
         new ApiInfoDto("post", "/api/v1/registration/file-upload-download/employee-profile-image-upload")
     );
 
