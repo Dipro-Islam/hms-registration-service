@@ -48,24 +48,20 @@ public class RoomService {
   private final DepartmentRoomService departmentRoomService;
   private final DepartmentRoomRepository departmentRoomRepository;
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public Boolean saveRoom(List<DepartmentRoomDto> departmentRoomDtoList) {
-
     var departmentIdList = departmentRoomDtoList.stream().map(e -> e.getDepartmentDto().getId()).collect(Collectors.toList());
-
     final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
     final QRoom qRoom = QRoom.room;
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
     var departmentRoomListFromDb = query.from(qDepartmentRoom)
       .leftJoin(qDepartmentRoom.room, qRoom).fetchJoin()
       .where(qDepartmentRoom.department.id.in(departmentIdList)).fetch();
-
     var t = departmentRoomListFromDb.stream().anyMatch(drDb ->
       departmentRoomDtoList.stream().anyMatch(drDto ->
         drDb.getDepartmentId().equals(drDto.getDepartmentDto().getId()) &&
           drDb.getRoom().getName().equalsIgnoreCase(drDto.getRoomDto().getName())));
     if (t) throw new UserInformException("Room name already exist in one of the departments");
-
     var room = TransformUtil.copyProp(departmentRoomDtoList.get(0).getRoomDto(), Room.class);
     var savedRoom = roomRepository.save(room);
     var departmentRoomList = departmentRoomDtoList.stream().map(departmentRoomDto -> {
@@ -78,12 +74,10 @@ public class RoomService {
     return true;
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public Boolean updateRoom(List<DepartmentRoomDto> departmentRoomDtoList) {
-
     var departmentIdList = departmentRoomDtoList.stream().map(e -> e.getDepartmentDto().getId())
       .collect(Collectors.toList());
-
     final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
     final QRoom qRoom = QRoom.room;
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
@@ -96,7 +90,6 @@ public class RoomService {
         drDb.getDepartmentId().equals(drDto.getDepartmentDto().getId()) &&
           drDb.getRoom().getName().equalsIgnoreCase(drDto.getRoomDto().getName())));
     if (t) throw new UserInformException("Room name already exist in one of the departments");*/
-
     var room = TransformUtil.copyProp(departmentRoomDtoList.get(0).getRoomDto(), Room.class);
     var updatedRoom = roomRepository.save(room);
     List<DepartmentRoom> departmentRoomListForSave = departmentRoomDtoList.stream()
@@ -118,7 +111,7 @@ public class RoomService {
     return true;
   }
 
-
+  @org.springframework.transaction.annotation.Transactional
   public void disableRoom(String id) {
     Optional<Room> roomOptional = roomRepository.findById(id);
     if (roomOptional.isEmpty()) {
@@ -140,7 +133,6 @@ public class RoomService {
   public Page<RoomDto> getAllRoomPage(RoomSearchDto roomSearchDto) {
     Predicate predicate = RoomPredicateService.roomPredicateSearch(roomSearchDto);
     Pageable pageable = PageRequest.of(roomSearchDto.getPage(), roomSearchDto.getSize());
-
     final QRoom room = QRoom.room;
     final JPAQuery<Room> query = new JPAQuery<>(entityManager);
     query.from(room)
@@ -148,7 +140,6 @@ public class RoomService {
       .where(predicate)
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset());
-
     List<Room> roomList = query.fetch();
     List<RoomDto> roomDtoList = roomList.stream()
       .map(rm -> RoomTransformService.mapRoomDto(rm, new RoomDto()))
@@ -158,13 +149,11 @@ public class RoomService {
 
   public Page<RoomDto> getAllRoomList(RoomSearchDto roomSearchDto) {
     Predicate predicate = RoomPredicateService.roomPredicateSearch(roomSearchDto);
-
     var resultList = StreamSupport.stream(
         roomRepository.findAll(predicate).spliterator(), false
       )
       .map(room -> RoomTransformService.mapRoomDto(room, new RoomDto()))
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList);
   }
 
@@ -176,7 +165,6 @@ public class RoomService {
     final QDepartment qDepartment = QDepartment.department;
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
     bb.and(qDepartmentRoom.enabled.eq(true));
-
     var q = query.from(qDepartmentRoom)
       .leftJoin(qDepartmentRoom.department, qDepartment).fetchJoin()
       .leftJoin(qDepartmentRoom.room, qRoom).fetchJoin()
@@ -196,9 +184,7 @@ public class RoomService {
       })
       .collect(Collectors.toList());
     return new PageImpl<>(departmentRoomDroList, pageable, q.fetchCount());
-
   }
-
 
   public List<RoomDto> getAllRoomByDepartmentId(String departmentId) {
     entityValidationService.validateDepartment(departmentId);
@@ -219,6 +205,5 @@ public class RoomService {
         return roomDto;
       }).collect(Collectors.toList());
   }
-
 
 }

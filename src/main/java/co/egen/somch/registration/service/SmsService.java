@@ -14,6 +14,7 @@ import java.util.Map;
 @Slf4j
 @RequiredArgsConstructor
 public class SmsService {
+
   public void sendSms(String mobile, String otp, int expired) {
     RestTemplate restTemplate = new RestTemplate();
     Map<String, String> params = new HashMap<>();

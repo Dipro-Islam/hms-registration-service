@@ -22,9 +22,7 @@ public class RegistrationDashboardService {
   private final PatientRegInfoQueryService patientRegInfoQueryService;
 
   public TotalRegistrationResponse getTotalRegistration(PatientRegistrationSearchDto searchDto) {
-
     List<PatientRegInfo> patientRegInfoList = patientRegInfoQueryService.searchList(searchDto);
-
     return TotalRegistrationResponse.builder()
         .startDate(searchDto.getStartDate())
         .startDateFormatted(DateUtility.formatDate(searchDto.getStartDate()))
@@ -32,15 +30,12 @@ public class RegistrationDashboardService {
         .endDateFormatted(DateUtility.formatDate(searchDto.getEndDate()))
         .totalRegistration(patientRegInfoList.size())
         .build();
-
   }
 
-
-  public List<TotalRegistrationPatientTypeWiseResponse> getPatientTypeWiseTotalRegistration(PatientRegistrationSearchDto searchDto) {
-
+  public List<TotalRegistrationPatientTypeWiseResponse> getPatientTypeWiseTotalRegistration(
+    PatientRegistrationSearchDto searchDto) {
     Map<PatientTypeEnum, List<PatientRegInfo>> patientRegInfoGroupByPatientType = patientRegInfoQueryService.searchList(searchDto).stream()
         .collect(Collectors.groupingBy(PatientRegInfo::getPatientTypeEnumKey));
-
     return patientRegInfoGroupByPatientType.entrySet().stream()
         .map(itm -> TotalRegistrationPatientTypeWiseResponse.builder()
             .startDate(searchDto.getStartDate())

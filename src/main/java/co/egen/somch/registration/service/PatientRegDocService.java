@@ -16,8 +16,8 @@ public class PatientRegDocService {
 	private final EntityManager entityManager;
 	private final PatientRegDocRepository patientRegDocRepository;
 	private final EntityValidationService entityValidationService;
-	
 
+	@org.springframework.transaction.annotation.Transactional
 	public void deletePatientRegDoc(String patientRegDocId) {
 		patientRegDocRepository.deleteById(patientRegDocId);
 	}

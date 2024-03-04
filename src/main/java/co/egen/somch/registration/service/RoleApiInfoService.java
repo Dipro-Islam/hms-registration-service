@@ -30,26 +30,28 @@ public class RoleApiInfoService {
   private final RoleApiInfoRepository roleApiInfoRepository;
   private final RoleService roleService;
 
+  @org.springframework.transaction.annotation.Transactional
   public RoleApiInfoDto saveRoleApiInfo(RoleApiInfoDto roleApiInfoDto) {
     RoleApiInfo roleApiInfo = RoleApiInfoTransformService.toRoleApiInfo(roleApiInfoDto);
     RoleApiInfo savedRoleApiInfo = roleApiInfoRepository.save(roleApiInfo);
     return RoleApiInfoTransformService.toRoleApiInfoDto(savedRoleApiInfo);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public List<RoleApiInfoDto> saveRoleApiInfoList(List<RoleApiInfoDto> roleApiInfoDtoList) {
-
     //get apiInfo id list of roleApiInfoList for Db by role id of roleApiInfoDtoList.get(0).getRoleDto().getId()
     final QRoleApiInfo qRoleApiInfo = QRoleApiInfo.roleApiInfo;
     final JPAQuery<RoleApiInfo> query = new JPAQuery<>(entityManager);
-    var roleApiInfoListFromDb = query.from(qRoleApiInfo).where(qRoleApiInfo.roleId.eq(roleApiInfoDtoList.get(0).getRoleDto().getId())).fetch();
-    var roleApiInfoIdListFromDb = roleApiInfoListFromDb.parallelStream().map(ra->  ra.getId() ).collect(Collectors.toList());
-    var roleApiInfoIdList = roleApiInfoDtoList.parallelStream().map(ra->  ra.getId() ).collect(Collectors.toList());
-
-
+    var roleApiInfoListFromDb = query.from(qRoleApiInfo)
+      .where(qRoleApiInfo.roleId.eq(roleApiInfoDtoList.get(0).getRoleDto().getId())).fetch();
+    var roleApiInfoIdListFromDb = roleApiInfoListFromDb.parallelStream()
+      .map(ra->  ra.getId() ).collect(Collectors.toList());
+    var roleApiInfoIdList = roleApiInfoDtoList.parallelStream().map(ra->  ra.getId() )
+      .collect(Collectors.toList());
     //those apiInfo id list who are not in current roleApiInfoDtoList but in db should be deleted
-    var notInRoleApiInfoIdListButInDb = MultiCollectionUtil.getUniqueElementListOfFirstListBySecondList(roleApiInfoIdListFromDb,roleApiInfoIdList);
+    var notInRoleApiInfoIdListButInDb = MultiCollectionUtil
+      .getUniqueElementListOfFirstListBySecondList(roleApiInfoIdListFromDb,roleApiInfoIdList);
     roleApiInfoRepository.deleteAllById(notInRoleApiInfoIdListButInDb);
-
     //those are newly add should be added
     var notInDbButInRoleApiInfoIdList = MultiCollectionUtil.getUniqueElementListOfFirstListBySecondList(roleApiInfoIdList,roleApiInfoIdListFromDb);
     var roleApiInfoDtoList2 = roleApiInfoDtoList.stream().filter(e -> notInDbButInRoleApiInfoIdList.contains(e.getId())  ).collect(Collectors.toList());
@@ -58,10 +60,12 @@ public class RoleApiInfoService {
     return RoleApiInfoTransformService.toRoleApiInfoDtoList(savedRoleApiInfoList);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public RoleApiInfoDto updateRoleApiInfo(String id, RoleApiInfoDto roleApiInfoDto) {
     return null;
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void disableRoleApiInfo(String id) {
     Optional<RoleApiInfo> roleApiInfoOptional = roleApiInfoRepository.findById(id);
     if (roleApiInfoOptional.isEmpty()) {
@@ -74,25 +78,20 @@ public class RoleApiInfoService {
   }
 
   public Page<RoleApiInfoDto> searchRoleApiInfo(RoleApiInfoSearchDto roleApiInfoSearchDto) {
-
     final QRoleApiInfo qRoleApiInfo = QRoleApiInfo.roleApiInfo;
     final JPAQuery<RoleApiInfo> query = new JPAQuery<>(entityManager);
-
     Predicate predicate = RoleApiInfoPredicateService.roleApiInfoSearch(roleApiInfoSearchDto);
     Pageable pageable = PageRequest.of(roleApiInfoSearchDto.getPage(), roleApiInfoSearchDto.getSize(),
       Sort.by("createdDate").descending());
-
     var roleApiInfoList = query.from(qRoleApiInfo)
       .where(predicate)
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .orderBy(qRoleApiInfo.createdDate.desc())
       .fetch();
-
     List<RoleApiInfoDto> roleApiInfoDtoList = roleApiInfoList.stream()
       .map(RoleApiInfoTransformService::toRoleApiInfoDto)
       .collect(Collectors.toList());
-
     return new PageImpl<>(roleApiInfoDtoList, pageable, query.fetchCount());
   }
 

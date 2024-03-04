@@ -45,9 +45,8 @@ public class TestService {
             throw new RuntimeException("");
         }
     }*/
-    
-    
-    @Transactional
+
+    @org.springframework.transaction.annotation.Transactional
     public List<Object> getEmployeeDepartmentTest3(Integer v) {
 
         throw new RuntimeException("");
@@ -75,9 +74,5 @@ public class TestService {
             throw new RuntimeException("");
         }*/
     }
-    
-    
- 
-    
     
 }

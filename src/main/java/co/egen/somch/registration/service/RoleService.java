@@ -32,12 +32,14 @@ public class RoleService {
   private final EntityManager entityManager;
   private final RoleRepository roleRepository;
 
+  @org.springframework.transaction.annotation.Transactional
   public RoleDto saveRole(RoleDto roleDto) {
     Role role = RoleTransformService.toRole(roleDto);
     Role savedRole = roleRepository.save(role);
     return RoleTransformService.toRoleDto(savedRole);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public RoleDto updateRole(String id, RoleDto roleDto) {
 //    final QRole qRole = QRole.role;
 //    final JPAQuery<Role> query = new JPAQuery<>(entityManager);
@@ -47,6 +49,7 @@ public class RoleService {
     return RoleTransformService.toRoleDto(savedRole);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void disableRole(String id) {
     Optional<Role> roleOptional = roleRepository.findById(id);
     if (roleOptional.isEmpty()) {
@@ -59,25 +62,20 @@ public class RoleService {
   }
 
   public Page<RoleDto> searchRole(RoleSearchDto roleSearchDto) {
-
     final QRole qRole = QRole.role;
     final JPAQuery<Role> query = new JPAQuery<>(entityManager);
-
     Predicate predicate = RolePredicateService.roleSearch(roleSearchDto);
     Pageable pageable = PageRequest.of(roleSearchDto.getPage(), roleSearchDto.getSize(),
       Sort.by("createdDate").descending());
-
     var roleList = query.from(qRole)
       .where(predicate)
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .orderBy(qRole.createdDate.desc())
       .fetch();
-
     List<RoleDto> roleDtoList = roleList.parallelStream()
       .map(RoleTransformService::toRoleDto)
       .collect(Collectors.toList());
-
    /* List<String> s = null;
     try {
       s = objectMapper.readValue(roleDtoList.get(0).getUiComponentAclMetaDtoForRoleJson(), new TypeReference<List<String>>(){});
@@ -86,22 +84,19 @@ public class RoleService {
     }
     s.forEach(System.out::println);
     System.out.println(roleDtoList.get(0).getUiComponentAclMetaDtoForRoleJson());*/
-
     return new PageImpl<>(roleDtoList, pageable, query.fetchCount());
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public List<RoleDto> currentEmployeeRole(RoleSearchDto roleSearchDto) {
     final QRole qRole = QRole.role;
     final QEmployeeRole qEmployeeRole = QEmployeeRole.employeeRole;
     final JPAQuery<EmployeeRole> query = new JPAQuery<>(entityManager);
-
     List<EmployeeRole> employeeRoleList = query.from(qEmployeeRole)
       .leftJoin(qEmployeeRole.role, qRole).fetchJoin()
       .where(qEmployeeRole.employeeId.eq(currentEmployeeProvider.getCurrentEmployee().getId()))
       .fetch();
-
     var roleList = employeeRoleList.parallelStream().map(e -> e.getRole()).collect(Collectors.toList());
-
     List<RoleDto> roleDtoList = roleList.parallelStream()
       .map(RoleTransformService::toRoleDto)
       .collect(Collectors.toList());

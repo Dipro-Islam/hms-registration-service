@@ -38,7 +38,7 @@ public class LookupDetailRelationService {
   private final EntityManager entityManager;
   private final LookupDetailRelationRepository lookupDetailRelationRepository;
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public LookupDetailRelationDto save(LookupDetailRelationDto lookupDetailRelationDto) {
     LookupDetailRelation lookupDetailRelation = LookupDetailRelationTransform
       .toLookupDetailRelation(lookupDetailRelationDto);
@@ -46,7 +46,7 @@ public class LookupDetailRelationService {
       lookupDetailRelationRepository.save(lookupDetailRelation));
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public LookupDetailRelationDto update(LookupDetailRelationDto lookupDetailRelationDto) {
     LookupDetailRelation lookupDetailRelation = validateLookupDetailRelation(lookupDetailRelationDto.getId());
     BeanUtils.copyProperties(lookupDetailRelationDto, lookupDetailRelation);
@@ -56,7 +56,7 @@ public class LookupDetailRelationService {
     return lookupDetailRelationDto;
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public void disable(String id) {
     LookupDetailRelation lookupDetailRelation = validateLookupDetailRelation(id);
     lookupDetailRelation.setEnabled(false);
@@ -72,7 +72,6 @@ public class LookupDetailRelationService {
   public Page<LookupDetailRelationDto> searchPage(LookupDetailRelationSearchDto searchDto) {
     Predicate predicate = LookupDetailRelationPredicateService.getLookupDetailRelationPredicate(searchDto);
     Pageable pageable = getPageable(searchDto, LookupDetailRelationSortKey.sortKeyMap);
-
     final QLookupDetailRelation qLookupDetailRelation = QLookupDetailRelation.lookupDetailRelation;
     final JPAQuery<LookupDetailRelation> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(LookupDetailRelation.class));
@@ -86,14 +85,12 @@ public class LookupDetailRelationService {
     List<LookupDetailRelationDto> resultList = lookupDetailRelationList.stream()
       .map(LookupDetailRelationTransform::toLookupDetailRelationDto)
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList, pageable, query.fetchCount());
   }
 
   public Page<LookupDetailRelationDto> searchList(LookupDetailRelationSearchDto searchDto) {
     Predicate predicate = LookupDetailRelationPredicateService.getLookupDetailRelationPredicate(searchDto);
     Sort sort = getSort(searchDto, LookupDetailRelationSortKey.sortKeyMap);
-
     final QLookupDetailRelation qLookupDetailRelation = QLookupDetailRelation.lookupDetailRelation;
     final JPAQuery<LookupDetailRelation> query = new JPAQuery<>(entityManager);
     Querydsl querydsl = new Querydsl(entityManager, (new PathBuilderFactory()).create(LookupDetailRelation.class));
@@ -101,14 +98,10 @@ public class LookupDetailRelationService {
       .from(qLookupDetailRelation)
       .where(predicate)
       .fetch();
-
     List<LookupDetailRelationDto> resultList = lookupDetailRelationList.stream()
       .map(LookupDetailRelationTransform::toLookupDetailRelationDto)
       .collect(Collectors.toList());
-
     return new PageImpl<>(resultList);
   }
-
-
 
 }

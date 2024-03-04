@@ -27,26 +27,19 @@ public class FileUploadDownloadService {
   public ResponseEntity<ApiResponse<FileInfoDto>> upload(MultipartFile file, String fileCategory) {
     if (Objects.equals(fileCategory, FileCategoryEnum.PatientPrescriptionRelatedFile.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.PatientPrescriptionRelatedFile.toString());
-    }
-    else if (Objects.equals(fileCategory, FileCategoryEnum.BILLING_CANCEL_REFUND_ITEM_FILE.toString())) {
+    } else if (Objects.equals(fileCategory, FileCategoryEnum.BILLING_CANCEL_REFUND_ITEM_FILE.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.BILLING_CANCEL_REFUND_ITEM_FILE.toString());
-    }
-    else if (Objects.equals(fileCategory, FileCategoryEnum.EmployeeProfilePicture.toString())) {
+    } else if (Objects.equals(fileCategory, FileCategoryEnum.EmployeeProfilePicture.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.EmployeeProfilePicture.toString());
-    }
-    else if (Objects.equals(fileCategory, FileCategoryEnum.PatientPoliceCaseFile.toString())) {
+    } else if (Objects.equals(fileCategory, FileCategoryEnum.PatientPoliceCaseFile.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.PatientPoliceCaseFile.toString());
-    }
-    else if (Objects.equals(fileCategory, FileCategoryEnum.PatientDeathRegistrationNidFile.toString())) {
+    } else if (Objects.equals(fileCategory, FileCategoryEnum.PatientDeathRegistrationNidFile.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.PatientDeathRegistrationNidFile.toString());
-    }
-    else if (Objects.equals(fileCategory, FileCategoryEnum.PatientIcuConsentFile.toString())) {
+    } else if (Objects.equals(fileCategory, FileCategoryEnum.PatientIcuConsentFile.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.PatientIcuConsentFile.toString());
-    }
-    else if (Objects.equals(fileCategory, FileCategoryEnum.OpdBillCollectionFile.toString())) {
+    } else if (Objects.equals(fileCategory, FileCategoryEnum.OpdBillCollectionFile.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.OpdBillCollectionFile.toString());
-    }
-    else if (Objects.equals(fileCategory, FileCategoryEnum.DeathDeclarationFile.toString())) {
+    } else if (Objects.equals(fileCategory, FileCategoryEnum.DeathDeclarationFile.toString())) {
       return fileService.fileUpload(file, FileCategoryEnum.DeathDeclarationFile.toString());
     }
     throw new UserInformException("File category is unknown");

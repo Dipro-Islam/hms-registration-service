@@ -53,8 +53,7 @@ public class PatientAccountService {
   private final AppConfiguration appConfiguration;
   private final CurrentPatientAccountProvider currentPatientAccountProvider;
 
-
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PatientAccountDto saveAndUpdatePatient(PatientAccountRequestDto patientAccountRequestDto) {
     PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
     validateMobileNumber(patientAccountDto.getMobile());
@@ -87,7 +86,6 @@ public class PatientAccountService {
     PatientRegInfo patientRegInfo = regQuery.from(qPatientRegInfo)
       .where(regPredicate)
       .fetchFirst();
-
     PatientRegInfoDto savedPatientRegInfoDto = new PatientRegInfoDto();
     if (Objects.nonNull(patientRegInfo)) {
       savedPatientRegInfoDto = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
@@ -113,7 +111,7 @@ public class PatientAccountService {
     return Objects.nonNull(patientAccount);
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public Boolean sendOTP(PatientAccountDto patientAccountDto) {
     validateMobileNumber(patientAccountDto.getMobile());
     PatientAccount patientAccount = getPatientAccountByMobile(patientAccountDto);
@@ -126,7 +124,7 @@ public class PatientAccountService {
     return true;
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public Boolean sendForgetPasswordOTP(PatientAccountDto patientAccountDto) {
     validateMobileNumber(patientAccountDto.getMobile());
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
@@ -151,7 +149,8 @@ public class PatientAccountService {
     return true;
   }
 
-  private void sendOTPInAccount(String mobile, RegistrationTypeEnum registrationTypeEnumKey, PatientAccount patientAccount) {
+  @org.springframework.transaction.annotation.Transactional
+  public void sendOTPInAccount(String mobile, RegistrationTypeEnum registrationTypeEnumKey, PatientAccount patientAccount) {
     String otp = generateOTP();
     LocalDateTime now = LocalDateTime.now();
     LocalDateTime otpExpire = now.plusMinutes(appConfiguration.getOtpExpirationTime());
@@ -165,7 +164,7 @@ public class PatientAccountService {
     smsService.sendSms(mobile, otp, appConfiguration.getOtpExpirationTime());
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public Boolean verifyOTP(PatientAccountDto patientAccountDto) {
     validateMobileNumber(patientAccountDto.getMobile());
     Predicate predicate = patientAccountWithMobileAndOTPPredicateSearch(patientAccountDto);
@@ -184,7 +183,7 @@ public class PatientAccountService {
     return false;
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public Boolean verifyForgetPasswordOTP(PatientAccountDto patientAccountDto) {
     validateMobileNumber(patientAccountDto.getMobile());
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
@@ -216,6 +215,7 @@ public class PatientAccountService {
     throw new UserInformException("data not found");
   }
 
+  @org.springframework.transaction.annotation.Transactional
   private PatientAccountDto preparePatientAccountDto(PatientAccount savedPatientAccount, PatientRegInfoDto savedPatientRegInfoDto) {
     PatientAccountDto responsePatientAccountDto = mapPatientDto(savedPatientAccount, new PatientAccountDto());
     if (Objects.nonNull(savedPatientRegInfoDto) && Objects.nonNull(savedPatientRegInfoDto.getPatientRegInfoBasicDto())) {
@@ -277,8 +277,8 @@ public class PatientAccountService {
     }
   }
 
-
-  private void addPatientRegInfoIdsInPatientAccountDto(PatientAccountDto responsePatientAccountDto) {
+  @org.springframework.transaction.annotation.Transactional
+  public void addPatientRegInfoIdsInPatientAccountDto(PatientAccountDto responsePatientAccountDto) {
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
     var patientRegInfoList = new JPAQuery<PatientRegInfo>(entityManager)
@@ -295,6 +295,7 @@ public class PatientAccountService {
     });
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public PatientAccountDto forgetPasswordUpdate(PatientAccountRequestDto patientAccountRequestDto) {
     validateMobileNumber(patientAccountRequestDto.getMobile());
     final QPatientAccount qPatientAccount = QPatientAccount.patientAccount;
@@ -318,7 +319,7 @@ public class PatientAccountService {
   }
 
   //update password of current patient account
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PatientAccountDto updatePassword(PatientAccountRequestDto patientAccountRequestDto) {
     //PatientAccountDto patientAccountDto = mapPatientAccountDto(patientAccountRequestDto);
     //validateMobileNumber(patientAccountDto);

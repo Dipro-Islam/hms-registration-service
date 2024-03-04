@@ -79,9 +79,8 @@ public class PatientRegInfoService {
   private final PatientRegInfoValidatorService patientRegInfoValidatorService;
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PatientRegInfoDto savePatientRegInfoByEmployee(PatientRegInfoDto patientRegInfoDto) {
-
     this.patientRegInfoValidatorService.patientRegInfoValidationOnSaveByEmployee(patientRegInfoDto);
     synchronized (this) {
       patientRegInfoDto.setEnabled(true);
@@ -105,11 +104,9 @@ public class PatientRegInfoService {
     }
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PatientRegInfoDto savePatientRegInfoByPatientAccount(PatientRegInfoDto patientRegInfoDto) {
-
     this.patientRegInfoValidatorService.patientRegInfoValidationOnSaveByPatient(patientRegInfoDto);
-
     if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
       && checkSelfPatientRelationTypeExist(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())) {
       throw new UserInformException("Can not have more than one self");
@@ -143,13 +140,11 @@ public class PatientRegInfoService {
     }
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PatientRegInfoDto updateRegistrationByEmployee(PatientRegInfoDto patientRegInfoDto) {
-
     this.patientRegInfoValidatorService.patientRegInfoValidationOnUpdateByEmployee(patientRegInfoDto);
-
     if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
-      && checkSelfPatientRelationTypeExist(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber(),patientRegInfoDto.getId())) {
+      && checkSelfPatientRelationTypeExist(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber(), patientRegInfoDto.getId())) {
       throw new UserInformException("Can not have more than one self");
     }
     PatientRegInfo patientRegInfoFromDb = entityValidationService.validatePatientRegInfo(patientRegInfoDto.getId());
@@ -180,11 +175,9 @@ public class PatientRegInfoService {
     return t3;
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PatientRegInfoDto updateRegistrationByPatient(PatientRegInfoDto patientRegInfoDto) {
-
     this.patientRegInfoValidatorService.patientRegInfoValidationOnUpdateByPatient(patientRegInfoDto);
-
     if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
       && checkSelfPatientRelationTypeExistByPatientAccountId(
       currentPatientAccountProvider.getCurrentPatientAccount().getId(), patientRegInfoDto.getId())) {
@@ -221,24 +214,20 @@ public class PatientRegInfoService {
     return t3;
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public Boolean updateRelationshipByPatient(List<PatientRelationshipRequestDto> patientRelationshipRequestDtoList) {
-
     if (patientRelationshipRequestDtoList.stream().filter(e ->
       Objects.nonNull(e.getPatientRelationTypeEnumKey()) &&
-      e.getPatientRelationTypeEnumKey().equals(PatientRelationTypeEnum.SELF)).count() > 1) {
+        e.getPatientRelationTypeEnumKey().equals(PatientRelationTypeEnum.SELF)).count() > 1) {
       throw new UserInformException("Already have one Self,Can not have more than one Self");
     }
-
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     List<PatientRegInfo> patientRegInfoListFromDb = new JPAQuery<PatientRegInfo>(entityManager)
       .from(qPatientRegInfo)
       .where(qPatientRegInfo.patientAccountId.eq(this.currentPatientAccountProvider.getCurrentPatientAccount().getId()))
       .fetch();
-
-    boolean hasSelfInPatientRegInfoFromDbByCurrentPatientAccountId = patientRegInfoListFromDb.stream().filter(e->  Objects.nonNull(e.getPatientRelationTypeEnumKey())
-      && Objects.equals(e.getPatientRelationTypeEnumKey(),PatientRelationTypeEnum.SELF)).count() > 0;
-
+    boolean hasSelfInPatientRegInfoFromDbByCurrentPatientAccountId = patientRegInfoListFromDb.stream().filter(e -> Objects.nonNull(e.getPatientRelationTypeEnumKey())
+      && Objects.equals(e.getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)).count() > 0;
     //if patientRelationshipRequestDtoList has a self and in patientRegInfoList by current patientAccountInfo has a self then error
     if (hasSelfInPatientRegInfoFromDbByCurrentPatientAccountId && patientRelationshipRequestDtoList.stream().filter(e ->
       Objects.nonNull(e.getPatientRelationTypeEnumKey()) &&
@@ -260,7 +249,8 @@ public class PatientRegInfoService {
     return false;
   }
 
-  private boolean checkSelfPatientRelationTypeExist(String phoneNumber) {
+  @org.springframework.transaction.annotation.Transactional
+  public boolean checkSelfPatientRelationTypeExist(String phoneNumber) {
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
     var patientRegInfoList = query.from(qPatientRegInfo)
@@ -270,7 +260,8 @@ public class PatientRegInfoService {
     return !CollectionUtils.isEmpty(patientRegInfoList);
   }
 
-  private boolean checkSelfPatientRelationTypeExist(String phoneNumber,String patientRegInfoId) {
+  @org.springframework.transaction.annotation.Transactional
+  public boolean checkSelfPatientRelationTypeExist(String phoneNumber, String patientRegInfoId) {
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
     var patientRegInfoList = query.from(qPatientRegInfo)
@@ -281,7 +272,8 @@ public class PatientRegInfoService {
     return !CollectionUtils.isEmpty(patientRegInfoList);
   }
 
-  private boolean checkSelfPatientRelationTypeExistByPatientAccountId(String patientAccountId, String patientRegInfoId) {
+  @org.springframework.transaction.annotation.Transactional
+  public boolean checkSelfPatientRelationTypeExistByPatientAccountId(String patientAccountId, String patientRegInfoId) {
     final QPatientRegInfo qPatientRegInfo = QPatientRegInfo.patientRegInfo;
     final JPAQuery<PatientRegInfo> query = new JPAQuery<>(entityManager);
     var patientRegInfoList = query.from(qPatientRegInfo)
@@ -292,7 +284,7 @@ public class PatientRegInfoService {
     return !CollectionUtils.isEmpty(patientRegInfoList);
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public void deletePatientRegDocThoseAreNotInDtoList(String patientRegInfoId, List<PatientRegDocDto> patientRegDocDtoList) {
     final QPatientRegDoc qPatientRegDoc = QPatientRegDoc.patientRegDoc;
     final JPAQuery<PatientRegDoc> query = new JPAQuery<>(entityManager);
@@ -316,7 +308,6 @@ public class PatientRegInfoService {
     }
     return false;
   }
-
 
   public String patientRegIdGenerator() {
     synchronized (this) {
@@ -368,7 +359,7 @@ public class PatientRegInfoService {
     return fileService.getFile("patientRegInfo.get()");
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public void disablePatientRegInfo(String id) {
     Optional<PatientRegInfo> registrationOptional = patientRegInfoRepository.findById(id);
     if (registrationOptional.isEmpty()) {
@@ -395,12 +386,10 @@ public class PatientRegInfoService {
       throw new UserInformException("PatientRegInfo not found by id");
     }
     PatientRegInfoDto patientRegInfoDto = mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto());
-
     if (!CollectionUtils.isEmpty(patientRegInfo.getPatientRegDocList())) {
       List<PatientRegDocDto> patientRegDocDtoList = patientRegInfo.getPatientRegDocList().stream()
         .map(e -> PatientRegDocTransformService.mapPatientRegDocDto(e, new PatientRegDocDto()))
         .collect(Collectors.toList());
-
       patientRegInfoDto.setPatientRegDocDtoList(patientRegDocDtoList);
     }
     return patientRegInfoDto;
@@ -608,7 +597,6 @@ public class PatientRegInfoService {
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
-
   public byte[] generatePatientIdCard(String patientRegId) {
     try {
       InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card.jrxml");
@@ -631,12 +619,9 @@ public class PatientRegInfoService {
 
 
   public byte[] generatePatientIdCardLedger(String patientId) throws JRException, IOException {
-
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/patient_id_card_ledger_bn.jrxml");
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientId);
     var params = new HashMap<String, Object>();
-
-
     if (Objects.nonNull(patientRegInfo.getProfileImageFileId())) {
       byte[] patientImage = fileService.getFile(patientRegInfo.getProfileImageFileId());
       params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO_SM));
@@ -650,7 +635,6 @@ public class PatientRegInfoService {
     } else {
       params.put("patientImage", ImageIO.read(functionInputStream.apply("/reports/images/avaterImage.jpg")));
     }
-
     params.put("eGenerationLogo", reportResourceService.getResource(ReportResourceEnum.E_GENERATION_LOGO));
     params.put("marsLogo", reportResourceService.getResource(ReportResourceEnum.MARS_LOGO));
     params.put("frontImage", reportResourceService.getResource(ReportResourceEnum.FRONT_IMAGE));
@@ -668,7 +652,6 @@ public class PatientRegInfoService {
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager
         .compileReport(reportFile), params,
       new JRBeanCollectionDataSource(Collections.singleton(patientRegInfoReportDto)));
-
     return JasperExportManager.exportReportToPdf(jasperPrint);
   }
 
@@ -699,7 +682,7 @@ public class PatientRegInfoService {
       .collect(Collectors.toList());
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public PrivilegeStatusRequest privilegeStatus(String patientId, PrivilegeStatusRequest privilegeStatusRequest) {
     PatientRegInfo patientRegInfo = entityValidationService.validatePatientRegInfo(patientId);
     patientRegInfo.setRejectReason(privilegeStatusRequest.getRejectReason());
@@ -715,15 +698,12 @@ public class PatientRegInfoService {
   }
 
   public byte[] printEmergencyRegisteredPatientList(PatientRegistrationSearchDto searchDto) {
-
     InputStream reportFile = functionInputStream.apply("/reports/jrxml/emergency_patient_list_report.jrxml");
     var params = new HashMap<String, Object>();
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("startDate", DateUtility.formatDate(searchDto.getStartDate()));
     params.put("endDate", DateUtility.formatDate(searchDto.getEndDate()));
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
-
-
     List<PatientRegInfo> patientRegInfoList = patientRegInfoQueryService.getPatientRegInfoList(searchDto);
     List<EmergencyPatientRegInfoReportDto> emergencyPatientRegInfoReportDtoList =
       PatientRegInfoTransformService.toEmergencyPatientRegInfoReportDtoList(patientRegInfoList).stream()

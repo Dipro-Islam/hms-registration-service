@@ -31,7 +31,6 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 @AllArgsConstructor
-@Transactional
 public class LookupDetailService {
 
   private final EntityManager entityManager;
@@ -39,23 +38,23 @@ public class LookupDetailService {
   private final LookupEnumService lookupEnumService;
   private final EntityValidationService entityValidationService;
 
+  @org.springframework.transaction.annotation.Transactional
   public LookupDetailDto save(LookupDetailDto lookupDetailDto) {
     final QLookupDetail qLookupDetail = QLookupDetail.lookupDetail;
     final JPAQuery<LookupDetail> query = new JPAQuery<>(entityManager);
     LookupDetail existingLookupDetail = query.from(qLookupDetail)
-            .where(qLookupDetail.name.equalsIgnoreCase(lookupDetailDto.getName()))
-            .fetchFirst();
-    if (ObjectUtils.isEmpty(existingLookupDetail)){
+      .where(qLookupDetail.name.equalsIgnoreCase(lookupDetailDto.getName()))
+      .fetchFirst();
+    if (ObjectUtils.isEmpty(existingLookupDetail)) {
       LookupDetail lookupDetail = LookupDetailTransformService.mapLookupDetail(new LookupDetail(), lookupDetailDto);
       LookupDetail savedLookupDetail = lookupDetailRepository.save(lookupDetail);
       return LookupDetailTransformService.mapLookupDetailDto(savedLookupDetail, new LookupDetailDto());
-    }
-    else{
+    } else {
       throw new UserInformException(String.format("Lookup name already exist!"));
     }
-
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public LookupDetailDto update(String id, LookupDetailDto lookupDetailDto) {
     LookupDetail ld = null;
     if (lookupDetailDto.getParentId() != null) {
@@ -70,9 +69,10 @@ public class LookupDetailService {
     lookupDetail.setLookupEnumValue(lookupDetailDto.getLookupEnumKey().getValue());
     lookupDetail.setEnabled(Objects.requireNonNullElse(lookupDetailDto.getEnabled(), Boolean.TRUE));
     return LookupDetailTransformService.mapLookupDetailDto(
-        lookupDetailRepository.save(lookupDetail), new LookupDetailDto());
+      lookupDetailRepository.save(lookupDetail), new LookupDetailDto());
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void disable(String id) {
     LookupDetail lookupDetail = entityValidationService.validateLookupDetail(id);
     lookupDetail.setEnabled(false);
@@ -81,56 +81,49 @@ public class LookupDetailService {
 
   public LookupDetailDto getLookupDetailById(String id) {
     return LookupDetailTransformService.mapLookupDetailDto(
-        entityValidationService.validateLookupDetail(id), new LookupDetailDto());
+      entityValidationService.validateLookupDetail(id), new LookupDetailDto());
   }
 
-
-  public List<LookupDetailByLookupEnumResponse<LookupDetailDto>> getAllLookupDetailPageByEnumKeyList(LookupDetailSearchDto lookupDetailSearchDto) {
-
-
+  public List<LookupDetailByLookupEnumResponse<LookupDetailDto>> getAllLookupDetailPageByEnumKeyList(
+    LookupDetailSearchDto lookupDetailSearchDto) {
     final QLookupDetail ld = QLookupDetail.lookupDetail;
     final QLookupDetail ldp = new QLookupDetail("ldp");
     final JPAQuery<LookupDetail> query = new JPAQuery<>(entityManager);
-
     /*BooleanBuilder bb = new BooleanBuilder();
     if (!CollectionUtils.isEmpty(lookupDetailSearchDto.getLookupEnumKeyList())) {
       bb.and(ld.id.in(lookupDetailSearchDto.getSearchTerm()));
     }*/
-
     List<LookupDetail> lookupDetailList = query.from(ld)
-        .leftJoin(ld.parentLookupDetail, ldp)
-        .where(
-          ld.enabled.eq(true)
-            .and(ld.lookupEnumKey.in(lookupDetailSearchDto.getLookupEnumKeyList()))
-        )
-        .fetch();
-
+      .leftJoin(ld.parentLookupDetail, ldp)
+      .where(
+        ld.enabled.eq(true)
+          .and(ld.lookupEnumKey.in(lookupDetailSearchDto.getLookupEnumKeyList()))
+      )
+      .fetch();
     return lookupDetailSearchDto.getLookupEnumKeyList()
-        .stream()
-        .map(key -> LookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(key, lookupDetailList))
-        .collect(Collectors.toList());
-
+      .stream()
+      .map(key -> LookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(key, lookupDetailList))
+      .collect(Collectors.toList());
   }
 
   public Page<LookupDetailDto> searchLookupDetail(LookupDetailSearchDto lookupDetailSearchDto) {
     Predicate predicate = LookupDetailPredicateService.lookupDetailSearch(lookupDetailSearchDto);
     Pageable pageable = PageRequest.of(lookupDetailSearchDto.getPage(), lookupDetailSearchDto.getSize(),
-        Sort.by("createdDate").descending());
+      Sort.by("createdDate").descending());
     var resultPageList = lookupDetailRepository.findAll(predicate, pageable);
     var resultList = resultPageList.getContent().stream()
-        .map(l -> LookupDetailTransformService.mapLookupDetailDto(l, new LookupDetailDto()))
-        .collect(Collectors.toList());
+      .map(l -> LookupDetailTransformService.mapLookupDetailDto(l, new LookupDetailDto()))
+      .collect(Collectors.toList());
     return new PageImpl<>(resultList, pageable, resultPageList.getTotalElements());
   }
 
   public Page<LookupDetailDto> getAllLookupDetail(LookupDetailSearchDto lookupDetailSearchDto) {
     List<LookupDetailDto> lookupDetailDtoList = lookupDetailRepository.findByEnabledTrue().stream()
-        .filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
-        .map(l -> LookupDetailTransformService.mapLookupDetailDto(l, new LookupDetailDto()))
-        .collect(Collectors.toList());
+      .filter(o -> Objects.requireNonNullElse(o.getEnabled(), true))
+      .map(l -> LookupDetailTransformService.mapLookupDetailDto(l, new LookupDetailDto()))
+      .collect(Collectors.toList());
     return new PageImpl<>(lookupDetailDtoList);
   }
-
 
   public String getLookupDetailDtoListAsString(List<LookupDetailDto> lookupDetailDtoList) {
     ObjectWriter ow = new ObjectMapper().writer().withDefaultPrettyPrinter();
@@ -154,6 +147,5 @@ public class LookupDetailService {
       throw new RuntimeException(e.getMessage());
     }
   }
-
 
 }
