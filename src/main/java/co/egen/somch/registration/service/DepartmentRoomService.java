@@ -41,15 +41,16 @@ public class DepartmentRoomService {
   private final DepartmentRoomRepository departmentRoomRepository;
   private final EntityValidationService entityValidationService;
 
+  @org.springframework.transaction.annotation.Transactional
   public DepartmentRoomDto save(DepartmentRoomDto departmentRoomDto) {
     entityValidationService.validateDepartment(departmentRoomDto.getDepartmentDto().getId());
     entityValidationService.validateRoom(departmentRoomDto.getRoomDto().getId());
-
     DepartmentRoom departmentRoom = DepartmentRoomTransformService.mapDepartmentRoom(new DepartmentRoom(), departmentRoomDto);
     DepartmentRoom savedDepartmentRoom = departmentRoomRepository.save(departmentRoom);
     return DepartmentRoomTransformService.mapDepartmentRoomDto(savedDepartmentRoom, new DepartmentRoomDto());
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public DepartmentRoomDto update(String id, DepartmentRoomDto departmentRoomDto) {
     Optional<DepartmentRoom> departmentRoomOptional = departmentRoomRepository.findById(id);
     if (departmentRoomOptional.isEmpty()) {
@@ -68,6 +69,7 @@ public class DepartmentRoomService {
     return DepartmentRoomTransformService.mapDepartmentRoomDto(ref.updatedDepartmentRoom, new DepartmentRoomDto());
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void disableDepartmentRoom(String id) {
     Optional<DepartmentRoom> departmentRoomOptional = departmentRoomRepository.findById(id);
     if (departmentRoomOptional.isEmpty()) {
@@ -79,6 +81,7 @@ public class DepartmentRoomService {
     });
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void enableDepartmentRoom(String id) {
     Optional<DepartmentRoom> departmentRoomOptional = departmentRoomRepository.findById(id);
     if (departmentRoomOptional.isEmpty()) {
@@ -90,6 +93,7 @@ public class DepartmentRoomService {
     });
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void disableAllByRoomId(String roomId) {
     entityValidationService.validateRoom(roomId);
     var departmentRoomList = departmentRoomRepository.findAllByRoomId(roomId);
@@ -104,15 +108,12 @@ public class DepartmentRoomService {
   }
 
   public Page<DepartmentRoomDto> searchWithDepartmentRoom(DepartmentRoomSearchDto departmentRoomSearchDto) {
-
     final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
     final QRoom qRoom = QRoom.room;
     final QDepartment qDepartment = QDepartment.department;
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
-
     Predicate predicate = DepartmentRoomPredicateService.getDepartmentRoomSearchPredicate(departmentRoomSearchDto);
     Pageable pageable = PageRequest.of(departmentRoomSearchDto.getPage(), departmentRoomSearchDto.getSize());
-
     var departmentRoomList = query.from(qDepartmentRoom)
       .leftJoin(qDepartmentRoom.department, qDepartment).fetchJoin()
       .leftJoin(qDepartmentRoom.room, qRoom).fetchJoin()
@@ -128,10 +129,8 @@ public class DepartmentRoomService {
       departmentRoomDto.setDepartmentDto(departmentDto);
       return departmentRoomDto;
     }).collect(Collectors.toList());
-
     return new PageImpl<>(departmentRoomDtoList, pageable, query.fetchCount());
   }
-
 
   public Page<DepartmentRoomProjection> getAllDepartmentRoomPage(DepartmentRoomSearchDto departmentRoomSearchDto) {
     final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
@@ -147,7 +146,6 @@ public class DepartmentRoomService {
       .orderBy(dr.createdBy.desc())
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset());
-
     List<DepartmentRoomProjection> departmentRoomProjectionList = query
       .select(new QDepartmentRoomProjection(dr.id, d.id, d.name,
         d.opd,
@@ -209,18 +207,15 @@ public class DepartmentRoomService {
     return new PageImpl<>(departmentRoomProjectionList);
   }
 
-
   public List<DepartmentRoomProjection> getByCurrentEmployeeId() {
     // why CAN_PRESCRIBE_IN_ROOM only?
     var roomIdList = employeeResourceWiseAccessServiceForRoom.roomListByCurrentEmployee(Arrays.asList(ResourceWiseAccessEnum.CAN_PRESCRIBE_IN_ROOM))
       .stream().map(er -> er.getRoomId())
       .distinct().collect(Collectors.toList());
-
     final QDepartmentRoom dr = QDepartmentRoom.departmentRoom;
     final QRoom r = QRoom.room;
     final QDepartment d = QDepartment.department;
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
-
     return query.from(dr)
       .innerJoin(dr.room, r)
       .innerJoin(dr.department, d)
@@ -251,9 +246,7 @@ public class DepartmentRoomService {
       .fetch();
   }
 
-
   public List<DepartmentRoomProjection> getAllByDepartmentId(String departmentId) {
-
     final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
     final QRoom qRoom = QRoom.room;
     final QDepartment qDepartment = QDepartment.department;

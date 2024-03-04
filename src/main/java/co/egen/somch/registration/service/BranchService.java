@@ -24,7 +24,7 @@ public class BranchService {
   private final BranchValidatorService branchValidatorService;
   private final BranchQueryService branchQueryService;
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public BranchDto saveBranch(BranchDto branchDto) {
     branchValidatorService.isBranchNameExistsThrow(branchDto.getName());
     Branch branch = BranchTransform.mapBranch(branchDto);
@@ -32,7 +32,7 @@ public class BranchService {
     return BranchTransform.mapBranchDto(branch);
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public BranchDto updateBranch(BranchDto branchDto) {
 
     Branch branch = branchValidatorService.ifValidReturnOrThrow(branchDto.getId());
@@ -42,7 +42,7 @@ public class BranchService {
     return BranchTransform.mapBranchDto(branch);
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public void disableBranch(String id) {
     Branch branch = branchValidatorService.ifValidReturnOrThrow(id);
     branch.setEnabled(false);
@@ -50,14 +50,13 @@ public class BranchService {
   }
 
   public Page<BranchDto> searchBranchPage(BranchSearchDto searchDto) {
-
     return branchQueryService.searchBranchPage(searchDto);
   }
 
   public Page<BranchDto> searchBranchList(BranchSearchDto searchDto) {
-
     List<Branch> branchList = branchQueryService.searchBranchList(searchDto);
     List<BranchDto> resultList = BranchTransform.toBranchDtoList(branchList);
     return new PageImpl<>(resultList);
   }
+
 }

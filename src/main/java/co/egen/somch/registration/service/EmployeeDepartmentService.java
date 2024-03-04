@@ -42,10 +42,10 @@ public class EmployeeDepartmentService {
     return null;
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public EmployeeDepartmentDto saveAll(Employee employee, List<String> departmentIdList) {
-
     List<Department> departmentList = departmentIdList.stream()
-        .distinct()
+      .distinct()
       .map(itm -> departmentRepository.findById(itm)
         .orElseThrow(() -> new UserInformException(String
           .format("Department not found with id [%s]", itm))))
@@ -53,7 +53,6 @@ public class EmployeeDepartmentService {
 
     List<EmployeeDepartment> employeeDepartmentList = EmployeeDepartmentTransform
       .toEmployeeDepartmentList(employee, departmentList);
-
     employeeDepartmentRepository.saveAll(employeeDepartmentList);
     return null;
   }
@@ -63,10 +62,8 @@ public class EmployeeDepartmentService {
     final QDepartment qDepartment = QDepartment.department;
     final QEmployeeDepartment qEmployeeDepartment = QEmployeeDepartment.employeeDepartment;
     final JPAQuery<EmployeeDepartment> query = new JPAQuery<>(entityManager);
-
     Predicate predicate = EmployeeDepartmentPredicateService.employeeWithDepartmentSearch(employeeDepartmentSearchDto);
     Pageable pageable = PageRequest.of(employeeDepartmentSearchDto.getPage(), employeeDepartmentSearchDto.getSize());
-
     var employeeDepartmentList = query.from(qEmployeeDepartment)
       .leftJoin(qEmployeeDepartment.employee, qEmployee).fetchJoin()
       .leftJoin(qEmployeeDepartment.department, qDepartment).fetchJoin()
@@ -74,7 +71,6 @@ public class EmployeeDepartmentService {
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     if (!CollectionUtils.isEmpty(employeeDepartmentList)) {
       List<EmployeeDepartmentDto> employeeDepartmentDtoList = employeeDepartmentList.stream()
         .map(EmployeeDepartmentTransform::toEmployeeDepartmentDto)
@@ -87,4 +83,5 @@ public class EmployeeDepartmentService {
   public void delete(String employeeDepartmentId) {
 
   }
+
 }

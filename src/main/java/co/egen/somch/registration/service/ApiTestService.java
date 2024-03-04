@@ -27,7 +27,7 @@ public class ApiTestService {
 
   private final EntityManager entityManager;
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public Page<DepartmentDto> test1() {
     final QDepartment qDepartment = QDepartment.department;
     final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;
@@ -48,7 +48,7 @@ public class ApiTestService {
     return new PageImpl<>(copyList(departmentList, DepartmentDto.class), pageable, query.fetchCount());
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public Page<DepartmentRoomDto> test2() {
     final QDepartment qDepartment = QDepartment.department;
     final QDepartmentRoom qDepartmentRoom = QDepartmentRoom.departmentRoom;

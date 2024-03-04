@@ -30,26 +30,21 @@ public class AppointmentQueueDisplayDoctorService {
   private final EntityManager entityManager;
   private final AppointmentQueueDisplayDoctorRepository appointmentQueueDisplayDoctorRepository;
 
+  @org.springframework.transaction.annotation.Transactional
   public Boolean save(AppointmentQueueDisplayDoctorDto appointmentQueueDisplayDoctorDto) {
-
-
     return true;
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public Boolean update(AppointmentQueueDisplayDoctorDto appointmentQueueDisplayDoctorDto) {
-
     return true;
   }
-
 
   public List<AppointmentQueueDisplayDoctorDto> search(AppointmentQueueDisplayDoctorSearchDto appointmentQueueDisplayDoctorSearchDto) {
-
     final QAppointmentQueueDisplayDoctor qAppointmentQueueDisplayDoctor = QAppointmentQueueDisplayDoctor.appointmentQueueDisplayDoctor;
     final JPAQuery<AppointmentQueueDisplayDoctor> query = new JPAQuery<>(entityManager);
-
     var t = query.from(qAppointmentQueueDisplayDoctor)
       .where(qAppointmentQueueDisplayDoctor.enabled.eq(true)).fetch();
-
     return t.parallelStream().map(e -> new AppointmentQueueDisplayDoctorDto()).collect(Collectors.toList());
 
   }

@@ -29,8 +29,8 @@ public class DepartmentService {
   private final DepartmentRepository departmentRepository;
   private final EntityValidationService entityValidationService;
 
+  @org.springframework.transaction.annotation.Transactional
   public DepartmentDto saveDepartment(DepartmentDto departmentDto) {
-
     final QDepartment qDepartment = QDepartment.department;
     final JPAQuery<Department> query = new JPAQuery<>(entityManager);
     var departmentList = query.from(qDepartment)
@@ -44,6 +44,7 @@ public class DepartmentService {
     return DepartmentTransformService.toDepartmentDto(savedDepartment);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public DepartmentDto updateDepartment(String id, DepartmentDto departmentDto) {
     final QDepartment qDepartment = QDepartment.department;
     final JPAQuery<Department> query = new JPAQuery<>(entityManager);
@@ -54,13 +55,13 @@ public class DepartmentService {
     if (departmentList.size() > 0) {
       throw new UserInformException("Department name already exist");
     }
-
     Department department = entityValidationService.validateDepartment(id);
     var d = DepartmentTransformService.toDepartment(departmentDto);
     var d2 = departmentRepository.save(d);
     return DepartmentTransformService.toDepartmentDto(d2);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void disableDepartment(String id) {
     Optional<Department> departmentOptional = departmentRepository.findById(id);
     if (departmentOptional.isEmpty()) {
@@ -82,14 +83,11 @@ public class DepartmentService {
   }
 
   public Page<DepartmentDto> searchDepartment(DepartmentSearchDto departmentSearchDto) {
-
     final QDepartment dept = QDepartment.department;
     final JPAQuery<Department> query = new JPAQuery<>(entityManager);
-
     Predicate predicate = departmentSearch(departmentSearchDto);
     Pageable pageable = PageRequest.of(departmentSearchDto.getPage(), departmentSearchDto.getSize(),
       Sort.by("createdDate").descending());
-
     var departmentList = query.from(dept)
       .where(predicate)
       .limit(pageable.getPageSize())
@@ -102,14 +100,12 @@ public class DepartmentService {
 
   public Page<DepartmentDto> getAllDepartmentPage(DepartmentSearchDto departmentSearchDto) {
     Predicate predicate = departmentSearch(departmentSearchDto);
-
     final QDepartment dept = QDepartment.department;
     final JPAQuery<Department> query = new JPAQuery<>(entityManager);
     var departmentList = query.from(dept)
       .where(predicate)
       .orderBy(dept.createdDate.desc())
       .fetch();
-
     return new PageImpl<>(DepartmentTransformService.toDepartmentDtoList(departmentList));
   }
 

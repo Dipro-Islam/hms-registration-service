@@ -29,7 +29,6 @@ public class DghsEmployeeApiService {
     }
   }
 
-
   private HttpHeaders getAuthHeader() {
     HttpHeaders headers = new HttpHeaders();
     headers.setContentType(MediaType.APPLICATION_JSON);
@@ -38,10 +37,10 @@ public class DghsEmployeeApiService {
     return headers;
   }
 
-  public List<DghsEmployee> getDghsEmployeeList(Map<String,String> allParams) {
+  public List<DghsEmployee> getDghsEmployeeList(Map<String, String> allParams) {
     try {
-      var params = allParams.entrySet().stream().map(itm-> itm.getKey() + "="+itm.getValue())
-          .collect(Collectors.joining("&"));
+      var params = allParams.entrySet().stream().map(itm -> itm.getKey() + "=" + itm.getValue())
+        .collect(Collectors.joining("&"));
       String url = String.format("%s/1.0/providers/list?%s", env.getProperty("dghs.api.hrm"), params);
       System.out.println(url);
       DghsEmployee[] employeeArrayList = new RestTemplate().exchange(url, HttpMethod.GET, new HttpEntity<>(this.getAuthHeader()), DghsEmployee[].class).getBody();
@@ -50,4 +49,5 @@ public class DghsEmployeeApiService {
       throw new RuntimeException("Error in DghsApiService::getDghsEmployeeList !!!");
     }
   }
+
 }

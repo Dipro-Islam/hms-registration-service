@@ -29,7 +29,7 @@ public class ApiInfoService {
   private final EntityManager entityManager;
   private final ApiInfoRepository apiInfoRepository;
 
-
+  @org.springframework.transaction.annotation.Transactional
   public List<ApiInfoDto> saveList(List<ApiInfoDto> apiInfoDtoList) {
     List<ApiInfo> apiInfoList = apiInfoDtoList.stream()
       .map(ApiInfoTransformService::toApiInfo)
@@ -41,48 +41,37 @@ public class ApiInfoService {
   }
 
   public Page<ApiInfoDto> searchApiInfo(ApiInfoSearchDto apiInfoSearchDto) {
-
     final QApiInfo qApiInfo = QApiInfo.apiInfo;
     final JPAQuery<ApiInfo> query = new JPAQuery<>(entityManager);
-
     Predicate predicate = ApiInfoPredicateService.apiInfoSearch(apiInfoSearchDto);
     Pageable pageable = PageRequest.of(apiInfoSearchDto.getPage(), apiInfoSearchDto.getSize());
-
     var apiInfoList = query.from(qApiInfo)
       .where(predicate)
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
     List<ApiInfoDto> apiInfoDtoList = apiInfoList.stream()
       .map(ApiInfoTransformService::toApiInfoDto)
       .collect(Collectors.toList());
-
     return new PageImpl<>(apiInfoDtoList, pageable, query.fetchCount());
   }
 
   public Page<ApiInfoDto> searchApiInfoByRoleApiInfo(ApiInfoSearchByRoleApiInfoDto apiInfoSearchByRoleApiInfoDto) {
-
     final QApiInfo qApiInfo = QApiInfo.apiInfo;
     final QRoleApiInfo qRoleApiInfo = QRoleApiInfo.roleApiInfo;
     final JPAQuery<RoleApiInfo> query = new JPAQuery<>(entityManager);
-
     Predicate predicate = ApiInfoPredicateService.apiInfoSearchByRoleApiInfo(apiInfoSearchByRoleApiInfoDto);
     Pageable pageable = PageRequest.of(apiInfoSearchByRoleApiInfoDto.getPage(), apiInfoSearchByRoleApiInfoDto.getSize());
-
     var roleApiInfoList = query.from(qRoleApiInfo)
       .leftJoin(qRoleApiInfo.apiInfo, qApiInfo).fetchJoin()
       .where(predicate)
       .limit(pageable.getPageSize())
       .offset(pageable.getOffset())
       .fetch();
-
-    var apiInfoList = roleApiInfoList.parallelStream().map(e-> e.getApiInfo()).collect(Collectors.toList());
-
+    var apiInfoList = roleApiInfoList.parallelStream().map(e -> e.getApiInfo()).collect(Collectors.toList());
     List<ApiInfoDto> apiInfoDtoList = apiInfoList.stream()
       .map(ApiInfoTransformService::toApiInfoDto)
       .collect(Collectors.toList());
-
     return new PageImpl<>(apiInfoDtoList, pageable, query.fetchCount());
   }
 
