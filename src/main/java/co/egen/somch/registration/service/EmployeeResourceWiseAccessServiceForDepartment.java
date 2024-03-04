@@ -33,7 +33,6 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
   private final CurrentEmployeeProvider currentEmployeeProvider;
   private final EntityManager entityManager;
 
-
   public List<EmployeeDepartmentProjection> departmentListByCurrentEmployee(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
     //Predicate predicate = departmentSearch(departmentSearchDto);
     String currentEmployeeId = currentEmployeeProvider.getCurrentEmployee().getId();
@@ -86,7 +85,6 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
           qEmployeeResourceWiseAccess.isDefault))
       .fetch());
 
-
     final JPAQuery<EmployeeResourceWiseAccess> queryAuthTrans = new JPAQuery<>(entityManager);
     queryAuthTrans.from(qEmployeeResourceWiseAccess)
       .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
@@ -135,14 +133,12 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
         qEmployeeResourceWiseAccess.isDefault
       ))
       .fetch());
-
     if (CollectionUtils.isEmpty(employeeDepartmentProjectionList)) {
       return List.of();
     }
     return employeeDepartmentProjectionList.stream()
       .sorted(Comparator.comparing(EmployeeDepartmentProjection::getDepartmentName, Comparator.nullsFirst(Comparator.naturalOrder())))
       .collect(Collectors.toList());
-
   }
 
   public Page<EmployeeDepartmentProjection> employeeListByDepartmentList(
@@ -151,7 +147,6 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
     final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
     final QEmployee qEmployee = QEmployee.employee;
     final QDepartment qDepartment = QDepartment.department;
-
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
     query.from(qEmployeeResourceWiseAccess)
       .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id)).fetchJoin()
@@ -191,9 +186,7 @@ public class EmployeeResourceWiseAccessServiceForDepartment {
         qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
         qEmployeeResourceWiseAccess.isDefault))
       .fetch();
-
     return new PageImpl<>(employeeDepartmentProjectionList);
   }
-
 
 }

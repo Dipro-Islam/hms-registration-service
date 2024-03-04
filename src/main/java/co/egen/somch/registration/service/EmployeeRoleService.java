@@ -34,10 +34,9 @@ public class EmployeeRoleService {
   private final EntityManager entityManager;
   private final EmployeeRoleRepository employeeRoleRepository;
   private final RoleRepository roleRepository;
-  private final CurrentEmployeeProvider currentEmployeeProvider;
 
+  @org.springframework.transaction.annotation.Transactional
   public EmployeeRoleDto save(EmployeeRoleDto employeeRoleDto) {
-
     final QEmployeeRole qEmployeeRole = QEmployeeRole.employeeRole;
     final JPAQuery<EmployeeRole> query = new JPAQuery<>(entityManager);
     var employeeRoleT = query
@@ -45,7 +44,7 @@ public class EmployeeRoleService {
       .where(qEmployeeRole.employeeId.eq(employeeRoleDto.getEmployeeDto().getId())
         .and(qEmployeeRole.roleId.eq(employeeRoleDto.getRoleDto().getId())))
       .fetchFirst();
-    if(Objects.nonNull(employeeRoleT)){
+    if (Objects.nonNull(employeeRoleT)) {
       throw new UserInformException("Employee already has this Role");
     }
     Optional<Role> roleOptional = this.roleRepository.findById(employeeRoleDto.getRoleDto().getId());
@@ -60,6 +59,7 @@ public class EmployeeRoleService {
     return EmployeeRoleTransformService.toEmployeeRoleDto(savedEmployeeRole);
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public EmployeeRoleDto saveEmployeeWithSystemAdminRole(EmployeeRoleDto employeeRoleDto) {
     OAuth2Authentication oAuth2Authentication = (OAuth2Authentication) SecurityContextHolder.getContext().getAuthentication();
     UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = (UsernamePasswordAuthenticationToken) oAuth2Authentication.getUserAuthentication();
@@ -71,17 +71,14 @@ public class EmployeeRoleService {
     return EmployeeRoleTransformService.toEmployeeRoleDto(savedEmployeeRole);
   }
 
-
   public Page<EmployeeRoleDto> searchWithEmployeeAndRole(EmployeeRoleWithEmployeeAndRoleSearchDto employeeRoleWithEmployeeAndRoleSearchDto) {
     final QEmployeeRole qEmployeeRole = QEmployeeRole.employeeRole;
     final QEmployee qEmployee = QEmployee.employee;
     final QRole qRole = QRole.role;
     final JPAQuery<EmployeeRole> query = new JPAQuery<>(entityManager);
-
     Predicate predicate = EmployeeRolePredicateService.employeeRoleSearch(employeeRoleWithEmployeeAndRoleSearchDto);
     Pageable pageable = PageRequest.of(employeeRoleWithEmployeeAndRoleSearchDto.getPage(), employeeRoleWithEmployeeAndRoleSearchDto.getSize(),
       Sort.by("createdDate").descending());
-
     var employeeRoleList = query
       .from(qEmployeeRole)
       .leftJoin(qEmployeeRole.employee, qEmployee).fetchJoin()
@@ -91,24 +88,21 @@ public class EmployeeRoleService {
       .offset(pageable.getOffset())
       .orderBy(qEmployeeRole.createdDate.desc())
       .fetch();
-
     List<EmployeeRoleDto> employeeRoleDtoList = employeeRoleList.parallelStream()
       .map(EmployeeRoleTransformService::toEmployeeRoleDto)
       .collect(Collectors.toList());
-
     return new PageImpl<>(employeeRoleDtoList, pageable, query.fetchCount());
   }
 
-
+  @org.springframework.transaction.annotation.Transactional
   public Boolean delete(String employeeRoleId) {
     final QEmployeeRole qEmployeeRole = QEmployeeRole.employeeRole;
     final JPAQuery<EmployeeRole> query = new JPAQuery<>(entityManager);
-
     var employeeRole = query.from(qEmployeeRole)
       .where(qEmployeeRole.id.eq(employeeRoleId))
       .fetchOne();
-
     employeeRoleRepository.delete(employeeRole);
     return true;
   }
+
 }

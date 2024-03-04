@@ -55,7 +55,7 @@ public class EmployeeResourceWiseAccessService {
   private final PharmacySupport pharmacySupport;
   private final BillingSupport billingSupport;
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public EmployeeResourceWiseAccessDto save(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     if (isDuplicateAccessForSave(employeeResourceWiseAccessDto)) {
       throw new UserInformException("Duplicate access found");
@@ -88,7 +88,6 @@ public class EmployeeResourceWiseAccessService {
           && employeeResourceWiseAccessFromDb.getResourceId().equals(employeeResourceWiseAccessDto.getResourceId())) {
           return true;
         }
-
       }
     }
     return false;
@@ -104,14 +103,11 @@ public class EmployeeResourceWiseAccessService {
     return false;
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public EmployeeResourceWiseAccessDto update(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
-
     List<EmployeeResourceWiseAccess> employeeResourceWiseAccessListForSave = new ArrayList<>();
     List<EmployeeResourceWiseAccess> employeeResourceWiseAccessListForDelete = new ArrayList<>();
-
     //todo save korar age check koro already dept wise access ache kina
-
     employeeResourceWiseAccessDto.getResourceWiseAccessEnumDtoList().forEach(e -> {
       if (!e.getEmployeeResourceWiseAccessDtoId().startsWith("Temp###")
         && e.getEnabledForEmployeeResourceWiseAccessDto().equals(false)) {
@@ -139,18 +135,9 @@ public class EmployeeResourceWiseAccessService {
     if (isDuplicateDefaultForUpdate(employeeResourceWiseAccessDto)) {
       throw new UserInformException("Default Duplicate found");
     }
-
-   /* employeeResourceWiseAccessListForSave.forEach(e2 -> System.out.println(
-      e2.getId() + e2.getEmployeeId() + e2.getResourceId() + e2.getResourceEnumKey()
-        + e2.getResourceWiseAccessEnumKey() + e2.getIsDefault()));
-    System.out.println("********************");
-    employeeResourceWiseAccessListForDelete.forEach(e2 -> System.out.println(
-      e2.getId() + e2.getEmployeeId() + e2.getResourceId() + e2.getResourceEnumKey()
-        + e2.getResourceWiseAccessEnumKey() + e2.getIsDefault()));*/
     employeeResourceWiseAccessRepository.saveAll(employeeResourceWiseAccessListForSave);
     employeeResourceWiseAccessRepository.deleteAll(employeeResourceWiseAccessListForDelete);
     return employeeResourceWiseAccessDto;
-
   }
 
 
@@ -171,11 +158,9 @@ public class EmployeeResourceWiseAccessService {
           && employeeResourceWiseAccessFromDb.getResourceId().equals(employeeResourceWiseAccessDto.getResourceId())) {
           return true;
         }
-
       }
     }
     return false;
-
   }
 
   public Boolean isDuplicateDefaultForUpdate(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
@@ -185,12 +170,11 @@ public class EmployeeResourceWiseAccessService {
       .where(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessDto.getEmployeeId())
         .and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(employeeResourceWiseAccessDto.getResourceEnumKey()))
       ).fetch();*/
-
     return false;
   }
 
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public EmployeeResourceWiseAccessDto updateDefault(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     var t = employeeResourceWiseAccessRepository
       .findById(employeeResourceWiseAccessDto.getId())
@@ -200,7 +184,7 @@ public class EmployeeResourceWiseAccessService {
     return employeeResourceWiseAccessDto;
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public EmployeeResourceWiseAccessDto delete(EmployeeResourceWiseAccessDto employeeResourceWiseAccessDto) {
     var t = employeeResourceWiseAccessRepository
       .findById(employeeResourceWiseAccessDto.getId()).orElseThrow(() -> new UserInformException("Not found"));

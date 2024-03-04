@@ -30,99 +30,90 @@ import java.util.Objects;
 @RequiredArgsConstructor
 public class EmployeeResourceWiseAccessServiceForStore {
 
-	private final CurrentEmployeeProvider currentEmployeeProvider;
-	private final EntityManager entityManager;
-	private final EmployeeResourceWiseAccessRepository employeeResourceWiseAccessRepository;
+  private final CurrentEmployeeProvider currentEmployeeProvider;
+  private final EntityManager entityManager;
 
+  public List<EmployeeStoreProjection> storeListByCurrentEmployee(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList) {
+    String currentEmployeeId = currentEmployeeProvider.getCurrentEmployee().getId();
+    final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
+    final QEmployee qEmployee = QEmployee.employee;
+    final JPAQuery<QEmployeeStoreProjection> query = new JPAQuery<>(entityManager);
+    query.from(qEmployeeResourceWiseAccess)
+      .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+      .where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
+        .and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.STORE))
+        .and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
+      );
+    return query
+      .select(new QEmployeeStoreProjection(
+        qEmployeeResourceWiseAccess.id,
+        qEmployee.id,
+        qEmployee.employeeNcId,
+        qEmployee.emailPersonal,
+        qEmployee.contactNumber,
+        qEmployee.fullName,
+        qEmployee.firstName,
+        qEmployee.lastName,
+        qEmployee.fatherName,
+        qEmployee.motherName,
+        qEmployee.employeeTypeEnumKey,
+        qEmployeeResourceWiseAccess.resourceId,
+        qEmployeeResourceWiseAccess.resourceName,
+        qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
+        qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
+        qEmployeeResourceWiseAccess.isDefault))
+      .fetch();
+  }
 
-	public List<EmployeeStoreProjection> storeListByCurrentEmployee(List<ResourceWiseAccessEnum> resourceWiseAccessEnumList){
+  public Page<EmployeeStoreProjection> getEmployeeWiseStore(EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
+    final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
+    final QEmployee qEmployee = QEmployee.employee;
+    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+    BooleanBuilder whereCondition = new BooleanBuilder();
+    if (!CollectionUtils.isEmpty(employeeResourceWiseAccessSearchDto.getEmployeeIdList())) {
+      whereCondition.and(qEmployeeResourceWiseAccess.employeeId.in(employeeResourceWiseAccessSearchDto.getEmployeeIdList()));
+    }
+    if (Objects.nonNull(employeeResourceWiseAccessSearchDto.getEmployeeId())) {
+      whereCondition.and(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessSearchDto.getEmployeeId()));
+    }
+    if (!StringUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceId())) {
+      whereCondition.and(qEmployeeResourceWiseAccess.resourceId.eq(employeeResourceWiseAccessSearchDto.getResourceId()));
+    }
+    if (!CollectionUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceIdList())) {
+      whereCondition.and(qEmployeeResourceWiseAccess.resourceId.in(employeeResourceWiseAccessSearchDto.getResourceIdList()));
+    }
+    if (ObjectUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey())) {
+      whereCondition.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey()));
+    }
+    if (!CollectionUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList())) {
+      whereCondition.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList()));
+    }
+    whereCondition.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.STORE));
+    whereCondition.and(qEmployeeResourceWiseAccess.enabled.eq(Boolean.TRUE));
+    query.from(qEmployeeResourceWiseAccess)
+      .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+      .where(whereCondition);
+    List<EmployeeStoreProjection> employeeRoomProjectionList = query
+      .select(new QEmployeeStoreProjection(
+        qEmployeeResourceWiseAccess.id,
+        qEmployee.id,
+        qEmployee.employeeNcId,
+        qEmployee.emailPersonal,
+        qEmployee.contactNumber,
+        qEmployee.fullName,
+        qEmployee.firstName,
+        qEmployee.lastName,
+        qEmployee.fatherName,
+        qEmployee.motherName,
+        qEmployee.employeeTypeEnumKey,
+        qEmployeeResourceWiseAccess.resourceId,
+        qEmployeeResourceWiseAccess.resourceName,
+        qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
+        qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
+        qEmployeeResourceWiseAccess.isDefault
+      ))
+      .fetch();
+    return new PageImpl<>(employeeRoomProjectionList);
+  }
 
-		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getId();
-		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
-		final QEmployee qEmployee = QEmployee.employee;
-
-		final JPAQuery<QEmployeeStoreProjection> query = new JPAQuery<>(entityManager);
-		query.from(qEmployeeResourceWiseAccess)
-				.leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
-				.where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
-						.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.STORE))
-						.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(resourceWiseAccessEnumList))
-				);
-
-		return query
-				.select(new QEmployeeStoreProjection(
-						qEmployeeResourceWiseAccess.id,
-						qEmployee.id,
-						qEmployee.employeeNcId,
-						qEmployee.emailPersonal,
-						qEmployee.contactNumber,
-						qEmployee.fullName,
-						qEmployee.firstName,
-						qEmployee.lastName,
-						qEmployee.fatherName,
-						qEmployee.motherName,
-						qEmployee.employeeTypeEnumKey,
-						qEmployeeResourceWiseAccess.resourceId,
-						qEmployeeResourceWiseAccess.resourceName,
-						qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
-						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
-						qEmployeeResourceWiseAccess.isDefault))
-				.fetch();
-	}
-
-	public Page<EmployeeStoreProjection> getEmployeeWiseStore(EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto){
-		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
-		final QEmployee qEmployee = QEmployee.employee;
-
-		BooleanBuilder whereCondition = new BooleanBuilder();
-		final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
-
-		if (!CollectionUtils.isEmpty(employeeResourceWiseAccessSearchDto.getEmployeeIdList())) {
-			whereCondition.and(qEmployeeResourceWiseAccess.employeeId.in(employeeResourceWiseAccessSearchDto.getEmployeeIdList()));
-		}
-		if (Objects.nonNull(employeeResourceWiseAccessSearchDto.getEmployeeId())) {
-			whereCondition.and(qEmployeeResourceWiseAccess.employeeId.eq(employeeResourceWiseAccessSearchDto.getEmployeeId()));
-		}
-
-		if (!StringUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceId())) {
-			whereCondition.and(qEmployeeResourceWiseAccess.resourceId.eq(employeeResourceWiseAccessSearchDto.getResourceId()));
-		}
-
-		if (!CollectionUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceIdList())) {
-			whereCondition.and(qEmployeeResourceWiseAccess.resourceId.in(employeeResourceWiseAccessSearchDto.getResourceIdList()));
-		}
-		if(ObjectUtils.isNotEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey())) {
-			whereCondition.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.eq(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKey()));
-		}
-		if (!CollectionUtils.isEmpty(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList())) {
-			whereCondition.and(qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.in(employeeResourceWiseAccessSearchDto.getResourceWiseAccessEnumKeyList()));
-		}
-		whereCondition.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.STORE));
-		whereCondition.and(qEmployeeResourceWiseAccess.enabled.eq(Boolean.TRUE));
-
-		query.from(qEmployeeResourceWiseAccess)
-				.leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
-				.where( whereCondition );
-		List<EmployeeStoreProjection> employeeRoomProjectionList = query
-				.select(new QEmployeeStoreProjection(
-						qEmployeeResourceWiseAccess.id,
-						qEmployee.id,
-						qEmployee.employeeNcId,
-						qEmployee.emailPersonal,
-						qEmployee.contactNumber,
-						qEmployee.fullName,
-						qEmployee.firstName,
-						qEmployee.lastName,
-						qEmployee.fatherName,
-						qEmployee.motherName,
-						qEmployee.employeeTypeEnumKey,
-						qEmployeeResourceWiseAccess.resourceId,
-						qEmployeeResourceWiseAccess.resourceName,
-						qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
-						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue,
-						qEmployeeResourceWiseAccess.isDefault
-				))
-				.fetch();
-		return new PageImpl<>(employeeRoomProjectionList);
-	}
 }

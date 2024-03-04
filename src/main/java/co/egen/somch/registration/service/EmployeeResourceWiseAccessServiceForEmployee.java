@@ -32,15 +32,12 @@ public class EmployeeResourceWiseAccessServiceForEmployee {
 
   public List<EmployeeWiseEmployeeProjection> employeeListByCurrentEmployee
     (EmployeeListByResourceListSearchDto employeeListByResourceListSearchDto) {
-
     Predicate predicate = EmployeeResourceWiseAccessPredicateService
       .searchEmployeeList(employeeListByResourceListSearchDto);
-
     String currentEmployeeId = currentEmployeeProvider.getCurrentEmployee().getId();
     QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
     QEmployeeResourceWiseAccess qEmployeeResourceWiseAccessSub = new QEmployeeResourceWiseAccess("resourceAccessSub");
     QEmployee qEmployee = QEmployee.employee;
-
     final JPAQuery<QEmployeeResourceWiseAccess> query = new JPAQuery<>(entityManager);
     query.from(qEmployeeResourceWiseAccess)
       .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
@@ -70,12 +67,10 @@ public class EmployeeResourceWiseAccessServiceForEmployee {
       .fetch();
   }
 
-
   public Page<EmployeeWiseEmployeeProjection> employeeListByEmployeeList(EmployeeResourceWiseAccessSearchDto employeeResourceWiseAccessSearchDto) {
     final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
     final QEmployee qEmployee = QEmployee.employee;
     final QEmployee qEmployee2 = QEmployee.employee;
-
     final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
     query.from(qEmployeeResourceWiseAccess)
       .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
@@ -111,7 +106,7 @@ public class EmployeeResourceWiseAccessServiceForEmployee {
         qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue
       ))
       .fetch();
-
     return new PageImpl<>(employeeRoomProjectionList);
   }
+
 }

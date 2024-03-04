@@ -59,46 +59,36 @@ public class EmployeeService {
   private final EmployeeDepartmentValidatorService employeeDepartmentValidatorService;
   private final EmployeeQueryService employeeQueryService;
   private final EmployeeValidatorService employeeValidatorService;
-  private final DghsEmployeeApiService dghsApiService;
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public EmployeeDto saveEmployee(EmployeeWithPasswordDto employeeWithPasswordDto) {
-
     employeeValidatorService.ifFoundByUsernameThrow(employeeWithPasswordDto.getUsername());
     employeeValidatorService.ifFoundByEmployeeNcIdThrow(employeeWithPasswordDto.getEmployeeNcId());
     employeeValidatorService.ifInvalidPasswordThrow(employeeWithPasswordDto);
-
     Employee employee = EmployeeTransform.toEmployee(employeeWithPasswordDto);
     employee.setPassword(employeeWithPasswordDto.getPassword());
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
-
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
       employee.setSpecialityList(lookupDetailService
         .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
     }
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getEducationList())) {
       employee.setEducationList(employeeValidatorService
-          .getEmployeeEducationDtoListAsString(employeeWithPasswordDto.getEducationList()));
+        .getEmployeeEducationDtoListAsString(employeeWithPasswordDto.getEducationList()));
     }
-
     employee.setPassword(passwordEncoder.encode(employee.getPassword()));
-
     employeeRepository.save(employee);
-
-    if(CollectionUtils.isNotEmpty(employeeWithPasswordDto.getDepartmentIdList())) {
+    if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getDepartmentIdList())) {
       employeeDepartmentService.saveAll(employee, employeeWithPasswordDto.getDepartmentIdList());
     }
     return EmployeeTransform.toEmployeeDto(employee);
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public EmployeeDto updateEmployee(String id, EmployeeWithPasswordDto employeeWithPasswordDto) {
-
     Employee employee = employeeQueryService.getEmployeeById(id);
-
     employeeValidatorService.ifDuplicateUsernameFoundThrow(employeeWithPasswordDto, employee);
     employeeValidatorService.ifDuplicateEmployeeNcIdFoundThrow(employeeWithPasswordDto, employee);
-
     if (StringUtils.isNotEmpty(employeeWithPasswordDto.getPassword())
       && StringUtils.isNotEmpty(employeeWithPasswordDto.getConfirmPassword())) {
       // password has to be minimum 1 character upper , minimum 1 character lower and minimum 6 digit
@@ -107,39 +97,30 @@ public class EmployeeService {
     } else {
       employeeWithPasswordDto.setPassword(employee.getPassword());
     }
-
     BeanUtils.copyProperties(employeeWithPasswordDto, employee);
-
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
-
-    if(CollectionUtils.isNotEmpty(employeeWithPasswordDto.getDepartmentIdList())) {
+    if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getDepartmentIdList())) {
       employeeDepartmentRepository.deleteAll(employee.getEmployeeDepartmentList());
       employeeDepartmentRepository.saveAll(employeeDepartmentValidatorService
-          .validateAndReturnEmployeeDepartmentList(employeeWithPasswordDto.getDepartmentIdList(), employee));
+        .validateAndReturnEmployeeDepartmentList(employeeWithPasswordDto.getDepartmentIdList(), employee));
     }
-
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
       employee.setSpecialityList(lookupDetailService
         .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
     }
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getEducationList())) {
       employee.setEducationList(employeeValidatorService
-          .getEmployeeEducationDtoListAsString(employeeWithPasswordDto.getEducationList()));
+        .getEmployeeEducationDtoListAsString(employeeWithPasswordDto.getEducationList()));
     }
-
     employeeRepository.save(employee);
-
     return EmployeeTransform.toEmployeeDto(employee);
   }
 
-  @Transactional
+  @org.springframework.transaction.annotation.Transactional
   public EmployeeDto updateEmployeeProfile(String id, EmployeeWithPasswordDto employeeWithPasswordDto) {
-
     Employee employee = employeeQueryService.getEmployeeById(id);
-
     employeeValidatorService.ifDuplicateUsernameFoundThrow(employeeWithPasswordDto, employee);
     employeeValidatorService.ifDuplicateEmployeeNcIdFoundThrow(employeeWithPasswordDto, employee);
-
     if (StringUtils.isNotEmpty(employeeWithPasswordDto.getPassword())
       && StringUtils.isNotEmpty(employeeWithPasswordDto.getConfirmPassword())) {
       // password has to be minimum 1 character upper , minimum 1 character lower and minimum 6 digit
@@ -148,16 +129,14 @@ public class EmployeeService {
     } else {
       employeeWithPasswordDto.setPassword(employee.getPassword());
     }
-
     BeanUtils.copyProperties(employeeWithPasswordDto, employee);
-
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
-    if(CollectionUtils.isNotEmpty(employeeWithPasswordDto.getDepartmentIdList())) {
+    if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getDepartmentIdList())) {
       employeeDepartmentRepository.deleteAll(employee.getEmployeeDepartmentList());
       employeeDepartmentRepository.saveAll(employeeDepartmentValidatorService
-          .validateAndReturnEmployeeDepartmentList(employeeWithPasswordDto.getDepartmentIdList(), employee));
+        .validateAndReturnEmployeeDepartmentList(employeeWithPasswordDto.getDepartmentIdList(), employee));
     } else {
-      if(CollectionUtils.isNotEmpty(employee.getEmployeeDepartmentList())) {
+      if (CollectionUtils.isNotEmpty(employee.getEmployeeDepartmentList())) {
         employeeDepartmentRepository.deleteAll(employee.getEmployeeDepartmentList());
       }
     }
@@ -166,11 +145,11 @@ public class EmployeeService {
         .getLookupDetailDtoListAsString(employeeWithPasswordDto.getSpecialityList()));
     }
     employeeRepository.save(employee);
-
     BeanUtils.copyProperties(employee, employeeWithPasswordDto);
     return employeeWithPasswordDto;
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void disableEmployee(String id) {
     Employee employee = entityValidationService.validateEmployee(id);
     employee.setEnabled(false);
@@ -187,14 +166,13 @@ public class EmployeeService {
     }
     if (StringUtils.isNotEmpty(employee.getEducationList())) {
       employeeDto.setEducationList(employeeValidatorService
-          .getEmployeeEducationDtoListFromString(employee.getEducationList()));
+        .getEmployeeEducationDtoListFromString(employee.getEducationList()));
     }
     employeeDto.setDepartmentIdList(DepartmentTransformService.toDepartmentIdList(employeeDepartmentRepository.findAllByEmployeeId(employee.getId())));
     return employeeDto;
   }
 
   public Page<EmployeeDto> getAllEmployeePage(EmployeeSearchDto employeeSearchDto) {
-
     Predicate predicate = getEmployeeSearchPredicate(employeeSearchDto);
     Pageable pageable = PageRequest.of(employeeSearchDto.getPage(), employeeSearchDto.getSize());
     final QEmployee qEmployee = QEmployee.employee;
@@ -233,7 +211,6 @@ public class EmployeeService {
     return new PageImpl<>(employeeDtoList);
   }
 
-
   public List<EnumDto> getEmployeeTypeEnumList() {
     return EmployeeTypeEnum.getEnumListWithKeyAndValue().stream()
       .map(le -> new EnumDto()
@@ -243,7 +220,7 @@ public class EmployeeService {
       .collect(Collectors.toList());
   }
 
-
+  @org.springframework.transaction.annotation.Transactional
   public void forgetPassword(ForgetPasswordResetRequest forgetPasswordResetRequest) {
     var employeeEmail = forgetPasswordResetRequest.getEmail();
     var employee = entityValidationService.validateEmployeeByEmail(employeeEmail);
@@ -251,21 +228,17 @@ public class EmployeeService {
     employee.setForgetPasswordCode(passwordCode);
     employee.setForgetPasswordCodeGeneratedTime(LocalDateTime.now());
     employeeRepository.save(employee);
-
     String url = String.format("http://localhost:4220/auth/reset-password?email=%s&code=%s", employeeEmail, passwordCode);
     System.out.println(url);
-
   }
 
+  @org.springframework.transaction.annotation.Transactional
   public void passwordReset(PasswordResetRequest passwordResetRequest) {
-
     var employeeEmail = passwordResetRequest.getEmail();
-
     if (!passwordResetRequest.getNewPassword().equals(passwordResetRequest.getNewPasswordConfirm())) {
       throw new IllegalArgumentException(String
         .format("New password and Re-type password don't match for user [%s]", employeeEmail));
     }
-
     log.info("Password reset for user {}", employeeEmail);
   }
 
@@ -286,7 +259,6 @@ public class EmployeeService {
     }
     return passwordCode;
   }
-
 
 /*    public EmployeeDto getEmployeeDto(Employee employee){
         EmployeeDto employeeDto = new ModelMapper().map(employee, EmployeeDto.class);
@@ -318,6 +290,5 @@ public class EmployeeService {
         return resourceBucketService.getFile(employeeOptional.get().getSignatureFileId(),
                                              ResourceCategoryConstant.EmployeeSignature);
     }*/
-
 
 }

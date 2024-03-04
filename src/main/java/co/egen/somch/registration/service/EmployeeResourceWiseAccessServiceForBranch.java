@@ -24,47 +24,45 @@ import java.util.List;
 @RequiredArgsConstructor
 public class EmployeeResourceWiseAccessServiceForBranch {
 
-	private final CurrentEmployeeProvider currentEmployeeProvider;
-	private final EntityManager entityManager;
-	private final EmployeeResourceWiseAccessRepository employeeResourceWiseAccessRepository;
+  private final CurrentEmployeeProvider currentEmployeeProvider;
+  private final EntityManager entityManager;
+  private final EmployeeResourceWiseAccessRepository employeeResourceWiseAccessRepository;
 
+  public Page<EmployeeBranchProjection> branchListByCurrentEmployee() {
+    String currentEmployeeId = currentEmployeeProvider.getCurrentEmployee().getId();
+    final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
+    final QEmployee qEmployee = QEmployee.employee;
+    final QBranch qBranch = QBranch.branch;
 
-	public Page<EmployeeBranchProjection> branchListByCurrentEmployee(){
-		String currentEmployeeId=  currentEmployeeProvider.getCurrentEmployee().getId();
-		final QEmployeeResourceWiseAccess qEmployeeResourceWiseAccess = QEmployeeResourceWiseAccess.employeeResourceWiseAccess;
-		final QEmployee qEmployee = QEmployee.employee;
-		final QBranch qBranch = QBranch.branch;
+    final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
+    query.from(qEmployeeResourceWiseAccess)
+      .leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
+      .leftJoin(qBranch).on(qEmployeeResourceWiseAccess.resourceId.eq(qBranch.id))
+      .where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
+        .and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.BRANCH))
+      );
+    List<EmployeeBranchProjection> employeeBranchProjectionList = query
+      .select(new QEmployeeBranchProjection(
+        qEmployeeResourceWiseAccess.id,
+        qEmployee.id,
+        qEmployee.employeeNcId,
+        qEmployee.emailPersonal,
+        qEmployee.contactNumber,
+        qEmployee.fullName,
+        qEmployee.firstName,
+        qEmployee.lastName,
+        qEmployee.fatherName,
+        qEmployee.motherName,
+        qBranch.id,
+        qBranch.name,
+        qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
+        qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
+      .fetch();
+    return new PageImpl<>(employeeBranchProjectionList);
+  }
 
-		final JPAQuery<DepartmentRoom> query = new JPAQuery<>(entityManager);
-		query.from(qEmployeeResourceWiseAccess)
-				.leftJoin(qEmployee).on(qEmployeeResourceWiseAccess.employeeId.eq(qEmployee.id))
-				.leftJoin(qBranch).on(qEmployeeResourceWiseAccess.resourceId.eq(qBranch.id))
-				.where(qEmployeeResourceWiseAccess.employeeId.eq(currentEmployeeId)
-						.and(qEmployeeResourceWiseAccess.resourceEnumKey.eq(ResourceEnum.BRANCH))
-				);
-		List<EmployeeBranchProjection> employeeBranchProjectionList = query
-				.select(new QEmployeeBranchProjection(
-						qEmployeeResourceWiseAccess.id,
-						qEmployee.id,
-						qEmployee.employeeNcId,
-						qEmployee.emailPersonal,
-						qEmployee.contactNumber,
-						qEmployee.fullName,
-						qEmployee.firstName,
-						qEmployee.lastName,
-						qEmployee.fatherName,
-						qEmployee.motherName,
-						qBranch.id,
-						qBranch.name,
-						qEmployeeResourceWiseAccess.resourceWiseAccessEnumKey.stringValue(),
-						qEmployeeResourceWiseAccess.resourceWiseAccessEnumValue))
-				.fetch();
-		return new PageImpl<>(employeeBranchProjectionList);
-	}
-
-	public Page<EmployeeBranchProjection> employeeListByBranchList(List<String> branchList) {
-		return new PageImpl<>(null);
-	}
-
+  public Page<EmployeeBranchProjection> employeeListByBranchList(List<String> branchList) {
+    return new PageImpl<>(null);
+  }
 
 }
