@@ -58,6 +58,12 @@ public class Employee extends Auditable {
   @Column(name = "designation")
   private String designation;
 
+  @Column(name = "dghs_designation_id")
+  private Integer dghsDesignationId;
+
+  @Column(name = "dghs_designation_name")
+  private String dghsDesignationName;
+
   @Column(name = "salutation")
   private String salutation;
   
