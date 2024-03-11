@@ -195,6 +195,7 @@ call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery-policy-setup/s
 call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery-policy-setup/search-item-policy-not-setup', 'post', '/api/v1/pharmacy/medicine-delivery-policy-setup/search-item-policy-not-setup', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery/calculate', 'post', '/api/v1/pharmacy/medicine-delivery/calculate', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery/create', 'post', '/api/v1/pharmacy/medicine-delivery/create', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/medicine-delivery-policy-setup/patient-type-wise-update-all-policy-days', 'put', '/api/v1/pharmacy/medicine-delivery-policy-setup/patient-type-wise-update-all-policy-days', 'Pharmacy');
 
 call insert_reg_api_info('post_/api/v1/pharmacy/inventory-lookup-detail', 'post', '/api/v1/pharmacy/inventory-lookup-detail', 'Pharmacy');
 call insert_reg_api_info('get_/api/v1/pharmacy/inventory-lookup-detail', 'get', '/api/v1/pharmacy/inventory-lookup-detail', 'Pharmacy');
