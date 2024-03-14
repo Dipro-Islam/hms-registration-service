@@ -69,10 +69,10 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
       System.out.println(dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS));
     }
     if (Objects.isNull(dghsAccessToken) || (Objects.nonNull(dghsAccessTokenAt)
-      && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 100)) {
+      && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 5*60)) {
       HttpHeaders headers2 = new HttpHeaders();
-      headers2.add("client-id", "187073");
-      headers2.add("X-Auth-Token", "447f4fafeabe538f914d82f21b4c4a6c685e99504c7ba6f897c1f0411383d9fe");
+      headers2.add("client-id", "191371");
+      headers2.add("X-Auth-Token", "ciloPuSHCxiHWwP7GxV5KZvY5WC8l0gbZYmPl9zYOKLvfG81rtyidSWoKQgdKyZa");
 
       NidCredentialDto patientNidVerifyDto2 = new NidCredentialDto();
       patientNidVerifyDto2.setEmail("magosmanimedhos@gmail.com");
@@ -80,7 +80,7 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
       HttpEntity<NidCredentialDto> entity2 = new HttpEntity<>(patientNidVerifyDto2, headers2);
 
       ResponseEntity<NidCredentialDto> response2 = restTemplate
-        .exchange("https://hris-training.mohfw.gov.bd/api/1.0/sso/signin", HttpMethod.POST, entity2, NidCredentialDto.class);
+        .exchange("https://dev.hris.survport.com/api/1.0/sso/signin", HttpMethod.POST, entity2, NidCredentialDto.class);
 
       System.out.println(response2.getStatusCode());
       System.out.println(response2.getBody().getAccess_token());
