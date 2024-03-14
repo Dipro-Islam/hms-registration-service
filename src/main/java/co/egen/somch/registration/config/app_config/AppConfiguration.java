@@ -18,4 +18,12 @@ public class AppConfiguration {
   private String iosAppLocation;
   private int mobileAppLatestVersionNumber;
 
+  private String dghsNidClientId;
+  private String dghsNidXAuthToken;
+  private String dghsNidEmail;
+  private String dghsNidPassword;
+  private String dghsNidAuthLink;
+  private String dghsNidPerformer;
+  private String dghsNidPatientDataLink;
+
 }

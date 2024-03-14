@@ -25,8 +25,15 @@ app:
   android_app_location: 'https://play.google.com/store/apps/details?id=com.quran.labs.androidquran&hl=en&gl=US'
   ios_app_location: 'https://apps.apple.com/us/app/alquran/id314099174'
   mobile_app_latest_version_number: 3
-
+  dghs_nid_client_id: '191371'
+  dghs_nid_x-auth-token: 'ciloPuSHCxiHWwP7GxV5KZvY5WC8l0gbZYmPl9zYOKLvfG81rtyidSWoKQgdKyZa'
+  dghs_nid_email: 'magosmanimedhos@gmail.com'
+  dghs_nid_password: '0$Ma!n^@231'
+  dghs_nid_auth_link: 'https://dev.hris.survport.com/api/1.0/sso/signin'
+  dghs_nid_performer: '0f3ea8ea-a38a-433f-8cdc-c4d77efa04a8'
+  dghs_nid_patient_data_link: 'https://proxy.mcishr.dghs.gov.bd/verify-and-get-data'
 
 dghs:
   api:
     hrm: https://hrm.dghs.gov.bd/api
+

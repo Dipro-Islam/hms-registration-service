@@ -4,6 +4,7 @@ import co.egen.somch.common.exception.BadRequestHandler;
 import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.config.app_config.AppConfiguration;
 import co.egen.somch.registration.external_api.nid_verify.*;
 import co.egen.somch.registration.service.validator.PatientRegInfoValidatorService;
 import lombok.RequiredArgsConstructor;
@@ -35,6 +36,7 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
   private final PatientRegInfoValidatorService patientRegInfoValidatorService;
   public String dghsAccessToken;
   public LocalDateTime dghsAccessTokenAt;
+  private final AppConfiguration appConfiguration;
 
   @PostMapping()
   public ResponseEntity<ApiResponse<NidResponseForEmployeeAndPatient>> patientRegInfoForNidVerify(
@@ -69,18 +71,18 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
       System.out.println(dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS));
     }
     if (Objects.isNull(dghsAccessToken) || (Objects.nonNull(dghsAccessTokenAt)
-      && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 5*60)) {
+      && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 5 * 60)) {
       HttpHeaders headers2 = new HttpHeaders();
-      headers2.add("client-id", "191371");
-      headers2.add("X-Auth-Token", "ciloPuSHCxiHWwP7GxV5KZvY5WC8l0gbZYmPl9zYOKLvfG81rtyidSWoKQgdKyZa");
+      headers2.add("client-id", appConfiguration.getDghsNidClientId());
+      headers2.add("X-Auth-Token", appConfiguration.getDghsNidXAuthToken());
 
       NidCredentialDto patientNidVerifyDto2 = new NidCredentialDto();
-      patientNidVerifyDto2.setEmail("magosmanimedhos@gmail.com");
-      patientNidVerifyDto2.setPassword("0$Ma!n^@231");
+      patientNidVerifyDto2.setEmail(appConfiguration.getDghsNidEmail());
+      patientNidVerifyDto2.setPassword(appConfiguration.getDghsNidPassword());
       HttpEntity<NidCredentialDto> entity2 = new HttpEntity<>(patientNidVerifyDto2, headers2);
 
       ResponseEntity<NidCredentialDto> response2 = restTemplate
-        .exchange("https://dev.hris.survport.com/api/1.0/sso/signin", HttpMethod.POST, entity2, NidCredentialDto.class);
+        .exchange(appConfiguration.getDghsNidAuthLink(), HttpMethod.POST, entity2, NidCredentialDto.class);
 
       System.out.println(response2.getStatusCode());
       System.out.println(response2.getBody().getAccess_token());
@@ -92,12 +94,12 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
 
     HttpHeaders headers3 = new HttpHeaders();
     headers3.add("Content-Type", "application/json");
-    headers3.add("email", "magosmanimedhos@gmail.com");
+    headers3.add("email", appConfiguration.getDghsNidEmail());
     headers3.add("X-Auth-Token", this.dghsAccessToken);
-    headers3.add("client-id", "187073");
+    headers3.add("client-id", appConfiguration.getDghsNidClientId());
 
     NidRequest nidRequest = new NidRequest();
-    nidRequest.setPerformer("0f3ea8ea-a38a-433f-8cdc-c4d77efa04a8");
+    nidRequest.setPerformer(appConfiguration.getDghsNidPerformer());
     nidRequest.setNidOrBrn(nidOrBrnInfoRequest.getNidOrBrn());
     nidRequest.setType(nidOrBrnInfoRequest.getType());
     nidRequest.setName("name");
@@ -106,7 +108,7 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
 
     try {
       ResponseEntity<NidResponse> response3 = restTemplate
-        .exchange("https://proxy.mcishr.dghs.gov.bd/verify-and-get-data", HttpMethod.POST, entity3, NidResponse.class);
+        .exchange(appConfiguration.getDghsNidPatientDataLink(), HttpMethod.POST, entity3, NidResponse.class);
       System.out.println(response3.getStatusCode());
       System.out.println(response3.getBody().getCitizenData().getFullName_English());
       if (response3.getStatusCodeValue() == 200) {
