@@ -19,7 +19,7 @@ public class DghsEmployee {
   private Integer id;
   private String code;
   private Integer active;
-  private LocalDateTime birthDate;
+  private LocalDate birthDate;
   @JsonProperty("profile_pic_path")
   private String profilePicPath;
   private String gender;

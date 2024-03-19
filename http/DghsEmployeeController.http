@@ -1,11 +1,17 @@
 
 
 ### DghsEmployeeController::getDghsEmployeeById
-GET http://localhost:9014/api/v1/registration/dghs-employee/id?id=122160
+GET http://localhost:9014/api/v1/registration/dghs-employee/id?id=25236
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 ### DghsEmployeeController::search
-GET http://localhost:9014/api/v1/registration/dghs-employee/search?limit=100&offset=300&facility_code=10002194
+GET http://localhost:9014/api/v1/registration/dghs-employee/search?limit=10&offset=0&facility_code=10002194
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
+### DghsEmployeeController::updateAll
+POST http://localhost:9014/api/v1/registration/dghs-employee/update-all
 Content-Type: application/json
 Authorization: Bearer {{access_token}}

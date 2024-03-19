@@ -35,13 +35,14 @@ public class EmployeeTransform {
 
   public static Employee toEmployee(DghsEmployee dghsEmployee) {
     var employee = new Employee();
+    employee.setEmployeeNcId(dghsEmployee.getCode());
     employee.setFullName(dghsEmployee.getName());
     employee.setDghsUrl(dghsEmployee.getUrl());
     employee.setDghsId(dghsEmployee.getId());
     employee.setDghsCode(dghsEmployee.getCode());
     employee.setDghsCode(dghsEmployee.getCode());
     employee.setDghsActive(dghsEmployee.getActive());
-    employee.setDob(dghsEmployee.getBirthDate().toLocalDate());
+    employee.setDob(dghsEmployee.getBirthDate());
     employee.setGenderName(dghsEmployee.getGender());
     Optional.ofNullable(dghsEmployee.getOrganization()).ifPresent(organization -> {
       employee.setOrganizationReference(organization.getReference());
