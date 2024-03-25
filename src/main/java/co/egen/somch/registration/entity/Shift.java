@@ -6,6 +6,7 @@ import org.hibernate.annotations.GenericGenerator;
 
 import javax.persistence.*;
 import java.time.LocalTime;
+import java.util.List;
 
 @Entity
 @Table(name = "reg_shift")
@@ -32,4 +33,7 @@ public class Shift extends Auditable {
 
   @Column(name = "to_time")
   private LocalTime toTime;
+
+  @OneToMany(mappedBy = "shift", fetch = FetchType.LAZY)
+  private List<EmployeeRoaster> employeeRoasterList;
 }

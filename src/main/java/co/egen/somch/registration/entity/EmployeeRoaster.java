@@ -35,11 +35,12 @@ public class EmployeeRoaster extends Auditable {
   @Column(name = "employee_id", insertable = false, updatable = false)
   private String employeeId;
 
-  @Column(name = "shift_id")
-  private String shiftId;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "shift_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reg_employee_roaster_shift_id"))
+  private Shift shift;
 
-  @Column(name = "shift_name")
-  private String shiftName;
+  @Column(name = "shift_id", insertable = false, updatable = false)
+  private String shiftId;
 
   @Column(name = "from_date")
   private LocalDate fromDate;
