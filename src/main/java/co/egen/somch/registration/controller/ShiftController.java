@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 @RequiredArgsConstructor
 public class ShiftController {
-  private ShiftService shiftService;
+  private final ShiftService shiftService;
   private final ApiResponseEntityFactory responseFactory;
 
   @PostMapping()

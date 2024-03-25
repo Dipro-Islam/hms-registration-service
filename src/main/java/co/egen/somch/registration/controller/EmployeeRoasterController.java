@@ -21,7 +21,7 @@ import java.util.List;
 @Slf4j
 @RequiredArgsConstructor
 public class EmployeeRoasterController {
-  private EmployeeRoasterService employeeRoasterService;
+  private final EmployeeRoasterService employeeRoasterService;
   private final ApiResponseEntityFactory responseFactory;
 
   @PostMapping()
