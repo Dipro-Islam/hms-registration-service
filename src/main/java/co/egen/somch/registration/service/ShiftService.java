@@ -40,6 +40,9 @@ public class ShiftService {
     if (Objects.isNull(shiftDto.getShiftName())) {
       throw new UserInformException("shift name cannot be null");
     }
+    if (Objects.isNull(shiftDto.getShortName())) {
+      throw new UserInformException("short name cannot be null");
+    }
     if (Objects.isNull(shiftDto.getFromTime())) {
       throw new UserInformException("shift from time cannot be null");
     }
