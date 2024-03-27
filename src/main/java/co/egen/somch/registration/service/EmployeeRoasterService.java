@@ -1,6 +1,9 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.dto.registration_service.DepartmentDto;
+import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.EmployeeRoasterDto;
+import co.egen.somch.common.dto.registration_service.ShiftDto;
 import co.egen.somch.registration.controller.request_dto.EmployeeRoasterSearchDto;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.EmployeeRoasterRepository;
@@ -19,6 +22,7 @@ import javax.persistence.EntityManager;
 import java.util.List;
 
 import static co.egen.somch.common.utill.TransformUtil.copyList;
+import static co.egen.somch.common.utill.TransformUtil.copyProp;
 
 @Service
 @RequiredArgsConstructor
@@ -44,14 +48,28 @@ public class EmployeeRoasterService {
     Predicate predicate = EmployeeRoasterPredicateService.employeeRoasterPredicateSearch(searchDto);
     Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
 
+    final QDepartment qDepartment = QDepartment.department;
+    final QEmployee qEmployee = QEmployee.employee;
+    final QShift qShift = QShift.shift;
     final QEmployeeRoaster qEmployeeRoaster = QEmployeeRoaster.employeeRoaster;
     final JPAQuery<EmployeeRoaster> query = new JPAQuery<>(entityManager);
     List<EmployeeRoaster> employeeRoasterList = query.from(qEmployeeRoaster)
+            .innerJoin(qEmployeeRoaster.department, qDepartment).fetchJoin()
+            .innerJoin(qEmployeeRoaster.employee, qEmployee).fetchJoin()
+            .innerJoin(qEmployeeRoaster.shift, qShift).fetchJoin()
             .where(predicate)
             .limit(pageable.getPageSize())
             .offset(pageable.getOffset()).fetch();
 
     List<EmployeeRoasterDto> employeeRoasterDtoList = copyList(employeeRoasterList, EmployeeRoasterDto.class);
+    employeeRoasterDtoList.stream().forEach(employeeRoasterDto -> {
+      EmployeeRoaster roaster = employeeRoasterList.stream()
+              .filter(employeeRoaster -> employeeRoaster.getEmployeeId().equals(employeeRoasterDto.getEmployeeId()))
+              .findFirst().orElseThrow(()-> new RuntimeException("Invalid data"));
+      employeeRoasterDto.setDepartment(copyProp(roaster.getDepartment(), DepartmentDto.class));
+      employeeRoasterDto.setEmployee(copyProp(roaster.getEmployee(), EmployeeDto.class));
+      employeeRoasterDto.setShift(copyProp(roaster.getShift(), ShiftDto.class));
+    });
     return new PageImpl<>(employeeRoasterDtoList, pageable, query.fetchCount());
   }
 }
