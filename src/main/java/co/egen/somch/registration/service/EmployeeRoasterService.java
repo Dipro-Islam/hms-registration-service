@@ -2,8 +2,7 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.EmployeeRoasterDto;
 import co.egen.somch.registration.controller.request_dto.EmployeeRoasterSearchDto;
-import co.egen.somch.registration.entity.EmployeeRoaster;
-import co.egen.somch.registration.entity.QEmployeeRoaster;
+import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.EmployeeRoasterRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.EmployeeRoasterPredicateService;
@@ -31,6 +30,11 @@ public class EmployeeRoasterService {
   @org.springframework.transaction.annotation.Transactional
   public Boolean save(List<EmployeeRoasterDto> employeeRoasterDtoList) {
     List<EmployeeRoaster> employeeRoasterList = copyList(employeeRoasterDtoList, EmployeeRoaster.class);
+    employeeRoasterList.stream().forEach(employeeRoaster -> {
+      employeeRoaster.setDepartment(Department.builder().id(employeeRoaster.getDepartmentId()).build());
+      employeeRoaster.setEmployee(Employee.builder().id(employeeRoaster.getEmployeeId()).build());
+      employeeRoaster.setShift(Shift.builder().id(employeeRoaster.getShiftId()).build());
+    });
     employeeRoasterRepository.saveAll(employeeRoasterList);
     return true;
   }
