@@ -6,6 +6,7 @@ import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
 import org.apache.commons.lang3.StringUtils;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.Objects;
@@ -45,10 +46,12 @@ public class EmployeeRoasterPredicateService {
       builder.and(employeeRoaster.workingAreaId.eq(searchDto.getWorkingAreaId()));
     }
 
-    if (Objects.nonNull(searchDto.getFromDate()) && Objects.nonNull(searchDto.getToDate())) {
-      LocalDateTime startOfDay = LocalDateTime.of(searchDto.getFromDate(), LocalTime.MIN);
-      LocalDateTime endOfDay = LocalDateTime.of(searchDto.getToDate(), LocalTime.MAX);
-      builder.and(employeeRoaster.createdDate.between(startOfDay, endOfDay));
+    if (Objects.nonNull(searchDto.getFromDate())) {
+      builder.and(employeeRoaster.fromDate.after(searchDto.getFromDate().minusDays(1)));
+    }
+
+    if (Objects.nonNull(searchDto.getToDate())) {
+      builder.and(employeeRoaster.toDate.before(searchDto.getToDate().plusDays(1)));
     }
 
     if (Objects.nonNull(searchDto.getEnabled())) {
