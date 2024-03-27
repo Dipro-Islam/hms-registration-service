@@ -49,6 +49,9 @@ public class ShiftService {
     if (Objects.isNull(shiftDto.getToTime())) {
       throw new UserInformException("shift to time cannot be null");
     }
+    if (Objects.isNull(shiftDto.getEnabled())) {
+      throw new UserInformException("enable shift info");
+    }
     Shift shift = copyProp(shiftDto, Shift.class);
     return copyProp(shiftRepository.save(shift), ShiftDto.class);
   }

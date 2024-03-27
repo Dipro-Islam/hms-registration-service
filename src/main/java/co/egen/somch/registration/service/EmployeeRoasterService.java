@@ -55,6 +55,9 @@ public class EmployeeRoasterService {
       if (Objects.isNull(employeeRoasterDto.getToDate())) {
         throw new UserInformException("to date cannot be null");
       }
+      if (Objects.isNull(employeeRoasterDto.getEnabled())) {
+        throw new UserInformException("enable employee roaster info");
+      }
     });
 
     List<EmployeeRoaster> employeeRoasterList = copyList(employeeRoasterDtoList, EmployeeRoaster.class);
@@ -62,6 +65,7 @@ public class EmployeeRoasterService {
       employeeRoaster.setDepartment(Department.builder().id(employeeRoaster.getDepartmentId()).build());
       employeeRoaster.setEmployee(Employee.builder().id(employeeRoaster.getEmployeeId()).build());
       employeeRoaster.setShift(Shift.builder().id(employeeRoaster.getShiftId()).build());
+      employeeRoaster.setEnabled(true);
     });
     employeeRoasterRepository.saveAll(employeeRoasterList);
     return true;
