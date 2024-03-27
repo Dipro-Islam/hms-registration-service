@@ -1,6 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.ShiftDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.controller.request_dto.ShiftSearchDto;
 import co.egen.somch.registration.entity.QShift;
 import co.egen.somch.registration.entity.Shift;
@@ -18,6 +19,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 
 import static co.egen.somch.common.utill.TransformUtil.copyList;
 import static co.egen.somch.common.utill.TransformUtil.copyProp;
@@ -32,6 +34,18 @@ public class ShiftService {
 
   @org.springframework.transaction.annotation.Transactional
   public ShiftDto save(ShiftDto shiftDto) {
+    if (Objects.isNull(shiftDto)) {
+      throw new UserInformException("shift info cannot be null");
+    }
+    if (Objects.isNull(shiftDto.getShiftName())) {
+      throw new UserInformException("shift name cannot be null");
+    }
+    if (Objects.isNull(shiftDto.getFromTime())) {
+      throw new UserInformException("shift from time cannot be null");
+    }
+    if (Objects.isNull(shiftDto.getToTime())) {
+      throw new UserInformException("shift to time cannot be null");
+    }
     Shift shift = copyProp(shiftDto, Shift.class);
     return copyProp(shiftRepository.save(shift), ShiftDto.class);
   }

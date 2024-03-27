@@ -4,6 +4,7 @@ import co.egen.somch.common.dto.registration_service.DepartmentDto;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.dto.registration_service.EmployeeRoasterDto;
 import co.egen.somch.common.dto.registration_service.ShiftDto;
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.controller.request_dto.EmployeeRoasterSearchDto;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.EmployeeRoasterRepository;
@@ -12,6 +13,7 @@ import co.egen.somch.registration.service.predicate.EmployeeRoasterPredicateServ
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.collections.CollectionUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -20,6 +22,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.util.List;
+import java.util.Objects;
 
 import static co.egen.somch.common.utill.TransformUtil.copyList;
 import static co.egen.somch.common.utill.TransformUtil.copyProp;
@@ -33,6 +36,24 @@ public class EmployeeRoasterService {
 
   @org.springframework.transaction.annotation.Transactional
   public Boolean save(List<EmployeeRoasterDto> employeeRoasterDtoList) {
+    if (CollectionUtils.isEmpty(employeeRoasterDtoList)) {
+      throw new UserInformException("employee roaster info cannot be null");
+    }
+    employeeRoasterDtoList.stream().forEach(employeeRoasterDto -> {
+      if (Objects.isNull(employeeRoasterDto.getEmployeeId())) {
+        throw new UserInformException("employee info cannot be null");
+      }
+      if (Objects.isNull(employeeRoasterDto.getShiftId())) {
+        throw new UserInformException("shift info cannot be null");
+      }
+      if (Objects.isNull(employeeRoasterDto.getFromDate())) {
+        throw new UserInformException("from date cannot be null");
+      }
+      if (Objects.isNull(employeeRoasterDto.getToDate())) {
+        throw new UserInformException("to date cannot be null");
+      }
+    });
+
     List<EmployeeRoaster> employeeRoasterList = copyList(employeeRoasterDtoList, EmployeeRoaster.class);
     employeeRoasterList.stream().forEach(employeeRoaster -> {
       employeeRoaster.setDepartment(Department.builder().id(employeeRoaster.getDepartmentId()).build());
@@ -65,7 +86,7 @@ public class EmployeeRoasterService {
     employeeRoasterDtoList.stream().forEach(employeeRoasterDto -> {
       EmployeeRoaster roaster = employeeRoasterList.stream()
               .filter(employeeRoaster -> employeeRoaster.getEmployeeId().equals(employeeRoasterDto.getEmployeeId()))
-              .findFirst().orElseThrow(()-> new RuntimeException("Invalid data"));
+              .findFirst().orElseThrow(()-> new UserInformException("Invalid data"));
       employeeRoasterDto.setDepartment(copyProp(roaster.getDepartment(), DepartmentDto.class));
       employeeRoasterDto.setEmployee(copyProp(roaster.getEmployee(), EmployeeDto.class));
       employeeRoasterDto.setShift(copyProp(roaster.getShift(), ShiftDto.class));
