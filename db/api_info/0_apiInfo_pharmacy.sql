@@ -261,3 +261,8 @@ call insert_reg_api_info('post_/api/v1/pharmacy/purchase-order/search', 'post', 
 call insert_reg_api_info('get_/api/v1/pharmacy/purchase-order/search-by-purchase-order-no', 'get', '/api/v1/pharmacy/purchase-order/search-by-purchase-order-no', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/purchase-order/get-purchase-order-by-id', 'post', '/api/v1/pharmacy/purchase-order/get-purchase-order-by-id', 'Pharmacy');
 call insert_reg_api_info('get_/api/v1/pharmacy/purchase-order/purchase-order-receive-detail', 'get', '/api/v1/pharmacy/purchase-order/purchase-order-receive-detail', 'Pharmacy');
+
+call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery-dashboard/department-wise-delivery', 'post', '/api/v1/pharmacy/medicine-delivery-dashboard/department-wise-delivery', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery-dashboard/category-wise-delivery', 'post', '/api/v1/pharmacy/medicine-delivery-dashboard/category-wise-delivery', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/store-dashboard/store-wise-current-stock', 'post', '/api/v1/pharmacy/store-dashboard/store-wise-current-stock', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/store-dashboard/category-wise-current-stock', 'post', '/api/v1/pharmacy/store-dashboard/category-wise-current-stock', 'Pharmacy');
