@@ -43,6 +43,9 @@ public class EmployeeRoasterService {
       if (Objects.isNull(employeeRoasterDto.getEmployeeId())) {
         throw new UserInformException("employee info cannot be null");
       }
+      if (Objects.isNull(employeeRoasterDto.getDepartmentId())) {
+        throw new UserInformException("department info cannot be null");
+      }
       if (Objects.isNull(employeeRoasterDto.getShiftId())) {
         throw new UserInformException("shift info cannot be null");
       }
