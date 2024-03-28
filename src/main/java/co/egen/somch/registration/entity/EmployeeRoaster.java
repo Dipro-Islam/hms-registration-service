@@ -38,6 +38,9 @@ public class EmployeeRoaster extends Auditable {
   @Column(name = "employee_id", insertable = false, updatable = false)
   private String employeeId;
 
+  @Column(name = "employee_nc_id")
+  private String employeeNcId;
+
   @Column(name = "employee_name")
   private String employeeName;
 
