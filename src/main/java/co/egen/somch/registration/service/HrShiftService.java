@@ -7,7 +7,7 @@ import co.egen.somch.registration.entity.HrShift;
 import co.egen.somch.registration.entity.QHrShift;
 import co.egen.somch.registration.repository.ShiftRepository;
 import co.egen.somch.registration.service.common.EntityValidationService;
-import co.egen.somch.registration.service.predicate.ShiftPredicateService;
+import co.egen.somch.registration.service.predicate.HrShiftPredicateService;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
@@ -28,7 +28,7 @@ import static co.egen.somch.common.utill.TransformUtil.copyProp;
 
 @Service
 @RequiredArgsConstructor
-public class ShiftService {
+public class HrShiftService {
 
   private final EntityManager entityManager;
   private final ShiftRepository shiftRepository;
@@ -55,6 +55,7 @@ public class ShiftService {
       throw new UserInformException("enable shift info");
     }
 
+    hrShiftDto.setName(hrShiftDto.getName().trim());
     HrShiftSearchDto searchDto = HrShiftSearchDto.builder().build();
     searchDto.page = 0;
     searchDto.size = 10;
@@ -71,7 +72,7 @@ public class ShiftService {
 
   @org.springframework.transaction.annotation.Transactional
   public Page<HrShiftDto> search(HrShiftSearchDto searchDto) {
-    Predicate predicate = ShiftPredicateService.shiftPredicateSearch(searchDto);
+    Predicate predicate = HrShiftPredicateService.shiftPredicateSearch(searchDto);
     Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
 
     final QHrShift qHrShift = QHrShift.hrShift;
@@ -87,7 +88,7 @@ public class ShiftService {
 
   @org.springframework.transaction.annotation.Transactional
   public List<HrShift> retrieveShiftData(HrShiftSearchDto searchDto) {
-    Predicate predicate = ShiftPredicateService.shiftPredicateSearch(searchDto);
+    Predicate predicate = HrShiftPredicateService.shiftPredicateSearch(searchDto);
     Pageable pageable = PageRequest.of(searchDto.getPage(), searchDto.getSize());
 
     final QHrShift qHrShift = QHrShift.hrShift;
