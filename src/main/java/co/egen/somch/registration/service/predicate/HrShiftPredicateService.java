@@ -8,7 +8,7 @@ import org.apache.commons.lang3.StringUtils;
 
 import java.util.Objects;
 
-public class ShiftPredicateService {
+public class HrShiftPredicateService {
 
   private final static QHrShift qHrShift = QHrShift.hrShift;
 

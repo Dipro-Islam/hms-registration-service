@@ -60,11 +60,8 @@ public class EmployeeRoaster extends Auditable {
   @Column(name = "hr_shift_short_name")
   private String hrShiftShortName;
 
-  @Column(name = "from_date")
-  private LocalDate fromDate;
-
-  @Column(name = "to_date")
-  private LocalDate toDate;
+  @Column(name = "roaster_date")
+  private LocalDate roasterDate;
 
   @Column(name = "working_area_id")
   private String workingAreaId; // LookupDetail

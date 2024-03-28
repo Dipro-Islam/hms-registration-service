@@ -18,6 +18,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.time.Duration;
+import java.time.Period;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -56,7 +59,9 @@ public class EmployeeRoasterService {
       }
     });
 
-    List<EmployeeRoaster> employeeRoasterList = copyList(employeeRoasterDtoList, EmployeeRoaster.class);
+    List<EmployeeRoasterDto> prepareEmployeeRoasterDtoList = prepareEmployeeRoasterDtoList(employeeRoasterDtoList);
+
+    List<EmployeeRoaster> employeeRoasterList = copyList(prepareEmployeeRoasterDtoList, EmployeeRoaster.class);
     employeeRoasterList.stream().forEach(employeeRoaster -> {
       employeeRoaster.setDepartment(Department.builder().id(employeeRoaster.getDepartmentId()).build());
       employeeRoaster.setEmployee(Employee.builder().id(employeeRoaster.getEmployeeId()).build());
@@ -65,6 +70,34 @@ public class EmployeeRoasterService {
     });
     employeeRoasterRepository.saveAll(employeeRoasterList);
     return true;
+  }
+
+  @org.springframework.transaction.annotation.Transactional
+  public List<EmployeeRoasterDto> prepareEmployeeRoasterDtoList(List<EmployeeRoasterDto> employeeRoasterDtoList) {
+    List<EmployeeRoasterDto> resultantList = new ArrayList<>();
+    employeeRoasterDtoList.stream().forEach(employeeRoasterDto -> {
+      int daysBetween = Period.between(employeeRoasterDto.getFromDate(), employeeRoasterDto.getToDate()).getDays();
+      for (int i = 0; i < daysBetween + 1; i++) {
+        EmployeeRoasterDto roasterDto = EmployeeRoasterDto.builder()
+                .departmentId(employeeRoasterDto.getDepartmentId())
+                .departmentName(employeeRoasterDto.getDepartmentName())
+                .employeeId(employeeRoasterDto.getEmployeeId())
+                .employeeNcId(employeeRoasterDto.getEmployeeNcId())
+                .employeeName(employeeRoasterDto.getEmployeeName())
+                .designation(employeeRoasterDto.getDesignation())
+                .hrShiftId(employeeRoasterDto.getHrShiftId())
+                .hrShiftName(employeeRoasterDto.getHrShiftName())
+                .hrShiftShortName(employeeRoasterDto.getHrShiftShortName())
+                .workingAreaId(employeeRoasterDto.getWorkingAreaId())
+                .workingAreaName(employeeRoasterDto.getWorkingAreaName())
+                .descriptionOfTaskId(employeeRoasterDto.getDescriptionOfTaskId())
+                .descriptionOfTaskName(employeeRoasterDto.getDescriptionOfTaskName())
+                .roasterDate(employeeRoasterDto.getFromDate().plusDays(i))
+                .build();
+        resultantList.add(roasterDto);
+      }
+    });
+    return resultantList;
   }
 
   @org.springframework.transaction.annotation.Transactional

@@ -46,12 +46,8 @@ public class EmployeeRoasterPredicateService {
       builder.and(employeeRoaster.workingAreaId.eq(searchDto.getWorkingAreaId()));
     }
 
-    if (Objects.nonNull(searchDto.getFromDate())) {
-      builder.and(employeeRoaster.fromDate.after(searchDto.getFromDate().minusDays(1)));
-    }
-
-    if (Objects.nonNull(searchDto.getToDate())) {
-      builder.and(employeeRoaster.toDate.before(searchDto.getToDate().plusDays(1)));
+    if (Objects.nonNull(searchDto.getFromDate()) && Objects.nonNull(searchDto.getToDate())) {
+      builder.and(employeeRoaster.roasterDate.between(searchDto.getFromDate(), searchDto.getToDate()));
     }
 
     if (Objects.nonNull(searchDto.getEnabled())) {
