@@ -20,7 +20,7 @@ public class EmployeeRoasterPredicateService {
     String searchTerm = searchDto.getSearchTerm();
     if (!StringUtils.isBlank(searchTerm)) {
       BooleanBuilder orBuilder = new BooleanBuilder();
-      orBuilder.or(employeeRoaster.shift.shortName.containsIgnoreCase(searchTerm));
+      orBuilder.or(employeeRoaster.hrShift.shortName.containsIgnoreCase(searchTerm));
       orBuilder.or(employeeRoaster.employee.fullName.containsIgnoreCase(searchTerm));
       orBuilder.or(employeeRoaster.department.name.containsIgnoreCase(searchTerm));
       builder.and(orBuilder);
@@ -39,7 +39,7 @@ public class EmployeeRoasterPredicateService {
     }
 
     if (!StringUtils.isBlank(searchDto.getShiftId())) {
-      builder.and(employeeRoaster.shiftId.eq(searchDto.getShiftId()));
+      builder.and(employeeRoaster.hrShiftId.eq(searchDto.getShiftId()));
     }
 
     if (!StringUtils.isBlank(searchDto.getWorkingAreaId())) {

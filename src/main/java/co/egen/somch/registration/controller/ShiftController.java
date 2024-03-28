@@ -1,9 +1,9 @@
 package co.egen.somch.registration.controller;
 
-import co.egen.somch.common.dto.registration_service.ShiftDto;
+import co.egen.somch.common.dto.registration_service.HrShiftDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
-import co.egen.somch.registration.controller.request_dto.ShiftSearchDto;
+import co.egen.somch.registration.controller.request_dto.HrShiftSearchDto;
 import co.egen.somch.registration.service.ShiftService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,13 +23,13 @@ public class ShiftController {
   private final ApiResponseEntityFactory responseFactory;
 
   @PostMapping()
-  public ResponseEntity<ApiResponse<ShiftDto>> save(@RequestBody ShiftDto shiftDto) {
+  public ResponseEntity<ApiResponse<HrShiftDto>> save(@RequestBody HrShiftDto hrShiftDto) {
     return responseFactory.saveResponse(
-            "Shift save successfully", shiftService.save(shiftDto));
+            "Shift save successfully", shiftService.save(hrShiftDto));
   }
 
   @PostMapping("/search")
-  public ResponseEntity<ApiResponse<Page<ShiftDto>>> search(@RequestBody ShiftSearchDto searchDto) {
+  public ResponseEntity<ApiResponse<Page<HrShiftDto>>> search(@RequestBody HrShiftSearchDto searchDto) {
     return responseFactory.getResponse(shiftService.search(searchDto));
   }
 }

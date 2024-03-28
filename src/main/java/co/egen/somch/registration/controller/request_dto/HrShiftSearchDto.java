@@ -11,10 +11,10 @@ import lombok.experimental.Accessors;
 @AllArgsConstructor
 @Builder
 @Accessors(chain = true)
-public class ShiftSearchDto extends SearchDto {
+public class HrShiftSearchDto extends SearchDto {
   private String searchTerm;
   private String id;
-  private String shiftName;
+  private String name;
   private String shortName;
   private Boolean enabled;
 }

@@ -28,6 +28,9 @@ public class EmployeeRoaster extends Auditable {
   @Column(name = "department_id", insertable = false, updatable = false)
   private String departmentId;
 
+  @Column(name = "department_name")
+  private String departmentName;
+
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "employee_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reg_employee_roaster_employee_id"))
   private Employee employee;
@@ -35,12 +38,24 @@ public class EmployeeRoaster extends Auditable {
   @Column(name = "employee_id", insertable = false, updatable = false)
   private String employeeId;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "shift_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reg_employee_roaster_shift_id"))
-  private Shift shift;
+  @Column(name = "employee_name")
+  private String employeeName;
 
-  @Column(name = "shift_id", insertable = false, updatable = false)
-  private String shiftId;
+  @Column(name = "designation")
+  private String designation;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "hr_shift_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reg_employee_roaster_hr_shift_id"))
+  private HrShift hrShift;
+
+  @Column(name = "hr_shift_id", insertable = false, updatable = false)
+  private String hrShiftId;
+
+  @Column(name = "hr_shift_name")
+  private String hrShiftName;
+
+  @Column(name = "hr_shift_short_name")
+  private String hrShiftShortName;
 
   @Column(name = "from_date")
   private LocalDate fromDate;
@@ -59,4 +74,8 @@ public class EmployeeRoaster extends Auditable {
 
   @Column(name = "description_of_task_name")
   private String descriptionOfTaskName; // LookupDetail
+
+  public EmployeeRoaster(String id) {
+    this.id = id;
+  }
 }

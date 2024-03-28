@@ -9,21 +9,21 @@ import java.time.LocalTime;
 import java.util.List;
 
 @Entity
-@Table(name = "reg_shift")
+@Table(name = "reg_hr_shift")
 @Setter
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 @Accessors(chain = true)
-public class Shift extends Auditable {
+public class HrShift extends Auditable {
   @Id
   @GeneratedValue(generator = "uuid")
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @Column(name = "shift_name", unique = true)
-  private String shiftName;
+  @Column(name = "name", unique = true)
+  private String name;
 
   @Column(name = "short_name")
   private String shortName;
@@ -34,6 +34,10 @@ public class Shift extends Auditable {
   @Column(name = "to_time")
   private LocalTime toTime;
 
-  @OneToMany(mappedBy = "shift", fetch = FetchType.LAZY)
+  @OneToMany(mappedBy = "hrShift", fetch = FetchType.LAZY)
   private List<EmployeeRoaster> employeeRoasterList;
+
+  public HrShift(String id) {
+    this.id = id;
+  }
 }
