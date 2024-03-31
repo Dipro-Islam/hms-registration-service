@@ -15,3 +15,12 @@ Authorization: Bearer {{access_token}}
 POST http://localhost:9014/api/v1/registration/dghs-employee/update-all
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+### DghsEmployeeController::updateDghsSingleEmployeeInfo
+POST http://localhost:9014/api/v1/registration/dghs-employee/update-single-employee-info
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+ "employeeNcId": "25235"
+}
