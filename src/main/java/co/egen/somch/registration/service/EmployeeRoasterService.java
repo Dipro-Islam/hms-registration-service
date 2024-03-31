@@ -79,6 +79,7 @@ public class EmployeeRoasterService {
       int daysBetween = Period.between(employeeRoasterDto.getFromDate(), employeeRoasterDto.getToDate()).getDays();
       for (int i = 0; i < daysBetween + 1; i++) {
         EmployeeRoasterDto roasterDto = EmployeeRoasterDto.builder()
+                .id(employeeRoasterDto.getId())
                 .departmentId(employeeRoasterDto.getDepartmentId())
                 .departmentName(employeeRoasterDto.getDepartmentName())
                 .employeeId(employeeRoasterDto.getEmployeeId())
