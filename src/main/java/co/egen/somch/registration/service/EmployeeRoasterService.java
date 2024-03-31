@@ -93,6 +93,8 @@ public class EmployeeRoasterService {
                 .descriptionOfTaskId(employeeRoasterDto.getDescriptionOfTaskId())
                 .descriptionOfTaskName(employeeRoasterDto.getDescriptionOfTaskName())
                 .roasterDate(employeeRoasterDto.getFromDate().plusDays(i))
+                .fromDate(employeeRoasterDto.getFromDate())
+                .toDate(employeeRoasterDto.getToDate())
                 .build();
         resultantList.add(roasterDto);
       }
