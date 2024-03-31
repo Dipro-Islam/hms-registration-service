@@ -1,5 +1,6 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.exception.UserInformException;
 import co.egen.somch.registration.external_api.dghs_employee.DghsEmployee;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.env.Environment;
@@ -21,11 +22,11 @@ public class DghsEmployeeApiService {
 
   public DghsEmployee getDghsEmployeeById(String id) {
     try {
-      String url = String.format("%s/1.0/providers/%s.json", env.getProperty("dghs.api.hrm"), id);
+      String url = String.format("%s/1.0/shr/providers/%s.json", env.getProperty("dghs.api.hrm"), id);
       return new RestTemplate().exchange(url, HttpMethod.GET, new HttpEntity<>(this.getAuthHeader()), DghsEmployee.class).getBody();
     } catch (Exception e) {
       e.printStackTrace();
-      throw new RuntimeException("Error in DghsApiService::getDghsEmployeeById !!!");
+      throw new UserInformException(String.format("User not found with id [%s]", id));
     }
   }
 

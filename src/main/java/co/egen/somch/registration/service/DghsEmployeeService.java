@@ -1,6 +1,7 @@
 package co.egen.somch.registration.service;
 
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
+import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.entity.Employee;
 import co.egen.somch.registration.external_api.dghs_employee.DghsEmployee;
 import co.egen.somch.registration.repository.EmployeeRepository;
@@ -105,4 +106,31 @@ public class DghsEmployeeService {
     });
 
   }
+
+  public EmployeeDto updateDghsSingleEmployeeInfo(EmployeeSearchDto searchDto) {
+
+    Optional<Employee> employeeOptional = employeeRepository
+      .findByEmployeeNcId(searchDto.getEmployeeNcId());
+
+    DghsEmployee dghsEmployee;
+    EmployeeDto employeeDto;
+
+    if(employeeOptional.isPresent()) {
+      dghsEmployee = dghsEmployeeApiService.getDghsEmployeeById(searchDto.getEmployeeNcId());
+      employeeOptional.ifPresent(employee-> {
+        Employee oldRecord = EmployeeTransform.toEmployee(dghsEmployee);
+        oldRecord.setId(employee.getId());
+        BeanUtils.copyProperties(oldRecord, employee);
+        employeeRepository.save(oldRecord);
+      });
+
+      return this.updateEmployee(dghsEmployee);
+    }
+
+    dghsEmployee = dghsEmployeeApiService.getDghsEmployeeById(searchDto.getEmployeeNcId());
+    employeeDto = this.saveEmployee(dghsEmployee);
+
+    return employeeDto;
+  }
+
 }
