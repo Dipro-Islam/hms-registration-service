@@ -40,6 +40,19 @@ public class LookupDetailRelationService {
 
   @org.springframework.transaction.annotation.Transactional
   public LookupDetailRelationDto save(LookupDetailRelationDto lookupDetailRelationDto) {
+
+    final QLookupDetailRelation qLookupDetailRelation = QLookupDetailRelation.lookupDetailRelation;
+    final JPAQuery<LookupDetailRelation> query = new JPAQuery<>(entityManager);
+    var lookupDetailRelationT = query.from(qLookupDetailRelation)
+      .where(
+        qLookupDetailRelation.lookupDetailId1.eq(lookupDetailRelationDto.getLookupDetailId1())
+          .and(qLookupDetailRelation.lookupDetailId2.eq(lookupDetailRelationDto.getLookupDetailId2()))
+      )
+      .fetchFirst();
+    if (!Objects.isNull(lookupDetailRelationT)) {
+      throw new UserInformException("Already have this relationship");
+    }
+
     LookupDetailRelation lookupDetailRelation = LookupDetailRelationTransform
       .toLookupDetailRelation(lookupDetailRelationDto);
     return LookupDetailRelationTransform.toLookupDetailRelationDto(
@@ -48,6 +61,17 @@ public class LookupDetailRelationService {
 
   @org.springframework.transaction.annotation.Transactional
   public LookupDetailRelationDto update(LookupDetailRelationDto lookupDetailRelationDto) {
+    final QLookupDetailRelation qLookupDetailRelation = QLookupDetailRelation.lookupDetailRelation;
+    final JPAQuery<LookupDetailRelation> query = new JPAQuery<>(entityManager);
+    var lookupDetailRelationT = query.from(qLookupDetailRelation)
+      .where(
+        qLookupDetailRelation.lookupDetailId1.eq(lookupDetailRelationDto.getLookupDetailId1())
+          .and(qLookupDetailRelation.lookupDetailId2.eq(lookupDetailRelationDto.getLookupDetailId2()))
+      )
+      .fetchFirst();
+    if (!Objects.isNull(lookupDetailRelationT)) {
+      throw new UserInformException("Already have this relationship");
+    }
     LookupDetailRelation lookupDetailRelation = validateLookupDetailRelation(lookupDetailRelationDto.getId());
     BeanUtils.copyProperties(lookupDetailRelationDto, lookupDetailRelation);
     lookupDetailRelation.setId(lookupDetailRelationDto.getId());
