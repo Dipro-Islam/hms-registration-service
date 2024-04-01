@@ -46,18 +46,16 @@ public class RoleApiInfoService {
     final QRoleApiInfo qRoleApiInfo = QRoleApiInfo.roleApiInfo;
     var roleApiInfoListFromDb = new JPAQuery<RoleApiInfo>(entityManager).from(qRoleApiInfo)
       .where(qRoleApiInfo.roleId.eq(roleApiInfoDtoList.get(0).getRoleDto().getId())).fetch();
-
-    if(CollectionUtils.isNotEmpty(roleApiInfoListFromDb)){
+    if (CollectionUtils.isNotEmpty(roleApiInfoListFromDb)) {
       var roleApiInfoIdListFromDb = roleApiInfoListFromDb.parallelStream()
         .map(ra -> ra.getId()).collect(Collectors.toList());
       roleApiInfoRepository.deleteAllById(roleApiInfoIdListFromDb);
     }
-
     var roleApiInfoList = RoleApiInfoTransformService.toRoleApiInfoList(roleApiInfoDtoList);
-
     List<RoleApiInfo> roleApiInfoListWithUniqueApiId = new ArrayList<>();
     roleApiInfoList.forEach(e1 -> {
-      if (!roleApiInfoListWithUniqueApiId.stream().filter(e2 -> Objects.equals(e2.getApiInfoId(),e1.getApiInfoId())).findFirst().isPresent()) {
+      if (!roleApiInfoListWithUniqueApiId.stream().filter(e2 -> Objects.equals(e2.getApiInfoId(), e1.getApiInfoId()))
+        .findFirst().isPresent()) {
         roleApiInfoListWithUniqueApiId.add(e1);
       }
     });
@@ -67,7 +65,7 @@ public class RoleApiInfoService {
 
   @org.springframework.transaction.annotation.Transactional
   public RoleApiInfoDto updateRoleApiInfo(String id, RoleApiInfoDto roleApiInfoDto) {
-    return null;
+    throw new UserInformException("No update");
   }
 
   @org.springframework.transaction.annotation.Transactional

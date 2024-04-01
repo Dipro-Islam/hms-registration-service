@@ -22,9 +22,9 @@ public class RoleApiInfoTransformService {
     return new RoleApiInfo()
       .setId(roleApiInfoDto.getId())
       .setRole( new Role(roleApiInfoDto.getRoleDto().getId()))
-      .setRoleId(roleApiInfoDto.getRoleDtoId())
+      .setRoleId(roleApiInfoDto.getRoleDto().getId())
       .setApiInfo(new ApiInfo(roleApiInfoDto.getApiInfoDto().getId()))
-      .setApiInfoId(roleApiInfoDto.getRoleDtoId())
+      .setApiInfoId(roleApiInfoDto.getApiInfoDto().getId())
       ;
   }
 
