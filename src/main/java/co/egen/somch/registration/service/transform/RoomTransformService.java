@@ -16,7 +16,8 @@ public class RoomTransformService {
       .setFloorId(room.getFloorId())
       .setFloorName(room.getFloorName())
       .setBuildingId(room.getBuildingId())
-      .setBuildingName(room.getBuildingName());
+      .setBuildingName(room.getBuildingName())
+      .setEnabled(room.getEnabled());
   }
 
   public static Room mapRoom(Room room, RoomDto roomDto) {

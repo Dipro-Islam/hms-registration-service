@@ -42,4 +42,10 @@ public class AppointmentQueueDisplayDoctorController {
     return responseFactory.getResponse(appointmentQueueDisplayDoctorService.search(appointmentQueueDisplayDoctorSearchDto));
   }
 
+  @PostMapping("/search-v2")
+  public ResponseEntity<ApiResponse<List<AppointmentQueueDisplayDoctorDto>>> searchV2(
+    @RequestBody AppointmentQueueDisplayDoctorSearchDto appointmentQueueDisplayDoctorSearchDto) {
+    return responseFactory.getResponse(appointmentQueueDisplayDoctorService.search(appointmentQueueDisplayDoctorSearchDto));
+  }
+
 }
