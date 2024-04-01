@@ -17,6 +17,7 @@ import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -45,18 +46,25 @@ public class RoleApiInfoService {
     var roleApiInfoListFromDb = query.from(qRoleApiInfo)
       .where(qRoleApiInfo.roleId.eq(roleApiInfoDtoList.get(0).getRoleDto().getId())).fetch();
     var roleApiInfoIdListFromDb = roleApiInfoListFromDb.parallelStream()
-      .map(ra->  ra.getId() ).collect(Collectors.toList());
-    var roleApiInfoIdList = roleApiInfoDtoList.parallelStream().map(ra->  ra.getId() )
+      .map(ra -> ra.getId()).collect(Collectors.toList());
+    var roleApiInfoIdList = roleApiInfoDtoList.parallelStream().map(ra -> ra.getId())
       .collect(Collectors.toList());
     //those apiInfo id list who are not in current roleApiInfoDtoList but in db should be deleted
     var notInRoleApiInfoIdListButInDb = MultiCollectionUtil
-      .getUniqueElementListOfFirstListBySecondList(roleApiInfoIdListFromDb,roleApiInfoIdList);
+      .getUniqueElementListOfFirstListBySecondList(roleApiInfoIdListFromDb, roleApiInfoIdList);
     roleApiInfoRepository.deleteAllById(notInRoleApiInfoIdListButInDb);
     //those are newly add should be added
-    var notInDbButInRoleApiInfoIdList = MultiCollectionUtil.getUniqueElementListOfFirstListBySecondList(roleApiInfoIdList,roleApiInfoIdListFromDb);
-    var roleApiInfoDtoList2 = roleApiInfoDtoList.stream().filter(e -> notInDbButInRoleApiInfoIdList.contains(e.getId())  ).collect(Collectors.toList());
-    var roleApiInfoList2 =  RoleApiInfoTransformService.toRoleApiInfoList(roleApiInfoDtoList2);
-    var savedRoleApiInfoList = roleApiInfoRepository.saveAll(roleApiInfoList2);
+    var notInDbButInRoleApiInfoIdList = MultiCollectionUtil.getUniqueElementListOfFirstListBySecondList(roleApiInfoIdList, roleApiInfoIdListFromDb);
+    var roleApiInfoDtoList2 = roleApiInfoDtoList.stream().filter(e -> notInDbButInRoleApiInfoIdList.contains(e.getId())).collect(Collectors.toList());
+    var roleApiInfoList2 = RoleApiInfoTransformService.toRoleApiInfoList(roleApiInfoDtoList2);
+
+    List<RoleApiInfo> roleApiInfoList3 = new ArrayList<>();
+    roleApiInfoList2.forEach(e1 -> {
+      if (!roleApiInfoList2.stream().filter(e2 -> e2.getApiInfoId().equals(e1.getApiInfoId())).findFirst().isPresent()) {
+        roleApiInfoList3.add(e1);
+      }
+    });
+    var savedRoleApiInfoList = roleApiInfoRepository.saveAll(roleApiInfoList3);
     return RoleApiInfoTransformService.toRoleApiInfoDtoList(savedRoleApiInfoList);
   }
 
