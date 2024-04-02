@@ -323,4 +323,7 @@ call insert_reg_api_info('post_/api/v1/clinical/ward-ipd-unit/search', 'post', '
 call insert_reg_api_info('post_/api/v1/clinical/ot-setup/search', 'post', '/api/v1/clinical/ot-setup/search', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/therapy-setup/search', 'post', '/api/v1/clinical/therapy-setup/search', 'Clinical');
 
+call insert_reg_api_info('post_/api/v1/clinical/patient-bed-info/search-for-billing', 'post', '/api/v1/clinical/patient-bed-info/search-for-billing', 'Clinical');
+
+
 ;
