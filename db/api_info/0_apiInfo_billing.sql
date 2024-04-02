@@ -241,3 +241,14 @@ call insert_reg_api_info('post_/api/v1/billing/other-service-discount', 'get', '
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
 call insert_reg_api_info('post_/api/v1/billing/other-service-discount/search', 'post', '/api/v1/billing/other-service-discount/search', 'Billing');
 
+
+call insert_reg_api_info('post_/api/v1/billing/given-director-discount-opd/prepare-opd-discount', 'post', '/api/v1/billing/given-director-discount-opd/prepare-opd-discount', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/given-director-discount-opd', 'post', '/api/v1/billing/given-director-discount-opd', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/given-director-discount-ipd/prepare-ipd-discount', 'post', '/api/v1/billing/given-director-discount-ipd/prepare-ipd-discount', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/given-director-discount-ipd', 'post', '/api/v1/billing/given-director-discount-ipd', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/prepare-re-invoice', 'post', '/api/v1/billing/ipd-invoice/prepare-re-invoice', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/patient-bill-status-summary', 'get', '/api/v1/billing/invoice-report/patient-bill-status-summary', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/patient-bill-status-detail', 'get', '/api/v1/billing/invoice-report/patient-bill-status-detail', 'Billing');
+
+
+
