@@ -250,5 +250,12 @@ call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/prepare-re-invoice', 
 call insert_reg_api_info('get_/api/v1/billing/invoice-report/patient-bill-status-summary', 'get', '/api/v1/billing/invoice-report/patient-bill-status-summary', 'Billing');
 call insert_reg_api_info('get_/api/v1/billing/invoice-report/patient-bill-status-detail', 'get', '/api/v1/billing/invoice-report/patient-bill-status-detail', 'Billing');
 
+call insert_reg_api_info('post_/api/v1/billing/ot-discount/search', 'post', '/api/v1/billing/ot-discount/search', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/therapy-discount/search', 'post', '/api/v1/billing/therapy-discount/search', 'Billing');
+
+call insert_reg_api_info('post_/api/v1/billing/ot-discount', 'post', '/api/v1/billing/ot-discount', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/therapy-discount', 'post', '/api/v1/billing/therapy-discount', 'Billing');
+
+
 
 
