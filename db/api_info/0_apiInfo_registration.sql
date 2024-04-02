@@ -176,4 +176,8 @@ call insert_reg_api_info('get_/api/v1/registration/room', 'get', '/api/v1/regist
 call insert_reg_api_info('post_/api/v1/registration/room/search', 'post', '/api/v1/registration/room/search', 'Registration');
 call insert_reg_api_info('post_/api/v1/registration/room/searchWithDepartment', 'post', '/api/v1/registration/room/searchWithDepartment', 'Registration');
 call insert_reg_api_info('get_/api/v1/registration/room/department', 'get', '/api/v1/registration/room/department', 'Registration')
+call insert_reg_api_info('post_/api/v1/registration/shift/search', 'post', '/api/v1/registration/shift/search', 'Registration')
+call insert_reg_api_info('post_/api/v1/registration/shift', 'post', '/api/v1/registration/shift', 'Registration')
+call insert_reg_api_info('post_/api/v1/registration/employee-roaster/search', 'post', '/api/v1/registration/employee-roaster/search', 'Registration')
+call insert_reg_api_info('post_/api/v1/registration/employee-roaster', 'post', '/api/v1/registration/employee-roaster', 'Registration')
 ;
