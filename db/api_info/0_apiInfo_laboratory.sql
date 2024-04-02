@@ -60,6 +60,7 @@ call insert_reg_api_info('post_/api/v1/lis/patient-test-detail/search/with-patie
 call insert_reg_api_info('post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item2', 'post', '/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item2', 'Laboratory');
 call insert_reg_api_info('post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection', 'post', 'post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection', 'Laboratory');
 call insert_reg_api_info('post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection-and-sample-container', 'post', '/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-and-sample-collection-and-sample-container', 'Laboratory');
+call insert_reg_api_info('post_/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-without-department', 'post', '/api/v1/lis/patient-test-detail/search/with-patient-test-and-test-item-without-department', 'Laboratory');
 call insert_reg_api_info('post_/api/v1/lis/patient-test-detail/list-search', 'post', '/api/v1/lis/patient-test-detail/list-search', 'Laboratory');
 call insert_reg_api_info('post_/api/v1/lis/patient-test-detail/generate-test-sample-barcode', 'post', '/api/v1/lis/patient-test-detail/generate-test-sample-barcode', 'Laboratory');
 call insert_reg_api_info('put_/api/v1/lis/patient-test-detail/update-print', 'put', '/api/v1/lis/patient-test-detail/update-print', 'Laboratory');
