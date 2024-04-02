@@ -325,6 +325,7 @@ call insert_reg_api_info('post_/api/v1/clinical/therapy-setup/search', 'post', '
 
 call insert_reg_api_info('post_/api/v1/clinical/patient-bed-info/search-for-billing', 'post', '/api/v1/clinical/patient-bed-info/search-for-billing', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/therapy-request/search', 'post', '/api/v1/clinical/therapy-request/search', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/requisition-invoice/update-payment-status', 'put', '/api/v1/clinical/requisition-invoice/update-payment-status', 'Clinical');
 
 
 ;

@@ -255,6 +255,10 @@ call insert_reg_api_info('post_/api/v1/billing/therapy-discount/search', 'post',
 
 call insert_reg_api_info('post_/api/v1/billing/ot-discount', 'post', '/api/v1/billing/ot-discount', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/therapy-discount', 'post', '/api/v1/billing/therapy-discount', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/given-director-discount-opd/apply-discount-policy', 'post', '/api/v1/billing/given-director-discount-opd/apply-discount-policy', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/invoice/prepare-other-invoice-with-discount', 'post', '/api/v1/billing/invoice/prepare-other-invoice-with-discount', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/invoice/other-invoice', 'post', '/api/v1/billing/invoice/other-invoice', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/print-ipd-invoice', 'get', '/api/v1/billing/invoice-report/print-ipd-invoice', 'Billing');
 
 
 
