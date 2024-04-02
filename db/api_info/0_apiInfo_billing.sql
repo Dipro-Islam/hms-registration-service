@@ -263,6 +263,7 @@ call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/prepare-other-invoice
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/other-invoice', 'post', '/api/v1/billing/ipd-invoice/other-invoice', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/re-invoice', 'post', '/api/v1/billing/ipd-invoice/re-invoice', 'Billing');
 call insert_reg_api_info('get_/api/v1/billing/invoice-report/print-advance-invoice', 'get', '/api/v1/billing/invoice-report/print-advance-invoice', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/all-bill-info', 'post', '/api/v1/billing/ipd-invoice/all-bill-info', 'Billing');
 
 
 
