@@ -6,10 +6,7 @@ import org.hibernate.annotations.GenericGenerator;
 import javax.persistence.*;
 
 @Entity
-@Table(name = "reg_role_api_info",
-  uniqueConstraints = {
-    @UniqueConstraint(name = "uk_reg_role_api_info", columnNames = {"role_id", "api_info_id"})
-  })
+@Table(name = "reg_role_api_info")
 @Setter
 @Getter
 @NoArgsConstructor
