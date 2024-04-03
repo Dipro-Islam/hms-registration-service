@@ -328,6 +328,8 @@ call insert_reg_api_info('post_/api/v1/clinical/therapy-request/search', 'post',
 call insert_reg_api_info('put_/api/v1/clinical/requisition-invoice/update-payment-status', 'put', '/api/v1/clinical/requisition-invoice/update-payment-status', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/vehicle-roaster/search', 'post', '/api/v1/clinical/vehicle-roaster/search', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/vehicle-roaster', 'post', '/api/v1/clinical/vehicle-roaster', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/ambulance-requisition/update-invoice-info', 'put', '/api/v1/clinical/ambulance-requisition/update-invoice-info', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/ambulance-requisition/update-status-for-billing', 'put', '/api/v1/clinical/ambulance-requisition/update-status-for-billing', 'Clinical');
 
 
 ;
