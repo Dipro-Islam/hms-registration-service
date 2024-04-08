@@ -331,6 +331,8 @@ call insert_reg_api_info('post_/api/v1/clinical/vehicle-roaster', 'post', '/api/
 call insert_reg_api_info('put_/api/v1/clinical/ambulance-requisition/update-invoice-info', 'put', '/api/v1/clinical/ambulance-requisition/update-invoice-info', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/ambulance-requisition/update-status-for-billing', 'put', '/api/v1/clinical/ambulance-requisition/update-status-for-billing', 'Clinical');
 
+call insert_reg_api_info('post_/api/v1/clinical/ambulance-setup/available-ambulance/search', 'post', '/api/v1/clinical/ambulance-setup/available-ambulance/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/driver-roaster/search', 'post', '/api/v1/clinical/driver-roaster/search', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/occupied-vehicle/search', 'post', '/api/v1/clinical/occupied-vehicle/search', 'Clinical');
 call insert_reg_api_info('delete_/api/v1/clinical/occupied-vehicle', 'delete', '/api/v1/clinical/occupied-vehicle', 'Clinical');
 ;
