@@ -281,6 +281,8 @@ call insert_reg_api_info('post_/api/v1/billing/challan-generate/search', 'post',
 call insert_reg_api_info('get_/api/v1/billing/invoice-report/patient-bill-detail', 'get', '/api/v1/billing/invoice-report/patient-bill-detail', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/invoice-report/generate-ambulance-payment-summary-report', 'post', '/api/v1/billing/invoice-report/generate-ambulance-payment-summary-report', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/invoice/add-other-invoice-detail', 'post', '/api/v1/billing/invoice/add-other-invoice-detail', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/apply-other-discount-policy', 'post', '/api/v1/billing/ipd-invoice/apply-other-discount-policy', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/apply-discount-policy', 'post', '/api/v1/billing/ipd-invoice/apply-discount-policy', 'Billing');
 
 
 
