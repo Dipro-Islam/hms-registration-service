@@ -62,11 +62,22 @@ public class EmployeeService {
 
   @org.springframework.transaction.annotation.Transactional
   public EmployeeDto saveEmployee(EmployeeWithPasswordDto employeeWithPasswordDto) {
-    employeeValidatorService.ifFoundByUsernameThrow(employeeWithPasswordDto.getUsername());
+    if(StringUtils.isNotEmpty(employeeWithPasswordDto.getUsername())) {
+      employeeValidatorService.ifFoundByUsernameThrow(employeeWithPasswordDto.getUsername());
+    }
     employeeValidatorService.ifFoundByEmployeeNcIdThrow(employeeWithPasswordDto.getEmployeeNcId());
-    employeeValidatorService.ifInvalidPasswordThrow(employeeWithPasswordDto);
+    if(StringUtils.isNotEmpty(employeeWithPasswordDto.getPassword())) {
+      employeeValidatorService.ifInvalidPasswordThrow(employeeWithPasswordDto);
+    }
     Employee employee = EmployeeTransform.toEmployee(employeeWithPasswordDto);
-    employee.setPassword(employeeWithPasswordDto.getPassword());
+    if(StringUtils.isEmpty(employeeWithPasswordDto.getUsername())) {
+      employee.setUsername(employeeWithPasswordDto.getEmployeeNcId());
+    }
+    if(StringUtils.isEmpty(employeeWithPasswordDto.getPassword())) {
+      employee.setPassword(employeeWithPasswordDto.getEmployeeNcId());
+    } else {
+      employee.setPassword(employeeWithPasswordDto.getPassword());
+    }
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
       employee.setSpecialityList(lookupDetailService
