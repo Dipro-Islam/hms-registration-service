@@ -18,13 +18,13 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
-import java.time.Duration;
 import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 import static co.egen.somch.common.utill.TransformUtil.copyList;
+import static co.egen.somch.common.utill.TransformUtil.copyProp;
 
 @Service
 @RequiredArgsConstructor
@@ -101,6 +101,36 @@ public class EmployeeRoasterService {
       }
     });
     return resultantList;
+  }
+
+  @org.springframework.transaction.annotation.Transactional
+  public Boolean update(EmployeeRoasterDto employeeRoasterDto) {
+    if (Objects.isNull(employeeRoasterDto)) {
+      throw new UserInformException("employee roaster info cannot be null");
+    }
+    if (Objects.isNull(employeeRoasterDto.getEmployeeId())) {
+      throw new UserInformException("employee info cannot be null");
+    }
+    if (Objects.isNull(employeeRoasterDto.getDepartmentId())) {
+      throw new UserInformException("department info cannot be null");
+    }
+    if (Objects.isNull(employeeRoasterDto.getHrShiftId())) {
+      throw new UserInformException("shift info cannot be null");
+    }
+    if (Objects.isNull(employeeRoasterDto.getFromDate())) {
+      throw new UserInformException("from date cannot be null");
+    }
+    if (Objects.isNull(employeeRoasterDto.getToDate())) {
+      throw new UserInformException("to date cannot be null");
+    }
+
+    EmployeeRoaster employeeRoaster = copyProp(employeeRoasterDto, EmployeeRoaster.class);
+    employeeRoaster.setDepartment(Department.builder().id(employeeRoaster.getDepartmentId()).build());
+    employeeRoaster.setEmployee(Employee.builder().id(employeeRoaster.getEmployeeId()).build());
+    employeeRoaster.setHrShift(HrShift.builder().id(employeeRoaster.getHrShiftId()).build());
+    employeeRoasterRepository.save(employeeRoaster);
+
+    return true;
   }
 
   @org.springframework.transaction.annotation.Transactional

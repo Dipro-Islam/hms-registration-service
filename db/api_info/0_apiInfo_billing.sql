@@ -280,6 +280,7 @@ call insert_reg_api_info('put_/api/v1/billing/challan-generate', 'put', '/api/v1
 call insert_reg_api_info('post_/api/v1/billing/challan-generate/search', 'post', '/api/v1/billing/challan-generate/search', 'Billing');
 call insert_reg_api_info('get_/api/v1/billing/invoice-report/patient-bill-detail', 'get', '/api/v1/billing/invoice-report/patient-bill-detail', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/invoice-report/generate-ambulance-payment-summary-report', 'post', '/api/v1/billing/invoice-report/generate-ambulance-payment-summary-report', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/invoice/add-other-invoice-detail', 'post', '/api/v1/billing/invoice/add-other-invoice-detail', 'Billing');
 
 
 

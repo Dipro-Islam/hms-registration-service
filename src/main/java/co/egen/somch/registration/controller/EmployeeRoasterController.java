@@ -9,10 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -28,6 +25,12 @@ public class EmployeeRoasterController {
   public ResponseEntity<ApiResponse<EmployeeRoasterDto>> save(@RequestBody List<EmployeeRoasterDto> employeeRoasterDtoList) {
     employeeRoasterService.save(employeeRoasterDtoList);
     return responseFactory.saveResponse("Employee roaster save successfully");
+  }
+
+  @PutMapping()
+  public ResponseEntity<ApiResponse<EmployeeRoasterDto>> update(@RequestBody EmployeeRoasterDto employeeRoasterDto) {
+    employeeRoasterService.update(employeeRoasterDto);
+    return responseFactory.saveResponse("Employee roaster update successfully");
   }
 
   @PostMapping("/search")
