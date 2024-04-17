@@ -62,8 +62,8 @@ public class HrShiftService {
     List<HrShift> hrShiftList = retrieveShiftData(searchDto);
 
     Optional<HrShift> optionalHrShift = hrShiftList.stream().filter(hrShift -> Objects.isNull(hrShiftDto.getId()) &&
-            StringUtils.containsIgnoreCase(hrShiftDto.getName(), hrShift.getName())).findFirst();
-    if(optionalHrShift.isPresent()){
+            hrShiftDto.getName().equalsIgnoreCase(hrShift.getName())).findFirst();
+    if (optionalHrShift.isPresent()) {
       throw new UserInformException("Name already exists");
     }
 

@@ -180,4 +180,5 @@ call insert_reg_api_info('post_/api/v1/registration/shift/search', 'post', '/api
 call insert_reg_api_info('post_/api/v1/registration/shift', 'post', '/api/v1/registration/shift', 'Registration');
 call insert_reg_api_info('post_/api/v1/registration/employee-roaster/search', 'post', '/api/v1/registration/employee-roaster/search', 'Registration');
 call insert_reg_api_info('post_/api/v1/registration/employee-roaster', 'post', '/api/v1/registration/employee-roaster', 'Registration');
+call insert_reg_api_info('put_/api/v1/registration/employee-roaster', 'put', '/api/v1/registration/employee-roaster', 'Registration');
 call insert_reg_api_info('post_/api/v1/registration/dghs-employee/update-single-employee-info', 'post', '/api/v1/registration/dghs-employee/update-single-employee-info', 'Registration');
