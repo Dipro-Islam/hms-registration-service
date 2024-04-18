@@ -65,6 +65,7 @@ call insert_reg_api_info('post_/api/v1/opd/prescription-chronic-disease/search',
 
 call insert_reg_api_info('post_/api/v1/opd/prescription', 'post', '/api/v1/opd/prescription', 'OPD');
 call insert_reg_api_info('put_/api/v1/opd/prescription/update', 'put', '/api/v1/opd/prescription/update', 'OPD');
+call insert_reg_api_info('post_/api/v1/opd/prescription/update-prescription-with-composition-list-for-admissionInfo', 'post', '/api/v1/opd/prescription/update-prescription-with-composition-list-for-admissionInfo', 'OPD');
 call insert_reg_api_info('delete_/api/v1/opd/prescription', 'delete', '/api/v1/opd/prescription', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/prescription/search', 'post', '/api/v1/opd/prescription/search', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/prescription/findOne', 'post', '/api/v1/opd/prescription/findOne', 'OPD');
