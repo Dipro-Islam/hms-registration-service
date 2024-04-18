@@ -63,7 +63,7 @@ public class EmployeeService {
   @org.springframework.transaction.annotation.Transactional
   public EmployeeDto saveEmployee(EmployeeWithPasswordDto employeeWithPasswordDto) {
     if(StringUtils.isNotEmpty(employeeWithPasswordDto.getUsername())) {
-      employeeValidatorService.ifFoundByUsernameThrow(employeeWithPasswordDto.getUsername());
+      employeeValidatorService.ifFoundByUsernameThrow(employeeWithPasswordDto.getUsername().trim());
     }
     employeeValidatorService.ifFoundByEmployeeNcIdThrow(employeeWithPasswordDto.getEmployeeNcId());
     if(StringUtils.isNotEmpty(employeeWithPasswordDto.getPassword())) {
@@ -71,12 +71,12 @@ public class EmployeeService {
     }
     Employee employee = EmployeeTransform.toEmployee(employeeWithPasswordDto);
     if(StringUtils.isEmpty(employeeWithPasswordDto.getUsername())) {
-      employee.setUsername(employeeWithPasswordDto.getEmployeeNcId());
+      employee.setUsername(employeeWithPasswordDto.getEmployeeNcId().trim());
     }
     if(StringUtils.isEmpty(employeeWithPasswordDto.getPassword())) {
-      employee.setPassword(employeeWithPasswordDto.getEmployeeNcId());
+      employee.setPassword(employeeWithPasswordDto.getEmployeeNcId().trim());
     } else {
-      employee.setPassword(employeeWithPasswordDto.getPassword());
+      employee.setPassword(employeeWithPasswordDto.getPassword().trim());
     }
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
     if (CollectionUtils.isNotEmpty(employeeWithPasswordDto.getSpecialityList())) {
@@ -104,9 +104,9 @@ public class EmployeeService {
       && StringUtils.isNotEmpty(employeeWithPasswordDto.getConfirmPassword())) {
       // password has to be minimum 1 character upper , minimum 1 character lower and minimum 6 digit
       employeeValidatorService.ifInvalidPasswordThrow(employeeWithPasswordDto);
-      employeeWithPasswordDto.setPassword(passwordEncoder.encode(employeeWithPasswordDto.getPassword()));
+      employeeWithPasswordDto.setPassword(passwordEncoder.encode(employeeWithPasswordDto.getPassword().trim()));
     } else {
-      employeeWithPasswordDto.setPassword(employee.getPassword());
+      employeeWithPasswordDto.setPassword(employee.getPassword().trim());
     }
     BeanUtils.copyProperties(employeeWithPasswordDto, employee);
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
@@ -136,9 +136,9 @@ public class EmployeeService {
       && StringUtils.isNotEmpty(employeeWithPasswordDto.getConfirmPassword())) {
       // password has to be minimum 1 character upper , minimum 1 character lower and minimum 6 digit
       employeeValidatorService.ifInvalidPasswordThrow(employeeWithPasswordDto);
-      employeeWithPasswordDto.setPassword(passwordEncoder.encode(employeeWithPasswordDto.getPassword()));
+      employeeWithPasswordDto.setPassword(passwordEncoder.encode(employeeWithPasswordDto.getPassword().trim()));
     } else {
-      employeeWithPasswordDto.setPassword(employee.getPassword());
+      employeeWithPasswordDto.setPassword(employee.getPassword().trim());
     }
     BeanUtils.copyProperties(employeeWithPasswordDto, employee);
     employee.setEmployeeTypeEnumValue(employeeWithPasswordDto.getEmployeeTypeEnumKey().getValue());
