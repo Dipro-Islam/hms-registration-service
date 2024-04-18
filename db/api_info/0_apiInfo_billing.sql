@@ -241,3 +241,49 @@ call insert_reg_api_info('post_/api/v1/billing/other-service-discount', 'get', '
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
 call insert_reg_api_info('post_/api/v1/billing/other-service-discount/search', 'post', '/api/v1/billing/other-service-discount/search', 'Billing');
 
+
+call insert_reg_api_info('post_/api/v1/billing/given-director-discount-opd/prepare-opd-discount', 'post', '/api/v1/billing/given-director-discount-opd/prepare-opd-discount', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/given-director-discount-opd', 'post', '/api/v1/billing/given-director-discount-opd', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/given-director-discount-ipd/prepare-ipd-discount', 'post', '/api/v1/billing/given-director-discount-ipd/prepare-ipd-discount', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/given-director-discount-ipd', 'post', '/api/v1/billing/given-director-discount-ipd', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/prepare-re-invoice', 'post', '/api/v1/billing/ipd-invoice/prepare-re-invoice', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/patient-bill-status-summary', 'get', '/api/v1/billing/invoice-report/patient-bill-status-summary', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/patient-bill-status-detail', 'get', '/api/v1/billing/invoice-report/patient-bill-status-detail', 'Billing');
+
+call insert_reg_api_info('post_/api/v1/billing/ot-discount/search', 'post', '/api/v1/billing/ot-discount/search', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/therapy-discount/search', 'post', '/api/v1/billing/therapy-discount/search', 'Billing');
+
+call insert_reg_api_info('post_/api/v1/billing/ot-discount', 'post', '/api/v1/billing/ot-discount', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/therapy-discount', 'post', '/api/v1/billing/therapy-discount', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/given-director-discount-opd/apply-discount-policy', 'post', '/api/v1/billing/given-director-discount-opd/apply-discount-policy', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/invoice/prepare-other-invoice-with-discount', 'post', '/api/v1/billing/invoice/prepare-other-invoice-with-discount', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/invoice/other-invoice', 'post', '/api/v1/billing/invoice/other-invoice', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/print-ipd-invoice', 'get', '/api/v1/billing/invoice-report/print-ipd-invoice', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/prepare-other-invoice', 'post', '/api/v1/billing/ipd-invoice/prepare-other-invoice', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/other-invoice', 'post', '/api/v1/billing/ipd-invoice/other-invoice', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/re-invoice', 'post', '/api/v1/billing/ipd-invoice/re-invoice', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/print-advance-invoice', 'get', '/api/v1/billing/invoice-report/print-advance-invoice', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/all-bill-info', 'post', '/api/v1/billing/ipd-invoice/all-bill-info', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/cancel-update-ambulance-invoice', 'post', '/api/v1/billing/ipd-invoice/cancel-update-ambulance-invoice', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/challan-category/search', 'post', '/api/v1/billing/challan-category/search', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/challan-category', 'post', '/api/v1/billing/challan-category', 'Billing');
+call insert_reg_api_info('put_/api/v1/billing/challan-category', 'put', '/api/v1/billing/challan-category', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/challan-account/search', 'post', '/api/v1/billing/challan-account/search', 'Billing');
+call insert_reg_api_info('put_/api/v1/billing/challan-account', 'put', '/api/v1/billing/challan-account', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/challan-account', 'post', '/api/v1/billing/challan-account', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/challan-account-aligning/search', 'post', '/api/v1/billing/challan-account-aligning/search', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/challan-account-aligning', 'post', '/api/v1/billing/challan-account-aligning', 'Billing');
+call insert_reg_api_info('put_/api/v1/billing/challan-account-aligning', 'put', '/api/v1/billing/challan-account-aligning', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/challan-generate/prepare', 'post', '/api/v1/billing/challan-generate/prepare', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/challan-generate', 'post', '/api/v1/billing/challan-generate', 'Billing');
+call insert_reg_api_info('put_/api/v1/billing/challan-generate', 'put', '/api/v1/billing/challan-generate', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/challan-generate/search', 'post', '/api/v1/billing/challan-generate/search', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/patient-bill-detail', 'get', '/api/v1/billing/invoice-report/patient-bill-detail', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/invoice-report/generate-ambulance-payment-summary-report', 'post', '/api/v1/billing/invoice-report/generate-ambulance-payment-summary-report', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/invoice/add-other-invoice-detail', 'post', '/api/v1/billing/invoice/add-other-invoice-detail', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/apply-other-discount-policy', 'post', '/api/v1/billing/ipd-invoice/apply-other-discount-policy', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/apply-discount-policy', 'post', '/api/v1/billing/ipd-invoice/apply-discount-policy', 'Billing');
+
+
+
+

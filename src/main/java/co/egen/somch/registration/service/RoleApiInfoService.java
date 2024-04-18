@@ -13,11 +13,14 @@ import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections.CollectionUtils;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -41,28 +44,28 @@ public class RoleApiInfoService {
   public List<RoleApiInfoDto> saveRoleApiInfoList(List<RoleApiInfoDto> roleApiInfoDtoList) {
     //get apiInfo id list of roleApiInfoList for Db by role id of roleApiInfoDtoList.get(0).getRoleDto().getId()
     final QRoleApiInfo qRoleApiInfo = QRoleApiInfo.roleApiInfo;
-    final JPAQuery<RoleApiInfo> query = new JPAQuery<>(entityManager);
-    var roleApiInfoListFromDb = query.from(qRoleApiInfo)
+    var roleApiInfoListFromDb = new JPAQuery<RoleApiInfo>(entityManager).from(qRoleApiInfo)
       .where(qRoleApiInfo.roleId.eq(roleApiInfoDtoList.get(0).getRoleDto().getId())).fetch();
-    var roleApiInfoIdListFromDb = roleApiInfoListFromDb.parallelStream()
-      .map(ra->  ra.getId() ).collect(Collectors.toList());
-    var roleApiInfoIdList = roleApiInfoDtoList.parallelStream().map(ra->  ra.getId() )
-      .collect(Collectors.toList());
-    //those apiInfo id list who are not in current roleApiInfoDtoList but in db should be deleted
-    var notInRoleApiInfoIdListButInDb = MultiCollectionUtil
-      .getUniqueElementListOfFirstListBySecondList(roleApiInfoIdListFromDb,roleApiInfoIdList);
-    roleApiInfoRepository.deleteAllById(notInRoleApiInfoIdListButInDb);
-    //those are newly add should be added
-    var notInDbButInRoleApiInfoIdList = MultiCollectionUtil.getUniqueElementListOfFirstListBySecondList(roleApiInfoIdList,roleApiInfoIdListFromDb);
-    var roleApiInfoDtoList2 = roleApiInfoDtoList.stream().filter(e -> notInDbButInRoleApiInfoIdList.contains(e.getId())  ).collect(Collectors.toList());
-    var roleApiInfoList2 =  RoleApiInfoTransformService.toRoleApiInfoList(roleApiInfoDtoList2);
-    var savedRoleApiInfoList = roleApiInfoRepository.saveAll(roleApiInfoList2);
+    if (CollectionUtils.isNotEmpty(roleApiInfoListFromDb)) {
+      var roleApiInfoIdListFromDb = roleApiInfoListFromDb.parallelStream()
+        .map(ra -> ra.getId()).collect(Collectors.toList());
+      roleApiInfoRepository.deleteAllById(roleApiInfoIdListFromDb);
+    }
+    var roleApiInfoList = RoleApiInfoTransformService.toRoleApiInfoList(roleApiInfoDtoList);
+    List<RoleApiInfo> roleApiInfoListWithUniqueApiId = new ArrayList<>();
+    roleApiInfoList.forEach(e1 -> {
+      if (!roleApiInfoListWithUniqueApiId.stream().filter(e2 -> Objects.equals(e2.getApiInfoId(), e1.getApiInfoId()))
+        .findFirst().isPresent()) {
+        roleApiInfoListWithUniqueApiId.add(e1);
+      }
+    });
+    var savedRoleApiInfoList = roleApiInfoRepository.saveAll(roleApiInfoListWithUniqueApiId);
     return RoleApiInfoTransformService.toRoleApiInfoDtoList(savedRoleApiInfoList);
   }
 
   @org.springframework.transaction.annotation.Transactional
   public RoleApiInfoDto updateRoleApiInfo(String id, RoleApiInfoDto roleApiInfoDto) {
-    return null;
+    throw new UserInformException("No update");
   }
 
   @org.springframework.transaction.annotation.Transactional

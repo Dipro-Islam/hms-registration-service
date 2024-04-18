@@ -1,6 +1,7 @@
 
 call insert_reg_api_info('post_/api/v1/opd/appointment', 'post', '/api/v1/opd/appointment', 'OPD');
 call insert_reg_api_info('put_/api/v1/opd/appointment/updateStatus', 'put', '/api/v1/opd/appointment/updateStatus', 'OPD');
+call insert_reg_api_info('put_/api/v1/opd/appointment/updateAppointment', 'put', '/api/v1/opd/appointment/updateAppointment', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/appointment/search', 'post', '/api/v1/opd/appointment/search', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/appointment/patient/search', 'post', '/api/v1/opd/appointment/patient/search', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/appointment/search/currentEmployee', 'post', '/api/v1/opd/appointment/search/currentEmployee', 'OPD');

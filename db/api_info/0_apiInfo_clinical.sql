@@ -320,4 +320,21 @@ call insert_reg_api_info('post_/api/v1/clinical/ward/search', 'post', '/api/v1/c
 
 call insert_reg_api_info('post_/api/v1/clinical/ward-ipd-unit/search', 'post', '/api/v1/clinical/ward-ipd-unit/search', 'Clinical');
 
+call insert_reg_api_info('post_/api/v1/clinical/ot-setup/search', 'post', '/api/v1/clinical/ot-setup/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/therapy-setup/search', 'post', '/api/v1/clinical/therapy-setup/search', 'Clinical');
+
+call insert_reg_api_info('post_/api/v1/clinical/patient-bed-info/search-for-billing', 'post', '/api/v1/clinical/patient-bed-info/search-for-billing', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/therapy-request/search', 'post', '/api/v1/clinical/therapy-request/search', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/requisition-invoice/update-payment-status', 'put', '/api/v1/clinical/requisition-invoice/update-payment-status', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/vehicle-roaster/search', 'post', '/api/v1/clinical/vehicle-roaster/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/vehicle-roaster', 'post', '/api/v1/clinical/vehicle-roaster', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/ambulance-requisition/update-invoice-info', 'put', '/api/v1/clinical/ambulance-requisition/update-invoice-info', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/ambulance-requisition/update-status-for-billing', 'put', '/api/v1/clinical/ambulance-requisition/update-status-for-billing', 'Clinical');
+
+call insert_reg_api_info('post_/api/v1/clinical/ambulance-setup/available-ambulance/search', 'post', '/api/v1/clinical/ambulance-setup/available-ambulance/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/driver-roaster/search', 'post', '/api/v1/clinical/driver-roaster/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/driver-roaster', 'post', '/api/v1/clinical/driver-roaster', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/driver-roaster', 'put', '/api/v1/clinical/driver-roaster', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/occupied-vehicle/search', 'post', '/api/v1/clinical/occupied-vehicle/search', 'Clinical');
+call insert_reg_api_info('delete_/api/v1/clinical/occupied-vehicle', 'delete', '/api/v1/clinical/occupied-vehicle', 'Clinical');
 ;

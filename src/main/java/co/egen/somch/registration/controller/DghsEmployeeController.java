@@ -3,6 +3,7 @@ package co.egen.somch.registration.controller;
 import co.egen.somch.common.dto.registration_service.EmployeeDto;
 import co.egen.somch.common.model.ApiResponse;
 import co.egen.somch.common.model.ApiResponseEntityFactory;
+import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.service.DghsEmployeeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -35,6 +36,11 @@ public class DghsEmployeeController {
   public ResponseEntity<ApiResponse<String>> updateAll() {
     dghsEmployeeService.updateAll();
     return responseFactory.getResponse("Employee Information Updated Successfully.");
+  }
+
+  @PostMapping("/update-single-employee-info")
+  public ResponseEntity<ApiResponse<EmployeeDto>> updateDghsSingleEmployeeInfo(@RequestBody EmployeeSearchDto searchDto) {
+    return responseFactory.getResponse(dghsEmployeeService.updateDghsSingleEmployeeInfo(searchDto));
   }
 
 }
