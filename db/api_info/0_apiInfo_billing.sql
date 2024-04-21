@@ -283,6 +283,8 @@ call insert_reg_api_info('post_/api/v1/billing/invoice-report/generate-ambulance
 call insert_reg_api_info('post_/api/v1/billing/invoice/add-other-invoice-detail', 'post', '/api/v1/billing/invoice/add-other-invoice-detail', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/apply-other-discount-policy', 'post', '/api/v1/billing/ipd-invoice/apply-other-discount-policy', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/apply-discount-policy', 'post', '/api/v1/billing/ipd-invoice/apply-discount-policy', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/generate-challan-report', 'get', '/api/v1/billing/invoice-report/generate-challan-report', 'Billing');
+
 
 
 
