@@ -338,4 +338,27 @@ call insert_reg_api_info('put_/api/v1/clinical/driver-roaster', 'put', '/api/v1/
 call insert_reg_api_info('post_/api/v1/clinical/occupied-vehicle/search', 'post', '/api/v1/clinical/occupied-vehicle/search', 'Clinical');
 call insert_reg_api_info('delete_/api/v1/clinical/occupied-vehicle', 'delete', '/api/v1/clinical/occupied-vehicle', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/vehicle-roaster', 'put', '/api/v1/clinical/vehicle-roaster', 'Clinical');
+
+
+call insert_reg_api_info('post_/api/v1/clinical/equipment', 'post', '/api/v1/clinical/equipment', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/equipment', 'put', '/api/v1/clinical/equipment', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/equipment/search', 'post', '/api/v1/clinical/equipment/search', 'Clinical');
+
+call insert_reg_api_info('post_/api/v1/clinical/equipment-labeling', 'post', '/api/v1/clinical/equipment-labeling', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/equipment-labeling', 'put', '/api/v1/clinical/equipment-labeling', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/equipment-labeling/search', 'post', '/api/v1/clinical/equipment-labeling/search', 'Clinical');
+
+call insert_reg_api_info('post_/api/v1/clinical/equipment-requisition', 'post', '/api/v1/clinical/equipment-requisition', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/equipment-requisition/search', 'post', '/api/v1/clinical/equipment-requisition/search', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/equipment-requisition/submit', 'put', '/api/v1/clinical/equipment-requisition/submit', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/equipment-issue/search', 'post', '/api/v1/clinical/equipment-issue/search', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/equipment-requisition/approve', 'put', '/api/v1/clinical/equipment-requisition/approve', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/equipment-requisition/verify-issue', 'post', '/api/v1/clinical/equipment-requisition/verify-issue', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/equipment-issue', 'post', '/api/v1/clinical/equipment-issue', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/equipment-maintenance-requests', 'post', '/api/v1/clinical/equipment-maintenance-requests', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/equipment-maintenance-requests', 'put', '/api/v1/clinical/equipment-maintenance-requests', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/equipment-maintenance-requests/search', 'post', '/api/v1/clinical/equipment-maintenance-requests/search', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/equipment-maintenance-requests/service-confirm', 'put', '/api/v1/clinical/equipment-maintenance-requests/service-confirm', 'Clinical');
+
+
 ;
