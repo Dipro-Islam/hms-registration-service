@@ -5,6 +5,7 @@ import co.egen.somch.registration.controller.request_dto.EmployeeSearchDto;
 import co.egen.somch.registration.entity.QEmployee;
 import com.querydsl.core.BooleanBuilder;
 import com.querydsl.core.types.Predicate;
+import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.util.CollectionUtils;
 
@@ -64,8 +65,9 @@ public class EmployeePredicateService {
     if (!CollectionUtils.isEmpty(searchDto.getEmployeeNcIdList())) {
       builder.and(qEmployee.employeeNcId.in(searchDto.getEmployeeNcIdList()));
     }
-
-    builder.and(qEmployee.enabled.eq(true));
+    if(ObjectUtils.isNotEmpty(searchDto.getEnabled())) {
+      builder.and(qEmployee.enabled.eq(searchDto.getEnabled()));
+    }
 
     if (StringUtils.isNotEmpty(searchDto.getUsernameFullNameEmployeeNcIdAutoSearch())) {
       BooleanBuilder orBuilder2 = new BooleanBuilder();

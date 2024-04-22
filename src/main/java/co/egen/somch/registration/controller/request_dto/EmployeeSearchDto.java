@@ -29,4 +29,5 @@ public class EmployeeSearchDto {
     private String usernameFullNameEmployeeNcIdAutoSearch;
     private Integer page;
     private Integer size = 10;
+    private Boolean enabled;
 }
