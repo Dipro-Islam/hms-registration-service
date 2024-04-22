@@ -271,3 +271,10 @@ call insert_reg_api_info('post_/api/v1/pharmacy/store-dashboard/category-wise-cu
 call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition-dashboard/store-wise-requisition', 'post', '/api/v1/pharmacy/item-requisition-dashboard/store-wise-requisition', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition-dashboard/category-wise-requisition', 'post', '/api/v1/pharmacy/item-requisition-dashboard/category-wise-requisition', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/item-consumption-dashboard/store-wise-consumption', 'post', '/api/v1/pharmacy/item-consumption-dashboard/store-wise-consumption', 'Pharmacy');
+
+call insert_reg_api_info('get_/api/v1/pharmacy/purchase-order/get-purchase-order-by-id', 'get', '/api/v1/pharmacy/purchase-order/get-purchase-order-by-id', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/pharmacy/purchase-order/print', 'get', '/api/v1/pharmacy/purchase-order/print', 'Pharmacy');
+call insert_reg_api_info('put_/api/v1/pharmacy/item-receive/billing-confirmation', 'put', '/api/v1/pharmacy/item-receive/billing-confirmation', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/print-po-invoice', 'get', '/api/v1/billing/invoice-report/print-po-invoice', 'Pharmacy');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/print-po-supplier-invoice', 'get', '/api/v1/billing/invoice-report/print-po-supplier-invoice', 'Pharmacy');
+
