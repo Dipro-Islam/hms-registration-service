@@ -54,6 +54,8 @@ call insert_reg_api_info('post_/api/v1/clinical/blood-allotment', 'post', '/api/
 call insert_reg_api_info('post_/api/v1/clinical/blood-allotment/blood-allotment-search-by-blood-requisition-id', 'post', '/api/v1/clinical/blood-allotment/blood-allotment-search-by-blood-requisition-id', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/blood-allotment/search', 'post', '/api/v1/clinical/blood-allotment/search', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/blood-allotment/return', 'post', '/api/v1/clinical/blood-allotment/return', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-requisition-report/generate-blood-requisition-report', 'post', '/api/v1/clinical/blood-requisition-report/generate-blood-requisition-report', 'Clinical');
+
 
 call insert_reg_api_info('post_/api/v1/clinical/blood-campaign', 'post', '/api/v1/clinical/blood-campaign', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/blood-campaign/search', 'post', '/api/v1/clinical/blood-campaign/search', 'Clinical');
@@ -155,6 +157,7 @@ call insert_reg_api_info('put_/api/v1/clinical/death-declaration-info/update-dea
 call insert_reg_api_info('post_/api/v1/clinical/discharge-request', 'post', '/api/v1/clinical/discharge-request', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/discharge-request/search', 'post', '/api/v1/clinical/discharge-request/search', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/discharge-request/update-discharge-request-status', 'put', '/api/v1/clinical/discharge-request/update-discharge-request-status', 'Clinical');
+call insert_reg_api_info('get_/api/v1/clinical/discharge-request/print-discharge-certificate', 'get', '/api/v1/clinical/discharge-request/print-discharge-certificate', 'Clinical');
 
 call insert_reg_api_info('post_/api/v1/clinical/discontinue-treatment', 'post', '/api/v1/clinical/discontinue-treatment', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/discontinue-treatment/search', 'post', '/api/v1/clinical/discontinue-treatment/search', 'Clinical');
@@ -255,6 +258,7 @@ call insert_reg_api_info('put_/api/v1/clinical/ot-pre-anaesthesia-check', 'put',
 call insert_reg_api_info('post_/api/v1/clinical/ot-requisition', 'post', '/api/v1/clinical/ot-requisition', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/ot-requisition', 'put', '/api/v1/clinical/ot-requisition', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/ot-requisition/search', 'post', '/api/v1/clinical/ot-requisition/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/ot-requisition/search-with-medication', 'post', '/api/v1/clinical/ot-requisition/search-with-medication', 'Clinical');
 
 call insert_reg_api_info('post_/api/v1/clinical/ot-schedule', 'post', '/api/v1/clinical/ot-schedule', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/ot-schedule', 'put', '/api/v1/clinical/ot-schedule', 'Clinical');
@@ -276,6 +280,7 @@ call insert_reg_api_info('put_/api/v1/clinical/patient-admission-info/update-pat
 call insert_reg_api_info('put_/api/v1/clinical/patient-admission-info/update-patient-admission-info-status-and-assign-bed', 'put', '/api/v1/clinical/patient-admission-info/update-patient-admission-info-status-and-assign-bed', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/patient-admission-info/update-patient-admission-info-for-death-declare', 'put', '/api/v1/clinical/patient-admission-info/update-patient-admission-info-for-death-declare', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/patient-admission-info/search', 'post', '/api/v1/clinical/patient-admission-info/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/patient-admission-info/search-by-patient', 'post', '/api/v1/clinical/patient-admission-info/search-by-patient', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/patient-admission-info/update-patient-admission-info-status', 'put', '/api/v1/clinical/patient-admission-info/update-patient-admission-info-status', 'Clinical');
 
 call insert_reg_api_info('post_/api/v1/clinical/patient-consent-paper', 'post', '/api/v1/clinical/patient-consent-paper', 'Clinical');
@@ -299,6 +304,9 @@ call insert_reg_api_info('post_/api/v1/clinical/patient-police-case', 'post', '/
 call insert_reg_api_info('put_/api/v1/clinical/patient-police-case', 'put', '/api/v1/clinical/patient-police-case', 'Clinical');
 call insert_reg_api_info('delete_/api/v1/clinical/patient-police-case', 'delete', '/api/v1/clinical/patient-police-case', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/patient-police-case/search', 'post', '/api/v1/clinical/patient-police-case/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/patient-police-case/save-with-police-case-doc', 'post', '/api/v1/clinical/patient-police-case/save-with-police-case-doc', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/patient-police-case-doc/search', 'post', '/api/v1/clinical/patient-police-case-doc/search', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/patient-police-case/update-with-police-case-doc', 'put', '/api/v1/clinical/patient-police-case/update-with-police-case-doc', 'Clinical');
 
 call insert_reg_api_info('post_/api/v1/clinical/patient-vital', 'post', '/api/v1/clinical/patient-vital', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/patient-vital/search', 'post', '/api/v1/clinical/patient-vital/search', 'Clinical');
