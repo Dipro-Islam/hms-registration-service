@@ -96,6 +96,8 @@ call insert_reg_api_info('get_/api/v1/opd/prescription-report/print-eye-prescrip
 call insert_reg_api_info('get_/api/v1/opd/prescription-report/print-dental-prescription', 'get', '/api/v1/opd/prescription-report/print-dental-prescription', 'OPD');
 call insert_reg_api_info('get_/api/v1/opd/prescription-report/print-therapy-prescription', 'get', '/api/v1/opd/prescription-report/print-therapy-prescription', 'OPD');
 call insert_reg_api_info('get_/api/v1/opd/prescription-report/generate-emergency-prescription-list-report', 'get', '/api/v1/opd/prescription-report/generate-emergency-prescription-list-report', 'OPD');
+call insert_reg_api_info('get_/api/v1/opd/prescription-report/print-ipd-prescription', 'get', '/api/v1/opd/prescription-report/print-ipd-prescription', 'OPD');
+call insert_reg_api_info('get_/api/v1/opd/prescription-report/print-discharge-summary', 'get', '/api/v1/opd/prescription-report/print-discharge-summary', 'OPD');
 
 call insert_reg_api_info('post_/api/v1/opd/prescription-template', 'post', '/api/v1/opd/prescription-template', 'OPD');
 call insert_reg_api_info('put_/api/v1/opd/prescription-template', 'put', '/api/v1/opd/prescription-template', 'OPD');
