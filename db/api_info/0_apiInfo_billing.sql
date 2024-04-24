@@ -284,7 +284,7 @@ call insert_reg_api_info('post_/api/v1/billing/invoice/add-other-invoice-detail'
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/apply-other-discount-policy', 'post', '/api/v1/billing/ipd-invoice/apply-other-discount-policy', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/apply-discount-policy', 'post', '/api/v1/billing/ipd-invoice/apply-discount-policy', 'Billing');
 call insert_reg_api_info('get_/api/v1/billing/invoice-report/generate-challan-report', 'get', '/api/v1/billing/invoice-report/generate-challan-report', 'Billing');
-call insert_reg_api_info('post_/api/v1/billing/opd-invoice-without-prescription/apply-discount-for-added-investigation', 'post', '/api/v1/billing/opd-invoice-without-prescription/apply-discount-for-added-investigation', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/opd-invoice-without-prescription/apply-discount-for-added-test', 'post', '/api/v1/billing/opd-invoice-without-prescription/apply-discount-for-added-test', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/opd-invoice-without-prescription/radiology', 'post', '/api/v1/billing/opd-invoice-without-prescription/radiology', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/opd-invoice-without-prescription/laboratory', 'post', '/api/v1/billing/opd-invoice-without-prescription/laboratory', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/opd-invoice-without-prescription/pathology', 'post', '/api/v1/billing/opd-invoice-without-prescription/pathology', 'Billing');
