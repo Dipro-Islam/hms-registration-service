@@ -62,4 +62,5 @@ call insert_reg_api_info('post_/api/v1/ris/test-reporting/get-patient-test', 'po
 call insert_reg_api_info('get_/api/v1/ris/test-reporting/get-patient-test', 'get', '/api/v1/ris/test-reporting/get-patient-test', 'Radiology');
 call insert_reg_api_info('put_/api/v1/ris/test-reporting/image-recapture', 'put', '/api/v1/ris/test-reporting/image-recapture', 'Radiology');
 call insert_reg_api_info('put_/api/v1/ris/test-reporting/save-test-report', 'put', '/api/v1/ris/test-reporting/save-test-report', 'Radiology');
+call insert_reg_api_info('post_/api/v1/ris/test-integral/search-for-billing-without-prescription', 'post', '/api/v1/ris/test-integral/search-for-billing-without-prescription', 'Radiology');
 
