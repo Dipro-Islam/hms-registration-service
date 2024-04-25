@@ -158,6 +158,7 @@ call insert_reg_api_info('post_/api/v1/clinical/discharge-request', 'post', '/ap
 call insert_reg_api_info('post_/api/v1/clinical/discharge-request/search', 'post', '/api/v1/clinical/discharge-request/search', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/discharge-request/update-discharge-request-status', 'put', '/api/v1/clinical/discharge-request/update-discharge-request-status', 'Clinical');
 call insert_reg_api_info('get_/api/v1/clinical/discharge-request/print-discharge-certificate', 'get', '/api/v1/clinical/discharge-request/print-discharge-certificate', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/discharge-request/discharged-and-update-bed-status', 'put', '/api/v1/clinical/discharge-request/discharged-and-update-bed-status', 'Clinical');
 
 call insert_reg_api_info('post_/api/v1/clinical/discontinue-treatment', 'post', '/api/v1/clinical/discontinue-treatment', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/discontinue-treatment/search', 'post', '/api/v1/clinical/discontinue-treatment/search', 'Clinical');
