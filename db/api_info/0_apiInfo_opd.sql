@@ -14,6 +14,8 @@ call insert_reg_api_info('post_/api/v1/opd/appointment/download-daily-patient-li
 
 call insert_reg_api_info('post_/api/v1/opd/appointment-queue/search', 'post', '/api/v1/opd/appointment-queue/search', 'OPD');
 
+call insert_reg_api_info('post_/api/v1/opd/ipd-referred-info/search', 'post', '/api/v1/opd/ipd-referred-info/search', 'OPD');
+
 call insert_reg_api_info('post_/api/v1/opd/appointment-report/generate-ticket-appointment-detail-report', 'post', '/api/v1/opd/appointment-report/generate-ticket-appointment-detail-report', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/appointment-report/generate-ticket-collection-summary-report', 'post', '/api/v1/opd/appointment-report/generate-ticket-collection-summary-report', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/appointment-report/generate-ticket-appointment-summary-report', 'post', '/api/v1/opd/appointment-report/generate-ticket-appointment-summary-report', 'OPD');
