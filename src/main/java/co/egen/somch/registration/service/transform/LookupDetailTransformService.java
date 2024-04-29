@@ -15,11 +15,10 @@ public class LookupDetailTransformService {
 			.setId(lookupDetail.getId())
 			.setName(lookupDetail.getName())
 			.setDescription(lookupDetail.getDescription())
-
-			.setParentLookupDetail(
+			/*.setParentLookupDetail(
         Objects.nonNull(lookupDetail.getParentLookupDetail()) ?
         LookupDetailTransformService.mapLookupDetailDto(lookupDetail.getParentLookupDetail(), new LookupDetailDto()) : null
-      )
+      )*/
 			.setParentId(lookupDetail.getParentId())
 			.setSerialNo(lookupDetail.getSerialNo())
 			.setLookupEnumKey(lookupDetail.getLookupEnumKey())
@@ -34,10 +33,10 @@ public class LookupDetailTransformService {
 			.setId(lookupDetailDto.getId())
 			.setName(lookupDetailDto.getName())
 			.setDescription(lookupDetailDto.getDescription())
-      .setParentLookupDetail(
+      /*.setParentLookupDetail(
         Objects.nonNull(lookupDetailDto.getParentLookupDetail()) ?
           LookupDetailTransformService.mapLookupDetail(new LookupDetail(), lookupDetailDto.getParentLookupDetail()) : null
-      )
+      )*/
       .setParentId(lookupDetailDto.getParentId())
 			.setSerialNo(lookupDetailDto.getSerialNo())
       .setLookupEnumKey(lookupDetailDto.getLookupEnumKey())
