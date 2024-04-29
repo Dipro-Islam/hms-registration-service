@@ -203,6 +203,8 @@ call insert_reg_api_info('put_/api/v1/clinical/icu-staying-timeline', 'put', '/a
 call insert_reg_api_info('delete_/api/v1/clinical/icu-staying-timeline', 'delete', '/api/v1/clinical/icu-staying-timeline', 'Clinical');
 call insert_reg_api_info('get_/api/v1/clinical/icu-staying-timeline', 'get', '/api/v1/clinical/icu-staying-timeline', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/icu-staying-timeline/search', 'post', '/api/v1/clinical/icu-staying-timeline/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/icu-request/search', 'post', '/api/v1/clinical/icu-request/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/icu-request', 'post', '/api/v1/clinical/icu-request', 'Clinical');
 
 call insert_reg_api_info('post_/api/v1/clinical/ipd-unit', 'post', '/api/v1/clinical/ipd-unit', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/ipd-unit', 'put', '/api/v1/clinical/ipd-unit', 'Clinical');
@@ -283,6 +285,11 @@ call insert_reg_api_info('put_/api/v1/clinical/patient-admission-info/update-pat
 call insert_reg_api_info('post_/api/v1/clinical/patient-admission-info/search', 'post', '/api/v1/clinical/patient-admission-info/search', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/patient-admission-info/search-by-patient', 'post', '/api/v1/clinical/patient-admission-info/search-by-patient', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/patient-admission-info/update-patient-admission-info-status', 'put', '/api/v1/clinical/patient-admission-info/update-patient-admission-info-status', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/patient-admission-info/update-patient-admission-info-status-and-without-assign-bed', 'put', '/api/v1/clinical/patient-admission-info/update-patient-admission-info-status-and-without-assign-bed', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/patient-admission-report/patient-admission-report', 'post', '/api/v1/clinical/patient-admission-report/patient-admission-report', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/patient-admission-report/patient-transfer-report', 'post', '/api/v1/clinical/patient-admission-report/patient-transfer-report', 'Clinical');
+
+
 
 call insert_reg_api_info('post_/api/v1/clinical/patient-consent-paper', 'post', '/api/v1/clinical/patient-consent-paper', 'Clinical');
 
@@ -368,6 +375,23 @@ call insert_reg_api_info('post_/api/v1/clinical/equipment-maintenance-requests',
 call insert_reg_api_info('put_/api/v1/clinical/equipment-maintenance-requests', 'put', '/api/v1/clinical/equipment-maintenance-requests', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/equipment-maintenance-requests/search', 'post', '/api/v1/clinical/equipment-maintenance-requests/search', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/equipment-maintenance-requests/service-confirm', 'put', '/api/v1/clinical/equipment-maintenance-requests/service-confirm', 'Clinical');
+
+call insert_reg_api_info('post_/api/v1/clinical/blood-bank-report/generate-blood-donor-transfusion-report', 'post', '/api/v1/clinical/blood-bank-report/generate-blood-donor-transfusion-report', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-collection/save-blood-collection', 'post', '/api/v1/clinical/blood-collection/save-blood-collection', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-bank-report/generate-blood-collection-bar-code-report', 'post', '/api/v1/clinical/blood-bank-report/generate-blood-collection-bar-code-report', 'Clinical');
+call insert_reg_api_info('get_/api/v1/clinical/blood-allotment/get-blood-allotment', 'get', '/api/v1/clinical/blood-allotment/get-blood-allotment', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-allotment/save-blood-allotment', 'post', '/api/v1/clinical/blood-allotment/save-blood-allotment', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-allotment/get-blood-allotment-page', 'post', '/api/v1/clinical/blood-allotment/get-blood-allotment-page', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-allotment/save-blood-allotment-return', 'post', '/api/v1/clinical/blood-allotment/save-blood-allotment-return', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-stock/save_blood_discard', 'post', '/api/v1/clinical/blood-stock/save_blood_discard', 'Clinical');
+call insert_reg_api_info('post_/api/v1/billing/invoice-report/generate-test-wise-information-report', 'post', '/api/v1/billing/invoice-report/generate-test-wise-information-report', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-bank-report/generate-stock-register-report', 'post', '/api/v1/clinical/blood-bank-report/generate-stock-register-report', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-bank-report/generate-blood-collection-detail-report', 'post', '/api/v1/clinical/blood-bank-report/generate-blood-collection-detail-report', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-bank-report/generate-blood-issue-information-report', 'post', '/api/v1/clinical/blood-bank-report/generate-blood-issue-information-report', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-bank-report/generate-blood-discard-information-report', 'post', '/api/v1/clinical/blood-bank-report/generate-blood-discard-information-report', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-bank-report/generate-blood-discard-information-report', 'post', '/api/v1/clinical/blood-bank-report/generate-blood-discard-information-report', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-bank-report/generate-even-days-passing-blood-information-report', 'post', '/api/v1/clinical/blood-bank-report/generate-even-days-passing-blood-information-report', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/blood-bank-report/generate-seven-days-above-passing-blood-information-report', 'post', '/api/v1/clinical/blood-bank-report/generate-seven-days-above-passing-blood-information-report', 'Clinical');
 
 
 ;
