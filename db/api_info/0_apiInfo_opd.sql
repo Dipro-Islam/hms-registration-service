@@ -14,6 +14,8 @@ call insert_reg_api_info('post_/api/v1/opd/appointment/download-daily-patient-li
 
 call insert_reg_api_info('post_/api/v1/opd/appointment-queue/search', 'post', '/api/v1/opd/appointment-queue/search', 'OPD');
 
+call insert_reg_api_info('post_/api/v1/opd/ipd-referred-info/search', 'post', '/api/v1/opd/ipd-referred-info/search', 'OPD');
+
 call insert_reg_api_info('post_/api/v1/opd/appointment-report/generate-ticket-appointment-detail-report', 'post', '/api/v1/opd/appointment-report/generate-ticket-appointment-detail-report', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/appointment-report/generate-ticket-collection-summary-report', 'post', '/api/v1/opd/appointment-report/generate-ticket-collection-summary-report', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/appointment-report/generate-ticket-appointment-summary-report', 'post', '/api/v1/opd/appointment-report/generate-ticket-appointment-summary-report', 'OPD');
@@ -69,13 +71,14 @@ call insert_reg_api_info('post_/api/v1/opd/prescription/update-prescription-with
 call insert_reg_api_info('delete_/api/v1/opd/prescription', 'delete', '/api/v1/opd/prescription', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/prescription/search', 'post', '/api/v1/opd/prescription/search', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/prescription/findOne', 'post', '/api/v1/opd/prescription/findOne', 'OPD');
-call insert_reg_api_info('post_/api/v1/opd/prescription/findOne-for-discharge"', 'post', '/api/v1/opd/prescription/findOne-for-discharge"', 'OPD');
+call insert_reg_api_info('post_/api/v1/opd/prescription/findOne-for-discharge', 'post', '/api/v1/opd/prescription/findOne-for-discharge', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/prescription/findOne/PrescribeByAnyone', 'post', '/api/v1/opd/prescription/findOne/PrescribeByAnyone', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/prescription/findOne/by-patient', 'post', '/api/v1/opd/prescription/findOne/by-patient', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/prescription/search-with-eye', 'post', '/api/v1/opd/prescription/search-with-eye', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/prescription/search-with-dental-clinical-finding', 'post', '/api/v1/opd/prescription/search-with-dental-clinical-finding', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/prescription/search-with-dental-treatment-plan', 'post', '/api/v1/opd/prescription/search-with-dental-treatment-plan', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/prescription/search-with-prescription-treatment', 'post', '/api/v1/opd/prescription/search-with-prescription-treatment', 'OPD');
+call insert_reg_api_info('post_/api/v1/opd/prescription/continue-prescription', 'post', '/api/v1/opd/prescription/continue-prescription', 'OPD');
 
 call insert_reg_api_info('post_/api/v1/opd/prescription-dental-treatment-plan/search', 'post', '/api/v1/opd/prescription-dental-treatment-plan/search', 'OPD');
 

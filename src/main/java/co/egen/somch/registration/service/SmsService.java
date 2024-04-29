@@ -19,7 +19,7 @@ public class SmsService {
     RestTemplate restTemplate = new RestTemplate();
     Map<String, String> params = new HashMap<>();
     params.put("to", mobile);
-    params.put("token", "0b4455f4533d5a56d6de53db180446c2");
+    params.put("token", "1094619504717138802474480a7189c15489de4d85ae905cd227a");
     params.put("message", "Your otp is: " + otp + " .It will expire after " + expired + " minutes.");
     String fooResourceUrl = "http://api.greenweb.com.bd/api.php?token={token}&to={to}&message={message}";
     ResponseEntity<String> response = restTemplate.getForEntity(fooResourceUrl, String.class, params);
