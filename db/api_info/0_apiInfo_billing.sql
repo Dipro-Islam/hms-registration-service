@@ -216,6 +216,8 @@ call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medi
 call insert_reg_api_info('post_/api/v1/billing/invoice-report/department-wise-collection-report-detail', 'post', '/api/v1/billing/invoice-report/department-wise-collection-report-detail', 'Billing');
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
 call insert_reg_api_info('post_/api/v1/billing/invoice-report/print-ipd-invoice', 'post', '/api/v1/billing/invoice-report/print-ipd-invoice', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/print-ipd-admission-fee-invoice-hospital-copy', 'get', '/api/v1/billing/invoice-report/print-ipd-admission-fee-invoice-hospital-copy', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/print-ipd-admission-fee-invoice-customer-copy', 'get', '/api/v1/billing/invoice-report/print-ipd-admission-fee-invoice-customer-copy', 'Billing');
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
 call insert_reg_api_info('post_/api/v1/billing/invoice-report/print-po-invoice', 'post', '/api/v1/billing/invoice-report/print-po-invoice', 'Billing');
 
