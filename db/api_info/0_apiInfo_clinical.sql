@@ -205,6 +205,7 @@ call insert_reg_api_info('get_/api/v1/clinical/icu-staying-timeline', 'get', '/a
 call insert_reg_api_info('post_/api/v1/clinical/icu-staying-timeline/search', 'post', '/api/v1/clinical/icu-staying-timeline/search', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/icu-request/search', 'post', '/api/v1/clinical/icu-request/search', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/icu-request', 'post', '/api/v1/clinical/icu-request', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/icu-request/update-icu-request-status', 'put', '/api/v1/clinical/icu-request/update-icu-request-status', 'Clinical');
 
 call insert_reg_api_info('post_/api/v1/clinical/ipd-unit', 'post', '/api/v1/clinical/ipd-unit', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/ipd-unit', 'put', '/api/v1/clinical/ipd-unit', 'Clinical');
@@ -292,6 +293,8 @@ call insert_reg_api_info('post_/api/v1/clinical/patient-admission-report/patient
 
 
 call insert_reg_api_info('post_/api/v1/clinical/patient-consent-paper', 'post', '/api/v1/clinical/patient-consent-paper', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/patient-consent-paper/search-with-doc', 'post', '/api/v1/clinical/patient-consent-paper/search-with-doc', 'Clinical');
+call insert_reg_api_info('get_/api/v1/clinical/patient-consent-paper/download-patient-consent-paper-report', 'get', '/api/v1/clinical/patient-consent-paper/download-patient-consent-paper-report', 'Clinical');
 
 call insert_reg_api_info('post_/api/v1/clinical/patient-death-registration', 'post', '/api/v1/clinical/patient-death-registration', 'Clinical');
 call insert_reg_api_info('get_/api/v1/clinical/patient-death-registration/print-death-certificate', 'get', '/api/v1/clinical/patient-death-registration/print-death-certificate', 'Clinical');
