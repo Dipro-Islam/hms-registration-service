@@ -159,6 +159,7 @@ call insert_reg_api_info('post_/api/v1/clinical/discharge-request/search', 'post
 call insert_reg_api_info('put_/api/v1/clinical/discharge-request/update-discharge-request-status', 'put', '/api/v1/clinical/discharge-request/update-discharge-request-status', 'Clinical');
 call insert_reg_api_info('get_/api/v1/clinical/discharge-request/print-discharge-certificate', 'get', '/api/v1/clinical/discharge-request/print-discharge-certificate', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/discharge-request/discharged-and-update-bed-status', 'put', '/api/v1/clinical/discharge-request/discharged-and-update-bed-status', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/discharge-request/update-discharge-request-house-keeping-clearance-status', 'put', '/api/v1/clinical/discharge-request/update-discharge-request-house-keeping-clearance-status', 'Clinical');
 
 call insert_reg_api_info('post_/api/v1/clinical/discontinue-treatment', 'post', '/api/v1/clinical/discontinue-treatment', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/discontinue-treatment/search', 'post', '/api/v1/clinical/discontinue-treatment/search', 'Clinical');
@@ -395,6 +396,16 @@ call insert_reg_api_info('post_/api/v1/clinical/blood-bank-report/generate-blood
 call insert_reg_api_info('post_/api/v1/clinical/blood-bank-report/generate-blood-discard-information-report', 'post', '/api/v1/clinical/blood-bank-report/generate-blood-discard-information-report', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/blood-bank-report/generate-even-days-passing-blood-information-report', 'post', '/api/v1/clinical/blood-bank-report/generate-even-days-passing-blood-information-report', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/blood-bank-report/generate-seven-days-above-passing-blood-information-report', 'post', '/api/v1/clinical/blood-bank-report/generate-seven-days-above-passing-blood-information-report', 'Clinical');
+
+call insert_reg_api_info('post_/api/v1/clinical/record-room-patient-registration/search', 'post', '/api/v1/clinical/record-room-patient-registration/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/record-room-patient-registration', 'post', '/api/v1/clinical/record-room-patient-registration', 'Clinical');
+call insert_reg_api_info('get_/api/v1/clinical/record-room-patient-registration/print-barcode', 'get', '/api/v1/clinical/record-room-patient-registration/print-barcode', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/record-room-certificate-requisition/search', 'post', '/api/v1/clinical/record-room-certificate-requisition/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/record-room-file-retrieval-request/search', 'post', '/api/v1/clinical/record-room-file-retrieval-request/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/record-room-file-retrieval-request/save-and-send-request', 'post', '/api/v1/clinical/record-room-file-retrieval-request/save-and-send-request', 'Clinical');
+
+call insert_reg_api_info('post_/api/v1/clinical/document-record', 'post', '/api/v1/clinical/document-record', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/document-record/search', 'post', '/api/v1/clinical/document-record/search', 'Clinical');
 
 
 ;
