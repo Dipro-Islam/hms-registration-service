@@ -412,4 +412,10 @@ call insert_reg_api_info('post_/api/v1/clinical/document-record', 'post', '/api/
 call insert_reg_api_info('post_/api/v1/clinical/document-record/search', 'post', '/api/v1/clinical/document-record/search', 'Clinical');
 
 
+call insert_reg_api_info('post_/api/v1/clinical/admission-dashboard/department-wise-current-admitted-patient', 'post', '/api/v1/clinical/admission-dashboard/department-wise-current-admitted-patient', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/admission-dashboard/department-wise-new-admitted-patient', 'post', '/api/v1/clinical/admission-dashboard/department-wise-new-admitted-patient', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/admission-dashboard/department-wise-discharge-patient', 'post', '/api/v1/clinical/admission-dashboard/department-wise-discharge-patient', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/admission-dashboard/department-wise-death-patient', 'post', '/api/v1/clinical/admission-dashboard/department-wise-death-patient', 'Clinical');
+
+
 ;
