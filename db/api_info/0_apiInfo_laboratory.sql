@@ -171,5 +171,8 @@ call insert_reg_api_info('get_/api/v1/lis/test-template-setup/get-all-enabled', 
 call insert_reg_api_info('delete_/api/v1/lis/test-template-setup', 'delete', '/api/v1/lis/test-template-setup', 'Laboratory');
 
 
+call insert_reg_api_info('post_/api/v1/lis/patient-test-result/generate-donor-report-by-invoice-detail-id', 'post', '/api/v1/lis/patient-test-result/generate-donor-report-by-invoice-detail-id', 'Laboratory');
+
+
 
 
