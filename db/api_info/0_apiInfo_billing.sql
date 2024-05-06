@@ -293,6 +293,9 @@ call insert_reg_api_info('post_/api/v1/billing/opd-invoice-without-prescription/
 call insert_reg_api_info('post_/api/v1/billing/opd-invoice-without-prescription/blood-bank', 'post', '/api/v1/billing/opd-invoice-without-prescription/blood-bank', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/opd-invoice-without-prescription/other-invoice', 'post', '/api/v1/billing/opd-invoice-without-prescription/other-invoice', 'Billing');
 
+call insert_reg_api_info('post_/api/v1/billing/invoice-report/category-wise-sell-report-summary', 'post', '/api/v1/billing/invoice-report/category-wise-sell-report-summary', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/invoice-report/category-wise-sell-report-detail', 'post', '/api/v1/billing/invoice-report/category-wise-sell-report-detail', 'Billing');
+
 
 
 
