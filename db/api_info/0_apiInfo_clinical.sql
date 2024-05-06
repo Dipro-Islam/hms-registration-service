@@ -234,6 +234,10 @@ call insert_reg_api_info('post_/api/v1/clinical/new-born-info', 'post', '/api/v1
 call insert_reg_api_info('post_/api/v1/clinical/ot-anaesthesia-consent-form', 'post', '/api/v1/clinical/ot-anaesthesia-consent-form', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/ot-anaesthesia-consent-form', 'put', '/api/v1/clinical/ot-anaesthesia-consent-form', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/ot-anaesthesia-consent-form/search', 'post', '/api/v1/clinical/ot-anaesthesia-consent-form/search', 'Clinical');
+call insert_reg_api_info('get_/api/v1/clinical/ot-anaesthesia-consent-form/print-ot-anaesthesia-consent-form', 'get', '/api/v1/clinical/ot-anaesthesia-consent-form/print-ot-anaesthesia-consent-form', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/ot-pre-anaesthesia-check/search', 'post', '/api/v1/clinical/ot-pre-anaesthesia-check/search', 'Clinical');
+call insert_reg_api_info('get_/api/v1/clinical/ot-pre-anaesthesia-check/print-anaesthetic-record', 'get', '/api/v1/clinical/ot-pre-anaesthesia-check/print-anaesthetic-record', 'Clinical');
+
 
 call insert_reg_api_info('post_/api/v1/clinical/ot-block-department', 'post', '/api/v1/clinical/ot-block-department', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/ot-block-department', 'put', '/api/v1/clinical/ot-block-department', 'Clinical');
@@ -242,6 +246,7 @@ call insert_reg_api_info('post_/api/v1/clinical/ot-block-department/search', 'po
 call insert_reg_api_info('post_/api/v1/clinical/ot-block-room', 'post', '/api/v1/clinical/ot-block-room', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/ot-block-room', 'put', '/api/v1/clinical/ot-block-room', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/ot-block-room/search', 'post', '/api/v1/clinical/ot-block-room/search', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/transfer-request/ot-transfer-request-aggregating', 'post', '/api/v1/clinical/transfer-request/ot-transfer-request-aggregating', 'Clinical');
 
 call insert_reg_api_info('post_/api/v1/clinical/other-service-request', 'post', '/api/v1/clinical/other-service-request', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/other-service-request/update-from-prescription', 'put', '/api/v1/clinical/other-service-request/update-from-prescription', 'Clinical');
@@ -268,6 +273,10 @@ call insert_reg_api_info('post_/api/v1/clinical/ot-requisition', 'post', '/api/v
 call insert_reg_api_info('put_/api/v1/clinical/ot-requisition', 'put', '/api/v1/clinical/ot-requisition', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/ot-requisition/search', 'post', '/api/v1/clinical/ot-requisition/search', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/ot-requisition/search-with-medication', 'post', '/api/v1/clinical/ot-requisition/search-with-medication', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/ot-requisition/update-ot-fit-and-unfit', 'put', '/api/v1/clinical/ot-requisition/update-ot-fit-and-unfit', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/ot-requisition/update-ot-ongoing', 'put', '/api/v1/clinical/ot-requisition/update-ot-ongoing', 'Clinical');
+call insert_reg_api_info('get_/api/v1/clinical/ot-requisition/print-ot-note', 'get', '/api/v1/clinical/ot-requisition/print-ot-note', 'Clinical');
+
 
 call insert_reg_api_info('post_/api/v1/clinical/ot-schedule', 'post', '/api/v1/clinical/ot-schedule', 'Clinical');
 call insert_reg_api_info('put_/api/v1/clinical/ot-schedule', 'put', '/api/v1/clinical/ot-schedule', 'Clinical');
