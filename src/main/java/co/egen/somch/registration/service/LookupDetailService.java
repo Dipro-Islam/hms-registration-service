@@ -17,16 +17,18 @@ import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.*;
+import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
 import javax.persistence.EntityManager;
-import javax.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
+import org.springframework.data.redis.core.RedisTemplate;
 
 @Service
 @Slf4j
@@ -35,8 +37,8 @@ public class LookupDetailService {
 
   private final EntityManager entityManager;
   private final LookupDetailRepository lookupDetailRepository;
-  private final LookupEnumService lookupEnumService;
   private final EntityValidationService entityValidationService;
+  private final RedisTemplate<String, String> redisTemplate;
 
   @org.springframework.transaction.annotation.Transactional
   public LookupDetailDto save(LookupDetailDto lookupDetailDto) {
@@ -80,6 +82,13 @@ public class LookupDetailService {
   }
 
   public LookupDetailDto getLookupDetailById(String id) {
+
+    ValueOperations<String, String> valueOps = redisTemplate.opsForValue();
+    if(Boolean.TRUE.equals(redisTemplate.hasKey("lookupDetail3"))) {
+      System.out.println(valueOps.get("lookupDetail3"));
+      return new LookupDetailDto();
+    }
+
     return LookupDetailTransformService.mapLookupDetailDto(
       entityValidationService.validateLookupDetail(id), new LookupDetailDto());
   }
@@ -100,10 +109,28 @@ public class LookupDetailService {
           .and(ld.lookupEnumKey.in(lookupDetailSearchDto.getLookupEnumKeyList()))
       )
       .fetch();
-    return lookupDetailSearchDto.getLookupEnumKeyList()
+
+    if(isRedisConnectionAvailable() && Boolean.TRUE.equals(redisTemplate.hasKey("lookupDetail4"))) {
+      ValueOperations<String, String> valueOps = redisTemplate.opsForValue();
+      System.out.println("lookupDetail4");
+      System.out.println(valueOps.get("lookupDetail4"));
+      return List.of();
+    }
+
+    List<LookupDetailByLookupEnumResponse<LookupDetailDto>> list = lookupDetailSearchDto.getLookupEnumKeyList()
       .stream()
       .map(key -> LookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(key, lookupDetailList))
       .collect(Collectors.toList());
+    ValueOperations<String, String> valueOps = redisTemplate.opsForValue();
+    try {
+      if(isRedisConnectionAvailable()) {
+        valueOps.set("lookupDetail4", new ObjectMapper().writeValueAsString(list), 30, TimeUnit.SECONDS);
+      }
+    } catch (Exception e) {
+      throw new UserInformException("");
+    }
+
+    return list;
   }
 
   public Page<LookupDetailDto> searchLookupDetail(LookupDetailSearchDto lookupDetailSearchDto) {
@@ -145,6 +172,15 @@ public class LookupDetailService {
     } catch (JsonProcessingException e) {
       log.error("Error in LookupDetailDto dto conversion from string !!!");
       throw new RuntimeException(e.getMessage());
+    }
+  }
+
+  public boolean isRedisConnectionAvailable() {
+    try {
+      redisTemplate.opsForValue().get("lookupDetail3");
+      return true;
+    } catch (Exception e) {
+      return false;
     }
   }
 
