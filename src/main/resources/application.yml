@@ -37,3 +37,14 @@ dghs:
   api:
     hrm: https://hrm.dghs.gov.bd/api
 
+
+management:
+  server:
+    port: ${PORT:8014}
+  endpoints:
+    health:
+      enabled: true
+    web:
+      exposure:
+        include: info, health, metrics
+
