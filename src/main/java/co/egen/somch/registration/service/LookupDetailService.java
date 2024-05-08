@@ -6,16 +6,19 @@ import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
 import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.LookupDetailRepository;
+import co.egen.somch.registration.service.cache.LookupDetailCacheService;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.LookupDetailPredicateService;
 import co.egen.somch.registration.service.transform.LookupDetailTransformService;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.data.domain.*;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
@@ -39,6 +42,7 @@ public class LookupDetailService {
   private final LookupDetailRepository lookupDetailRepository;
   private final EntityValidationService entityValidationService;
   private final RedisTemplate<String, String> redisTemplate;
+  private final LookupDetailCacheService lookupDetailCacheService;
 
   @org.springframework.transaction.annotation.Transactional
   public LookupDetailDto save(LookupDetailDto lookupDetailDto) {
@@ -95,6 +99,11 @@ public class LookupDetailService {
 
   public List<LookupDetailByLookupEnumResponse<LookupDetailDto>> getAllLookupDetailPageByEnumKeyList(
     LookupDetailSearchDto lookupDetailSearchDto) {
+
+    if(lookupDetailCacheService.isRedisConnectionAvailable() && Boolean.TRUE.equals(redisTemplate.hasKey("lookupDetail4"))) {
+      return lookupDetailCacheService.getAllLookupDetailPageByEnumKeyListGetCache();
+    }
+
     final QLookupDetail ld = QLookupDetail.lookupDetail;
     final QLookupDetail ldp = new QLookupDetail("ldp");
     final JPAQuery<LookupDetail> query = new JPAQuery<>(entityManager);
@@ -110,26 +119,12 @@ public class LookupDetailService {
       )
       .fetch();
 
-    if(isRedisConnectionAvailable() && Boolean.TRUE.equals(redisTemplate.hasKey("lookupDetail4"))) {
-      ValueOperations<String, String> valueOps = redisTemplate.opsForValue();
-      System.out.println("lookupDetail4");
-      System.out.println(valueOps.get("lookupDetail4"));
-      return List.of();
-    }
-
     List<LookupDetailByLookupEnumResponse<LookupDetailDto>> list = lookupDetailSearchDto.getLookupEnumKeyList()
       .stream()
       .map(key -> LookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(key, lookupDetailList))
       .collect(Collectors.toList());
-    ValueOperations<String, String> valueOps = redisTemplate.opsForValue();
-    try {
-      if(isRedisConnectionAvailable()) {
-        valueOps.set("lookupDetail4", new ObjectMapper().writeValueAsString(list), 30, TimeUnit.SECONDS);
-      }
-    } catch (Exception e) {
-      throw new UserInformException("");
-    }
 
+    lookupDetailCacheService.getAllLookupDetailPageByEnumKeyListSetCache(list);
     return list;
   }
 
