@@ -1,10 +1,10 @@
-http://localhost:9014/actuator/info
+http://localhost:9014/api/v1/registration/actuator/info
 
-http://localhost:9014/actuator/health
+http://localhost:9014/api/v1/registration/actuator/health
 
-http://localhost:9014/actuator/metrics
+http://localhost:9014/api/v1/registration/actuator/metrics
 
-http://localhost:9014/actuator/metrics/hikaricp.connections.usage
-http://localhost:9014/actuator/metrics/jvm.memory.max
-http://localhost:9014/actuator/metrics/jvm.memory.used
-http://localhost:9014/actuator/metrics/jvm.threads.daemon
+http://localhost:9014/api/v1/registration/actuator/metrics/hikaricp.connections.usage
+http://localhost:9014/api/v1/registration/actuator/metrics/jvm.memory.max
+http://localhost:9014/api/v1/registration/actuator/metrics/jvm.memory.used
+http://localhost:9014/api/v1/registration/actuator/metrics/jvm.threads.daemon
