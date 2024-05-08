@@ -40,7 +40,7 @@ dghs:
 
 management:
   server:
-    port: ${PORT:8014}
+    port: ${PORT:9014}
   endpoints:
     health:
       enabled: true
