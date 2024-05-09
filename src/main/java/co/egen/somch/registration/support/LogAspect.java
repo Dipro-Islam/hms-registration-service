@@ -16,12 +16,14 @@ public class LogAspect {
   @Before("execution(* co.egen.somch.registration.controller..*.*(..))")
   public void executionTimeLogBefore(JoinPoint jp) {
     String methodName = jp.getSignature().getName();
-    log.info("{}-> start: execution time: {}, memory used: {}", methodName, Calendar.getInstance().get(Calendar.MILLISECOND), (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1024);
+    log.info("{}-> start: start time before method : {}", methodName, Calendar.getInstance().get(Calendar.MILLISECOND));
+    log.info("{}-> start: currently used memory : {}", methodName, (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1024);
   }
 
   @After("execution(* co.egen.somch.registration.controller..*.*(..))")
   public void executionTimeLogAfter(JoinPoint jp) {
     String methodName = jp.getSignature().getName();
-    log.info("{}-> end: execution time: {}, memory used: {}", methodName, Calendar.getInstance().get(Calendar.MILLISECOND), (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1024);
+    log.info("{}-> end: end time after method : {}", methodName, Calendar.getInstance().get(Calendar.MILLISECOND));
+    log.info("{}-> end: currently used memory: {}", methodName, (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / 1024);
   }
 }
