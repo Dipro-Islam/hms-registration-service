@@ -1,19 +1,24 @@
 package co.egen.somch.registration.service.cache;
 
 import co.egen.somch.common.dto.registration_service.LookupDetailDto;
+import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
 import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
+import co.egen.somch.registration.enums.CacheEnum;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.collections.CollectionUtils;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -22,13 +27,10 @@ public class LookupDetailCacheService {
 
   private final RedisTemplate<String, String> redisTemplate;
 
-  public List<LookupDetailByLookupEnumResponse<LookupDetailDto>> getAllLookupDetailPageByEnumKeyListGetCache() {
+  public List<LookupDetailByLookupEnumResponse<LookupDetailDto>> getAllLookupDetailPageByEnumKeyListGetCache(String hashKey) {
     ValueOperations<String, String> valueOps = redisTemplate.opsForValue();
     try {
-//      for (String key : Objects.requireNonNull(redisTemplate.keys("*"))) {
-//        System.out.println(key);
-//      }
-      return new ObjectMapper().readValue(valueOps.get("lookupDetail4"), new TypeReference<>() {
+      return new ObjectMapper().readValue(valueOps.get(hashKey), new TypeReference<>() {
       });
     } catch (Exception e) {
       log.error("Cannot RETRIEVE Cache LookupDetailCacheService::getAllLookupDetailPageByEnumKeyListGetCache");
@@ -36,26 +38,62 @@ public class LookupDetailCacheService {
     }
   }
 
-  public void getAllLookupDetailPageByEnumKeyListSetCache(List<LookupDetailByLookupEnumResponse<LookupDetailDto>> lookupDetailList) {
+  public void getAllLookupDetailPageByEnumKeyListSetCache(String hashKey, List<LookupDetailByLookupEnumResponse<LookupDetailDto>> lookupDetailList) {
     ValueOperations<String, String> valueOps = redisTemplate.opsForValue();
     try {
       if (isRedisConnectionAvailable()) {
-        Thread.sleep(5000);
-        valueOps.set("lookupDetail4", new ObjectMapper().writeValueAsString(lookupDetailList), 1, TimeUnit.MINUTES);
+        valueOps.set(hashKey, new ObjectMapper().writeValueAsString(lookupDetailList), 5, TimeUnit.MINUTES);
       }
     } catch (Exception ignored) {
       log.error("Cannot SET Cache LookupDetailCacheService::getAllLookupDetailPageByEnumKeyListSetCache");
     }
   }
 
+  public List<String> getAllCacheKeys() {
+    var list = new ArrayList<String>();
+    if(CollectionUtils.isEmpty(redisTemplate.keys("*"))) {
+      return list;
+    }
+    list.addAll(Objects.requireNonNull(redisTemplate.keys("*")));
+    return list;
+  }
+
+  public List<String> deleteByCacheKey(String cacheKey) {
+    var list = new ArrayList<String>();
+    if(CollectionUtils.isEmpty(redisTemplate.keys("*"))) {
+      return list;
+    }
+    redisTemplate.delete(cacheKey);
+    return list;
+  }
+
+  public List<String> deleteAllCacheKeys() {
+    var list = new ArrayList<String>();
+    if(CollectionUtils.isEmpty(redisTemplate.keys("*"))) {
+      return list;
+    }
+    Set<String> keys = redisTemplate.keys("*");
+    if (keys != null) {
+      list.addAll(Objects.requireNonNull(redisTemplate.keys("*")));
+      redisTemplate.delete(keys); // Delete all keys
+    }
+    return list;
+  }
 
   public boolean isRedisConnectionAvailable() {
     try {
-      redisTemplate.opsForValue().get("lookupDetail3");
+      redisTemplate.opsForValue().get(CacheEnum.REG_LOOKUP_DETAIL_SEARCH.name());
       return true;
     } catch (Exception e) {
       return false;
     }
+  }
+
+  public String createHashKey(LookupDetailSearchDto lookupDetailSearchDto) {
+    if(CollectionUtils.isEmpty(lookupDetailSearchDto.getLookupEnumKeyList())) {
+      return CacheEnum.REG_LOOKUP_DETAIL_SEARCH.name();
+    }
+    return CacheEnum.REG_LOOKUP_DETAIL_SEARCH.name().concat(String.valueOf(lookupDetailSearchDto.getLookupEnumKeyList().stream().map(Enum::name).collect(Collectors.joining()).hashCode()));
   }
 
 }

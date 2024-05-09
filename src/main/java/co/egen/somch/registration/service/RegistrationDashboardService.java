@@ -6,6 +6,7 @@ import co.egen.somch.registration.controller.request_dto.PatientRegistrationSear
 import co.egen.somch.registration.dto.response.TotalRegistrationPatientTypeWiseResponse;
 import co.egen.somch.registration.dto.response.TotalRegistrationResponse;
 import co.egen.somch.registration.entity.PatientRegInfo;
+import co.egen.somch.registration.service.cache.RegistrationDashboardCacheService;
 import co.egen.somch.registration.service.query.PatientRegInfoQueryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,16 +21,23 @@ import java.util.stream.Collectors;
 public class RegistrationDashboardService {
 
   private final PatientRegInfoQueryService patientRegInfoQueryService;
+  private final RegistrationDashboardCacheService registrationDashboardCacheService;
 
   public TotalRegistrationResponse getTotalRegistration(PatientRegistrationSearchDto searchDto) {
+    String hashKey = registrationDashboardCacheService.createHashKey(searchDto);
+    if(registrationDashboardCacheService.isRedisConnectionAvailable() && registrationDashboardCacheService.isKeyExists(hashKey)) {
+      return registrationDashboardCacheService.getTotalRegistrationGetCache(hashKey);
+    }
     List<PatientRegInfo> patientRegInfoList = patientRegInfoQueryService.searchList(searchDto);
-    return TotalRegistrationResponse.builder()
-        .startDate(searchDto.getStartDate())
-        .startDateFormatted(DateUtility.formatDate(searchDto.getStartDate()))
-        .endDate(searchDto.getEndDate())
-        .endDateFormatted(DateUtility.formatDate(searchDto.getEndDate()))
-        .totalRegistration(patientRegInfoList.size())
-        .build();
+    var response = TotalRegistrationResponse.builder()
+      .startDate(searchDto.getStartDate())
+      .startDateFormatted(DateUtility.formatDate(searchDto.getStartDate()))
+      .endDate(searchDto.getEndDate())
+      .endDateFormatted(DateUtility.formatDate(searchDto.getEndDate()))
+      .totalRegistration(patientRegInfoList.size())
+      .build();
+    registrationDashboardCacheService.getTotalRegistrationSetCache(hashKey, response);
+    return response;
   }
 
   public List<TotalRegistrationPatientTypeWiseResponse> getPatientTypeWiseTotalRegistration(
