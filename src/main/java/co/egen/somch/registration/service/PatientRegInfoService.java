@@ -439,8 +439,10 @@ public class PatientRegInfoService {
     List<PatientRegInfo> patientRegInfoList = query.from(qPatientRegInfo)
       .where(qPatientRegInfo.phoneNumber.eq(currentPatientAccountProvider.getCurrentPatientAccount().getMobile())
         .or(qPatientRegInfo.patientAccountId.eq(currentPatientAccountProvider.getCurrentPatientAccount().getId())))
-      .limit(500)
+      .orderBy(qPatientRegInfo.createdDate.desc())
+      .limit(50)
       .offset(0)
+
       .fetch();
     List<PatientRegInfoDto> patientRegInfoDtoList = patientRegInfoList.stream()
       .map(patientRegInfo -> mapPatientRegInfoDto(patientRegInfo, new PatientRegInfoDto()))
