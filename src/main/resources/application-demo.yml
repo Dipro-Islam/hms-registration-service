@@ -28,6 +28,10 @@ spring:
     name: somch_registration_demo
     username: somch_demo_user
     password: somch_demo_user
+  redis:
+    host: 192.168.10.84
+    port: 6379
+    password: password1
   cloud:
     config:
       uri: http://192.168.10.80:9014
