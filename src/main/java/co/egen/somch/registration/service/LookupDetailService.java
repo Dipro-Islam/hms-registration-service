@@ -154,13 +154,4 @@ public class LookupDetailService {
     }
   }
 
-  public boolean isRedisConnectionAvailable() {
-    try {
-      redisTemplate.opsForValue().get("lookupDetail3");
-      return true;
-    } catch (Exception e) {
-      return false;
-    }
-  }
-
 }
