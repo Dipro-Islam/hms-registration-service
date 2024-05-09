@@ -24,13 +24,13 @@ public class RedisConfig {
         .fromSerializer(new GenericJackson2JsonRedisSerializer()));
   }
 
-  @Bean
-  public RedisCacheManagerBuilderCustomizer redisCacheManagerBuilderCustomizer() {
-    return builder -> {
-      builder.withCacheConfiguration("lookupDetail3",
-        RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofSeconds(30)));
-    };
-  }
+//  @Bean
+//  public RedisCacheManagerBuilderCustomizer redisCacheManagerBuilderCustomizer() {
+//    return builder -> {
+//      builder.withCacheConfiguration("lookupDetail3",
+//        RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofSeconds(30)));
+//    };
+//  }
 
 }
 
