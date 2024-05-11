@@ -42,7 +42,8 @@ public class PermissionServiceImpl implements PermissionService {
       new ApiInfoDto("post", "/api/v1/registration/patient-account/verify-forget-password-otp"),
       new ApiInfoDto("post", "/api/v1/registration/client-app-version"),
 
-      new ApiInfoDto("post", "/api/v1/registration/mobile-app-version/get-latest-mobile-app-number")
+      new ApiInfoDto("post", "/api/v1/registration/mobile-app-version/get-latest-mobile-app-number"),
+      new ApiInfoDto("get", "/api/v1/registration/actuator/prometheus")
 
     );
     return permitAllApiInfoDtoList;
