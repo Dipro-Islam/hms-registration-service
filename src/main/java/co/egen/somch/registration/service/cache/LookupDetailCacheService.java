@@ -42,7 +42,7 @@ public class LookupDetailCacheService {
     ValueOperations<String, String> valueOps = redisTemplate.opsForValue();
     try {
       if (isRedisConnectionAvailable()) {
-        valueOps.set(hashKey, new ObjectMapper().writeValueAsString(lookupDetailList), 5, TimeUnit.MINUTES);
+        valueOps.set(hashKey, new ObjectMapper().writeValueAsString(lookupDetailList), 3, TimeUnit.HOURS);
       }
     } catch (Exception ignored) {
       log.error("Cannot SET Cache LookupDetailCacheService::getAllLookupDetailPageByEnumKeyListSetCache");
@@ -94,6 +94,10 @@ public class LookupDetailCacheService {
       return CacheEnum.REG_LOOKUP_DETAIL_SEARCH.name();
     }
     return CacheEnum.REG_LOOKUP_DETAIL_SEARCH.name().concat(String.valueOf(lookupDetailSearchDto.getLookupEnumKeyList().stream().map(Enum::name).collect(Collectors.joining()).hashCode()));
+  }
+
+  public boolean isKeyExists(String hashKey) {
+    return Boolean.TRUE.equals(redisTemplate.hasKey(hashKey));
   }
 
 }
