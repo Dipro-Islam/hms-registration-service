@@ -6,27 +6,33 @@ import co.egen.somch.registration.controller.request_dto.LookupDetailSearchDto;
 import co.egen.somch.registration.controller.response_dto.LookupDetailByLookupEnumResponse;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.repository.LookupDetailRepository;
+import co.egen.somch.registration.service.cache.LookupDetailCacheService;
 import co.egen.somch.registration.service.common.EntityValidationService;
 import co.egen.somch.registration.service.predicate.LookupDetailPredicateService;
+import co.egen.somch.registration.service.query.LookupDetailQueryService;
 import co.egen.somch.registration.service.transform.LookupDetailTransformService;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
 import com.querydsl.core.types.Predicate;
 import com.querydsl.jpa.impl.JPAQuery;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.data.domain.*;
+import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ObjectUtils;
 
 import javax.persistence.EntityManager;
-import javax.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
+import org.springframework.data.redis.core.RedisTemplate;
 
 @Service
 @Slf4j
@@ -35,8 +41,10 @@ public class LookupDetailService {
 
   private final EntityManager entityManager;
   private final LookupDetailRepository lookupDetailRepository;
-  private final LookupEnumService lookupEnumService;
   private final EntityValidationService entityValidationService;
+  private final RedisTemplate<String, String> redisTemplate;
+  private final LookupDetailCacheService lookupDetailCacheService;
+  private final LookupDetailQueryService lookupDetailQueryService;
 
   @org.springframework.transaction.annotation.Transactional
   public LookupDetailDto save(LookupDetailDto lookupDetailDto) {
@@ -86,24 +94,22 @@ public class LookupDetailService {
 
   public List<LookupDetailByLookupEnumResponse<LookupDetailDto>> getAllLookupDetailPageByEnumKeyList(
     LookupDetailSearchDto lookupDetailSearchDto) {
-    final QLookupDetail ld = QLookupDetail.lookupDetail;
-    final QLookupDetail ldp = new QLookupDetail("ldp");
-    final JPAQuery<LookupDetail> query = new JPAQuery<>(entityManager);
-    /*BooleanBuilder bb = new BooleanBuilder();
-    if (!CollectionUtils.isEmpty(lookupDetailSearchDto.getLookupEnumKeyList())) {
-      bb.and(ld.id.in(lookupDetailSearchDto.getSearchTerm()));
-    }*/
-    List<LookupDetail> lookupDetailList = query.from(ld)
-      .leftJoin(ld.parentLookupDetail, ldp)
-      .where(
-        ld.enabled.eq(true)
-          .and(ld.lookupEnumKey.in(lookupDetailSearchDto.getLookupEnumKeyList()))
-      )
-      .fetch();
-    return lookupDetailSearchDto.getLookupEnumKeyList()
+
+    String hashKey = lookupDetailCacheService.createHashKey(lookupDetailSearchDto);
+    if(lookupDetailCacheService.isRedisConnectionAvailable() && Boolean.TRUE.equals(redisTemplate.hasKey(hashKey))) {
+      return lookupDetailCacheService.getAllLookupDetailPageByEnumKeyListGetCache(hashKey);
+    }
+
+    List<LookupDetail> lookupDetailList = lookupDetailQueryService
+      .getAllLookupDetailPageByEnumKeyList(lookupDetailSearchDto);
+
+    List<LookupDetailByLookupEnumResponse<LookupDetailDto>> responseList = lookupDetailSearchDto.getLookupEnumKeyList()
       .stream()
       .map(key -> LookupDetailTransformService.mapToLookupDetailByLookupEnumResponse(key, lookupDetailList))
       .collect(Collectors.toList());
+
+    lookupDetailCacheService.getAllLookupDetailPageByEnumKeyListSetCache(hashKey, responseList);
+    return responseList;
   }
 
   public Page<LookupDetailDto> searchLookupDetail(LookupDetailSearchDto lookupDetailSearchDto) {
