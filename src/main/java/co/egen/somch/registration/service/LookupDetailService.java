@@ -96,7 +96,7 @@ public class LookupDetailService {
     LookupDetailSearchDto lookupDetailSearchDto) {
 
     String hashKey = lookupDetailCacheService.createHashKey(lookupDetailSearchDto);
-    if(lookupDetailCacheService.isRedisConnectionAvailable() && Boolean.TRUE.equals(redisTemplate.hasKey(hashKey))) {
+    if(lookupDetailCacheService.isRedisConnectionAvailable() && lookupDetailCacheService.isKeyExists(hashKey)) {
       return lookupDetailCacheService.getAllLookupDetailPageByEnumKeyListGetCache(hashKey);
     }
 
