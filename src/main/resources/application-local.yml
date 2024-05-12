@@ -76,7 +76,6 @@ logging:
             CommonsRequestLoggingFilter: DEBUG
 
 
-
 hystrix:
   shareSecurityContext: true
 
