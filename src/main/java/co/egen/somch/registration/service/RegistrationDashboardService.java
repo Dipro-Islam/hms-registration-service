@@ -50,6 +50,7 @@ public class RegistrationDashboardService {
     if(registrationDashboardCacheService.isRedisConnectionAvailable() && registrationDashboardCacheService.isKeyExists(hashKey)) {
       return registrationDashboardCacheService.getPatientTypeWiseTotalRegistrationGetCache(hashKey);
     }
+
     Map<PatientTypeEnum, List<PatientRegInfo>> patientRegInfoGroupByPatientType = patientRegInfoQueryService.searchList(searchDto).stream()
         .collect(Collectors.groupingBy(PatientRegInfo::getPatientTypeEnumKey));
     List<TotalRegistrationPatientTypeWiseResponse> responseList = patientRegInfoGroupByPatientType.entrySet().stream()
