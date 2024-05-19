@@ -19,5 +19,5 @@ public class TotalRegistrationPatientTypeWiseResponse {
   private String endDateFormatted;
   private PatientTypeEnum patientTypeEnumKey;
   private String patientTypeEnumValue;
-  private Integer totalRegistration;
+  private Long totalRegistration;
 }

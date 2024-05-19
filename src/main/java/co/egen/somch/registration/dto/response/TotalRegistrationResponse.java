@@ -17,5 +17,5 @@ public class TotalRegistrationResponse {
   private String startDateFormatted;
   private LocalDate endDate;
   private String endDateFormatted;
-  private Integer totalRegistration;
+  private Long totalRegistration;
 }
