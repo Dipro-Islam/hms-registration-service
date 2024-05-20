@@ -43,6 +43,15 @@ Authorization: Bearer {{access_token}}
 }
 
 ### search department list
+POST http://192.168.10.84:9009/api/v1/registration/department/search
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "clinical": true
+}
+
+### search department list
 POST http://localhost:9009/api/v1/registration/department/search
 Content-Type: application/json
 Authorization: Bearer {{access_token}}

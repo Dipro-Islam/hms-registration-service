@@ -6,8 +6,8 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "startDate": "2024-01-01",
-  "endDate": "2024-01-31"
+  "startDate": "2024-05-05",
+  "endDate": "2024-05-09"
 }
 
 ### RegistrationDashboardController::getPatientTypeWiseTotalRegistration

@@ -150,6 +150,7 @@ call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/cancel-invoice-by-req
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/prepare-paying-bed-invoice', 'post', '/api/v1/billing/ipd-invoice/prepare-paying-bed-invoice', 'Billing');
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/add-paying-bed-cabin', 'post', '/api/v1/billing/ipd-invoice/add-paying-bed-cabin', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/paying-bed', 'post', '/api/v1/billing/ipd-invoice/paying-bed', 'Billing');
 
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
@@ -220,6 +221,7 @@ call insert_reg_api_info('get_/api/v1/billing/invoice-report/print-ipd-admission
 call insert_reg_api_info('get_/api/v1/billing/invoice-report/print-ipd-admission-fee-invoice-customer-copy', 'get', '/api/v1/billing/invoice-report/print-ipd-admission-fee-invoice-customer-copy', 'Billing');
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
 call insert_reg_api_info('post_/api/v1/billing/invoice-report/print-po-invoice', 'post', '/api/v1/billing/invoice-report/print-po-invoice', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/print-ipd-admission-fee-invoice-hospital-copy', 'get', '/api/v1/billing/invoice-report/print-ipd-admission-fee-invoice-hospital-copy', 'Billing');
 
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
 call insert_reg_api_info('post_/api/v1/billing/minor-ot-discount', 'post', '/api/v1/billing/minor-ot-discount', 'Billing');
@@ -295,6 +297,7 @@ call insert_reg_api_info('post_/api/v1/billing/opd-invoice-without-prescription/
 
 call insert_reg_api_info('post_/api/v1/billing/invoice-report/category-wise-sell-report-summary', 'post', '/api/v1/billing/invoice-report/category-wise-sell-report-summary', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/invoice-report/category-wise-sell-report-detail', 'post', '/api/v1/billing/invoice-report/category-wise-sell-report-detail', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/invoice-report/admission-collection-report', 'post', '/api/v1/billing/invoice-report/admission-collection-report', 'Billing');
 
 
 

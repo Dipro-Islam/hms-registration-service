@@ -39,7 +39,6 @@ Authorization: Bearer {{access_token}}
   }
 }
 
-
 ### without gateway
 #POST http://localhost:9014/api/v1/registration/lookup-detail/search
 ### through gateway

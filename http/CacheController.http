@@ -1,0 +1,24 @@
+
+
+### CacheController::getAllCacheKeys
+POST http://localhost:9014/api/v1/registration/cache
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+
+}
+
+### CacheController::deleteByCacheKey
+DELETE http://localhost:9014/api/v1/registration/cache/key?cacheKey=REG_DASHBOARD_TOTAL_REGISTRATION_PATIENT_TYPE_WISE8290976
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+### CacheController::deleteAllCacheKeys
+DELETE http://localhost:9014/api/v1/registration/cache
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+
+}

@@ -26,7 +26,11 @@ spring:
     name: somch_registration_dev
     username: somch_dev_user
     password: somch_dev_user2024
-    # jdbc:postgresql://116.68.206.158:5432/somch_registration_dev?user=somch_dev_user&password=somch_dev_user
+    # jdbc:postgresql://116.68.206.158:5432/somch_registration_dev?user=somch_dev_user&password=somch_dev_user2024
+  redis:
+    host: 192.168.10.84
+    port: 6379
+    password: password1
   cloud:
     config:
       uri: http://localhost:9014
@@ -70,7 +74,6 @@ logging:
         web:
           filter:
             CommonsRequestLoggingFilter: DEBUG
-
 
 
 hystrix:
