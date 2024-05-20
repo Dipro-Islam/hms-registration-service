@@ -150,6 +150,7 @@ call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/cancel-invoice-by-req
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/prepare-paying-bed-invoice', 'post', '/api/v1/billing/ipd-invoice/prepare-paying-bed-invoice', 'Billing');
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/add-paying-bed-cabin', 'post', '/api/v1/billing/ipd-invoice/add-paying-bed-cabin', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/paying-bed', 'post', '/api/v1/billing/ipd-invoice/paying-bed', 'Billing');
 
 call insert_reg_api_info('post_/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'post', '/api/v1/clinical/blood-donor-history/find-by-medical-history-id', 'Clinical');
