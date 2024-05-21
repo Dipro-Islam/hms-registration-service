@@ -425,6 +425,7 @@ call insert_reg_api_info('post_/api/v1/clinical/admission-dashboard/department-w
 call insert_reg_api_info('post_/api/v1/clinical/admission-dashboard/department-wise-new-admitted-patient', 'post', '/api/v1/clinical/admission-dashboard/department-wise-new-admitted-patient', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/admission-dashboard/department-wise-discharge-patient', 'post', '/api/v1/clinical/admission-dashboard/department-wise-discharge-patient', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/admission-dashboard/department-wise-death-patient', 'post', '/api/v1/clinical/admission-dashboard/department-wise-death-patient', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/attendant-info/update-invoice-info', 'put', '/api/v1/clinical/attendant-info/update-invoice-info', 'Clinical');
 
 
 ;
