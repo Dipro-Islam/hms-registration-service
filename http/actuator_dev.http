@@ -69,27 +69,27 @@ Authorization: Bearer {{access_token}}
 
 
 
-### 13  4
+###
 GET http://192.168.10.84:9009/api/v1/registration/actuator/metrics/jvm.buffer.count
 Authorization: Bearer {{access_token}}
 
-### 106496  40960
+###
 GET http://192.168.10.84:9009/api/v1/registration/actuator/metrics/jvm.buffer.memory.used
 Authorization: Bearer {{access_token}}
 
-### 106496  49152
+###
 GET http://192.168.10.84:9009/api/v1/registration/actuator/metrics/jvm.buffer.total.capacity
 Authorization: Bearer {{access_token}}
 
-### 4.06  2.9
+###
 GET http://192.168.10.84:9009/api/v1/registration/actuator/metrics/jvm.memory.committed
 Authorization: Bearer {{access_token}}
 
-### 5.35  2.3
+### 2,363,000,000  5477236795
 GET http://192.168.10.84:9009/api/v1/registration/actuator/metrics/jvm.memory.max
 Authorization: Bearer {{access_token}}
 
-### 2.79  2.5
+### 289,000,000  578393640
 GET http://192.168.10.84:9014/api/v1/registration/actuator/metrics/jvm.memory.used
 Authorization: Bearer {{access_token}}
 

@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.lang.management.ManagementFactory;
+import java.lang.management.MemoryMXBean;
 import java.time.LocalDateTime;
 
 @RestController
@@ -50,8 +52,15 @@ public class ApiTestController {
 
   @PostMapping("/test-with-out-auth")
   public ResponseEntity<ApiResponse<String>> testWithoutAuth() {
-    return responseFactory.getResponse("test success with profile " + profileName + " with time "
-      + LocalDateTime.now());
+
+    int mb = 1024 * 1024;
+    MemoryMXBean memoryBean = ManagementFactory.getMemoryMXBean();
+    long xmx = memoryBean.getHeapMemoryUsage().getMax() / mb;
+    long xms = memoryBean.getHeapMemoryUsage().getInit() / mb;
+
+    return responseFactory.getResponse(
+      "test success with profile " + profileName + " with time " + LocalDateTime.now() +
+        " Initial Memory (xms) in mb " + xms + " Max Memory (xmx) in mb " + xmx);
   }
 
   @PostMapping("/test-with-auth")
