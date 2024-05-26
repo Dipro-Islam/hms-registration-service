@@ -420,11 +420,16 @@ call insert_reg_api_info('post_/api/v1/clinical/record-room-file-retrieval-reque
 call insert_reg_api_info('post_/api/v1/clinical/document-record', 'post', '/api/v1/clinical/document-record', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/document-record/search', 'post', '/api/v1/clinical/document-record/search', 'Clinical');
 
-
+``
 call insert_reg_api_info('post_/api/v1/clinical/admission-dashboard/department-wise-current-admitted-patient', 'post', '/api/v1/clinical/admission-dashboard/department-wise-current-admitted-patient', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/admission-dashboard/department-wise-new-admitted-patient', 'post', '/api/v1/clinical/admission-dashboard/department-wise-new-admitted-patient', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/admission-dashboard/department-wise-discharge-patient', 'post', '/api/v1/clinical/admission-dashboard/department-wise-discharge-patient', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/admission-dashboard/department-wise-death-patient', 'post', '/api/v1/clinical/admission-dashboard/department-wise-death-patient', 'Clinical');
+
+call insert_reg_api_info('post_/api/v1/clinical/attendant-info/save', 'post', '/api/v1/clinical/attendant-info/save', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/attendant-info/search', 'post', '/api/v1/clinical/attendant-info/search', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/attendant-info/update-invoice-info', 'put', '/api/v1/clinical/attendant-info/update-invoice-info', 'Clinical');
+call insert_reg_api_info('delete_/api/v1/clinical/attendant-info/delete', 'delete', '/api/v1/clinical/attendant-info/delete', 'Clinical');
 
 
 ;
