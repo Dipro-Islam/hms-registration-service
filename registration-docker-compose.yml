@@ -11,7 +11,8 @@ services:
     environment:
       JAVA_TOOL_OPTIONS: "-Dspring.profiles.active=dev"
       TZ: "Asia/Dhaka"
-      JVM_OPTS: "-Xmx4g -Xms4g -XX:MaxRAMPercentage=95.0"
+      JVM_OPTS: "-Xmx4g -Xms4g"
+#      JAVA_TOOL_OPTIONS=-Xms1024m -Xmx2048m
     deploy:
       resources:
         limits:
