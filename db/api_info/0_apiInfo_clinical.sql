@@ -416,6 +416,12 @@ call insert_reg_api_info('get_/api/v1/clinical/record-room-patient-registration/
 call insert_reg_api_info('post_/api/v1/clinical/record-room-certificate-requisition/search', 'post', '/api/v1/clinical/record-room-certificate-requisition/search', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/record-room-file-retrieval-request/search', 'post', '/api/v1/clinical/record-room-file-retrieval-request/search', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/record-room-file-retrieval-request/save-and-send-request', 'post', '/api/v1/clinical/record-room-file-retrieval-request/save-and-send-request', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/record-room-certificate-requisition', 'post', '/api/v1/clinical/record-room-certificate-requisition', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/record-room-certificate-requisition/application-forward', 'post', '/api/v1/clinical/record-room-certificate-requisition/application-forward', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/record-room-certificate-requisition/issue-certificate', 'put', '/api/v1/clinical/record-room-certificate-requisition/issue-certificate', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/record-room-certificate-requisition/receive-certificate', 'put', '/api/v1/clinical/record-room-certificate-requisition/receive-certificate', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/record-room-file-retrieval-request/save-and-accept', 'put', '/api/v1/clinical/record-room-file-retrieval-request/save-and-accept', 'Clinical');
+call insert_reg_api_info('put_/api/v1/clinical/record-room-file-retrieval-request/file-retrieve-and-deliver', 'put', '/api/v1/clinical/record-room-file-retrieval-request/file-retrieve-and-deliver', 'Clinical');
 
 call insert_reg_api_info('post_/api/v1/clinical/document-record', 'post', '/api/v1/clinical/document-record', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/document-record/search', 'post', '/api/v1/clinical/document-record/search', 'Clinical');
