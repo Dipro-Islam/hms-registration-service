@@ -168,7 +168,7 @@ public class PatientRegInfo extends Auditable {
   @Column(name = "present_upazila_id")
   private String presentUpazilaId;
 
-  @Column(name = "present_upazila_dgha_id")
+  @Column(name = "present_upazila_dghs_id")
   private String presentUpazilaDghsId;
 
   @Column(name = "permanent_division_id")
