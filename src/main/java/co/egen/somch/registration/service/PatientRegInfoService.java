@@ -136,7 +136,7 @@ public class PatientRegInfoService {
       return null;
     }
 
-    if(!appConfiguration.getDghsHelathIdGenerationFlag()){
+    if (!appConfiguration.getDghsHealthIdGenerationFlag()) {
       System.out.println("DGHS health id generation is turn off");
       return null;
     }
@@ -198,7 +198,7 @@ public class PatientRegInfoService {
       HttpEntity<HealthIdRequest> entity3 = new HttpEntity<>(healthIdRequest, headers3);
       try {
         ResponseEntity<HealthIdRequest> response3 = restTemplate
-          .exchange(appConfiguration.getDghsHelathIdGenerationLink(), HttpMethod.POST,
+          .exchange(appConfiguration.getDghsHealthIdGenerationLink(), HttpMethod.POST,
             entity3, HealthIdRequest.class);
         if (response3.getStatusCodeValue() == 201) {
           return response3.getBody().getId();
