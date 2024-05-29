@@ -168,25 +168,21 @@ public class PatientRegInfoService {
         "Nid, gender, patient name and date of birth");
       return null;
     }
-
     if (!appConfiguration.getDghsHealthIdGenerationFlag()) {
       System.out.println("DGHS health id generation is turn off");
       return null;
-    }else{
+    } else {
       System.out.println("DGHS health id generation is turn on");
     }
-
     if (Objects.isNull(dghsAccessToken) ||
-      ((Objects.nonNull(dghsAccessTokenAt) && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 5 * 60))) {
+      (Objects.nonNull(dghsAccessTokenAt) && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 5 * 60)) {
       HttpHeaders headers2 = new HttpHeaders();
       headers2.add("client-id", appConfiguration.getDghsNidClientId());
       headers2.add("X-Auth-Token", appConfiguration.getDghsNidXAuthToken());
-
       NidCredentialDto patientNidVerifyDto2 = new NidCredentialDto();
       patientNidVerifyDto2.setEmail(appConfiguration.getDghsNidEmail());
       patientNidVerifyDto2.setPassword(appConfiguration.getDghsNidPassword());
       HttpEntity<NidCredentialDto> entity2 = new HttpEntity<>(patientNidVerifyDto2, headers2);
-
       ResponseEntity<NidCredentialDto> response2;
       try {
         response2 = restTemplate
@@ -208,11 +204,9 @@ public class PatientRegInfoService {
       headers3.add("X-Auth-Token", this.dghsAccessToken);
       headers3.add("client-id", appConfiguration.getDghsNidClientId());
       headers3.add("from", appConfiguration.getDghsNidEmail());
-
       HealthIdRequest healthIdRequest = new HealthIdRequest();
       healthIdRequest.setNid(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId());
       healthIdRequest.setGiven_name(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
-
       String tempGender;
       if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName().toLowerCase(), "male")) {
         tempGender = "M";
@@ -234,9 +228,8 @@ public class PatientRegInfoService {
         patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber()));
       HttpEntity<HealthIdRequest> entity3 = new HttpEntity<>(healthIdRequest, headers3);
       try {
-        ResponseEntity<HealthIdResponse> response3 = restTemplate
-          .exchange(appConfiguration.getDghsHealthIdGenerationLink(), HttpMethod.POST,
-            entity3, HealthIdResponse.class);
+        ResponseEntity<HealthIdResponse> response3 = restTemplate.exchange(
+          appConfiguration.getDghsHealthIdGenerationLink(), HttpMethod.POST, entity3, HealthIdResponse.class);
         if (response3.getStatusCodeValue() == 201) {
           return response3.getBody().getId();
         } else {
