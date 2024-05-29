@@ -9,15 +9,18 @@ import javax.annotation.PostConstruct;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.InputStream;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Function;
 
 @Service
 @RequiredArgsConstructor
 public class ReportResourceService {
-
+    public static final String DEFAULT_PATTERN = "dd/MM/yyyy";
     public static final String DD_MM_YYYY_HH_MM_A = "dd/MM/yyyy hh:mm a";
     private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
     private Map<ReportResourceEnum, BufferedImage> cashResource = new HashMap<>();
@@ -50,7 +53,20 @@ public class ReportResourceService {
         return DateUtility.getStringFromDateTime(LocalDateTime.now(), DD_MM_YYYY_HH_MM_A);
     }
 
+    public String getReportAddress() {
+        return new StringBuilder()
+                .append("Medical Road, Kajolshah, Sylhet-3100, Bangladesh Tel:02996640250/02996640247")
+                .toString();
+    }
 
+    public String getReportContact() {
+        return new StringBuilder()
+                .append("Mob: 01716114516, Email: magomch@hospi.dghs.gov.bd")
+                .toString();
+    }
 
-
+    public String formatDate(LocalDate date) {
+        if(Objects.isNull(date)) return null;
+        return date.format(DateTimeFormatter.ofPattern(DEFAULT_PATTERN)) ;
+    }
 }
