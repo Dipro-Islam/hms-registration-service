@@ -23,3 +23,8 @@ POST https://119.148.6.90:443/api/v1/registration/test-with-out-auth
 Content-Type: application/json
 
 ###
+###
+POST http://192.168.10.84:9009/api/v1/registration/test-with-out-auth
+Content-Type: application/json
+
+###
