@@ -89,8 +89,6 @@ feign:
         readTimeout: 15000
         loggerLevel: basic
 
-
-
 app:
   client_app_version: 3
   otp_expiration_time: 5   # in minutes

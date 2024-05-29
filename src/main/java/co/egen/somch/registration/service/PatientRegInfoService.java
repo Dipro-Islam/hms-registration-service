@@ -154,20 +154,32 @@ public class PatientRegInfoService {
   }
 
   public String getDghsHealthId(PatientRegInfoDto patientRegInfoDto) {
-    if (
-      Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionDghsId()) ||
-        Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictDghsId()) ||
-        Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaDghsId()) ||
-        Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress()) ||
-        Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId()) ||
-        Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName()) ||
-        Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName()) ||
-        Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())
-    ) {
-      System.out.println("Must have division id, district id, upazila id, present address, " +
-        "Nid, gender, patient name and date of birth");
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionDghsId())) {
+      System.out.println("Must have division id");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictDghsId())) {
+      System.out.println("Must have district id");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaDghsId())) {
+      System.out.println("Must have upazila id");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress())) {
+      System.out.println("Must have present address");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId())) {
+      System.out.println("Must have Nid");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())) {
+      System.out.println("Must have gender");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())) {
+      System.out.println("Must have patient name");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())) {
+      System.out.println("Must have date of birth");
       return null;
     }
+
     if (!appConfiguration.getDghsHealthIdGenerationFlag()) {
       System.out.println("DGHS health id generation is turn off");
       return null;
