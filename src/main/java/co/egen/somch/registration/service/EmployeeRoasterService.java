@@ -82,6 +82,8 @@ public class EmployeeRoasterService {
                 .id(employeeRoasterDto.getId())
                 .departmentId(employeeRoasterDto.getDepartmentId())
                 .departmentName(employeeRoasterDto.getDepartmentName())
+                .wardId(employeeRoasterDto.getWardId())
+                .wardName(employeeRoasterDto.getWardName())
                 .employeeId(employeeRoasterDto.getEmployeeId())
                 .employeeNcId(employeeRoasterDto.getEmployeeNcId())
                 .employeeName(employeeRoasterDto.getEmployeeName())
