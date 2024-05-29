@@ -268,6 +268,7 @@ call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery-dashboard/depa
 call insert_reg_api_info('post_/api/v1/pharmacy/medicine-delivery-dashboard/category-wise-delivery', 'post', '/api/v1/pharmacy/medicine-delivery-dashboard/category-wise-delivery', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/store-dashboard/store-wise-current-stock', 'post', '/api/v1/pharmacy/store-dashboard/store-wise-current-stock', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/store-dashboard/category-wise-current-stock', 'post', '/api/v1/pharmacy/store-dashboard/category-wise-current-stock', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/store-dashboard/item-wise-current-stock', 'post', '/api/v1/pharmacy/store-dashboard/item-wise-current-stock', 'Pharmacy');
 
 call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition-dashboard/store-wise-requisition', 'post', '/api/v1/pharmacy/item-requisition-dashboard/store-wise-requisition', 'Pharmacy');
 call insert_reg_api_info('post_/api/v1/pharmacy/item-requisition-dashboard/category-wise-requisition', 'post', '/api/v1/pharmacy/item-requisition-dashboard/category-wise-requisition', 'Pharmacy');
