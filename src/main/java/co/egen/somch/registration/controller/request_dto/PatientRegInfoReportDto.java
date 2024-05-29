@@ -12,6 +12,7 @@ import lombok.experimental.Accessors;
 public class PatientRegInfoReportDto {
     private String patientName;
     private String patientRegId;
+    private String dghsHealthId;
     private String bloodGroupName;
     private String genderName;
     private String dob;
