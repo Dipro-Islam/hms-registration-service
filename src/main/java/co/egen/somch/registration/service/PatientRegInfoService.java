@@ -98,10 +98,7 @@ public class PatientRegInfoService {
       patientRegInfoDto.getPatientRegInfoBasicDto().setPatientRegId(this.patientRegIdGenerator());
       patientRegInfoDto.getPatientRegInfoBasicDto().setRegistrationDate(LocalDateTime.now());
       PatientRegInfo patientRegInfo = mapPatientRegInfo(new PatientRegInfo(), patientRegInfoDto);
-
-      String dghsHealthId = this.getDghsHealthId(patientRegInfoDto);
-      patientRegInfo.setDghsHealthId(dghsHealthId);
-
+      patientRegInfo.setDghsHealthId(this.getDghsHealthId(patientRegInfoDto));
       PatientRegInfo savedPatientRegInfo = patientRegInfoRepository.save(patientRegInfo);
       List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
       if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {
@@ -119,17 +116,53 @@ public class PatientRegInfoService {
     }
   }
 
+  @org.springframework.transaction.annotation.Transactional
+  public PatientRegInfoDto savePatientRegInfoByPatientAccount(PatientRegInfoDto patientRegInfoDto) {
+    this.patientRegInfoValidatorService.patientRegInfoValidationOnSaveByPatient(patientRegInfoDto);
+    if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
+      && checkSelfPatientRelationTypeExist(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())) {
+      throw new UserInformException("Can not have more than one self");
+    }
+    synchronized (this) {
+      patientRegInfoDto.setEnabled(true);
+      patientRegInfoDto.getPatientRegInfoBasicDto().setPatientRegId(this.patientRegIdGenerator());
+      patientRegInfoDto.getPatientRegInfoBasicDto().setRegistrationDate(LocalDateTime.now());
+      PatientRegInfo patientRegInfo = mapPatientRegInfoByPatient(new PatientRegInfo(), patientRegInfoDto);
+      if (Objects.nonNull(currentPatientAccountProvider.getCurrentPatientAccount()) &&
+        Objects.nonNull(currentPatientAccountProvider.getCurrentPatientAccount().getId())) {
+        patientRegInfo.setPatientAccount(new PatientAccount(currentPatientAccountProvider.getCurrentPatientAccount().getId()));
+      }
+      patientRegInfo.setPrivilegedPatientApproved(false);
+      patientRegInfo.setApproveReason(null);
+      patientRegInfo.setRejectReason(null);
+      patientRegInfo.setDghsHealthId(this.getDghsHealthId(patientRegInfoDto));
+      PatientRegInfo savedPatientRegInfo = patientRegInfoRepository.save(patientRegInfo);
+      List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
+      if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {
+        for (PatientRegDocDto patientRegDocDto : patientRegInfoDto.getPatientRegDocDtoList()) {
+          PatientRegDoc patientRegDoc = PatientRegDocTransformService.mapPatientRegDoc(new PatientRegDoc(), patientRegDocDto);
+          patientRegDoc.setPatientRegInfo(savedPatientRegInfo);
+          PatientRegDoc savedPatientRegDoc = patientRegDocRepository.save(patientRegDoc);
+          PatientRegDocDto patientRegDocDto1 = PatientRegDocTransformService.mapPatientRegDocDto(savedPatientRegDoc, new PatientRegDocDto());
+          patientRegDocDtoList.add(patientRegDocDto1);
+        }
+      }
+      var t = PatientRegInfoTransformService.mapPatientRegInfoDto(savedPatientRegInfo, new PatientRegInfoDto());
+      t.setPatientRegDocDtoList(patientRegDocDtoList);
+      return t;
+    }
+  }
 
   public String getDghsHealthId(PatientRegInfoDto patientRegInfoDto) {
     if (
-      Objects.nonNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionDghsId()) ||
-        Objects.nonNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictDghsId()) ||
-        Objects.nonNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaDghsId()) ||
-        Objects.nonNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress()) ||
-        Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId()) ||
-        Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName()) ||
-        Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName()) ||
-        Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())
+      Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionDghsId()) ||
+        Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictDghsId()) ||
+        Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaDghsId()) ||
+        Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress()) ||
+        Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId()) ||
+        Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName()) ||
+        Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName()) ||
+        Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())
     ) {
       System.out.println("Must have division id, district id, upazila id, present address, " +
         "Nid, gender, patient name and date of birth");
@@ -139,9 +172,12 @@ public class PatientRegInfoService {
     if (!appConfiguration.getDghsHealthIdGenerationFlag()) {
       System.out.println("DGHS health id generation is turn off");
       return null;
+    }else{
+      System.out.println("DGHS health id generation is turn on");
     }
 
-    if (Objects.isNull(dghsAccessToken) || ((Objects.nonNull(dghsAccessTokenAt) && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 5 * 60))) {
+    if (Objects.isNull(dghsAccessToken) ||
+      ((Objects.nonNull(dghsAccessTokenAt) && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 5 * 60))) {
       HttpHeaders headers2 = new HttpHeaders();
       headers2.add("client-id", appConfiguration.getDghsNidClientId());
       headers2.add("X-Auth-Token", appConfiguration.getDghsNidXAuthToken());
@@ -169,9 +205,9 @@ public class PatientRegInfoService {
     if (Objects.nonNull(this.dghsAccessToken)) {
       HttpHeaders headers3 = new HttpHeaders();
       headers3.add("Content-Type", "application/json");
-      headers3.add("email", appConfiguration.getDghsNidEmail());
       headers3.add("X-Auth-Token", this.dghsAccessToken);
       headers3.add("client-id", appConfiguration.getDghsNidClientId());
+      headers3.add("from", appConfiguration.getDghsNidEmail());
 
       HealthIdRequest healthIdRequest = new HealthIdRequest();
       healthIdRequest.setNid(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId());
@@ -185,8 +221,9 @@ public class PatientRegInfoService {
       } else {
         tempGender = "O";
       }
-      healthIdRequest.setGender(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
-      healthIdRequest.setDate_of_birth(tempGender);
+      healthIdRequest.setGender(tempGender);
+      healthIdRequest.setGiven_name(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
+      healthIdRequest.setDate_of_birth(patientRegInfoDto.getPatientRegInfoBasicDto().getDob());
       healthIdRequest.setPresent_address(new HealthIdRequestPresentAddress(
         patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionDghsId(),
         patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictDghsId(),
@@ -197,9 +234,9 @@ public class PatientRegInfoService {
         patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber()));
       HttpEntity<HealthIdRequest> entity3 = new HttpEntity<>(healthIdRequest, headers3);
       try {
-        ResponseEntity<HealthIdRequest> response3 = restTemplate
+        ResponseEntity<HealthIdResponse> response3 = restTemplate
           .exchange(appConfiguration.getDghsHealthIdGenerationLink(), HttpMethod.POST,
-            entity3, HealthIdRequest.class);
+            entity3, HealthIdResponse.class);
         if (response3.getStatusCodeValue() == 201) {
           return response3.getBody().getId();
         } else {
@@ -211,42 +248,6 @@ public class PatientRegInfoService {
       }
     } else {
       return null;
-    }
-  }
-
-  @org.springframework.transaction.annotation.Transactional
-  public PatientRegInfoDto savePatientRegInfoByPatientAccount(PatientRegInfoDto patientRegInfoDto) {
-    this.patientRegInfoValidatorService.patientRegInfoValidationOnSaveByPatient(patientRegInfoDto);
-    if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientRelationTypeEnumKey(), PatientRelationTypeEnum.SELF)
-      && checkSelfPatientRelationTypeExist(patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber())) {
-      throw new UserInformException("Can not have more than one self");
-    }
-    synchronized (this) {
-      patientRegInfoDto.setEnabled(true);
-      patientRegInfoDto.getPatientRegInfoBasicDto().setPatientRegId(this.patientRegIdGenerator());
-      patientRegInfoDto.getPatientRegInfoBasicDto().setRegistrationDate(LocalDateTime.now());
-      PatientRegInfo patientRegInfo = mapPatientRegInfoByPatient(new PatientRegInfo(), patientRegInfoDto);
-      if (Objects.nonNull(currentPatientAccountProvider.getCurrentPatientAccount()) &&
-        Objects.nonNull(currentPatientAccountProvider.getCurrentPatientAccount().getId())) {
-        patientRegInfo.setPatientAccount(new PatientAccount(currentPatientAccountProvider.getCurrentPatientAccount().getId()));
-      }
-      patientRegInfo.setPrivilegedPatientApproved(false);
-      patientRegInfo.setApproveReason(null);
-      patientRegInfo.setRejectReason(null);
-      PatientRegInfo savedPatientRegInfo = patientRegInfoRepository.save(patientRegInfo);
-      List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
-      if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {
-        for (PatientRegDocDto patientRegDocDto : patientRegInfoDto.getPatientRegDocDtoList()) {
-          PatientRegDoc patientRegDoc = PatientRegDocTransformService.mapPatientRegDoc(new PatientRegDoc(), patientRegDocDto);
-          patientRegDoc.setPatientRegInfo(savedPatientRegInfo);
-          PatientRegDoc savedPatientRegDoc = patientRegDocRepository.save(patientRegDoc);
-          PatientRegDocDto patientRegDocDto1 = PatientRegDocTransformService.mapPatientRegDocDto(savedPatientRegDoc, new PatientRegDocDto());
-          patientRegDocDtoList.add(patientRegDocDto1);
-        }
-      }
-      var t = PatientRegInfoTransformService.mapPatientRegInfoDto(savedPatientRegInfo, new PatientRegInfoDto());
-      t.setPatientRegDocDtoList(patientRegDocDtoList);
-      return t;
     }
   }
 

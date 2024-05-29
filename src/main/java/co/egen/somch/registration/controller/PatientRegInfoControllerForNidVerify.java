@@ -71,6 +71,8 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
     if (!appConfiguration.getDghsNidValidateFlag()) {
       System.out.println("DGHS Nid validation is turn off");
       throw new UserInformException("Could not verify Nid/Brn");
+    }else{
+      System.out.println("DGHS Nid validation is turn on");
     }
 
     if (Objects.isNull(dghsAccessToken) || ((Objects.nonNull(dghsAccessTokenAt) && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 5 * 60))) {

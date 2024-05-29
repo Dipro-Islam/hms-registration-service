@@ -25,9 +25,6 @@ public class HealthIdRequest {
 
   private Boolean active = true;
 
-  private Integer http_status;
-  private String id;  // DGHS health id
-
 }
 
 
