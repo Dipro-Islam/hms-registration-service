@@ -31,6 +31,12 @@ public class EmployeeRoaster extends Auditable {
   @Column(name = "department_name")
   private String departmentName;
 
+  @Column(name = "ward_id")
+  private String wardId;
+
+  @Column(name = "ward_name")
+  private String wardName;
+
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "employee_id", nullable = false, foreignKey = @ForeignKey(name = "fk_reg_employee_roaster_employee_id"))
   private Employee employee;
