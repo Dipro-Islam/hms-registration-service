@@ -31,7 +31,7 @@ public class EmployeeRoaster extends Auditable {
   @Column(name = "department_name")
   private String departmentName;
 
-  @Column(name = "ward_id", insertable = false, updatable = false)
+  @Column(name = "ward_id")
   private String wardId;
 
   @Column(name = "ward_name")
