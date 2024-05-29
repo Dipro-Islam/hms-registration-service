@@ -750,6 +750,7 @@ public class PatientRegInfoService {
     params.put("issueDate", reportResourceService.getFormattedDate(patientRegInfo.getCreatedDate()));
     var patientRegInfoReportDto = PatientRegInfoReportDto.builder()
       .patientRegId(patientRegInfo.getPatientRegId())
+      .dghsHealthId(Objects.requireNonNullElse(patientRegInfo.getDghsHealthId(), ""))
       .patientName(patientRegInfo.getPatientName())
       .bloodGroupName(patientRegInfo.getBloodGroupName())
       .genderName(patientRegInfo.getGenderName())

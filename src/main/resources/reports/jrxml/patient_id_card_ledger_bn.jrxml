@@ -33,6 +33,7 @@
 	<field name="bloodGroupName" class="java.lang.String"/>
 	<field name="genderName" class="java.lang.String"/>
 	<field name="dob" class="java.lang.String"/>
+	<field name="dghsHealthId" class="java.lang.String"/>
 	<title>
 		<band splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -80,7 +81,7 @@
 					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font fontName="Nikosh" size="12" isBold="true"/>
 					</textElement>
-					<text><![CDATA[রোগীর আইডি:]]></text>
+					<text><![CDATA[স্বাস্থ্য আইডি:]]></text>
 				</staticText>
 				<textField isBlankWhenNull="true">
 					<reportElement x="71" y="182" width="98" height="15" uuid="c785b8fb-ad63-442b-a296-6898b60f8383">
@@ -89,7 +90,7 @@
 					<textElement verticalAlignment="Middle">
 						<font size="10"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{patientRegId}]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{dghsHealthId}]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement x="2" y="198" width="58" height="15" uuid="747e91ba-347d-4581-9356-1214b298d268">
