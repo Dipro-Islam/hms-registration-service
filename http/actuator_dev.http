@@ -10,44 +10,41 @@ Content-Type: application/json
 > {% client.global.set("access_token", response.body.access_token); %}
 
 ####
-GET http://192.168.200.16:9014/api/v1/registration/actuator/info
+GET http://192.168.10.84:9014/api/v1/registration/actuator/info
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://192.168.200.16:9014/api/v1/registration/actuator/health
+GET http://192.168.10.84:9014/api/v1/registration/actuator/health
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://192.168.200.16:9014/api/v1/registration/actuator/metrics
+GET http://192.168.10.84:9014/api/v1/registration/actuator/metrics
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://192.168.200.16:9014/api/v1/registration/actuator/metrics/hikaricp.connections.usage
+GET http://192.168.10.84:9014/api/v1/registration/actuator/metrics/hikaricp.connections.usage
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://192.168.200.16:9014/api/v1/registration/actuator/metrics/hikaricp.connections
+GET http://192.168.10.84:9014/api/v1/registration/actuator/metrics/hikaricp.connections
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://192.168.200.16:9014/api/v1/registration/actuator/metrics/http.server.requests
+GET http://192.168.10.84:9014/api/v1/registration/actuator/metrics/http.server.requests
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://192.168.200.16:9014/api/v1/registration/actuator/metrics/jvm.memory.max
+GET http://192.168.10.84:9014/api/v1/registration/actuator/metrics
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://192.168.200.16:9014/api/v1/registration/actuator/metrics/jvm.memory.used
+GET http://192.168.10.84:9014/api/v1/registration/actuator/metrics/jvm.threads.daemon
 Authorization: Bearer {{access_token}}
 
 ###
-GET http://192.168.200.16:9014/api/v1/registration/actuator/metrics/jvm.threads.daemon
+GET http://192.168.10.84:9014/api/v1/registration/actuator/metrics/jvm.threads.live
 Authorization: Bearer {{access_token}}
 
-###
-GET http://192.168.200.16:9014/api/v1/registration/actuator/metrics/jvm.threads.live
-Authorization: Bearer {{access_token}}
 
 
 ###
@@ -58,4 +55,52 @@ Authorization: Bearer {{access_token}}
 ###
 GET http://192.168.10.84:9014/api/v1/registration/actuator/prometheus
 Authorization: Bearer {{access_token}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+###
+GET http://192.168.10.84:9009/api/v1/registration/actuator/metrics/jvm.buffer.count
+Authorization: Bearer {{access_token}}
+
+###
+GET http://192.168.10.84:9009/api/v1/registration/actuator/metrics/jvm.buffer.memory.used
+Authorization: Bearer {{access_token}}
+
+###
+GET http://192.168.10.84:9009/api/v1/registration/actuator/metrics/jvm.buffer.total.capacity
+Authorization: Bearer {{access_token}}
+
+###
+GET http://192.168.10.84:9009/api/v1/registration/actuator/metrics/jvm.memory.committed
+Authorization: Bearer {{access_token}}
+
+### 2,363,000,000  5477236795
+GET http://192.168.10.84:9009/api/v1/registration/actuator/metrics/jvm.memory.max
+Authorization: Bearer {{access_token}}
+
+### 289,000,000  578393640
+GET http://192.168.10.84:9014/api/v1/registration/actuator/metrics/jvm.memory.used
+Authorization: Bearer {{access_token}}
+
+
+
+
+
+
+
+
+
+
+
 
