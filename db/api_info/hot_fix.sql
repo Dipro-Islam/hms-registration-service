@@ -29,3 +29,11 @@ call insert_reg_api_info('post_/api/v1/file/file-upload/document-record-file-upl
 
 call insert_reg_api_info('post_/api/v1/billing/invoice-report/category-wise-sell-report-summary','post','/api/v1/billing/invoice-report/category-wise-sell-report-detail','Billing');
 call insert_reg_api_info('post_/api/v1/billing/invoice-report/category-wise-sell-report-detail','post','/api/v1/billing/invoice-report/category-wise-sell-report-detail','Billing');
+
+call insert_reg_api_info('post_/api/v1/pharmacy/store-dashboard/item-wise-current-stock', 'post', '/api/v1/pharmacy/store-dashboard/item-wise-current-stock', 'Pharmacy');
+
+call insert_reg_api_info('post_/api/v1/billing/budget-setup/search', 'post', '/api/v1/billing/budget-setup/search', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/account-setup/search', 'post', '/api/v1/billing/account-setup/search', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/expense/search', 'post', '/api/v1/billing/expense/search', 'Billing');
+
+
