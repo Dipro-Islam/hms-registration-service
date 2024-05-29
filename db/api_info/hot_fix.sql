@@ -26,3 +26,6 @@ call insert_reg_api_info('post_/api/v1/file/file-upload/patient-ipd-register-fil
 call insert_reg_api_info('post_/api/v1/clinical/record-room-patient-registration','post','/api/v1/clinical/record-room-patient-registration','Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/record-room-patient-registration/search','post','/api/v1/clinical/record-room-patient-registration/search','Clinical');
 call insert_reg_api_info('post_/api/v1/file/file-upload/document-record-file-upload','post','/api/v1/file/file-upload/document-record-file-upload','File');
+
+call insert_reg_api_info('post_/api/v1/billing/invoice-report/category-wise-sell-report-summary','post','/api/v1/billing/invoice-report/category-wise-sell-report-detail','Billing');
+call insert_reg_api_info('post_/api/v1/billing/invoice-report/category-wise-sell-report-detail','post','/api/v1/billing/invoice-report/category-wise-sell-report-detail','Billing');

@@ -25,5 +25,9 @@ public class AppConfiguration {
   private String dghsNidAuthLink;
   private String dghsNidPerformer;
   private String dghsNidPatientDataLink;
+  private Boolean dghsNidValidateFlag;
+
+  private String dghsHelathIdGenerationLink;
+  private Boolean dghsHelathIdGenerationFlag;
 
 }

@@ -67,11 +67,13 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
       }
     }
     this.patientRegInfoValidatorService.isNidOrBrnValidOnSave(nidOrBrnInfoRequest);
-    if (Objects.nonNull(dghsAccessTokenAt)) {
-      System.out.println(dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS));
+
+    if (!appConfiguration.getDghsNidValidateFlag()) {
+      System.out.println("DGHS Nid validation is turn off");
+      throw new UserInformException("Could not verify Nid/Brn");
     }
-    if (Objects.isNull(dghsAccessToken) || (Objects.nonNull(dghsAccessTokenAt)
-      && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 5 * 60)) {
+
+    if (Objects.isNull(dghsAccessToken) || ((Objects.nonNull(dghsAccessTokenAt) && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 5 * 60))) {
       HttpHeaders headers2 = new HttpHeaders();
       headers2.add("client-id", appConfiguration.getDghsNidClientId());
       headers2.add("X-Auth-Token", appConfiguration.getDghsNidXAuthToken());
@@ -80,16 +82,22 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
       patientNidVerifyDto2.setEmail(appConfiguration.getDghsNidEmail());
       patientNidVerifyDto2.setPassword(appConfiguration.getDghsNidPassword());
       HttpEntity<NidCredentialDto> entity2 = new HttpEntity<>(patientNidVerifyDto2, headers2);
-
-      ResponseEntity<NidCredentialDto> response2 = restTemplate
-        .exchange(appConfiguration.getDghsNidAuthLink(), HttpMethod.POST, entity2, NidCredentialDto.class);
-
-      System.out.println(response2.getStatusCode());
-      System.out.println(response2.getBody().getAccess_token());
-      this.dghsAccessToken = response2.getBody().getAccess_token();
-      this.dghsAccessTokenAt = LocalDateTime.now();
+      ResponseEntity<NidCredentialDto> response2;
+      try {
+        response2 = restTemplate
+          .exchange(appConfiguration.getDghsNidAuthLink(), HttpMethod.POST, entity2, NidCredentialDto.class);
+        this.dghsAccessToken = response2.getBody().getAccess_token();
+        this.dghsAccessTokenAt = LocalDateTime.now();
+      } catch (RuntimeException re) {
+        dghsAccessToken = null;
+        re.printStackTrace();
+        throw new UserInformException("Could not verify Nid/Brn");
+      }
     } else {
-      System.out.println("Not calling DGHS Auth API");
+      System.out.println("Not calling DGHS Auth API, because auth id is still valid");
+    }
+    if (Objects.isNull(dghsAccessToken)) {
+      throw new UserInformException("Could not verify Nid/Brn");
     }
 
     HttpHeaders headers3 = new HttpHeaders();
@@ -141,11 +149,11 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
         throw new UserInformException("Nid/Brn with Date of Birth is NOT verified");
       }
     } catch (HttpClientErrorException.NotFound nf) {
-      //e.printStackTrace();
+      nf.printStackTrace();
       System.out.println("Nid/Brn NOT verified 2");
       throw new UserInformException("Nid/Brn with Date of Birth is NOT verified");
-    } catch (RuntimeException e) {
-      //e.printStackTrace();
+    } catch (RuntimeException re) {
+      re.printStackTrace();
       System.out.println("Nid/Brn NOT verified 3");
       throw new UserInformException("Could not verify Nid/Brn");
     }
