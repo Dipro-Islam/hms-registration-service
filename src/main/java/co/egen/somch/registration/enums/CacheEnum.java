@@ -1,6 +1,7 @@
 package co.egen.somch.registration.enums;
 
 public enum CacheEnum {
+  REG,
   REG_LOOKUP_DETAIL_SEARCH,
   REG_DASHBOARD_TOTAL_REGISTRATION,
   REG_DASHBOARD_TOTAL_REGISTRATION_PATIENT_TYPE_WISE
