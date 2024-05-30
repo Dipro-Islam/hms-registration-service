@@ -36,4 +36,21 @@ call insert_reg_api_info('post_/api/v1/billing/budget-setup/search', 'post', '/a
 call insert_reg_api_info('post_/api/v1/billing/account-setup/search', 'post', '/api/v1/billing/account-setup/search', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/expense/search', 'post', '/api/v1/billing/expense/search', 'Billing');
 
+call insert_reg_api_info('post_/api/v1/billing/budget-setup', 'post', '/api/v1/billing/budget-setup', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/account-setup', 'post', '/api/v1/billing/account-setup', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/expense', 'post', '/api/v1/billing/expense', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/expense', 'get', '/api/v1/billing/expense', 'Billing');
+
+call insert_reg_api_info('delete_/api/v1/billing/account-setup', 'delete', '/api/v1/billing/account-setup', 'Billing');
+call insert_reg_api_info('put_/api/v1/billing/account-setup', 'put', '/api/v1/billing/account-setup', 'Billing');
+call insert_reg_api_info('put_/api/v1/billing/budget-setup', 'put', '/api/v1/billing/budget-setup', 'Billing');
+call insert_reg_api_info('delete_/api/v1/billing/budget-setup', 'delete', '/api/v1/billing/budget-setup', 'Billing');
+call insert_reg_api_info('delete_/api/v1/billing/expense', 'delete', '/api/v1/billing/expense', 'Billing');
+
+
+
+
+
+
+
 
