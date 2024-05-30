@@ -156,11 +156,20 @@ public class PatientRegInfo extends Auditable {
   @Column(name = "present_division_id")
   private String presentDivisionId;
 
+  @Column(name = "present_division_dghs_id")
+  private String presentDivisionDghsId;
+
   @Column(name = "present_district_id")
   private String presentDistrictId;
 
+  @Column(name = "present_district_dghs_id")
+  private String presentDistrictDghsId;
+
   @Column(name = "present_upazila_id")
   private String presentUpazilaId;
+
+  @Column(name = "present_upazila_dghs_id")
+  private String presentUpazilaDghsId;
 
   @Column(name = "permanent_division_id")
   private String permanentDivisionId;
@@ -261,6 +270,9 @@ public class PatientRegInfo extends Auditable {
 
   @Column(name = "verify_token_from_nid_brn")
   private String verifyTokenFromNidBrn;
+
+  @Column(name = "dghs_health_id")
+  private String dghsHealthId;
 
   public PatientRegInfo(String id) {
     this.id = id;

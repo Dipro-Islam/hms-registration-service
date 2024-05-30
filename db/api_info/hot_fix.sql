@@ -26,3 +26,31 @@ call insert_reg_api_info('post_/api/v1/file/file-upload/patient-ipd-register-fil
 call insert_reg_api_info('post_/api/v1/clinical/record-room-patient-registration','post','/api/v1/clinical/record-room-patient-registration','Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/record-room-patient-registration/search','post','/api/v1/clinical/record-room-patient-registration/search','Clinical');
 call insert_reg_api_info('post_/api/v1/file/file-upload/document-record-file-upload','post','/api/v1/file/file-upload/document-record-file-upload','File');
+
+call insert_reg_api_info('post_/api/v1/billing/invoice-report/category-wise-sell-report-summary','post','/api/v1/billing/invoice-report/category-wise-sell-report-detail','Billing');
+call insert_reg_api_info('post_/api/v1/billing/invoice-report/category-wise-sell-report-detail','post','/api/v1/billing/invoice-report/category-wise-sell-report-detail','Billing');
+
+call insert_reg_api_info('post_/api/v1/pharmacy/store-dashboard/item-wise-current-stock', 'post', '/api/v1/pharmacy/store-dashboard/item-wise-current-stock', 'Pharmacy');
+
+call insert_reg_api_info('post_/api/v1/billing/budget-setup/search', 'post', '/api/v1/billing/budget-setup/search', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/account-setup/search', 'post', '/api/v1/billing/account-setup/search', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/expense/search', 'post', '/api/v1/billing/expense/search', 'Billing');
+
+call insert_reg_api_info('post_/api/v1/billing/budget-setup', 'post', '/api/v1/billing/budget-setup', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/account-setup', 'post', '/api/v1/billing/account-setup', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/expense', 'post', '/api/v1/billing/expense', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/expense', 'get', '/api/v1/billing/expense', 'Billing');
+
+call insert_reg_api_info('delete_/api/v1/billing/account-setup', 'delete', '/api/v1/billing/account-setup', 'Billing');
+call insert_reg_api_info('put_/api/v1/billing/account-setup', 'put', '/api/v1/billing/account-setup', 'Billing');
+call insert_reg_api_info('put_/api/v1/billing/budget-setup', 'put', '/api/v1/billing/budget-setup', 'Billing');
+call insert_reg_api_info('delete_/api/v1/billing/budget-setup', 'delete', '/api/v1/billing/budget-setup', 'Billing');
+call insert_reg_api_info('delete_/api/v1/billing/expense', 'delete', '/api/v1/billing/expense', 'Billing');
+
+
+
+
+
+
+
+

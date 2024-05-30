@@ -86,8 +86,11 @@ public class PatientRegInfoTransformService {
     patientRegInfoContactDto.setPresentAddressUpazila(patientRegInfo.getPresentAddressUpazila());
     patientRegInfoContactDto.setPresentAddress(patientRegInfo.getPresentAddress());
     patientRegInfoContactDto.setPresentDivisionId(patientRegInfo.getPresentDivisionId());
+    patientRegInfoContactDto.setPresentDivisionDghsId(patientRegInfo.getPresentDivisionDghsId());
     patientRegInfoContactDto.setPresentDistrictId(patientRegInfo.getPresentDistrictId());
+    patientRegInfoContactDto.setPresentDistrictDghsId(patientRegInfo.getPresentDistrictDghsId());
     patientRegInfoContactDto.setPresentUpazilaId(patientRegInfo.getPresentUpazilaId());
+    patientRegInfoContactDto.setPresentUpazilaDghsId(patientRegInfo.getPresentUpazilaDghsId());
 
     patientRegInfoContactDto.setPermanentDivisionId(patientRegInfo.getPermanentDivisionId());
     patientRegInfoContactDto.setPermanentDistrictId(patientRegInfo.getPermanentDistrictId());
@@ -128,7 +131,8 @@ public class PatientRegInfoTransformService {
       .setMotherNameEnglishFromNidBrn(patientRegInfo.getMotherNameEnglishFromNidBrn())
       .setFatherNameBanglaFromNidBrn(patientRegInfo.getFatherNameBanglaFromNidBrn())
       .setFatherNameEnglishFromNidBrn(patientRegInfo.getFatherNameEnglishFromNidBrn())
-      .setVerifyTokenFromNidBrn(patientRegInfo.getVerifyTokenFromNidBrn());
+      .setVerifyTokenFromNidBrn(patientRegInfo.getVerifyTokenFromNidBrn())
+      .setDghsHealthId(patientRegInfo.getDghsHealthId());
 
   }
 
@@ -172,6 +176,7 @@ public class PatientRegInfoTransformService {
     patientRegInfo.setFatherNameBanglaFromNidBrn(patientRegInfoDto.getFatherNameBanglaFromNidBrn());
     patientRegInfo.setFatherNameEnglishFromNidBrn(patientRegInfoDto.getFatherNameEnglishFromNidBrn());
     patientRegInfo.setVerifyTokenFromNidBrn(patientRegInfoDto.getVerifyTokenFromNidBrn());
+    patientRegInfo.setDghsHealthId(patientRegInfoDto.getDghsHealthId());
 
     if (Objects.nonNull(patientRegInfoDto.getPatientAccountId())) {
       patientRegInfo.setPatientAccount(new PatientAccount(patientRegInfoDto.getPatientAccountId()));
@@ -233,8 +238,11 @@ public class PatientRegInfoTransformService {
       patientRegInfo.setPresentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress());
 
       patientRegInfo.setPresentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionId());
+      patientRegInfo.setPresentDivisionDghsId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionDghsId());
       patientRegInfo.setPresentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictId());
+      patientRegInfo.setPresentDistrictDghsId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictDghsId());
       patientRegInfo.setPresentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaId());
+      patientRegInfo.setPresentUpazilaDghsId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaDghsId());
 
       patientRegInfo.setPermanentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDivisionId());
       patientRegInfo.setPermanentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDistrictId());
@@ -273,6 +281,7 @@ public class PatientRegInfoTransformService {
     patientRegInfoFromDb.setFatherNameBanglaFromNidBrn(patientRegInfoDto.getFatherNameBanglaFromNidBrn());
     patientRegInfoFromDb.setFatherNameEnglishFromNidBrn(patientRegInfoDto.getFatherNameEnglishFromNidBrn());
     patientRegInfoFromDb.setVerifyTokenFromNidBrn(patientRegInfoDto.getVerifyTokenFromNidBrn());
+    patientRegInfoFromDb.setDghsHealthId(patientRegInfoDto.getDghsHealthId());
 
     if (Objects.nonNull(patientRegInfoDto.getPatientAccountId())) {
       patientRegInfoFromDb.setPatientAccount(new PatientAccount(patientRegInfoDto.getPatientAccountId()));
@@ -330,8 +339,11 @@ public class PatientRegInfoTransformService {
       patientRegInfoFromDb.setPresentAddressUpazila(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddressUpazila());
       patientRegInfoFromDb.setPresentAddress(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress());
       patientRegInfoFromDb.setPresentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionId());
+      patientRegInfoFromDb.setPresentDivisionDghsId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionDghsId());
       patientRegInfoFromDb.setPresentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictId());
+      patientRegInfoFromDb.setPresentDistrictDghsId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictDghsId());
       patientRegInfoFromDb.setPresentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaId());
+      patientRegInfoFromDb.setPresentUpazilaDghsId(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaDghsId());
       patientRegInfoFromDb.setPermanentDivisionId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDivisionId());
       patientRegInfoFromDb.setPermanentDistrictId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentDistrictId());
       patientRegInfoFromDb.setPermanentUpazilaId(patientRegInfoDto.getPatientRegInfoContactDto().getPermanentUpazilaId());

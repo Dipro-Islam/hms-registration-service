@@ -14,6 +14,7 @@ import co.egen.somch.common.security_config.CurrentEmployeeProvider;
 import co.egen.somch.common.security_config.CurrentPatientAccountProvider;
 import co.egen.somch.common.utill.DateUtility;
 import co.egen.somch.common.utill.StringUtil;
+import co.egen.somch.registration.config.app_config.AppConfiguration;
 import co.egen.somch.registration.controller.request_dto.PatientRegInfoReportDto;
 import co.egen.somch.registration.controller.request_dto.PatientRegistrationSearchDto;
 import co.egen.somch.registration.controller.request_dto.PatientRelationshipRequestDto;
@@ -21,7 +22,7 @@ import co.egen.somch.registration.controller.request_dto.PrivilegeStatusRequest;
 import co.egen.somch.registration.dto.report.EmergencyPatientRegInfoReportDto;
 import co.egen.somch.registration.entity.*;
 import co.egen.somch.registration.enums.ReportResourceEnum;
-import co.egen.somch.registration.external_api.nid_verify.NidOrBrnInfoRequest;
+import co.egen.somch.registration.external_api.nid_verify.*;
 import co.egen.somch.registration.proxy.file_service.FileService;
 import co.egen.somch.registration.repository.PatientRegDocRepository;
 import co.egen.somch.registration.repository.PatientRegInfoRepository;
@@ -42,10 +43,15 @@ import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.support.Querydsl;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.imageio.ImageIO;
@@ -56,6 +62,7 @@ import java.io.InputStream;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -78,6 +85,10 @@ public class PatientRegInfoService {
   private final PatientRegInfoQueryService patientRegInfoQueryService;
   private final PatientRegInfoValidatorService patientRegInfoValidatorService;
   private Function<String, InputStream> functionInputStream = this.getClass()::getResourceAsStream;
+  private final RestTemplate restTemplate;
+  private final AppConfiguration appConfiguration;
+  public String dghsAccessToken;
+  public LocalDateTime dghsAccessTokenAt;
 
   @org.springframework.transaction.annotation.Transactional
   public PatientRegInfoDto savePatientRegInfoByEmployee(PatientRegInfoDto patientRegInfoDto) {
@@ -87,6 +98,7 @@ public class PatientRegInfoService {
       patientRegInfoDto.getPatientRegInfoBasicDto().setPatientRegId(this.patientRegIdGenerator());
       patientRegInfoDto.getPatientRegInfoBasicDto().setRegistrationDate(LocalDateTime.now());
       PatientRegInfo patientRegInfo = mapPatientRegInfo(new PatientRegInfo(), patientRegInfoDto);
+      patientRegInfo.setDghsHealthId(this.getDghsHealthId(patientRegInfoDto));
       PatientRegInfo savedPatientRegInfo = patientRegInfoRepository.save(patientRegInfo);
       List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
       if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {
@@ -123,6 +135,7 @@ public class PatientRegInfoService {
       patientRegInfo.setPrivilegedPatientApproved(false);
       patientRegInfo.setApproveReason(null);
       patientRegInfo.setRejectReason(null);
+      patientRegInfo.setDghsHealthId(this.getDghsHealthId(patientRegInfoDto));
       PatientRegInfo savedPatientRegInfo = patientRegInfoRepository.save(patientRegInfo);
       List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
       if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {
@@ -137,6 +150,109 @@ public class PatientRegInfoService {
       var t = PatientRegInfoTransformService.mapPatientRegInfoDto(savedPatientRegInfo, new PatientRegInfoDto());
       t.setPatientRegDocDtoList(patientRegDocDtoList);
       return t;
+    }
+  }
+
+  public String getDghsHealthId(PatientRegInfoDto patientRegInfoDto) {
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionDghsId())) {
+      System.out.println("Must have division id");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictDghsId())) {
+      System.out.println("Must have district id");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaDghsId())) {
+      System.out.println("Must have upazila id");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress())) {
+      System.out.println("Must have present address");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId())) {
+      System.out.println("Must have Nid");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())) {
+      System.out.println("Must have gender");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())) {
+      System.out.println("Must have patient name");
+      return null;
+    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())) {
+      System.out.println("Must have date of birth");
+      return null;
+    }
+
+    if (!appConfiguration.getDghsHealthIdGenerationFlag()) {
+      System.out.println("DGHS health id generation is turn off");
+      return null;
+    } else {
+      System.out.println("DGHS health id generation is turn on");
+    }
+    if (Objects.isNull(dghsAccessToken) ||
+      (Objects.nonNull(dghsAccessTokenAt) && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 5 * 60)) {
+      HttpHeaders headers2 = new HttpHeaders();
+      headers2.add("client-id", appConfiguration.getDghsNidClientId());
+      headers2.add("X-Auth-Token", appConfiguration.getDghsNidXAuthToken());
+      NidCredentialDto patientNidVerifyDto2 = new NidCredentialDto();
+      patientNidVerifyDto2.setEmail(appConfiguration.getDghsNidEmail());
+      patientNidVerifyDto2.setPassword(appConfiguration.getDghsNidPassword());
+      HttpEntity<NidCredentialDto> entity2 = new HttpEntity<>(patientNidVerifyDto2, headers2);
+      ResponseEntity<NidCredentialDto> response2;
+      try {
+        response2 = restTemplate
+          .exchange(appConfiguration.getDghsNidAuthLink(), HttpMethod.POST, entity2, NidCredentialDto.class);
+        System.out.println(response2.getStatusCode());
+        System.out.println(response2.getBody().getAccess_token());
+        this.dghsAccessToken = response2.getBody().getAccess_token();
+        this.dghsAccessTokenAt = LocalDateTime.now();
+      } catch (RuntimeException re) {
+        dghsAccessToken = null;
+        re.printStackTrace();
+      }
+    } else {
+      System.out.println("Not calling DGHS Auth API, because Access token is still valid ");
+    }
+    if (Objects.nonNull(this.dghsAccessToken)) {
+      HttpHeaders headers3 = new HttpHeaders();
+      headers3.add("Content-Type", "application/json");
+      headers3.add("X-Auth-Token", this.dghsAccessToken);
+      headers3.add("client-id", appConfiguration.getDghsNidClientId());
+      headers3.add("from", appConfiguration.getDghsNidEmail());
+      HealthIdRequest healthIdRequest = new HealthIdRequest();
+      healthIdRequest.setNid(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId());
+      healthIdRequest.setGiven_name(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
+      String tempGender;
+      if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName().toLowerCase(), "male")) {
+        tempGender = "M";
+      } else if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName().toLowerCase(), "female")) {
+        tempGender = "F";
+      } else {
+        tempGender = "O";
+      }
+      healthIdRequest.setGender(tempGender);
+      healthIdRequest.setGiven_name(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
+      healthIdRequest.setDate_of_birth(patientRegInfoDto.getPatientRegInfoBasicDto().getDob());
+      healthIdRequest.setPresent_address(new HealthIdRequestPresentAddress(
+        patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionDghsId(),
+        patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictDghsId(),
+        patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaDghsId(),
+        patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress()
+      ));
+      healthIdRequest.setPhone_number(new HealthIdRequestPhoneNumber(
+        patientRegInfoDto.getPatientRegInfoContactDto().getPhoneNumber()));
+      HttpEntity<HealthIdRequest> entity3 = new HttpEntity<>(healthIdRequest, headers3);
+      try {
+        ResponseEntity<HealthIdResponse> response3 = restTemplate.exchange(
+          appConfiguration.getDghsHealthIdGenerationLink(), HttpMethod.POST, entity3, HealthIdResponse.class);
+        if (response3.getStatusCodeValue() == 201) {
+          return response3.getBody().getId();
+        } else {
+          return null;
+        }
+      } catch (RuntimeException re) {
+        re.printStackTrace();
+        return null;
+      }
+    } else {
+      return null;
     }
   }
 
@@ -646,6 +762,7 @@ public class PatientRegInfoService {
     params.put("issueDate", reportResourceService.getFormattedDate(patientRegInfo.getCreatedDate()));
     var patientRegInfoReportDto = PatientRegInfoReportDto.builder()
       .patientRegId(patientRegInfo.getPatientRegId())
+      .dghsHealthId(Objects.requireNonNullElse(patientRegInfo.getDghsHealthId(), ""))
       .patientName(patientRegInfo.getPatientName())
       .bloodGroupName(patientRegInfo.getBloodGroupName())
       .genderName(patientRegInfo.getGenderName())
