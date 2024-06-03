@@ -47,6 +47,12 @@ call insert_reg_api_info('put_/api/v1/billing/budget-setup', 'put', '/api/v1/bil
 call insert_reg_api_info('delete_/api/v1/billing/budget-setup', 'delete', '/api/v1/billing/budget-setup', 'Billing');
 call insert_reg_api_info('delete_/api/v1/billing/expense', 'delete', '/api/v1/billing/expense', 'Billing');
 
+call insert_reg_api_info('put_/api/v1/billing/expense', 'put', '/api/v1/billing/expense', 'Billing');
+call insert_reg_api_info('delete_/api/v1/billing/challan-account-aligning', 'delete', '/api/v1/billing/challan-account-aligning', 'Billing');
+call insert_reg_api_info('delete_/api/v1/billing/challan-account', 'delete', '/api/v1/billing/challan-account', 'Billing');
+
+
+
 
 
 
