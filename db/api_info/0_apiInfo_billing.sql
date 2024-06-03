@@ -300,6 +300,12 @@ call insert_reg_api_info('post_/api/v1/billing/invoice-report/category-wise-sell
 call insert_reg_api_info('post_/api/v1/billing/invoice-report/admission-collection-report', 'post', '/api/v1/billing/invoice-report/admission-collection-report', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/invoice-report/attendant-card-collection-report', 'post', '/api/v1/billing/invoice-report/attendant-card-collection-report', 'Billing');
 
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/apply-discount-for-added-test', 'post', '/api/v1/billing/ipd-invoice-without-prescription/apply-discount-for-added-test', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/radiology', 'post', '/api/v1/billing/ipd-invoice-without-prescription/radiology', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/laboratory', 'post', '/api/v1/billing/ipd-invoice-without-prescription/laboratory', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/pathology', 'post', '/api/v1/billing/ipd-invoice-without-prescription/pathology', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/blood-bank', 'post', '/api/v1/billing/ipd-invoice-without-prescription/blood-bank', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/other-invoice', 'post', '/api/v1/billing/ipd-invoice-without-prescription/other-invoice', 'Billing');
 
 
 
