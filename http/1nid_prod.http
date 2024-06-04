@@ -1,0 +1,26 @@
+### sign in API
+POST https://dev.hris.survport.com/api/1.0/sso/signin
+client-id: 192435
+X-Auth-Token: waZoQSyFZ6HCsk2Q0i5xapwD8JjkVP2anWas20gFinyLOslBZZPayutRky6sQiEb
+Content-Type: application/json
+
+{
+  "email": "apishr@gmail.com",
+  "password": "Ap!$%*^@#~34"
+}
+
+### nid verify
+POST https://nidproxy.mcishr.dghs.gov.bd/verify-and-get-data
+X-Auth-Token: 2df73c1a-57c5-4f64-b2df-6654996313a8
+client-id: 191371
+email: apishr@gmail.com
+Content-Type: application/json
+
+{
+  "performer": "0f3ea8ea-a38a-433f-8cdc-c4d77efa04a8",
+  "nidOrBrn": "3260339142",
+  "type": "nid",
+  "name": "name",
+  "dob": "1989-03-22",
+  "mobile": "01766940078"
+}

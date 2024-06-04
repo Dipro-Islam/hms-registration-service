@@ -1,0 +1,56 @@
+### sign in API
+POST https://dev.hris.survport.com/api/1.0/sso/signin
+client-id: 191371
+X-Auth-Token: mvtBqEDAtfST9N1lr4IIiVs3KTW0B4iC5mm91QSoHKkEjkwgv3Qhvmx2VZ2dnJ74
+Content-Type: application/json
+
+{
+  "email": "magosmanimedhos@gmail.com",
+  "password": "0$Ma!n^@231"
+}
+
+### nid verify
+POST https://nidproxy.mcishr.dghs.gov.bd/verify-and-get-data
+X-Auth-Token: 2df73c1a-57c5-4f64-b2df-6654996313a8
+client-id: 191371
+email: magosmanimedhos@gmail.com
+Content-Type: application/json
+
+{
+  "performer": "0f3ea8ea-a38a-433f-8cdc-c4d77efa04a8",
+  "nidOrBrn": "3260339142",
+  "type": "nid",
+  "name": "name",
+  "dob": "1989-03-22",
+  "mobile": "01766940078"
+}
+
+### health id generate
+POST http://mci.mcishr.dghs.gov.bd/api/v1/patients
+X-Auth-Token: 2df73c1a-57c5-4f64-b2df-6654996313a8
+client-id: 191371
+From: magosmanimedhos@gmail.com
+Content-Type: application/json
+
+{
+  "nid": "6433697312",
+  "given_name": "Md. Nooruzzaman",
+  "gender": "O",
+  "date_of_birth": "1985-06-16T18:00:00.000Z",
+  "present_address": {
+    "address_line": "xyz",
+    "division_id": "30",
+    "district_id": "26",
+    "upazila_id": "02"
+  },
+  "phone_number": {
+    "number": "01671078001"
+  },
+  "active": true
+}
+
+###
+
+
+
+
