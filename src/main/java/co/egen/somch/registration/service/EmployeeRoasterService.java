@@ -89,6 +89,8 @@ public class EmployeeRoasterService {
                 .employeeName(employeeRoasterDto.getEmployeeName())
                 .designation(employeeRoasterDto.getDesignation())
                 .hrShiftId(employeeRoasterDto.getHrShiftId())
+                .hrShiftEnumKey(employeeRoasterDto.getHrShiftEnumKey())
+                .hrShiftEnumValue(employeeRoasterDto.getHrShiftEnumValue())
                 .hrShiftName(employeeRoasterDto.getHrShiftName())
                 .hrShiftShortName(employeeRoasterDto.getHrShiftShortName())
                 .workingAreaId(employeeRoasterDto.getWorkingAreaId())
