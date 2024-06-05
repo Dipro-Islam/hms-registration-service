@@ -39,7 +39,7 @@ public class HrShiftService {
     if (Objects.isNull(hrShiftDto)) {
       throw new UserInformException("hr shift info cannot be null");
     }
-    if (Objects.isNull(hrShiftDto.getName())) {
+    if (Objects.isNull(hrShiftDto.getHrShiftEnumKey())) {
       throw new UserInformException("name cannot be null");
     }
     if (Objects.isNull(hrShiftDto.getShortName())) {
@@ -55,17 +55,17 @@ public class HrShiftService {
       throw new UserInformException("enable shift info");
     }
 
-    hrShiftDto.setName(hrShiftDto.getName().trim());
+//    hrShiftDto.setName(hrShiftDto.getName().trim());
     HrShiftSearchDto searchDto = HrShiftSearchDto.builder().build();
     searchDto.page = 0;
     searchDto.size = 10;
     List<HrShift> hrShiftList = retrieveShiftData(searchDto);
 
-    Optional<HrShift> optionalHrShift = hrShiftList.stream().filter(hrShift -> Objects.isNull(hrShiftDto.getId()) &&
-            hrShiftDto.getName().equalsIgnoreCase(hrShift.getName())).findFirst();
-    if (optionalHrShift.isPresent()) {
-      throw new UserInformException("Name already exists");
-    }
+//    Optional<HrShift> optionalHrShift = hrShiftList.stream().filter(hrShift -> Objects.isNull(hrShiftDto.getId()) &&
+//            hrShiftDto.getName().equalsIgnoreCase(hrShift.getName())).findFirst();
+//    if (optionalHrShift.isPresent()) {
+//      throw new UserInformException("Name already exists");
+//    }
 
     HrShift hrShift = copyProp(hrShiftDto, HrShift.class);
     return copyProp(shiftRepository.save(hrShift), HrShiftDto.class);
