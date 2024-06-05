@@ -44,7 +44,6 @@ public class RegistrationReportService {
             .innerJoin(qEmployeeRoaster.employee, qEmployee)
             .innerJoin(qEmployeeRoaster.hrShift, qHrShift)
             .where(predicate)
-            .groupBy(qEmployeeRoaster.wardId, qHrShift.id)
             .orderBy(qEmployeeRoaster.roasterDate.asc())
             .select(qEmployeeRoaster.wardId, qEmployeeRoaster.wardName, qHrShift.id, qHrShift.hrShiftEnumKey, qHrShift.hrShiftEnumValue,
                     qHrShift.fromTime, qHrShift.toTime, qEmployeeRoaster.employeeName, qEmployeeRoaster.designation, qEmployee.contactNumber)
