@@ -1,5 +1,6 @@
 package co.egen.somch.registration.entity;
 
+import co.egen.somch.common.enums.registration_service.HrShiftEnum;
 import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.GenericGenerator;
@@ -59,6 +60,13 @@ public class EmployeeRoaster extends Auditable {
 
   @Column(name = "hr_shift_id", insertable = false, updatable = false)
   private String hrShiftId;
+
+  @Column(name = "hr_shift_enum_key")
+  @Enumerated(EnumType.STRING)
+  private HrShiftEnum hrShiftEnumKey;
+
+  @Column(name = "hr_shift_enum_value")
+  private String hrShiftEnumValue;
 
   @Column(name = "hr_shift_name")
   private String hrShiftName;
