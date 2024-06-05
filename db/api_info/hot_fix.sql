@@ -52,11 +52,14 @@ call insert_reg_api_info('delete_/api/v1/billing/challan-account-aligning', 'del
 call insert_reg_api_info('delete_/api/v1/billing/challan-account', 'delete', '/api/v1/billing/challan-account', 'Billing');
 
 
+call insert_reg_api_info('post_/api/v1/clinical/record-room-file-retrieval-request/search', 'post', '/api/v1/clinical/record-room-file-retrieval-request/search', 'Clinical');
+call insert_reg_api_info('get_/api/v1/clinical/record-room-patient-registration/print-barcode', 'get', '/api/v1/clinical/record-room-patient-registration/print-barcode', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/discharge-request/patient-discharged-with-house-keeping-clearance-and-bill-settled', 'post',
+    '/api/v1/clinical/discharge-request/patient-discharged-with-house-keeping-clearance-and-bill-settled', 'Clinical');
 
-
-
-
-
-
-
-
+all insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/apply-discount-for-added-test', 'post', '/api/v1/billing/ipd-invoice-without-prescription/apply-discount-for-added-test', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/radiology', 'post', '/api/v1/billing/ipd-invoice-without-prescription/radiology', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/laboratory', 'post', '/api/v1/billing/ipd-invoice-without-prescription/laboratory', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/pathology', 'post', '/api/v1/billing/ipd-invoice-without-prescription/pathology', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/blood-bank', 'post', '/api/v1/billing/ipd-invoice-without-prescription/blood-bank', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/other-invoice', 'post', '/api/v1/billing/ipd-invoice-without-prescription/other-invoice', 'Billing');
