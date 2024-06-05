@@ -2,8 +2,12 @@ package co.egen.somch.registration.service;
 
 import co.egen.somch.common.enums.registration_service.HrShiftEnum;
 import co.egen.somch.registration.controller.request_dto.EmployeeRoasterSearchDto;
+import co.egen.somch.registration.dto.report.EmployeeRoasterDetailReportDto;
 import co.egen.somch.registration.dto.report.EmployeeRoasterReportDto;
-import co.egen.somch.registration.entity.*;
+import co.egen.somch.registration.entity.EmployeeRoaster;
+import co.egen.somch.registration.entity.QEmployee;
+import co.egen.somch.registration.entity.QEmployeeRoaster;
+import co.egen.somch.registration.entity.QHrShift;
 import co.egen.somch.registration.enums.ReportResourceEnum;
 import co.egen.somch.registration.service.common.ReportResourceService;
 import com.querydsl.core.Tuple;
@@ -40,37 +44,58 @@ public class RegistrationReportService {
             .innerJoin(qEmployeeRoaster.employee, qEmployee)
             .innerJoin(qEmployeeRoaster.hrShift, qHrShift)
             .where(predicate)
-//            .groupBy(qEmployeeRoaster.wardName, qEmployeeRoaster.roasterDate, qHrShift.name)
+            .groupBy(qEmployeeRoaster.wardId, qHrShift.id)
             .orderBy(qEmployeeRoaster.roasterDate.asc())
-            .select(qEmployeeRoaster.wardName, qHrShift.hrShiftEnumKey, qHrShift.hrShiftEnumValue, qHrShift.fromTime,
-                    qHrShift.toTime, qEmployeeRoaster.employeeName, qEmployeeRoaster.designation, qEmployee.contactNumber)
+            .select(qEmployeeRoaster.wardId, qEmployeeRoaster.wardName, qHrShift.id, qHrShift.hrShiftEnumKey, qHrShift.hrShiftEnumValue,
+                    qHrShift.fromTime, qHrShift.toTime, qEmployeeRoaster.employeeName, qEmployeeRoaster.designation, qEmployee.contactNumber)
             .fetch();
 
     List<EmployeeRoasterReportDto> employeeRoasterReportDtoListForMorning = new ArrayList<>();
     List<EmployeeRoasterReportDto> employeeRoasterReportDtoListForEvening = new ArrayList<>();
     List<EmployeeRoasterReportDto> employeeRoasterReportDtoListForNight = new ArrayList<>();
 
+    Map<String, EmployeeRoasterReportDto> employeeRoasterReportDtoMap = new HashMap<>();
     tupleList.stream()
             .forEach(tuple -> {
-              EmployeeRoasterReportDto employeeRoasterReportDto = new EmployeeRoasterReportDto();
-              employeeRoasterReportDto.setWardName(tuple.get(qEmployeeRoaster.wardName));
-              employeeRoasterReportDto.setHrShiftEnumKey(tuple.get(qHrShift.hrShiftEnumKey));
-              employeeRoasterReportDto.setHrShiftEnumValue(tuple.get(qHrShift.hrShiftEnumValue));
-              employeeRoasterReportDto.setFromTimeFormat(tuple.get(qHrShift.fromTime).toString());
-              employeeRoasterReportDto.setToTimeFormat(tuple.get(qHrShift.toTime).toString());
-              employeeRoasterReportDto.setEmployeeName(tuple.get(qEmployeeRoaster.employeeName));
-              employeeRoasterReportDto.setDesignation(tuple.get(qEmployeeRoaster.designation));
-              employeeRoasterReportDto.setContactNumber(tuple.get(qEmployee.contactNumber));
+              if (Objects.isNull(employeeRoasterReportDtoMap.get(tuple.get(qEmployeeRoaster.wardId) + tuple.get(qHrShift.id)))) {
+                EmployeeRoasterReportDto employeeRoasterReportDto = EmployeeRoasterReportDto.builder()
+                        .wardName(tuple.get(qEmployeeRoaster.wardName))
+                        .fromTimeFormat(tuple.get(qHrShift.fromTime).toString())
+                        .toTimeFormat(tuple.get(qHrShift.toTime).toString())
+                        .hrShiftEnumKey(tuple.get(qHrShift.hrShiftEnumKey))
+                        .HrShiftEnumValue(tuple.get(qHrShift.hrShiftEnumValue))
+                        .build();
 
-              if (employeeRoasterReportDto.getHrShiftEnumKey().equals(HrShiftEnum.MORNING)) {
-                employeeRoasterReportDtoListForMorning.add(employeeRoasterReportDto);
-              } else if (employeeRoasterReportDto.getHrShiftEnumKey().equals(HrShiftEnum.EVENING)) {
-                employeeRoasterReportDtoListForEvening.add(employeeRoasterReportDto);
-              } else if (employeeRoasterReportDto.getHrShiftEnumKey().equals(HrShiftEnum.NIGHT)) {
-                employeeRoasterReportDtoListForNight.add(employeeRoasterReportDto);
+                EmployeeRoasterDetailReportDto employeeRoasterDetailReportDto = EmployeeRoasterDetailReportDto.builder()
+                        .employeeName(tuple.get(qEmployeeRoaster.employeeName))
+                        .designation(tuple.get(qEmployeeRoaster.designation))
+                        .contactNumber(tuple.get(qEmployee.contactNumber))
+                        .build();
+
+                List<EmployeeRoasterDetailReportDto> employeeRoasterDetailReportDtoList = new ArrayList<>();
+                employeeRoasterDetailReportDtoList.add(employeeRoasterDetailReportDto);
+                employeeRoasterReportDto.setEmployeeRoasterDetailReportDtoList(employeeRoasterDetailReportDtoList);
+
+                employeeRoasterReportDtoMap.put(tuple.get(qEmployeeRoaster.wardId) + tuple.get(qHrShift.id), employeeRoasterReportDto);
+              } else {
+                EmployeeRoasterReportDto employeeRoasterReportDto = employeeRoasterReportDtoMap.get(tuple.get(qEmployeeRoaster.wardId) + tuple.get(qHrShift.id));
+                EmployeeRoasterDetailReportDto employeeRoasterDetailReportDto = new EmployeeRoasterDetailReportDto();
+                employeeRoasterDetailReportDto.setEmployeeName(tuple.get(qEmployeeRoaster.employeeName));
+                employeeRoasterDetailReportDto.setDesignation(tuple.get(qEmployeeRoaster.designation));
+                employeeRoasterDetailReportDto.setContactNumber(tuple.get(qEmployee.contactNumber));
+                employeeRoasterReportDto.getEmployeeRoasterDetailReportDtoList().add(employeeRoasterDetailReportDto);
               }
-
             });
+
+    employeeRoasterReportDtoMap.values().forEach(employeeRoasterReportDto -> {
+      if (employeeRoasterReportDto.getHrShiftEnumKey().equals(HrShiftEnum.MORNING)) {
+        employeeRoasterReportDtoListForMorning.add(employeeRoasterReportDto);
+      } else if (employeeRoasterReportDto.getHrShiftEnumKey().equals(HrShiftEnum.EVENING)) {
+        employeeRoasterReportDtoListForEvening.add(employeeRoasterReportDto);
+      } else if (employeeRoasterReportDto.getHrShiftEnumKey().equals(HrShiftEnum.NIGHT)) {
+        employeeRoasterReportDtoListForNight.add(employeeRoasterReportDto);
+      }
+    });
 
     var params = new HashMap<String, Object>();
 
