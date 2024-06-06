@@ -101,7 +101,7 @@ app:
   dghs_nid_password: '0$Ma!n^@231'
   dghs_nid_auth_link: 'https://dev.hris.survport.com/api/1.0/sso/signin'
   dghs_nid_performer: '0f3ea8ea-a38a-433f-8cdc-c4d77efa04a8'
-  dghs_nid_validate_flag: false
+  dghs_nid_validate_flag: true
   dghs_nid_patient_data_link: 'https://nidproxy.mcishr.dghs.gov.bd/verify-and-get-data'
   dghs_health_id_generation_link: 'http://mci.mcishr.dghs.gov.bd/api/v1/patients'
-  dghs_health_id_generation_flag: false
+  dghs_health_id_generation_flag: true
