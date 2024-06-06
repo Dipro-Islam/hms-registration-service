@@ -10,7 +10,7 @@ Content-Type: application/json
 }
 
 ### nid verify
-POST https://nidproxy.mcishr.dghs.gov.bd/verify-and-get-data
+POST https://proxy.shrlive.dghs.gov.bd/verify-and-get-data
 X-Auth-Token: 2df73c1a-57c5-4f64-b2df-6654996313a8
 client-id: 191371
 email: apishr@gmail.com
