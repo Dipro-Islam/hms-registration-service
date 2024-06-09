@@ -307,6 +307,12 @@ call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/blood-bank', 'post', '/api/v1/billing/ipd-invoice-without-prescription/blood-bank', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/other-invoice', 'post', '/api/v1/billing/ipd-invoice-without-prescription/other-invoice', 'Billing');
 
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/invoice-for-attendant', 'post', '/api/v1/billing/ipd-invoice/invoice-for-attendant', 'Billing');
+call insert_reg_api_info('delete_/api/v1/clinical/attendant-info/delete', 'delete', '/api/v1/clinical/attendant-info/delete', 'Billing');
+call insert_reg_api_info('get_/api/v1/billing/invoice-report/print-ipd-invoice', 'get', '/api/v1/billing/invoice-report/print-ipd-invoice', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/direct-bill-settlement', 'post', '/api/v1/billing/ipd-invoice/direct-bill-settlement', 'Billing');
+call insert_reg_api_info('post_/api/v1/billing/ipd-invoice/cancel-attendant-invoice', 'post', '/api/v1/billing/ipd-invoice/cancel-attendant-invoice', 'Billing');
+
 
 
 
