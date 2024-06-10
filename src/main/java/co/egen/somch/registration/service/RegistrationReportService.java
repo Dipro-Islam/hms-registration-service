@@ -1,6 +1,8 @@
 package co.egen.somch.registration.service;
 
+import co.egen.somch.common.enums.registration_service.HrShiftEnum;
 import co.egen.somch.registration.controller.request_dto.EmployeeRoasterSearchDto;
+import co.egen.somch.registration.dto.report.EmployeeRoasterDetailReportDto;
 import co.egen.somch.registration.dto.report.EmployeeRoasterReportDto;
 import co.egen.somch.registration.entity.EmployeeRoaster;
 import co.egen.somch.registration.entity.QEmployee;
@@ -21,10 +23,7 @@ import org.springframework.stereotype.Service;
 
 import javax.persistence.EntityManager;
 import java.io.InputStream;
-import java.util.HashMap;
-import java.util.List;
-import java.util.UUID;
-import java.util.stream.Collectors;
+import java.util.*;
 
 import static co.egen.somch.registration.service.predicate.EmployeeRoasterPredicateService.employeeRoasterPredicateSearch;
 
@@ -45,24 +44,57 @@ public class RegistrationReportService {
             .innerJoin(qEmployeeRoaster.employee, qEmployee)
             .innerJoin(qEmployeeRoaster.hrShift, qHrShift)
             .where(predicate)
-//            .groupBy(qEmployeeRoaster.wardName, qEmployeeRoaster.roasterDate, qHrShift.name)
             .orderBy(qEmployeeRoaster.roasterDate.asc())
-            .select(qEmployeeRoaster.wardName, qHrShift.name, qHrShift.fromTime, qHrShift.toTime, qEmployeeRoaster.employeeName,
-                    qEmployeeRoaster.designation, qEmployee.contactNumber)
+            .select(qEmployeeRoaster.wardId, qEmployeeRoaster.wardName, qHrShift.id, qHrShift.hrShiftEnumKey, qHrShift.hrShiftEnumValue,
+                    qHrShift.fromTime, qHrShift.toTime, qEmployeeRoaster.employeeName, qEmployeeRoaster.designation, qEmployee.contactNumber)
             .fetch();
 
-    List<EmployeeRoasterReportDto> employeeRoasterReportDtoList = tupleList.stream()
-            .map(tuple -> {
-              EmployeeRoasterReportDto employeeRoasterReportDto = new EmployeeRoasterReportDto();
-              employeeRoasterReportDto.setWardName(tuple.get(qEmployeeRoaster.wardName));
-              employeeRoasterReportDto.setHrShiftName(tuple.get(qHrShift.name));
-              employeeRoasterReportDto.setFromTimeFormat(tuple.get(qHrShift.fromTime).toString());
-              employeeRoasterReportDto.setToTimeFormat(tuple.get(qHrShift.toTime).toString());
-              employeeRoasterReportDto.setEmployeeName(tuple.get(qEmployeeRoaster.employeeName));
-              employeeRoasterReportDto.setDesignation(tuple.get(qEmployeeRoaster.designation));
-              employeeRoasterReportDto.setContactNumber(tuple.get(qEmployee.contactNumber));
-              return employeeRoasterReportDto;
-            }).collect(Collectors.toList());
+    List<EmployeeRoasterReportDto> employeeRoasterReportDtoListForMorning = new ArrayList<>();
+    List<EmployeeRoasterReportDto> employeeRoasterReportDtoListForEvening = new ArrayList<>();
+    List<EmployeeRoasterReportDto> employeeRoasterReportDtoListForNight = new ArrayList<>();
+
+    Map<String, EmployeeRoasterReportDto> employeeRoasterReportDtoMap = new HashMap<>();
+    tupleList.stream()
+            .forEach(tuple -> {
+              if (Objects.isNull(employeeRoasterReportDtoMap.get(tuple.get(qEmployeeRoaster.wardId) + tuple.get(qHrShift.id)))) {
+                EmployeeRoasterReportDto employeeRoasterReportDto = EmployeeRoasterReportDto.builder()
+                        .wardName(tuple.get(qEmployeeRoaster.wardName))
+                        .fromTimeFormat(tuple.get(qHrShift.fromTime).toString())
+                        .toTimeFormat(tuple.get(qHrShift.toTime).toString())
+                        .hrShiftEnumKey(tuple.get(qHrShift.hrShiftEnumKey))
+                        .HrShiftEnumValue(tuple.get(qHrShift.hrShiftEnumValue))
+                        .build();
+
+                EmployeeRoasterDetailReportDto employeeRoasterDetailReportDto = EmployeeRoasterDetailReportDto.builder()
+                        .employeeName(tuple.get(qEmployeeRoaster.employeeName))
+                        .designation(tuple.get(qEmployeeRoaster.designation))
+                        .contactNumber(tuple.get(qEmployee.contactNumber))
+                        .build();
+
+                List<EmployeeRoasterDetailReportDto> employeeRoasterDetailReportDtoList = new ArrayList<>();
+                employeeRoasterDetailReportDtoList.add(employeeRoasterDetailReportDto);
+                employeeRoasterReportDto.setEmployeeRoasterDetailReportDtoList(employeeRoasterDetailReportDtoList);
+
+                employeeRoasterReportDtoMap.put(tuple.get(qEmployeeRoaster.wardId) + tuple.get(qHrShift.id), employeeRoasterReportDto);
+              } else {
+                EmployeeRoasterReportDto employeeRoasterReportDto = employeeRoasterReportDtoMap.get(tuple.get(qEmployeeRoaster.wardId) + tuple.get(qHrShift.id));
+                EmployeeRoasterDetailReportDto employeeRoasterDetailReportDto = new EmployeeRoasterDetailReportDto();
+                employeeRoasterDetailReportDto.setEmployeeName(tuple.get(qEmployeeRoaster.employeeName));
+                employeeRoasterDetailReportDto.setDesignation(tuple.get(qEmployeeRoaster.designation));
+                employeeRoasterDetailReportDto.setContactNumber(tuple.get(qEmployee.contactNumber));
+                employeeRoasterReportDto.getEmployeeRoasterDetailReportDtoList().add(employeeRoasterDetailReportDto);
+              }
+            });
+
+    employeeRoasterReportDtoMap.values().forEach(employeeRoasterReportDto -> {
+      if (employeeRoasterReportDto.getHrShiftEnumKey().equals(HrShiftEnum.MORNING)) {
+        employeeRoasterReportDtoListForMorning.add(employeeRoasterReportDto);
+      } else if (employeeRoasterReportDto.getHrShiftEnumKey().equals(HrShiftEnum.EVENING)) {
+        employeeRoasterReportDtoListForEvening.add(employeeRoasterReportDto);
+      } else if (employeeRoasterReportDto.getHrShiftEnumKey().equals(HrShiftEnum.NIGHT)) {
+        employeeRoasterReportDtoListForNight.add(employeeRoasterReportDto);
+      }
+    });
 
     var params = new HashMap<String, Object>();
 
@@ -72,7 +104,9 @@ public class RegistrationReportService {
     params.put("startDate", reportResourceService.formatDate(searchDto.getFromDate()));
     params.put("endDate", reportResourceService.formatDate(searchDto.getToDate()));
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
-    params.put("reportDto", employeeRoasterReportDtoList);
+    params.put("employeeRoasterReportDtoListForMorning", employeeRoasterReportDtoListForMorning);
+    params.put("employeeRoasterReportDtoListForEvening", employeeRoasterReportDtoListForEvening);
+    params.put("employeeRoasterReportDtoListForNight", employeeRoasterReportDtoListForNight);
 
     InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/employee_roaster_report.jrxml");
     JasperReport jasperReport = JasperCompileManager.compileReport(reportFile);
