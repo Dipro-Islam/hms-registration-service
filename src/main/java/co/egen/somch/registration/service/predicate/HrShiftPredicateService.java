@@ -17,7 +17,7 @@ public class HrShiftPredicateService {
     String searchTerm = searchDto.getSearchTerm();
     if (!StringUtils.isBlank(searchTerm)) {
       BooleanBuilder orBuilder = new BooleanBuilder();
-      orBuilder.or(qHrShift.name.containsIgnoreCase(searchTerm));
+      orBuilder.or(qHrShift.hrShiftEnumValue.containsIgnoreCase(searchTerm));
       orBuilder.or(qHrShift.shortName.containsIgnoreCase(searchTerm));
       builder.and(orBuilder);
     }

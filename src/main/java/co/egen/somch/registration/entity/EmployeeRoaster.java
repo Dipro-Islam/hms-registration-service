@@ -68,8 +68,8 @@ public class EmployeeRoaster extends Auditable {
   @Column(name = "hr_shift_enum_value")
   private String hrShiftEnumValue;
 
-  @Column(name = "hr_shift_name")
-  private String hrShiftName;
+//  @Column(name = "hr_shift_name")
+//  private String hrShiftName;
 
   @Column(name = "hr_shift_short_name")
   private String hrShiftShortName;

@@ -23,15 +23,15 @@ public class HrShift extends Auditable {
   @GenericGenerator(name = "uuid", strategy = "uuid2")
   private String id;
 
-  @Column(name = "hr_shift_enum_key")
+  @Column(name = "hr_shift_enum_key", unique = true)
   @Enumerated(EnumType.STRING)
   private HrShiftEnum hrShiftEnumKey;
 
   @Column(name = "hr_shift_enum_value")
   private String hrShiftEnumValue;
 
-  @Column(name = "name", unique = true)
-  private String name;
+//  @Column(name = "name", unique = true)
+//  private String name;
 
   @Column(name = "short_name")
   private String shortName;
