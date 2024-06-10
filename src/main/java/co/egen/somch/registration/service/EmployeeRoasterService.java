@@ -79,28 +79,28 @@ public class EmployeeRoasterService {
       int daysBetween = Period.between(employeeRoasterDto.getFromDate(), employeeRoasterDto.getToDate()).getDays();
       for (int i = 0; i < daysBetween + 1; i++) {
         EmployeeRoasterDto roasterDto = EmployeeRoasterDto.builder()
-                .id(employeeRoasterDto.getId())
-                .departmentId(employeeRoasterDto.getDepartmentId())
-                .departmentName(employeeRoasterDto.getDepartmentName())
-                .wardId(employeeRoasterDto.getWardId())
-                .wardName(employeeRoasterDto.getWardName())
-                .employeeId(employeeRoasterDto.getEmployeeId())
-                .employeeNcId(employeeRoasterDto.getEmployeeNcId())
-                .employeeName(employeeRoasterDto.getEmployeeName())
-                .designation(employeeRoasterDto.getDesignation())
-                .hrShiftId(employeeRoasterDto.getHrShiftId())
-                .hrShiftEnumKey(employeeRoasterDto.getHrShiftEnumKey())
-                .hrShiftEnumValue(employeeRoasterDto.getHrShiftEnumValue())
+          .id(employeeRoasterDto.getId())
+          .departmentId(employeeRoasterDto.getDepartmentId())
+          .departmentName(employeeRoasterDto.getDepartmentName())
+          .wardId(employeeRoasterDto.getWardId())
+          .wardName(employeeRoasterDto.getWardName())
+          .employeeId(employeeRoasterDto.getEmployeeId())
+          .employeeNcId(employeeRoasterDto.getEmployeeNcId())
+          .employeeName(employeeRoasterDto.getEmployeeName())
+          .designation(employeeRoasterDto.getDesignation())
+          .hrShiftId(employeeRoasterDto.getHrShiftId())
+          .hrShiftEnumKey(employeeRoasterDto.getHrShiftEnumKey())
+          .hrShiftEnumValue(employeeRoasterDto.getHrShiftEnumValue())
 //                .hrShiftName(employeeRoasterDto.getHrShiftName())
-                .hrShiftShortName(employeeRoasterDto.getHrShiftShortName())
-                .workingAreaId(employeeRoasterDto.getWorkingAreaId())
-                .workingAreaName(employeeRoasterDto.getWorkingAreaName())
-                .descriptionOfTaskId(employeeRoasterDto.getDescriptionOfTaskId())
-                .descriptionOfTaskName(employeeRoasterDto.getDescriptionOfTaskName())
-                .roasterDate(employeeRoasterDto.getFromDate().plusDays(i))
-                .fromDate(employeeRoasterDto.getFromDate())
-                .toDate(employeeRoasterDto.getToDate())
-                .build();
+          .hrShiftShortName(employeeRoasterDto.getHrShiftShortName())
+          .workingAreaId(employeeRoasterDto.getWorkingAreaId())
+          .workingAreaName(employeeRoasterDto.getWorkingAreaName())
+          .descriptionOfTaskId(employeeRoasterDto.getDescriptionOfTaskId())
+          .descriptionOfTaskName(employeeRoasterDto.getDescriptionOfTaskName())
+          .roasterDate(employeeRoasterDto.getFromDate().plusDays(i))
+          .fromDate(employeeRoasterDto.getFromDate())
+          .toDate(employeeRoasterDto.getToDate())
+          .build();
         resultantList.add(roasterDto);
       }
     });
@@ -145,9 +145,9 @@ public class EmployeeRoasterService {
     final QEmployeeRoaster qEmployeeRoaster = QEmployeeRoaster.employeeRoaster;
     final JPAQuery<EmployeeRoaster> query = new JPAQuery<>(entityManager);
     List<EmployeeRoaster> employeeRoasterList = query.from(qEmployeeRoaster)
-            .where(predicate)
-            .limit(pageable.getPageSize())
-            .offset(pageable.getOffset()).fetch();
+      .where(predicate)
+      .limit(pageable.getPageSize())
+      .offset(pageable.getOffset()).fetch();
 
     List<EmployeeRoasterDto> employeeRoasterDtoList = copyList(employeeRoasterList, EmployeeRoasterDto.class);
     return new PageImpl<>(employeeRoasterDtoList, pageable, query.fetchCount());
