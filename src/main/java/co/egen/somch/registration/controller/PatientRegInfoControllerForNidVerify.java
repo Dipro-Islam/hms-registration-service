@@ -9,19 +9,16 @@ import co.egen.somch.registration.external_api.nid_verify.*;
 import co.egen.somch.registration.service.validator.PatientRegInfoValidatorService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.*;
+import org.springframework.util.CollectionUtils;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
@@ -37,6 +34,70 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
   public String dghsAccessToken;
   public LocalDateTime dghsAccessTokenAt;
   private final AppConfiguration appConfiguration;
+  private String dghsNidApiErrorMessage = "Could not verify Nid/Brn";
+
+  @PostMapping("/check-healthid-already-exist")
+  public ResponseEntity<ApiResponse<NidHealthIdRequestResponse>> checkHealthIdAlreadyExist(
+    @RequestBody NidHealthIdRequestResponse nidHealthIdRequestResponse) {
+
+    if (!appConfiguration.getDghsNidValidateFlag()) {
+      System.out.println("DGHS Nid validation is turn off");
+      throw new UserInformException(dghsNidApiErrorMessage);
+    } else {
+      System.out.println("DGHS Nid validation is turn on");
+    }
+    if (Objects.isNull(dghsAccessToken) ||
+      (Objects.nonNull(dghsAccessTokenAt) && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 30 * 60)) {
+      HttpHeaders headers2 = new HttpHeaders();
+      headers2.add("client-id", appConfiguration.getDghsNidClientId());
+      headers2.add("X-Auth-Token", appConfiguration.getDghsNidXAuthToken());
+
+      NidCredentialDto patientNidVerifyDto2 = new NidCredentialDto();
+      patientNidVerifyDto2.setEmail(appConfiguration.getDghsNidEmail());
+      patientNidVerifyDto2.setPassword(appConfiguration.getDghsNidPassword());
+      HttpEntity<NidCredentialDto> entity2 = new HttpEntity<>(patientNidVerifyDto2, headers2);
+      try {
+        ResponseEntity<NidCredentialDto> response2 = restTemplate.exchange(
+          appConfiguration.getDghsNidAuthLink(), HttpMethod.POST, entity2, NidCredentialDto.class);
+        this.dghsAccessToken = response2.getBody().getAccess_token();
+        this.dghsAccessTokenAt = LocalDateTime.now();
+      } catch (RuntimeException re) {
+        dghsAccessToken = null;
+        re.printStackTrace();
+        throw new UserInformException(dghsNidApiErrorMessage);
+      }
+    } else {
+      System.out.println("Not calling DGHS Auth API, because auth id is still valid");
+    }
+    if (Objects.isNull(dghsAccessToken)) {
+      throw new UserInformException(dghsNidApiErrorMessage);
+    }
+    HttpHeaders headers3 = new HttpHeaders();
+    headers3.add("Content-Type", "application/json");
+    headers3.add("from", appConfiguration.getDghsNidEmail());
+    headers3.add("X-Auth-Token", this.dghsAccessToken);
+    headers3.add("client-id", appConfiguration.getDghsNidClientId());
+    String urlTemplate = UriComponentsBuilder.fromHttpUrl(appConfiguration.getDghsHealthIdVerifyLink())
+      .queryParam("nid", nidHealthIdRequestResponse.getNidBrn())
+      .encode().toUriString();
+    HttpEntity<NidRequest> entity3 = new HttpEntity<>(headers3);
+    try {
+      ResponseEntity<NidToHealthIdResponse> response3 = restTemplate.exchange(urlTemplate, HttpMethod.GET, entity3, NidToHealthIdResponse.class);
+      if (response3.getStatusCodeValue() == 200) {
+        if (response3.getBody().getHttp_status() == 200 && CollectionUtils.isEmpty(response3.getBody().getResults())) {
+          return responseFactory.saveResponse("Do not have nid", new NidHealthIdRequestResponse());
+        } else {
+          var nidHealthIdResponse = new NidHealthIdRequestResponse();
+          nidHealthIdResponse.setHid(response3.getBody().getResults().get(0).getHid());
+          return responseFactory.saveResponse("Already have nid", nidHealthIdResponse);
+        }
+      } else {
+        throw new UserInformException(dghsNidApiErrorMessage);
+      }
+    } catch (RuntimeException re) {
+      throw new UserInformException(dghsNidApiErrorMessage);
+    }
+  }
 
   @PostMapping()
   public ResponseEntity<ApiResponse<NidResponseForEmployeeAndPatient>> patientRegInfoForNidVerify(
@@ -70,13 +131,13 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
 
     if (!appConfiguration.getDghsNidValidateFlag()) {
       System.out.println("DGHS Nid validation is turn off");
-      throw new UserInformException("Could not verify Nid/Brn");
+      throw new UserInformException(dghsNidApiErrorMessage);
     } else {
       System.out.println("DGHS Nid validation is turn on");
     }
 
     if (Objects.isNull(dghsAccessToken) ||
-      (Objects.nonNull(dghsAccessTokenAt) && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 5 * 60)) {
+      (Objects.nonNull(dghsAccessTokenAt) && dghsAccessTokenAt.until(LocalDateTime.now(), ChronoUnit.SECONDS) > 30 * 60)) {
       HttpHeaders headers2 = new HttpHeaders();
       headers2.add("client-id", appConfiguration.getDghsNidClientId());
       headers2.add("X-Auth-Token", appConfiguration.getDghsNidXAuthToken());
@@ -93,20 +154,20 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
       } catch (RuntimeException re) {
         dghsAccessToken = null;
         re.printStackTrace();
-        throw new UserInformException("Could not verify Nid/Brn");
+        throw new UserInformException(dghsNidApiErrorMessage);
       }
     } else {
       System.out.println("Not calling DGHS Auth API, because auth id is still valid");
     }
     if (Objects.isNull(dghsAccessToken)) {
-      throw new UserInformException("Could not verify Nid/Brn");
+      throw new UserInformException(dghsNidApiErrorMessage);
     }
 
-    HttpHeaders headers3 = new HttpHeaders();
-    headers3.add("Content-Type", "application/json");
-    headers3.add("email", appConfiguration.getDghsNidEmail());
-    headers3.add("X-Auth-Token", this.dghsAccessToken);
-    headers3.add("client-id", appConfiguration.getDghsNidClientId());
+    HttpHeaders headers4 = new HttpHeaders();
+    headers4.add("Content-Type", "application/json");
+    headers4.add("email", appConfiguration.getDghsNidEmail());
+    headers4.add("X-Auth-Token", this.dghsAccessToken);
+    headers4.add("client-id", appConfiguration.getDghsNidClientId());
 
     NidRequest nidRequest = new NidRequest();
     nidRequest.setPerformer(appConfiguration.getDghsNidPerformer());
@@ -114,38 +175,38 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
     nidRequest.setType(nidOrBrnInfoRequest.getType());
     nidRequest.setName("name");
     nidRequest.setDob(nidOrBrnInfoRequest.getDob());
-    HttpEntity<NidRequest> entity3 = new HttpEntity<>(nidRequest, headers3);
+    HttpEntity<NidRequest> entity4 = new HttpEntity<>(nidRequest, headers4);
 
     try {
-      ResponseEntity<NidResponse> response3 = restTemplate
-        .exchange(appConfiguration.getDghsNidPatientDataLink(), HttpMethod.POST, entity3, NidResponse.class);
-      System.out.println(response3.getStatusCode());
-      System.out.println(response3.getBody().getCitizenData().getFullName_English());
-      if (response3.getStatusCodeValue() == 200) {
-        NidResponseForEmployeeAndPatient response4 = new NidResponseForEmployeeAndPatient();
-        response4.setVerifyToken(response3.getBody().getVerifyToken());
-        response4.setMobile(response3.getBody().getCitizenData().getMobile());
+      ResponseEntity<NidResponse> response4 = restTemplate
+        .exchange(appConfiguration.getDghsNidPatientDataLink(), HttpMethod.POST, entity4, NidResponse.class);
+      System.out.println(response4.getStatusCode());
+      System.out.println(response4.getBody().getCitizenData().getFullName_English());
+      if (response4.getStatusCodeValue() == 200) {
+        NidResponseForEmployeeAndPatient response5 = new NidResponseForEmployeeAndPatient();
+        response5.setVerifyToken(response4.getBody().getVerifyToken());
+        response5.setMobile(response4.getBody().getCitizenData().getMobile());
 
-        if (Objects.nonNull(response3.getBody().getCitizenData().getFullName_English()) &&
-          !response3.getBody().getCitizenData().getFullName_English().equals("")) {
-          response4.setPatientNameFromNidBrn(response3.getBody().getCitizenData().getFullName_English());
+        if (Objects.nonNull(response4.getBody().getCitizenData().getFullName_English()) &&
+          !response4.getBody().getCitizenData().getFullName_English().equals("")) {
+          response5.setPatientNameFromNidBrn(response4.getBody().getCitizenData().getFullName_English());
         } else {
-          response4.setPatientNameFromNidBrn(response3.getBody().getCitizenData().getFullName_Bangla());
+          response5.setPatientNameFromNidBrn(response4.getBody().getCitizenData().getFullName_Bangla());
         }
-        response4.setFullNameBanglaFromNidBrn(response3.getBody().getCitizenData().getFullName_Bangla());
-        response4.setFullNameEnglishFromNidBrn(response3.getBody().getCitizenData().getFullName_English());
+        response5.setFullNameBanglaFromNidBrn(response4.getBody().getCitizenData().getFullName_Bangla());
+        response5.setFullNameEnglishFromNidBrn(response4.getBody().getCitizenData().getFullName_English());
 
-        response4.setBinBrnFromNidBrn(response3.getBody().getCitizenData().getBin_BRN());
-        response4.setCitizenNidFromNidBrn(response3.getBody().getCitizenData().getCitizen_nid());
-        response4.setDob(response3.getBody().getCitizenData().getDob());
-        response4.setGenderCode(response3.getBody().getCitizenData().getGender());
+        response5.setBinBrnFromNidBrn(response4.getBody().getCitizenData().getBin_BRN());
+        response5.setCitizenNidFromNidBrn(response4.getBody().getCitizenData().getCitizen_nid());
+        response5.setDob(response4.getBody().getCitizenData().getDob());
+        response5.setGenderCode(response4.getBody().getCitizenData().getGender());
 
-        response4.setMotherNameBanglaFromNidBrn(response3.getBody().getCitizenData().getMotherName_Bangla());
-        response4.setMotherNameEnglishFromNidBrn(response3.getBody().getCitizenData().getMotherName_English());
-        response4.setFatherNameBanglaFromNidBrn(response3.getBody().getCitizenData().getFatherName_Bangla());
-        response4.setFatherNameEnglishFromNidBrn(response3.getBody().getCitizenData().getFatherName_English());
+        response5.setMotherNameBanglaFromNidBrn(response4.getBody().getCitizenData().getMotherName_Bangla());
+        response5.setMotherNameEnglishFromNidBrn(response4.getBody().getCitizenData().getMotherName_English());
+        response5.setFatherNameBanglaFromNidBrn(response4.getBody().getCitizenData().getFatherName_Bangla());
+        response5.setFatherNameEnglishFromNidBrn(response4.getBody().getCitizenData().getFatherName_English());
 
-        return responseFactory.saveResponse("Nid/Brn verified", response4);
+        return responseFactory.saveResponse("Nid/Brn verified", response5);
       } else {
         System.out.println("Nid/Brn NOT verified 1");
         throw new UserInformException("Nid/Brn with Date of Birth is NOT verified");
@@ -157,8 +218,9 @@ public class PatientRegInfoControllerForNidVerify extends BadRequestHandler {
     } catch (RuntimeException re) {
       re.printStackTrace();
       System.out.println("Nid/Brn NOT verified 3");
-      throw new UserInformException("Could not verify Nid/Brn");
+      throw new UserInformException(dghsNidApiErrorMessage);
     }
   }
+
 
 }

@@ -98,7 +98,13 @@ public class PatientRegInfoService {
       patientRegInfoDto.getPatientRegInfoBasicDto().setPatientRegId(this.patientRegIdGenerator());
       patientRegInfoDto.getPatientRegInfoBasicDto().setRegistrationDate(LocalDateTime.now());
       PatientRegInfo patientRegInfo = mapPatientRegInfo(new PatientRegInfo(), patientRegInfoDto);
-      patientRegInfo.setDghsHealthId(this.getDghsHealthId(patientRegInfoDto));
+      System.out.println("DghsHealthId " + patientRegInfoDto.getDghsHealthId() +
+        "NidVerified " + patientRegInfoDto.getNidVerified() +
+        "BrnVerified " + patientRegInfoDto.getBrnVerified());
+      if (StringUtils.isEmpty(patientRegInfoDto.getDghsHealthId())
+        && (patientRegInfoDto.getNidVerified() || patientRegInfoDto.getBrnVerified())) {
+        patientRegInfo.setDghsHealthId(this.getDghsHealthId(patientRegInfoDto));
+      }
       PatientRegInfo savedPatientRegInfo = patientRegInfoRepository.save(patientRegInfo);
       List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
       if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {
@@ -135,7 +141,15 @@ public class PatientRegInfoService {
       patientRegInfo.setPrivilegedPatientApproved(false);
       patientRegInfo.setApproveReason(null);
       patientRegInfo.setRejectReason(null);
-      patientRegInfo.setDghsHealthId(this.getDghsHealthId(patientRegInfoDto));
+
+      System.out.println("DghsHealthId " + patientRegInfoDto.getDghsHealthId() +
+        "NidVerified " + patientRegInfoDto.getNidVerified() +
+        "BrnVerified " + patientRegInfoDto.getBrnVerified());
+      if (StringUtils.isEmpty(patientRegInfoDto.getDghsHealthId())
+        && (Objects.equals(patientRegInfoDto.getNidVerified(),true) || Objects.equals(patientRegInfoDto.getBrnVerified(),true))) {
+        patientRegInfo.setDghsHealthId(this.getDghsHealthId(patientRegInfoDto));
+      }
+
       PatientRegInfo savedPatientRegInfo = patientRegInfoRepository.save(patientRegInfo);
       List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
       if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {
@@ -157,25 +171,32 @@ public class PatientRegInfoService {
     if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDivisionDghsId())) {
       System.out.println("Must have division id");
       return null;
-    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictDghsId())) {
+    }
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentDistrictDghsId())) {
       System.out.println("Must have district id");
       return null;
-    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaDghsId())) {
+    }
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentUpazilaDghsId())) {
       System.out.println("Must have upazila id");
       return null;
-    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress())) {
+    }
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoContactDto().getPresentAddress())) {
       System.out.println("Must have present address");
       return null;
-    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId())) {
+    }
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId())) {
       System.out.println("Must have Nid");
       return null;
-    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())) {
+    }
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())) {
       System.out.println("Must have gender");
       return null;
-    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())) {
+    }
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName())) {
       System.out.println("Must have patient name");
       return null;
-    }if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())) {
+    }
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getDob())) {
       System.out.println("Must have date of birth");
       return null;
     }

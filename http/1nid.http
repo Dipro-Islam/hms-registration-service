@@ -9,7 +9,14 @@ Content-Type: application/json
   "password": "0$Ma!n^@231"
 }
 
-### nid verify
+### For hid checking by nid
+GET http://mci.mcishr.dghs.gov.bd/api/v1/patients?nid=4356547312
+From: magosmanimedhos@gmail.com
+X-Auth-Token: 2df73c1a-57c5-4f64-b2df-6654996313a8
+client-id: 191371
+
+
+### nid verify   4356547312  16/06/1985
 POST https://nidproxy.mcishr.dghs.gov.bd/verify-and-get-data
 X-Auth-Token: 2df73c1a-57c5-4f64-b2df-6654996313a8
 client-id: 191371
@@ -18,14 +25,13 @@ Content-Type: application/json
 
 {
   "performer": "0f3ea8ea-a38a-433f-8cdc-c4d77efa04a8",
-  "nidOrBrn": "3260339142",
+  "nidOrBrn": "4356547312",
   "type": "nid",
-  "name": "name",
-  "dob": "1989-03-22",
-  "mobile": "01766940078"
+  "name": "Md Nooruzzaman",
+  "dob": "1985-06-16"
 }
 
-### health id generate
+### for HID Creation
 POST http://mci.mcishr.dghs.gov.bd/api/v1/patients
 X-Auth-Token: 2df73c1a-57c5-4f64-b2df-6654996313a8
 client-id: 191371
@@ -33,15 +39,23 @@ From: magosmanimedhos@gmail.com
 Content-Type: application/json
 
 {
-  "nid": "6433697312",
+  "nid": "4356547312",
   "given_name": "Md. Nooruzzaman",
-  "gender": "O",
+  "sur_name": "Islam",
+  "gender": "M",
   "date_of_birth": "1985-06-16T18:00:00.000Z",
   "present_address": {
     "address_line": "xyz",
     "division_id": "30",
     "district_id": "26",
-    "upazila_id": "02"
+    "upazila_id": "02",
+    "holding_number": "Level 2,Taj Garden,House no.4/k",
+    "street": "Plot 51,Satmasjid Road",
+    "area_mouja": "Dhanmondi",
+    "village": "Lalmatia",
+    "post_office": "Mohammadpur",
+    "post_code": "1207",
+    "country_code": "050"
   },
   "phone_number": {
     "number": "01671078001"
@@ -50,7 +64,11 @@ Content-Type: application/json
 }
 
 ###
+GET http://mci.mcishr.dghs.gov.bd/api/v1/patients?nid=4356547312
+From: magosmanimedhos@gmail.com
+X-Auth-Token: 2df73c1a-57c5-4f64-b2df-6654996313a8
+client-id: 191371
+Content-Type: application/json
 
-
-
+###
 

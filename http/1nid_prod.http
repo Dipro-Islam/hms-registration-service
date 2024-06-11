@@ -24,3 +24,29 @@ Content-Type: application/json
   "dob": "1989-03-22",
   "mobile": "01766940078"
 }
+
+
+###
+### employee login
+POST http://116.68.206.158:9009/api/v1/authentication/employee/authenticate
+Content-Type: application/json
+
+{
+  "username": "system-admin-0",
+  "password": "123Abc456"
+}
+
+> {% client.global.set("access_token", response.body.access_token);  %}
+
+
+###
+POST http://localhost:9009/api/v1/registration/patient-reg-info-for-nid-verify/check-healthid-already-exist
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "nidBrnType": "nid",
+  "nidBrn": "4356547312",
+  "hid": ""
+}
+

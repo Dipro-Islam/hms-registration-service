@@ -24,10 +24,14 @@ public class AppConfiguration {
   private String dghsNidPassword;
   private String dghsNidAuthLink;
   private String dghsNidPerformer;
-  private String dghsNidPatientDataLink;
-  private Boolean dghsNidValidateFlag;
 
-  private String dghsHealthIdGenerationLink;
+  private Boolean dghsNidValidateFlag;
+  private String dghsNidPatientDataLink;
+
+  private Boolean dghsHealthIdVerifyFlag;
+  private String dghsHealthIdVerifyLink;
+
   private Boolean dghsHealthIdGenerationFlag;
+  private String dghsHealthIdGenerationLink;
 
 }

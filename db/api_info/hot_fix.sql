@@ -63,3 +63,5 @@ call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/pathology', 'post', '/api/v1/billing/ipd-invoice-without-prescription/pathology', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/blood-bank', 'post', '/api/v1/billing/ipd-invoice-without-prescription/blood-bank', 'Billing');
 call insert_reg_api_info('post_/api/v1/billing/ipd-invoice-without-prescription/other-invoice', 'post', '/api/v1/billing/ipd-invoice-without-prescription/other-invoice', 'Billing');
+
+call insert_reg_api_info('post_/api/v1/registration/patient-reg-info-for-nid-verify/check-healthid-already-exist', 'post', '/api/v1/registration/patient-reg-info-for-nid-verify/check-healthid-already-exist', 'Registration');
