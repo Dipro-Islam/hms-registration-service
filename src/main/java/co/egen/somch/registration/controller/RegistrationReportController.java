@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Objects;
+
 @RestController
 @RequestMapping(path = "/registration-report")
 @Slf4j
@@ -21,6 +23,9 @@ public class RegistrationReportController {
 
   @PostMapping(path = "/employee-roaster", produces = {MediaType.APPLICATION_PDF_VALUE, MediaType.APPLICATION_JSON_VALUE})
   public ResponseEntity<?> employeeRoasterReport(@RequestBody EmployeeRoasterSearchDto searchDto) throws Exception {
-    return employeeRosterReportService.employeeRoasterReport(searchDto);
+    if (Objects.nonNull(searchDto.getWardId())) {
+      return employeeRosterReportService.employeeRoasterReportWithWard(searchDto);
+    }
+    return employeeRosterReportService.employeeRoasterReportWithoutWard(searchDto);
   }
 }
