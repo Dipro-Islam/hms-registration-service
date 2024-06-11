@@ -1,7 +1,7 @@
 package co.egen.somch.registration.controller;
 
 import co.egen.somch.registration.controller.request_dto.EmployeeRoasterSearchDto;
-import co.egen.somch.registration.service.RegistrationReportService;
+import co.egen.somch.registration.service.EmployeeRosterReportService;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
@@ -17,10 +17,10 @@ import org.springframework.web.bind.annotation.RestController;
 @AllArgsConstructor
 public class RegistrationReportController {
 
-  private RegistrationReportService registrationReportService;
+  private EmployeeRosterReportService employeeRosterReportService;
 
   @PostMapping(path = "/employee-roaster", produces = {MediaType.APPLICATION_PDF_VALUE, MediaType.APPLICATION_JSON_VALUE})
   public ResponseEntity<?> employeeRoasterReport(@RequestBody EmployeeRoasterSearchDto searchDto) throws Exception {
-    return registrationReportService.employeeRoasterReport(searchDto);
+    return employeeRosterReportService.employeeRoasterReport(searchDto);
   }
 }
