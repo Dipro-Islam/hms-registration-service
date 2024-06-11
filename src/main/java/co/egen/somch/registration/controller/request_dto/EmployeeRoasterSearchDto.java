@@ -17,6 +17,7 @@ public class EmployeeRoasterSearchDto extends SearchDto {
   private String searchTerm;
   private String id;
   private String departmentId;
+  private String departmentName;
   private String wardId;
   private String employeeId;
   private String shiftId;
