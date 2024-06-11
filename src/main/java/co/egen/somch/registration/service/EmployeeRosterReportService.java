@@ -101,84 +101,12 @@ public class EmployeeRosterReportService {
     Map<String, List<EmployeeRoasterReportDto>> sortedMorningShiftMapWithWard = sortedMorningShiftList.stream()
       .filter(employeeRoasterReportDto -> Objects.nonNull(employeeRoasterReportDto.getWardName()))
       .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getWardName));
-
-    Set<String> morningWardList = sortedMorningShiftMapWithWard.keySet();
-
-    List<EmployeeRoasterReportDto> morningWardResultList = morningWardList.stream().map(key -> {
-      List<EmployeeRoasterReportDto> list = sortedMorningShiftMapWithWard.get(key);
-      Map<String, Integer> designationMap = new HashMap<>();
-      StringBuilder nameSb = new StringBuilder();
-      list.stream().forEach(dto -> {
-        nameSb.append(dto.getEmployeeName());
-        if (Objects.nonNull(dto.getMobileNumber())) {
-          nameSb.append("(").append(dto.getMobileNumber()).append(")");
-        }
-        if (Objects.nonNull(dto.getDesignation())) {
-          nameSb.append(dto.getDesignation());
-
-          if (Objects.isNull(designationMap.get(dto.getDesignation()))) {
-            designationMap.put(dto.getDesignation(), 1);
-          } else {
-            Integer count = designationMap.get(dto.getDesignation());
-            designationMap.put(dto.getDesignation(), count++);
-          }
-        }
-      });
-
-      Set<String> designationKey = designationMap.keySet();
-
-      StringBuilder designationSb = new StringBuilder();
-      designationKey.stream().forEach(s -> {
-        designationSb.append(s).append(":").append(designationMap.get(s));
-      });
-
-      return EmployeeRoasterReportDto.builder()
-        .wardName(key)
-        .employeeName(nameSb.toString())
-        .numberOfPersonWithDesignation(designationSb.toString())
-        .build();
-    }).collect(Collectors.toList());
+    List<EmployeeRoasterReportDto> morningWardResultList = processEmployeeRoasterReportDto(sortedMorningShiftMapWithWard);
 
     Map<String, List<EmployeeRoasterReportDto>> sortedMorningShiftMapWithWorkingArea = sortedMorningShiftList.stream()
       .filter(employeeRoasterReportDto -> Objects.isNull(employeeRoasterReportDto.getWardName()))
       .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getWorkingAreaName));
-
-    Set<String> morningWorkingAreaList = sortedMorningShiftMapWithWorkingArea.keySet();
-
-    List<EmployeeRoasterReportDto> morningWorkingAreaResultList = morningWorkingAreaList.stream().map(key -> {
-      List<EmployeeRoasterReportDto> list = sortedMorningShiftMapWithWorkingArea.get(key);
-      Map<String, Integer> designationMap = new HashMap<>();
-      StringBuilder nameSb = new StringBuilder();
-      list.stream().forEach(dto -> {
-        nameSb.append(dto.getEmployeeName());
-        if (Objects.nonNull(dto.getMobileNumber())) {
-          nameSb.append("(").append(dto.getMobileNumber()).append(")");
-        }
-        if (Objects.nonNull(dto.getDesignation())) {
-          nameSb.append(dto.getDesignation());
-
-          if (Objects.isNull(designationMap.get(dto.getDesignation()))) {
-            designationMap.put(dto.getDesignation(), 1);
-          } else {
-            Integer count = designationMap.get(dto.getDesignation());
-            designationMap.put(dto.getDesignation(), count++);
-          }
-        }
-      });
-
-      Set<String> designationKey = designationMap.keySet();
-
-      StringBuilder designationSb = new StringBuilder();
-      designationKey.stream().forEach(s -> {
-        designationSb.append(s).append(":").append(designationMap.get(s));
-      });
-
-      return EmployeeRoasterReportDto.builder()
-        .wardName(key)
-        .employeeName(nameSb.toString())
-        .numberOfPersonWithDesignation(designationSb.toString())
-        .build();
-    }).collect(Collectors.toList());
+    List<EmployeeRoasterReportDto> morningWorkingAreaResultList = processEmployeeRoasterReportDto(sortedMorningShiftMapWithWorkingArea);
 
     List<EmployeeRoasterReportDto> sortedEveningShiftList = groupByShiftEnumKeyMap.containsKey(HrShiftEnum.EVENING) ?
       groupByShiftEnumKeyMap.get(HrShiftEnum.EVENING).stream().filter(distinctByKey(EmployeeRoasterReportDto::getEmployeeId))
@@ -188,82 +116,12 @@ public class EmployeeRosterReportService {
     Map<String, List<EmployeeRoasterReportDto>> sortedEveningShiftMapWithWard = sortedEveningShiftList.stream()
       .filter(employeeRoasterReportDto -> Objects.nonNull(employeeRoasterReportDto.getWardName()))
       .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getWardName));
-
-    Set<String> eveningWardList = sortedEveningShiftMapWithWard.keySet();
-    List<EmployeeRoasterReportDto> eveningWardResultList = eveningWardList.stream().map(key -> {
-      List<EmployeeRoasterReportDto> list = sortedEveningShiftMapWithWard.get(key);
-      Map<String, Integer> designationMap = new HashMap<>();
-      StringBuilder nameSb = new StringBuilder();
-      list.stream().forEach(dto -> {
-        nameSb.append(dto.getEmployeeName());
-        if (Objects.nonNull(dto.getMobileNumber())) {
-          nameSb.append("(").append(dto.getMobileNumber()).append(")");
-        }
-        if (Objects.nonNull(dto.getDesignation())) {
-          nameSb.append(dto.getDesignation());
-
-          if (Objects.isNull(designationMap.get(dto.getDesignation()))) {
-            designationMap.put(dto.getDesignation(), 1);
-          } else {
-            Integer count = designationMap.get(dto.getDesignation());
-            designationMap.put(dto.getDesignation(), count++);
-          }
-        }
-      });
-
-      Set<String> designationKey = designationMap.keySet();
-
-      StringBuilder designationSb = new StringBuilder();
-      designationKey.stream().forEach(s -> {
-        designationSb.append(s).append(":").append(designationMap.get(s));
-      });
-
-      return EmployeeRoasterReportDto.builder()
-        .wardName(key)
-        .employeeName(nameSb.toString())
-        .numberOfPersonWithDesignation(designationSb.toString())
-        .build();
-    }).collect(Collectors.toList());
+    List<EmployeeRoasterReportDto> eveningWardResultList = processEmployeeRoasterReportDto(sortedEveningShiftMapWithWard);
 
     Map<String, List<EmployeeRoasterReportDto>> sortedEveningShiftMapWithWorkingArea = sortedEveningShiftList.stream()
       .filter(employeeRoasterReportDto -> Objects.isNull(employeeRoasterReportDto.getWardName()))
       .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getWorkingAreaName));
-
-    Set<String> eveningWorkingAreaList = sortedEveningShiftMapWithWorkingArea.keySet();
-    List<EmployeeRoasterReportDto> eveningWorkingAreaResultList = eveningWorkingAreaList.stream().map(key -> {
-      List<EmployeeRoasterReportDto> list = sortedEveningShiftMapWithWorkingArea.get(key);
-      Map<String, Integer> designationMap = new HashMap<>();
-      StringBuilder nameSb = new StringBuilder();
-      list.stream().forEach(dto -> {
-        nameSb.append(dto.getEmployeeName());
-        if (Objects.nonNull(dto.getMobileNumber())) {
-          nameSb.append("(").append(dto.getMobileNumber()).append(")");
-        }
-        if (Objects.nonNull(dto.getDesignation())) {
-          nameSb.append(dto.getDesignation());
-
-          if (Objects.isNull(designationMap.get(dto.getDesignation()))) {
-            designationMap.put(dto.getDesignation(), 1);
-          } else {
-            Integer count = designationMap.get(dto.getDesignation());
-            designationMap.put(dto.getDesignation(), count++);
-          }
-        }
-      });
-
-      Set<String> designationKey = designationMap.keySet();
-
-      StringBuilder designationSb = new StringBuilder();
-      designationKey.stream().forEach(s -> {
-        designationSb.append(s).append(":").append(designationMap.get(s));
-      });
-
-      return EmployeeRoasterReportDto.builder()
-        .wardName(key)
-        .employeeName(nameSb.toString())
-        .numberOfPersonWithDesignation(designationSb.toString())
-        .build();
-    }).collect(Collectors.toList());
+    List<EmployeeRoasterReportDto> eveningWorkingAreaResultList = processEmployeeRoasterReportDto(sortedEveningShiftMapWithWorkingArea);
 
     List<EmployeeRoasterReportDto> sortedNightShiftList = groupByShiftEnumKeyMap.containsKey(HrShiftEnum.NIGHT) ?
       groupByShiftEnumKeyMap.get(HrShiftEnum.NIGHT).stream().filter(distinctByKey(EmployeeRoasterReportDto::getEmployeeId))
@@ -273,82 +131,12 @@ public class EmployeeRosterReportService {
     Map<String, List<EmployeeRoasterReportDto>> sortedNightShiftMapWithWard = sortedNightShiftList.stream()
       .filter(employeeRoasterReportDto -> Objects.nonNull(employeeRoasterReportDto.getWardName()))
       .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getWardName));
-
-    Set<String> nightWardList = sortedNightShiftMapWithWard.keySet();
-    List<EmployeeRoasterReportDto> nightWardResultList = nightWardList.stream().map(key -> {
-      List<EmployeeRoasterReportDto> list = sortedNightShiftMapWithWard.get(key);
-      Map<String, Integer> designationMap = new HashMap<>();
-      StringBuilder nameSb = new StringBuilder();
-      list.stream().forEach(dto -> {
-        nameSb.append(dto.getEmployeeName());
-        if (Objects.nonNull(dto.getMobileNumber())) {
-          nameSb.append("(").append(dto.getMobileNumber()).append(")");
-        }
-        if (Objects.nonNull(dto.getDesignation())) {
-          nameSb.append(dto.getDesignation());
-
-          if (Objects.isNull(designationMap.get(dto.getDesignation()))) {
-            designationMap.put(dto.getDesignation(), 1);
-          } else {
-            Integer count = designationMap.get(dto.getDesignation());
-            designationMap.put(dto.getDesignation(), count++);
-          }
-        }
-      });
-
-      Set<String> designationKey = designationMap.keySet();
-
-      StringBuilder designationSb = new StringBuilder();
-      designationKey.stream().forEach(s -> {
-        designationSb.append(s).append(":").append(designationMap.get(s));
-      });
-
-      return EmployeeRoasterReportDto.builder()
-        .wardName(key)
-        .employeeName(nameSb.toString())
-        .numberOfPersonWithDesignation(designationSb.toString())
-        .build();
-    }).collect(Collectors.toList());
+    List<EmployeeRoasterReportDto> nightWardResultList = processEmployeeRoasterReportDto(sortedNightShiftMapWithWard);
 
     Map<String, List<EmployeeRoasterReportDto>> sortedNightShiftMapWithWorkingArea = sortedNightShiftList.stream()
       .filter(employeeRoasterReportDto -> Objects.isNull(employeeRoasterReportDto.getWardName()))
       .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getWorkingAreaName));
-
-    Set<String> nightWorkingAreaList = sortedNightShiftMapWithWorkingArea.keySet();
-    List<EmployeeRoasterReportDto> nightWorkingAreaResultList = nightWorkingAreaList.stream().map(key -> {
-      List<EmployeeRoasterReportDto> list = sortedNightShiftMapWithWorkingArea.get(key);
-      Map<String, Integer> designationMap = new HashMap<>();
-      StringBuilder nameSb = new StringBuilder();
-      list.stream().forEach(dto -> {
-        nameSb.append(dto.getEmployeeName());
-        if (Objects.nonNull(dto.getMobileNumber())) {
-          nameSb.append("(").append(dto.getMobileNumber()).append(")");
-        }
-        if (Objects.nonNull(dto.getDesignation())) {
-          nameSb.append(dto.getDesignation());
-
-          if (Objects.isNull(designationMap.get(dto.getDesignation()))) {
-            designationMap.put(dto.getDesignation(), 1);
-          } else {
-            Integer count = designationMap.get(dto.getDesignation());
-            designationMap.put(dto.getDesignation(), count++);
-          }
-        }
-      });
-
-      Set<String> designationKey = designationMap.keySet();
-
-      StringBuilder designationSb = new StringBuilder();
-      designationKey.stream().forEach(s -> {
-        designationSb.append(s).append(":").append(designationMap.get(s));
-      });
-
-      return EmployeeRoasterReportDto.builder()
-        .wardName(key)
-        .employeeName(nameSb.toString())
-        .numberOfPersonWithDesignation(designationSb.toString())
-        .build();
-    }).collect(Collectors.toList());
+    List<EmployeeRoasterReportDto> nightWorkingAreaResultList = processEmployeeRoasterReportDto(sortedNightShiftMapWithWorkingArea);
 
     employeeRoasterReportDtoList = Stream.of(morningWardResultList, eveningWardResultList, nightWardResultList,
         morningWorkingAreaResultList, eveningWorkingAreaResultList, nightWorkingAreaResultList)
@@ -373,5 +161,42 @@ public class EmployeeRosterReportService {
 
     return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
       .body(JasperExportManager.exportReportToPdf(jasperPrint));
+  }
+
+  private List<EmployeeRoasterReportDto> processEmployeeRoasterReportDto(Map<String, List<EmployeeRoasterReportDto>> map) {
+    return map.keySet().stream().map(key -> {
+      List<EmployeeRoasterReportDto> list = map.get(key);
+      Map<String, Integer> designationMap = new HashMap<>();
+      StringBuilder nameSb = new StringBuilder();
+      list.stream().forEach(dto -> {
+        nameSb.append(dto.getEmployeeName());
+        if (Objects.nonNull(dto.getMobileNumber())) {
+          nameSb.append("(").append(dto.getMobileNumber()).append(")");
+        }
+        if (Objects.nonNull(dto.getDesignation())) {
+          nameSb.append(dto.getDesignation());
+
+          if (Objects.isNull(designationMap.get(dto.getDesignation()))) {
+            designationMap.put(dto.getDesignation(), 1);
+          } else {
+            Integer count = designationMap.get(dto.getDesignation());
+            designationMap.put(dto.getDesignation(), count + 1);
+          }
+        }
+      });
+
+      Set<String> designationKey = designationMap.keySet();
+
+      StringBuilder designationSb = new StringBuilder();
+      designationKey.stream().forEach(s -> {
+        designationSb.append(s).append(":").append(designationMap.get(s));
+      });
+
+      return EmployeeRoasterReportDto.builder()
+        .wardName(key)
+        .employeeName(nameSb.toString())
+        .numberOfPersonWithDesignation(designationSb.toString())
+        .build();
+    }).collect(Collectors.toList());
   }
 }
