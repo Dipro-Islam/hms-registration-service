@@ -303,8 +303,8 @@ call insert_reg_api_info('put_/api/v1/clinical/patient-admission-info/update-pat
 call insert_reg_api_info('put_/api/v1/clinical/patient-admission-info/update-patient-admission-info-status-and-without-assign-bed', 'put', '/api/v1/clinical/patient-admission-info/update-patient-admission-info-status-and-without-assign-bed', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/patient-admission-report/patient-admission-report', 'post', '/api/v1/clinical/patient-admission-report/patient-admission-report', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/patient-admission-report/patient-transfer-report', 'post', '/api/v1/clinical/patient-admission-report/patient-transfer-report', 'Clinical');
-call insert_reg_api_info('put_/api/v1/clinical/patient-admission-info', 'put', '/api/v1/clinical/patient-admission-info', 'Clinical');
-call insert_reg_api_info('post_/api/v1/clinical/patient-admission-info/search-admission-info-with-attendant', 'post', '/api/v1/clinical/patient-admission-info/search-admission-info-with-attendant', 'Clinical');
+
+
 
 call insert_reg_api_info('post_/api/v1/clinical/patient-consent-paper', 'post', '/api/v1/clinical/patient-consent-paper', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/patient-consent-paper/search-with-doc', 'post', '/api/v1/clinical/patient-consent-paper/search-with-doc', 'Clinical');
