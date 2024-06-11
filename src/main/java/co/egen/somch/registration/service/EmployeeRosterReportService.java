@@ -31,7 +31,7 @@ public class EmployeeRosterReportService {
   private final ReportResourceService reportResourceService;
   private final EmployeeRoasterQueryService employeeRoasterQueryService;
 
-  public ResponseEntity<?> employeeRoasterReport(EmployeeRoasterSearchDto searchDto) throws JRException {
+  public ResponseEntity<?> employeeRoasterReportWithWard(EmployeeRoasterSearchDto searchDto) throws JRException {
 
     List<EmployeeRoasterReportDto> employeeRoasterReportDtoList = employeeRoasterQueryService.searchList(searchDto).stream()
       .map(EmployeeRoasterTransform::toEmployeeRoasterReportDto)
@@ -55,7 +55,7 @@ public class EmployeeRosterReportService {
         .sorted(Comparator.comparing(EmployeeRoasterReportDto::getEmployeeName)).collect(Collectors.toList())
       : List.of();
 
-    employeeRoasterReportDtoList = Stream.of(sortedMornigShiftList,sortedEveningShiftList,sortedNightShiftList)
+    employeeRoasterReportDtoList = Stream.of(sortedMornigShiftList, sortedEveningShiftList, sortedNightShiftList)
       .flatMap(Collection::stream)
       .collect(Collectors.toList());
 
@@ -82,5 +82,121 @@ public class EmployeeRosterReportService {
   public static <T> Predicate<T> distinctByKey(Function<? super T, ?> keyExtractor) {
     Set<Object> seen = ConcurrentHashMap.newKeySet();
     return t -> seen.add(keyExtractor.apply(t));
+  }
+
+  public ResponseEntity<?> employeeRoasterReportWithoutWard(EmployeeRoasterSearchDto searchDto) throws JRException {
+
+    List<EmployeeRoasterReportDto> employeeRoasterReportDtoList = employeeRoasterQueryService.searchList(searchDto).stream()
+      .map(EmployeeRoasterTransform::toEmployeeRoasterReportDto)
+      .collect(Collectors.toList());
+
+    Map<HrShiftEnum, List<EmployeeRoasterReportDto>> groupByShiftEnumKeyMap = employeeRoasterReportDtoList.stream()
+      .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getHrShiftEnumKey));
+
+    List<EmployeeRoasterReportDto> sortedMorningShiftList = groupByShiftEnumKeyMap.containsKey(HrShiftEnum.MORNING) ?
+      groupByShiftEnumKeyMap.get(HrShiftEnum.MORNING).stream().filter(distinctByKey(EmployeeRoasterReportDto::getEmployeeId))
+        .sorted(Comparator.comparing(EmployeeRoasterReportDto::getEmployeeName)).collect(Collectors.toList())
+      : List.of();
+
+    Map<String, List<EmployeeRoasterReportDto>> sortedMorningShiftMapWithWard = sortedMorningShiftList.stream()
+      .filter(employeeRoasterReportDto -> Objects.nonNull(employeeRoasterReportDto.getWardName()))
+      .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getWardName));
+    List<EmployeeRoasterReportDto> morningWardResultList = processEmployeeRoasterReportDto(sortedMorningShiftMapWithWard);
+
+    Map<String, List<EmployeeRoasterReportDto>> sortedMorningShiftMapWithWorkingArea = sortedMorningShiftList.stream()
+      .filter(employeeRoasterReportDto -> Objects.isNull(employeeRoasterReportDto.getWardName()))
+      .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getWorkingAreaName));
+    List<EmployeeRoasterReportDto> morningWorkingAreaResultList = processEmployeeRoasterReportDto(sortedMorningShiftMapWithWorkingArea);
+
+    List<EmployeeRoasterReportDto> sortedEveningShiftList = groupByShiftEnumKeyMap.containsKey(HrShiftEnum.EVENING) ?
+      groupByShiftEnumKeyMap.get(HrShiftEnum.EVENING).stream().filter(distinctByKey(EmployeeRoasterReportDto::getEmployeeId))
+        .sorted(Comparator.comparing(EmployeeRoasterReportDto::getEmployeeName)).collect(Collectors.toList())
+      : List.of();
+
+    Map<String, List<EmployeeRoasterReportDto>> sortedEveningShiftMapWithWard = sortedEveningShiftList.stream()
+      .filter(employeeRoasterReportDto -> Objects.nonNull(employeeRoasterReportDto.getWardName()))
+      .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getWardName));
+    List<EmployeeRoasterReportDto> eveningWardResultList = processEmployeeRoasterReportDto(sortedEveningShiftMapWithWard);
+
+    Map<String, List<EmployeeRoasterReportDto>> sortedEveningShiftMapWithWorkingArea = sortedEveningShiftList.stream()
+      .filter(employeeRoasterReportDto -> Objects.isNull(employeeRoasterReportDto.getWardName()))
+      .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getWorkingAreaName));
+    List<EmployeeRoasterReportDto> eveningWorkingAreaResultList = processEmployeeRoasterReportDto(sortedEveningShiftMapWithWorkingArea);
+
+    List<EmployeeRoasterReportDto> sortedNightShiftList = groupByShiftEnumKeyMap.containsKey(HrShiftEnum.NIGHT) ?
+      groupByShiftEnumKeyMap.get(HrShiftEnum.NIGHT).stream().filter(distinctByKey(EmployeeRoasterReportDto::getEmployeeId))
+        .sorted(Comparator.comparing(EmployeeRoasterReportDto::getEmployeeName)).collect(Collectors.toList())
+      : List.of();
+
+    Map<String, List<EmployeeRoasterReportDto>> sortedNightShiftMapWithWard = sortedNightShiftList.stream()
+      .filter(employeeRoasterReportDto -> Objects.nonNull(employeeRoasterReportDto.getWardName()))
+      .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getWardName));
+    List<EmployeeRoasterReportDto> nightWardResultList = processEmployeeRoasterReportDto(sortedNightShiftMapWithWard);
+
+    Map<String, List<EmployeeRoasterReportDto>> sortedNightShiftMapWithWorkingArea = sortedNightShiftList.stream()
+      .filter(employeeRoasterReportDto -> Objects.isNull(employeeRoasterReportDto.getWardName()))
+      .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getWorkingAreaName));
+    List<EmployeeRoasterReportDto> nightWorkingAreaResultList = processEmployeeRoasterReportDto(sortedNightShiftMapWithWorkingArea);
+
+    employeeRoasterReportDtoList = Stream.of(morningWardResultList, eveningWardResultList, nightWardResultList,
+        morningWorkingAreaResultList, eveningWorkingAreaResultList, nightWorkingAreaResultList)
+      .flatMap(Collection::stream)
+      .collect(Collectors.toList());
+
+    var params = new HashMap<String, Object>();
+
+    params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
+    params.put("headerAddress", reportResourceService.getReportAddress());
+    params.put("headerContact", reportResourceService.getReportContact());
+    params.put("fromDate", reportResourceService.formatDate(searchDto.getFromDate()));
+    params.put("toDate", reportResourceService.formatDate(searchDto.getToDate()));
+    params.put("departmentName", searchDto.getDepartmentName());
+    params.put("isRecordFound", CollectionUtils.isNotEmpty(employeeRoasterReportDtoList));
+
+    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/employeeRoasterReportV1.jrxml");
+
+    JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
+      CollectionUtils.isNotEmpty(employeeRoasterReportDtoList) ?
+        new JRBeanCollectionDataSource(employeeRoasterReportDtoList) : new JREmptyDataSource());
+
+    return ResponseEntity.status(HttpStatus.OK).headers(ReportUtil.getDefaultReportHeader())
+      .body(JasperExportManager.exportReportToPdf(jasperPrint));
+  }
+
+  private List<EmployeeRoasterReportDto> processEmployeeRoasterReportDto(Map<String, List<EmployeeRoasterReportDto>> map) {
+    return map.keySet().stream().map(key -> {
+      List<EmployeeRoasterReportDto> list = map.get(key);
+      Map<String, Integer> designationMap = new HashMap<>();
+      StringBuilder nameSb = new StringBuilder();
+      list.stream().forEach(dto -> {
+        nameSb.append(dto.getEmployeeName());
+        if (Objects.nonNull(dto.getMobileNumber())) {
+          nameSb.append("(").append(dto.getMobileNumber()).append(")");
+        }
+        if (Objects.nonNull(dto.getDesignation())) {
+          nameSb.append(dto.getDesignation());
+
+          if (Objects.isNull(designationMap.get(dto.getDesignation()))) {
+            designationMap.put(dto.getDesignation(), 1);
+          } else {
+            Integer count = designationMap.get(dto.getDesignation());
+            designationMap.put(dto.getDesignation(), count + 1);
+          }
+        }
+      });
+
+      Set<String> designationKey = designationMap.keySet();
+
+      StringBuilder designationSb = new StringBuilder();
+      designationKey.stream().forEach(s -> {
+        designationSb.append(s).append(":").append(designationMap.get(s));
+      });
+
+      return EmployeeRoasterReportDto.builder()
+        .wardName(key)
+        .employeeName(nameSb.toString())
+        .numberOfPersonWithDesignation(designationSb.toString())
+        .build();
+    }).collect(Collectors.toList());
   }
 }
