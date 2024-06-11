@@ -19,5 +19,6 @@ public class EmployeeRoasterReportDto {
   private String designation;
   private String wardName;
   private String mobileNumber;
+  private String workingAreaName;
   private String numberOfPersonWithDesignation;
 }
