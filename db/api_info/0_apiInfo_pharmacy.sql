@@ -282,4 +282,6 @@ call insert_reg_api_info('get_/api/v1/billing/invoice-report/print-po-supplier-i
 
 
 call insert_reg_api_info('get_/api/v1/pharmacy/pharmacy-report/print-medicine-consumption-slip', 'get', '/api/v1/pharmacy/pharmacy-report/print-medicine-consumption-slip', 'Pharmacy');
+call insert_reg_api_info('post_/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-information-report', 'post', '/api/v1/pharmacy/pharmacy-report/print-medicine-delivery-information-report', 'Pharmacy');
+
 
