@@ -102,9 +102,10 @@ public class PatientRegInfoService {
         "NidVerified " + patientRegInfoDto.getNidVerified() +
         "BrnVerified " + patientRegInfoDto.getBrnVerified());
       if (StringUtils.isEmpty(patientRegInfoDto.getDghsHealthId())
-        && (patientRegInfoDto.getNidVerified() || patientRegInfoDto.getBrnVerified())) {
+        && (Objects.equals(patientRegInfoDto.getNidVerified(),true) || Objects.equals(patientRegInfoDto.getBrnVerified(),true))) {
         patientRegInfo.setDghsHealthId(this.getDghsHealthId(patientRegInfoDto));
       }
+
       PatientRegInfo savedPatientRegInfo = patientRegInfoRepository.save(patientRegInfo);
       List<PatientRegDocDto> patientRegDocDtoList = new ArrayList<>();
       if (!CollectionUtils.isEmpty(patientRegInfoDto.getPatientRegDocDtoList())) {
