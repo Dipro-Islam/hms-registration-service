@@ -12,6 +12,7 @@ import lombok.experimental.Accessors;
 public class HealthIdRequest {
 
   private String nid;
+  private String bin_brn;
 
   private String given_name;
 

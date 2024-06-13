@@ -184,8 +184,9 @@ public class PatientRegInfoService {
       System.out.println("Must have present address");
       return null;
     }
-    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId())) {
-      System.out.println("Must have Nid");
+    if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId())
+      && Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getBirthCertificateNumber())) {
+      System.out.println("Must have Nid or brn");
       return null;
     }
     if (Objects.isNull(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName())) {
@@ -238,7 +239,15 @@ public class PatientRegInfoService {
       headers3.add("client-id", appConfiguration.getDghsNidClientId());
       headers3.add("from", appConfiguration.getDghsNidEmail());
       HealthIdRequest healthIdRequest = new HealthIdRequest();
-      healthIdRequest.setNid(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId());
+      if(Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId())){
+        healthIdRequest.setNid(patientRegInfoDto.getPatientRegInfoBasicDto().getNationalId());
+      }else if(Objects.nonNull(patientRegInfoDto.getPatientRegInfoBasicDto().getBirthCertificateNumber())){
+        healthIdRequest.setNid("");
+        healthIdRequest.setBin_brn(patientRegInfoDto.getPatientRegInfoBasicDto().getBirthCertificateNumber());
+      }else{
+        return null;
+      }
+
       healthIdRequest.setGiven_name(patientRegInfoDto.getPatientRegInfoBasicDto().getPatientName());
       String tempGender;
       if (Objects.equals(patientRegInfoDto.getPatientRegInfoBasicDto().getGenderName().toLowerCase(), "male")) {

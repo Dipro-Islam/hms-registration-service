@@ -39,7 +39,8 @@ From: magosmanimedhos@gmail.com
 Content-Type: application/json
 
 {
-  "nid": "4356547312",
+  "nid":"",
+  "bin_brn": "12345678901234567",
   "given_name": "Md. Nooruzzaman",
   "sur_name": "Islam",
   "gender": "M",
