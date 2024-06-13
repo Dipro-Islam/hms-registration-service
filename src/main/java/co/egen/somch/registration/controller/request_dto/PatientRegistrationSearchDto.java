@@ -22,6 +22,7 @@ public class PatientRegistrationSearchDto {
   private LocalDate startDate;
   private LocalDate endDate;
   private String patientRegId;
+  private String dghsHealthId;
   private String phone;
   private String email;
   private String bloodGroup;
