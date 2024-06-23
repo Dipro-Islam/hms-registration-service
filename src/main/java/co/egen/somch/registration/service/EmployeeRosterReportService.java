@@ -64,6 +64,8 @@ public class EmployeeRosterReportService {
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("headerAddress", reportResourceService.getReportAddress());
     params.put("headerContact", reportResourceService.getReportContact());
+    params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
+    params.put("wardName", searchDto.getWardName());
     params.put("fromDate", reportResourceService.formatDate(searchDto.getFromDate()));
     params.put("toDate", reportResourceService.formatDate(searchDto.getToDate()));
     params.put("departmentName", searchDto.getDepartmentName());
@@ -148,12 +150,13 @@ public class EmployeeRosterReportService {
     params.put("somchLogo", reportResourceService.getResource(ReportResourceEnum.SOMCH_LOGO));
     params.put("headerAddress", reportResourceService.getReportAddress());
     params.put("headerContact", reportResourceService.getReportContact());
+    params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
     params.put("fromDate", reportResourceService.formatDate(searchDto.getFromDate()));
     params.put("toDate", reportResourceService.formatDate(searchDto.getToDate()));
     params.put("departmentName", searchDto.getDepartmentName());
     params.put("isRecordFound", CollectionUtils.isNotEmpty(employeeRoasterReportDtoList));
 
-    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/employeeRoasterReportV1.jrxml");
+    InputStream reportFile = this.getClass().getResourceAsStream("/reports/jrxml/employeeRoasterReportV2.jrxml");
 
     JasperPrint jasperPrint = JasperFillManager.fillReport(JasperCompileManager.compileReport(reportFile), params,
       CollectionUtils.isNotEmpty(employeeRoasterReportDtoList) ?
