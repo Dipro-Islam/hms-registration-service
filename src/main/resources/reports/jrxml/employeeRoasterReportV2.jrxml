@@ -14,13 +14,12 @@
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<field name="hrShiftEnumValue" class="java.lang.String"/>
-	<field name="hrShiftEnumValueBn" class="java.lang.String"/>
-	<field name="fromTimeFormat" class="java.lang.String"/>
-	<field name="toTimeFormat" class="java.lang.String"/>
-	<field name="employeeName" class="java.lang.String"/>
-	<field name="mobileNumber" class="java.lang.String"/>
 	<field name="designation" class="java.lang.String"/>
+	<field name="employeeNameMorning" class="java.lang.String"/>
+	<field name="employeeNameEvening" class="java.lang.String"/>
+	<field name="employeeNameNight" class="java.lang.String"/>
+	<field name="wardName" class="java.lang.String"/>
+	<field name="numberOfPersonWithDesignation" class="java.lang.String"/>
 	<variable name="serialNo" class="java.lang.Integer" calculation="Count">
 		<variableExpression><![CDATA[$V{REPORT_COUNT}]]></variableExpression>
 	</variable>
@@ -30,7 +29,7 @@
 		</band>
 	</title>
 	<pageHeader>
-		<band height="95">
+		<band height="88">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
 				<reportElement x="111" y="1" width="444" height="22" uuid="75201955-0be9-4974-805e-5865e6a26766">
@@ -112,7 +111,7 @@
 		</band>
 	</pageHeader>
 	<columnHeader>
-		<band height="25">
+		<band height="21">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<line>
 				<reportElement x="0" y="20" width="555" height="1" forecolor="#666666" uuid="efbecfa3-5069-4d7b-a5e0-a922532429ea">
@@ -138,12 +137,12 @@
 				<text><![CDATA[ওয়ার্ড নং]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="320" y="0" width="120" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="37026868-5cbc-4abf-8376-0aedd51e572c">
+				<reportElement mode="Opaque" x="331" y="0" width="140" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="37026868-5cbc-4abf-8376-0aedd51e572c">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="edc8a590-4468-4ed0-af66-c98f81280d64"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<box topPadding="2" leftPadding="2" bottomPadding="2" rightPadding="2">
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<pen lineColor="#0F0D0D"/>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#FFFFFF"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#FFFFFF"/>
@@ -156,12 +155,12 @@
 				<text><![CDATA[রাত্রী]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="180" y="0" width="140" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="5cc6022e-753c-44f3-8d0e-ce35f549862c">
+				<reportElement mode="Opaque" x="190" y="0" width="140" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="5cc6022e-753c-44f3-8d0e-ce35f549862c">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="edc8a590-4468-4ed0-af66-c98f81280d64"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<box topPadding="2" leftPadding="2" bottomPadding="2" rightPadding="2">
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<pen lineColor="#0D0B0B"/>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#FFFFFF"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#FFFFFF"/>
@@ -174,7 +173,7 @@
 				<text><![CDATA[বিকাল]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="50" y="0" width="130" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="092fa433-bbfd-492a-b387-2fbf5436e0f7">
+				<reportElement mode="Opaque" x="50" y="0" width="140" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="092fa433-bbfd-492a-b387-2fbf5436e0f7">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="fae8ffe5-9a84-40ec-affb-b7d43918b792"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -192,12 +191,12 @@
 				<text><![CDATA[সকাল]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Opaque" x="440" y="0" width="114" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="afd21138-a6c5-411d-8b90-ef914ae652bb">
+				<reportElement mode="Opaque" x="471" y="0" width="82" height="20" forecolor="#FFFFFF" backcolor="#7987A1" uuid="afd21138-a6c5-411d-8b90-ef914ae652bb">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="edc8a590-4468-4ed0-af66-c98f81280d64"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<box topPadding="2" leftPadding="2" bottomPadding="2" rightPadding="2">
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<pen lineColor="#0F0D0D"/>
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#FFFFFF"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#FFFFFF"/>
@@ -212,25 +211,54 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="24">
+		<band height="22">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$P{isRecordFound}]]></printWhenExpression>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="50" y="-1" width="130" height="20" uuid="995eaf67-2b4b-4b7f-b38b-8eded2acdae2">
+				<reportElement stretchType="ElementGroupHeight" x="50" y="2" width="140" height="20" uuid="995eaf67-2b4b-4b7f-b38b-8eded2acdae2">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="fae8ffe5-9a84-40ec-affb-b7d43918b792"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<box topPadding="2" leftPadding="2" bottomPadding="2" rightPadding="2">
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{employeeName}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{employeeNameMorning}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="320" y="-1" width="120" height="20" uuid="71d29564-64c3-40b2-b605-4830c882721e">
+				<reportElement stretchType="ElementGroupHeight" x="330" y="2" width="140" height="20" uuid="71d29564-64c3-40b2-b605-4830c882721e">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="edc8a590-4468-4ed0-af66-c98f81280d64"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{employeeNameNight}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="2" width="50" height="20" uuid="80f0770e-edda-4687-b0b3-4686ffc98805">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{wardName}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement stretchType="ElementGroupHeight" x="190" y="2" width="140" height="20" uuid="93e4274b-270b-49e9-a78e-2d1d7e355c24">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="edc8a590-4468-4ed0-af66-c98f81280d64"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -241,50 +269,23 @@
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{mobileNumber}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="0" y="-1" width="50" height="20" uuid="80f0770e-edda-4687-b0b3-4686ffc98805">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box topPadding="2" leftPadding="2" bottomPadding="2" rightPadding="2">
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$V{serialNo}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="180" y="-1" width="140" height="20" uuid="93e4274b-270b-49e9-a78e-2d1d7e355c24">
-					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="edc8a590-4468-4ed0-af66-c98f81280d64"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box topPadding="2" leftPadding="2" bottomPadding="2" rightPadding="2">
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{designation}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{employeeNameEvening}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement stretchType="ElementGroupHeight" x="440" y="-1" width="114" height="20" uuid="5640019e-722b-47bf-8eec-e695ca66b469">
+				<reportElement stretchType="ElementGroupHeight" x="470" y="2" width="82" height="20" uuid="5640019e-722b-47bf-8eec-e695ca66b469">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="edc8a590-4468-4ed0-af66-c98f81280d64"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
-				<box topPadding="2" leftPadding="2" bottomPadding="2" rightPadding="2">
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$F{mobileNumber}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{numberOfPersonWithDesignation}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
