@@ -439,5 +439,5 @@ call insert_reg_api_info('put_/api/v1/clinical/attendant-info/update-invoice-inf
 call insert_reg_api_info('delete_/api/v1/clinical/attendant-info/delete', 'delete', '/api/v1/clinical/attendant-info/delete', 'Clinical');
 call insert_reg_api_info('post_/api/v1/clinical/discharge-request/patient-discharged-with-house-keeping-clearance-and-bill-settled', 'post', '/api/v1/clinical/discharge-request/patient-discharged-with-house-keeping-clearance-and-bill-settled', 'Clinical');
 
-
-;
+call insert_reg_api_info('post_/api/v1/clinical/roaster-report/driver', 'post', '/api/v1/clinical/roaster-report/driver', 'Clinical');
+call insert_reg_api_info('post_/api/v1/clinical/roaster-report/vehicle', 'post', '/api/v1/clinical/roaster-report/vehicle', 'Clinical');

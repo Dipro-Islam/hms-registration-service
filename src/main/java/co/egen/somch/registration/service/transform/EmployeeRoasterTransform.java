@@ -18,7 +18,9 @@ public class EmployeeRoasterTransform {
     reportDto.setEmployeeName(employeeRoaster.getEmployee().getFullName());
     reportDto.setDesignation(employeeRoaster.getEmployee().getDesignation());
     reportDto.setMobileNumber(employeeRoaster.getEmployee().getContactNumber());
+    reportDto.setWardId(employeeRoaster.getWardId());
     reportDto.setWardName(employeeRoaster.getWardName());
+    reportDto.setWorkingAreaId(employeeRoaster.getWorkingAreaId());
     reportDto.setWorkingAreaName(employeeRoaster.getWorkingAreaName());
     return reportDto;
   }
