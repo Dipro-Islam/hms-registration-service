@@ -42,6 +42,10 @@ public class EmployeeRoasterPredicateService {
       builder.and(employeeRoaster.hrShiftId.eq(searchDto.getShiftId()));
     }
 
+    if (!StringUtils.isBlank(searchDto.getWardId())) {
+      builder.and(employeeRoaster.wardId.eq(searchDto.getWardId()));
+    }
+
     if (!StringUtils.isBlank(searchDto.getWorkingAreaId())) {
       builder.and(employeeRoaster.workingAreaId.eq(searchDto.getWorkingAreaId()));
     }
