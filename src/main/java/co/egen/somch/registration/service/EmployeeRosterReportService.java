@@ -25,6 +25,8 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import static co.egen.somch.common.utill.NumberUtil.getBanglaDate;
+
 @Service
 @RequiredArgsConstructor
 public class EmployeeRosterReportService {
@@ -160,8 +162,8 @@ public class EmployeeRosterReportService {
     params.put("headerAddress", reportResourceService.getReportAddress());
     params.put("headerContact", reportResourceService.getReportContact());
     params.put("printFormattedDateTime", reportResourceService.getCurrentDateTime());
-    params.put("fromDate", reportResourceService.formatDate(searchDto.getFromDate()));
-    params.put("toDate", reportResourceService.formatDate(searchDto.getToDate()));
+    params.put("fromDate", getBanglaDate(reportResourceService.formatDate(searchDto.getFromDate())));
+    params.put("toDate", getBanglaDate(reportResourceService.formatDate(searchDto.getToDate())));
     params.put("departmentName", searchDto.getDepartmentName());
     params.put("isRecordFound", CollectionUtils.isNotEmpty(employeeRoasterReportWithCategoryWardDtoList));
 
