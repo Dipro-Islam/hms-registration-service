@@ -64,7 +64,7 @@
 		<band height="95">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<staticText>
-				<reportElement x="111" y="1" width="378" height="22" uuid="75201955-0be9-4974-805e-5865e6a26766">
+				<reportElement x="111" y="1" width="444" height="22" uuid="75201955-0be9-4974-805e-5865e6a26766">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>

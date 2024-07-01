@@ -103,6 +103,7 @@ public class EmployeeRosterReportService {
     Map<String, String> numberOfDesignationMapWithWard = processEmployeeRoasterReportNumberOfDesignatedPersonDto(groupByWardMap);
 
     Map<String, List<EmployeeRoasterReportDto>> groupByWorkingAreaMap = employeeRoasterReportDtoList.stream()
+      .filter(employeeRoasterReportDto -> Objects.nonNull(employeeRoasterReportDto.getWorkingAreaId()))
       .collect(Collectors.groupingBy(EmployeeRoasterReportDto::getWorkingAreaId));
     Map<String, String> numberOfDesignationMapWithWorkingArea = processEmployeeRoasterReportNumberOfDesignatedPersonDto(groupByWorkingAreaMap);
 
