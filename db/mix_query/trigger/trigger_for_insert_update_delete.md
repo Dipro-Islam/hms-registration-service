@@ -1,26 +1,23 @@
 ```
-CREATE TRIGGER trigger_for_test1
-    AFTER INSERT OR UPDATE OR DELETE ON test1
-    FOR EACH ROW EXECUTE PROCEDURE change_trigger();
+CREATE TRIGGER tgr_tbl1
+    AFTER INSERT OR UPDATE OR DELETE ON tbl1
+    FOR EACH ROW EXECUTE PROCEDURE fn1();
 
-
-
-CREATE FUNCTION change_trigger() RETURNS trigger AS $$
+CREATE FUNCTION fn1() RETURNS trigger AS $$
 BEGIN
     IF TG_OP = 'INSERT'
     THEN
-        INSERT INTO t_history (tabname, schemaname, operation, new_val)
+        INSERT INTO history_log (tabname, schemaname, operation, new_val)
         VALUES (TG_RELNAME, TG_TABLE_SCHEMA, TG_OP, row_to_json(NEW));
         RETURN NEW;
     ELSIF TG_OP = 'UPDATE'
     THEN
-        INSERT INTO t_history (tabname, schemaname, operation, new_val, old_val)
-        VALUES (TG_RELNAME, TG_TABLE_SCHEMA, TG_OP,
-                row_to_json(NEW), row_to_json(OLD));
+        INSERT INTO history_log (tabname, schemaname, operation, new_val, old_val)
+        VALUES (TG_RELNAME, TG_TABLE_SCHEMA, TG_OP, row_to_json(NEW), row_to_json(OLD));
         RETURN NEW;
     ELSIF TG_OP = 'DELETE'
     THEN
-        INSERT INTO t_history (tabname, schemaname, operation, old_val)
+        INSERT INTO history_log (tabname, schemaname, operation, old_val)
         VALUES (TG_RELNAME, TG_TABLE_SCHEMA, TG_OP, row_to_json(OLD));
         RETURN OLD;
     END IF;
