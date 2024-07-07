@@ -137,5 +137,6 @@ call insert_reg_api_info('post_/api/v1/opd/ehr/search/by-patient', 'post', '/api
 call insert_reg_api_info('post_/api/v1/opd/ehr/patient-timeline', 'post', '/api/v1/opd/ehr/patient-timeline', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/appointment/download-opd-ticket-appointment-slip', 'post', '/api/v1/opd/appointment/download-opd-ticket-appointment-slip', 'OPD');
 call insert_reg_api_info('post_/api/v1/opd/appointment/download-opd-ticket-appointment-slip-privileged', 'post', '/api/v1/opd/appointment/download-opd-ticket-appointment-slip-privileged', 'OPD');
+call insert_reg_api_info('post_/api/v1/opd/prescription-report/print-disease-profile', 'post', '/api/v1/opd/prescription-report/print-disease-profile', 'OPD');
 
 
