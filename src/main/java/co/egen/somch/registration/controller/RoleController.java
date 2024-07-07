@@ -34,9 +34,8 @@ public class RoleController {
   }
 
   @PutMapping()
-  public ResponseEntity<ApiResponse<RoleDto>> update(
-    @PathVariable("id") String id,  @Valid @RequestBody RoleDto roleDto) {
-      return responseFactory.updateResponse("updated successfully", roleService.updateRole(id, roleDto));
+  public ResponseEntity<ApiResponse<RoleDto>> update( @Valid @RequestBody RoleDto roleDto) {
+      return responseFactory.updateResponse("updated successfully", roleService.updateRole(roleDto));
   }
 
   @DeleteMapping()

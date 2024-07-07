@@ -40,7 +40,7 @@ public class RoleService {
   }
 
   @org.springframework.transaction.annotation.Transactional
-  public RoleDto updateRole(String id, RoleDto roleDto) {
+  public RoleDto updateRole(RoleDto roleDto) {
 //    final QRole qRole = QRole.role;
 //    final JPAQuery<Role> query = new JPAQuery<>(entityManager);
 //    var role = query.from(qRole).where(qRole.id.eq(id)).fetchOne();
